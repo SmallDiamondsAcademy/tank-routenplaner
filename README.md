@@ -13,7 +13,15 @@ Läuft komplett auf **Cloudflare Pages**: Die Seite liegt in `public/`, die API-
 3. Alle 15 km entlang der Route geöffnete Tankstellen im Umkreis von 5 km abfragen (Tankerkönig, nur Deutschland)
 4. Pro Tankstelle die Kosten einer Füllung **inklusive Umweg** berechnen und sortieren
 5. Mit dem aktuellen Durchschnittspreis in den Niederlanden vergleichen (CBS, täglich)
-6. Bei Start oder Ziel in den Niederlanden: Einkaufstipps (`lib/einkauf-nl.js`)
+6. Einkaufen in den Niederlanden (eigener Reiter, immer erreichbar): was dort günstiger oder teurer ist, mit Beispielpreisen und abhakbarer Einkaufsliste (`lib/einkauf-nl.js`). Liegt das Ziel in NL, zeigt die App günstige Supermärkte im Umkreis von 5 km (OpenStreetMap über Overpass, ohne Schlüssel). Liegt es in DE, schlägt sie den nächsten Einkaufsort hinter der Grenze vor.
+
+### Am Handy
+
+Die Seite ist für Handys gebaut und lässt sich als App installieren (PWA):
+- **Android/Chrome:** Knopf „App installieren“ oben rechts oder Menü → „App installieren“.
+- **iPhone/Safari:** Teilen → „Zum Home-Bildschirm“.
+
+Mit 📍 wird der eigene Standort als Start übernommen, ⇅ tauscht Start und Ziel.
 
 Für die Niederlande gibt es keine offene Preis-API pro Tankstelle. Deshalb vergleicht die App mit dem Landesdurchschnitt.
 
@@ -51,11 +59,14 @@ npm test                         # Tests ohne Internet
 - Tankerkönig bittet um sparsame Abfragen. Pro Route sind es höchstens 12 Abfragen, nacheinander, und Ergebnisse werden 5 Minuten gecacht. Bei vielen Nutzern lohnt sich später ein Cache in Cloudflare KV.
 - openrouteservice erlaubt im Gratis-Tarif etwa 2.000 Routen und 1.000 Ortssuchen pro Tag.
 - Der Umweg wird über Luftlinie × 1,3 geschätzt, nicht exakt geroutet.
-- Die Einkaufstipps in `lib/einkauf-nl.js` sind Durchschnittswerte (Stand 12/2026) und sollten regelmäßig aktualisiert werden.
+- Die Einkaufstipps in `lib/einkauf-nl.js` sind Durchschnittswerte (Stand 12/2026) und sollten etwa halbjährlich aktualisiert werden.
+- Die Ladensuche nutzt die öffentliche Overpass-API. Antworten werden pro Ort einen Tag lang gecacht.
+- Nach Änderungen an Dateien in `public/` die Cache-Version in `public/sw.js` hochzählen, damit installierte Apps sie sicher laden.
 
 ## Quellen und Lizenzen
 
 - Spritpreise Deutschland: [Tankerkönig](https://creativecommons.tankerkoenig.de), Daten der MTS-K, CC BY 4.0. Die Quellenangabe im Footer muss bleiben.
 - Durchschnittspreise Niederlande: [CBS Statline 80416ned](https://opendata.cbs.nl)
 - Routen und Ortssuche: [openrouteservice](https://openrouteservice.org)
+- Läden und Karte: © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL
 - Karte: © OpenStreetMap-Mitwirkende

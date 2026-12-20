@@ -8,10 +8,32 @@ const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR
 const literPrice = (n) => `${n.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/l`;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+const LIST_KEY = 'tankplaner-einkaufsliste';
+
 let map;
 let layer;
+let einkaufData;
+let lastStart;
 
 restoreSettings();
+updateSettingsSummary();
+setupTabs();
+setupInstall();
+loadEinkauf();
+form.addEventListener('change', updateSettingsSummary);
+$('#swap').addEventListener('click', () => {
+  const { start, end } = form.elements;
+  [start.value, end.value] = [end.value, start.value];
+});
+$('#locate').addEventListener('click', useMyLocation);
+$('#laden-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ort = e.target.elements.ort.value.trim();
+  if (ort) searchLaeden(ort);
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -21,7 +43,10 @@ form.addEventListener('submit', async (e) => {
   button.disabled = true;
   try {
     setStatus('Suche Start und Ziel …');
-    const [start, end] = await Promise.all([findPlace(data.start), findPlace(data.end)]);
+    const [start, end] = await Promise.all([
+      lastStart && lastStart.label === data.start ? lastStart : findPlace(data.start),
+      findPlace(data.end),
+    ]);
 
     setStatus('Berechne Route …');
     const route = await api('/api/route', { start: start.coord, end: end.coord });
@@ -35,9 +60,9 @@ form.addEventListener('submit', async (e) => {
     });
 
     render({ start, end, route, prices, fuel: data.fuel });
-    if (start.country === 'NL' || end.country === 'NL') await renderEinkauf();
-    else $('#einkauf').hidden = true;
+    renderEinkaufTeaser(start, end);
     setStatus('');
+    $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     setStatus(err.message, true);
   } finally {
@@ -139,19 +164,199 @@ function renderMap(route, stations) {
   map.fitBounds(layer.getBounds(), { padding: [20, 20] });
 }
 
-async function renderEinkauf() {
-  const res = await fetch('/api/einkauf');
-  if (!res.ok) return;
-  const d = await res.json();
-  const list = (items) => items.map((i) => `<li><strong>${esc(i.was)}</strong>: ${esc(i.hinweis)}</li>`).join('');
-  const el = $('#einkauf');
-  el.innerHTML = `<h2>Einkaufen in den Niederlanden</h2>
-    <div class="cols">
-      <div><h3 class="good">Lohnt sich</h3><ul>${list(d.guenstiger)}</ul></div>
-      <div><h3 class="bad">Lieber in Deutschland kaufen</h3><ul>${list(d.teurer)}</ul></div>
-    </div>
-    <p class="meta">Stand ${esc(d.stand)}. Durchschnittswerte, einzelne Angebote können abweichen.</p>`;
+// ---------- Einkaufen in den Niederlanden ----------
+
+async function loadEinkauf(point) {
+  const qs = point ? `?lat=${point[1]}&lon=${point[0]}` : '';
+  try {
+    const res = await fetch(`/api/einkauf${qs}`);
+    if (!res.ok) throw new Error();
+    einkaufData = await res.json();
+    renderEinkauf();
+    return einkaufData;
+  } catch {
+    $('#einkauf').innerHTML = '<p class="meta">Einkaufstipps konnten nicht geladen werden.</p>';
+    return null;
+  }
+}
+
+function renderEinkauf() {
+  const d = einkaufData;
+  const liste = loadList();
+  const item = (i, check) => `<li>
+      ${check ? `<label class="check"><input type="checkbox" data-id="${esc(i.id)}" ${liste.has(i.id) ? 'checked' : ''}>
+        <span><strong>${esc(i.was)}</strong></span></label>` : `<strong>${esc(i.was)}</strong>`}
+      <div class="meta">${esc(i.hinweis)}${i.beispiel ? `<br>Beispiel: ${esc(i.beispiel)}` : ''}</div>
+    </li>`;
+  const ketten = d.ketten.map((k) => `<li><strong>${esc(k.name)}</strong>
+      <span class="${k.abweichung < 0 ? 'good' : 'meta'}">${k.abweichung === 0 ? '±0 %' : `${k.abweichung > 0 ? '+' : ''}${k.abweichung} %`}</span></li>`).join('');
+  $('#einkauf').innerHTML = `
+    <h2>Was lohnt sich in den Niederlanden?</h2>
+    <p class="meta">Hake an, was du mitnehmen willst. Die Liste bleibt auf diesem Gerät gespeichert.</p>
+    <h3 class="good">Günstiger als in Deutschland</h3>
+    <ul class="tips">${d.guenstiger.map((i) => item(i, true)).join('')}</ul>
+    <h3 class="bad">Lieber in Deutschland kaufen</h3>
+    <ul class="tips">${d.teurer.map((i) => item(i, false)).join('')}</ul>
+    <h3>Günstigste Supermärkte</h3>
+    <ul class="ketten">${ketten}</ul>
+    <p class="meta">Preisniveau gegenüber dem NL-Durchschnitt, ohne Angebote (Consumentenbond, Mai 2026).</p>
+    <h3>Gut zu wissen</h3>
+    <ul class="tips plain">${d.tipps.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <p class="meta">Stand ${esc(d.stand)}. Durchschnittswerte, einzelne Angebote können abweichen. Quellen:
+      ${d.quellen.map((q) => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.titel)}</a>`).join(' · ')}</p>`;
+  $('#einkauf').querySelectorAll('input[type=checkbox]').forEach((cb) =>
+    cb.addEventListener('change', () => {
+      const l = loadList();
+      if (cb.checked) l.add(cb.dataset.id); else l.delete(cb.dataset.id);
+      saveList(l);
+    }));
+  const ortInput = $('#laden-form').elements.ort;
+  if (d.grenzort && !ortInput.value) ortInput.value = d.grenzort.name;
+}
+
+async function renderEinkaufTeaser(start, end) {
+  const el = $('#einkauf-teaser');
+  const nlPlace = end.country === 'NL' ? end : start.country === 'NL' ? start : null;
+  const d = await loadEinkauf(nlPlace ? null : start.coord);
+  if (!d) { el.hidden = true; return; }
+  const liste = loadList();
+  const top = d.guenstiger.slice(0, 3).map((i) => esc(i.was)).join(', ');
+  if (nlPlace) {
+    $('#laden-form').elements.ort.value = nlPlace.label;
+    el.innerHTML = `<strong>🛒 Einkaufen in ${esc(nlPlace.label)}</strong><br>
+      Günstiger als in Deutschland: ${top} und mehr.
+      ${liste.size ? `Auf deiner Liste: ${liste.size} Sachen.` : ''}
+      <div class="actions"><button type="button" class="primary compact" data-go-einkauf="laden">Günstige Läden am Ziel zeigen</button></div>`;
+    el.dataset.coord = JSON.stringify(nlPlace.coord);
+  } else if (d.grenzort) {
+    el.innerHTML = `<strong>🛒 Einkaufen in den Niederlanden</strong><br>
+      Nächster Einkaufsort hinter der Grenze: <strong>${esc(d.grenzort.name)}</strong>, etwa ${d.grenzort.km} km Luftlinie von deinem Start.
+      Günstiger als in Deutschland: ${top} und mehr.
+      <div class="actions"><button type="button" class="ghost compact" data-go-einkauf="tipps">Einkaufstipps ansehen</button></div>`;
+    delete el.dataset.coord;
+  }
   el.hidden = false;
+  el.querySelector('[data-go-einkauf]')?.addEventListener('click', (e) => {
+    showTab('einkauf');
+    if (e.target.dataset.goEinkauf === 'laden' && el.dataset.coord) {
+      showLaeden(JSON.parse(el.dataset.coord), nlPlace.label);
+    }
+  });
+}
+
+async function searchLaeden(ort) {
+  const st = $('#laden-status');
+  st.textContent = 'Suche Ort …';
+  try {
+    const place = await findPlace(ort);
+    if (place.country && place.country !== 'NL') {
+      st.textContent = `${place.label} liegt nicht in den Niederlanden. Versuch es z. B. mit Venlo oder Enschede.`;
+      $('#laeden').innerHTML = '';
+      return;
+    }
+    await showLaeden(place.coord, place.label);
+  } catch (err) {
+    st.textContent = err.message;
+  }
+}
+
+async function showLaeden([lon, lat], label) {
+  const st = $('#laden-status');
+  st.textContent = `Suche Supermärkte bei ${label} …`;
+  $('#laeden').innerHTML = '';
+  try {
+    const res = await fetch(`/api/laeden?lat=${lat}&lon=${lon}`);
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Ladensuche fehlgeschlagen');
+    if (!body.laeden.length) { st.textContent = `Keine Supermärkte im Umkreis von 5 km um ${label} gefunden.`; return; }
+    st.textContent = `Günstige Ketten zuerst, dann nach Entfernung. Umkreis 5 km um ${label}.`;
+    $('#laeden').innerHTML = body.laeden.map((l) => `<li>
+        <div><strong>${esc(l.name)}</strong>
+          ${l.preisniveau != null && l.preisniveau < 0 ? `<span class="badge good">${l.preisniveau} %</span>` : ''}
+          ${l.art !== 'Supermarkt' ? `<span class="badge">${esc(l.art)}</span>` : ''}</div>
+        <div class="meta">${l.adresse ? `${esc(l.adresse)} · ` : ''}${l.entfernungKm.toLocaleString('de-DE')} km
+          ${l.oeffnungszeiten ? `<br>Geöffnet: ${esc(l.oeffnungszeiten)}` : ''}</div>
+        <a class="nav" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Navigation</a>
+      </li>`).join('');
+  } catch (err) {
+    st.textContent = err.message;
+  }
+}
+
+function loadList() {
+  try { return new Set(JSON.parse(localStorage.getItem(LIST_KEY) || '[]')); } catch { return new Set(); }
+}
+
+function saveList(set) {
+  try { localStorage.setItem(LIST_KEY, JSON.stringify([...set])); } catch { /* privater Modus */ }
+}
+
+// ---------- Bedienung am Handy ----------
+
+function setupTabs() {
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  if (location.hash === '#einkauf') showTab('einkauf');
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  $('#tab-route').hidden = name !== 'route';
+  $('#tab-einkauf').hidden = name !== 'einkauf';
+  history.replaceState(null, '', name === 'einkauf' ? '#einkauf' : location.pathname);
+  if (name === 'route' && map) setTimeout(() => map.invalidateSize(), 0);
+  window.scrollTo({ top: 0 });
+}
+
+function setupInstall() {
+  let deferred;
+  const btn = $('#install');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferred = e;
+    btn.hidden = false;
+  });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice.catch(() => {});
+    deferred = null;
+    btn.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; });
+}
+
+function useMyLocation() {
+  if (!navigator.geolocation) { setStatus('Dein Browser kann den Standort nicht bestimmen.', true); return; }
+  const btn = $('#locate');
+  btn.disabled = true;
+  setStatus('Bestimme deinen Standort …');
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    try {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const res = await fetch(`/api/geocode?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`);
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error || 'Standortsuche fehlgeschlagen');
+      const place = body.results[0] || { label: 'Mein Standort', country: '', coord: [lon, lat] };
+      place.coord = [lon, lat];
+      lastStart = place;
+      form.elements.start.value = place.label;
+      setStatus('');
+    } catch (err) {
+      setStatus(err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }, (err) => {
+    btn.disabled = false;
+    setStatus(err.code === 1 ? 'Standortfreigabe wurde abgelehnt.' : 'Standort konnte nicht bestimmt werden.', true);
+  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+}
+
+function updateSettingsSummary() {
+  const { fuel, liters, consumption } = form.elements;
+  $('#settings-summary').textContent =
+    `${FUEL_NAMES[fuel.value]} · ${liters.value} l · ${Number(consumption.value).toLocaleString('de-DE')} l/100 km`;
 }
 
 function formatDuration(min) {
