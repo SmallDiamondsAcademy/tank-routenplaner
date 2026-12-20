@@ -84,13 +84,14 @@ test('/api/laeden prüft Koordinaten und rundet für den Cache', async () => {
 test('/api/geocode mit Standort nutzt die Umkehrsuche', async () => {
   globalThis.fetch = async (url) => {
     const u = new URL(url);
-    assert.equal(u.pathname, '/pelias/v1/reverse');
-    assert.equal(u.searchParams.get('point.lat'), '51.4818');
-    return Response.json({ features: [{ properties: { label: 'Bochum, NW, Deutschland', country_code: 'de' }, geometry: { coordinates: [7.2161, 51.4819] } }] });
+    assert.equal(u.pathname, '/photon/v1/reverse');
+    assert.equal(u.searchParams.get('lat'), '51.4818');
+    assert.equal(u.searchParams.get('lon'), '7.2162');
+    return Response.json({ features: [{ properties: { street: 'Kortumstraße', housenumber: '1', postcode: '44787', city: 'Bochum', country: 'Deutschland', countrycode: 'DE' }, geometry: { coordinates: [7.2161, 51.4819] } }] });
   };
   const res = await geocode({ request: new Request('https://x/api/geocode?lat=51.4818&lon=7.2162'), env: { ORS_API_KEY: 'k' } });
   assert.equal(res.status, 200);
   const { results } = await res.json();
-  assert.deepEqual(results[0], { label: 'Bochum, NW, Deutschland', country: 'DE', coord: [7.2162, 51.4818] });
+  assert.deepEqual(results[0], { label: 'Kortumstraße 1, 44787 Bochum, Deutschland', country: 'DE', coord: [7.2162, 51.4818] });
   assert.equal((await geocode({ request: new Request('https://x/api/geocode?lat=51'), env: { ORS_API_KEY: 'k' } })).status, 400);
 });
