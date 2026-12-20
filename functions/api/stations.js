@@ -1,0 +1,53 @@
+import { samplePoints } from '../../lib/geo.js';
+import { rankStations, compareWithNl, dedupeById } from '../../lib/cost.js';
+import { stationsNear, FUELS } from '../../lib/tankerkoenig.js';
+import { nlAveragePrices } from '../../lib/nl-price.js';
+import { json, error, requireEnv, handleError } from '../../lib/http.js';
+import { isCoord, clampNumber } from '../../lib/validate.js';
+
+// Body: { coords: [[lon,lat],...], fuel, liters, consumption }
+export async function onRequestPost({ request, env }) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return error('Ungültige Anfrage.');
+  }
+  const coords = Array.isArray(body?.coords) ? body.coords.filter(isCoord).slice(0, 2000) : [];
+  if (coords.length < 2) return error('Keine Route übergeben.');
+  const fuel = FUELS.includes(body.fuel) ? body.fuel : 'diesel';
+  const liters = clampNumber(body.liters, 5, 150, 50);
+  const consumption = clampNumber(body.consumption, 2, 30, 6.5);
+
+  try {
+    const apiKey = requireEnv(env, 'TANKERKOENIG_API_KEY');
+    const points = samplePoints(coords, 15, 12);
+    // Nacheinander abfragen, um Tankerkönig nicht mit parallelen Anfragen zu belasten.
+    const found = [];
+    for (const p of points) {
+      try {
+        found.push(...(await stationsNear(p, { fuel, radiusKm: 5, apiKey })));
+      } catch (err) {
+        if (/apikey|api-key|key/i.test(err.message)) throw err;
+        // Einzelne Fehlschläge (z. B. Punkt in den Niederlanden) überspringen.
+      }
+    }
+    const { stations, referencePrice } = rankStations(dedupeById(found), { coords, liters, consumption });
+    const nl = await nlAveragePrices();
+    const nlPrice = nl[fuel] ?? null;
+    return json(
+      {
+        fuel,
+        liters,
+        consumption,
+        referencePrice,
+        stations: stations.slice(0, 15),
+        nl: { ...nl, price: nlPrice },
+        nlComparison: compareWithNl({ bestDePrice: stations[0]?.price, nlPrice, liters }),
+      },
+      { maxAge: 300 },
+    );
+  } catch (err) {
+    return handleError(err);
+  }
+}
