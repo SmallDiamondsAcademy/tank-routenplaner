@@ -41,6 +41,9 @@
           <label>Ziel <input name="end" required placeholder="z. B. Venlo" autocomplete="off" enterkeyhint="go"></label>
           <button type="button" id="swap" class="icon" title="Start und Ziel tauschen" aria-label="Start und Ziel tauschen">⇅</button>
         </div>
+        <label class="range">Restreichweite laut Bordcomputer (km)
+          <input name="rangeKm" type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="optional, z. B. 180">
+        </label>
         <details class="settings">
           <summary>Fahrzeug: <span id="settings-summary">Diesel · 50 l · 6,5 l/100 km</span></summary>
           <div class="row">
@@ -62,10 +65,11 @@
 
       <section id="result" hidden>
         <div id="summary" class="card"></div>
+        <div id="tankplan" class="card plan" hidden></div>
         <div id="nl" class="card"></div>
         <div id="einkauf-teaser" class="card" hidden></div>
         <div id="map"></div>
-        <h2>Günstigste Tankstellen auf der Strecke</h2>
+        <h2 id="stations-title">Günstigste Tankstellen auf der Strecke</h2>
         <ol id="stations"></ol>
       </section>
     </section>
@@ -93,6 +97,10 @@
         Durchschnittspreise Deutschland: EU Weekly Oil Bulletin, Europäische Kommission, über
         <a href="https://www.fuel-prices.eu/weekly/" target="_blank" rel="noopener">fuel-prices.eu</a> (CC BY 4.0).
         Durchschnittspreise Niederlande: <a href="https://opendata.cbs.nl" target="_blank" rel="noopener">CBS</a>.
+        Für einzelne Tankstellen in den Niederlanden gibt es keine offenen Preisdaten. Ihre Preise sind geschätzt:
+        CBS-Tagesdurchschnitt, bei unbemannten Discountern (Tango, Tinq, Firezone u. a.) etwas darunter, an
+        Autobahn-Raststätten darüber (Abstände laut <a href="https://www.cbs.nl/nl-nl/cijfers/detail/81567NED" target="_blank" rel="noopener">CBS 81567NED</a>).
+        Tankstellen in NL: © OpenStreetMap-Mitwirkende.
         Routen: <a href="https://openrouteservice.org" target="_blank" rel="noopener">openrouteservice</a>.
         Karte und Läden: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL).
         Alle Angaben ohne Gewähr.
