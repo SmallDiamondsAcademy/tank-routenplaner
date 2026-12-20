@@ -377,14 +377,16 @@ function saveList(set) {
 
 function setupTabs() {
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
-  if (location.hash === '#einkauf') showTab('einkauf');
+  const fromHash = location.hash.slice(1);
+  if (fromHash === 'einkauf' || fromHash === 'alarm') showTab(fromHash);
 }
 
 function showTab(name) {
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
   $('#tab-route').hidden = name !== 'route';
   $('#tab-einkauf').hidden = name !== 'einkauf';
-  history.replaceState(null, '', name === 'einkauf' ? '#einkauf' : location.pathname);
+  $('#tab-alarm').hidden = name !== 'alarm';
+  history.replaceState(null, '', name === 'route' ? location.pathname : `#${name}`);
   if (name === 'route' && map) setTimeout(() => map.invalidateSize(), 0);
   window.scrollTo({ top: 0 });
 }

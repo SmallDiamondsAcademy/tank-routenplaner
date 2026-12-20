@@ -1,8 +1,8 @@
 // Service Worker: Die App-Oberfläche funktioniert auch bei schlechtem Netz.
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
-const CACHE = 'tankplaner-v3';
-const SHELL = ['/', '/style.css', '/app.js', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
+const CACHE = 'tankplaner-v4';
+const SHELL = ['/', '/style.css', '/app.js', '/alarm.js', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
   '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css'];
 
 self.addEventListener('install', (e) => {
@@ -36,3 +36,40 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('/') : Response.error()))),
   );
 });
+
+// Preis-Alarm: Push-Mitteilung zur günstigsten Tankstelle anzeigen.
+self.addEventListener('push', (e) => {
+  e.waitUntil((async () => {
+    let msg = null;
+    try {
+      msg = e.data ? e.data.json() : null;
+    } catch {
+      msg = null;
+    }
+    if (!msg) msg = await lastMessage().catch(() => null);
+    if (!msg) msg = { title: '⛽ Preis-Alarm', body: 'Neue Spritpreise in deiner Nähe.', url: '/#alarm' };
+    await self.registration.showNotification(msg.title, {
+      body: msg.body,
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
+      tag: 'preis-alarm',
+      renotify: true,
+      data: { url: msg.url || '/#alarm' },
+    });
+  })());
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.openWindow(e.notification.data?.url || '/#alarm'));
+});
+
+// Falls die Nachricht ohne Inhalt ankommt: letzte Mitteilung vom Server holen.
+async function lastMessage() {
+  const sub = await self.registration.pushManager.getSubscription();
+  if (!sub) return null;
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint)));
+  const id = btoa(String.fromCharCode(...hash)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, 32);
+  const res = await fetch(`/api/alarm/nachricht?id=${id}`, { cache: 'no-store' });
+  return (await res.json()).message;
+}

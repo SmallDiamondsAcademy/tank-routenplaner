@@ -47,6 +47,22 @@ Für die Niederlande gibt es keine offene Preis-API pro Tankstelle. Deshalb verg
 
 Jeder Push auf `main` wird danach automatisch veröffentlicht.
 
+### Preis-Alarm aufs Handy (optional)
+
+Im Reiter „🔔 Preis-Alarm“ legt man Ort, Umkreis, Kraftstoff und wahlweise einen Wunschpreis und/oder eine Uhrzeit fest. Das Handy bekommt dann eine Push-Mitteilung mit der günstigsten geöffneten Tankstelle: einmal täglich zur gewählten Stunde und sofort, wenn der Preis unter den Wunschpreis fällt (erneut erst nach weiteren 2 Cent oder wenn er zwischendurch wieder drüber war). Nachts (22 bis 6 Uhr) kommt nichts. Ein Tipp auf die Mitteilung startet die Navigation in Google Maps.
+
+- Android/Chrome: direkt im Browser. iPhone: erst „Zum Home-Bildschirm“, dann aus der App heraus einschalten (ab iOS 16.4).
+- Technik: Web Push mit VAPID und aes128gcm, ohne Fremdbibliothek (`lib/webpush.js`). Logik in `lib/alarm.js`, API unter `functions/api/alarm/`.
+- Geprüft wird über `.github/workflows/preis-alarm.yml` alle 30 Minuten (etwa 6 bis 22 Uhr). Der Endpunkt `/api/alarm/pruefen` lässt höchstens einen Lauf pro 10 Minuten zu und fragt pro Lauf höchstens 3 Gebiete bei Tankerkönig ab (über den gemeinsamen Cache).
+
+Einrichtung (einmalig):
+1. Cloudflare-Dashboard → **Storage & Databases → KV → Create** (Name z. B. `tank-alarme`).
+2. Pages-Projekt → **Settings → Bindings → Add → KV namespace**: Variable name **`ALARME`**, den eben angelegten Namespace wählen, speichern, neu deployen.
+3. Fertig. Die VAPID-Schlüssel erzeugt die App beim ersten Aufruf selbst und legt sie im KV ab. Wer eigene möchte, setzt `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (und optional `VAPID_SUBJECT`) als Secrets.
+4. Läuft die App nicht unter `tank-routenplaner.pages.dev`, in GitHub unter Settings → Secrets and variables → Actions → Variables `APP_URL` setzen.
+
+Hinweis: GitHub pausiert zeitgesteuerte Workflows, wenn das Repository 60 Tage keine Commits hatte. Dann unter Actions → „Preis-Alarm prüfen“ wieder aktivieren.
+
 ### Lokal testen
 
 ```bash

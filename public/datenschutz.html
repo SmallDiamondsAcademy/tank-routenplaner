@@ -27,7 +27,8 @@
       <p>
         Der Tankplaner braucht kein Konto, setzt keine Cookies und nutzt kein Tracking und keine Werbung.
         Verarbeitet wird nur, was für die Suche nötig ist: die eingegebenen Orte, die daraus berechnete Route
-        und, wenn du auf 📍 tippst, dein ungefährer Standort.
+        und, wenn du auf 📍 tippst, dein ungefährer Standort. Nur wenn du den Preis-Alarm einschaltest, speichern
+        wir dafür Ort und Push-Adresse deines Geräts (siehe Abschnitt 8).
       </p>
 
       <h3>3. Hosting und Server-Protokolle</h3>
@@ -85,7 +86,27 @@
         § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für den von dir gewünschten Dienst).
       </p>
 
-      <h3>8. Deine Rechte</h3>
+      <h3>8. Preis-Alarm (Push-Mitteilungen)</h3>
+      <p>
+        Den Preis-Alarm schaltest du selbst ein. Dann speichern wir auf dem Server (Cloudflare KV, Rechtsgrundlage:
+        Art. 6 Abs. 1 lit. b DSGVO, Nutzung des von dir gewünschten Dienstes): den gewählten Ort mit Koordinaten
+        (auf etwa 10 m gerundet), Umkreis, Kraftstoff, Wunschpreis, Uhrzeit des Tagestipps, die letzte Mitteilung
+        sowie die Push-Adresse deines Browsers mit den zugehörigen Schlüsseln. Name, E-Mail oder Telefonnummer
+        brauchen wir nicht.
+      </p>
+      <p>
+        Die Mitteilungen laufen über den Push-Dienst deines Browsers bzw. Handys (bei Chrome und Android Google
+        Firebase Cloud Messaging, bei Safari und iPhone Apple Push Notification Service, bei Firefox Mozilla).
+        Diese Dienste sehen, dass eine Mitteilung an dein Gerät geht. Der Inhalt ist Ende-zu-Ende verschlüsselt
+        und nur auf deinem Gerät lesbar.
+      </p>
+      <p>
+        Löschen: Mit „Alarm ausschalten“ werden alle Alarm-Daten sofort gelöscht. Ziehst du die Erlaubnis für
+        Mitteilungen zurück oder deinstallierst die App, löschen wir den Alarm beim nächsten Zustellversuch.
+        Spätestens 180 Tage nach dem letzten Speichern wird er automatisch gelöscht.
+      </p>
+
+      <h3>9. Deine Rechte</h3>
       <p>
         Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit
         und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dazu an die oben genannte E-Mail-Adresse. Außerdem kannst du

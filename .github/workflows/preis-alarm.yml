@@ -1,0 +1,22 @@
+# Prüft regelmäßig die Spritpreise für alle Preis-Alarme und verschickt fällige Push-Mitteilungen.
+# Läuft alle 30 Minuten zwischen etwa 6 und 22 Uhr deutscher Zeit (GitHub rechnet in UTC).
+# Eine andere Adresse als tank-routenplaner.pages.dev unter Settings → Secrets and variables → Actions
+# → Variables als APP_URL eintragen.
+name: Preis-Alarm prüfen
+
+on:
+  schedule:
+    - cron: '7,37 4-20 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Alarme prüfen
+        env:
+          APP_URL: ${{ vars.APP_URL || 'https://tank-routenplaner.pages.dev' }}
+        run: curl -fsS --max-time 120 -X POST "$APP_URL/api/alarm/pruefen"
