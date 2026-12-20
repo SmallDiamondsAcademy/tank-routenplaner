@@ -70,7 +70,11 @@ function render({ start, end, route, prices, fuel }) {
   $('#summary').innerHTML = `
     <strong>${esc(start.label)}</strong> → <strong>${esc(end.label)}</strong><br>
     <span class="meta">${route.distanceKm.toLocaleString('de-DE')} km, etwa ${formatDuration(route.durationMin)}</span>
-    ${prices.dePricesUnavailable ? `<p>Live-Preise für Deutschland sind noch nicht freigeschaltet. Bis dahin findest du aktuelle Preise bei
+    ${prices.dePricesUnavailable ? `<p>${prices.deAverage
+        ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
+          <span class="meta">(Durchschnitt laut ${esc(prices.deAverage.source)}, Stand ${esc(prices.deAverage.date)}).</span>`
+        : `Für ${FUEL_NAMES[fuel]} liegt kein Durchschnittspreis für Deutschland vor.`}
+      Live-Preise einzelner Tankstellen sind noch nicht freigeschaltet. Bis dahin findest du sie bei
       <a href="https://www.clever-tanken.de" target="_blank" rel="noopener">clever-tanken.de</a> oder
       <a href="https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/kraftstoffpreise/" target="_blank" rel="noopener">ADAC Spritpreise</a>.</p>`
       : best ? `<p>Beste Wahl: <strong>${esc(best.brand || best.name)}</strong>, ${esc(best.place)} für <span class="good">${literPrice(best.price)}</span>.
@@ -82,9 +86,9 @@ function render({ start, end, route, prices, fuel }) {
   renderMap(route, prices.stations);
 }
 
-function renderNl({ nl, nlComparison, liters, dePricesUnavailable }, fuel) {
+function renderNl({ nl, nlComparison, liters, dePricesUnavailable, deAverage }, fuel) {
   const el = $('#nl');
-  if (dePricesUnavailable && nl?.price) {
+  if (dePricesUnavailable && !nlComparison && nl?.price) {
     el.innerHTML = `<strong>Niederlande:</strong> ${FUEL_NAMES[fuel]} kostet dort im Schnitt ${literPrice(nl.price)}
       <span class="meta">(${esc(nl.source)}, Stand ${esc(nl.date)}). Vergleiche das mit dem Preis bei dir vor Ort.</span>`;
     return;
@@ -98,7 +102,9 @@ function renderNl({ nl, nlComparison, liters, dePricesUnavailable }, fuel) {
     ? `<span class="good">In den Niederlanden sparst du etwa ${eur(savingsInNl)}</span> pro Füllung (${liters} l), ohne die Anfahrt.`
     : `<span class="bad">In Deutschland tanken ist günstiger</span>, um etwa ${eur(-savingsInNl)} pro Füllung (${liters} l).`;
   el.innerHTML = `<strong>Lohnt sich Tanken in den Niederlanden?</strong><br>${verdict}<br>
-    <span class="meta">Bester Preis auf deiner Strecke in DE: ${literPrice(bestDePrice)}, Durchschnitt NL: ${literPrice(nlPrice)}
+    <span class="meta">${dePricesUnavailable
+      ? `Durchschnitt DE: ${literPrice(bestDePrice)} (${esc(deAverage.source)}, Stand ${esc(deAverage.date)})`
+      : `Bester Preis auf deiner Strecke in DE: ${literPrice(bestDePrice)}`}, Durchschnitt NL: ${literPrice(nlPrice)}
     (${esc(nl.source)}, Stand ${esc(nl.date)}). Einzelne Automaten-Tankstellen in NL können günstiger sein als der Durchschnitt.</span>`;
 }
 
