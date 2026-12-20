@@ -1,0 +1,3 @@
+# Kopieren nach .dev.vars für lokale Tests mit "npm run dev". Diese Datei nie mit echten Schlüsseln committen.
+TANKERKOENIG_API_KEY=00000000-0000-0000-0000-000000000002
+ORS_API_KEY=dein-openrouteservice-schluessel

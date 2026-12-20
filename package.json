@@ -1,0 +1,16 @@
+{
+  "name": "tank-routenplaner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Günstig tanken entlang der Route, mit Vergleich zu den Niederlanden. Läuft auf Cloudflare Pages.",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
