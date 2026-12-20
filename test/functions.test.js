@@ -34,6 +34,8 @@ test('stations: rankt Tankerkönig-Ergebnisse und vergleicht mit NL', async () =
   assert.equal(body.nl.source, 'CBS');
   assert.equal(body.nl.price, 2.12);
   assert.equal(body.nlComparison.worthIt, false);
+  assert.ok(!Number.isNaN(Date.parse(body.fetchedAt)), 'Abrufzeit wird mitgeliefert');
+  assert.equal(res.headers.get('cache-control'), null, 'Live-Preise werden nicht zwischengespeichert');
 });
 
 test('stations: ohne Tankerkönig-Schlüssel gibt es DE- und NL-Durchschnitt, aber keine DE-Tankstellen', async () => {

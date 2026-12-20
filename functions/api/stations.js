@@ -44,12 +44,14 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const apiKey = requireEnv(env, 'TANKERKOENIG_API_KEY');
-    const points = samplePoints(coords, 15, 12);
-    // Nacheinander abfragen, um Tankerkönig nicht mit parallelen Anfragen zu belasten.
+    // Tankerkönig bittet darum, die kostenlose API sparsam zu nutzen. Daher höchstens 6 Abfragepunkte
+    // pro Suche, nacheinander und nur auf Knopfdruck. Die Preise kommen live von der MTS-K.
+    const points = samplePoints(coords, 20, 6);
+    const fetchedAt = new Date().toISOString();
     const found = [];
     for (const p of points) {
       try {
-        found.push(...(await stationsNear(p, { fuel, radiusKm: 5, apiKey })));
+        found.push(...(await stationsNear(p, { fuel, radiusKm: 8, apiKey })));
       } catch (err) {
         if (/apikey|api-key|key/i.test(err.message)) throw err;
         // Einzelne Fehlschläge (z. B. Punkt in den Niederlanden) überspringen.
@@ -64,11 +66,12 @@ export async function onRequestPost({ request, env }) {
         liters,
         consumption,
         referencePrice,
+        fetchedAt,
         stations: stations.slice(0, 15),
         nl: { ...nl, price: nlPrice },
         nlComparison: compareWithNl({ bestDePrice: stations[0]?.price, nlPrice, liters }),
       },
-      { maxAge: 300 },
+      { maxAge: 0 },
     );
   } catch (err) {
     return handleError(err);
