@@ -103,7 +103,8 @@ function render({ start, end, route, prices, fuel }) {
       <a href="https://www.clever-tanken.de" target="_blank" rel="noopener">clever-tanken.de</a> oder
       <a href="https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/kraftstoffpreise/" target="_blank" rel="noopener">ADAC Spritpreise</a>.</p>`
       : best ? `<p>Beste Wahl: <strong>${esc(best.brand || best.name)}</strong>, ${esc(best.place)} für <span class="good">${literPrice(best.price)}</span>.
-      Eine Füllung (${prices.liters} l) kostet dort inklusive Umweg ${eur(best.total)}.</p>`
+      Eine Füllung (${prices.liters} l) kostet dort inklusive Umweg ${eur(best.total)}.</p>
+      ${prices.fetchedAt ? `<p class="meta">Live-Preise (Tankerkönig, MTS-K), abgerufen um ${formatTime(prices.fetchedAt)} Uhr.</p>` : ''}`
       : '<p>Auf dieser Strecke wurden keine geöffneten Tankstellen in Deutschland gefunden.</p>'}`;
 
   renderNl(prices, fuel);
@@ -357,6 +358,10 @@ function updateSettingsSummary() {
   const { fuel, liters, consumption } = form.elements;
   $('#settings-summary').textContent =
     `${FUEL_NAMES[fuel.value]} · ${liters.value} l · ${Number(consumption.value).toLocaleString('de-DE')} l/100 km`;
+}
+
+function formatTime(iso) {
+  return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 }
 
 function formatDuration(min) {
