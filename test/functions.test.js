@@ -69,3 +69,22 @@ test('NL-Preis: CBS-Zeile wird gelesen, fehlerhafte nicht', () => {
   assert.equal(parseCbsRow({ Perioden: 'x' }), null);
   assert.ok(FALLBACK.diesel > 0);
 });
+
+test('ORS: Ortssuche und Route nutzen den neuen Host api.heigit.org', async () => {
+  const { geocode: geo, route } = await import('../lib/ors.js');
+  const seen = [];
+  const fake = async (url) => {
+    const u = new URL(url);
+    seen.push(u.hostname + u.pathname);
+    if (u.pathname.startsWith('/pelias/v1/search')) {
+      assert.equal(u.searchParams.get('api_key'), 'ors');
+      return Response.json({ features: [{ properties: { label: 'Bochum, NW, Deutschland', country_code: 'de' }, geometry: { coordinates: [7.2, 51.48] } }] });
+    }
+    return Response.json({ features: [{ geometry: { coordinates: [[7.2, 51.48], [6.9, 51.45]] }, properties: { summary: { distance: 20000, duration: 1200 } } }] });
+  };
+  const places = await geo('Bochum', 'ors', fake);
+  assert.deepEqual(places[0], { label: 'Bochum, NW, Deutschland', country: 'DE', coord: [7.2, 51.48] });
+  const r = await route([7.2, 51.48], [6.9, 51.45], 'ors', fake);
+  assert.equal(r.distanceKm, 20);
+  assert.deepEqual(seen, ['api.heigit.org/pelias/v1/search', 'api.heigit.org/openrouteservice/v2/directions/driving-car/geojson']);
+});
