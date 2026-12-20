@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { onRequestPost as stations } from '../functions/api/stations.js';
 import { onRequestGet as geocode } from '../functions/api/geocode.js';
 import { parseCbsRow, FALLBACK } from '../lib/nl-price.js';
+import { clearMemoryCache } from '../lib/cache.js';
 
 const realFetch = globalThis.fetch;
-afterEach(() => { globalThis.fetch = realFetch; });
+afterEach(() => { globalThis.fetch = realFetch; clearMemoryCache(); });
 
 const env = { TANKERKOENIG_API_KEY: 'tk', ORS_API_KEY: 'ors' };
 const post = (body) => new Request('https://x/api/stations', { method: 'POST', body: JSON.stringify(body) });

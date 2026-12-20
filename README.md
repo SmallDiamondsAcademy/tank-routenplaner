@@ -58,8 +58,11 @@ npm test                         # Tests ohne Internet
 
 ## Grenzen und Fairness
 
-- Tankerkönig bittet um sparsame Abfragen. Pro Route sind es höchstens 12 Abfragen, nacheinander, und Ergebnisse werden 5 Minuten gecacht. Bei vielen Nutzern lohnt sich später ein Cache in Cloudflare KV.
-- openrouteservice erlaubt im Gratis-Tarif etwa 2.000 Routen und 1.000 Ortssuchen pro Tag.
+- **Öffentlicher Betrieb:** Alle Nutzer teilen sich einen Zwischenspeicher (Cloudflare Cache API, `lib/cache.js`, ohne Einrichtung und kostenlos, pro Rechenzentrum).
+  - Tankerkönig: höchstens 6 Abfragepunkte pro Suche, auf ein Raster von ca. 2 km gelegt. Jede Antwort gilt 5 Minuten. Die App zeigt immer die Uhrzeit der ältesten verwendeten Preise. Fällt Tankerkönig aus oder greift das Limit, gibt es einen Hinweis statt eines Fehlers.
+  - openrouteservice (gratis ca. 2.000 Routen und 1.000 Ortssuchen pro Tag): gleiche Strecken 1 Tag, Ortssuche 1 Woche zwischengespeichert. Der eigene Standort (📍) wird nie zwischengespeichert. Ist das Kontingent aufgebraucht, sieht der Nutzer „ausgelastet, später versuchen“.
+  - Optional gegen Missbrauch: im Cloudflare-Dashboard unter Security → WAF eine Rate-Limiting-Regel für `/api/*` anlegen (im Gratis-Tarif ist eine Regel enthalten), z. B. 20 Anfragen pro 10 Sekunden und IP. Das geht nur mit eigener Domain, nicht auf `*.pages.dev`.
+- **Rechtliches:** `public/impressum.html` und `public/datenschutz.html`. Wer Datenquellen oder Dienste ändert, muss die Datenschutzerklärung anpassen. Leaflet liegt in `public/vendor/leaflet` (BSD-2-Clause), damit keine Nutzerdaten an ein CDN gehen.
 - Der Umweg wird über Luftlinie × 1,3 geschätzt, nicht exakt geroutet.
 - Die Einkaufstipps in `lib/einkauf-nl.js` sind Durchschnittswerte (Stand 12/2026) und sollten etwa halbjährlich aktualisiert werden.
 - Die NL-Preise pro Tankstelle sind Schätzungen. Die ACM hat am 05.11.2026 empfohlen, Preisdaten in NL verpflichtend und offen bereitzustellen. Sobald es das gibt, sollte `lib/nl-stations.js` darauf umgestellt werden.
