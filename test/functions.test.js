@@ -36,10 +36,21 @@ test('stations: rankt Tankerkönig-Ergebnisse und vergleicht mit NL', async () =
   assert.equal(body.nlComparison.worthIt, false);
 });
 
-test('stations: fehlender Schlüssel gibt verständliche Meldung', async () => {
-  const res = await stations({ request: post({ coords: [[7, 51], [7.1, 51]] }), env: {} });
-  assert.equal(res.status, 500);
-  assert.match((await res.json()).error, /TANKERKOENIG_API_KEY/);
+test('stations: ohne Tankerkönig-Schlüssel gibt es NL-Preise, aber keine DE-Tankstellen', async () => {
+  globalThis.fetch = async (url) => {
+    const u = new URL(url);
+    if (u.hostname === 'opendata.cbs.nl') {
+      return Response.json({ value: [{ Perioden: '2026MM12DD19', BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
+    }
+    throw new Error('unerwartet ' + url);
+  };
+  const res = await stations({ request: post({ coords: [[7, 51], [7.1, 51]], fuel: 'diesel' }), env: {} });
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.dePricesUnavailable, true);
+  assert.deepEqual(body.stations, []);
+  assert.equal(body.nl.price, 2.12);
+  assert.equal(body.nlComparison, null);
 });
 
 test('stations: ungültige Route wird abgelehnt', async () => {

@@ -70,7 +70,10 @@ function render({ start, end, route, prices, fuel }) {
   $('#summary').innerHTML = `
     <strong>${esc(start.label)}</strong> → <strong>${esc(end.label)}</strong><br>
     <span class="meta">${route.distanceKm.toLocaleString('de-DE')} km, etwa ${formatDuration(route.durationMin)}</span>
-    ${best ? `<p>Beste Wahl: <strong>${esc(best.brand || best.name)}</strong>, ${esc(best.place)} für <span class="good">${literPrice(best.price)}</span>.
+    ${prices.dePricesUnavailable ? `<p>Live-Preise für Deutschland sind noch nicht freigeschaltet. Bis dahin findest du aktuelle Preise bei
+      <a href="https://www.clever-tanken.de" target="_blank" rel="noopener">clever-tanken.de</a> oder
+      <a href="https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/kraftstoffpreise/" target="_blank" rel="noopener">ADAC Spritpreise</a>.</p>`
+      : best ? `<p>Beste Wahl: <strong>${esc(best.brand || best.name)}</strong>, ${esc(best.place)} für <span class="good">${literPrice(best.price)}</span>.
       Eine Füllung (${prices.liters} l) kostet dort inklusive Umweg ${eur(best.total)}.</p>`
       : '<p>Auf dieser Strecke wurden keine geöffneten Tankstellen in Deutschland gefunden.</p>'}`;
 
@@ -79,8 +82,13 @@ function render({ start, end, route, prices, fuel }) {
   renderMap(route, prices.stations);
 }
 
-function renderNl({ nl, nlComparison, liters }, fuel) {
+function renderNl({ nl, nlComparison, liters, dePricesUnavailable }, fuel) {
   const el = $('#nl');
+  if (dePricesUnavailable && nl?.price) {
+    el.innerHTML = `<strong>Niederlande:</strong> ${FUEL_NAMES[fuel]} kostet dort im Schnitt ${literPrice(nl.price)}
+      <span class="meta">(${esc(nl.source)}, Stand ${esc(nl.date)}). Vergleiche das mit dem Preis bei dir vor Ort.</span>`;
+    return;
+  }
   if (!nlComparison) {
     el.innerHTML = `<strong>Niederlande:</strong> Für ${FUEL_NAMES[fuel]} liegt gerade kein Vergleichspreis vor.`;
     return;
