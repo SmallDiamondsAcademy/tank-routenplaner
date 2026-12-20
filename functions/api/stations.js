@@ -19,6 +19,25 @@ export async function onRequestPost({ request, env }) {
   const liters = clampNumber(body.liters, 5, 150, 50);
   const consumption = clampNumber(body.consumption, 2, 30, 6.5);
 
+  // Ohne Tankerkönig-Schlüssel (Freischaltung dauert einige Tage) liefert die App trotzdem
+  // Route, NL-Durchschnittspreise und Einkaufstipps, nur ohne Live-Preise für Deutschland.
+  if (!env?.TANKERKOENIG_API_KEY) {
+    const nl = await nlAveragePrices();
+    return json(
+      {
+        fuel,
+        liters,
+        consumption,
+        dePricesUnavailable: true,
+        referencePrice: null,
+        stations: [],
+        nl: { ...nl, price: nl[fuel] ?? null },
+        nlComparison: null,
+      },
+      { maxAge: 300 },
+    );
+  }
+
   try {
     const apiKey = requireEnv(env, 'TANKERKOENIG_API_KEY');
     const points = samplePoints(coords, 15, 12);
