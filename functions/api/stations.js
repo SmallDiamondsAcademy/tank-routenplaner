@@ -2,6 +2,7 @@ import { samplePoints } from '../../lib/geo.js';
 import { rankStations, compareWithNl, dedupeById } from '../../lib/cost.js';
 import { stationsNear, FUELS } from '../../lib/tankerkoenig.js';
 import { nlAveragePrices } from '../../lib/nl-price.js';
+import { deAveragePrice } from '../../lib/de-price.js';
 import { json, error, requireEnv, handleError } from '../../lib/http.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 
@@ -23,16 +24,19 @@ export async function onRequestPost({ request, env }) {
   // Route, NL-Durchschnittspreise und Einkaufstipps, nur ohne Live-Preise für Deutschland.
   if (!env?.TANKERKOENIG_API_KEY) {
     const nl = await nlAveragePrices();
+    const nlPrice = nl[fuel] ?? null;
+    const de = deAveragePrice(fuel);
     return json(
       {
         fuel,
         liters,
         consumption,
         dePricesUnavailable: true,
-        referencePrice: null,
+        deAverage: de,
+        referencePrice: de?.price ?? null,
         stations: [],
-        nl: { ...nl, price: nl[fuel] ?? null },
-        nlComparison: null,
+        nl: { ...nl, price: nlPrice },
+        nlComparison: compareWithNl({ bestDePrice: de?.price, nlPrice, liters }),
       },
       { maxAge: 300 },
     );

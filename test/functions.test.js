@@ -36,7 +36,7 @@ test('stations: rankt Tankerkönig-Ergebnisse und vergleicht mit NL', async () =
   assert.equal(body.nlComparison.worthIt, false);
 });
 
-test('stations: ohne Tankerkönig-Schlüssel gibt es NL-Preise, aber keine DE-Tankstellen', async () => {
+test('stations: ohne Tankerkönig-Schlüssel gibt es DE- und NL-Durchschnitt, aber keine DE-Tankstellen', async () => {
   globalThis.fetch = async (url) => {
     const u = new URL(url);
     if (u.hostname === 'opendata.cbs.nl') {
@@ -50,7 +50,16 @@ test('stations: ohne Tankerkönig-Schlüssel gibt es NL-Preise, aber keine DE-Ta
   assert.equal(body.dePricesUnavailable, true);
   assert.deepEqual(body.stations, []);
   assert.equal(body.nl.price, 2.12);
-  assert.equal(body.nlComparison, null);
+  assert.equal(body.deAverage.source, 'EU Weekly Oil Bulletin');
+  assert.equal(body.referencePrice, body.deAverage.price);
+  assert.equal(body.nlComparison.bestDePrice, body.deAverage.price);
+  assert.equal(body.nlComparison.nlPrice, 2.12);
+});
+
+test('DE-Durchschnitt: E10 hat keinen Bulletin-Wert, Diesel schon', async () => {
+  const { deAveragePrice } = await import('../lib/de-price.js');
+  assert.ok(deAveragePrice('diesel').price > 0);
+  assert.equal(deAveragePrice('e10'), null);
 });
 
 test('stations: ungültige Route wird abgelehnt', async () => {
