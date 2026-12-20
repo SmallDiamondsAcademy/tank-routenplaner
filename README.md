@@ -13,7 +13,9 @@ Läuft komplett auf **Cloudflare Pages**: Die Seite liegt in `public/`, die API-
 3. Alle 15 km entlang der Route geöffnete Tankstellen im Umkreis von 5 km abfragen (Tankerkönig, nur Deutschland)
 4. Pro Tankstelle die Kosten einer Füllung **inklusive Umweg** berechnen und sortieren
 5. Mit dem aktuellen Durchschnittspreis in den Niederlanden vergleichen (CBS, täglich)
-6. Einkaufen in den Niederlanden (eigener Reiter, immer erreichbar): was dort günstiger oder teurer ist, mit Beispielpreisen und abhakbarer Einkaufsliste (`lib/einkauf-nl.js`). Liegt das Ziel in NL, zeigt die App günstige Supermärkte im Umkreis von 5 km (OpenStreetMap über Overpass, ohne Schlüssel). Liegt es in DE, schlägt sie den nächsten Einkaufsort hinter der Grenze vor.
+6. **Restreichweite und Tankplan:** Wer die Restreichweite laut Bordcomputer einträgt, sieht nur Tankstellen, die mit mindestens 30 km (bzw. 10 %) Reserve erreichbar sind. Liegt eine deutlich günstigere Tankstelle außer Reichweite weiter vorne (z. B. hinter der Grenze), schlägt der Tankplan vor, vorher nur ein paar Liter zu tanken und dort voll (`lib/tankplan.js`). Dazu kommt ein klares Urteil „Niederlande oder Deutschland“ inklusive Umweg.
+7. Tankstellen in den Niederlanden entlang der Route aus OpenStreetMap (Overpass). Für NL gibt es keine offenen Einzelpreise, daher sind sie **geschätzt**: CBS-Tagesdurchschnitt, unbemannte Discounter (Tango, Tinq, Firezone …) und Autobahn-Raststätten mit den Abständen aus CBS 81567NED (`lib/nl-stations.js`, monatlich nachpflegen).
+8. Einkaufen in den Niederlanden (eigener Reiter, immer erreichbar): was dort günstiger oder teurer ist, mit Beispielpreisen und abhakbarer Einkaufsliste (`lib/einkauf-nl.js`). Liegt das Ziel in NL, zeigt die App günstige Supermärkte im Umkreis von 5 km (OpenStreetMap über Overpass, ohne Schlüssel). Liegt es in DE, schlägt sie den nächsten Einkaufsort hinter der Grenze vor.
 
 ### Am Handy
 
@@ -60,6 +62,7 @@ npm test                         # Tests ohne Internet
 - openrouteservice erlaubt im Gratis-Tarif etwa 2.000 Routen und 1.000 Ortssuchen pro Tag.
 - Der Umweg wird über Luftlinie × 1,3 geschätzt, nicht exakt geroutet.
 - Die Einkaufstipps in `lib/einkauf-nl.js` sind Durchschnittswerte (Stand 12/2026) und sollten etwa halbjährlich aktualisiert werden.
+- Die NL-Preise pro Tankstelle sind Schätzungen. Die ACM hat am 05.11.2026 empfohlen, Preisdaten in NL verpflichtend und offen bereitzustellen. Sobald es das gibt, sollte `lib/nl-stations.js` darauf umgestellt werden.
 - Die Ladensuche nutzt die öffentliche Overpass-API. Antworten werden pro Ort einen Tag lang gecacht.
 - Nach Änderungen an Dateien in `public/` die Cache-Version in `public/sw.js` hochzählen, damit installierte Apps sie sicher laden.
 

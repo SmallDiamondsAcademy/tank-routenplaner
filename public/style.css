@@ -111,3 +111,11 @@ footer a { color: inherit; }
   .top h1 { font-size: 1.4rem; }
   main, footer { padding: 0 1rem; }
 }
+
+/* Restreichweite und Tankplan */
+label.range { display: block; margin: .6rem 0; }
+label.range input { width: 100%; }
+.plan h2 { margin-top: 0; }
+.plan .steps { padding-left: 1.3rem; }
+.plan .steps li { margin: .35rem 0; }
+#stations li.unreachable { opacity: .55; }
