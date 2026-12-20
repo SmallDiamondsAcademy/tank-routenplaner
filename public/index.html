@@ -2,57 +2,102 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tank- und Routenplaner</title>
-  <meta name="description" content="Günstig tanken entlang deiner Route, mit Vergleich zu den Niederlanden.">
+  <meta name="description" content="Günstig tanken entlang deiner Route, mit Vergleich zu den Niederlanden und Einkaufstipps.">
+  <meta name="theme-color" content="#0b6e4f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Tankplaner">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header>
-    <h1>Tank- und Routenplaner</h1>
-    <p>Finde die günstigste Tankstelle auf deiner Strecke, inklusive Umweg-Kosten und Vergleich mit den Niederlanden.</p>
+  <header class="top">
+    <div class="brand">
+      <img src="/icons/icon.svg" alt="" width="32" height="32">
+      <h1>Tankplaner</h1>
+    </div>
+    <button id="install" class="ghost small" type="button" hidden>App installieren</button>
   </header>
 
+  <nav class="tabs" aria-label="Bereiche">
+    <button type="button" class="tab" data-tab="route" aria-selected="true">⛽ Route &amp; Tanken</button>
+    <button type="button" class="tab" data-tab="einkauf" aria-selected="false">🛒 Einkaufen in NL</button>
+  </nav>
+
   <main>
-    <form id="plan">
-      <label>Start <input name="start" required placeholder="z. B. Bochum" autocomplete="off"></label>
-      <label>Ziel <input name="end" required placeholder="z. B. Venlo" autocomplete="off"></label>
-      <div class="row">
-        <label>Kraftstoff
-          <select name="fuel">
-            <option value="diesel">Diesel</option>
-            <option value="e10">Super E10</option>
-            <option value="e5">Super E5</option>
-          </select>
-        </label>
-        <label>Tankmenge (l) <input name="liters" type="number" min="5" max="150" step="1" value="50"></label>
-        <label>Verbrauch (l/100 km) <input name="consumption" type="number" min="2" max="30" step="0.1" value="6.5"></label>
+    <section id="tab-route" class="panel">
+      <form id="plan" class="card">
+        <div class="place">
+          <label>Start <input name="start" required placeholder="z. B. Bochum" autocomplete="off" enterkeyhint="next"></label>
+          <button type="button" id="locate" class="icon" title="Mein Standort als Start" aria-label="Mein Standort als Start">📍</button>
+        </div>
+        <div class="place">
+          <label>Ziel <input name="end" required placeholder="z. B. Venlo" autocomplete="off" enterkeyhint="go"></label>
+          <button type="button" id="swap" class="icon" title="Start und Ziel tauschen" aria-label="Start und Ziel tauschen">⇅</button>
+        </div>
+        <details class="settings">
+          <summary>Fahrzeug: <span id="settings-summary">Diesel · 50 l · 6,5 l/100 km</span></summary>
+          <div class="row">
+            <label>Kraftstoff
+              <select name="fuel">
+                <option value="diesel">Diesel</option>
+                <option value="e10">Super E10</option>
+                <option value="e5">Super E5</option>
+              </select>
+            </label>
+            <label>Tankmenge (l) <input name="liters" type="number" inputmode="numeric" min="5" max="150" step="1" value="50"></label>
+            <label>Verbrauch (l/100 km) <input name="consumption" type="number" inputmode="decimal" min="2" max="30" step="0.1" value="6.5"></label>
+          </div>
+        </details>
+        <button type="submit" class="primary">Route planen</button>
+      </form>
+
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <section id="result" hidden>
+        <div id="summary" class="card"></div>
+        <div id="nl" class="card"></div>
+        <div id="einkauf-teaser" class="card" hidden></div>
+        <div id="map"></div>
+        <h2>Günstigste Tankstellen auf der Strecke</h2>
+        <ol id="stations"></ol>
+      </section>
+    </section>
+
+    <section id="tab-einkauf" class="panel" hidden>
+      <div class="card">
+        <h2>Läden in den Niederlanden</h2>
+        <form id="laden-form" class="place">
+          <label>Ort in NL <input name="ort" placeholder="z. B. Venlo" autocomplete="off" enterkeyhint="search"></label>
+          <button type="submit" class="primary compact">Suchen</button>
+        </form>
+        <p id="laden-status" class="meta" role="status" aria-live="polite"></p>
+        <ul id="laeden" class="laeden"></ul>
       </div>
-      <button type="submit">Route planen</button>
-    </form>
-
-    <p id="status" role="status" aria-live="polite"></p>
-
-    <section id="result" hidden>
-      <div id="summary" class="card"></div>
-      <div id="map"></div>
-      <div id="nl" class="card"></div>
-      <h2>Günstigste Tankstellen auf der Strecke</h2>
-      <ol id="stations"></ol>
-      <div id="einkauf" class="card" hidden></div>
+      <div id="einkauf" class="card"><p class="meta">Lade Einkaufstipps …</p></div>
     </section>
   </main>
 
   <footer>
-    Preise in Deutschland: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>
-    (Daten der MTS-K, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>).
-    Durchschnittspreise Deutschland: EU Weekly Oil Bulletin, Europäische Kommission, über
-    <a href="https://www.fuel-prices.eu/weekly/" target="_blank" rel="noopener">fuel-prices.eu</a> (CC BY 4.0).
-    Durchschnittspreise Niederlande: <a href="https://opendata.cbs.nl" target="_blank" rel="noopener">CBS</a>.
-    Routen: <a href="https://openrouteservice.org" target="_blank" rel="noopener">openrouteservice</a>,
-    Karte: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.
-    Alle Angaben ohne Gewähr.
+    <details>
+      <summary>Datenquellen und Hinweise</summary>
+      <p>
+        Preise in Deutschland: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>
+        (Daten der MTS-K, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>).
+        Durchschnittspreise Deutschland: EU Weekly Oil Bulletin, Europäische Kommission, über
+        <a href="https://www.fuel-prices.eu/weekly/" target="_blank" rel="noopener">fuel-prices.eu</a> (CC BY 4.0).
+        Durchschnittspreise Niederlande: <a href="https://opendata.cbs.nl" target="_blank" rel="noopener">CBS</a>.
+        Routen: <a href="https://openrouteservice.org" target="_blank" rel="noopener">openrouteservice</a>.
+        Karte und Läden: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL).
+        Alle Angaben ohne Gewähr.
+      </p>
+    </details>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
