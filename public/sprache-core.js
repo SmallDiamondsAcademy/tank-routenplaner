@@ -213,7 +213,7 @@ export function bestaetigung(b) {
 /** Was tun, wenn die Spracherkennung einen Fehler meldet? Text mit Ausweg je Gerät. */
 export function sprachFehlerText(fehler, art = 'andere', alsApp = false) {
   if (fehler === 'not-allowed' || fehler === 'service-not-allowed') {
-    if (art === 'ios' && alsApp) return 'Als App vom Home-Bildschirm lässt das iPhone die Spracheingabe hier leider nicht zu. Tippe ins Feld und nutze das Mikrofon unten auf der Tastatur, oder öffne den Tankplaner in Safari.';
+    if (art === 'ios' && alsApp) return 'Als App vom Home-Bildschirm lässt das iPhone die Spracheingabe hier leider nicht zu. Tippe ins Feld und nutze das Mikrofon unten auf der Tastatur, oder öffne die Goldroute in Safari.';
     if (art === 'ios') return 'Das iPhone erlaubt das Mikrofon gerade nicht. Einstellungen › Apps › Safari › Mikrofon auf „Fragen“ oder „Erlauben“, und unter Einstellungen › Siri „Diktieren“ einschalten. Alternativ: ins Feld tippen und das Mikrofon der Tastatur nutzen.';
     if (art === 'android') return 'Das Mikrofon ist gesperrt. Tippe links neben der Adresse auf das Schloss › Berechtigungen › Mikrofon erlauben.';
     return 'Das Mikrofon ist gesperrt. Erlaube es in den Website-Einstellungen deines Browsers (Schloss neben der Adresse).';

@@ -592,7 +592,7 @@ async function shareTrip() {
   const { url, text } = tripShareData();
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Meine Fahrt im Tankplaner', text, url });
+      await navigator.share({ title: 'Meine Fahrt in der Goldroute', text, url });
       return;
     } catch (err) {
       if (err.name === 'AbortError') return;

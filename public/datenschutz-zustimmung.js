@@ -90,7 +90,7 @@ const ART = {
       <g transform="translate(250 60)"><path class="wk-linie" d="M0 0 L-26 52 M0 0 L26 52"/><path class="wk-schale gold" d="M-32 52 h64 a32 14 0 0 1 -64 0z"/><text class="wk-land" x="0" y="80">NL</text><text class="wk-preis gold" x="0" y="44">1,52</text></g>
     </g>
   </svg>`,
-  // Hofläden: Hof im Morgenlicht, die Goldroute verbindet drei Läden
+  // Hofläden: Hof im Morgenlicht, die Hoftour verbindet drei Läden
   hof: `<svg class="wk-art" viewBox="0 0 320 220" aria-hidden="true">
     <circle class="wk-sonne" cx="236" cy="70" r="26"/>
     ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i / 8) * Math.PI * 2; return `<path class="wk-strahl" d="M${236 + 34 * Math.cos(a)} ${70 + 34 * Math.sin(a)} L${236 + 44 * Math.cos(a)} ${70 + 44 * Math.sin(a)}"/>`; }).join('')}
@@ -104,7 +104,7 @@ const ART = {
 
 const SCHRITTE = [
   {
-    art: 'start', eyebrow: 'Willkommen beim Tankplaner',
+    art: 'start', eyebrow: 'Willkommen bei der Goldroute',
     titel: 'Jeder Liter zählt.<br><em>Jeder Euro auch.</em>',
     text: 'Dein ruhiger Beifahrer für jede Fahrt: Er findet die günstigste Zapfsäule auf deiner Strecke und zeigt dir, wo dein Einkaufsgeld am meisten wert ist.',
     knopf: 'Zeig mir, wie',
@@ -123,7 +123,7 @@ const SCHRITTE = [
     knopf: 'Weiter',
   },
   {
-    art: 'hof', eyebrow: 'Beutezug & Goldroute',
+    art: 'hof', eyebrow: 'Beutezug & Hoftour',
     titel: 'Dein Geld landet <em>direkt beim Erzeuger.</em>',
     text: 'Hofläden und Hofautomaten an deiner Strecke, Einkaufszettel zum Abhaken und die kürzeste Tour durch alle Läden. Frisch, fair und in der Region.',
     knopf: 'Fast geschafft',
@@ -142,11 +142,11 @@ function init() {
   box.className = 'wk';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
-  box.setAttribute('aria-label', 'Willkommen beim Tankplaner');
+  box.setAttribute('aria-label', 'Willkommen bei der Goldroute');
   box.innerHTML = `
     <div class="wk-licht" aria-hidden="true"></div>
     <div class="wk-kopf">
-      <div class="wk-marke"><img src="/icons/icon.svg" alt="" width="30" height="30"><span>Tankplaner</span></div>
+      <div class="wk-marke"><img src="/icons/icon.svg" alt="" width="30" height="30"><span>Goldroute</span></div>
       <div class="wk-fortschritt" aria-hidden="true">${Array.from({ length: anzahl }, () => '<i></i>').join('')}</div>
       <button type="button" class="wk-skip" data-wk="ende">Überspringen</button>
     </div>

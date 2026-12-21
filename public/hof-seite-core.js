@@ -45,7 +45,7 @@ export function einbauCode(origin, hof) {
 <script>addEventListener("message",function(e){if(e.origin!=="${origin}"||!e.data||!e.data.tankplanerHoehe)return;document.querySelectorAll("iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.tankplanerHoehe+"px"})})</script>`;
 }
 
-// Link, der im Tankplaner eine Route zum Hof vorbereitet (Start trägt der Nutzer selbst ein oder nimmt seinen Standort).
+// Link, der in der Goldroute eine Route zum Hof vorbereitet (Start trägt der Nutzer selbst ein oder nimmt seinen Standort).
 export function routeLink(hof) {
   const p = new URLSearchParams();
   p.set('nach', [hof.name, hof.ort].filter(Boolean).join(', '));

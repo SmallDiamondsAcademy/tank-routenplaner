@@ -116,7 +116,7 @@ function zeigen() {
         <h3>${esc(w.titel)}</h3>
         ${w.name ? `<p class="meta wunsch-von">von ${esc(w.name)}</p>` : ''}
         ${w.text ? `<p>${esc(w.text).replace(/\n/g, '<br>')}</p>` : ''}
-        ${w.antwort ? `<p class="antwort"><span>Antwort vom Tankplaner</span>${esc(w.antwort).replace(/\n/g, '<br>')}</p>` : ''}
+        ${w.antwort ? `<p class="antwort"><span>Antwort von der Goldroute</span>${esc(w.antwort).replace(/\n/g, '<br>')}</p>` : ''}
       </div>
     </li>`).join('');
 }

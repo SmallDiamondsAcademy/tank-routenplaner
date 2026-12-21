@@ -6,7 +6,7 @@ import { json, error, handleError } from '../../lib/http.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 
 // GET /api/hof-umkreis?lat=51.48&lon=7.22&km=20&fuel=diesel
-// → { hoflaeden, sprit } Hofläden und Hofautomaten im Umkreis (höchstens 30 km) für die Goldroute,
+// → { hoflaeden, sprit } Hofläden und Hofautomaten im Umkreis (höchstens 30 km) für die Hoftour,
 //   dazu der DE-Durchschnittspreis des Kraftstoffs für die Fahrtkosten. Keine Handelsketten.
 export async function onRequestGet({ request, env }) {
   const params = new URL(request.url).searchParams;

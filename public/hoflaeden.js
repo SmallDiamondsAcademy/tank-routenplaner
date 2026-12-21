@@ -108,7 +108,7 @@ function render() {
   addMarkers(sortiert, plan, tipps, mitSpecials);
 }
 
-// Saison-Specials eines Hofs als goldener Kasten (Hofkarte, Goldroute, Live-Popup).
+// Saison-Specials eines Hofs als goldener Kasten (Hofkarte, Hoftour, Live-Popup).
 export function specialBoxHtml(h, now = new Date()) {
   const liste = aktuelleSpecials(h, now);
   if (!liste.length) return '';

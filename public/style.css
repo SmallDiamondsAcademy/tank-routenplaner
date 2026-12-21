@@ -1,4 +1,4 @@
-/* Tankplaner: edel und ruhig. Elfenbein und Tinte, Smaragd als Grundton, Champagner-Gold für das Beste. */
+/* Goldroute: edel und ruhig. Elfenbein und Tinte, Smaragd als Grundton, Champagner-Gold für das Beste. */
 @font-face {
   font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap;
   src: url("/fonts/fraunces-latin.woff2") format("woff2");
@@ -686,7 +686,7 @@ body.live-on .tabs { display: none; }
 .hof-head strong { margin-right: .2rem; }
 .hof-check span { line-height: 1.2; }
 
-/* ---------- Goldroute (Einkaufstour) ---------- */
+/* ---------- Hoftour (Einkaufstour) ---------- */
 .tour-form { display: grid; gap: .8rem; margin-top: 1rem; }
 .tour-form [data-tour-gps] { justify-self: start; }
 .tour-form .check { font-size: .95rem; }
@@ -1179,6 +1179,7 @@ a.ghost.button, a.primary.button { display: inline-flex; align-items: center; ju
 .sprache-hinweis p { margin: 0 0 .7rem; }
 .sprache-text { font-size: .95rem; color: var(--text); }
 .sprache-text.error { color: var(--bad); }
+.sprache-beispiele[hidden] { display: none; }
 .sprache-beispiele { padding-left: 1.1rem; color: var(--muted); font-size: .92rem; display: grid; gap: .2rem; }
 @media (prefers-reduced-motion: reduce) { .sprache-knopf.hoert { animation: none; } }
 
