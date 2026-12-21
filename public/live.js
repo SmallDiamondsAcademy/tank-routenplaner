@@ -752,9 +752,9 @@ function drawRoute() {
   routeLayer.clearLayers();
   const latlngs = s.track.coords.map(([lon, lat]) => [lat, lon]);
   L.polyline(latlngs, { color: '#ffffff', weight: 11, opacity: 0.9 }).addTo(routeLayer);
-  L.polyline(latlngs, { color: '#0e9f6e', weight: 7 }).addTo(routeLayer);
+  L.polyline(latlngs, { color: '#1d5a49', weight: 7 }).addTo(routeLayer);
   drivenLine = L.polyline([], { color: '#94a3b8', weight: 7 }).addTo(routeLayer);
-  L.circleMarker(latlngs[latlngs.length - 1], { radius: 8, color: '#fff', weight: 3, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(routeLayer);
+  L.circleMarker(latlngs[latlngs.length - 1], { radius: 8, color: '#fff', weight: 3, fillColor: '#c9a45c', fillOpacity: 1 }).addTo(routeLayer);
 }
 function setupMap() {
   if (!window.L) return;
