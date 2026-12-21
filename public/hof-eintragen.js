@@ -4,6 +4,7 @@
 // Dieses Gerät merkt sich den Link zusätzlich, damit der Hof ohne Suchen zurückkommt.
 import { PRODUKTE } from './hof-produkte.js';
 import { sortimentAusCsv, vorlageCsv, KATEGORIE_HILFE } from './hof-tabelle.js';
+import { SPECIALS_MAX, TITEL_MAX, TEXT_MAX, EINHEIT_MAX, heute } from './hof-specials.js';
 
 const KEY = 'tankplaner-hof-schluessel';
 const $ = (sel) => document.querySelector(sel);
@@ -137,6 +138,78 @@ async function dateiLesen(file) {
   tabelleZeigen(fehler);
 }
 
+// ---------- Saison-Specials ----------
+
+// Schnellvorschläge: Titel und typischer Zeitraum (Monat-Tag), das Jahr setzt die Seite selbst.
+const VORSCHLAEGE = [
+  { icon: '🦢', titel: 'Weihnachtsgänse', von: '11-01', bis: '12-24', einheit: 'kg', text: 'Aus eigener Weidehaltung, bitte vorbestellen.' },
+  { icon: '🎄', titel: 'Weihnachtsbäume', von: '12-01', bis: '12-24', einheit: 'Stück', text: '' },
+  { icon: '🐣', titel: 'Osterlamm und Ostereier', von: '03-20', bis: '04-20', einheit: '', text: '' },
+  { icon: '🌱', titel: 'Spargel', von: '04-10', bis: '06-24', einheit: 'kg', text: 'Frisch gestochen.' },
+  { icon: '🍓', titel: 'Erdbeeren', von: '05-15', bis: '07-15', einheit: 'Schale', text: 'Auch zum Selberpflücken.' },
+  { icon: '🎃', titel: 'Kürbisse', von: '09-01', bis: '10-31', einheit: 'Stück', text: '' },
+];
+
+let specials = [];
+
+// Nächstes Vorkommen des Zeitraums: läuft er dieses Jahr noch, dieses Jahr, sonst nächstes.
+function zeitraum(v) {
+  const h = heute();
+  const jahr = Number(h.slice(0, 4));
+  const j = `${jahr}-${v.bis}` >= h ? jahr : jahr + 1;
+  const bis = `${j}-${v.bis}`;
+  let von = `${v.von > v.bis ? j - 1 : j}-${v.von}`;
+  if (von < h) von = h;
+  return { von, bis };
+}
+
+function specialsZeigen() {
+  $('#hof-special-vorschlaege').innerHTML = VORSCHLAEGE.map((v, i) => `<button type="button" class="chip" data-vorschlag="${i}">${v.icon} ${esc(v.titel)}</button>`).join('');
+  $('#hof-special-liste').innerHTML = specials.map((sp, i) => `<div class="hof-special" data-i="${i}">
+      <div class="row">
+        <label class="wide">Titel <input data-feld="titel" maxlength="${TITEL_MAX}" value="${esc(sp.titel)}" placeholder="z. B. Weihnachtsgänse"></label>
+      </div>
+      <label>Kurze Beschreibung (optional) <input data-feld="text" maxlength="${TEXT_MAX}" value="${esc(sp.text)}" placeholder="z. B. Aus Weidehaltung, bitte bis 15.12. vorbestellen"></label>
+      <div class="row">
+        <label>Preis (optional) <input data-feld="preis" inputmode="decimal" maxlength="10" value="${typeof sp.preis === 'number' ? String(sp.preis).replace('.', ',') : esc(sp.preis ?? '')}" placeholder="14,90"></label>
+        <label>pro (optional) <input data-feld="einheit" maxlength="${EINHEIT_MAX}" value="${esc(sp.einheit)}" placeholder="kg, Stück, Schale"></label>
+        <label>Von <input type="date" data-feld="von" value="${esc(sp.von)}"></label>
+        <label>Bis <input type="date" data-feld="bis" value="${esc(sp.bis)}"></label>
+      </div>
+      <button type="button" class="ghost compact danger-text" data-special-weg="${i}">Special entfernen</button>
+    </div>`).join('');
+  $('#hof-special-neu').hidden = specials.length >= SPECIALS_MAX;
+  $('#hof-special-vorschlaege').hidden = specials.length >= SPECIALS_MAX;
+}
+
+function specialNeu(v = null) {
+  if (specials.length >= SPECIALS_MAX) return;
+  const z = v ? zeitraum(v) : { von: heute(), bis: '' };
+  specials.push({ titel: v?.titel || '', text: v?.text || '', preis: '', einheit: v?.einheit || '', ...z });
+  specialsZeigen();
+  const felder = $('#hof-special-liste').lastElementChild?.querySelector(v ? '[data-feld="preis"]' : '[data-feld="titel"]');
+  felder?.focus();
+}
+
+function specialsBinden() {
+  $('#hof-special-neu').addEventListener('click', () => specialNeu());
+  $('#hof-special-vorschlaege').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-vorschlag]');
+    if (b) specialNeu(VORSCHLAEGE[Number(b.dataset.vorschlag)]);
+  });
+  $('#hof-special-liste').addEventListener('input', (e) => {
+    const feld = e.target.dataset.feld;
+    const i = Number(e.target.closest('[data-i]')?.dataset.i);
+    if (feld && specials[i]) specials[i][feld] = e.target.value;
+  });
+  $('#hof-special-liste').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-special-weg]');
+    if (!b) return;
+    specials.splice(Number(b.dataset.specialWeg), 1);
+    specialsZeigen();
+  });
+}
+
 // ---------- Formular ----------
 
 function formularDaten() {
@@ -146,7 +219,7 @@ function formularDaten() {
     strasse: f.strasse.value, plz: f.plz.value, ort: f.ort.value,
     lat: lage?.[0], lng: lage?.[1],
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
-    mehr: f.mehr.value, sortiment,
+    mehr: f.mehr.value, sortiment, specials,
     oeffnungszeiten: f.oeffnungszeiten.value, website: f.website.value, telefon: f.telefon.value,
     beschreibung: f.beschreibung.value, email: f.email.value, zustimmung: f.zustimmung.checked, fax: f.fax.value,
   };
@@ -161,6 +234,7 @@ function formularFuellen(d, email) {
   produkteZeigen(d.produkte || []);
   sortiment = d.sortiment || [];
   tabelleZeigen();
+  specialsZeigen();
   if (typeof d.lat === 'number') setzeLage([d.lat, d.lng]);
 }
 
@@ -178,10 +252,11 @@ function statusZeigen(hof) {
     <h3><span class="badge badge-${hof.status === 'aktiv' ? 'umgesetzt' : hof.status}">${esc(titel)}</span> ${esc(hof.daten.name)}</h3>
     <p>${esc(text)}</p>
     ${hof.grund ? `<p class="meta"><strong>Hinweis vom Betreiber:</strong> ${esc(hof.grund)}</p>` : ''}
-    ${hof.entwurf ? '<p class="meta">Deine letzte Änderung wartet auf Freigabe. Bis dahin sehen Nutzer die vorige Fassung.</p>' : ''}
+    ${hof.entwurf ? '<p class="meta">Deine letzte Änderung wartet auf Freigabe. Bis dahin sehen Nutzer die vorige Fassung. Saison-Specials sind davon ausgenommen und sofort sichtbar.</p>' : ''}
+    ${hof.status === 'aktiv' && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
     <p class="meta small">Zuletzt geändert: ${new Date(hof.updatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</p>`;
   $('#hof-titel').textContent = 'Deinen Hof verwalten';
-  $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preisliste, Öffnungszeiten und Kontakt. Speichern genügt.';
+  $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preisliste, Saison-Specials, Öffnungszeiten und Kontakt. Speichern genügt.';
   document.querySelector('.hof-schritte').hidden = true;
   $('#hof-senden').textContent = 'Änderungen speichern';
   $('#hof-loeschen').hidden = false;
@@ -195,7 +270,7 @@ function fertigZeigen(s, neu) {
   el.hidden = false;
   el.innerHTML = `<p class="eyebrow">${neu ? 'Geschafft' : 'Gespeichert'}</p>
     <h3>${neu ? 'Danke! Dein Hof ist eingetragen.' : 'Deine Änderung ist gespeichert.'}</h3>
-    <p>${neu ? 'Nach einer kurzen Prüfung ist er in der App für alle sichtbar.' : 'Bei einem freigeschalteten Hof wird sie nach einer kurzen Prüfung sichtbar.'}</p>
+    <p>${neu ? 'Nach einer kurzen Prüfung ist er in der App für alle sichtbar.' : 'Bei einem freigeschalteten Hof sind Saison-Specials sofort sichtbar, andere Änderungen nach einer kurzen Prüfung.'}</p>
     <p><strong>Dein persönlicher Bearbeitungslink.</strong> Damit änderst du später alles selbst. Bitte gut aufheben und nicht weitergeben.
       Dieses Gerät merkt ihn sich, aber auf anderen Geräten brauchst du den Link.</p>
     <input class="hof-link" readonly value="${esc(link)}" aria-label="Bearbeitungslink">
@@ -222,6 +297,8 @@ async function absenden(e) {
   try {
     if (schluessel) {
       const { hof } = await api('/api/hoefe/eintrag', daten);
+      specials = (hof.specials || []).map((sp) => ({ ...sp }));
+      specialsZeigen();
       statusZeigen(hof);
       meldung('');
       fertigZeigen(schluessel, false);
@@ -260,6 +337,7 @@ async function laden() {
   try {
     const { hof } = await api('/api/hoefe/eintrag');
     merken(schluessel);
+    specials = (hof.specials || []).map((sp) => ({ ...sp }));
     formularFuellen(hof.entwurf || hof.daten, hof.email);
     statusZeigen(hof);
   } catch (err) {
@@ -274,6 +352,8 @@ async function laden() {
 function init() {
   produkteZeigen();
   tabelleZeigen();
+  specialsZeigen();
+  specialsBinden();
   karte();
   $('#hof-suchen').addEventListener('click', adresseSuchen);
   $('#hof-vorlage').addEventListener('click', vorlageLaden);

@@ -1308,3 +1308,29 @@ main.anleitung .hint { margin-top: .75rem; }
 .live-region-saison { font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; background: rgba(227,197,131,.2); color: var(--gold, #e3c583); white-space: nowrap; }
 .hof-regionen { margin: 0 0 1rem; }
 .hof-regionen .saison { font-style: normal; font-size: .85em; color: var(--accent-strong); font-weight: 650; }
+
+/* ---------- Saison-Specials der Höfe ---------- */
+.hof-specials { border: 1px solid color-mix(in srgb, var(--gold-2) 55%, var(--line)); border-radius: var(--radius-sm); padding: .9rem 1rem 1rem; margin-top: 1.2rem;
+  background: color-mix(in srgb, var(--amber-soft) 45%, transparent); }
+.hof-specials legend { font-weight: 700; padding: 0 .3rem; }
+.hof-special-vorschlaege { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+.hof-special-vorschlaege .chip { cursor: pointer; font: inherit; font-size: .88rem; }
+.hof-special { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; margin: 0 0 .7rem; background: var(--card); }
+.hof-special .row { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.special-box { margin: .5rem 0; padding: .55rem .7rem; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--gold-2) 55%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--amber-soft) 90%, transparent), color-mix(in srgb, var(--amber-soft) 40%, transparent)); }
+.special-box ul { list-style: none; margin: 0; padding: 0; }
+.special-box li + li { margin-top: .35rem; }
+.special-box .special-titel { font-weight: 750; color: var(--amber-text); }
+.special-box .meta { display: block; }
+.special-box .bald { font-weight: 600; }
+.badge.special { color: var(--on-gold, #1d1606); background: var(--gold-2, #c9a45c); border-color: transparent; }
+.pin.hof-pin.special { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-2, #c9a45c) 70%, transparent); }
+.hof-specials-route { margin: .8rem 0; }
+.hof-specials-route h3 { margin: 0 0 .4rem; }
+.live-special .live-special-zeile { color: var(--gold, #e3c583); font-weight: 700; }
+.admin-specials { margin: .5rem 0; padding: .5rem .7rem; border-radius: 10px; background: var(--amber-soft); }
+.admin-specials ul { margin: .2rem 0 0; padding-left: 1rem; }
+.admin-specials button { margin-left: .4rem; }
+.hof-special input[type="date"] { min-width: 0; width: 100%; box-sizing: border-box; }
+.hof-special-route { border: 1px solid color-mix(in srgb, var(--gold-2) 45%, var(--line)); border-radius: 12px; padding: .7rem .8rem; margin: 0 0 .6rem; background: var(--card-2); }

@@ -2,8 +2,8 @@
 // Hofläden und Hofautomaten (nur Erzeuger, keine Handelsketten), die zusammen die kürzeste Rundfahrt ergeben.
 // Danach rechnet openrouteservice die echte Strecke, und die Fahrtkosten kommen mit dem Verbrauch aus „Mein Auto“.
 import { produkt } from './hof-produkte.js';
-import { einkaufsTour, fahrtkosten, oeffnungDeutsch, offenJetzt } from './hof-core.js';
-import { listeHtml, bindListe, loadList, sortimentHtml } from './hoflaeden.js';
+import { einkaufsTour, fahrtkosten, oeffnungDeutsch, offenJetzt, hoefeMitSpecials } from './hof-core.js';
+import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml } from './hoflaeden.js';
 import { loadAuto } from './auto.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 
@@ -84,7 +84,8 @@ async function plan(form) {
     const tour = einkaufsTour(start.coord, near.hoflaeden, liste);
     if (!tour.stopps.length) {
       status('');
-      out.innerHTML = `<p>Im Umkreis von ${km} km ist für deine Liste kein passender Laden eingetragen. Versuch einen größeren Umkreis.</p>`;
+      out.innerHTML = `<p>Im Umkreis von ${km} km ist für deine Liste kein passender Laden eingetragen. Versuch einen größeren Umkreis.</p>
+        ${specialsNaheHtml(near.hoflaeden, [], km)}`;
       out.hidden = false;
       return;
     }
@@ -101,7 +102,7 @@ async function plan(form) {
     const preis = near.sprit?.price;
     const kosten = preis ? fahrtkosten(strecke, auto.consumption, preis) : null;
     status('');
-    render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt: !route, km });
+    render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt: !route, km, alle: near.hoflaeden });
     drawMap(start, tour, route);
   } catch (err) {
     status(err.message, true);
@@ -110,7 +111,23 @@ async function plan(form) {
   }
 }
 
-function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt, km }) {
+// Saison-Specials der Höfe im Umkreis, die nicht schon in der Goldroute sind (Gänse, Erdbeeren …).
+function specialsNaheHtml(hoefe, tourIds, km) {
+  const liste = hoefeMitSpecials((hoefe || []).filter((h) => !tourIds.includes(h.id)), { max: 4 });
+  if (!liste.length) return '';
+  return `<div class="hof-specials-route">
+      <h3><span aria-hidden="true">🎁</span> Saison-Specials in deiner Nähe</h3>
+      ${liste.map(({ hof: h }) => `<div class="hof-tipp-body">
+          <div class="hof-head"><strong>${esc(h.name)}</strong> <span class="meta">${esc(h.ort || '')}${h.entfernungKm != null ? ` · ca. ${String(h.entfernungKm).replace('.', ',')} km` : ''}</span></div>
+          ${specialBoxHtml(h)}
+          <div class="hof-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
+            ${h.telefon ? `<a href="tel:${esc(h.telefon.replace(/[^\d+]/g, ''))}">Anrufen</a>` : ''}</div>
+        </div>`).join('')}
+      <p class="meta small">Von den Höfen selbst eingetragen, im Umkreis von ${km} km.</p>
+    </div>`;
+}
+
+function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt, km, alle = [] }) {
   const out = $('#tour-result');
   const name = (id) => `${produkt(id)?.icon || ''} ${esc(produkt(id)?.label || id)}`;
   const gmaps = `https://www.google.com/maps/dir/?api=1&origin=${start.coord[1]},${start.coord[0]}&destination=${start.coord[1]},${start.coord[0]}`
@@ -131,6 +148,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
             ${hof.eingetragen ? '<span class="badge gold">vom Hof eingetragen</span>' : ''}
             ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
           ${[hof.adresse, hof.ort].filter(Boolean).length ? `<div class="meta">${esc([hof.adresse, hof.ort].filter(Boolean).join(', '))}</div>` : ''}
+          ${specialBoxHtml(hof)}
           <div>Hier kaufen: ${produkte.map(name).join(', ')}</div>
           ${hof.oeffnungszeiten ? `<div class="meta">Geöffnet: ${esc(hof.oeffnungFrei ? hof.oeffnungszeiten : oeffnungDeutsch(hof.oeffnungszeiten))}</div>` : ''}
           ${hof.sortiment?.length ? sortimentHtml(hof.sortiment) : ''}
@@ -140,6 +158,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
     </ol>
     <p class="tour-home">Zurück: ${esc(start.label)}</p>
     ${tour.fehlt.length ? `<p class="meta">Im Umkreis von ${km} km nicht direkt beim Erzeuger erhältlich: ${tour.fehlt.map(name).join(', ')}. Versuch einen größeren Umkreis.</p>` : ''}
+    ${specialsNaheHtml(alle, tour.stopps.map((s) => s.hof.id), km)}
     <div id="tour-map"></div>
     <div class="row"><a class="primary compact button-link" href="${gmaps}" target="_blank" rel="noopener">Goldroute in Google Maps öffnen</a></div>
     <p class="meta">Die App wählt die Läden nach der kürzesten Fahrt, die deine ganze Liste abdeckt${geschaetzt ? '' : ', Strecke von openrouteservice'}.
