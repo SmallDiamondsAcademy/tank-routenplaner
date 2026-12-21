@@ -1,3 +1,4 @@
+import './karte-popup.js';
 import { showHoflaeden } from './hoflaeden.js';
 import { setupEinkaufstour } from './einkaufstour.js';
 import { setupGenuss } from './genuss.js';

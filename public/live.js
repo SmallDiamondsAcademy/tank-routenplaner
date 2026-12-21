@@ -1,3 +1,4 @@
+import './karte-popup.js';
 // Live-Fahrt: Die Karte folgt dem GPS-Standort entlang der geplanten Route, zeigt die nächste
 // Tankstelle aus dem Tankplan und schlägt rechtzeitig Alarm (Ton, Vibration, Ansage, Mitteilung).
 // Am zuverlässigsten, solange die App offen und der Bildschirm an ist (Wake Lock hält ihn wach).

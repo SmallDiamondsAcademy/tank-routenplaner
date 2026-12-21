@@ -1415,3 +1415,10 @@ main.anleitung .hint { margin-top: .75rem; }
 .hof-zeiten-fenster input[type="time"] { width: auto; min-width: 6.2rem; padding: .3rem .45rem; }
 .hof-zeiten-tage[hidden], .hof-zeiten-knoepfe[hidden] { display: none; }
 .hof-zeiten-tag .link-btn { color: var(--amber-text); font-weight: 700; }
+
+/* Infofenster auf Karten: großes, gut treffbares × (zu geht es auch durch Tippen in die Karte). */
+.leaflet-container a.leaflet-popup-close-button {
+  width: 40px; height: 40px; top: 2px; right: 2px; display: grid; place-items: center;
+  font: 700 26px/1 system-ui, sans-serif; color: var(--muted, #666);
+}
+.leaflet-popup-content h3, .leaflet-popup-content strong:first-child { padding-right: 1.4rem; }
