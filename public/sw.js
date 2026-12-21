@@ -1,7 +1,7 @@
 // Service Worker: Die App-Oberfläche funktioniert auch bei schlechtem Netz.
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
-// App-Version: wird unten auf der Seite angezeigt. Bei jeder Änderung in public/ um 1 hochzählen.
+// App-Version: Die Seite zeigt sie als „1.x“ an (49 = 1.0, siehe versionText in update-core.js). Bei jeder Änderung in public/ um 1 hochzählen.
 const VERSION = 50;
 const CACHE = `tankplaner-v${VERSION}`;
 const SHELL = ['/', '/anleitung.html', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/tempo-core.js', '/karte-popup.js', '/routenwahl-core.js',

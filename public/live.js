@@ -28,6 +28,7 @@ import {
 } from './tempo-core.js';
 import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
+import { versionText } from './update-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -293,7 +294,7 @@ async function start(simulate, restore = null, hofVorab = null) {
   renderVoice();
   $('#live-sim').hidden = !simulate;
   banner(restore
-    ? `App aktualisiert${restore.version ? ` auf Version ${restore.version}` : ''}. Die Navigation läuft weiter.`
+    ? `App aktualisiert${restore.version ? ` auf Version ${versionText(restore.version)}` : ''}. Die Navigation läuft weiter.`
     : simulate
     ? 'Probefahrt im Zeitraffer: So sehen Karte und Alarm unterwegs aus.'
     : 'Live-Fahrt läuft. Lass die App offen, dann bleibt der Bildschirm an und der Alarm kommt.', restore ? 'ok' : 'info', 6000);
@@ -309,7 +310,7 @@ async function start(simulate, restore = null, hofVorab = null) {
   pauseStart({ map: liveMap, track: s.track, stop: hofAlsStopp, say, simulate, restore: restore?.st?.pause });
   await keepAwake();
   if (restore && s) {
-    banner(`App aktualisiert${restore.version ? ` auf Version ${restore.version}` : ''}. Die Navigation läuft weiter.${s.wakeLock ? '' : ' Bitte die automatische Bildschirmsperre verlängern.'}`, 'ok', 7000);
+    banner(`App aktualisiert${restore.version ? ` auf Version ${versionText(restore.version)}` : ''}. Die Navigation läuft weiter.${s.wakeLock ? '' : ' Bitte die automatische Bildschirmsperre verlängern.'}`, 'ok', 7000);
   }
   askNotifications();
   history.pushState({ live: true }, '');

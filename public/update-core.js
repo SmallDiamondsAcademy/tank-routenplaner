@@ -1,5 +1,10 @@
 // Entscheidungen fürs automatische Update, ohne Browser testbar.
 
+// Angezeigt wird „1.0“, „1.1“ …: 1.0 ist der Start als Goldroute (interne VERSION 49 in sw.js).
+// Intern bleibt die ganze Zahl, damit Updates zuverlässig erkannt werden.
+const GOLDROUTE_START = 49;
+export const versionText = (n) => (n >= GOLDROUTE_START ? `1.${n - GOLDROUTE_START}` : `0.${n}`);
+
 export const UPDATE_KEY = 'tankplaner-update-info'; // sessionStorage: { von, nach, at }
 export const FORM_KEY = 'tankplaner-update-formular'; // sessionStorage: Eingaben und geplante Fahrt
 export const FORM_EVENT = 'tankplaner:vor-update';

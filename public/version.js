@@ -2,6 +2,8 @@
 // Die Nummer kommt aus dem installierten Service Worker (public/sw.js, VERSION).
 // Liegt auf dem Server schon eine neuere Version, erscheint "Jetzt aktualisieren".
 
+import { versionText } from './update-core.js';
+
 const el = typeof document !== 'undefined' ? document.getElementById('app-version') : null;
 
 export function parseSwVersion(text) {
@@ -49,9 +51,10 @@ async function show() {
   const [installed, server] = await Promise.all([installedVersion(), serverVersion()]);
   const current = installed ?? server;
   if (current == null) return;
-  el.textContent = `Version ${current}`;
+  el.dataset.version = current;
+  el.textContent = `Version ${versionText(current)}`;
   if (installed != null && server != null && server > installed) {
-    el.append(` · Version ${server} ist da: `);
+    el.append(` · Version ${versionText(server)} ist da: `);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = 'Jetzt aktualisieren';
