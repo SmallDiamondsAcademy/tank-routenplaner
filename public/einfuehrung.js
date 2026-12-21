@@ -66,7 +66,7 @@ export const SEITEN = [
   {
     id: 'live', icon: 'live', eyebrow: 'Live-Fahrt',
     titel: 'Navigation mit eingebautem Tank-Alarm',
-    text: 'Nach der Planung startest du die Live-Fahrt. Die App führt dich mit Abbiegehinweisen und Ansage zur günstigen Tankstelle und erinnert dich rechtzeitig, bevor du daran vorbeifährst.',
+    text: 'Nach der Planung startest du die Live-Fahrt. Die App führt dich mit Abbiegehinweisen und Ansage zur günstigen Tankstelle und erinnert dich rechtzeitig, bevor du daran vorbeifährst. Unten links siehst du das Tempolimit; bist du mehr als 10 % zu schnell, sagt die App es dir.',
     punkte: ['Alarm 10 km und 3 km vorher und noch einmal kurz davor', 'Restreichweite und dein Standort laufen auf der Karte mit', 'Die App muss dafür offen bleiben, der Bildschirm bleibt an', 'Mit „Probefahrt ansehen“ erst einmal gefahrlos ausprobieren'],
   },
   {

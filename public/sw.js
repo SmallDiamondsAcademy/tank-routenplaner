@@ -2,9 +2,9 @@
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
 // App-Version: wird unten auf der Seite angezeigt. Bei jeder Änderung in public/ um 1 hochzählen.
-const VERSION = 33;
+const VERSION = 34;
 const CACHE = `tankplaner-v${VERSION}`;
-const SHELL = ['/', '/anleitung.html', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/routenwahl-core.js',
+const SHELL = ['/', '/anleitung.html', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/tempo-core.js', '/routenwahl-core.js',
   '/live-hof.js', '/getankt.js', '/ersparnis.js', '/standort.js', '/geo-hilfe.js', '/version.js', '/verkehr.js', '/verkehr-core.js', '/hoflaeden.js', '/hof-core.js', '/hof-produkte.js', '/einkaufstour.js', '/wuensche.js', '/betrieb.js', '/hof-tabelle.js', '/einfuehrung.js', '/datenschutz-zustimmung.js', '/spitzname.js', '/loeschen.js', '/sprache.js', '/sprache-core.js', '/sicherung.js', '/sicherung-core.js', '/update.js', '/update-core.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
   '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css'];
 
