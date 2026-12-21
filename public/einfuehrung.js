@@ -22,6 +22,7 @@ const ICONS = {
   hof: '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6M9 12h6"/>',
   auto: '<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/>',
   los: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  handy: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>',
 };
 
 /**
@@ -59,14 +60,14 @@ export const SEITEN = [
     id: 'alarm', icon: 'alarm', eyebrow: 'Preis-Alarm',
     titel: 'Das Handy meldet sich, wenn es günstig wird',
     text: 'Wähle deinen Ort und einen Wunschpreis. Du bekommst eine Mitteilung, sobald eine Tankstelle in deiner Nähe darunter liegt, oder jeden Tag zur Wunschuhrzeit die günstigste.',
-    punkte: ['Geprüft etwa alle 30 Minuten zwischen 6 und 22 Uhr', 'Kein Konto nötig, jederzeit abschaltbar'],
+    punkte: ['Geprüft etwa alle 30 Minuten zwischen 6 und 22 Uhr', 'Kein Konto nötig, jederzeit abschaltbar', 'Am iPhone nur, wenn der Tankplaner auf dem Home-Bildschirm liegt, Anleitung weiter hinten'],
     tab: 'alarm',
   },
   {
     id: 'live', icon: 'live', eyebrow: 'Live-Fahrt',
     titel: 'Navigation mit eingebautem Tank-Alarm',
     text: 'Nach der Planung startest du die Live-Fahrt. Die App führt dich mit Abbiegehinweisen und Ansage zur günstigen Tankstelle und erinnert dich rechtzeitig, bevor du daran vorbeifährst.',
-    punkte: ['Alarm 10 km und 3 km vorher und noch einmal kurz davor', 'Restreichweite zählt unterwegs mit', 'Mit „Probefahrt ansehen“ erst einmal gefahrlos ausprobieren', 'Dein Standort als mitlaufender Punkt auf der Karte'],
+    punkte: ['Alarm 10 km und 3 km vorher und noch einmal kurz davor', 'Restreichweite und dein Standort laufen auf der Karte mit', 'Die App muss dafür offen bleiben, der Bildschirm bleibt an', 'Mit „Probefahrt ansehen“ erst einmal gefahrlos ausprobieren'],
   },
   {
     id: 'verkehr', icon: 'verkehr', eyebrow: 'Verkehr', braucht: '#verkehr',
@@ -97,21 +98,45 @@ export const SEITEN = [
     tab: 'route', ziel: '#auto',
   },
   {
+    id: 'installieren', icon: 'handy', eyebrow: 'Als App aufs Handy', nurImBrowser: true,
+    titel: 'Ein Tipp, und der Tankplaner ist eine App',
+    text: 'Leg den Tankplaner auf deinen Home-Bildschirm. Dann öffnet er sich wie eine richtige App, ohne Browserleiste. Am iPhone ist das sogar nötig, damit der Preis-Alarm Mitteilungen schicken darf.',
+    plattform: {
+      ios: ['In Safari auf Teilen tippen (Quadrat mit Pfeil nach oben, je nach iOS erst auf „⋯“)', 'Nach unten wischen und „Zum Home-Bildschirm“ wählen', 'Mit „Hinzufügen“ bestätigen und den Tankplaner ab jetzt über das neue Symbol öffnen'],
+      android: ['In Chrome oben rechts auf das Menü ⋮ tippen', '„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen', 'Bestätigen und den Tankplaner ab jetzt über das neue Symbol öffnen'],
+      sonst: ['iPhone: in Safari Teilen, dann „Zum Home-Bildschirm“', 'Android: in Chrome Menü ⋮, dann „App installieren“', 'Am Rechner: Symbol „Installieren“ rechts in der Adressleiste'],
+    },
+    nummeriert: true,
+  },
+  {
     id: 'los', icon: 'los', eyebrow: 'Los geht’s',
     titel: 'Wohin fährst du?',
-    text: 'Tipp auf „Route planen“ und gib Start und Ziel ein. Am Handy kannst du den Tankplaner über das Browser-Menü auf den Startbildschirm legen, dann öffnet er sich wie eine App.',
+    text: 'Tipp auf „Route planen“ und gib Start und Ziel ein. Der Planer sucht dir die günstigsten Tankstellen auf deiner Strecke heraus.',
     punkte: ['Diese Einführung findest du jederzeit unter „So geht’s“'],
     letzte: true,
   },
 ];
 
-/** Liefert die Seiten, die zu dieser Version der App passen. `hat(selektor)` prüft, ob es einen Bereich gibt. */
-export function sichtbareSeiten(hat, seiten = SEITEN) {
+/** Welches Gerät? Bestimmt die Anleitung zum Installieren. */
+export function plattformVon(userAgent = '', touchMac = false) {
+  if (/iPhone|iPad|iPod/.test(userAgent) || touchMac) return 'ios';
+  if (/Android/.test(userAgent)) return 'android';
+  return 'sonst';
+}
+
+/**
+ * Liefert die Seiten, die zu dieser Version der App und diesem Gerät passen.
+ * `hat(selektor)` prüft, ob es einen Bereich gibt; `alsApp` ist wahr, wenn der Tankplaner schon vom Home-Bildschirm läuft.
+ */
+export function sichtbareSeiten(hat, seiten = SEITEN, { plattform = 'sonst', alsApp = false } = {}) {
   return seiten
     .filter((s) => !s.braucht || hat(s.braucht))
+    .filter((s) => !(s.nurImBrowser && alsApp))
     .map((s) => {
+      let punkte = s.plattform ? s.plattform[plattform] || s.plattform.sonst : s.punkte;
       const extra = Object.entries(s.punkteWenn || {}).filter(([sel]) => hat(sel)).map(([, p]) => p);
-      return extra.length ? { ...s, punkte: [...extra, ...s.punkte] } : s;
+      if (alsApp) punkte = punkte.filter((p) => !p.startsWith('Am iPhone nur'));
+      return { ...s, punkte: [...extra, ...punkte] };
     });
 }
 
@@ -136,7 +161,9 @@ function init() {
   if (typeof document === 'undefined') return;
   const hat = (sel) => !!document.querySelector(sel);
   const einkaufTab = document.querySelector('.tab[data-tab="einkauf"] span')?.textContent.trim() || 'Einkaufen in NL';
-  const seiten = sichtbareSeiten(hat);
+  const alsApp = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+  const plattform = plattformVon(navigator.userAgent, navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const seiten = sichtbareSeiten(hat, SEITEN, { plattform, alsApp });
   let index = 0;
   let zuletztFokus = null;
 
@@ -159,7 +186,7 @@ function init() {
           <p class="eyebrow">${esc(einsetzen(s.eyebrow, { einkaufTab }))}</p>
           <h2 ${i === 0 ? 'id="intro-titel"' : ''}>${esc(s.titel)}</h2>
           <p class="intro-text">${esc(einsetzen(s.text, { einkaufTab }))}</p>
-          <ul class="intro-points">${s.punkte.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+          <${s.nummeriert ? 'ol' : 'ul'} class="intro-points${s.nummeriert ? ' schritte' : ''}">${s.punkte.map((p) => `<li>${esc(p)}</li>`).join('')}</${s.nummeriert ? 'ol' : 'ul'}>
           ${s.tab ? `<button type="button" class="intro-try" data-intro="zeigen" data-i="${i}">Gleich ansehen <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}
         </article>`).join('')}
       </div>

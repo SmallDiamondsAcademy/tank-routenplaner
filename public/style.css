@@ -811,6 +811,12 @@ form[hidden] { display: none; }
 .intro-dots button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(241, 236, 223, .28); transition: all .3s var(--ease); }
 .intro-dots button[aria-selected="true"]::before { width: 7px; height: 7px; background: var(--gold); box-shadow: 0 0 0 3px rgba(227, 197, 131, .18); }
 .footer-intro { font-weight: 650; }
+.intro-points.schritte { counter-reset: schritt; }
+.intro-points.schritte li { counter-increment: schritt; padding-left: 2.2rem; }
+.intro-points.schritte li::before {
+  content: counter(schritt); left: 0; top: .05em; width: 1.5rem; height: 1.5rem; border: 1px solid rgba(227, 197, 131, .55); border-radius: 50%;
+  transform: none; display: grid; place-items: center; font-size: .75rem; font-weight: 700; color: var(--gold);
+}
 @media (min-width: 700px) {
   .intro-sheet { width: min(620px, calc(100% - 3rem)); height: min(680px, calc(100% - 3rem)); border-radius: 26px; padding: 1.4rem 2.2rem 1.5rem; box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(227, 197, 131, .2); }
   .intro-slide { padding: 1rem 1rem; }
