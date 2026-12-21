@@ -3,6 +3,7 @@
 import { verstehe, bestaetigung, sprachFehlerText } from './sprache-core.js';
 import { geraet } from './geo-hilfe.js';
 import { leere } from './loeschen.js';
+import { loadAuto } from './auto.js';
 
 const HINWEIS_KEY = 'tankplaner-sprache-hinweis';
 const $ = (sel) => document.querySelector(sel);
@@ -103,7 +104,7 @@ function hoere() {
   let fehler = null;
   erkennung.onstart = () => {
     setHoert(true);
-    zeige(imLive() ? 'Sag z. B. „Tanken“, „Getankt, Reichweite 600“, „Nur Wichtiges“ oder „Fahrt beenden“.' : 'Sag z. B. „Von Bochum nach Venlo“ oder „Fahrt starten“.');
+    zeige(imLive() ? 'Sag z. B. „Tanken“, „Getankt, Reichweite 600“, „Verbrauch 5,7“, „Nur Wichtiges“ oder „Fahrt beenden“.' : 'Sag z. B. „Von Bochum nach Venlo“ oder „Fahrt starten“.');
   };
   erkennung.onresult = (e) => {
     let t = '';
@@ -194,6 +195,7 @@ export async function fuehreAus(text) {
       else ['start', 'end', 'rangeKm'].forEach((n) => leere(f[n]));
       return;
     case 'tauschen': $('#swap').click(); return;
+    case 'verbrauch': verbrauch(b, true); return;
     // Reichweite über das gemeinsame Ereignis: Formular (app.js) oder laufende Live-Fahrt (live.js) übernehmen sie
     // und erkennen dabei, ob getankt wurde.
     case 'reichweite': window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { km: b.km } })); return;
@@ -224,7 +226,7 @@ export async function fuehreAus(text) {
 
 // ---------- Befehle während der Live-Fahrt ----------
 
-const LIVE_BEISPIELE = '„Tanken“, „Getankt, Reichweite 600“, „Voll getankt“, „Hinfahren“, „Preise prüfen“, „Nur Wichtiges“, „Stumm“, „Fahrt beenden“';
+const LIVE_BEISPIELE = '„Tanken“, „Getankt, Reichweite 600“, „Voll getankt“, „Verbrauch 5,7“, „Hinfahren“, „Preise prüfen“, „Nur Wichtiges“, „Stumm“, „Fahrt beenden“';
 
 async function fuehreLiveAus(b, text) {
   const nurPlanung = ['route', 'planen', 'fahrt', 'probe', 'tauschen', 'leeren'];
@@ -272,6 +274,20 @@ async function fuehreLiveAus(b, text) {
     case 'tanken': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:tanken')); return;
     case 'reichweite': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { km: b.km } })); return;
     case 'getankt': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { voll: true } })); return;
+    case 'verbrauch': verbrauch(b, false); return;
     default:
   }
+}
+
+// Verbrauch setzen: Mein Auto (app.js) und die laufende Live-Fahrt (live.js) übernehmen ihn über das Ereignis
+// und rechnen Füllmenge, Reichweite, Tankplan und Kosten neu. Ohne Zahl: aktuellen Wert nennen.
+function verbrauch(b, schonGesagt) {
+  if (b.l == null) {
+    const jetzt = String(loadAuto().consumption).replace('.', ',');
+    const msg = `Dein Verbrauch steht auf ${jetzt} Liter auf 100 Kilometer. Zum Ändern sag z. B. „Verbrauch 5,7“.`;
+    zeige(msg); sage(msg);
+    return;
+  }
+  if (!schonGesagt) sage(bestaetigung(b));
+  window.dispatchEvent(new CustomEvent('tankplaner:verbrauch', { detail: { l: b.l } }));
 }

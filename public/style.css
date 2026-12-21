@@ -1206,6 +1206,16 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 @media (prefers-reduced-motion: reduce) { .live-mikro.hoert { animation: none; } }
 #live-sprache-ok[hidden], .live-sprache[hidden] { display: none; }
 
+/* ---------- Verbrauch in der Live-Fahrt ---------- */
+.live-chips { display: contents; }
+.live-verbrauch-knopf { cursor: pointer; font: inherit; font-size: .74rem; font-weight: 700; color: var(--ink); background: var(--card); box-shadow: var(--shadow);
+  padding: .45rem .7rem; border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); }
+.live-verbrauch-knopf svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.live-verbrauch-knopf i { font-style: normal; color: var(--gold); margin-left: .1rem; }
+.live-verbrauch-knopf[aria-expanded="true"] { background: var(--ink); color: var(--gold); }
+.live-verbrauch .live-tank-row input { width: 5.5rem; text-align: center; }
+.live-verbrauch .vb-schritt { min-width: 2.6rem; font-size: 1.3rem; line-height: 1; padding: .4rem .6rem; }
+.live-verbrauch .vb-hinweis { margin: .6rem 0 0; font-size: .78rem; font-weight: 500; opacity: .8; }
 /* ---------- Bedienungsanleitung (anleitung.html) ---------- */
 main.anleitung .card + .card { margin-top: 1rem; }
 main.anleitung h3 { font-family: var(--serif); font-size: 1.3rem; text-transform: none; letter-spacing: 0; color: var(--ink, var(--text)); font-weight: 600; margin-top: 0; display: flex; gap: .5rem; align-items: center; }
