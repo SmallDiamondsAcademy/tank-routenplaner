@@ -1,4 +1,5 @@
 import { test, afterEach } from 'node:test';
+import { OVERPASS_SERVER, overpass } from '../lib/overpass.js';
 import assert from 'node:assert/strict';
 import { inNl, nlRoutePoints, overpassQuery, parseShops, limitPerKette, pointsKey, MAX_POINTS } from '../lib/einkauf-route.js';
 import { cumulativeKm } from '../lib/route-pos.js';
@@ -111,7 +112,7 @@ test('/api/einkauf-route fragt Overpass nur bei Routen durch NL und speichert zw
   let calls = 0;
   globalThis.fetch = async (url, init) => {
     calls++;
-    assert.equal(new URL(url).hostname, 'overpass-api.de');
+    assert.equal(url, OVERPASS_SERVER[0]);
     assert.match(decodeURIComponent(init.body.toString()), /supermarket/);
     return Response.json({ elements: [
       { type: 'node', id: 7, lat: 51.37, lon: 6.17, tags: { brand: 'Dirk', name: 'Dirk van den Broek', 'addr:city': 'Venlo', website: 'x' } },

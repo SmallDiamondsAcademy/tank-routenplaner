@@ -1,4 +1,5 @@
 import { test, afterEach } from 'node:test';
+import { OVERPASS_SERVER, overpass } from '../lib/overpass.js';
 import assert from 'node:assert/strict';
 import { EINKAUF_NL, matchKette, naechsterGrenzort } from '../lib/einkauf-nl.js';
 import { rankLaeden, overpassQuery, findLaeden } from '../lib/laeden.js';
@@ -60,7 +61,7 @@ test('Läden: Overpass wird mit Umkreis abgefragt', async () => {
   assert.match(overpassQuery([6.17, 51.37], 5000), /around:5000,51\.37,6\.17/);
   let body;
   const fake = async (url, init) => {
-    assert.equal(new URL(url).hostname, 'overpass-api.de');
+    assert.equal(url, OVERPASS_SERVER[0]);
     body = init.body.toString();
     return Response.json({ elements: [{ lat: 51.37, lon: 6.17, tags: { name: 'Dirk', brand: 'Dirk' } }] });
   };
