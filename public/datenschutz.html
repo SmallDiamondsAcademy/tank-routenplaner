@@ -27,7 +27,8 @@
         Der Tankplaner braucht kein Konto, setzt keine Cookies und nutzt kein Tracking und keine Werbung.
         Verarbeitet wird nur, was für die Suche nötig ist: die eingegebenen Orte, die daraus berechnete Route
         und, wenn du auf 📍 tippst, dein ungefährer Standort. Nur wenn du den Preis-Alarm einschaltest, speichern
-        wir dafür Ort und Push-Adresse deines Geräts (siehe Abschnitt 8).
+        wir dafür Ort und Push-Adresse deines Geräts (siehe Abschnitt 8). Reichst du einen Wunsch ein oder stimmst ab,
+        speichern wir den Wunsch und eine anonyme Gerätekennung als Hash (siehe Abschnitt 9).
       </p>
 
       <h3>3. Hosting und Server-Protokolle</h3>
@@ -102,8 +103,8 @@
 
       <h3>7. Speicherung auf deinem Gerät</h3>
       <p>
-        Die App merkt sich „Mein Auto“ (optionaler Name, Kraftstoff, Tankgröße, Verbrauch) und deine Einkaufsliste im
-        lokalen Speicher deines Browsers, damit du sie nicht jedes Mal neu eingeben musst. Außerdem speichert sie die
+        Die App merkt sich „Mein Auto“ (optionaler Name, Kraftstoff, Tankgröße, Verbrauch) deine Einkaufsliste sowie
+        deine Wunschbox-Kennung, eigenen Wünsche und Stimmen im lokalen Speicher deines Browsers, damit du sie nicht jedes Mal neu eingeben musst. Außerdem speichert sie die
         App-Dateien, damit sie bei schlechtem Netz startet. Gespeichert wird das nur auf deinem Gerät. Für eine
         Routenberechnung schickt die App Kraftstoff, Füllmenge und Verbrauch mit; der Server nutzt sie nur für diese
         Rechnung und speichert sie nicht. Der Name deines Autos verlässt dein Gerät nie. Du kannst die Daten
@@ -131,7 +132,27 @@
         Spätestens 180 Tage nach dem letzten Speichern wird er automatisch gelöscht.
       </p>
 
-      <h3>9. Deine Rechte</h3>
+      <h3>9. Wunschbox</h3>
+      <p>
+        In der Wunschbox kannst du Verbesserungswünsche einreichen und für Wünsche anderer stimmen. Dafür speichern wir
+        auf dem Server (Cloudflare KV, Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an der
+        Weiterentwicklung der App): Titel, Beschreibung und Bereich deines Wunsches, Datum, Status, eine Antwort von uns
+        sowie für jede Stimme einen Hash einer zufälligen Gerätekennung. Die Kennung erzeugt dein Browser selbst und
+        speichert sie lokal; sie verrät nicht, wer du bist. Ein Konto, Name oder E-Mail ist nicht nötig. Bitte schreib
+        keine persönlichen Daten in deinen Wunsch.
+      </p>
+      <p>
+        Gegen Spam zählen wir pro Tag, wie viele Wünsche und Stimmen von einem Internet-Anschluss kommen. Dafür speichern
+        wir einen Hash der IP-Adresse, der nach spätestens 26 Stunden automatisch gelöscht wird.
+      </p>
+      <p>
+        Neue Wünsche prüfen wir zuerst. Erst danach sind sie für alle sichtbar. Freigeschaltete Wünsche können wir
+        außerdem ohne Gerätekennung als Aufgabe („Issue“) in unser Projekt bei GitHub (GitHub Inc., USA) übertragen, um sie
+        umzusetzen. Welche Wünsche du eingereicht und wofür du gestimmt hast, merkt sich nur dein Browser. Löschen: Schreib
+        uns über die Kontaktdaten im Impressum, dann entfernen wir deinen Wunsch.
+      </p>
+
+      <h3>10. Deine Rechte</h3>
       <p>
         Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit
         und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dazu an die oben genannte E-Mail-Adresse. Außerdem kannst du
