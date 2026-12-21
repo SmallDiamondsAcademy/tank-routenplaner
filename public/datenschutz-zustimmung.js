@@ -33,6 +33,15 @@ export function datenschutzBereit() {
   return bereit;
 }
 
+/** Beispiel-Spitznamen für das Eingabefeld, abwechselnd per Zufall. */
+export const BEISPIEL_NAMEN = [
+  'Goldjäger', 'Routenkönig', 'Spritbaron', 'Literlord', 'Kilometerkaiser', 'Zapfsäulen-Zar',
+  'Sparfürst', 'Dieseldiva', 'Preisflüsterer', 'Rabattritter', 'Herzog von Venlo', 'Centjäger',
+];
+export function beispielName(zufall = Math.random()) {
+  return BEISPIEL_NAMEN[Math.floor(zufall * BEISPIEL_NAMEN.length) % BEISPIEL_NAMEN.length];
+}
+
 const PUNKTE = [
   ['Ohne Konto, ohne Cookies, ohne Tracking und ohne Werbung.', ''],
   ['Start, Ziel und Route', 'gehen an unseren Server und von dort ohne deine IP-Adresse an Kartendienste und Tankerkönig, um Route und Preise zu finden.'],
@@ -62,7 +71,7 @@ function init() {
       <ul class="ds-punkte">${PUNKTE.map(([fett, rest]) => `<li><strong>${fett}</strong>${rest ? ` ${rest}` : ''}</li>`).join('')}</ul>
       <a class="ds-link" href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung vollständig lesen</a>
       <label class="ds-name">Wie dürfen wir dich nennen? <span>freiwillig</span>
-        <input id="ds-spitzname" maxlength="24" autocomplete="nickname" placeholder="z. B. Tankfuchs">
+        <input id="ds-spitzname" maxlength="24" autocomplete="nickname" placeholder="z. B. ${beispielName()}">
         <small>Bleibt nur auf deinem Gerät und dient der Begrüßung.</small>
       </label>
       <label class="ds-check">
