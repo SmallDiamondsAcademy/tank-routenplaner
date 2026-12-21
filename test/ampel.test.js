@@ -122,6 +122,7 @@ test('collect: misst höchstens MAX_REGIONS_PER_RUN Regionen pro Lauf und bremst
   const env = { ALARME, TANKERKOENIG_API_KEY: 'k' };
   assert.deepEqual((await collect(env, 1e12)).measured, ['ruhr']);
   assert.equal((await collect(env, 1e12 + 60e3)).skipped, true);
+  clearMemoryCache(); // gemeinsame Bremse (echte Uhrzeit) zurücksetzen
   await freshSeries(env, 'berlin', 1e12 + 5 * 60e3);
   assert.deepEqual((await collect(env, 1e12 + 5 * 60e3 + 30e3)).measured, [], 'keine zwei Abfragen in einer Minute');
   assert.equal(calls.length, 2);

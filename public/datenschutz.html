@@ -60,7 +60,7 @@
       </p>
       <ul>
         <li><strong>openrouteservice</strong> (HeiGIT gGmbH, Heidelberg): Ortssuche und Route. Übermittelt werden der Suchtext bzw. Start- und Zielkoordinaten.</li>
-        <li><strong>Tankerkönig</strong> (Tankerkönig, Deutschland): Spritpreise. Übermittelt werden einige auf etwa 2 km gerundete Punkte entlang der Route.</li>
+        <li><strong>Tankerkönig</strong> (Tankerkönig, Deutschland): Spritpreise. Übermittelt werden höchstens drei auf etwa 5 km gerundete Punkte entlang der Route.</li>
         <li><strong>Overpass API</strong> (OpenStreetMap-Daten; zuerst overpass.private.coffee, bei Ausfall ovp.dresel.systems oder overpass-api.de der FOSSGIS e. V.): Tankstellen in den Niederlanden sowie Hofläden und Hofautomaten entlang der Route bzw. im Umkreis des Startorts der Hoftour und der Genussroute, für die Genussroute außerdem Ausflugsziele (Aussichtspunkte, Burgen, Museen, Seen, Naturschutzgebiete) im Umkreis. Übermittelt werden Punkte entlang der Route bzw. der gesuchte Ort. Für Pausenvorschläge in der Live-Fahrt (Rastplätze, Cafés, Bäckereien) fragt unser Server nur Kartenausschnitte um die nächsten etwa 45 km deiner Route ab; dein genauer Standort und die Fahrzeit gehen nicht mit.</li>
         <li><strong>CBS</strong> (Centraal Bureau voor de Statistiek, Niederlande): Durchschnittspreise. Es werden keine Daten von dir übermittelt.</li>
         <li><strong>Preis-Ampel:</strong> Für die Ampel schickt die App nur die gewählte Region (z. B. „Ruhrgebiet“) und die Kraftstoffsorte an unseren Server, keinen Standort. Wählst du „Aktueller Standort“, sucht die App die nächste Region auf deinem Gerät heraus; gespeichert wird nur, dass du diese Auswahl nutzt, nicht wo du bist. Der Server merkt sich je Region nur, wann sie zuletzt angesehen wurde, ohne Bezug zu dir, damit er sie weiter misst. Den Preisverlauf sammelt unser Server selbst; dabei werden keine Daten von dir verarbeitet.</li>
@@ -68,7 +68,7 @@
       </ul>
       <p>
         Damit die App auch bei vielen Nutzern funktioniert, speichert der Server Ergebnisse kurz zwischen
-        (Preise 5 Minuten, Routen 1 Tag, Ergebnisse der Ortssuche 1 Woche; dein Standort wird nicht zwischengespeichert). Dieser Zwischenspeicher enthält nur Orte und
+        (Preise höchstens 15 Minuten, Routen 1 Tag, Ergebnisse der Ortssuche 1 Woche; dein Standort wird nicht zwischengespeichert). Dieser Zwischenspeicher enthält nur Orte und
         Koordinaten, keine IP-Adressen und nichts, was dich als Person erkennbar macht.
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (du forderst die Suche an) und lit. f DSGVO.
       </p>
