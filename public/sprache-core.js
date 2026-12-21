@@ -49,6 +49,10 @@ const IST_HIER = /^(hier|mein(em)? standort|meinem ort|aktuelle(r|n)? (standort|
  *  { typ: 'probe' }                 – Probefahrt
  *  { typ: 'tauschen' }              – Start und Ziel tauschen
  *  { typ: 'leeren', feld? }         – alles oder ein Feld löschen (feld: start | end | rangeKm)
+ *  { typ: 'beenden' }              – Live-Fahrt beenden
+ *  { typ: 'ansagen', stufe }        – Ansagen normal | wichtig | aus
+ *  { typ: 'preise' }                – Live-Fahrt: Preise prüfen
+ *  { typ: 'ja', was? } / { typ: 'nein' } – Angebot in der Live-Fahrt annehmen (Hinfahren, Ausweichen) oder ablehnen
  *  { typ: 'hilfe' }                 – Beispiele zeigen
  *  { typ: 'unbekannt', text }
  */
@@ -75,6 +79,16 @@ export function verstehe(text) {
 
   // Tanken wollen: in der Live-Fahrt neue Preissuche und günstigste erreichbare Tankstelle anfahren.
   if (/^(jetzt\s+)?(tanken|nachtanken)$|^(ich\s+)?(will|möchte|muss|würde gern|würde gerne)\s+(jetzt\s+)?(nach)?tanken$|^(günstige\s+)?tankstelle\s+(suchen|finden)$|^wo kann ich (günstig\s+)?tanken$|^günstig tanken$/.test(t)) return { typ: 'tanken' };
+
+  // Befehle für die laufende Live-Fahrt
+  if (/^((die\s+)?(live[- ]?)?(fahrt|navigation|navi)\s+(beenden|stoppen|abbrechen|aus)|(beende|stoppe)\s+(die\s+)?(fahrt|navigation|navi)|beenden|stopp|stop|ende|angekommen)$/.test(t)) return { typ: 'beenden' };
+  if (/^(ansagen\s+)?(stumm|ruhe|still)$|^ansagen\s+(aus|stumm)$|^(sei\s+)?(bitte\s+)?(still|ruhig)$|^keine ansagen$|^ton aus$/.test(t)) return { typ: 'ansagen', stufe: 'aus' };
+  if (/^(nur\s+(das\s+)?wichtige?s?|weniger(\s+ansagen)?|(ansagen\s+)?leiser|weniger reden)$/.test(t)) return { typ: 'ansagen', stufe: 'wichtig' };
+  if (/^(ansagen\s+(an|ein|normal|wieder an)|alle ansagen|(ansagen\s+)?lauter|mehr ansagen|ton an)$/.test(t)) return { typ: 'ansagen', stufe: 'normal' };
+  if (/^(preise\s+(prüfen|aktualisieren|checken|neu laden)|aktuelle preise|neue preise|prüfe (die\s+)?preise)$/.test(t)) return { typ: 'preise' };
+  if (/^(ausweichen|umfahren|ausweichroute( nehmen)?|stau umfahren)$/.test(t)) return { typ: 'ja', was: 'stau' };
+  if (/^(ja|ja bitte|okay ja|hinfahren|da hin(fahren)?|dahin(fahren)?|fahr(e)? (da\s*)?hin|anfahren|nehmen|machen)$/.test(t)) return { typ: 'ja' };
+  if (/^(nein|nein danke|route behalten|weiterfahren|ignorieren|nicht nötig)$/.test(t)) return { typ: 'nein' };
 
   if (/^probefahrt( starten| zeigen| ansehen)?$/.test(t)) return { typ: 'probe' };
   if (/^((live[- ]?)?fahrt|navigation|navi|live)\s+(starten|beginnen|los)$|^(starte|beginne)\s+(die\s+)?((live[- ]?)?fahrt|navigation)$|^(los geht's|los gehts|losfahren|los|abfahrt)$/.test(t)) return { typ: 'fahrt' };
@@ -136,6 +150,11 @@ export function bestaetigung(b) {
     case 'reichweite': return `${b.getankt ? 'Getankt. ' : ''}Restreichweite ${b.km} Kilometer.`;
     case 'getankt': return 'Voll getankt. Ich rechne mit vollem Tank.';
     case 'tanken': return 'Ich suche eine günstige Tankstelle.';
+    case 'beenden': return 'Fahrt beendet.';
+    case 'ansagen': return { normal: 'Ansagen an.', wichtig: 'Nur noch Wichtiges.', aus: 'Ansagen aus.' }[b.stufe];
+    case 'preise': return 'Ich prüfe die Preise.';
+    case 'ja': return b.was === 'stau' ? 'Ich weiche aus.' : 'Okay.';
+    case 'nein': return 'Okay, nicht.';
     case 'planen': return 'Ich plane die Route.';
     case 'fahrt': return 'Live-Fahrt startet.';
     case 'probe': return 'Probefahrt startet.';

@@ -82,6 +82,7 @@
             <li>„Route nach Venlo“ (startet bei deinem Standort)</li>
             <li>„Reichweite 180“ · „Getankt, Reichweite 600“ · „Voll getankt“</li>
             <li>„Fahrt starten“ · „Probefahrt“</li>
+            <li>Unterwegs (Mikrofon unten links): „Tanken“ · „Getankt, Reichweite 600“ · „Hinfahren“ · „Stumm“ · „Fahrt beenden“</li>
             <li>„Ziel löschen“ · „Alles löschen“ · „Tauschen“</li>
           </ul>
         </div>
@@ -419,10 +420,17 @@
           <button type="button" class="ghost compact" data-tank="zu">Abbrechen</button>
         </div>
       </form>
+      <div id="live-sprache" class="live-banner live-sprache" role="status" aria-live="polite" hidden>
+        <p id="live-sprache-text"></p>
+        <button type="button" id="live-sprache-ok" class="primary compact" hidden>Verstanden, Mikrofon an</button>
+      </div>
       <p id="live-sim" class="live-sim" hidden>Probefahrt im Zeitraffer</p>
     </div>
     <button type="button" id="live-mitte" class="live-fab" hidden aria-label="Karte wieder auf mich zentrieren">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+    </button>
+    <button type="button" id="live-sprechen" class="live-fab live-mikro" aria-pressed="false" aria-label="Sprechen: z. B. Tanken, Getankt, Fahrt beenden" title="Sprechen">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
     </button>
     <div class="live-bar">
       <button type="button" id="live-ende" class="live-btn danger">

@@ -53,17 +53,49 @@ export function delaySum(messages) {
   return messages.filter(significant).reduce((sum, m) => sum + (m.delayMin || 0), 0);
 }
 
+// Mindestens so viele Minuten muss eine Ausweichroute sparen, damit die App sie empfiehlt.
+// Kleinere Gewinne gehen im Alltag unter (Ampeln, Abfahrten, Schätzfehler der Stau-Angabe).
+export const MIN_SAVE_MIN = 10;
+// Zeitwert wie bei der Routenwahl: 12 € pro Stunde = 20 ct pro Minute.
+export const ZEITWERT_EUR_MIN = 0.2;
+
+const round2 = (n) => Math.round(n * 100) / 100;
+
 // Vergleich: bisherige Route (Fahrzeit ohne Stau + Verzögerung) gegen Ausweichroute.
-// Liefert { saveMin, worth, unknown }.
-//  - Sperrung: immer ausweichen.
-//  - Verzögerung bekannt: ausweichen, wenn es mindestens `minSave` Minuten spart.
-//  - Verzögerung unbekannt: anbieten, wenn der Umweg höchstens 15 Minuten länger ist.
-export function compareRoutes({ baseMin, altMin, delayMin, closed = false, minSave = 3 }) {
-  if (!(altMin > 0) || !(baseMin > 0)) return { saveMin: 0, worth: false, unknown: true };
-  if (closed) return { saveMin: delayMin ? Math.round(baseMin + delayMin - altMin) : null, worth: true, unknown: !delayMin };
-  if (!delayMin) return { saveMin: null, worth: altMin - baseMin <= 15, unknown: true, extraMin: Math.max(0, Math.round(altMin - baseMin)) };
+// Liefert { saveMin, worth, unknown, extraKm, extraEur, netEur, reason }.
+//  - Sperrung: immer ausweichen (Mehrkosten werden trotzdem genannt).
+//  - Verzögerung unbekannt: nicht empfehlen (nur anzeigen), weil kein echter Gewinn belegt ist.
+//  - Verzögerung bekannt: nur empfehlen, wenn es mindestens `minSave` Minuten spart UND der Zeitgewinn
+//    (Minuten × 20 ct) mehr wert ist als der zusätzliche Sprit (Mehr-km × Verbrauch × Preis).
+//    reason: 'zeit' (spart zu wenig Zeit) oder 'kosten' (Umweg kostet mehr, als die Zeit wert ist).
+export function compareRoutes({
+  baseMin, altMin, delayMin, closed = false, minSave = MIN_SAVE_MIN,
+  baseKm = null, altKm = null, consumption = 6.5, price = 1.75, zeitwert = ZEITWERT_EUR_MIN,
+}) {
+  if (!(altMin > 0) || !(baseMin > 0)) return { saveMin: 0, worth: false, unknown: true, reason: 'zeit' };
+  const extraKm = baseKm > 0 && altKm > 0 ? Math.round((altKm - baseKm) * 10) / 10 : null;
+  const extraEur = extraKm == null ? 0 : round2((extraKm * consumption) / 100 * price);
+  const kosten = { extraKm, extraEur };
+  if (closed) {
+    return { saveMin: delayMin ? Math.round(baseMin + delayMin - altMin) : null, worth: true, unknown: !delayMin, ...kosten };
+  }
+  if (!delayMin) {
+    return { saveMin: null, worth: false, unknown: true, extraMin: Math.max(0, Math.round(altMin - baseMin)), reason: 'zeit', ...kosten };
+  }
   const saveMin = Math.round(baseMin + delayMin - altMin);
-  return { saveMin, worth: saveMin >= minSave, unknown: false };
+  const netEur = round2(saveMin * zeitwert - extraEur);
+  if (saveMin < minSave) return { saveMin, worth: false, unknown: false, netEur, reason: 'zeit', ...kosten };
+  if (netEur <= 0) return { saveMin, worth: false, unknown: false, netEur, reason: 'kosten', ...kosten };
+  return { saveMin, worth: true, unknown: false, netEur, ...kosten };
+}
+
+// Mehrkosten/Ersparnis an Sprit in Worten: „etwa 1,20 € mehr Sprit (9 km Umweg)“ oder „spart auch Sprit“.
+export function kostenText({ extraKm, extraEur }) {
+  if (extraKm == null) return '';
+  if (extraEur < 0.1 && extraKm < 1) return extraKm <= -1 ? 'spart auch Sprit' : 'kaum Umweg';
+  if (extraKm <= -1) return 'spart auch Sprit';
+  const eur = extraEur.toFixed(2).replace('.', ',');
+  return `etwa ${eur} € mehr Sprit (${Math.round(extraKm)} km Umweg)`;
 }
 
 // Kurztext für Liste und Banner: „Stau · A 40 · 6 km lang · +20 min“.

@@ -1192,3 +1192,16 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .update-toast.weg { opacity: 0; transform: translate(-50%, 10px); }
 #sicherung-meldung.error { color: var(--bad); }
 .sicherung-admin[hidden] { display: none; }
+/* Mikrofon in der Live-Fahrt: groß, unten links, gut mit dem Daumen */
+.live-mikro {
+  left: max(.8rem, env(safe-area-inset-left)); right: auto; width: 66px; height: 66px;
+  color: var(--gold); background: linear-gradient(160deg, var(--ink-2), var(--ink));
+  box-shadow: inset 0 0 0 1px rgba(227, 197, 131, .45), var(--shadow-lg);
+}
+.live-mikro svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.live-mikro.hoert { color: var(--on-gold); background: var(--gold); animation: sprache-puls 1.4s ease-in-out infinite; }
+.live-sprache { display: grid; gap: .6rem; border-left-color: var(--gold); }
+.live-sprache p { margin: 0; }
+.live-sprache.error { border-left-color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .live-mikro.hoert { animation: none; } }
+#live-sprache-ok[hidden], .live-sprache[hidden] { display: none; }
