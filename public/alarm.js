@@ -1,4 +1,6 @@
 // Preis-Alarm: Push-Mitteilungen zur günstigsten Tankstelle in der Nähe.
+import { holeStandort, standortFehlerText } from './geo-hilfe.js';
+
 const $ = (sel) => document.querySelector(sel);
 const form = $('#alarm-form');
 const statusEl = $('#alarm-status');
@@ -203,7 +205,7 @@ async function findPlace(text) {
 function locate() {
   if (!navigator.geolocation) { status('Dein Browser kann den Standort nicht bestimmen.', true); return; }
   status('Bestimme deinen Standort …');
-  navigator.geolocation.getCurrentPosition(async (pos) => {
+  holeStandort().then(async (pos) => {
     const lat = pos.coords.latitude;
     const lon = pos.coords.longitude;
     try {
@@ -216,8 +218,8 @@ function locate() {
     form.elements.ort.value = place.label;
     status('');
   }, (err) => {
-    status(err.code === 1 ? 'Standortfreigabe wurde abgelehnt.' : 'Standort konnte nicht bestimmt werden.', true);
-  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    status(standortFehlerText(err), true);
+  });
 }
 
 function hint(text) {

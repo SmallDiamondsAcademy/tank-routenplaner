@@ -592,6 +592,12 @@ body.live-on .tabs { display: none; }
 .map-locate.waiting svg { animation: blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .map-locate.waiting svg { animation: none; } }
+.map-hinweis {
+  position: absolute; z-index: 1000; top: 64px; right: 10px; left: 10px; max-width: 360px; margin-left: auto;
+  padding: .7rem .9rem; border-radius: 12px; background: var(--card); color: var(--text);
+  box-shadow: var(--shadow-lg); font-size: .9rem; line-height: 1.35; cursor: pointer;
+}
+.map-hinweis[hidden] { display: none; }
 
 /* Abbiegehinweis in der Live-Fahrt */
 .live-turn {

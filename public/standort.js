@@ -3,6 +3,8 @@
 // Gemerkt wird nur, ob der Punkt eingeschaltet ist. Damit der Akku geschont wird, läuft die
 // Standortabfrage nur, solange die Karte zu sehen ist (nicht in anderen Reitern, nicht im Hintergrund,
 // nicht während der Live-Fahrt, die ihren eigenen Punkt hat).
+import { holeStandort, standortFehlerText } from './geo-hilfe.js';
+
 const PREF_KEY = 'tankplaner-standort';
 
 let map;
@@ -16,6 +18,8 @@ let liveOn = false;
 let centerOnNext = false;
 let last = null; // [lat, lng]
 let lastHeading = null;
+let hinweis;
+let hinweisTimer;
 
 export function attachLocation(leafletMap) {
   if (map || !window.L || !navigator.geolocation) return;
@@ -57,8 +61,11 @@ function onButton() {
   wanted = !wanted;
   try { localStorage.setItem(PREF_KEY, wanted ? 'an' : 'aus'); } catch { /* privater Modus */ }
   centerOnNext = wanted;
-  if (!wanted) removeDot();
+  hideHinweis();
+  if (!wanted) { removeDot(); sync(); return; }
   sync();
+  // Schneller erster Punkt: Safari (vor allem am Mac) liefert über watchPosition mit GPS oft lange nichts.
+  holeStandort().then((pos) => { if (wanted) onFix(pos); }, onError);
 }
 
 // Standortabfrage nur, wenn eingeschaltet und die Karte wirklich zu sehen ist.
@@ -101,14 +108,34 @@ function onFix(pos) {
 }
 
 function onError(err) {
-  if (err.code === 1) {
-    // Erlaubnis verweigert: ausschalten, damit nicht ständig nachgefragt wird.
-    wanted = false;
-    try { localStorage.setItem(PREF_KEY, 'aus'); } catch { /* egal */ }
-    removeDot();
-    sync();
-    button.title = 'Standortfreigabe wurde abgelehnt. Bitte in den Einstellungen erlauben.';
+  if (!wanted) return;
+  // Gibt es schon einen Punkt, ist ein einzelner Aussetzer (Tunnel, Funkloch) kein Grund zum Abschalten.
+  if (err?.code !== 1 && last) return;
+  // Gesperrt oder gar kein Standort: ausschalten und sichtbar sagen, woran es liegt.
+  // Vorher blinkte der Knopf endlos oder ging still wieder aus.
+  wanted = false;
+  if (err?.code === 1) { try { localStorage.setItem(PREF_KEY, 'aus'); } catch { /* egal */ } }
+  removeDot();
+  sync();
+  zeigeHinweis(standortFehlerText(err));
+}
+
+function zeigeHinweis(text) {
+  if (!hinweis) {
+    hinweis = L.DomUtil.create('div', 'map-hinweis', map.getContainer());
+    hinweis.setAttribute('role', 'alert');
+    L.DomEvent.disableClickPropagation(hinweis);
+    L.DomEvent.on(hinweis, 'click', hideHinweis);
   }
+  hinweis.textContent = text;
+  hinweis.hidden = false;
+  clearTimeout(hinweisTimer);
+  hinweisTimer = setTimeout(hideHinweis, 15000);
+}
+
+function hideHinweis() {
+  if (hinweis) hinweis.hidden = true;
+  clearTimeout(hinweisTimer);
 }
 
 function removeDot() {
