@@ -3,7 +3,7 @@
 // Danach rechnet openrouteservice die echte Strecke, und die Fahrtkosten kommen mit dem Verbrauch aus „Mein Auto“.
 import { produkt } from './hof-produkte.js';
 import { einkaufsTour, fahrtkosten, oeffnungDeutsch, offenJetzt } from './hof-core.js';
-import { listeHtml, bindListe, loadList } from './hoflaeden.js';
+import { listeHtml, bindListe, loadList, sortimentHtml } from './hoflaeden.js';
 import { loadAuto } from './auto.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 
@@ -131,10 +131,12 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
         return `<li>
           <div class="hof-head"><strong>${esc(hof.name)}</strong> <span class="badge${hof.art === 'discounter' ? '' : ' good'}">${ART[hof.art]}</span>
             ${hof.bio ? '<span class="badge good">Bio</span>' : ''}
+            ${hof.eingetragen ? '<span class="badge gold">vom Hof eingetragen</span>' : ''}
             ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
           ${[hof.adresse, hof.ort].filter(Boolean).length ? `<div class="meta">${esc([hof.adresse, hof.ort].filter(Boolean).join(', '))}</div>` : ''}
           <div>Hier kaufen: ${produkte.map(name).join(', ')}</div>
-          ${hof.oeffnungszeiten ? `<div class="meta">Geöffnet: ${esc(oeffnungDeutsch(hof.oeffnungszeiten))}</div>` : ''}
+          ${hof.oeffnungszeiten ? `<div class="meta">Geöffnet: ${esc(hof.oeffnungFrei ? hof.oeffnungszeiten : oeffnungDeutsch(hof.oeffnungszeiten))}</div>` : ''}
+          ${hof.sortiment?.length ? sortimentHtml(hof.sortiment) : ''}
           ${hof.produkte.some((p) => produkte.includes(p.id) && !p.sicher) ? '<div class="meta">Angebot nur aus dem Namen vermutet, vorher kurz prüfen.</div>' : ''}
         </li>`;
       }).join('')}
