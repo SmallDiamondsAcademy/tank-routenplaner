@@ -66,6 +66,16 @@ window.addEventListener('tankplaner:reichweite', (e) => {
   updateAutoInfo();
   if (!planning && refuelFromForm(false)) form.requestSubmit();
 });
+// Verbrauch von außen (Sprachbefehl „Verbrauch 5,7“ oder Knopf in der Live-Fahrt): in Mein Auto speichern.
+// Steht schon eine Route da, neu planen, damit Tankplan, Füllmenge und Kosten stimmen. Während der Live-Fahrt rechnet live.js.
+window.addEventListener('tankplaner:verbrauch', (e) => {
+  const l = Number(e.detail?.l);
+  if (!Number.isFinite(l) || l < 2 || l > 30) return;
+  form.elements.consumption.value = String(l);
+  storeAuto();
+  updateAutoInfo();
+  if (!liveActive() && !planning && !$('#result').hidden && form.elements.start.value && form.elements.end.value) form.requestSubmit();
+});
 form.addEventListener('input', updateAutoInfo);
 form.addEventListener('change', (e) => {
   if (e.target.closest('#auto')) storeAuto();

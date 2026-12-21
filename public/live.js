@@ -6,13 +6,13 @@ import {
   buildTrack, locate, targetsFrom, nextTarget, key, dueStage, rangeNow, rangeStatus,
   etaMin, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
   turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenTurn,
-  VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks,
+  VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks, rangeForConsumption,
 } from './live-core.js';
 import { fetchTraffic } from './verkehr.js';
 import {
   detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation, freeLiters, stationsAhead, topUpOffer, TOPUP_MIN_L,
 } from './getankt.js';
-import { loadAuto, fullRangeKm } from './auto.js';
+import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel } from './live-hof.js';
 import {
   tileOf, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
@@ -86,6 +86,26 @@ export function setupLive() {
   });
   panel.querySelector('[data-tank="voll"]').addEventListener('click', () => { closeTankPanel(); setRange(fullRangeKm(loadAuto())); });
   panel.querySelector('[data-tank="zu"]').addEventListener('click', closeTankPanel);
+  // Verbrauch unterwegs ändern: Knopf in der Info-Zeile oder Sprachbefehl „Verbrauch 5,7“ (Ereignis).
+  $('#live-verbrauch-knopf').addEventListener('click', toggleVerbrauchPanel);
+  const vp = $('#live-verbrauch');
+  vp.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const l = Number(String(vp.elements.l.value).replace(',', '.'));
+    if (!(l >= 2 && l <= 30)) { vp.elements.l.focus(); return; }
+    closeVerbrauchPanel();
+    setConsumption(l);
+  });
+  vp.querySelectorAll('[data-vb-schritt]').forEach((b) => b.addEventListener('click', () => {
+    const jetzt = Number(String(vp.elements.l.value).replace(',', '.')) || currentConsumption();
+    const neu = Math.min(30, Math.max(2, Math.round((jetzt + Number(b.dataset.vbSchritt)) * 10) / 10));
+    vp.elements.l.value = l1(neu);
+  }));
+  vp.querySelector('[data-vb="zu"]').addEventListener('click', closeVerbrauchPanel);
+  window.addEventListener('tankplaner:verbrauch', (e) => {
+    const l = Number(e.detail?.l);
+    if (s && !e.detail?.ausLive && l >= 2 && l <= 30) setConsumption(l, true);
+  });
   window.addEventListener('tankplaner:reichweite', (e) => {
     if (!s) return;
     const km = e.detail?.voll ? fullRangeKm(loadAuto()) : Number(e.detail?.km);
@@ -219,7 +239,7 @@ export function liveRuhig() {
   if (s.turnDistKm != null && s.turnDistKm < 1.5) return false;
   if (s.distKm != null && s.distKm < 4) return false;
   if (s.hofStop && Math.abs((s.hofStop.routeKm ?? 0) - s.progressKm) < 2) return false;
-  if (!$('#live-stau').hidden || !$('#live-tank').hidden || !$('#live-nachtanken').hidden) return false;
+  if (!$('#live-stau').hidden || !$('#live-tank').hidden || !$('#live-nachtanken').hidden || !$('#live-verbrauch').hidden) return false;
   return true;
 }
 
@@ -285,6 +305,7 @@ export function resumeLive() {
 function stop() {
   if (!s) return;
   closeTankPanel();
+  closeVerbrauchPanel();
   hideTopUp(false);
   if (s.watch != null) navigator.geolocation.clearWatch(s.watch);
   clearInterval(s.simTimer);
@@ -676,6 +697,7 @@ function refueled(t) {
 function toggleTankPanel() {
   const panel = $('#live-tank');
   if (!panel.hidden) { closeTankPanel(); return; }
+  closeVerbrauchPanel();
   panel.elements.km.value = '';
   panel.querySelector('[data-tank="voll"] span').textContent = `Voll getankt (ca. ${fullRangeKm(loadAuto()).toLocaleString('de-DE')} km)`;
   panel.hidden = false;
@@ -688,6 +710,76 @@ function closeTankPanel() {
   if (!panel) return;
   panel.hidden = true;
   $('#live-getankt')?.setAttribute('aria-expanded', 'false');
+}
+
+// ---------- Verbrauch unterwegs ändern ----------
+
+const l1 = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+function currentConsumption() {
+  return Number(trip?.settings?.consumption) || loadAuto().consumption;
+}
+
+function toggleVerbrauchPanel() {
+  const panel = $('#live-verbrauch');
+  if (!panel.hidden) { closeVerbrauchPanel(); return; }
+  closeTankPanel();
+  panel.elements.l.value = l1(currentConsumption());
+  panel.hidden = false;
+  $('#live-verbrauch-knopf').setAttribute('aria-expanded', 'true');
+}
+
+function closeVerbrauchPanel() {
+  const panel = $('#live-verbrauch');
+  if (!panel) return;
+  panel.hidden = true;
+  $('#live-verbrauch-knopf')?.setAttribute('aria-expanded', 'false');
+}
+
+// Neuer Verbrauch: in Mein Auto speichern (gilt auch für die nächste Planung) und die Fahrt neu rechnen.
+// Der Sprit im Tank bleibt gleich, die Reichweite ändert sich im Verhältnis alt zu neu. Damit ändern sich
+// auch Füllmenge, Kosten von Umwegen, Nachtank-Vorschläge und ob der Tank bis zum Ziel reicht.
+// `perSprache`: Die Bestätigung wurde schon vorgelesen, hier nur noch Änderungen am Tankplan ansagen.
+function setConsumption(l, perSprache = false) {
+  if (!s || !trip) return;
+  const old = currentConsumption();
+  const c = saveAuto({ ...loadAuto(), consumption: l }).consumption;
+  trip.settings = { ...trip.settings, consumption: c };
+  // Formular „Mein Auto“ angleichen (app.js); live.js selbst überspringt Ereignisse mit ausLive.
+  if (!perSprache) window.dispatchEvent(new CustomEvent('tankplaner:verbrauch', { detail: { l: c, ausLive: true } }));
+  const text = `Verbrauch ${l1(c)} l/100 km übernommen.`;
+  if (s.rangeLeftKm == null || c === old) {
+    banner(`${text}${s.rangeLeftKm == null ? ' Füllmenge und Kosten rechnen jetzt damit.' : ''}`, 'info', 5000);
+    renderPanel();
+    return;
+  }
+  const km = rangeForConsumption(s.rangeLeftKm, old, c);
+  const driven = Math.max(s.baseKm + s.progressKm, s.odometerKm);
+  const remaining = Math.max(0, s.track.totalKm - s.progressKm);
+  s.startRangeKm = km + driven;
+  s.rangeLeftKm = km;
+  s.rangeFired.clear();
+  const open = s.targets.filter((t) => !s.done.has(key(t)));
+  const { reaches } = reach(km, remaining);
+  const rwText = `${text} Reichweite jetzt ca. ${km} km.`;
+  if (reaches && !s.noTank) {
+    for (const t of open) s.done.add(key(t));
+    s.noTank = true;
+    s.target = null;
+    s.topup.at = Date.now();
+    banner(`${rwText} Das reicht bis zum Ziel.${open.length ? ' Tankstopp gestrichen, es geht direkt zum Ziel.' : ''}`, 'ok', NOTE_MS);
+    say('Mit dem neuen Verbrauch reicht die Reichweite bis zum Ziel.', 'reichweite');
+    if (open.length) rerouteNow();
+  } else if (reaches === false && s.noTank) {
+    s.noTank = false;
+    const t = replacementTarget('verbrauch');
+    banner(`${rwText} Das reicht nicht mehr bis zum Ziel (${km1(remaining)} km).${t ? ` Tankstopp: ${t.brand || t.name}, ${price3(t.price)} €/l, bei km ${Math.round(t.routeKm)}.` : ' Sag „Tanken“, dann suche ich eine günstige Tankstelle.'}`, 'warn', NOTE_MS);
+    say(`Mit dem neuen Verbrauch reicht die Reichweite nicht bis zum Ziel.${t ? ` Neues Tankziel: ${t.brand || t.name}.` : ''}`, 'reichweite');
+  } else {
+    banner(rwText, 'info', 5000);
+  }
+  drawStations();
+  renderPanel();
 }
 
 // Neue Restreichweite laut Bordcomputer. Mindestens 40 km mehr als bisher = getankt.
@@ -1248,7 +1340,13 @@ function renderPanel() {
     const age = Math.round((Date.now() - s.pricesAt) / 60000);
     info.push(`<span class="chip">${s.refreshing ? 'Prüfe Preise …' : `Preis von vor ${age} min`}</span>`);
   }
-  $('#live-info').innerHTML = info.join('');
+  // Nur die Hinweise neu zeichnen: Der Verbrauchs-Knopf bleibt stehen, damit kein Antippen verloren geht.
+  const chips = info.join('');
+  const box = $('#live-chips');
+  if (box.dataset.html !== chips) { box.innerHTML = chips; box.dataset.html = chips; }
+  const vk = $('#live-verbrauch-knopf');
+  vk.querySelector('span').textContent = `${l1(currentConsumption())} l/100 km`;
+  vk.setAttribute('aria-label', `Verbrauch ${l1(currentConsumption())} Liter auf 100 Kilometer. Antippen zum Ändern.`);
   $('#live-preise span').textContent = s.noTank ? 'Tanken' : 'Preise prüfen';
   // Navigation zur Tankstelle, danach zum Ziel.
   const nav = $('#live-nav');
