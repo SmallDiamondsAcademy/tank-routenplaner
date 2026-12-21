@@ -109,6 +109,19 @@
           </label>
           <p id="share-status" class="meta" role="status" aria-live="polite"></p>
         </div>
+        <div id="live-start" class="card live-start" hidden>
+          <h2><span class="h-icon" aria-hidden="true">🧭</span> Live-Fahrt mit Tank-Alarm</h2>
+          <p data-live-ziel></p>
+          <p class="meta">Die App muss dafür offen bleiben, der Bildschirm bleibt dann an. Am besten das Handy in die Halterung
+            und laden. Für die Abbiege-Navigation kannst du Google Maps oder Apple Karten öffnen. Solange die im Vordergrund sind, kommt von hier aber kein Alarm.</p>
+          <div class="row">
+            <button type="button" class="primary" data-live="start">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+              Live-Fahrt starten
+            </button>
+            <button type="button" class="ghost" data-live="probe">Probefahrt ansehen</button>
+          </div>
+        </div>
         <div id="nl" class="card"></div>
         <div id="einkauf-teaser" class="card" hidden></div>
         <div id="map"></div>
@@ -222,6 +235,29 @@
       </div>
     </section>
   </main>
+
+  <section id="live" class="live" hidden aria-label="Live-Fahrt">
+    <div id="live-map"></div>
+    <div class="live-top">
+      <div id="live-ziel" class="live-ziel" aria-live="polite"></div>
+      <div id="live-info" class="chips live-info"></div>
+      <p id="live-banner" class="live-banner" role="alert" hidden></p>
+      <p id="live-sim" class="live-sim" hidden>Probefahrt im Zeitraffer</p>
+    </div>
+    <button type="button" id="live-mitte" class="live-fab" hidden aria-label="Karte wieder auf mich zentrieren">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+    </button>
+    <div class="live-bar">
+      <button type="button" id="live-ende" class="live-btn danger">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Beenden</span></button>
+      <button type="button" id="live-ton" class="live-btn" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Ton</span></button>
+      <button type="button" id="live-preise" class="live-btn">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span>Preise prüfen</span></button>
+      <a id="live-nav" class="live-btn primary-btn" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Navigation</span></a>
+    </div>
+  </section>
 
   <footer>
     <p class="legal-links">
