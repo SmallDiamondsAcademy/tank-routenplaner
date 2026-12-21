@@ -126,6 +126,8 @@ export function verstehe(text) {
   if (/^(nur\s+(das\s+)?wichtige?s?|weniger(\s+ansagen)?|(ansagen\s+)?leiser|weniger reden)$/.test(t)) return { typ: 'ansagen', stufe: 'wichtig' };
   if (/^(ansagen\s+(an|ein|normal|wieder an)|alle ansagen|(ansagen\s+)?lauter|mehr ansagen|ton an)$/.test(t)) return { typ: 'ansagen', stufe: 'normal' };
   if (/^(preise\s+(prüfen|aktualisieren|checken|neu laden)|aktuelle preise|neue preise|prüfe (die\s+)?preise)$/.test(t)) return { typ: 'preise' };
+  // Pause gegen Müdigkeit: Rastplätze und kleine Cafés voraus zeigen.
+  if (/^((eine\s+|ne\s+)?pause( machen| bitte)?|(ich\s+)?(brauche|will|möchte|muss)\s+(eine\s+|ne\s+|mal\s+(eine\s+|ne\s+)?)?pause( machen)?|(ich bin\s+)?(so\s+|sehr\s+|total\s+)?müde|kaffee(pause)?|(einen\s+)?kaffee trinken|wo gibt es (einen\s+)?kaffee|rast(platz)?|rast machen|pausenplatz( suchen)?)$/.test(t)) return { typ: 'pause' };
   if (/^(ausweichen|umfahren|ausweichroute( nehmen)?|stau umfahren)$/.test(t)) return { typ: 'ja', was: 'stau' };
   if (/^(ja|ja bitte|okay ja|hinfahren|da hin(fahren)?|dahin(fahren)?|fahr(e)? (da\s*)?hin|anfahren|nehmen|machen)$/.test(t)) return { typ: 'ja' };
   if (/^(nein|nein danke|route behalten|weiterfahren|ignorieren|nicht nötig)$/.test(t)) return { typ: 'nein' };
@@ -196,6 +198,7 @@ export function bestaetigung(b) {
     case 'beenden': return 'Fahrt beendet.';
     case 'ansagen': return { normal: 'Ansagen an.', wichtig: 'Nur noch Wichtiges.', aus: 'Ansagen aus.' }[b.stufe];
     case 'preise': return 'Ich prüfe die Preise.';
+    case 'pause': return 'Ich suche dir einen Platz für eine Pause.';
     case 'ja': return b.was === 'stau' ? 'Ich weiche aus.' : 'Okay.';
     case 'nein': return 'Okay, nicht.';
     case 'planen': return 'Ich plane die Route.';

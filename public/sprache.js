@@ -186,6 +186,7 @@ export async function fuehreAus(text) {
     if (b.typ === 'unbekannt') sage('Das habe ich nicht verstanden.');
     return;
   }
+  if (b.typ === 'pause') throw new Error('Pausenvorschläge gibt es während der Live-Fahrt. Starte die Fahrt, dann sag „Pause“.');
   const msg = bestaetigung(b);
   zeige(msg);
   sage(msg);
@@ -226,7 +227,7 @@ export async function fuehreAus(text) {
 
 // ---------- Befehle während der Live-Fahrt ----------
 
-const LIVE_BEISPIELE = '„Tanken“, „Getankt, Reichweite 600“, „Voll getankt“, „Verbrauch 5,7“, „Hinfahren“, „Preise prüfen“, „Nur Wichtiges“, „Stumm“, „Fahrt beenden“';
+const LIVE_BEISPIELE = '„Tanken“, „Getankt, Reichweite 600“, „Voll getankt“, „Pause“, „Verbrauch 5,7“, „Hinfahren“, „Preise prüfen“, „Nur Wichtiges“, „Stumm“, „Fahrt beenden“';
 
 async function fuehreLiveAus(b, text) {
   const nurPlanung = ['route', 'planen', 'fahrt', 'probe', 'tauschen', 'leeren'];
@@ -246,9 +247,13 @@ async function fuehreLiveAus(b, text) {
     // Was steht gerade zur Wahl? Angebot zum Nachtanken oder Stau-Ausweichroute.
     const tank = sichtbar('#live-nachtanken');
     const stau = sichtbar('#live-stau');
-    const knopf = (b.was === 'stau' || (!tank && stau))
+    const pause = sichtbar('#live-pause');
+    // Pausenvorschlag: „Ja/Hinfahren“ nimmt den ersten Ort, „Nein“ heißt später.
+    const pauseKnopf = pause && !tank && b.was !== 'stau'
+      ? $(ja ? '#live-pause [data-pause-hin="0"]' : '#live-pause [data-pause="spaeter"]') : null;
+    const knopf = pauseKnopf || ((b.was === 'stau' || (!tank && stau))
       ? (stau ? $(`#live-stau [data-stau="${ja ? 'ja' : 'nein'}"]`) : null)
-      : (tank ? $(`#live-nachtanken [data-nt="${ja ? 'ja' : 'nein'}"]`) : null);
+      : (tank ? $(`#live-nachtanken [data-nt="${ja ? 'ja' : 'nein'}"]`) : null));
     if (!knopf) {
       if (ja && !b.was) { zeige(bestaetigung({ typ: 'tanken' })); sage(bestaetigung({ typ: 'tanken' })); window.dispatchEvent(new CustomEvent('tankplaner:tanken')); return; }
       const msg = 'Gerade gibt es nichts zu bestätigen.';
@@ -271,6 +276,7 @@ async function fuehreLiveAus(b, text) {
       return;
     }
     case 'preise': sage(msg); $('#live-preise').click(); return;
+    case 'pause': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:pause')); return;
     case 'tanken': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:tanken')); return;
     case 'reichweite': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { km: b.km } })); return;
     case 'getankt': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { voll: true } })); return;

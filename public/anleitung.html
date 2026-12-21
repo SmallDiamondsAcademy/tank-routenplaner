@@ -37,6 +37,7 @@
         <a href="#auto">Mein Auto</a>
         <a href="#live">Live-Fahrt</a>
         <a href="#verkehr">Verkehr &amp; Umleitung</a>
+        <a href="#pause">Pausen gegen Müdigkeit</a>
         <a href="#getankt">Getankt &amp; Tanken</a>
         <a href="#ersparnis">Deine Ersparnis</a>
         <a href="#beutezug">Beutezug &amp; Goldroute</a>
@@ -108,6 +109,19 @@
       <h3><span aria-hidden="true">🚧</span> Verkehr &amp; Umleitung</h3>
       <p>Staus, Baustellen und Sperrungen auf deutschen Autobahnen stehen direkt bei deiner Route (Daten der Autobahn GmbH des Bundes).</p>
       <p>In der Live-Fahrt schaut die App alle paar Minuten auf die nächsten 200 km. Eine <strong>Ausweichroute</strong> schlägt sie nur vor, wenn sie mindestens 10 Minuten spart und sich auch beim Sprit rechnet. Bei einer Vollsperrung meldet sie sich immer, mit den Mehrkosten. Du entscheidest mit „Ausweichen“ oder „Route behalten“.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="pause">
+      <h3><span aria-hidden="true">☕</span> Pausen gegen Müdigkeit</h3>
+      <p>In der Live-Fahrt achtet die App mit darauf, dass du wach bleibst. Grundlage ist die Empfehlung von ADAC und ACE, spätestens nach <strong>2 Stunden</strong> eine Pause zu machen (bei schneller Fahrt auch nach 200 km). Die Zeit zählt aber nicht immer gleich:</p>
+      <ul>
+        <li><strong>Nachts</strong> zählt jede Minute mehr, am stärksten zwischen 1 und 5 Uhr (Leistungstief, nach Hinweisen der Berufsgenossenschaft BGN und des ÖAMTC), etwas mehr auch im <strong>Mittagstief</strong> zwischen 13 und 15 Uhr.</li>
+        <li><strong>Stop-and-go und Stau</strong> strengen an und zählen mehr, ebenso lange <strong>gleichförmige Autobahnfahrt</strong> (Monotonie).</li>
+        <li>Stehst du <strong>15 Minuten</strong> (z. B. Pause, Powernap von 10 bis 20 Minuten), beginnt die Zählung neu.</li>
+      </ul>
+      <p>Ist eine Pause fällig, erscheint dezent eine Karte mit Vorschlägen an den nächsten Ausfahrten: <strong>kleine Cafés, Hofcafés und Bäckereien</strong> für einen preiswerten Kaffee und <strong>Rastplätze</strong> zum Beine vertreten. Ketten und Fastfood zeigt die App bewusst nicht. „Hinfahren“ baut den Ort als Zwischenstopp ein, danach geht es weiter zum Ziel. „Später“ fragt nach etwa 30 Minuten noch einmal. Per Sprache: <q>Pause</q> oder <q>Ich bin müde</q>.</p>
+      <p><strong>Beruflich unterwegs?</strong> In „Mein Auto“ das Häkchen „Ich fahre beruflich“ setzen. Dann erinnert die App an die EU-Lenkzeiten (Verordnung 561/2006): 30 Minuten vor 4,5 Stunden Lenkzeit, und dann an die Pause von 45 Minuten (teilbar in 15 + 30 Minuten), außerdem vor 9 Stunden Tageslenkzeit. Vorschläge zeigen dann zuerst Rastplätze.</p>
+      <p class="hint">Die Bewertung ist eine Hilfe auf Grundlage dieser Empfehlungen, kein Messgerät, und ersetzt nicht den Fahrtenschreiber. Wer müde ist, macht sofort Pause. Quellen: <a href="https://www.adac.de/verkehr/verkehrssicherheit/verkehrsmedizin/muedigkeit-sekundenschlaf-auto/" target="_blank" rel="noopener">ADAC</a>, <a href="https://www.ace.de/verkehrssicherheit/tipps-sicheres-fahren/muedigkeit-am-steuer/" target="_blank" rel="noopener">ACE</a>, <a href="https://www.bgn.de/praevention-arbeitshilfen/sicher-und-gesund/themenseite-verkehrssicherheit/praxishilfen/9-September-CD-Aufgewacht.pdf" target="_blank" rel="noopener">BGN</a>, <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32006R0561" target="_blank" rel="noopener">VO (EG) 561/2006</a>.</p>
     </section>
 
     <section class="card anl-abschnitt" id="getankt">
@@ -223,6 +237,7 @@
           <tr><td><q data-typ="nein">Nein danke</q> · <q data-typ="nein">Route behalten</q></td><td>Angebot ablehnen.</td></tr>
           <tr><td><q data-typ="ja">Ausweichen</q> · <q data-typ="ja">Stau umfahren</q></td><td>Vorgeschlagene Ausweichroute nehmen.</td></tr>
           <tr><td><q data-typ="preise">Preise prüfen</q></td><td>Preise sofort aktualisieren.</td></tr>
+          <tr><td><q data-typ="pause">Pause</q> · <q data-typ="pause">Ich bin müde</q> · <q data-typ="pause">Kaffee</q></td><td>Rastplätze und kleine Cafés an den nächsten Ausfahrten zeigen. „Hinfahren“ nimmt den ersten Vorschlag.</td></tr>
           <tr><td><q data-typ="ansagen" data-stufe="wichtig">Nur Wichtiges</q> · <q data-typ="ansagen" data-stufe="wichtig">Weniger Ansagen</q></td><td>Nur noch wichtige Ansagen.</td></tr>
           <tr><td><q data-typ="ansagen" data-stufe="aus">Stumm</q> · <q data-typ="ansagen" data-stufe="aus">Ton aus</q></td><td>Keine Ansagen mehr.</td></tr>
           <tr><td><q data-typ="ansagen" data-stufe="normal">Ansagen an</q></td><td>Alle Ansagen wieder an.</td></tr>

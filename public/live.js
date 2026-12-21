@@ -18,6 +18,7 @@ import { regionStart, regionUpdate, regionEnde } from './live-region.js';
 import {
   tileOf, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
 } from './tempo-core.js';
+import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -130,6 +131,8 @@ export function setupLive() {
     if (s) hofZiel(h);
     else start(false, null, h);
   });
+  window.addEventListener('tankplaner:pause', () => { if (s) pauseJetzt(); });
+  setupBerufsfahrer();
   $('#live-stau [data-stau="ja"]')?.addEventListener('click', () => answerDetour(true));
   $('#live-stau [data-stau="nein"]')?.addEventListener('click', () => answerDetour(false));
   document.addEventListener('visibilitychange', onVisibility);
@@ -210,6 +213,7 @@ async function start(simulate, restore = null, hofVorab = null) {
   hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp, stopId: s.hofStop?.id });
   regionStart();
   if (hofVorab) banner(`🧺 Los geht's zu ${hofVorab.name}, danach weiter zum Ziel.`, 'ok', 6000);
+  pauseStart({ map: liveMap, track: s.track, stop: hofAlsStopp, say, simulate, restore: restore?.st?.pause });
   await keepAwake();
   if (restore && s) {
     banner(`App aktualisiert${restore.version ? ` auf Version ${restore.version}` : ''}. Die Navigation läuft weiter.${s.wakeLock ? '' : ' Bitte die automatische Bildschirmsperre verlängern.'}`, 'ok', 7000);
@@ -241,7 +245,7 @@ export function liveRuhig() {
   if (s.turnDistKm != null && s.turnDistKm < 1.5) return false;
   if (s.distKm != null && s.distKm < 4) return false;
   if (s.hofStop && Math.abs((s.hofStop.routeKm ?? 0) - s.progressKm) < 2) return false;
-  if (!$('#live-stau').hidden || !$('#live-tank').hidden || !$('#live-nachtanken').hidden || !$('#live-verbrauch').hidden) return false;
+  if (!$('#live-stau').hidden || !$('#live-tank').hidden || !$('#live-nachtanken').hidden || !$('#live-verbrauch').hidden || pauseSichtbar()) return false;
   return true;
 }
 
@@ -262,6 +266,7 @@ export function liveSnapshot(version = null) {
       turnFired: [...s.turnFired].map(([k, v]) => [k, sets(v)]),
       reroutes: s.reroutes, odometerKm: s.odometerKm, lastFix: s.lastFix, heading: s.heading, avgKmh: s.avgKmh,
       arrived: s.arrived, avoid: s.avoid, preference: s.preference, stuetz: s.stuetz, hofStop: s.hofStop || null,
+      pause: pauseSnapshot(),
       declined: sets(s.topup.declined), topupAt: s.topup.at,
       traffic: { announced: sets(s.traffic.announced), handled: sets(s.traffic.handled), detours: s.traffic.detours },
     },
@@ -319,6 +324,7 @@ function stop() {
   $('#live-tempo').hidden = true;
   hofEnde();
   regionEnde();
+  pauseEnde();
   s = null;
   $('#live').hidden = true;
   document.body.classList.remove('live-on');
@@ -455,6 +461,7 @@ function update(point) {
   checkHofStop(point);
   if (onRoute && !s.arrived) hofUpdate(s.progressKm);
   if (!s.arrived) regionUpdate(point, hofListe());
+  if (!s.arrived) pauseUpdate({ progressKm: s.progressKm, kmh: s.speedKmh, odometerKm: s.odometerKm, idx: s.idx ?? 0, avgKmh: s.avgKmh });
   if (!s.arrived && s.progressKm >= s.track.totalKm - 0.3) {
     s.arrived = true;
     banner('Ziel erreicht. Gute Ankunft!', 'ok', 0);
@@ -585,7 +592,7 @@ function viaPoints() {
   const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
   const stops = [];
   if (next) stops.push({ at: [next.lng, next.lat], km: next.routeKm, label: 'Tankstelle' });
-  if (s.hofStop) stops.push({ at: [s.hofStop.lng, s.hofStop.lat], km: s.hofStop.routeKm ?? 0, label: s.hofStop.art === 'automat' ? 'Hofautomat' : 'Hofladen' });
+  if (s.hofStop) stops.push({ at: [s.hofStop.lng, s.hofStop.lat], km: s.hofStop.routeKm ?? 0, label: stoppName(s.hofStop) });
   // Stützpunkt der gewählten Alternativroute, solange er noch vor mir liegt.
   if (s.stuetz && s.progressKm > s.stuetz.routeKm - 0.5) s.stuetz = null;
   if (s.stuetz) stops.push({ at: s.stuetz.at, km: s.stuetz.routeKm, durch: true });
@@ -601,14 +608,22 @@ function routeWahl(durch) {
   return { ...(s.preference !== 'fastest' ? { preference: s.preference } : {}), ...(durch.length ? { durch } : {}) };
 }
 
-// Hof aus der Navi-Karte oder dem Hinweis als Zwischenstopp einbauen, danach weiter zum Ziel.
+const PAUSE_ARTEN = { cafe: 'Café', hofcafe: 'Hofcafé', baeckerei: 'Bäckerei', rastplatz: 'Rastplatz' };
+const istPause = (h) => Boolean(PAUSE_ARTEN[h?.art]);
+function stoppName(h) {
+  return PAUSE_ARTEN[h.art] || (h.art === 'automat' ? 'Hofautomat' : 'Hofladen');
+}
+
+// Hof oder Pausenort aus der Navi-Karte oder dem Hinweis als Zwischenstopp einbauen, danach weiter zum Ziel.
 function hofAlsStopp(h) {
   if (!s) return;
   const from = s.point || pointAt(s.track, s.progressKm).point;
   s.follow = true;
   toggleCenter();
   s.hofStop = { id: h.id, name: h.name, art: h.art, lng: h.lng, lat: h.lat, routeKm: locate([h.lng, h.lat], s.track).routeKm };
-  banner(`🧺 ${h.name} ist als Zwischenstopp eingeplant. Danach geht es weiter zum Ziel.`, 'ok', 6000);
+  // Nur ein Zwischenstopp zur Zeit: ein neuer ersetzt den alten.
+  if (istPause(h)) hofStopErledigt(); else pauseStopErledigt();
+  banner(`${istPause(h) ? '☕' : '🧺'} ${h.name} ist als ${istPause(h) ? 'Pause' : 'Zwischenstopp'} eingeplant. Danach geht es weiter zum Ziel.`, 'ok', 6000);
   const go = () => {
     if (!s?.hofStop) return;
     if (s.navigating) { setTimeout(go, 1000); return; }
@@ -625,6 +640,11 @@ function checkHofStop(point) {
   const passed = s.progressKm > h.routeKm + 1;
   if (!there && !passed) return;
   s.hofStop = null;
+  if (istPause(h)) {
+    pauseStopErledigt();
+    if (there) banner(`☕ Du bist da: ${h.name}. Gute Pause! Danach geht es weiter zum Ziel.`, 'ok', 8000);
+    return;
+  }
   hofStopErledigt();
   if (there) banner(`🧺 Du bist am ${h.art === 'automat' ? 'Hofautomaten' : 'Hofladen'} ${h.name}. Danach geht es weiter zum Ziel.`, 'ok', 8000);
 }
@@ -649,6 +669,7 @@ function useRoute(route, from, viaLegs) {
   if (s.stuetz) s.stuetz.routeKm = locate(s.stuetz.at, s.track).routeKm;
   if (s.simulate) s.simKm = s.progressKm;
   hofRoute(s.track);
+  pauseRoute(s.track);
   if (route.durationMin > 0) s.avgKmh = (route.distanceKm / route.durationMin) * 60;
   // Meldungen auf die neue Route umrechnen: beim nächsten Durchlauf neu holen.
   s.traffic.messages = [];
