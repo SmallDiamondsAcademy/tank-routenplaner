@@ -170,3 +170,9 @@ body.hs-druck { background: #e9e4d8; }
   .hs-druck-leiste { display: none; }
   .hs-blatt { margin: 0; box-shadow: none; width: 210mm; height: 297mm; min-height: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* „Jetzt offen“ (vom Browser berechnet) */
+.hs-status:empty { display: none; }
+.hs-status { display: inline-block; margin-left: .3rem; padding: .05rem .55rem; border-radius: 999px; font-size: .8em; font-weight: 700; white-space: nowrap; }
+.hs-status.offen { background: #e3f3e8; color: #15803d; }
+.hs-status.zu { background: #f7e8e2; color: #a6402e; }

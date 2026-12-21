@@ -94,7 +94,18 @@
       </fieldset>
 
       <h3>Wann und wie erreichbar?</h3>
-      <label>Öffnungszeiten <input name="oeffnungszeiten" maxlength="120" placeholder="z. B. Di–Fr 9–18 Uhr, Sa 8–13 Uhr; Automat rund um die Uhr"></label>
+      <fieldset class="hof-zeiten" id="hof-zeiten">
+        <legend>🕘 Öffnungszeiten <span class="meta">(Wochenplan)</span></legend>
+        <p class="meta">Hak die Tage an, an denen dein Laden offen hat. Dann zeigt die App „Jetzt offen · bis 18 Uhr“ und plant dich
+          bei Fahrern nur ein, wenn sie dich offen antreffen.</p>
+        <label class="hof-check hof-zeiten-rund"><input type="checkbox" name="rund"> <span>Rund um die Uhr (z. B. nur Hofautomat)</span></label>
+        <div class="hof-zeiten-tage" id="hof-zeiten-tage"></div>
+        <div class="row hof-zeiten-knoepfe">
+          <button type="button" class="ghost compact" data-zeiten="werktage">Montag für Di–Fr übernehmen</button>
+          <button type="button" class="ghost compact" data-zeiten="leeren">Alles leeren</button>
+        </div>
+      </fieldset>
+      <label>Hinweis zu den Öffnungszeiten (optional) <input name="oeffnungszeiten" maxlength="120" placeholder="z. B. Im Winter nur samstags · Automat rund um die Uhr"></label>
       <div class="row">
         <label class="wide">Webseite (optional) <input name="website" maxlength="200" inputmode="url" placeholder="www.dein-hof.de"></label>
         <label class="wide">Telefon (optional) <input name="telefon" maxlength="30" inputmode="tel" autocomplete="tel"></label>

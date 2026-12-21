@@ -1,5 +1,6 @@
 // Rechenteil für die Hofläden an der Route (ohne DOM, damit testbar).
 import { aktuelleSpecials, specialZeile } from './hof-specials.js';
+import { statusText } from './oeffnung-core.js';
 
 // Welche Produkte der Einkaufsliste hat dieser Hof? Vermutete Produkte (aus dem Namen) zählen mit.
 export function treffer(hof, liste) {
@@ -299,4 +300,46 @@ export function specialVoraus(hoefe, progressKm, { bisKm = 8, gezeigt = new Set(
       && offenJetzt(x.oeffnungszeiten, now) !== false
       && aktuelleSpecials(x, now).some((sp) => sp.laeuft));
   return h ? { hof: h, special: aktuelleSpecials(h, now).find((sp) => sp.laeuft) } : null;
+}
+
+// ---------- Öffnungszeiten-Text und Einkauf während der Navigation ----------
+
+// Öffnungszeiten eines Hofs als Text: Wochenplan lesbar, dazu ein Hinweis des Hofs; Freitext unverändert.
+export function zeitenText(h) {
+  if (!h?.oeffnungszeiten) return h?.oeffnungHinweis || '';
+  if (h.oeffnungFrei) return h.oeffnungszeiten;
+  return [oeffnungDeutsch(h.oeffnungszeiten), h.oeffnungHinweis].filter(Boolean).join(' · ');
+}
+
+// „Unterwegs einkaufen“ beim Start der Live-Fahrt: die Höfe an der Route, die die Einkaufsliste abdecken
+// und bei der geschätzten Ankunft nicht geschlossen sind. Ankunft = jetzt + Straßen-km / Schnitt (+ Umweg).
+// Höfe ohne Öffnungszeiten (Automaten, unbekannt) bleiben drin. Höchstens `maxStopps` Halte.
+export function einkaufUnterwegs(hoefe, liste, { now = new Date(), kmh = 70, maxStopps = 3, aufenthaltMin = 10 } = {}) {
+  if (!liste?.size || !hoefe?.length) return { stopps: [], fehlt: [...(liste || [])], zu: [] };
+  const ankunft = (h) => new Date(now.getTime() + ((h.routeKm || 0) / Math.max(20, kmh)) * 3600e3);
+  const zu = [];
+  const offen = hoefe.filter((h) => {
+    if (!treffer(h, liste).length) return false;
+    const a = ankunft(h);
+    // Erst ankommen, dann einkaufen: bis 10 Minuten nach Ankunft muss noch offen sein.
+    const ok = offenJetzt(h.oeffnungszeiten, a) !== false
+      && offenJetzt(h.oeffnungszeiten, new Date(a.getTime() + aufenthaltMin * 60000)) !== false;
+    if (!ok) zu.push(h);
+    return ok;
+  });
+  const plan = einkaufsPlan(offen, liste, maxStopps);
+  return {
+    stopps: plan.stopps.map((x) => ({ ...x, ankunft: ankunft(x.hof) })),
+    fehlt: plan.fehlt,
+    zu,
+  };
+}
+
+// Kleines Schild hinter den Öffnungszeiten: „Jetzt offen · bis 18:00 Uhr“ (grün) oder „Geschlossen · öffnet …“.
+// Nur bei Wochenplänen, die sich sicher lesen lassen; der Text enthält keine HTML-Zeichen.
+export function statusZeile(h, now = new Date()) {
+  if (!h?.oeffnungszeiten || h.oeffnungFrei) return '';
+  const t = statusText(h.oeffnungszeiten, now);
+  if (!t) return '';
+  return ` <span class="hof-status ${t.startsWith('Jetzt offen') ? 'offen' : 'zu'}">${t}</span>`;
 }

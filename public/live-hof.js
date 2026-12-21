@@ -5,7 +5,7 @@
 // Besondere Erzeuger (siehe besonderheit in hof-core.js) erscheinen still als zugeklappte Tipp-Zeile,
 // die man antippt, um zu sehen, was es dort gibt. Höchstens TIPP_MAX pro Fahrt und mit TIPP_ABSTAND_MS Pause.
 import { produkt } from './hof-produkte.js';
-import { treffer, offenJetzt, oeffnungDeutsch, hofVoraus, besondererVoraus, tippAngebot, specialVoraus } from './hof-core.js';
+import { treffer, offenJetzt, oeffnungDeutsch, zeitenText, statusZeile, hofVoraus, besondererVoraus, tippAngebot, specialVoraus } from './hof-core.js';
 import { hoefeDerRoute, loadList, specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { preisText, zeitraumText, aktuelleSpecials } from './hof-specials.js';
 import { locate } from './live-core.js';
@@ -173,7 +173,7 @@ export function popupHtml(h, liste = loadList(), now = new Date()) {
   const produkte = h.produkte.length
     ? h.produkte.map((p) => { const info = produkt(p.id); return `<span class="chip${hits.has(p.id) ? ' good' : ''}">${info.icon} ${esc(info.label)}${p.sicher ? '' : ' ?'}</span>`; }).join('')
     : '<span class="chip">Angebot nicht eingetragen</span>';
-  const zeiten = h.oeffnungszeiten ? (h.oeffnungFrei ? h.oeffnungszeiten : oeffnungDeutsch(h.oeffnungszeiten)) : '';
+  const zeiten = zeitenText(h);
   return `<div class="hof-pop">
       <strong>${esc(h.name)}</strong>
       <div class="meta">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}${h.bio ? ' · Bio' : ''}${offen === true ? ' · <b class="ok">jetzt offen</b>' : offen === false ? ' · <b class="zu">jetzt zu</b>' : ''}</div>

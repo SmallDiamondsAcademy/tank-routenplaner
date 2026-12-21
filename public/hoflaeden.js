@@ -3,7 +3,7 @@
 // man alles bekommt. Die Liste bleibt nur auf dem Gerät.
 import { PRODUKTE, produkt } from './hof-produkte.js';
 import { regionenDerRoute, jetztDort } from './regionen.js';
-import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
+import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
 import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
 import { hoefeMitFesten, kommendeFeste, festZeile } from './hof-feste.js';
 import { hofPfad } from './hof-seite-core.js';
@@ -41,6 +41,7 @@ export async function showHoflaeden({ route, getMap }) {
     if (!res.ok) throw new Error(body.error || 'Suche fehlgeschlagen');
     state = { hoefe: body.hoflaeden || [], coords: route.coords, getMap, unvollstaendig: Boolean(body.unvollstaendig) };
     render();
+    window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
   } catch (err) {
     if (my !== request) return;
     el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2>
@@ -142,7 +143,7 @@ export function specialsRouteHtml(liste, now = new Date()) {
       ${liste.map(({ hof: h }) => `<div class="hof-tipp-body hof-special-route">
           <div class="hof-head"><strong>${esc(h.name)}</strong> <span class="meta">km ${h.routeKm} · ${h.detourMin} Min Umweg</span></div>
           ${specialBoxHtml(h, now)}
-          ${h.oeffnungszeiten ? `<p class="meta">Geöffnet: ${esc(h.oeffnungFrei ? h.oeffnungszeiten : oeffnungDeutsch(h.oeffnungszeiten))}</p>` : ''}
+          ${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
           <div class="hof-tipp-btns">
             <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
             <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
@@ -180,7 +181,7 @@ export function tippsHtml(tipps) {
             ${gruende.length ? `<div class="chips">${gruende.map((g) => `<span class="chip${g === 'jetzt offen' ? ' good' : ''}">${esc(g)}</span>`).join('')}</div>` : ''}
             ${h.beschreibung ? `<p class="hof-text">${esc(h.beschreibung)}</p>` : ''}
             ${angebot.length ? `<p class="hof-tipp-was"><strong>Das gibt es dort:</strong></p><ul class="hof-tipp-liste">${angebot.map((z) => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}
-            ${h.oeffnungszeiten ? `<p class="meta">Geöffnet: ${esc(h.oeffnungFrei ? h.oeffnungszeiten : oeffnungDeutsch(h.oeffnungszeiten))}</p>` : ''}
+            ${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
             <div class="hof-tipp-btns">
               <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
               <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
@@ -228,7 +229,7 @@ function hofCard(h, liste) {
       <div class="chips"><span class="chip">km ${h.routeKm}</span><span class="chip">Umweg ca. ${h.detourMin} Min · ${km(h.detourKm)} km</span></div>
       ${h.beschreibung ? `<p class="hof-text">${esc(h.beschreibung)}</p>` : ''}
       ${h.mehr ? `<p class="meta">Außerdem: ${esc(h.mehr)}</p>` : ''}
-      ${h.oeffnungszeiten ? `<p class="meta">Geöffnet: ${esc(h.oeffnungFrei ? h.oeffnungszeiten : oeffnungDeutsch(h.oeffnungszeiten))}</p>` : ''}
+      ${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
       ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}
       <div class="hof-links">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>

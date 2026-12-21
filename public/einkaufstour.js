@@ -2,7 +2,7 @@
 // Hofläden und Hofautomaten (nur Erzeuger, keine Handelsketten), die zusammen die kürzeste Rundfahrt ergeben.
 // Danach rechnet openrouteservice die echte Strecke, und die Fahrtkosten kommen mit dem Verbrauch aus „Mein Auto“.
 import { produkt } from './hof-produkte.js';
-import { einkaufsTour, fahrtkosten, oeffnungDeutsch, offenJetzt, hoefeMitSpecials } from './hof-core.js';
+import { einkaufsTour, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
 import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml } from './hoflaeden.js';
 import { loadAuto } from './auto.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
@@ -150,7 +150,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           ${[hof.adresse, hof.ort].filter(Boolean).length ? `<div class="meta">${esc([hof.adresse, hof.ort].filter(Boolean).join(', '))}</div>` : ''}
           ${specialBoxHtml(hof)}
           <div>Hier kaufen: ${produkte.map(name).join(', ')}</div>
-          ${hof.oeffnungszeiten ? `<div class="meta">Geöffnet: ${esc(hof.oeffnungFrei ? hof.oeffnungszeiten : oeffnungDeutsch(hof.oeffnungszeiten))}</div>` : ''}
+          ${zeitenText(hof) ? `<div class="meta">Geöffnet: ${esc(zeitenText(hof))}${statusZeile(hof)}</div>` : ''}
           ${hof.sortiment?.length ? sortimentHtml(hof.sortiment) : ''}
           ${hof.produkte.some((p) => produkte.includes(p.id) && !p.sicher) ? '<div class="meta">Angebot nur aus dem Namen vermutet, vorher kurz prüfen.</div>' : ''}
         </li>`;
