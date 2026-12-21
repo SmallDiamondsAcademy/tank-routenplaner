@@ -11,6 +11,7 @@ import {
   turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenTurn,
   VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks, rangeForConsumption,
   schaetzeFortschritt, spokenTurnGeschaetzt, hintergrundText,
+  NORDEN_KEY, naechsterWinkel, drehKante, punktHoehe,
 } from './live-core.js';
 import { fetchTraffic } from './verkehr.js';
 import {
@@ -209,7 +210,9 @@ export function setupLive() {
   window.addEventListener('hofliste', renderEinkauf);
   window.addEventListener('tankplaner:hoflaeden', renderEinkauf);
   $('#live-ende').addEventListener('click', stop);
-  $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); } });
+  $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); dreheKarte(); } });
+  $('#live-kompass').addEventListener('click', toggleNorden);
+  window.addEventListener('resize', () => { if (s) { kartenGroesse(); recenter(); } });
   $('#live-ton').addEventListener('click', cycleVoice);
   $('#live-tempo').addEventListener('click', toggleTempo);
   $('#live-fahrt').addEventListener('click', toggleDetails);
@@ -1660,7 +1663,11 @@ function setupMap() {
   if (!liveMap) {
     liveMap = L.map('live-map', { zoomControl: false, attributionControl: true });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(liveMap);
-    liveMap.on('dragstart', () => { if (s) { s.follow = false; toggleCenter(); } });
+    // Wer die Karte verschiebt, will sich umsehen: dann Norden oben, bis „Zentrieren“ gedrückt wird.
+    liveMap.on('dragstart', () => { if (s) { s.follow = false; toggleCenter(); dreheKarte(); } });
+    // Infofenster (Tankstelle, Stau) aufrecht lesen: solange eins offen ist, steht die Karte nach Norden.
+    liveMap.on('popupopen', () => { popupOffen = true; dreheKarte(); });
+    liveMap.on('popupclose', () => { popupOffen = false; dreheKarte(); });
   }
   liveMap.eachLayer((l) => { if (!(l instanceof L.TileLayer)) l.remove(); });
   routeLayer = L.layerGroup().addTo(liveMap);
@@ -1673,8 +1680,11 @@ function setupMap() {
   trafficLayer = L.layerGroup().addTo(liveMap);
   detourLayer = L.layerGroup().addTo(liveMap);
   drawStations();
-  setTimeout(() => { liveMap.invalidateSize(); liveMap.setView(latlngs[0], 15); }, 0);
+  drehWinkel = 0; pfeilWinkel = 0; popupOffen = false;
+  kartenGroesse();
+  setTimeout(() => { liveMap.invalidateSize(); liveMap.setView(latlngs[0], 15); kartenGroesse(); }, 0);
   toggleCenter();
+  renderKompass();
 }
 
 function drawStations() {
@@ -1733,24 +1743,92 @@ function moveMarker() {
   posMarker.setLatLng(ll);
   const arrow = posMarker.getElement()?.querySelector('.live-arrow');
   if (arrow) {
-    arrow.style.transform = `rotate(${s.heading ?? 0}deg)`;
+    pfeilWinkel = naechsterWinkel(pfeilWinkel, s.heading);
+    arrow.style.transform = `rotate(${pfeilWinkel}deg)`;
     arrow.style.opacity = s.heading == null ? '0' : '1';
   }
   if (s.idx != null) drivenLine.setLatLngs(s.track.coords.slice(0, s.idx + 1).map(([lon, lat]) => [lat, lon]).concat([ll]));
   if (s.follow) recenter();
+  dreheKarte();
 }
 
 function recenter() {
   if (!liveMap || !s?.point) return;
   // Schneller unterwegs weiter heraus, vor dem Abbiegen nah heran (siehe liveZoom).
   const zoom = liveZoom(s.speedKmh, s.turn && !s.arrived ? s.turnDistKm : null);
-  // Den eigenen Punkt in die Mitte des freien Kartenbereichs legen (zwischen Infokarte oben und Leiste unten).
-  const h = liveMap.getSize().y;
-  const top = $('.live-top').getBoundingClientRect().bottom;
-  const bar = $('.live-bar').getBoundingClientRect().top;
-  const shift = Math.max(-h / 3, Math.min(h / 3, (top + bar) / 2 - h / 2));
-  const px = liveMap.project([s.point[1], s.point[0]], zoom).subtract([0, shift]);
+  const ziel = zielPunkt();
+  const size = liveMap.getSize();
+  const px = liveMap.project([s.point[1], s.point[0]], zoom).subtract([ziel.x - size.x / 2, ziel.y - size.y / 2]);
   liveMap.setView(liveMap.unproject(px, zoom), zoom, { animate: true });
+}
+
+// Wo der eigene Punkt in der Karte stehen soll (Pixel im Kartenelement). Um genau diesen Punkt
+// dreht sich die Karte, damit das Auto beim Drehen fest an seinem Platz bleibt.
+function zielPunkt() {
+  const el = liveMap.getContainer();
+  const live = $('#live').getBoundingClientRect();
+  const top = $('.live-top').getBoundingClientRect().bottom - live.top;
+  const bar = $('.live-bar').getBoundingClientRect().top - live.top;
+  const h = live.height;
+  const y = Math.max(h / 6, Math.min(h * 5 / 6, punktHoehe(top, bar, !nordenOben())));
+  return { x: live.width / 2 - el.offsetLeft, y: y - el.offsetTop };
+}
+
+// ---------- Karte in Fahrtrichtung drehen (Auto fest, zeigt nach oben) ----------
+// Leaflet kann selbst nicht drehen. Darum dreht sich das ganze Kartenelement per CSS um den eigenen Punkt.
+// Damit dabei keine leeren Ecken entstehen, ist es im Drehmodus ein Quadrat so groß wie die Bildschirm-Diagonale.
+// Preis-Fähnchen und Stau-Zeichen drehen über --gegen zurück und bleiben lesbar.
+let drehWinkel = 0; let pfeilWinkel = 0; let popupOffen = false;
+function nordenOben() {
+  try { return localStorage.getItem(NORDEN_KEY) === 'an'; } catch { return false; }
+}
+function kartenGroesse() {
+  if (!liveMap) return;
+  const el = liveMap.getContainer();
+  const dreht = !nordenOben();
+  el.classList.toggle('dreht', dreht);
+  $('#live').classList.toggle('karte-dreht', dreht);
+  if (dreht) {
+    const live = $('#live').getBoundingClientRect();
+    const d = drehKante(live.width, live.height);
+    Object.assign(el.style, { width: `${d}px`, height: `${d}px`, left: `${(live.width - d) / 2}px`, top: `${(live.height - d) / 2}px` });
+  } else {
+    Object.assign(el.style, { width: '', height: '', left: '', top: '' });
+  }
+  liveMap.invalidateSize({ pan: false });
+  dreheKarte();
+}
+function dreheKarte() {
+  if (!liveMap) return;
+  const el = liveMap.getContainer();
+  const mitDrehen = !!s && !nordenOben() && s.follow && !popupOffen && s.heading != null;
+  drehWinkel = naechsterWinkel(drehWinkel, mitDrehen ? s.heading : 0);
+  if (!mitDrehen && drehWinkel % 360 === 0) drehWinkel = 0;
+  const p = zielPunkt();
+  el.style.transformOrigin = `${p.x}px ${p.y}px`;
+  el.style.transform = `rotate(${-drehWinkel}deg)`;
+  el.style.setProperty('--gegen', `${drehWinkel}deg`);
+  $('#live-kompass')?.style.setProperty('--nadel', `${-drehWinkel}deg`);
+}
+function toggleNorden() {
+  try {
+    if (nordenOben()) localStorage.removeItem(NORDEN_KEY); else localStorage.setItem(NORDEN_KEY, 'an');
+  } catch { /* privater Modus */ }
+  if (s) s.follow = true;
+  toggleCenter();
+  kartenGroesse();
+  recenter();
+  renderKompass();
+  banner(nordenOben() ? 'Karte: Norden oben' : 'Karte: Fahrtrichtung oben', 'info', 2500);
+}
+function renderKompass() {
+  const b = $('#live-kompass');
+  if (!b) return;
+  const n = nordenOben();
+  b.setAttribute('aria-pressed', String(!n));
+  b.title = n ? 'Norden oben. Tippen: Karte dreht mit der Fahrtrichtung' : 'Fahrtrichtung oben. Tippen: Norden oben';
+  b.setAttribute('aria-label', b.title);
+  b.querySelector('small').textContent = n ? 'Nord' : 'Fahrt';
 }
 
 function toggleCenter() {

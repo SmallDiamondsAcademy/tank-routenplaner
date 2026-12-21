@@ -25,3 +25,23 @@ test('zielKarteZeigen: schlank, außer Tankstopp nah, Ziel erreicht oder Details
   assert.equal(zielKarteZeigen({ details: false, arrived: true, targetDistKm: null }), true);
   assert.equal(zielKarteZeigen({ details: true, arrived: false, targetDistKm: 80 }), true);
 });
+
+import { naechsterWinkel, drehKante, punktHoehe } from '../public/live-core.js';
+
+test('Kartendrehung geht den kurzen Weg über 0°/360°', () => {
+  assert.equal(naechsterWinkel(0, 90), 90);
+  assert.equal(naechsterWinkel(350, 10), 370);
+  assert.equal(naechsterWinkel(370, 350), 350);
+  assert.equal(naechsterWinkel(10, 350), -10);
+  assert.equal(naechsterWinkel(720, 0), 720);
+  assert.equal(naechsterWinkel(45, null), 45);
+});
+
+test('gedrehte Karte deckt den ganzen Bildschirm ab', () => {
+  assert.ok(drehKante(390, 844) >= Math.hypot(390, 844));
+});
+
+test('mit Fahrtrichtung oben steht das Auto weiter unten', () => {
+  assert.equal(punktHoehe(100, 700, false), 400);
+  assert.ok(punktHoehe(100, 700, true) > 500);
+});

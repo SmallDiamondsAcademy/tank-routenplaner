@@ -546,6 +546,7 @@ body.live-on .tabs { display: none; }
   bottom: calc(6rem + env(safe-area-inset-bottom)); width: 54px; height: 54px; border-radius: 50%; border: 0;
   display: grid; place-items: center; background: var(--card); color: var(--accent); box-shadow: var(--shadow-lg); cursor: pointer;
 }
+.live-fab[hidden] { display: none; }
 .live-fab svg { width: 26px; height: 26px; }
 .live-bar {
   position: absolute; z-index: 1000; left: 0; right: 0; bottom: 0;
@@ -575,6 +576,31 @@ body.live-on .tabs { display: none; }
   background: no-repeat center / 30px 30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l8 19-8-4.5L4 21z' fill='%232563eb' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 #live-map .leaflet-control-attribution { margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
+/* Karte in Fahrtrichtung: live.js macht #live-map zu einem großen Quadrat und dreht es um den eigenen Punkt. */
+#live-map.dreht { inset: auto; transition: transform .8s linear; will-change: transform; }
+#live-map.dreht .live-arrow { transition: transform .8s linear, opacity .3s; }
+#live-map.dreht .pin { transform-origin: 0 0; transform: rotate(var(--gegen, 0deg)) translate(-50%, calc(-100% - 8px)); transition: transform .8s linear; }
+#live-map.dreht .verkehr-pin { transform: rotate(var(--gegen, 0deg)); transition: transform .8s linear; }
+#live-map.dreht .leaflet-control-attribution { display: none; }
+.live-osm { display: none; }
+.live.karte-dreht .live-osm {
+  display: block; position: absolute; z-index: 999; right: 0; bottom: calc(76px + env(safe-area-inset-bottom));
+  padding: 1px 6px; font-size: 10px; color: var(--muted); border-top-left-radius: 8px;
+  background: color-mix(in srgb, var(--card) 82%, transparent); pointer-events: none;
+}
+.live-kompass {
+  bottom: calc(6rem + 54px + .8rem + env(safe-area-inset-bottom)); width: 48px; height: 48px; right: max(1.0875rem, env(safe-area-inset-right));
+  grid-template-rows: 1fr auto; padding: 4px 0 3px; gap: 0;
+}
+.live-kompass svg { width: 24px; height: 24px; stroke: none; }
+.live-kompass .nadel { transform-origin: 12px 12px; transform: rotate(var(--nadel, 0deg)); transition: transform .8s linear; }
+.live-kompass .nadel-n { fill: #dc2626; }
+.live-kompass .nadel-s { fill: var(--muted); }
+.live-kompass small { font-size: .6rem; font-weight: 800; line-height: 1; color: var(--text); }
+.live-kompass[aria-pressed="false"] small { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  #live-map.dreht, #live-map.dreht .live-arrow, #live-map.dreht .pin, #live-map.dreht .verkehr-pin, .live-kompass .nadel { transition: none; }
+}
 @media (max-width: 420px) {
   .live-price { min-width: 4.6rem; }
   .live-price .pump { font-size: 1.3rem; }

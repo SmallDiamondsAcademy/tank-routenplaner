@@ -342,3 +342,27 @@ export function hintergrundText(step, distKm, { geschaetzt = false, viaLegs = 0 
   if (!step) return 'Weiter der Route folgen.';
   return `${geschaetzt ? 'In etwa' : 'In'} ${formatDistance(distKm)}: ${turnText(step, viaLegs)}`;
 }
+
+// ---------- Karte in Fahrtrichtung drehen ----------
+// Gespeichert wird nur die Ausnahme „Norden oben“; ohne Eintrag dreht die Karte mit.
+export const NORDEN_KEY = 'tankplaner-karte-norden';
+
+// Nächster Drehwinkel ohne Sprung über 0°/360°: geht immer den kurzen Weg und zählt fortlaufend weiter
+// (aus 350° wird bei Kurs 10° also 370°, nicht 10°), damit die CSS-Drehung nicht einmal ganz herumwirbelt.
+export function naechsterWinkel(aktuell, ziel) {
+  if (ziel == null || Number.isNaN(ziel)) return aktuell;
+  const diff = ((((ziel - aktuell) % 360) + 540) % 360) - 180;
+  return aktuell + diff;
+}
+
+// Kantenlänge der quadratischen, gedrehten Karte: so groß wie die Bildschirm-Diagonale,
+// damit beim Drehen nie eine leere Ecke sichtbar wird.
+export function drehKante(breite, hoehe) {
+  return Math.ceil(Math.hypot(breite, hoehe)) + 2;
+}
+
+// Wo der eigene Punkt auf dem Bildschirm stehen soll (y in Pixeln): zwischen Infokarte oben und Leiste unten.
+// Mit Fahrtrichtung oben weiter unten, damit man mehr von der Straße vor sich sieht.
+export function punktHoehe(oben, unten, gedreht) {
+  return gedreht ? oben + (unten - oben) * 0.68 : (oben + unten) / 2;
+}
