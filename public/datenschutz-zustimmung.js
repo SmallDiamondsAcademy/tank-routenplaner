@@ -34,7 +34,10 @@ export function datenschutzBereit() {
 }
 
 /** Beispiel-Spitznamen für das Eingabefeld, abwechselnd per Zufall. */
-export const BEISPIEL_NAMEN = ['Goldjäger', 'Routenkönig'];
+export const BEISPIEL_NAMEN = [
+  'Goldjäger', 'Routenkönig', 'Spritbaron', 'Literlord', 'Kilometerkaiser', 'Zapfsäulen-Zar',
+  'Sparfürst', 'Dieseldiva', 'Preisflüsterer', 'Rabattritter', 'Herzog von Venlo', 'Centjäger',
+];
 export function beispielName(zufall = Math.random()) {
   return BEISPIEL_NAMEN[Math.floor(zufall * BEISPIEL_NAMEN.length) % BEISPIEL_NAMEN.length];
 }

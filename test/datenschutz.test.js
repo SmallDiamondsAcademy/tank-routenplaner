@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { istBestaetigt, bestaetigung, DATENSCHUTZ_STAND, beispielName } from '../public/datenschutz-zustimmung.js';
+import { istBestaetigt, bestaetigung, DATENSCHUTZ_STAND, beispielName, BEISPIEL_NAMEN } from '../public/datenschutz-zustimmung.js';
 import { bereinigeName, begruessung, NAME_MAX } from '../public/spitzname.js';
 import { parseWunsch, toMeta, fromMeta } from '../lib/wuensche.js';
 
@@ -38,7 +38,9 @@ test('Wunschbox: Spitzname nur, wenn mitgeschickt, ohne E-Mail oder Nummer', () 
   assert.equal(fromMeta('id', toMeta({ ...w, name: undefined })).name, '');
 });
 
-test('Beispielname wechselt zwischen Goldjäger und Routenkönig', () => {
+test('Beispielnamen wechseln und passen ins Feld', () => {
   assert.equal(beispielName(0), 'Goldjäger');
-  assert.equal(beispielName(0.99), 'Routenkönig');
+  assert.equal(beispielName(0.999), BEISPIEL_NAMEN.at(-1));
+  for (const n of BEISPIEL_NAMEN) assert.ok(n.length <= 24, n);
+  assert.equal(new Set(BEISPIEL_NAMEN).size, BEISPIEL_NAMEN.length);
 });
