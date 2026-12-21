@@ -6,6 +6,7 @@ import { PRODUKTE } from './hof-produkte.js';
 import { specialZeile } from './hof-specials.js';
 import { festZeile } from './hof-feste.js';
 import { hofPfad } from './hof-seite-core.js';
+import { GRUENDE } from './hof-melden-core.js';
 
 const DRUCK_WAS = { aufsteller: 'Tischaufsteller', aufkleber: 'Aufkleber', schild: 'Wetterfestes Schild (A4)', paket: 'Starterpaket' };
 
@@ -51,7 +52,7 @@ function abmelden(text = 'Abgemeldet. Der Reiter „Betrieb“ ist auf diesem Ge
 const hofOffen = (h) => h.status === 'pruefung' || Boolean(h.entwurf);
 
 function zahlAmReiter() {
-  const n = liste.filter((w) => w.status === 'pruefung').length + hoefe.filter(hofOffen).length;
+  const n = liste.filter((w) => w.status === 'pruefung').length + hoefe.filter(hofOffen).length + hoefe.filter((h) => h.meldung).length;
   const span = tabBtn().querySelector('span');
   span.innerHTML = `Betrieb${n ? `<b class="tab-zahl" aria-label="${n} zu prüfen">${n}</b>` : ''}`;
 }
@@ -85,6 +86,7 @@ function zeigen() {
   $('#admin-zahlen').innerHTML = [
     kachel(zuPruefen, 'Wünsche zu prüfen', zuPruefen > 0),
     kachel(hoefe.filter(hofOffen).length, 'Hofläden zu prüfen', hoefe.some(hofOffen)),
+    hoefe.some((h) => h.meldung) ? kachel(hoefe.filter((h) => h.meldung).length, 'Höfe gemeldet', true) : '',
     kachel(hoefe.filter((h) => h.status === 'aktiv').length, 'Hofläden freigeschaltet'),
     hoefe.some((h) => h.druckanfrage?.offen) ? kachel(hoefe.filter((h) => h.druckanfrage?.offen).length, 'Druck-Anfragen', true) : '',
     kachel(liste.length - zuPruefen, 'Wünsche öffentlich'),
@@ -190,6 +192,39 @@ function festeHtml(h) {
       <button type="button" class="ghost small danger-text" data-hof-aktion="fest-entfernen" data-fest="${esc(f.id)}">Herausnehmen</button></li>`).join('')}</ul></div>`;
 }
 
+// Angehaltene Specials und Termine: neue bleiben unsichtbar, bis der Betreiber sie zeigt.
+function sofortHtml(h) {
+  if (h.sofortPause) {
+    return `<p class="admin-pause">⏸ Specials und Termine sind ausgeblendet.
+      <button type="button" class="ghost small" data-hof-aktion="sofort-zeigen">Wieder zeigen</button></p>`;
+  }
+  return h.specials?.length || h.feste?.length
+    ? '<button type="button" class="ghost small" data-hof-aktion="sofort-pause">Alle Specials und Termine ausblenden</button>' : '';
+}
+
+const meldungText = (m) => Object.entries(m.gruende).map(([g, n]) => `${n} × ${GRUENDE[g] || g}`).join(' · ');
+
+// Von Nutzern gemeldete Höfe, mit allem, was für die Entscheidung nötig ist.
+function gemeldetHtml(liste) {
+  if (!liste.length) return '';
+  return `<h4>🚩 Gemeldete Einträge</h4><ol class="wunsch-liste">${liste.map((h) => `<li class="wunsch admin-hof" data-hof="${esc(h.id)}"><div class="wunsch-body">
+      <p><strong>${esc(meldungText(h.meldung))}</strong> <span class="meta">zuletzt ${esc(h.meldung.zuletzt.split('-').reverse().join('.'))}</span></p>
+      ${h.daten ? hofDaten(h.daten) : `<h3>${esc(h.name)}</h3>`}
+      ${specialsHtml(h)}${festeHtml(h)}${sofortHtml(h)}
+      <div class="row">
+        <button type="button" class="primary compact" data-hof-aktion="meldung-erledigt">Alles in Ordnung</button>
+        <button type="button" class="ghost" data-hof-aktion="sperren">Hof ausblenden</button>
+        <button type="button" class="ghost danger-text" data-hof-aktion="loeschen">Löschen</button>
+      </div></div></li>`).join('')}</ol>`;
+}
+
+// Gleicher Name am gleichen Ort: vielleicht doppelt, vielleicht gibt sich jemand als der Hof aus.
+function doppeltHtml(h) {
+  const k = (x) => `${x.daten?.name || x.name}|${x.daten?.ort || x.ort}`.toLowerCase().replace(/[^a-z0-9äöüß|]/g, '');
+  return hoefe.some((x) => x.id !== h.id && k(x) === k(h))
+    ? '<p class="admin-pause">⚠ Diesen Namen gibt es an diesem Ort schon. Bitte vor dem Freischalten beim Hof nachfragen.</p>' : '';
+}
+
 function zeigeHoefe() {
   const el = $('#admin-hoefe');
   if (!el) return;
@@ -197,10 +232,12 @@ function zeigeHoefe() {
     el.innerHTML = '<p class="meta">Noch kein Hof eingetragen.</p>';
     return;
   }
+  const gemeldet = hoefe.filter((h) => h.meldung);
   const offen = hoefe.filter(hofOffen);
-  const rest = hoefe.filter((h) => !hofOffen(h));
+  const rest = hoefe.filter((h) => !hofOffen(h) && !h.meldung);
   const druck = hoefe.filter((h) => h.druckanfrage?.offen);
   el.innerHTML = `
+    ${gemeldetHtml(gemeldet)}
     ${druck.length ? `<h4>🖨 Druck-Anfragen</h4><ul class="admin-hoefe-rest">${druck.map((h) => `<li data-hof="${esc(h.id)}">
       <strong>${esc(h.daten?.name || h.name)}</strong> <span class="meta">${esc(h.daten?.ort || h.ort || '')}</span><br>
       ${esc(String(h.druckanfrage.anzahl))} × ${esc(DRUCK_WAS[h.druckanfrage.was] || h.druckanfrage.was)}${h.druckanfrage.hinweis ? ` · „${esc(h.druckanfrage.hinweis)}“` : ''}
@@ -212,10 +249,12 @@ function zeigeHoefe() {
         <div class="wunsch-tags"><span class="badge badge-${esc(h.status)}">${h.entwurf ? 'Änderung' : esc(HOF_STATUS[h.status] || h.status)}</span>
           <span class="meta">${new Date(h.updatedAt).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</span>
           ${h.email ? `<a class="meta" href="mailto:${esc(h.email)}">${esc(h.email)}</a>` : ''}</div>
+        ${h.status === 'pruefung' ? doppeltHtml(h) : ''}
         ${h.daten ? hofDaten(h.daten, h.entwurf ? 'Jetzt sichtbar' : '') : ''}
         ${h.entwurf ? hofDaten(h.entwurf, 'Neue Fassung vom Hof') : ''}
         ${specialsHtml(h)}
         ${festeHtml(h)}
+        ${sofortHtml(h)}
         <form class="admin-form">
           <label>Hinweis an den Hof (optional, z. B. Grund für Ablehnung)
             <textarea name="grund" rows="2" maxlength="300"></textarea></label>
@@ -232,7 +271,7 @@ function zeigeHoefe() {
       ${h.status === 'aktiv' ? `<a class="small" href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}
       ${h.status === 'aktiv' ? '<button type="button" class="ghost small" data-hof-aktion="sperren">Ausblenden</button>' : '<button type="button" class="ghost small" data-hof-aktion="freischalten">Freischalten</button>'}
       <button type="button" class="ghost small danger-text" data-hof-aktion="loeschen">Löschen</button>
-      ${specialsHtml(h)}${festeHtml(h)}</li>`).join('')}</ul></details>` : ''}`;
+      ${specialsHtml(h)}${festeHtml(h)}${sofortHtml(h)}</li>`).join('')}</ul></details>` : ''}`;
 }
 
 const HOF_MELDUNG = {
@@ -245,7 +284,13 @@ const HOF_MELDUNG = {
   loeschen: 'Gelöscht.',
   'special-entfernen': 'Special herausgenommen.',
   'fest-entfernen': 'Termin herausgenommen.',
+  'sofort-pause': 'Ausgeblendet. Auch neue Specials und Termine dieses Hofs erscheinen erst, wenn du sie wieder zeigst.',
+  'sofort-zeigen': 'Specials und Termine sind wieder sichtbar.',
+  'meldung-erledigt': 'Danke. Die Meldungen sind erledigt, alles ist sichtbar.',
 };
+
+// Nach diesen Aktionen hat der Server die Meldungen gelöscht.
+const MELDUNG_WEG = ['sofort-pause', 'sofort-zeigen', 'meldung-erledigt', 'sperren'];
 
 async function hofAktion(id, aktion, grund, specialId, festId) {
   if (aktion === 'loeschen' && !confirm('Diesen Hof endgültig löschen?')) return;
@@ -253,7 +298,7 @@ async function hofAktion(id, aktion, grund, specialId, festId) {
     setStatus('Speichere …');
     const data = await api({ id, aktion, grund, specialId, festId }, '/api/hoefe/admin');
     if (data.geloescht) hoefe = hoefe.filter((h) => h.id !== id);
-    else hoefe = hoefe.map((h) => (h.id === id ? { ...data.hof, name: data.hof.daten.name, ort: data.hof.daten.ort } : h));
+    else hoefe = hoefe.map((h) => (h.id === id ? { ...data.hof, name: data.hof.daten.name, ort: data.hof.daten.ort, ...(h.meldung && !MELDUNG_WEG.includes(aktion) ? { meldung: h.meldung } : {}) } : h));
     setStatus(HOF_MELDUNG[aktion]);
     zeigen();
   } catch (err) {

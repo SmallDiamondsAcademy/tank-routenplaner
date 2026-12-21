@@ -1,7 +1,7 @@
-import { json, error } from '../../../lib/http.js';
+import { json, error, leseJson } from '../../../lib/http.js';
 import { kv } from '../../../lib/alarm-store.js';
 import { fail } from '../alarm/index.js';
-import { parseSchluessel, geheimHash, loadHof, saveHof, deleteHof, parseHof, fuerBesitzer, gleicheDaten, parseDruckanfrage } from '../../../lib/hoefe.js';
+import { parseSchluessel, geheimHash, loadHof, saveHof, deleteHof, parseHof, fuerBesitzer, gleicheDaten, parseDruckanfrage, naechsteAenderung } from '../../../lib/hoefe.js';
 import { zaehlerstand } from '../../../lib/hof-zaehler.js';
 import { druckHtml, DRUCK_FORMATE } from '../../../lib/hof-seite.js';
 
@@ -48,23 +48,25 @@ export async function onRequestPost({ request, env }) {
   try {
     const { antwort, hof, store } = await eigenerHof(request, env);
     if (antwort) return antwort;
-    const body = await request.json().catch(() => null);
-    if (body?.druckanfrage) {
-      const d = parseDruckanfrage(body.druckanfrage);
-      if (d.error) return error(d.error);
-      const neu = { ...hof, druckanfrage: d.value };
-      await saveHof(store, neu);
-      return json({ hof: fuerBesitzer(neu) });
-    }
+    const body = await leseJson(request);
     if (body?.loeschen === true) {
       await deleteHof(store, hof);
       return json({ geloescht: true });
     }
+    const aenderungen = naechsteAenderung(hof);
+    if (!aenderungen) return error('Für heute hast du deinen Eintrag oft genug geändert. Morgen geht es weiter.', 429);
+    if (body?.druckanfrage) {
+      const d = parseDruckanfrage(body.druckanfrage);
+      if (d.error) return error(d.error);
+      const neu = { ...hof, druckanfrage: d.value, aenderungen };
+      await saveHof(store, neu);
+      return json({ hof: fuerBesitzer(neu) });
+    }
     const parsed = parseHof(body);
     if (parsed.error) return error(parsed.error);
-    const neu = { ...hof, email: parsed.value.email, specials: parsed.value.specials, feste: parsed.value.feste, updatedAt: new Date().toISOString() };
+    const neu = { ...hof, email: parsed.value.email, specials: parsed.value.specials, feste: parsed.value.feste, aenderungen, updatedAt: new Date().toISOString() };
     // Specials und Hoffeste gelten sofort. Die übrigen Daten eines freigeschalteten Hofs warten als Entwurf auf Freigabe,
-    // aber nur, wenn sich daran wirklich etwas geändert hat.
+    // aber nur, wenn sich daran wirklich etwas geändert hat. Sind sie angehalten (sofortPause), bleiben sie es, bis der Betreiber sie zeigt.
     if (hof.status === 'aktiv') {
       if (gleicheDaten(parsed.value.daten, hof.daten)) neu.entwurf = null;
       else if (!gleicheDaten(parsed.value.daten, hof.entwurf)) neu.entwurf = parsed.value.daten;

@@ -1,6 +1,7 @@
 // Produkt-Tabelle für Hofläden: Vorlage zum Herunterladen (CSV, öffnet sich in Excel, Numbers, LibreOffice),
 // ausfüllen, wieder hochladen. Wird im Browser (Lesen der Datei) und auf dem Server (Prüfen) gleich genutzt.
 import { PRODUKTE } from './hof-produkte.js';
+import { LINK } from './wortfilter.js';
 
 export const MAX_ZEILEN = 80;
 export const SPALTEN = ['Produkt', 'Kategorie', 'Preis in Euro', 'Einheit', 'Hinweis'];
@@ -9,7 +10,6 @@ const BY_LABEL = new Map(PRODUKTE.flatMap((p) => [[p.id, p.id], [p.label.toLower
 export const kategorieId = (text) => BY_LABEL.get(String(text ?? '').trim().toLowerCase()) || '';
 
 const zelle = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
-const LINK = /(https?:\/\/|www\.)/i;
 
 // "2,50 €", "2.50", "1.234,5" → Zahl; leer → null; Unsinn → NaN.
 export function preisAus(text) {

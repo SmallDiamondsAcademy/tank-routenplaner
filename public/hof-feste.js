@@ -3,6 +3,7 @@
 // Bei freigeschalteten Höfen gelten sie sofort, wie die Saison-Specials. Vorbei = fällt von selbst weg.
 // Gemeinsam für Server (Prüfung beim Speichern) und App (Anzeige), deshalb ohne DOM.
 import { heute } from './hof-specials.js';
+import { pruefeTexte } from './wortfilter.js';
 
 export const FESTE_MAX = 4;
 export const FEST_TITEL_MAX = 60;
@@ -11,7 +12,6 @@ export const FEST_ZEIT_MAX = 30;
 export const FEST_DAUER_MAX_TAGE = 3; // ein Fest, kein Dauerangebot
 export const FEST_VORLAUF_TAGE = 45; // so lange vorher sehen Nutzer es schon an ihrer Route und in Genussrouten
 
-const LINK = /(https?:\/\/|www\.|\b[\w-]+\.(de|com|net|org|nl|eu|ru|xyz|top|info|biz)\b)/i;
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 const TAG_MS = 86400000;
 const WOCHENTAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -50,9 +50,8 @@ export function pruefeFeste(liste, now = new Date()) {
     if (tage(datum, bis) + 1 > FEST_DAUER_MAX_TAGE) return { error: `${nr}: Ein Fest dauert höchstens ${FEST_DAUER_MAX_TAGE} Tage.` };
     if (bis < h) continue; // schon vorbei
     if (tage(h, datum) > 365) return { error: `${nr}: Bitte höchstens ein Jahr im Voraus eintragen.` };
-    for (const t of [titel, text, zeit]) {
-      if (LINK.test(t)) return { error: `${nr}: Links bitte nur ins Feld „Webseite“.` };
-    }
+    const textFehler = pruefeTexte([titel, text, zeit]);
+    if (textFehler) return { error: `${nr}: ${textFehler}` };
     out.push({
       id: typeof roh?.id === 'string' && /^[0-9a-z]{4,12}$/.test(roh.id) ? roh.id : Math.random().toString(36).slice(2, 10),
       titel, text, zeit, datum, bis,

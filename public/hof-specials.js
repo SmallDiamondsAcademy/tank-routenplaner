@@ -2,6 +2,8 @@
 // Ein Hof trägt sie selbst ein (Titel, kurze Beschreibung, optional Preis, Zeitraum von–bis). Sie laufen von selbst ab.
 // Gemeinsam für Server (Prüfung beim Speichern) und App (Anzeige), deshalb ohne DOM.
 
+import { pruefeTexte } from './wortfilter.js';
+
 export const SPECIALS_MAX = 5;
 export const TITEL_MAX = 60;
 export const TEXT_MAX = 200;
@@ -9,7 +11,6 @@ export const EINHEIT_MAX = 20;
 export const DAUER_MAX_TAGE = 120; // ein Special ist etwas Besonderes, kein Dauerangebot
 export const VORLAUF_TAGE = 14; // so lange vor dem Start ist es schon als „ab …“ zu sehen (z. B. Gänse vorbestellen)
 
-const LINK = /(https?:\/\/|www\.|\b[\w-]+\.(de|com|net|org|nl|eu|ru|xyz|top|info|biz)\b)/i;
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 const TAG_MS = 86400000;
 
@@ -54,9 +55,8 @@ export function pruefeSpecials(liste, now = new Date()) {
     if (tage(von, bis) > DAUER_MAX_TAGE) return { error: `${nr}: Ein Special läuft höchstens ${DAUER_MAX_TAGE} Tage. Für Dauerangebote ist die Preisliste da.` };
     if (bis < h) continue; // schon vorbei
     if (tage(h, von) > 365) return { error: `${nr}: Bitte höchstens ein Jahr im Voraus eintragen.` };
-    for (const t of [titel, text, einheit]) {
-      if (LINK.test(t)) return { error: `${nr}: Links bitte nur ins Feld „Webseite“.` };
-    }
+    const textFehler = pruefeTexte([titel, text, einheit]);
+    if (textFehler) return { error: `${nr}: ${textFehler}` };
     const preis = preisZahl(roh?.preis);
     if (Number.isNaN(preis) || (preis != null && (preis < 0 || preis > 10000))) return { error: `${nr}: Der Preis sieht nicht richtig aus (z. B. 14,90).` };
     out.push({

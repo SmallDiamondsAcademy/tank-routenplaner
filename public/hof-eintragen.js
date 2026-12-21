@@ -397,7 +397,8 @@ function statusZeigen(hof) {
     <p>${esc(text)}</p>
     ${hof.grund ? `<p class="meta"><strong>Hinweis vom Betreiber:</strong> ${esc(hof.grund)}</p>` : ''}
     ${hof.entwurf ? '<p class="meta">Deine letzte Änderung wartet auf Freigabe. Bis dahin sehen Nutzer die vorige Fassung. Saison-Specials sind davon ausgenommen und sofort sichtbar.</p>' : ''}
-    ${hof.status === 'aktiv' && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
+    ${hof.status === 'aktiv' && hof.sofortPause ? '<p class="meta"><strong>Deine Specials und Termine werden gerade geprüft</strong> und sind solange nicht zu sehen. Dein Hof selbst bleibt sichtbar.</p>' : ''}
+    ${hof.status === 'aktiv' && !hof.sofortPause && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
     <p class="meta small">Zuletzt geändert: ${new Date(hof.updatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</p>
     ${hofSeiteBox(hof)}`;
   hofSeiteBinden(el);
