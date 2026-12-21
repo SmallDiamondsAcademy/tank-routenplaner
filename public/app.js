@@ -392,12 +392,12 @@ function renderNl({ nl, nlComparison, liters, dePricesUnavailable, deAverage, ve
   const { savingsInNl, nlPrice, bestDePrice } = nlComparison;
   const verdict = savingsInNl > 0
     ? `<span class="good">In den Niederlanden sparst du etwa ${eur(savingsInNl)}</span> pro Füllung (${liters} l), ohne die Anfahrt.`
-    : `<span class="bad">In Deutschland tanken ist günstiger</span>, um etwa ${eur(-savingsInNl)} pro Füllung (${liters} l).`;
+    : `<span class="bad">Nein, lohnt sich gerade nicht.</span> In Deutschland tankst du etwa ${eur(-savingsInNl)} günstiger pro Füllung (${liters} l).`;
   el.innerHTML = `<strong>Lohnt sich Tanken in den Niederlanden?</strong><br>${verdict}<br>
     <span class="meta">${dePricesUnavailable
       ? `Durchschnitt DE: ${literPrice(bestDePrice)} (${esc(deAverage.source)}, Stand ${esc(deAverage.date)})`
-      : `Bester Preis auf deiner Strecke in DE: ${literPrice(bestDePrice)}`}, Durchschnitt NL: ${literPrice(nlPrice)}
-    (${esc(nl.source)}, Stand ${esc(nl.date)}). Einzelne Automaten-Tankstellen in NL können günstiger sein als der Durchschnitt.</span>`;
+      : `Bester Preis auf deiner Strecke in DE: ${literPrice(bestDePrice)}`}, NL geschätzt: ca. ${literPrice(nlPrice)}
+    (Landesdurchschnitt, ${esc(nl.source)}, Stand ${esc(nl.date)}). Einzelne Automaten-Tankstellen in NL können günstiger sein als der Durchschnitt.</span>`;
 }
 
 function renderStations({ stations, nlStations = [], referencePrice, rangeKm }) {
@@ -473,7 +473,7 @@ function renderPlan(p, fuel) {
     const [a, b] = p.plan.stops;
     parts.push(`<p><strong>Erst wenig, dann voll.</strong></p>
       <ol class="steps">
-        <li>Bei km ${a.station.routeKm}: ${stationLabel(a.station)} nur <strong>${a.liters} l</strong> für ${literPrice(a.station.price)} (${eur(a.cost)}).</li>
+        <li>Bei km ${a.station.routeKm}: ${stationLabel(a.station)} nur <strong>${a.liters} l</strong> für ${a.station.estimated ? 'ca. ' : ''}${literPrice(a.station.price)} (${eur(a.cost)}).</li>
         <li>Bei km ${b.station.routeKm}: ${stationLabel(b.station)} den Rest, <strong>${b.liters} l</strong> für ${b.station.estimated ? 'ca. ' : ''}${literPrice(b.station.price)} (${eur(b.cost)}).</li>
       </ol>
       <p>Zusammen <strong>${eur(p.plan.total)}</strong> für ${p.liters} l inkl. Umwege, <span class="good">${eur(p.plan.savingsVsBestSingle)} günstiger</span>
@@ -489,7 +489,7 @@ function renderPlan(p, fuel) {
     const head = v.winner === 'NL'
       ? `<span class="good">Niederlande ist die bessere Wahl</span>, etwa ${eur(v.diff)} günstiger pro Füllung.`
       : v.winner === 'DE'
-        ? `<span class="good">Deutschland ist die bessere Wahl</span>, etwa ${eur(-v.diff)} günstiger pro Füllung.`
+        ? `<span class="bad">Tanken in den Niederlanden lohnt sich gerade nicht.</span> Deutschland ist etwa ${eur(-v.diff)} günstiger pro Füllung.`
         : 'Deutschland und die Niederlande liegen etwa gleich auf (Unterschied unter 1,50 €).';
     parts.push(`<p><strong>Niederlande oder Deutschland?</strong> ${head}<br>
       <span class="meta">Bestes DE-Angebot: ${stationLabel(v.de.station)} ${literPrice(v.de.station.price)} (${eur(v.de.total)}) ·
