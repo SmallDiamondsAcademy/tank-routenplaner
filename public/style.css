@@ -801,7 +801,7 @@ form[hidden] { display: none; }
   content: ""; position: absolute; left: .15rem; top: .42em; width: .62rem; height: .34rem;
   border-left: 1.6px solid var(--gold); border-bottom: 1.6px solid var(--gold); transform: rotate(-45deg);
 }
-.intro-try {
+.intro-try { text-decoration: none;
   margin-top: 1.4rem; min-height: 44px; padding: .4rem 0; display: inline-flex; align-items: center; gap: .45rem;
   background: none; color: var(--gold); font-weight: 700; letter-spacing: .04em; border-bottom: 1px solid rgba(227, 197, 131, .4); border-radius: 0;
 }
@@ -1205,3 +1205,28 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .live-sprache.error { border-left-color: var(--bad); }
 @media (prefers-reduced-motion: reduce) { .live-mikro.hoert { animation: none; } }
 #live-sprache-ok[hidden], .live-sprache[hidden] { display: none; }
+
+/* ---------- Bedienungsanleitung (anleitung.html) ---------- */
+main.anleitung .card + .card { margin-top: 1rem; }
+main.anleitung h3 { font-family: var(--serif); font-size: 1.3rem; text-transform: none; letter-spacing: 0; color: var(--ink, var(--text)); font-weight: 600; margin-top: 0; display: flex; gap: .5rem; align-items: center; }
+main.anleitung h4 { margin-top: 1.25rem; }
+main.anleitung ol, main.anleitung ul { padding-left: 1.2rem; }
+main.anleitung .hint { margin-top: .75rem; }
+.anl-abschnitt { scroll-margin-top: 1rem; }
+.anl-inhalt { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.anl-inhalt a { font-size: .85rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--text); background: var(--card); }
+.anl-inhalt a:hover { border-color: var(--gold); }
+.anl-befehle { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: .5rem; }
+.anl-befehle th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+.anl-befehle td { padding: .55rem .5rem; border-bottom: 1px solid var(--hair, var(--line)); vertical-align: top; line-height: 1.5; }
+.anl-befehle td:first-child { width: 48%; font-weight: 600; }
+.anl-befehle q { white-space: nowrap; }
+@media (max-width: 520px) {
+  .anl-befehle q { white-space: normal; }
+  .anl-befehle thead { display: none; }
+  .anl-befehle tr, .anl-befehle td { display: block; width: auto !important; }
+  .anl-befehle td:first-child { border-bottom: 0; padding-bottom: 0; }
+  .anl-befehle td:last-child { color: var(--muted); padding-top: .15rem; }
+}
+.anl-zurueck { text-align: center; margin: 1.5rem 0 0; }
+.anl-zurueck .button { display: inline-flex; text-decoration: none; padding: .75rem 1.4rem; border-radius: var(--radius-sm); }

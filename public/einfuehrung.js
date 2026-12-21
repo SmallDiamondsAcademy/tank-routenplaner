@@ -111,7 +111,8 @@ export const SEITEN = [
     id: 'los', icon: 'los', eyebrow: 'Los geht’s',
     titel: 'Wohin fährst du?',
     text: 'Tipp auf „Route planen“ und gib Start und Ziel ein. Der Planer sucht dir die günstigsten Tankstellen auf deiner Strecke heraus.',
-    punkte: ['Diese Einführung findest du jederzeit unter „So geht’s“'],
+    punkte: ['Diese Einführung findest du jederzeit unter „So geht’s“', 'Alle Funktionen und Sprachbefehle stehen in der Anleitung'],
+    link: { href: '/anleitung.html', text: 'Zur Anleitung' },
     letzte: true,
   },
 ];
@@ -186,6 +187,7 @@ function init() {
           <h2 ${i === 0 ? 'id="intro-titel"' : ''}>${esc(s.titel)}</h2>
           <p class="intro-text">${esc(einsetzen(s.text, { einkaufTab }))}</p>
           <${s.nummeriert ? 'ol' : 'ul'} class="intro-points${s.nummeriert ? ' schritte' : ''}">${s.punkte.map((p) => `<li>${esc(p)}</li>`).join('')}</${s.nummeriert ? 'ol' : 'ul'}>
+          ${s.link ? `<a class="intro-try" href="${esc(s.link.href)}">${esc(s.link.text)} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
           ${s.tab ? `<button type="button" class="intro-try" data-intro="zeigen" data-i="${i}">Gleich ansehen <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}
         </article>`).join('')}
       </div>
