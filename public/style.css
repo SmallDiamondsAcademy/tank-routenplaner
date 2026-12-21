@@ -528,3 +528,27 @@ body.live-on .tabs { display: none; }
 .turn-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .turn-text strong { font-size: 1.7rem; font-weight: 850; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .turn-text span { font-size: 1rem; font-weight: 600; opacity: .92; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* ---------- Verkehr: Staus, Sperrungen, Ausweichroute ---------- */
+.verkehr h2 small { font-weight: 500; font-size: .8rem; }
+.verkehr-liste { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .5rem; }
+.verkehr-item { display: flex; gap: .65rem; align-items: flex-start; padding: .65rem .75rem; border-radius: var(--radius-sm);
+  background: var(--card-2); border-left: 4px solid var(--amber); }
+.verkehr-item.sperrung { border-left-color: var(--bad); background: var(--bad-soft); }
+.verkehr-item.stau { border-left-color: #dc2626; }
+.verkehr-item > div { display: grid; gap: .15rem; min-width: 0; }
+.verkehr-icon { font-size: 1.3rem; line-height: 1.2; }
+.verkehr-text { font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; }
+.verkehr-frei { font-weight: 600; color: var(--accent-strong); }
+.verkehr-aktiv { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-weight: 600; }
+.verkehr-alt { margin-top: .6rem; padding: .75rem; border-radius: var(--radius-sm); background: #eff6ff; border-left: 4px solid #2563eb; color: #10201b; }
+.verkehr-alt .eyebrow { color: #1d4ed8; }
+.verkehr-pin { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff;
+  border: 2px solid #dc2626; box-shadow: 0 2px 6px rgba(0,0,0,.3); font-size: 15px; line-height: 1; }
+.verkehr-pin.sperrung { border-color: #7f1d1d; background: #fee2e2; }
+.verkehr-pin.warnung { border-color: var(--amber); }
+.live-stau { margin: .5rem 0 0; padding: .8rem 1rem; border-radius: var(--radius-sm); background: #11201c; color: #fff;
+  border-left: 5px solid #dc2626; box-shadow: var(--shadow); font-weight: 650; }
+.live-stau p { margin: 0 0 .6rem; }
+.live-stau-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+.live-stau .ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }

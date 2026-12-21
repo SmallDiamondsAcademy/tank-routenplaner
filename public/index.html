@@ -88,6 +88,7 @@
 
       <section id="result" hidden>
         <div id="summary" class="card"></div>
+        <div id="verkehr" class="card verkehr" hidden></div>
         <div id="tankplan" class="card plan" hidden></div>
         <div id="share" class="card share" hidden>
           <div class="share-row">
@@ -243,6 +244,13 @@
       <div id="live-ziel" class="live-ziel" aria-live="polite"></div>
       <div id="live-info" class="chips live-info"></div>
       <p id="live-banner" class="live-banner" role="alert" hidden></p>
+      <div id="live-stau" class="live-stau" role="alert" hidden>
+        <p data-stau-text></p>
+        <div class="live-stau-btns">
+          <button type="button" class="primary compact" data-stau="ja">Ausweichen</button>
+          <button type="button" class="ghost compact" data-stau="nein">Route behalten</button>
+        </div>
+      </div>
       <p id="live-sim" class="live-sim" hidden>Probefahrt im Zeitraffer</p>
     </div>
     <button type="button" id="live-mitte" class="live-fab" hidden aria-label="Karte wieder auf mich zentrieren">

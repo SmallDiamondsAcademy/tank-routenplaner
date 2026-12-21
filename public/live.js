@@ -7,6 +7,8 @@ import {
   etaMin, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
   turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenDistance,
 } from './live-core.js';
+import { fetchTraffic } from './verkehr.js';
+import { significant, avoidPoints, delaySum, compareRoutes, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,6 +27,13 @@ const SOUND_KEY = 'tankplaner-live-ton';
 const REROUTE_OFF_KM = 0.1;
 const REROUTE_EVERY_MS = 30 * 1000;
 const REROUTE_MAX = 20;
+// Verkehr: Meldungen alle 5 Minuten für die nächsten 200 km prüfen, ab 60 km Entfernung ansagen.
+// Ausweichroute höchstens 4 Mal pro Fahrt suchen und nur, wenn die Stelle noch mindestens 4 km entfernt ist.
+const TRAFFIC_EVERY_MS = 5 * 60 * 1000;
+const TRAFFIC_AHEAD_KM = 200;
+const TRAFFIC_ANNOUNCE_KM = 60;
+const DETOUR_MIN_KM = 4;
+const DETOUR_MAX = 4;
 
 let trip = null; // { route, prices, start, end, fuel, settings }
 let s = null; // Zustand der laufenden Fahrt
@@ -51,6 +60,8 @@ export function setupLive() {
   $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); } });
   $('#live-ton').addEventListener('click', toggleSound);
   $('#live-preise').addEventListener('click', () => refreshPrices(true));
+  $('#live-stau [data-stau="ja"]')?.addEventListener('click', () => answerDetour(true));
+  $('#live-stau [data-stau="nein"]')?.addEventListener('click', () => answerDetour(false));
   document.addEventListener('visibilitychange', onVisibility);
 }
 
@@ -93,6 +104,9 @@ async function start(simulate) {
     sound: localStorage.getItem(SOUND_KEY) !== 'aus',
     avgKmh: route.durationMin > 0 ? (route.distanceKm / route.durationMin) * 60 : 80,
     arrived: false,
+    // Verkehr: gemeldete Staus/Sperrungen, schon angesagte, abgelehnte, und die umfahrenen Stellen.
+    avoid: trip.avoid || [],
+    traffic: { messages: [], at: 0, busy: false, announced: new Set(), handled: new Set(), detours: 0, offer: null },
   };
   unlockAudio();
   document.body.classList.add('live-on');
@@ -125,6 +139,8 @@ function stop() {
   s.wakeLock?.release?.().catch(() => {});
   window.removeEventListener('popstate', onBack);
   speechSynthesis?.cancel?.();
+  clearTimeout(s.traffic.offerTimer);
+  $('#live-stau').hidden = true;
   s = null;
   $('#live').hidden = true;
   document.body.classList.remove('live-on');
@@ -259,6 +275,7 @@ function update(point) {
     say('Ziel erreicht.');
   }
   maybeRefresh();
+  maybeTraffic();
   renderPanel();
   moveMarker();
 }
@@ -278,11 +295,13 @@ async function navigate(from, isReroute) {
   const end = s.track.coords[s.track.coords.length - 1];
   const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
   const via = next ? [[next.lng, next.lat]] : [];
+  // Umfahrene Staus weiter meiden, außer ich stehe schon direkt davor oder dahinter.
+  const avoid = s.avoid.filter((p) => haversineKm(p, from) > 1.5);
   try {
     const res = await fetch('/api/route', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ start: from, via, end }),
+      body: JSON.stringify({ start: from, via, end, ...(avoid.length ? { avoid } : {}) }),
     });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Route konnte nicht berechnet werden.');
@@ -313,8 +332,12 @@ function useRoute(route, from, viaLegs) {
   s.targets = s.targets.map(place);
   s.allStations = s.allStations.map(place);
   if (route.durationMin > 0) s.avgKmh = (route.distanceKm / route.durationMin) * 60;
+  // Meldungen auf die neue Route umrechnen: beim nächsten Durchlauf neu holen.
+  s.traffic.messages = [];
+  s.traffic.at = 0;
   drawRoute();
   drawStations();
+  drawTraffic();
   renderPanel();
 }
 
@@ -462,6 +485,129 @@ async function refreshPrices(manual) {
   }
 }
 
+// ---------- Verkehr: Staus und Sperrungen vor mir, Ausweichroute ----------
+
+function maybeTraffic() {
+  if (!s || s.traffic.busy || s.arrived || (s.idx == null && !s.simulate)) return;
+  if (Date.now() - s.traffic.at < TRAFFIC_EVERY_MS) return;
+  checkTraffic();
+}
+
+async function checkTraffic() {
+  const tr = s.traffic;
+  tr.busy = true;
+  tr.at = Date.now();
+  const track = s.track;
+  try {
+    const idx = s.idx ?? 0;
+    const offset = track.cum[idx];
+    const coords = remainingCoords(track, idx, TRAFFIC_AHEAD_KM);
+    const lastKm = track.cum[Math.min(track.cum.length - 1, idx + coords.length - 1)] - offset;
+    const steps = s.steps.filter((st) => st.km >= s.progressKm - 1);
+    const data = await fetchTraffic(coords, lastKm, steps);
+    if (!s || s.track !== track) return;
+    tr.messages = (data.messages || []).map((m) => ({ ...m, km: m.km + offset }));
+    drawTraffic();
+    announceTraffic();
+  } catch {
+    // Ohne Meldungen geht die Fahrt normal weiter; nächster Versuch in 5 Minuten.
+  } finally {
+    if (s) s.traffic.busy = false;
+  }
+}
+
+function announceTraffic() {
+  const tr = s.traffic;
+  const due = dueMessages(tr.messages, s.progressKm, tr.announced, TRAFFIC_ANNOUNCE_KM);
+  if (!due.length) return;
+  for (const m of due) tr.announced.add(m.id);
+  // Wichtigstes zuerst: Sperrung vor Stau vor Warnung, dann das Nächste.
+  const rank = { sperrung: 0, stau: 1, warnung: 2 };
+  const top = [...due].sort((a, b) => (significant(b) - significant(a)) || rank[a.kind] - rank[b.kind] || a.km - b.km)[0];
+  const dist = Math.max(0, top.km - s.progressKm);
+  const more = due.length > 1 ? ` (+${due.length - 1} weitere Meldung${due.length > 2 ? 'en' : ''})` : '';
+  if (s.sound) beep([[660, 0.15, 0], [520, 0.2, 0.2]]);
+  if (significant(top)) navigator.vibrate?.([200, 100, 200]);
+  banner(`${top.kind === 'sperrung' ? '⛔' : top.kind === 'stau' ? '🚗' : '⚠️'} ${shortLine(top)} in ${km1(dist)} km${more}`, significant(top) ? 'warn' : 'info', 12000);
+  say(spokenMessage(top, dist));
+  offerDetour();
+}
+
+// Ausweichroute um die nächsten bremsenden Stellen suchen und anbieten, wenn sie Zeit spart.
+async function offerDetour() {
+  const tr = s.traffic;
+  if (tr.offer || tr.searching || tr.detours >= DETOUR_MAX || !s.point) return;
+  const ahead = tr.messages.filter((m) => significant(m) && !tr.handled.has(m.id) && m.km - s.progressKm >= DETOUR_MIN_KM);
+  if (!ahead.length) return;
+  const from = s.point;
+  const end = s.track.coords[s.track.coords.length - 1];
+  const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
+  const via = next ? [[next.lng, next.lat]] : [];
+  const points = avoidPoints(ahead, [from, end, ...via]);
+  if (!points.length) return;
+  const relevant = ahead.filter((m) => points.includes(m.at));
+  for (const m of relevant) tr.handled.add(m.id);
+  const avoid = [...s.avoid.filter((p) => haversineKm(p, from) > 1.5), ...points].slice(-3);
+  tr.detours++;
+  tr.searching = true;
+  const track = s.track;
+  try {
+    const res = await fetch('/api/route', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ start: from, via, end, avoid }),
+    });
+    const alt = await res.json();
+    if (!res.ok) throw new Error(alt.error);
+    if (!s || s.track !== track) return;
+    const leftKm = Math.max(0, s.track.totalKm - s.progressKm);
+    const baseMin = (leftKm / s.avgKmh) * 60;
+    const closed = relevant.some((m) => m.kind === 'sperrung');
+    const delay = delaySum(relevant);
+    const cmp = compareRoutes({ baseMin, altMin: alt.durationMin, delayMin: delay, closed, minSave: 5 });
+    if (!cmp.worth) {
+      banner(`Ausweichen lohnt sich nicht: Die Umfahrung wäre nicht schneller. Bleib auf der Route.`, 'info', 7000);
+      return;
+    }
+    const first = relevant[0];
+    const dist = Math.max(0, first.km - s.progressKm);
+    const gain = cmp.saveMin > 0 ? `spart etwa ${cmp.saveMin} Minuten` : cmp.unknown && cmp.extraMin != null
+      ? `ist ohne Stau ${cmp.extraMin ? `${cmp.extraMin} Minuten länger` : 'gleich schnell'}` : 'umfährt die Sperrung';
+    tr.offer = { alt, from, via, avoid, ids: relevant.map((m) => m.id) };
+    const box = $('#live-stau');
+    box.querySelector('[data-stau-text]').textContent = `${shortLine(first)} in ${km1(dist)} km. Ausweichroute ${gain}.`
+      + (s.simulate ? ' (Probefahrt: Route bleibt gleich.)' : '');
+    box.hidden = false;
+    drawDetour(alt);
+    say(`Ausweichroute verfügbar, sie ${gain}. Tippe auf Ausweichen, um sie zu fahren.`);
+    // Ohne Antwort nach 90 Sekunden ausblenden: dann bleibt die Route.
+    clearTimeout(tr.offerTimer);
+    tr.offerTimer = setTimeout(() => answerDetour(false), 90 * 1000);
+  } catch {
+    // Keine Ausweichroute gefunden: einfach weiterfahren.
+  } finally {
+    if (s) s.traffic.searching = false;
+  }
+}
+
+function answerDetour(take) {
+  if (!s?.traffic.offer) return;
+  const { alt, via, avoid } = s.traffic.offer;
+  s.traffic.offer = null;
+  clearTimeout(s.traffic.offerTimer);
+  $('#live-stau').hidden = true;
+  drawDetour(null);
+  if (!take) return;
+  if (s.simulate) {
+    banner('In der Probefahrt bleibt die Route gleich. Bei einer echten Fahrt geht es jetzt über die Ausweichroute.', 'info', 7000);
+    return;
+  }
+  s.avoid = avoid;
+  useRoute(alt, s.point, via.length);
+  banner('Ausweichroute übernommen.', 'ok', 5000);
+  say('Ausweichroute übernommen.');
+}
+
 // ---------- Alarm: Ton, Vibration, Ansage, Mitteilung ----------
 
 let audioCtx;
@@ -599,7 +745,7 @@ function renderPanel() {
   nav.querySelector('span').textContent = isIos ? 'Apple Karten' : 'Google Maps';
 }
 
-let liveMap; let posMarker; let drivenLine; let stationLayer; let routeLayer;
+let liveMap; let posMarker; let drivenLine; let stationLayer; let routeLayer; let trafficLayer; let detourLayer;
 
 function drawRoute() {
   if (!routeLayer) return;
@@ -626,6 +772,8 @@ function setupMap() {
     zIndexOffset: 2000, interactive: false,
   }).addTo(liveMap);
   stationLayer = L.layerGroup().addTo(liveMap);
+  trafficLayer = L.layerGroup().addTo(liveMap);
+  detourLayer = L.layerGroup().addTo(liveMap);
   drawStations();
   setTimeout(() => { liveMap.invalidateSize(); liveMap.setView(latlngs[0], 15); }, 0);
   toggleCenter();
@@ -648,6 +796,26 @@ function drawStations() {
       zIndexOffset: isTarget ? 1000 : 0,
     }).bindPopup(`${flag(st)} <strong>${esc(st.brand || st.name)}</strong><br>${price3(p.price)} €/l<br>${esc(st.place || '')}`).addTo(stationLayer);
   }
+}
+
+const TRAFFIC_ICON = { sperrung: '⛔', stau: '🚗', warnung: '⚠️' };
+function drawTraffic() {
+  if (!trafficLayer || !s) return;
+  trafficLayer.clearLayers();
+  for (const m of s.traffic.messages) {
+    if (m.km < s.progressKm - 1) continue;
+    L.marker([m.at[1], m.at[0]], {
+      icon: L.divIcon({ className: '', html: `<span class="verkehr-pin ${m.kind}">${TRAFFIC_ICON[m.kind] || '⚠️'}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
+      zIndexOffset: 1500,
+    }).bindPopup(`<strong>${esc(shortLine(m))}</strong><br>${esc(m.title)}`).addTo(trafficLayer);
+  }
+}
+
+function drawDetour(alt) {
+  if (!detourLayer) return;
+  detourLayer.clearLayers();
+  if (!alt) return;
+  L.polyline(alt.coords.map(([lon, lat]) => [lat, lon]), { color: '#2563eb', weight: 6, dashArray: '10 10' }).addTo(detourLayer);
 }
 
 function moveMarker() {
