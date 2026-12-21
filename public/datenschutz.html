@@ -15,7 +15,7 @@
   <main class="legal">
     <div class="card">
       <h2>Datenschutzerklärung</h2>
-      <p>Stand: Dezember 2026</p>
+      <p>Stand: 21. Dezember 2026 (Fassung 1)</p>
 
       <h3>1. Verantwortlicher</h3>
       <p>
@@ -30,6 +30,16 @@
         wir dafür Ort und Push-Adresse deines Geräts (siehe Abschnitt 8). Reichst du einen Wunsch ein oder stimmst ab,
         speichern wir den Wunsch und eine anonyme Gerätekennung als Hash (siehe Abschnitt 9).
       </p>
+
+      <h4>Auf einen Blick</h4>
+      <ul>
+        <li><strong>Immer beim Aufruf:</strong> IP-Adresse, Zeitpunkt, Browserkennung beim Hoster Cloudflare (Abschnitt 3) und beim Laden der Karte bei OpenStreetMap (Abschnitt 6).</li>
+        <li><strong>Bei einer Suche:</strong> Start, Ziel, Route, Kraftstoff, Füllmenge und Verbrauch, nur für die Rechnung (Abschnitt 4).</li>
+        <li><strong>Nur auf Knopfdruck:</strong> dein Standort für „Mein Standort“, den Standortpunkt und die Live-Fahrt (Abschnitt 5).</li>
+        <li><strong>Nur auf deinem Gerät:</strong> „Mein Auto“, Spitzname, Listen, gemerkte Orte und Einstellungen (Abschnitt 7).</li>
+        <li><strong>Auf unserem Server dauerhaft:</strong> nur, wenn du den Preis-Alarm einschaltest (Abschnitt 8) oder die Wunschbox nutzt (Abschnitt 9).</li>
+        <li><strong>Nicht:</strong> Cookies, Tracking, Analyse-Tools, Werbung, Konten, Google Fonts oder sonstige eingebundene Dienste Dritter.</li>
+      </ul>
 
       <h3>3. Hosting und Server-Protokolle</h3>
       <p>
@@ -52,6 +62,7 @@
         <li><strong>Tankerkönig</strong> (Tankerkönig, Deutschland): Spritpreise. Übermittelt werden einige auf etwa 2 km gerundete Punkte entlang der Route.</li>
         <li><strong>Overpass API</strong> (OpenStreetMap-Daten, Server in Deutschland): Tankstellen und Supermärkte in den Niederlanden sowie Hofläden und Discounter entlang der Route bzw. im Umkreis des Startorts der Goldroute. Übermittelt werden Punkte entlang der Route bzw. der gesuchte Ort.</li>
         <li><strong>CBS</strong> (Centraal Bureau voor de Statistiek, Niederlande): Durchschnittspreise. Es werden keine Daten von dir übermittelt.</li>
+        <li><strong>Preis-Ampel:</strong> Für die Ampel schickt die App nur die gewählte Region (z. B. „Ruhrgebiet“) und die Kraftstoffsorte an unseren Server, keinen Standort. Den Preisverlauf sammelt unser Server selbst; dabei werden keine Daten von dir verarbeitet.</li>
         <li><strong>Autobahn GmbH des Bundes</strong> (verkehr.autobahn.de): Staus, Sperrungen und Warnungen. Unser Server fragt dort nur die Meldungen ganzer Autobahnen ab (z. B. „A 40“); welche davon auf deiner Route liegen, rechnet er selbst aus. Es werden keine Daten von dir übermittelt. Für die Fahrtrichtung einer Meldung schlägt er den Zielort aus der Meldung (z. B. „Richtung Dortmund“) bei openrouteservice nach.</li>
       </ul>
       <p>
@@ -105,11 +116,29 @@
         <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">Datenschutzhinweise der OSMF</a>.
       </p>
 
+      <p>
+        <strong>Navigation in anderen Apps:</strong> Tippst du bei einer Tankstelle, einem Laden oder Hofladen auf „Navigation“
+        (oder in der Live-Fahrt auf „Google Maps“ bzw. „Apple Karten“), öffnet sich Google Maps bzw. Apple Karten mit den Koordinaten
+        dieses Ziels, bei der Einkaufstour auch mit deinem Startort. Ab da gelten die Datenschutzregeln von Google bzw. Apple.
+        Ohne dein Tippen wird nichts an diese Dienste geschickt.
+      </p>
+
       <h3>7. Speicherung auf deinem Gerät</h3>
       <p>
-        Die App merkt sich „Mein Auto“ (optionaler Name, Kraftstoff, Tankgröße, Verbrauch) deine Einkaufsliste sowie
-        deine Wunschbox-Kennung, eigenen Wünsche und Stimmen im lokalen Speicher deines Browsers, damit du sie nicht jedes Mal neu eingeben musst. Außerdem speichert sie die
-        App-Dateien, damit sie bei schlechtem Netz startet. Gespeichert wird das nur auf deinem Gerät. Für eine
+        Damit du nicht jedes Mal alles neu eingeben musst, merkt sich die App einiges im lokalen Speicher deines Browsers
+        („localStorage“, keine Cookies). Das bleibt auf deinem Gerät, wir sehen es nicht:
+      </p>
+      <ul>
+        <li><strong>Datenschutz-Bestätigung:</strong> dass und an welchem Tag du diese Hinweise bestätigt hast, und welche Fassung.</li>
+        <li><strong>Spitzname</strong> (freiwillig): wie die App dich begrüßen soll, im Klartext. Er verlässt dein Gerät nur, wenn du ihn in der Wunschbox ausdrücklich mitschickst (Abschnitt 9). Ändern oder löschen über „ändern“ neben der Begrüßung.</li>
+        <li><strong>Mein Auto:</strong> optionaler Name des Autos, Kraftstoff, Tankgröße, Verbrauch.</li>
+        <li><strong>Einkaufen:</strong> Einkaufsliste und Budget für die Niederlande, Merkliste der Hofläden, Startort und Einstellungen der Einkaufstour („Goldroute“), so wie du ihn eingetippt hast (ein Startort aus „Mein Standort“ wird nicht gespeichert).</li>
+        <li><strong>Einstellungen:</strong> gewählte Region der Preis-Ampel, ob der Standortpunkt auf der Karte an ist, ob die Live-Fahrt Töne spielt, ob du die Einführung schon gesehen hast.</li>
+        <li><strong>Wunschbox:</strong> deine zufällige Gerätekennung, deine eigenen Wünsche und wofür du gestimmt hast.</li>
+        <li><strong>App-Dateien</strong> im Speicher des Browsers (Service Worker), damit die App auch bei schlechtem Netz startet. Spritpreise und andere Antworten werden dort nicht gespeichert, nur die Einkaufstipps.</li>
+      </ul>
+      <p>
+        Für eine
         Routenberechnung schickt die App Kraftstoff, Füllmenge und Verbrauch mit; der Server nutzt sie nur für diese
         Rechnung und speichert sie nicht. Der Name deines Autos verlässt dein Gerät nie. Du kannst die Daten
         jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernen. Rechtsgrundlage ist
@@ -146,22 +175,43 @@
         keine persönlichen Daten in deinen Wunsch.
       </p>
       <p>
+        <strong>Spitzname (freiwillig):</strong> Hast du in der App einen Spitznamen hinterlegt, kannst du beim Einreichen
+        per Häkchen wählen, dass er mit deinem Wunsch erscheint. Nur dann speichern wir ihn zusammen mit dem Wunsch und zeigen
+        ihn nach der Freigabe öffentlich an („von …“). E-Mail-Adressen, Telefonnummern und Links lehnt die App als Namen ab.
+        In GitHub übertragen wir den Namen nicht. Rechtsgrundlage dafür ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO);
+        willst du ihn wieder entfernt haben, schreib uns.
+      </p>
+      <p>
         Gegen Spam zählen wir pro Tag, wie viele Wünsche und Stimmen von einem Internet-Anschluss kommen. Dafür speichern
         wir einen Hash der IP-Adresse, der nach spätestens 26 Stunden automatisch gelöscht wird.
       </p>
       <p>
         Neue Wünsche prüfen wir zuerst. Erst danach sind sie für alle sichtbar. Freigeschaltete Wünsche können wir
-        außerdem ohne Gerätekennung als Aufgabe („Issue“) in unser Projekt bei GitHub (GitHub Inc., USA) übertragen, um sie
+        außerdem ohne Gerätekennung und ohne Spitznamen als Aufgabe („Issue“) in unser Projekt bei GitHub (GitHub Inc., USA) übertragen, um sie
         umzusetzen. Welche Wünsche du eingereicht und wofür du gestimmt hast, merkt sich nur dein Browser. Löschen: Schreib
         uns über die Kontaktdaten im Impressum, dann entfernen wir deinen Wunsch.
       </p>
 
-      <h3>10. Deine Rechte</h3>
+      <h3>10. Bestätigung beim ersten Öffnen</h3>
+      <p>
+        Beim ersten Öffnen zeigt dir die App eine Kurzfassung dieser Hinweise und bittet dich, per Häkchen zu bestätigen,
+        dass du sie gelesen hast. Die Bestätigung bleibt nur auf deinem Gerät (Abschnitt 7). Sie ist keine Einwilligung in
+        zusätzliche Verarbeitungen: Wofür wir eine Einwilligung brauchen (Standort, Mitteilungen, Spitzname in der Wunschbox),
+        fragen wir bzw. dein Browser in dem Moment, in dem du die Funktion nutzt. Ändern sich diese Hinweise wesentlich,
+        fragt die App erneut.
+      </p>
+
+      <h3>11. Deine Rechte</h3>
       <p>
         Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit
         und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dazu an die oben genannte E-Mail-Adresse. Außerdem kannst du
         dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für
         Datenschutz und Informationsfreiheit Nordrhein-Westfalen (<a href="https://www.ldi.nrw.de" target="_blank" rel="noopener">ldi.nrw.de</a>).
+        Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen.
+      </p>
+      <p>
+        <strong>Alles auf deinem Gerät löschen:</strong> In den Browser-Einstellungen die Websitedaten für den Tankplaner
+        löschen (bzw. die App vom Home-Bildschirm entfernen). Danach fragt die App beim nächsten Öffnen wieder nach der Bestätigung.
       </p>
       <p><a href="/impressum.html">Impressum</a> · <a href="/">Zurück zum Planer</a></p>
     </div>
