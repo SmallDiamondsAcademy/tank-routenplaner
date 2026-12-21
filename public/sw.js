@@ -2,9 +2,10 @@
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
 // App-Version: wird unten auf der Seite angezeigt. Bei jeder Änderung in public/ um 1 hochzählen.
-const VERSION = 25;
+const VERSION = 26;
 const CACHE = `tankplaner-v${VERSION}`;
-const SHELL = ['/', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/standort.js', '/geo-hilfe.js', '/version.js', '/verkehr.js', '/verkehr-core.js', '/hoflaeden.js', '/hof-core.js', '/hof-produkte.js', '/einkaufstour.js', '/wuensche.js', '/betrieb.js', '/hof-tabelle.js', '/einfuehrung.js', '/datenschutz-zustimmung.js', '/spitzname.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
+const SHELL = ['/', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js',
+  '/live-hof.js', '/standort.js', '/geo-hilfe.js', '/version.js', '/verkehr.js', '/verkehr-core.js', '/hoflaeden.js', '/hof-core.js', '/hof-produkte.js', '/einkaufstour.js', '/wuensche.js', '/betrieb.js', '/hof-tabelle.js', '/einfuehrung.js', '/datenschutz-zustimmung.js', '/spitzname.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
   '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css'];
 
 self.addEventListener('install', (e) => {

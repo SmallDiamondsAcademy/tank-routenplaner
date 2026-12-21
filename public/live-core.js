@@ -173,9 +173,13 @@ const TURN = {
   9: 'Wenden', 11: 'Losfahren', 12: 'Links halten', 13: 'Rechts halten',
 };
 
-// Text für ein Manöver, in Du-Form. `viaLegs` = Zahl der Zwischenziele (Tankstelle).
+// Text für ein Manöver, in Du-Form. `viaLegs` = Zahl der Zwischenziele (Tankstelle) oder Liste ihrer Namen
+// (z. B. ['Hofladen', 'Tankstelle']), wenn unterwegs auch ein Hof angefahren wird.
 export function turnText(step, viaLegs = 0) {
-  if (step.type === 10) return step.leg < viaLegs ? 'Tankstelle erreicht' : 'Ziel erreicht';
+  if (step.type === 10) {
+    const names = Array.isArray(viaLegs) ? viaLegs : Array(viaLegs).fill('Tankstelle');
+    return step.leg < names.length ? `${names[step.leg]} erreicht` : 'Ziel erreicht';
+  }
   if (step.type === 7) return `Im Kreisverkehr die ${step.exit || 1}. Ausfahrt nehmen${step.name ? ` auf ${step.name}` : ''}`;
   const base = TURN[step.type] || 'Weiter';
   if (!step.name) return base;

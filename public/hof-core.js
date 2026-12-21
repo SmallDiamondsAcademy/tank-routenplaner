@@ -189,3 +189,15 @@ function tageEnthalten(tage, heute) {
     return s <= e ? h >= s && h <= e : h >= s || h <= e;
   });
 }
+
+// Live-Fahrt: der nächste Hof voraus (0,3 bis `bisKm` Straßen-km), der etwas von der Einkaufsliste hat
+// und nicht gerade geschlossen ist. Ohne Liste kein Hinweis (dann nur die Symbole auf der Karte).
+export function hofVoraus(hoefe, progressKm, liste, { bisKm = 4, gezeigt = new Set(), now = new Date() } = {}) {
+  if (!liste?.size) return null;
+  return [...hoefe]
+    .sort((a, b) => a.routeKm - b.routeKm)
+    .find((h) => !gezeigt.has(h.id)
+      && h.routeKm >= progressKm + 0.3 && h.routeKm <= progressKm + bisKm
+      && treffer(h, liste).length > 0
+      && offenJetzt(h.oeffnungszeiten, now) !== false) || null;
+}
