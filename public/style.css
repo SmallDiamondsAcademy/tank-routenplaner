@@ -1183,3 +1183,37 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .live-sprache.error { border-left-color: var(--bad); }
 @media (prefers-reduced-motion: reduce) { .live-mikro.hoert { animation: none; } }
 #live-sprache-ok[hidden], .live-sprache[hidden] { display: none; }
+
+/* Tempolimit in der Live-Fahrt: rundes Verkehrsschild über dem Mikrofon, darunter das eigene Tempo.
+   Bei mehr als 10 % zu schnell pulsiert es rot. Tippen schaltet die Warnung an/aus. */
+.live-tempo {
+  position: absolute; z-index: 1000; left: max(.8rem, env(safe-area-inset-left));
+  bottom: calc(6rem + 66px + .8rem + env(safe-area-inset-bottom));
+  display: grid; justify-items: center; gap: .2rem; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--text);
+}
+.live-tempo[hidden] { display: none; }
+.tempo-schild {
+  width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; border: 7px solid #c8102e; box-shadow: var(--shadow-lg);
+  color: #111; font-weight: 800; font-size: 1.45rem; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.live-tempo small {
+  font-size: .72rem; font-weight: 800; padding: .1rem .45rem; border-radius: 999px;
+  background: var(--card); box-shadow: var(--shadow); font-variant-numeric: tabular-nums;
+}
+.live-tempo small:empty { display: none; }
+/* Ende aller Streckenverbote: weißes Schild mit grauen Schrägstreifen */
+.live-tempo.ohne-limit .tempo-schild {
+  border: 2px solid #777;
+  background: repeating-linear-gradient(135deg, #fff 0 9px, #8a8a8a 9px 11px);
+}
+.live-tempo.zu-schnell small { background: #c8102e; color: #fff; }
+.live-tempo.zu-schnell .tempo-schild { animation: tempo-puls 1.2s ease-in-out infinite; }
+.live-tempo.stumm .tempo-schild { opacity: .8; }
+.live-tempo.stumm::after {
+  content: '🔕'; position: absolute; top: -4px; right: -6px; font-size: .9rem;
+}
+@keyframes tempo-puls { 50% { box-shadow: 0 0 0 8px rgba(200, 16, 46, .35), var(--shadow-lg); transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .live-tempo.zu-schnell .tempo-schild { animation: none; } }
+.live-tempo.dreistellig .tempo-schild { font-size: 1.15rem; letter-spacing: -.05em; }

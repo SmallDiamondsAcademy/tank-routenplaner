@@ -257,8 +257,8 @@ export function nextVoiceLevel(level) {
 // Was wird bei welchem Umfang gesprochen? Alles andere erscheint nur als Hinweis auf dem Bildschirm.
 // Neuberechnung der Route und kleine Verkehrsmeldungen werden nie angesagt.
 const SPOKEN = {
-  normal: new Set(['abbiegen', 'tank-vorschau', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau', 'stau-gross', 'ausweichen', 'neues-ziel', 'ankunft']),
-  wichtig: new Set(['abbiegen', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau-gross', 'ausweichen', 'neues-ziel']),
+  normal: new Set(['abbiegen', 'tank-vorschau', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau', 'stau-gross', 'ausweichen', 'neues-ziel', 'ankunft', 'tempo']),
+  wichtig: new Set(['abbiegen', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau-gross', 'ausweichen', 'neues-ziel', 'tempo']),
   aus: new Set(),
 };
 export function speaks(level, kind) {
