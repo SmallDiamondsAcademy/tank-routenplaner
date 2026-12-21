@@ -1,7 +1,11 @@
+import { showHoflaeden } from './hoflaeden.js';
+import { setupEinkaufstour } from './einkaufstour.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive } from './live.js';
 import { attachLocation } from './standort.js';
+import { showTraffic } from './verkehr.js';
+import { showEinkaufRoute, refreshEinkaufRoute } from './einkauf-route.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
@@ -25,11 +29,14 @@ let einkaufData;
 let lastStart;
 let lastTrip;
 let fromSharedLink = false;
+// Ausweichroute: Stellen (Stau, Sperrung), die umfahren werden. Gilt nur für dieselbe Fahrt.
+let detour = { trip: '', avoid: [] };
 
 restoreAuto();
 updateAutoInfo();
 setupTabs();
 setupInstall();
+setupEinkaufstour();
 setupLive();
 loadEinkauf();
 form.addEventListener('input', updateAutoInfo);
@@ -72,7 +79,9 @@ form.addEventListener('submit', async (e) => {
     ]);
 
     setStatus('Berechne Route …');
-    const route = await api('/api/route', { start: start.coord, end: end.coord });
+    const tripKey = `${start.label}|${end.label}`;
+    const avoid = detour.trip === tripKey ? detour.avoid : [];
+    const route = await api('/api/route', { start: start.coord, end: end.coord, ...(avoid.length ? { avoid } : {}) });
 
     setStatus('Lade aktuelle Spritpreise entlang der Strecke …');
     const prices = await api('/api/stations', {
@@ -88,9 +97,21 @@ form.addEventListener('submit', async (e) => {
     lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm };
     renderShare();
     $('#shared-hint').hidden = true;
+    showHoflaeden({ route, getMap: () => map });
     // Live-Fahrt fragt unterwegs mit denselben Werten nach (Füllmenge und Verbrauch aus „Mein Auto“).
-    setTrip({ start, end, route, prices, fuel: auto.fuel, settings: { ...data, liters: fill.liters, consumption: auto.consumption } });
-    renderEinkaufTeaser(start, end);
+    setTrip({ start, end, route, prices, fuel: auto.fuel, avoid, settings: { ...data, liters: fill.liters, consumption: auto.consumption } });
+    showTraffic({
+      start, end, route, map, avoid,
+      onUse: (points) => {
+        detour = { trip: tripKey, avoid: points };
+        lastStart = start;
+        form.requestSubmit();
+      },
+    });
+    // Erst der Hinweis auf den Grenzort, dann (falls die Route durch NL führt) der beste Einkaufsort an der Strecke.
+    renderEinkaufTeaser(start, end).catch(() => {}).then(() => showEinkaufRoute({
+      route, prices, consumption: auto.consumption, guenstiger: einkaufData?.guenstiger, getMap: () => map,
+    }));
     setStatus('');
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
@@ -442,6 +463,7 @@ function renderEinkauf() {
       const l = loadList();
       if (cb.checked) l.add(cb.dataset.id); else l.delete(cb.dataset.id);
       saveList(l);
+      refreshEinkaufRoute();
     }));
   const ortInput = $('#laden-form').elements.ort;
   if (d.grenzort && !ortInput.value) ortInput.value = d.grenzort.name;
@@ -528,8 +550,14 @@ function saveList(set) {
 
 function setupTabs() {
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
-  const fromHash = location.hash.slice(1);
-  if (fromHash === 'einkauf' || fromHash === 'alarm') showTab(fromHash);
+  const tabAusHash = () => {
+    const fromHash = location.hash.slice(1);
+    if (['einkauf', 'alarm', 'wuensche', 'betrieb'].includes(fromHash)) showTab(fromHash);
+    // Betreiber melden sich einmal über …/#admin an; danach zeigt die App den Reiter „Betrieb“.
+    if (fromHash === 'admin') showTab('betrieb');
+  };
+  tabAusHash();
+  window.addEventListener('hashchange', tabAusHash);
 }
 
 function showTab(name) {
@@ -537,6 +565,8 @@ function showTab(name) {
   $('#tab-route').hidden = name !== 'route';
   $('#tab-einkauf').hidden = name !== 'einkauf';
   $('#tab-alarm').hidden = name !== 'alarm';
+  $('#tab-wuensche').hidden = name !== 'wuensche';
+  $('#tab-betrieb').hidden = name !== 'betrieb';
   history.replaceState(null, '', name === 'route' ? location.pathname : `#${name}`);
   if (name === 'route' && map) setTimeout(() => map.invalidateSize(), 0);
   window.scrollTo({ top: 0 });

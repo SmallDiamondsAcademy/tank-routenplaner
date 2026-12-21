@@ -1,0 +1,225 @@
+// Wunschbox: Vorschläge einreichen, über Wünsche anderer abstimmen, Antworten und Fortschritt sehen.
+// Ohne Konto: Jedes Gerät bekommt eine zufällige Kennung (nur im Browser gespeichert).
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const VOTER_KEY = 'tankplaner-voter';
+const VOTED_KEY = 'tankplaner-stimmen';
+const MINE_KEY = 'tankplaner-meine-wuensche'; // { id: zuletzt gesehener Status }
+const WARTEND_KEY = 'tankplaner-wuensche-wartend'; // eigene Wünsche, die noch geprüft werden
+const WARTEND_TAGE = 30;
+
+export const STATUS_TEXT = {
+  pruefung: 'Wird geprüft',
+  neu: 'Neu',
+  geplant: 'Geplant',
+  'in-arbeit': 'In Arbeit',
+  umgesetzt: 'Umgesetzt',
+  abgelehnt: 'Nicht geplant',
+};
+export const KATEGORIE_TEXT = {
+  tanken: 'Tanken & Preise', route: 'Route & Navigation', einkauf: 'Einkaufen in NL',
+  alarm: 'Preis-Alarm', design: 'Aussehen & Bedienung', sonstiges: 'Sonstiges',
+};
+
+const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* privater Modus */ } };
+
+function voterId() {
+  let id = read(VOTER_KEY, null);
+  if (typeof id !== 'string' || !/^[0-9a-f]{32}$/.test(id)) {
+    id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    write(VOTER_KEY, id);
+  }
+  return id;
+}
+
+let wuensche = [];
+let filter = 'beliebt';
+const voted = new Set(read(VOTED_KEY, []));
+const mine = read(MINE_KEY, {});
+
+// Welche eigenen Wünsche haben seit dem letzten Besuch einen neuen Status?
+export function neuigkeiten(list, seen) {
+  return list.filter((w) => seen[w.id] && seen[w.id] !== w.status && w.status !== 'pruefung');
+}
+
+export function filtern(list, mode) {
+  if (mode === 'neu') return [...list].filter((w) => w.status !== 'umgesetzt' && (w.status !== 'pruefung' || mine[w.id])).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  if (mode === 'umgesetzt') return list.filter((w) => w.status === 'umgesetzt').sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  if (mode === 'meine') return list.filter((w) => mine[w.id]);
+  // beliebt: offene Wünsche nach Stimmen, abgelehnte ans Ende
+  const rank = (w) => (w.status === 'abgelehnt' ? 1 : 0);
+  return list.filter((w) => w.status !== 'umgesetzt' && w.status !== 'pruefung').sort((a, b) => rank(a) - rank(b) || b.stimmen - a.stimmen || String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Fehler ${res.status}`);
+  return data;
+}
+
+// Eigene Wünsche, die noch nicht freigeschaltet sind, sieht nur ihr Absender (aus dem Browser-Speicher).
+export function mitWartenden(list, wartend = read(WARTEND_KEY, []), now = Date.now()) {
+  const known = new Set(list.map((w) => w.id));
+  const offen = (Array.isArray(wartend) ? wartend : [])
+    .filter((w) => !known.has(w.id) && now - Date.parse(w.createdAt) < WARTEND_TAGE * 864e5);
+  if (typeof localStorage !== 'undefined') write(WARTEND_KEY, offen);
+  return [...offen, ...list];
+}
+
+async function laden() {
+  $('#wunsch-liste').innerHTML = '<li class="meta">Lade Wünsche …</li>';
+  try {
+    const data = await api('/api/wuensche');
+    // Gerade Eingereichtes kann im 1-Minuten-Zwischenspeicher noch fehlen: lokal ergänzen.
+    wuensche = mitWartenden(data.wuensche);
+    zeigen();
+    hinweisAufNeues();
+  } catch (err) {
+    $('#wunsch-liste').innerHTML = `<li class="meta">Die Wünsche konnten nicht geladen werden. ${esc(err.message)}</li>`;
+  }
+}
+
+function zeigen() {
+  const sichtbar = wuensche.filter((w) => w.status !== 'pruefung');
+  const umgesetzt = sichtbar.filter((w) => w.status === 'umgesetzt').length;
+  const stimmen = sichtbar.reduce((n, w) => n + (w.stimmen || 0), 0);
+  $('#wunsch-zahlen').innerHTML = sichtbar.length
+    ? `<span><strong>${sichtbar.length}</strong> Wünsche</span><span><strong>${stimmen}</strong> Stimmen</span><span><strong>${umgesetzt}</strong> umgesetzt</span>`
+    : '';
+  document.querySelectorAll('.wunsch-filter button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+  $('#wunsch-filter-meine').hidden = !Object.keys(mine).length;
+  const list = filtern(wuensche, filter);
+  if (!list.length) {
+    $('#wunsch-liste').innerHTML = `<li class="wunsch-leer">${filter === 'umgesetzt'
+      ? 'Noch nichts umgesetzt. Die ersten Wünsche sind schon in Arbeit.'
+      : 'Noch keine Wünsche. Sei die erste Stimme und schreib oben, was dir fehlt.'}</li>`;
+    return;
+  }
+  $('#wunsch-liste').innerHTML = list.map((w) => `
+    <li class="wunsch status-${esc(w.status)}${mine[w.id] ? ' mein' : ''}">
+      <button type="button" class="vote" data-id="${esc(w.id)}" aria-pressed="${voted.has(w.id)}"
+        aria-label="${voted.has(w.id) ? 'Stimme zurücknehmen' : 'Will ich auch'}: ${esc(w.titel)}"${['umgesetzt', 'pruefung'].includes(w.status) ? ' disabled' : ''}>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg>
+        <strong>${w.stimmen || 0}</strong>
+      </button>
+      <div class="wunsch-body">
+        <div class="wunsch-tags">
+          <span class="badge badge-${esc(w.status)}">${esc(STATUS_TEXT[w.status] || w.status)}</span>
+          <span class="meta">${esc(KATEGORIE_TEXT[w.kategorie] || '')}</span>
+          ${mine[w.id] ? '<span class="meta mein-tag">Dein Wunsch</span>' : ''}
+        </div>
+        <h3>${esc(w.titel)}</h3>
+        ${w.text ? `<p>${esc(w.text).replace(/\n/g, '<br>')}</p>` : ''}
+        ${w.antwort ? `<p class="antwort"><span>Antwort vom Tankplaner</span>${esc(w.antwort).replace(/\n/g, '<br>')}</p>` : ''}
+      </div>
+    </li>`).join('');
+}
+
+function hinweisAufNeues() {
+  const neu = neuigkeiten(wuensche, mine);
+  const box = $('#wunsch-neuigkeit');
+  document.querySelector('.tab[data-tab="wuensche"]')?.classList.toggle('has-news', neu.length > 0);
+  if (!neu.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = neu.map((w) => w.status === 'umgesetzt'
+    ? `🎉 Dein Wunsch „${esc(w.titel)}“ ist jetzt umgesetzt. Danke fürs Mitgestalten!`
+    : w.status === 'neu' ? `Dein Wunsch „${esc(w.titel)}“ ist freigeschaltet. Jetzt können alle dafür stimmen.`
+    : `Neues zu deinem Wunsch „${esc(w.titel)}“: <strong>${esc(STATUS_TEXT[w.status])}</strong>.`).join('<br>');
+}
+
+// Gesehen ist ein neuer Status erst, wenn der Reiter offen war.
+function alsGesehenMerken() {
+  let changed = false;
+  for (const w of wuensche) if (mine[w.id] && mine[w.id] !== w.status) { mine[w.id] = w.status; changed = true; }
+  if (changed) write(MINE_KEY, mine);
+  document.querySelector('.tab[data-tab="wuensche"]')?.classList.remove('has-news');
+}
+
+async function einreichen(e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const status = $('#wunsch-status');
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  status.className = 'meta';
+  status.textContent = 'Wird gesendet …';
+  try {
+    const { wunsch } = await api('/api/wuensche', {
+      titel: form.titel.value, text: form.text.value, kategorie: form.kategorie.value,
+      website: form.website.value, voter: voterId(),
+    });
+    mine[wunsch.id] = wunsch.status;
+    write(MINE_KEY, mine);
+    voted.add(wunsch.id);
+    write(VOTED_KEY, [...voted]);
+    write(WARTEND_KEY, [...read(WARTEND_KEY, []), wunsch]);
+    wuensche = [wunsch, ...wuensche.filter((w) => w.id !== wunsch.id)];
+    form.reset();
+    zaehlen();
+    filter = 'neu';
+    zeigen();
+    status.textContent = 'Danke! Dein Wunsch ist angekommen. Nach einer kurzen Prüfung erscheint er für alle zum Abstimmen.';
+  } catch (err) {
+    status.className = 'meta error';
+    status.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function abstimmen(btn) {
+  const id = btn.dataset.id;
+  const w = wuensche.find((x) => x.id === id);
+  if (!w) return;
+  // Sofort anzeigen, dann mit dem Server abgleichen.
+  const vorher = { stimmen: w.stimmen, an: voted.has(id) };
+  if (vorher.an) { voted.delete(id); w.stimmen = Math.max(0, w.stimmen - 1); } else { voted.add(id); w.stimmen += 1; }
+  zeigen();
+  try {
+    const { wunsch, gestimmt } = await api('/api/wuensche/stimme', { id, voter: voterId() });
+    w.stimmen = wunsch.stimmen;
+    if (gestimmt) voted.add(id); else voted.delete(id);
+  } catch (err) {
+    w.stimmen = vorher.stimmen;
+    if (vorher.an) voted.add(id); else voted.delete(id);
+    $('#wunsch-status').className = 'meta error';
+    $('#wunsch-status').textContent = err.message;
+  }
+  write(VOTED_KEY, [...voted]);
+  zeigen();
+}
+
+function zaehlen() {
+  const form = $('#wunsch-form');
+  $('#wunsch-zeichen').textContent = `${form.text.value.length}/400`;
+}
+
+export function init() {
+  const form = $('#wunsch-form');
+  if (!form) return;
+  form.addEventListener('submit', einreichen);
+  form.text.addEventListener('input', zaehlen);
+  $('#wunsch-liste').addEventListener('click', (e) => {
+    const btn = e.target.closest('.vote');
+    if (btn && !btn.disabled) abstimmen(btn);
+  });
+  document.querySelectorAll('.wunsch-filter button').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; zeigen(); }));
+  let geladen = false;
+  const tab = $('#tab-wuensche');
+  const beiOeffnen = () => {
+    if (tab.hidden) return;
+    if (!geladen) { geladen = true; laden().then(alsGesehenMerken); } else alsGesehenMerken();
+  };
+  new MutationObserver(beiOeffnen).observe(tab, { attributes: true, attributeFilter: ['hidden'] });
+  beiOeffnen();
+  // Wer eigene Wünsche hat, sieht einen Punkt am Reiter, sobald es Neuigkeiten gibt.
+  if (Object.keys(mine).length && !geladen) {
+    api('/api/wuensche').then((d) => { wuensche = mitWartenden(d.wuensche); hinweisAufNeues(); }).catch(() => {});
+  }
+}
+
+if (typeof document !== 'undefined') init();

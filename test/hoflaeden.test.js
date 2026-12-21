@@ -1,0 +1,141 @@
+import { test, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { produkteAus } from '../public/hof-produkte.js';
+import { routePoints, overpassQuery, parseHoflaeden, MAX_POINTS } from '../lib/hoflaeden.js';
+import { cumulativeKm } from '../lib/route-pos.js';
+import { einkaufsPlan, einkaufsTour, rundfahrt, fahrtkosten, sortiere, offenJetzt, oeffnungDeutsch } from '../public/hof-core.js';
+import { onRequestGet as umkreis } from '../functions/api/hof-umkreis.js';
+import { onRequestPost } from '../functions/api/hoflaeden.js';
+import { clearMemoryCache } from '../lib/cache.js';
+
+const realFetch = globalThis.fetch;
+afterEach(() => { globalThis.fetch = realFetch; clearMemoryCache(); });
+
+test('produkteAus: OSM-Felder sicher, Name nur vermutet', () => {
+  assert.deepEqual(produkteAus({ produce: 'Eggs; potatoes', vending: 'milk' }), [
+    { id: 'eier', sicher: true }, { id: 'milch', sicher: true }, { id: 'kartoffeln', sicher: true },
+  ]);
+  assert.deepEqual(produkteAus({ name: 'Spargelhof Schulte' }), [{ id: 'spargel', sicher: false }]);
+  assert.deepEqual(produkteAus({ name: 'Hof Meier' }), []); // „Meier“ ist keine Eier-Angabe
+  assert.deepEqual(produkteAus({ produce: 'christmas trees' }), [{ id: 'baum', sicher: true }]);
+});
+
+test('routePoints: höchstens MAX_POINTS, Anfang und Ende dabei', () => {
+  const coords = Array.from({ length: 3000 }, (_, i) => [7 + i * 0.001, 51.5]);
+  const pts = routePoints(coords);
+  assert.ok(pts.length <= MAX_POINTS);
+  assert.deepEqual(pts[0], [7, 51.5]);
+  assert.deepEqual(pts.at(-1), [9.999, 51.5]);
+  assert.match(overpassQuery(pts.slice(0, 2)), /shop"="farm"\]\(around:3000,51.5,7,51.5,7\.\d+\)/);
+});
+
+const coords = [[7.0, 51.5], [7.1, 51.5], [7.2, 51.5]];
+const cum = cumulativeKm(coords, 15);
+const els = [
+  { type: 'node', id: 1, lat: 51.505, lon: 7.19, tags: { shop: 'farm', name: 'Hof A', produce: 'eggs;potatoes', organic: 'only', website: 'hof-a.de' } },
+  { type: 'node', id: 2, lat: 51.51, lon: 7.01, tags: { amenity: 'vending_machine', vending: 'milk', operator: 'Hof B' } },
+  { type: 'way', id: 3, lat: 51.52, lon: 7.1, tags: { shop: 'farm', name: 'Kartoffelhof C' } },
+  { type: 'node', id: 4, tags: { shop: 'farm' } },
+];
+
+test('parseHoflaeden: Lage, Umweg, Art und Produkte', () => {
+  const h = parseHoflaeden(els, coords, cum);
+  assert.equal(h.length, 3);
+  assert.deepEqual(h.map((x) => x.name), ['Hof B: Hofautomat', 'Kartoffelhof C', 'Hof A']); // in Fahrtrichtung
+  assert.equal(h[0].art, 'automat');
+  assert.equal(h[2].bio, true);
+  assert.equal(h[2].website, 'https://hof-a.de/');
+  assert.equal(h[2].routeKm, 15);
+  assert.ok(h[1].detourKm > h[0].detourKm);
+});
+
+test('einkaufsPlan: wenige Stopps decken die Liste ab', () => {
+  const h = parseHoflaeden(els, coords, cum);
+  const plan = einkaufsPlan(h, new Set(['eier', 'kartoffeln', 'milch', 'honig']));
+  assert.deepEqual(plan.stopps.map((s) => s.hof.name), ['Hof B: Hofautomat', 'Hof A']);
+  assert.deepEqual(plan.fehlt, ['honig']);
+  // Hof A hat Kartoffeln sicher eingetragen, darum nicht zusätzlich der nur vermutete Kartoffelhof.
+  assert.deepEqual(plan.stopps[1].produkte, ['eier', 'kartoffeln']);
+  assert.equal(sortiere(h, new Set(['milch']))[0].name, 'Hof B: Hofautomat');
+});
+
+test('offenJetzt und oeffnungDeutsch', () => {
+  const mo10 = new Date(2026, 11, 21, 10, 0); // Montag
+  const so10 = new Date(2026, 11, 20, 10, 0); // Sonntag
+  assert.equal(offenJetzt('24/7', mo10), true);
+  assert.equal(offenJetzt('Mo-Fr 09:00-12:00,14:00-18:00; Sa 08:00-12:00', mo10), true);
+  assert.equal(offenJetzt('Mo-Fr 09:00-12:00,14:00-18:00', new Date(2026, 11, 21, 13, 0)), false);
+  assert.equal(offenJetzt('Mo-Sa 08:00-18:00; PH off', so10), false);
+  assert.equal(offenJetzt('Fr-Mo 08:00-18:00', so10), true);
+  assert.equal(offenJetzt('Apr-Jun Mo-Sa 08:00-18:00', mo10), null);
+  assert.equal(offenJetzt('08:00-20:00', so10), true);
+  assert.equal(oeffnungDeutsch('Mo-Fr 09:00-18:00; Su off'), 'Mo–Fr 09:00–18:00 · So zu');
+});
+
+test('/api/hoflaeden fragt Overpass einmal und nutzt danach den Zwischenspeicher', async () => {
+  let calls = 0;
+  globalThis.fetch = async (url, init) => {
+    assert.equal(new URL(url).hostname, 'overpass-api.de');
+    assert.match(init.body.toString(), /shop/);
+    calls++;
+    return Response.json({ elements: [{ type: 'node', id: 9, lat: 51.5, lon: 7.05, tags: { shop: 'farm', name: 'Hof X', produce: 'honey', fixme: 'x' } }] });
+  };
+  const req = () => new Request('https://x/api/hoflaeden', { method: 'POST', body: JSON.stringify({ coords, distanceKm: 15 }) });
+  const res = await onRequestPost({ request: req() });
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.hoflaeden[0].name, 'Hof X');
+  assert.deepEqual(body.hoflaeden[0].produkte, [{ id: 'honig', sicher: true }]);
+  await onRequestPost({ request: req() });
+  assert.equal(calls, 1);
+  const bad = await onRequestPost({ request: new Request('https://x', { method: 'POST', body: '{}' }) });
+  assert.equal(bad.status, 400);
+});
+
+const home = [7.2, 51.48];
+const h = (id, art, lng, lat, produkte, sicher = true) => ({ id, name: id, art, lng, lat, produkte: produkte.map((p) => ({ id: p, sicher })), detourKm: 0, routeKm: 0 });
+const umgebung = [
+  h('nahHof', 'hofladen', 7.21, 51.48, ['eier', 'kartoffeln']),
+  h('fernHof', 'hofladen', 7.5, 51.6, ['eier', 'kartoffeln', 'milch']),
+  h('milchAutomat', 'automat', 7.19, 51.49, ['milch']),
+  h('aldi', 'discounter', 7.2, 51.475, ['eier', 'milch', 'kartoffeln', 'kaese']),
+];
+for (const x of umgebung) x.detourKm = rundfahrt(home, [x]).km;
+
+test('einkaufsTour: Höfe zuerst, Discounter nur für den Rest, kürzeste Reihenfolge', async () => {
+  const t = einkaufsTour(home, umgebung, new Set(['eier', 'kartoffeln', 'milch', 'kaese']));
+  assert.deepEqual(t.stopps.map((s) => s.hof.id).sort(), ['aldi', 'milchAutomat', 'nahHof']);
+  assert.deepEqual(t.stopps.find((s) => s.hof.id === 'aldi').produkte, ['kaese']);
+  assert.deepEqual(t.fehlt, []);
+  assert.ok(t.km < 8); // statt über den fernen Hof (über 40 km)
+  // Ohne Hof-Vorrang reicht der Discounter allein.
+  const nurBillig = einkaufsTour(home, umgebung, new Set(['eier', 'kartoffeln', 'milch', 'kaese']), { hofZuerst: false });
+  assert.deepEqual(nurBillig.stopps.map((s) => s.hof.id), ['aldi']);
+  assert.equal(fahrtkosten(100, 6.5, 2), 13);
+});
+
+test('parseHoflaeden: Discounter führen das Grundsortiment, andere Supermärkte fallen weg', () => {
+  const x = parseHoflaeden([
+    { type: 'node', id: 1, lat: 51.48, lon: 7.2, tags: { shop: 'supermarket', brand: 'Lidl' } },
+    { type: 'node', id: 2, lat: 51.48, lon: 7.2, tags: { shop: 'supermarket', brand: 'Edeka' } },
+  ], [home], [0]);
+  assert.equal(x.length, 1);
+  assert.equal(x[0].art, 'discounter');
+  assert.ok(x[0].produkte.some((p) => p.id === 'milch'));
+  assert.ok(!x[0].produkte.some((p) => p.id === 'baum'));
+});
+
+test('/api/hof-umkreis liefert Höfe, Discounter und Spritpreis', async () => {
+  globalThis.fetch = async (url, init) => {
+    assert.match(init.body.toString(), /supermarket/);
+    return Response.json({ elements: [
+      { type: 'node', id: 1, lat: 51.49, lon: 7.21, tags: { shop: 'farm', name: 'Hof', produce: 'eggs' } },
+      { type: 'node', id: 2, lat: 51.48, lon: 7.2, tags: { shop: 'supermarket', brand: 'Penny' } },
+    ] });
+  };
+  const res = await umkreis({ request: new Request('https://x/api/hof-umkreis?lat=51.48&lon=7.2&km=50&fuel=diesel') });
+  const body = await res.json();
+  assert.deepEqual(body.hoflaeden.map((x) => x.art), ['hofladen', 'discounter']);
+  assert.equal(body.sprit.fuel, 'diesel');
+  assert.ok(body.sprit.price > 1);
+});

@@ -1,0 +1,175 @@
+// Hofläden an der Route: Höfe und Hofautomaten bis 3 km neben der Strecke, mit ihren Produkten.
+// Dazu eine Einkaufsliste mit Grundprodukten zum Ankreuzen; die App schlägt vor, an welchen Höfen
+// man alles bekommt. Die Liste bleibt nur auf dem Gerät.
+import { PRODUKTE, produkt } from './hof-produkte.js';
+import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, offenJetzt } from './hof-core.js';
+
+const LIST_KEY = 'tankplaner-hofliste';
+const SHOW_FIRST = 8;
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const km = (n) => n.toLocaleString('de-DE');
+
+let state = null; // { hoefe, getMap }
+let layer = null;
+let request = 0;
+let alleZeigen = false;
+
+// Nach jeder Routenplanung aufrufen. getMap liefert die Leaflet-Karte (oder nichts).
+export async function showHoflaeden({ route, getMap }) {
+  const el = $('#hoflaeden');
+  const my = ++request;
+  state = null;
+  alleZeigen = false;
+  clearMarkers();
+  el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2><p class="meta">Suche Hofläden entlang der Strecke …</p>`;
+  el.hidden = false;
+  try {
+    const res = await fetch('/api/hoflaeden', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ coords: route.coords, distanceKm: route.distanceKm }),
+    });
+    const body = await res.json();
+    if (my !== request) return; // inzwischen neue Route geplant
+    if (!res.ok) throw new Error(body.error || 'Suche fehlgeschlagen');
+    state = { hoefe: body.hoflaeden || [], getMap };
+    render();
+  } catch (err) {
+    if (my !== request) return;
+    el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2>
+      <p class="meta">Die Hofläden konnten gerade nicht geladen werden (${esc(err.message)}). Plane die Route später noch einmal.</p>`;
+  }
+}
+
+function render() {
+  const el = $('#hoflaeden');
+  const { hoefe } = state;
+  const liste = loadList();
+  const plan = liste.size ? einkaufsPlan(hoefe, liste) : null;
+  const sortiert = sortiere(hoefe, liste);
+  const sichtbar = alleZeigen ? sortiert : sortiert.slice(0, SHOW_FIRST);
+
+  el.innerHTML = `
+    <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2>
+    <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
+      ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Hof' : 'Höfe und Automaten'} bis 3 km neben der Strecke.` : ''}</p>
+    ${listeHtml(liste)}
+    ${plan ? planHtml(plan) : ''}
+    ${hoefe.length ? `
+      <h3>${liste.size ? 'Passende Hofläden zuerst' : 'Alle Hofläden in Fahrtrichtung'}</h3>
+      <ul class="hof-list">${sichtbar.map((h) => `<li>${hofCard(h, liste)}</li>`).join('')}</ul>
+      ${sortiert.length > sichtbar.length ? `<button type="button" class="ghost compact" data-hof-alle>Alle ${sortiert.length} anzeigen</button>` : ''}`
+    : '<p>An dieser Strecke ist in OpenStreetMap kein Hofladen eingetragen (bis 3 km Umkreis).</p>'}
+    <p class="meta">Hofläden aus OpenStreetMap. Produkte mit „?“ sind nur aus dem Namen vermutet, bei Höfen ohne Angabe lohnt ein Blick
+      auf die Webseite. Viele Höfe haben saisonal oder nur an bestimmten Tagen offen, Automaten meist rund um die Uhr.
+      Fehlt dein Lieblingshof? Jeder kann ihn auf <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">openstreetmap.org</a> eintragen.</p>`;
+
+  bindListe(el);
+  el.querySelector('[data-hof-alle]')?.addEventListener('click', () => {
+    alleZeigen = true;
+    render();
+  });
+  addMarkers(sortiert, plan);
+}
+
+function planHtml({ stopps, fehlt }) {
+  const name = (id) => produkt(id)?.label || id;
+  if (!stopps.length) {
+    return `<div class="hof-plan"><strong>Deine Liste:</strong> Für ${fehlt.map((id) => esc(name(id))).join(', ')} ist an dieser Strecke kein Hof eingetragen.</div>`;
+  }
+  return `<div class="hof-plan">
+      <strong>So bekommst du deine Liste${stopps.length > 1 ? ` mit ${stopps.length} Stopps` : ' mit einem Stopp'}:</strong>
+      <ol>${stopps.map(({ hof, produkte }) => `<li><strong>${esc(hof.name)}</strong>${hof.ort ? ` in ${esc(hof.ort)}` : ''}
+        <span class="meta">bei km ${hof.routeKm}, ca. ${hof.detourMin} Min Umweg</span><br>${produkte.map((id) => `${produkt(id)?.icon || ''} ${esc(name(id))}`).join(', ')}</li>`).join('')}</ol>
+      ${fehlt.length ? `<p class="meta">Nicht an der Strecke gefunden: ${fehlt.map((id) => esc(name(id))).join(', ')}. Das bekommst du im Supermarkt.</p>` : ''}
+    </div>`;
+}
+
+function hofCard(h, liste) {
+  const where = [h.adresse, h.ort].filter(Boolean).map(esc).join(', ');
+  const offen = offenJetzt(h.oeffnungszeiten);
+  const hits = new Set(treffer(h, liste));
+  const chips = h.produkte.length
+    ? h.produkte.map((p) => {
+      const info = produkt(p.id);
+      return `<span class="chip${hits.has(p.id) ? ' good' : ''}${p.sicher ? '' : ' vermutet'}" title="${p.sicher ? 'laut Eintrag' : 'aus dem Namen vermutet'}">${info.icon} ${esc(info.label)}${p.sicher ? '' : ' ?'}</span>`;
+    }).join('')
+    : '<span class="chip">Angebot nicht eingetragen</span>';
+  return `<div class="hof${hits.size ? ' hof-match' : ''}">
+      <div class="hof-head"><strong>${esc(h.name)}</strong>
+        <span class="badge">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}</span>
+        ${h.bio ? '<span class="badge good">Bio</span>' : ''}
+        ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
+      ${where ? `<div class="meta">${where}</div>` : ''}
+      <div class="chips">${chips}</div>
+      <div class="chips"><span class="chip">km ${h.routeKm}</span><span class="chip">Umweg ca. ${h.detourMin} Min · ${km(h.detourKm)} km</span></div>
+      ${h.oeffnungszeiten ? `<p class="meta">Geöffnet: ${esc(oeffnungDeutsch(h.oeffnungszeiten))}</p>` : ''}
+      <div class="hof-links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
+        ${h.website ? `<a href="${esc(h.website)}" target="_blank" rel="noopener">Webseite</a>` : ''}
+        ${h.telefon ? `<a href="tel:${esc(h.telefon.replace(/[^\d+]/g, ''))}">Anrufen</a>` : ''}
+      </div>
+    </div>`;
+}
+
+function clearMarkers() {
+  layer?.remove();
+  layer = null;
+}
+
+// Auf der Karte: Höfe aus dem Einkaufsplan hervorgehoben, sonst nur die passenden (oder die ersten ohne Liste).
+function addMarkers(sortiert, plan) {
+  const map = state.getMap?.();
+  if (!map || !window.L) return;
+  clearMarkers();
+  const imPlan = new Set(plan?.stopps.map((s) => s.hof.id) || []);
+  const liste = loadList();
+  const zeigen = liste.size ? sortiert.filter((h) => treffer(h, liste).length) : sortiert.slice(0, 20);
+  layer = L.layerGroup(zeigen.map((h) => L.marker([h.lat, h.lng], {
+    title: h.name,
+    icon: L.divIcon({ className: '', html: `<span class="pin hof-pin${imPlan.has(h.id) ? ' plan' : ''}">🧺${imPlan.has(h.id) ? ` ${esc(h.name)}` : ''}</span>`, iconSize: null, iconAnchor: [0, 0] }),
+    zIndexOffset: imPlan.has(h.id) ? 800 : 0,
+  }).bindPopup(`🧺 <strong>${esc(h.name)}</strong><br>${esc([h.adresse, h.ort].filter(Boolean).join(', '))}
+    ${h.produkte.length ? `<br>${h.produkte.map((p) => esc(produkt(p.id).label)).join(', ')}` : ''}
+    <br>Umweg ca. ${h.detourMin} Min`))).addTo(map);
+}
+
+// Einkaufsliste zum Ankreuzen, auch im Reiter „Einkaufen“ (Einkaufstour). Beide Stellen bleiben gleich,
+// weil jede Änderung das Ereignis „hofliste“ auslöst.
+export function listeHtml(liste = loadList()) {
+  return `<fieldset class="hof-liste">
+      <legend>Meine Einkaufsliste <span class="meta">zum Ankreuzen</span></legend>
+      <div class="hof-checks">
+        ${PRODUKTE.map((p) => `<label class="hof-check"><input type="checkbox" data-produkt="${p.id}" ${liste.has(p.id) ? 'checked' : ''}>
+          <span>${p.icon} ${esc(p.label)}</span></label>`).join('')}
+      </div>
+    </fieldset>`;
+}
+
+export function bindListe(el) {
+  el.querySelectorAll('[data-produkt]').forEach((cb) => cb.addEventListener('change', () => {
+    const l = loadList();
+    if (cb.checked) l.add(cb.dataset.produkt); else l.delete(cb.dataset.produkt);
+    saveList(l);
+    window.dispatchEvent(new CustomEvent('hofliste'));
+  }));
+}
+
+window.addEventListener('hofliste', () => {
+  if (state) render();
+});
+
+export function loadList() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(LIST_KEY) || '[]');
+    return new Set(ids.filter((id) => produkt(id)));
+  } catch {
+    return new Set();
+  }
+}
+
+function saveList(l) {
+  try { localStorage.setItem(LIST_KEY, JSON.stringify([...l])); } catch { /* privater Modus */ }
+}

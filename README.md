@@ -18,6 +18,8 @@ Läuft komplett auf **Cloudflare Pages**: Die Seite liegt in `public/`, die API-
 8. Einkaufen in den Niederlanden (eigener Reiter, immer erreichbar): was dort günstiger oder teurer ist, mit Beispielpreisen und abhakbarer Einkaufsliste (`lib/einkauf-nl.js`). Liegt das Ziel in NL, zeigt die App günstige Supermärkte im Umkreis von 5 km (OpenStreetMap über Overpass, ohne Schlüssel). Liegt es in DE, schlägt sie den nächsten Einkaufsort hinter der Grenze vor.
 9. **Fahrt teilen:** Nach der Planung schickt der Knopf „Teilen“ Strecke und Tankplan per WhatsApp, Mail oder SMS (Teilen-Menü des Handys, am Computer WhatsApp Web). Der Link sieht so aus: `/?von=Bochum&nach=Venlo&reichweite=180&sprit=diesel` und plant die Fahrt beim Öffnen mit frischen Preisen neu. Er enthält keine Koordinaten; ein Start aus „Mein Standort“ kommt nur mit Häkchen hinein (`public/share.js`).
 
+10. **Verkehr und Ausweichroute:** Staus, Sperrungen und Warnungen auf deutschen Autobahnen entlang der Route (Autobahn GmbH des Bundes, `verkehr.autobahn.de`, ohne Schlüssel, 3 Minuten zwischengespeichert). Welche Autobahnen die Route fährt, kommt aus den Abbiegehinweisen; die Fahrtrichtung einer Meldung über ihren Zielort („Richtung Dortmund“). Bei Sperrung oder Stau ab 5 Minuten sucht die App eine Route, die die Stelle umfährt (openrouteservice `avoid_polygons`, ca. 1 × 1 km), und zeigt, ob sie Zeit spart. In der Live-Fahrt prüft sie alle 5 Minuten die nächsten 200 km, sagt neue Meldungen ab 60 km an und bietet eine Ausweichroute zum Antippen an (`lib/verkehr.js`, `public/verkehr*.js`). Nicht enthalten: Bundes- und Landstraßen, Niederlande. Die Fahrzeiten von openrouteservice sind ohne Verkehr gerechnet.
+
 ### Am Handy
 
 Die Seite ist für Handys gebaut und lässt sich als App installieren (PWA):
@@ -92,12 +94,13 @@ npm test                         # Tests ohne Internet
 - Die Einkaufstipps in `lib/einkauf-nl.js` sind Durchschnittswerte (Stand 12/2026) und sollten etwa halbjährlich aktualisiert werden.
 - Die NL-Preise pro Tankstelle sind Schätzungen. Die ACM hat am 05.11.2026 empfohlen, Preisdaten in NL verpflichtend und offen bereitzustellen. Sobald es das gibt, sollte `lib/nl-stations.js` darauf umgestellt werden.
 - Die Ladensuche nutzt die öffentliche Overpass-API. Antworten werden pro Ort einen Tag lang gecacht.
-- Nach Änderungen an Dateien in `public/` die Cache-Version in `public/sw.js` hochzählen, damit installierte Apps sie sicher laden.
+- Nach Änderungen an Dateien in `public/` die Versionsnummer `VERSION` in `public/sw.js` um 1 hochzählen. Sie ist zugleich die Cache-Version und wird unten auf der Seite angezeigt ("Version 14"). Liegt auf dem Server eine neuere Version als auf dem Gerät, bietet die Seite "Jetzt aktualisieren" an.
 
 ## Quellen und Lizenzen
 
 - Spritpreise Deutschland: [Tankerkönig](https://creativecommons.tankerkoenig.de), Daten der MTS-K, CC BY 4.0. Die Quellenangabe im Footer muss bleiben.
 - Durchschnittspreise Niederlande: [CBS Statline 80416ned](https://opendata.cbs.nl)
 - Routen und Ortssuche: [openrouteservice](https://openrouteservice.org)
+- Verkehrsmeldungen: [Autobahn GmbH des Bundes](https://verkehr.autobahn.de), API dokumentiert unter [autobahn.api.bund.dev](https://autobahn.api.bund.dev)
 - Läden und Karte: © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL
 - Karte: © OpenStreetMap-Mitwirkende
