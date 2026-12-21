@@ -1,7 +1,7 @@
 // Service Worker: Die App-Oberfläche funktioniert auch bei schlechtem Netz.
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
-const CACHE = 'tankplaner-v4';
+const CACHE = 'tankplaner-v5';
 const SHELL = ['/', '/style.css', '/app.js', '/alarm.js', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
   '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css'];
 
