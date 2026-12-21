@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { planTank, countryVerdict, markReachable, reserveKm } from '../lib/tankplan.js';
 import { cumulativeKm, locateOnRoute, sliceRoute } from '../lib/route-pos.js';
-import { parseNlStations, touchesNl, overpassQuery, nlStationsAlong } from '../lib/nl-stations.js';
+import { parseNlStations, touchesNl, nlStationsAlong } from '../lib/nl-stations.js';
 
 const st = (id, routeKm, price, extra = {}) => ({ id, routeKm, price, detourKm: 0, country: 'DE', ...extra });
 const opts = { liters: 50, consumption: 7 };
@@ -95,5 +95,4 @@ test('Overpass wird nur gefragt, wenn die Route NL berührt', async () => {
   const r = await nlStationsAlong([[13.4, 52.5], [11.5, 48.1]], { nlAverage: 2.2, fuel: 'diesel', fetchImpl: () => { called = true; } });
   assert.deepEqual(r, []);
   assert.equal(called, false);
-  assert.match(overpassQuery([[6.17, 51.37]]), /area\["ISO3166-1"="NL"\]/);
 });

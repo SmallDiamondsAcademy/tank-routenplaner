@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
     const nl = await nlAverage();
     const nlPrice = nl[fuel] ?? null;
     const de = deAveragePrice(fuel);
-    const nlStations = await loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption });
+    const nlStations = await loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store: env?.ALARME });
     return json(
       {
         fuel,
@@ -87,7 +87,7 @@ export async function onRequestPost({ request, env }) {
     const stations = withRoutePos(ranked.stations, coords, cum).map((s) => ({ ...s, country: 'DE' }));
     const nl = await nlAverage();
     const nlPrice = nl[fuel] ?? null;
-    const nlStations = await loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption });
+    const nlStations = await loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store: env?.ALARME });
     return json(
       {
         fuel,
@@ -126,10 +126,10 @@ function withRoutePos(stations, coords, cum) {
 }
 
 // Tankstellen in NL (OpenStreetMap) mit geschätztem Preis. Fehler dort sollen die Suche nicht kippen.
-async function loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption }) {
+async function loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store }) {
   if (typeof nlPrice !== 'number') return [];
   try {
-    const found = await nlStationsAlong(searchCoords, { nlAverage: nlPrice, fuel });
+    const found = await nlStationsAlong(searchCoords, { nlAverage: nlPrice, fuel, store });
     const { stations } = rankStations(found, { coords, liters, consumption });
     return withRoutePos(stations, coords, cum);
   } catch {
