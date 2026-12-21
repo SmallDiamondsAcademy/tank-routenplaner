@@ -2,6 +2,7 @@
 // WUENSCHE_ADMIN_KEY), den er einmal über …/#admin eingibt und den nur sein Gerät speichert.
 // Der Server prüft den Schlüssel bei jeder Anfrage; ohne ihn bleibt der Reiter unsichtbar.
 import { STATUS_TEXT, KATEGORIE_TEXT } from './wuensche.js';
+import { PRODUKTE } from './hof-produkte.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,13 +12,14 @@ let liste = [];
 let ansicht = 'pruefung';
 let repo = null;
 let betrieb = null;
+let hoefe = [];
 
 const key = () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } };
 const setStatus = (text, fehler = false) => { $('#admin-status').textContent = text; $('#admin-status').className = fehler ? 'meta error' : 'meta'; };
 const tabBtn = () => document.querySelector('.tab[data-tab="betrieb"]');
 
-async function api(body) {
-  const res = await fetch('/api/wuensche/admin', {
+async function api(body, pfad = '/api/wuensche/admin') {
+  const res = await fetch(pfad, {
     method: body ? 'POST' : 'GET',
     headers: { 'x-admin-key': key(), ...(body ? { 'content-type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
@@ -41,8 +43,10 @@ function abmelden(text = 'Abgemeldet. Der Reiter „Betrieb“ ist auf diesem Ge
   setStatus(text);
 }
 
+const hofOffen = (h) => h.status === 'pruefung' || Boolean(h.entwurf);
+
 function zahlAmReiter() {
-  const n = liste.filter((w) => w.status === 'pruefung').length;
+  const n = liste.filter((w) => w.status === 'pruefung').length + hoefe.filter(hofOffen).length;
   const span = tabBtn().querySelector('span');
   span.innerHTML = `Betrieb${n ? `<b class="tab-zahl" aria-label="${n} zu prüfen">${n}</b>` : ''}`;
 }
@@ -50,7 +54,8 @@ function zahlAmReiter() {
 async function laden({ still = false } = {}) {
   if (!still) setStatus('Lade …');
   try {
-    const data = await api();
+    const [data, hofDaten] = await Promise.all([api(), api(null, '/api/hoefe/admin').catch(() => null)]);
+    hoefe = hofDaten?.hoefe || [];
     liste = data.wuensche;
     repo = data.repo;
     betrieb = data.betrieb;
@@ -74,6 +79,8 @@ function zeigen() {
   const kachel = (zahl, text, warn = false) => `<div${warn ? ' class="warn"' : ''}><strong>${zahl}</strong><span>${text}</span></div>`;
   $('#admin-zahlen').innerHTML = [
     kachel(zuPruefen, 'Wünsche zu prüfen', zuPruefen > 0),
+    kachel(hoefe.filter(hofOffen).length, 'Hofläden zu prüfen', hoefe.some(hofOffen)),
+    kachel(hoefe.filter((h) => h.status === 'aktiv').length, 'Hofläden freigeschaltet'),
     kachel(liste.length - zuPruefen, 'Wünsche öffentlich'),
     kachel(stimmen, 'Stimmen insgesamt'),
     kachel(liste.filter((w) => w.status === 'umgesetzt').length, 'umgesetzt'),
@@ -81,6 +88,7 @@ function zeigen() {
     betrieb ? kachel(betrieb.tankerkoenig ? '✓' : '✗', 'Tankerkönig-Schlüssel', !betrieb.tankerkoenig) : '',
     betrieb ? kachel(betrieb.ors ? '✓' : '✗', 'Routen-Schlüssel (ORS)', !betrieb.ors) : '',
   ].join('');
+  zeigeHoefe();
   document.querySelector('[data-ansicht="pruefung"]').textContent = `Zu prüfen (${zuPruefen})`;
   document.querySelectorAll('[data-ansicht]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ansicht === ansicht)));
   const list = liste.filter((w) => ansicht === 'alle' || (ansicht === 'pruefung' ? w.status === 'pruefung' : w.status !== 'pruefung'));
@@ -129,6 +137,91 @@ async function aktion(id, body, text) {
   }
 }
 
+// ---------- Hofläden ----------
+
+const HOF_STATUS = { pruefung: 'Zu prüfen', aktiv: 'Freigeschaltet', abgelehnt: 'Abgelehnt' };
+const produktName = (id) => PRODUKTE.find((p) => p.id === id)?.label || id;
+const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+
+function hofDaten(d, titel = '') {
+  const adresse = [d.strasse, [d.plz, d.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  const zeilen = [
+    ['Art', d.art === 'automat' ? 'Hofautomat' : 'Hofladen'],
+    ['Adresse', adresse],
+    ['Produkte', (d.produkte || []).map(produktName).join(', ')],
+    ['Außerdem', d.mehr],
+    ['Geöffnet', d.oeffnungszeiten],
+    ['Webseite', d.website],
+    ['Telefon', d.telefon],
+    ['Beschreibung', d.beschreibung],
+  ].filter(([, v]) => v);
+  return `<div class="${titel ? 'aenderung' : ''}">
+      ${titel ? `<p class="eyebrow">${esc(titel)}</p>` : ''}
+      <h3>${esc(d.name)} ${d.bio ? '<span class="badge good">Bio</span>' : ''}</h3>
+      <dl>${zeilen.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}
+        <dt>Lage</dt><dd><a href="https://www.openstreetmap.org/?mlat=${Number(d.lat)}&mlon=${Number(d.lng)}#map=17/${Number(d.lat)}/${Number(d.lng)}" target="_blank" rel="noopener">auf der Karte prüfen</a></dd></dl>
+      ${d.sortiment?.length ? `<details><summary>Preisliste (${d.sortiment.length} Produkte)</summary><table class="hof-vorschau"><tbody>${d.sortiment.map((r) => `<tr><td>${esc(r.produkt)}</td><td>${esc(produktName(r.kategorie || ''))}</td>
+        <td class="num">${typeof r.preis === 'number' ? eur(r.preis) : ''}</td><td>${esc(r.einheit)}</td></tr>`).join('')}</tbody></table></details>` : ''}
+    </div>`;
+}
+
+function zeigeHoefe() {
+  const el = $('#admin-hoefe');
+  if (!el) return;
+  if (!hoefe.length) {
+    el.innerHTML = '<p class="meta">Noch kein Hof eingetragen.</p>';
+    return;
+  }
+  const offen = hoefe.filter(hofOffen);
+  const rest = hoefe.filter((h) => !hofOffen(h));
+  el.innerHTML = `
+    ${offen.length ? `<ol class="wunsch-liste">${offen.map((h) => `<li class="wunsch admin-hof" data-hof="${esc(h.id)}">
+      <div class="wunsch-body">
+        <div class="wunsch-tags"><span class="badge badge-${esc(h.status)}">${h.entwurf ? 'Änderung' : esc(HOF_STATUS[h.status] || h.status)}</span>
+          <span class="meta">${new Date(h.updatedAt).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}</span>
+          ${h.email ? `<a class="meta" href="mailto:${esc(h.email)}">${esc(h.email)}</a>` : ''}</div>
+        ${h.daten ? hofDaten(h.daten, h.entwurf ? 'Jetzt sichtbar' : '') : ''}
+        ${h.entwurf ? hofDaten(h.entwurf, 'Neue Fassung vom Hof') : ''}
+        <form class="admin-form">
+          <label>Hinweis an den Hof (optional, z. B. Grund für Ablehnung)
+            <textarea name="grund" rows="2" maxlength="300"></textarea></label>
+          <div class="row">
+            ${h.entwurf
+    ? '<button type="button" class="primary compact" data-hof-aktion="aenderung-uebernehmen">Übernehmen</button><button type="button" class="ghost" data-hof-aktion="aenderung-verwerfen">Verwerfen</button>'
+    : '<button type="button" class="primary compact" data-hof-aktion="freischalten">Freischalten</button><button type="button" class="ghost" data-hof-aktion="ablehnen">Ablehnen</button>'}
+            <button type="button" class="ghost danger-text" data-hof-aktion="loeschen">Löschen</button>
+          </div>
+        </form>
+      </div></li>`).join('')}</ol>` : '<p class="meta">Alle Höfe geprüft. Nichts zu tun.</p>'}
+    ${rest.length ? `<details><summary>${rest.length} weitere Höfe</summary><ul class="admin-hoefe-rest">${rest.map((h) => `<li data-hof="${esc(h.id)}">
+      <strong>${esc(h.name)}</strong> <span class="meta">${esc(h.ort || '')} · ${esc(HOF_STATUS[h.status] || h.status)}</span>
+      ${h.status === 'aktiv' ? '<button type="button" class="ghost small" data-hof-aktion="sperren">Ausblenden</button>' : '<button type="button" class="ghost small" data-hof-aktion="freischalten">Freischalten</button>'}
+      <button type="button" class="ghost small danger-text" data-hof-aktion="loeschen">Löschen</button></li>`).join('')}</ul></details>` : ''}`;
+}
+
+const HOF_MELDUNG = {
+  freischalten: 'Freigeschaltet. Der Hof ist jetzt in der App sichtbar.',
+  ablehnen: 'Abgelehnt. Der Hof sieht deinen Hinweis über seinen Link.',
+  sperren: 'Ausgeblendet.',
+  'aenderung-uebernehmen': 'Änderung übernommen und sichtbar.',
+  'aenderung-verwerfen': 'Änderung verworfen.',
+  loeschen: 'Gelöscht.',
+};
+
+async function hofAktion(id, aktion, grund) {
+  if (aktion === 'loeschen' && !confirm('Diesen Hof endgültig löschen?')) return;
+  try {
+    setStatus('Speichere …');
+    const data = await api({ id, aktion, grund }, '/api/hoefe/admin');
+    if (data.geloescht) hoefe = hoefe.filter((h) => h.id !== id);
+    else hoefe = hoefe.map((h) => (h.id === id ? { ...data.hof, name: data.hof.daten.name, ort: data.hof.daten.ort } : h));
+    setStatus(HOF_MELDUNG[aktion]);
+    zeigen();
+  } catch (err) {
+    setStatus(err.message, true);
+  }
+}
+
 function init() {
   if (!$('#tab-betrieb')) return;
   $('#admin-login').addEventListener('submit', (e) => {
@@ -138,6 +231,12 @@ function init() {
     laden();
   });
   $('#abmelden').addEventListener('click', () => abmelden());
+  $('#admin-hoefe')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-hof-aktion]');
+    if (!btn) return;
+    const li = btn.closest('[data-hof]');
+    hofAktion(li.dataset.hof, btn.dataset.hofAktion, li.querySelector('textarea[name="grund"]')?.value || '');
+  });
   $('#admin-neu-laden').addEventListener('click', () => laden());
   document.querySelectorAll('[data-ansicht]').forEach((b) => b.addEventListener('click', () => { ansicht = b.dataset.ansicht; zeigen(); }));
   $('#admin-liste').addEventListener('click', (e) => {
