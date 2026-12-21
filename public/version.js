@@ -9,7 +9,7 @@ export function parseSwVersion(text) {
   return m ? Number(m[1]) : null;
 }
 
-function installedVersion(timeoutMs = 3000) {
+export function installedVersion(timeoutMs = 3000) {
   return new Promise((resolve) => {
     const sw = navigator.serviceWorker;
     const target = sw?.controller;
@@ -26,7 +26,7 @@ function installedVersion(timeoutMs = 3000) {
   });
 }
 
-async function serverVersion() {
+export async function serverVersion() {
   try {
     const res = await fetch('/sw.js', { cache: 'no-store' });
     return res.ok ? parseSwVersion(await res.text()) : null;

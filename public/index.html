@@ -198,6 +198,34 @@
         <h2 id="ersparnis-title"><span class="h-icon" aria-hidden="true">💶</span> Deine Ersparnis</h2>
         <div id="ersparnis-inhalt"></div>
       </section>
+      <section id="sicherung" class="card sicherung" aria-labelledby="sicherung-title">
+        <h2 id="sicherung-title"><span class="h-icon" aria-hidden="true">💾</span> Deine Daten sichern</h2>
+        <p class="meta">Mein Auto, Tankvorgänge und Ersparnis, Spitzname, Einkaufslisten und Einstellungen liegen nur auf diesem Gerät. Updates der App ändern daran nichts. Damit beim Handywechsel oder nach dem Löschen der Browserdaten nichts verloren geht, speichere ab und zu eine Sicherung, z. B. in iCloud, Google Drive oder per Mail an dich selbst.</p>
+        <p id="sicherung-stand" class="meta sicherung-stand"></p>
+        <div class="sicherung-knoepfe">
+          <button type="button" class="primary" id="sicherung-speichern">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Sicherung speichern</button>
+          <button type="button" class="ghost" id="sicherung-laden">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></svg>
+            Sicherung einspielen</button>
+          <input type="file" id="sicherung-datei" accept=".json,application/json,text/plain" hidden>
+        </div>
+        <label class="sicherung-admin" id="sicherung-admin" hidden><input type="checkbox" id="sicherung-mit-admin"> Betreiber-Schlüssel mitsichern</label>
+        <p id="sicherung-geheim" class="meta sicherung-warnung" hidden></p>
+        <details class="sicherung-code">
+          <summary>Ohne Datei: mit Code übertragen</summary>
+          <p class="meta">Den Code kopieren, an dich selbst schicken und auf dem neuen Gerät hier einfügen.</p>
+          <div class="sicherung-knoepfe">
+            <button type="button" class="ghost" id="sicherung-kopieren">Code kopieren</button>
+          </div>
+          <textarea id="sicherung-code" rows="3" placeholder="Code hier einfügen (beginnt mit TANKPLANER1:)" spellcheck="false" autocomplete="off"></textarea>
+          <div class="sicherung-knoepfe">
+            <button type="button" class="ghost" id="sicherung-code-laden">Code einspielen</button>
+          </div>
+        </details>
+        <p id="sicherung-meldung" class="meta" role="status" aria-live="polite"></p>
+      </section>
     </section>
 
     <section id="tab-einkauf" class="panel" hidden>
@@ -454,6 +482,8 @@
   <script type="module" src="/alarm.js"></script>
   <script type="module" src="/ampel.js"></script>
   <script type="module" src="/version.js"></script>
+  <script type="module" src="/sicherung.js"></script>
+  <script type="module" src="/update.js"></script>
   <script type="module" src="/wuensche.js"></script>
   <script type="module" src="/betrieb.js"></script>
   <script type="module" src="/einfuehrung.js"></script>
