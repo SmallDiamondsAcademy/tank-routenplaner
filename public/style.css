@@ -1205,3 +1205,27 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .live-sprache.error { border-left-color: var(--bad); }
 @media (prefers-reduced-motion: reduce) { .live-mikro.hoert { animation: none; } }
 #live-sprache-ok[hidden], .live-sprache[hidden] { display: none; }
+
+/* Besondere Höfe (Tipps): bei der Planung und in der Live-Fahrt, zugeklappt nur eine Zeile. */
+.hof-tipps { margin: 0 0 1rem; display: grid; gap: .45rem; }
+.hof-tipps h3 { margin: 0 0 .1rem; }
+.hof-tipp { border: 1px solid color-mix(in srgb, var(--gold-2) 45%, var(--line)); border-radius: 12px; background: var(--card-2); }
+.hof-tipp summary { cursor: pointer; list-style: none; position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; padding: .6rem 2.2rem .6rem .85rem; }
+.hof-tipp summary::-webkit-details-marker { display: none; }
+.hof-tipp summary::after { content: '▾'; position: absolute; right: .85rem; top: .6rem; color: var(--gold-2); }
+.hof-tipp[open] summary::after { content: '▴'; }
+.hof-tipp-name { font-weight: 750; }
+.hof-tipp-body { padding: 0 .85rem .8rem; display: grid; gap: .45rem; }
+.hof-tipp-body .chips { margin: 0; }
+.hof-tipp-body p { margin: 0; }
+.hof-tipp-liste { margin: 0; padding-left: 1.1rem; display: grid; gap: .15rem; }
+.hof-tipp-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+.pin.hof-pin.tipp { background: var(--ink); color: var(--gold); }
+.pin.hof-pin.tipp::after { border-top-color: var(--ink); }
+.live-tipp summary { cursor: pointer; list-style: none; margin: 0 0 .5rem; }
+.live-tipp summary::-webkit-details-marker { display: none; }
+.live-tipp summary::after { content: ' ▾'; color: var(--gold, #e3c583); }
+.live-tipp[open] summary::after { content: ' ▴'; }
+.live-tipp-body { margin: 0 0 .6rem; }
+.live-tipp-body ul { margin: .2rem 0 .4rem; padding-left: 1.1rem; }
+.live-tipp-body p { margin: 0 0 .3rem; }

@@ -201,3 +201,71 @@ export function hofVoraus(hoefe, progressKm, liste, { bisKm = 4, gezeigt = new S
       && treffer(h, liste).length > 0
       && offenJetzt(h.oeffnungszeiten, now) !== false) || null;
 }
+
+// ---------- Besondere Höfe (Tipps) ----------
+// Erzeuger, die hervorstechen, schlägt die App als kleine aufklappende Karte vor: bei der Planung über der
+// Hofladen-Liste und in der Live-Fahrt still, wenn einer näher kommt. Nur Höfe und Hofautomaten, keine Ketten.
+// Punkte: selbst eingetragen 3 · eigene Preisliste ab 3 Produkten 2 (sonst viele Sorten 2, einige 1)
+// · Beschreibung/Spezialitäten 1 · Bio 1 · jetzt offen 2 · Webseite 0,5. Ab BESONDERS_AB gilt ein Hof als Tipp.
+// Gerade geschlossene Höfe und große Umwege (über TIPP_MAX_UMWEG_MIN) sind nie ein Tipp.
+export const BESONDERS_AB = 4;
+export const TIPP_MAX_UMWEG_MIN = 12;
+
+export function besonderheit(h, now = new Date()) {
+  const offen = offenJetzt(h.oeffnungszeiten, now);
+  const sicher = (h.produkte || []).filter((p) => p.sicher).length;
+  const sortiment = h.sortiment?.length || 0;
+  const mitPreis = (h.sortiment || []).filter((r) => typeof r.preis === 'number').length;
+  let punkte = 0;
+  const gruende = [];
+  if (h.eingetragen) { punkte += 3; gruende.push('vom Hof selbst gepflegt'); }
+  if (sortiment >= 3) { punkte += 2; gruende.push(`${sortiment} Produkte${mitPreis ? ' mit Preisen' : ''}`); }
+  else if (sicher >= 4) { punkte += 2; gruende.push(`${sicher} Sorten`); }
+  else if (sicher >= 2) punkte += 1;
+  if (h.beschreibung || h.mehr) punkte += 1;
+  if (h.bio) { punkte += 1; gruende.push('Bio'); }
+  if (offen === true) { punkte += 2; gruende.push('jetzt offen'); }
+  if (h.website) punkte += 0.5;
+  return { punkte, offen, gruende };
+}
+
+function istTipp(h, now) {
+  if ((h.detourMin ?? 0) > TIPP_MAX_UMWEG_MIN) return null;
+  const b = besonderheit(h, now);
+  if (b.offen === false || b.punkte < BESONDERS_AB) return null;
+  return b;
+}
+
+// Bei der Planung: die bis zu `max` besonderen Höfe der Route, die stärksten zuerst (bei Gleichstand weniger Umweg).
+export function besondereHoefe(hoefe, { max = 3, now = new Date() } = {}) {
+  return hoefe
+    .map((hof) => ({ hof, ...istTipp(hof, now) }))
+    .filter((t) => t.punkte != null)
+    .sort((a, b) => b.punkte - a.punkte || a.hof.detourKm - b.hof.detourKm)
+    .slice(0, max);
+}
+
+// Live-Fahrt: der nächste besondere Hof 0,5 bis `bisKm` Straßen-km voraus, der noch nicht gezeigt wurde.
+export function besondererVoraus(hoefe, progressKm, { bisKm = 6, gezeigt = new Set(), now = new Date() } = {}) {
+  const h = [...hoefe]
+    .sort((a, b) => a.routeKm - b.routeKm)
+    .find((x) => !gezeigt.has(x.id) && x.routeKm >= progressKm + 0.5 && x.routeKm <= progressKm + bisKm && istTipp(x, now));
+  return h ? { hof: h, ...istTipp(h, now) } : null;
+}
+
+// Was es dort Besonderes gibt, als kurze Zeilen: eigene Preisliste (die ersten Produkte), dann die Spezialitäten
+// aus „Außerdem“, sonst die eingetragenen Produktgruppen. `name(id)` liefert Symbol und Namen einer Produktgruppe.
+export function tippAngebot(h, name, { max = 4 } = {}) {
+  const zeilen = [];
+  for (const r of (h.sortiment || []).slice(0, max)) {
+    const preis = typeof r.preis === 'number'
+      ? ` · ${r.preis.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}${r.einheit ? ` / ${r.einheit}` : ''}` : '';
+    zeilen.push(`${r.produkt}${preis}`);
+  }
+  if (h.mehr && zeilen.length < max) zeilen.push(h.mehr);
+  if (!zeilen.length) {
+    const sicher = (h.produkte || []).filter((p) => p.sicher);
+    if (sicher.length) zeilen.push(sicher.map((p) => name(p.id)).join(', '));
+  }
+  return zeilen;
+}

@@ -13,7 +13,7 @@ import {
   detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation, freeLiters, stationsAhead, topUpOffer, TOPUP_MIN_L,
 } from './getankt.js';
 import { loadAuto, fullRangeKm } from './auto.js';
-import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt } from './live-hof.js';
+import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel } from './live-hof.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -98,6 +98,13 @@ export function setupLive() {
   $('#live-nachtanken [data-nt="nein"]').addEventListener('click', () => hideTopUp(true));
   // „Tanken“ (z. B. per Sprache): neue Preissuche auf der restlichen Strecke, günstigste erreichbare Tankstelle anfahren.
   window.addEventListener('tankplaner:tanken', () => { if (s) wantTank(); });
+  // „Hinfahren“ bei einem besonderen Hof aus der Planung: Live-Fahrt mit dem Hof als Zwischenstopp starten.
+  window.addEventListener('tankplaner:hof-hinfahren', (e) => {
+    const h = e.detail;
+    if (!h || !trip) return;
+    if (s) hofZiel(h);
+    else start(false, null, h);
+  });
   $('#live-stau [data-stau="ja"]')?.addEventListener('click', () => answerDetour(true));
   $('#live-stau [data-stau="nein"]')?.addEventListener('click', () => answerDetour(false));
   document.addEventListener('visibilitychange', onVisibility);
@@ -105,7 +112,7 @@ export function setupLive() {
 
 // ---------- Start und Ende ----------
 
-async function start(simulate, restore = null) {
+async function start(simulate, restore = null, hofVorab = null) {
   if (!trip) return;
   if (!simulate && !navigator.geolocation) {
     alert('Dein Browser kann den Standort nicht bestimmen. Die Probefahrt funktioniert trotzdem.');
@@ -156,6 +163,8 @@ async function start(simulate, restore = null) {
   };
   if (s.noTank) s.targets = [];
   if (restore) applySnapshot(restore);
+  // Aus der Planung „Hinfahren“ gewählt: der Hof ist von Anfang an Zwischenstopp (die erste Route führt schon hin).
+  if (hofVorab) s.hofStop = { id: hofVorab.id, name: hofVorab.name, art: hofVorab.art, lng: hofVorab.lng, lat: hofVorab.lat, routeKm: locate([hofVorab.lng, hofVorab.lat], track).routeKm };
   unlockAudio();
   document.body.classList.add('live-on');
   window.dispatchEvent(new CustomEvent('tankplaner:live', { detail: true }));
@@ -168,7 +177,8 @@ async function start(simulate, restore = null) {
     ? 'Probefahrt im Zeitraffer: So sehen Karte und Alarm unterwegs aus.'
     : 'Live-Fahrt läuft. Lass die App offen, dann bleibt der Bildschirm an und der Alarm kommt.', restore ? 'ok' : 'info', 6000);
   setupMap();
-  hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp });
+  hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp, stopId: s.hofStop?.id });
+  if (hofVorab) banner(`🧺 Los geht's zu ${hofVorab.name}, danach weiter zum Ziel.`, 'ok', 6000);
   await keepAwake();
   if (restore && s) {
     banner(`App aktualisiert${restore.version ? ` auf Version ${restore.version}` : ''}. Die Navigation läuft weiter.${s.wakeLock ? '' : ' Bitte die automatische Bildschirmsperre verlängern.'}`, 'ok', 7000);
