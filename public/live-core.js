@@ -280,3 +280,10 @@ export function spokenDistance(km) {
   const r = Math.round(km * 10) / 10;
   return `In ${r.toLocaleString('de-DE')} Kilometern`;
 }
+
+// Neuer Verbrauch unterwegs: Was im Tank ist, bleibt gleich, also ändert sich die Reichweite im Verhältnis
+// alter zu neuem Verbrauch (6,5 → 5,7 l/100 km: aus 300 km werden 342 km).
+export function rangeForConsumption(rangeKm, oldL, newL) {
+  if (rangeKm == null || !(oldL > 0) || !(newL > 0)) return rangeKm ?? null;
+  return Math.max(0, Math.round((rangeKm * oldL) / newL));
+}

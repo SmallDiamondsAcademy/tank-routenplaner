@@ -7,6 +7,40 @@ const ZAHLWOERTER = {
   vierhundert: 400, fünfhundert: 500, sechshundert: 600, siebenhundert: 700, achthundert: 800,
 };
 
+// Kleine Zahlen für den Verbrauch („fünf Komma sieben“).
+const KLEINZAHLEN = {
+  null: 0, ein: 1, eins: 1, eine: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9,
+  zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18,
+  neunzehn: 19, zwanzig: 20,
+};
+export const VERBRAUCH_MIN = 2;
+export const VERBRAUCH_MAX = 30;
+
+/**
+ * Verbrauch aus gesprochenem Text holen: „Verbrauch 5,7“ (nach normalisiere „verbrauch 5 7“),
+ * „fünf Komma sieben Liter“, „5.7“, „6 Liter“. Fehlt das Komma („57“), ist 5,7 gemeint.
+ * Liefert l/100 km mit einer Nachkommastelle oder null.
+ */
+export function verbrauchAus(text) {
+  const t = String(text ?? '').toLowerCase()
+    .replace(/(\d)\s*[.,]\s*(\d)/g, '$1 komma $2')
+    .replace(/(\d)(l|liter)\b/g, '$1 $2');
+  const w = t.split(/\s+/).filter(Boolean);
+  const ganz = (x) => (/^\d+$/.test(x) ? Number(x) : KLEINZAHLEN[x] ?? null);
+  const ziffer = (x) => (/^\d$/.test(x) ? Number(x) : (KLEINZAHLEN[x] ?? 99) <= 9 ? KLEINZAHLEN[x] : null);
+  const i = w.findIndex((x) => ganz(x) != null && !(x === 'ein' || x === 'eine'));
+  if (i < 0) return null;
+  let v = ganz(w[i]);
+  let komma = false;
+  let j = i + 1;
+  if (w[j] === 'komma' || w[j] === 'punkt') { komma = true; j += 1; }
+  const nk = w[j] != null ? ziffer(w[j]) : null;
+  if (nk != null && (komma || /^\d$/.test(w[j]))) v += nk / 10;
+  else if (!komma && /^\d{2,3}$/.test(w[i]) && v > VERBRAUCH_MAX && v <= VERBRAUCH_MAX * 10) v /= 10;
+  v = Math.round(v * 10) / 10;
+  return v >= VERBRAUCH_MIN && v <= VERBRAUCH_MAX ? v : null;
+}
+
 const FELDER = { start: 'start', startort: 'start', ziel: 'end', zielort: 'end', reichweite: 'rangeKm', restreichweite: 'rangeKm' };
 
 /** Erkannten Text vereinheitlichen: klein, ohne Satzzeichen, Füllwörter am Anfang weg. */
@@ -53,6 +87,7 @@ const IST_HIER = /^(hier|mein(em)? standort|meinem ort|aktuelle(r|n)? (standort|
  *  { typ: 'ansagen', stufe }        – Ansagen normal | wichtig | aus
  *  { typ: 'preise' }                – Live-Fahrt: Preise prüfen
  *  { typ: 'ja', was? } / { typ: 'nein' } – Angebot in der Live-Fahrt annehmen (Hinfahren, Ausweichen) oder ablehnen
+ *  { typ: 'verbrauch', l }          – Verbrauch in l/100 km setzen (l: null = nur nennen bzw. fragen)
  *  { typ: 'hilfe' }                 – Beispiele zeigen
  *  { typ: 'unbekannt', text }
  */
@@ -61,6 +96,11 @@ export function verstehe(text) {
   if (!t) return { typ: 'unbekannt', text: '' };
 
   if (/^(hilfe|was kann ich sagen|was kannst du|befehle)$/.test(t)) return { typ: 'hilfe' };
+
+  // Verbrauch: „Verbrauch 5,7“, „mein Verbrauch ist 5,7 Liter“, „ich verbrauche 6 Liter“, „5,7 Liter auf 100 km“
+  if (/(^|\s)(durchschnitts|sprit)?verbrauch(e|t)?(\s|$)|liter (auf|pro|je) (100|hundert)/.test(t)) {
+    return { typ: 'verbrauch', l: verbrauchAus(t) };
+  }
 
   // Löschen: „alles löschen“, „Ziel löschen“, „lösche den Start“
   let m = t.match(/^(?:lösche?|leere?|entferne?)\s+(?:das\s+|den\s+|die\s+)?(\w+)$/) || t.match(/^(?:das\s+|den\s+|die\s+)?(\w+)\s+(?:löschen|leeren|entfernen|weg)$/);
@@ -147,6 +187,9 @@ export function bestaetigung(b) {
       if (b.reichweite != null) teile.push(`mit ${b.reichweite} Kilometern Reichweite`);
       return `${b.planen ? 'Ich plane die Route' : 'Eingetragen'} ${teile.join(' ')}.`.replace(/\s+\./, '.');
     }
+    case 'verbrauch': return b.l != null
+      ? `Verbrauch ${String(b.l).replace('.', ',')} Liter auf 100 Kilometer.`
+      : 'Wie hoch ist der Verbrauch? Sag z. B. „Verbrauch 5,7“.';
     case 'reichweite': return `${b.getankt ? 'Getankt. ' : ''}Restreichweite ${b.km} Kilometer.`;
     case 'getankt': return 'Voll getankt. Ich rechne mit vollem Tank.';
     case 'tanken': return 'Ich suche eine günstige Tankstelle.';

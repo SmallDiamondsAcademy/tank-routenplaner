@@ -81,8 +81,9 @@
             <li>„Von Bochum nach Venlo“</li>
             <li>„Route nach Venlo“ (startet bei deinem Standort)</li>
             <li>„Reichweite 180“ · „Getankt, Reichweite 600“ · „Voll getankt“</li>
+            <li>„Verbrauch 5,7“ (Liter auf 100 km, gilt auch unterwegs)</li>
             <li>„Fahrt starten“ · „Probefahrt“</li>
-            <li>Unterwegs (Mikrofon unten links): „Tanken“ · „Getankt, Reichweite 600“ · „Hinfahren“ · „Stumm“ · „Fahrt beenden“</li>
+            <li>Unterwegs (Mikrofon unten links): „Tanken“ · „Getankt, Reichweite 600“ · „Verbrauch 5,7“ · „Hinfahren“ · „Stumm“ · „Fahrt beenden“</li>
             <li>„Ziel löschen“ · „Alles löschen“ · „Tauschen“</li>
           </ul>
         </div>
@@ -391,7 +392,11 @@
     <div class="live-top">
       <div id="live-turn" class="live-turn" hidden></div>
       <div id="live-ziel" class="live-ziel" aria-live="polite"></div>
-      <div id="live-info" class="chips live-info"></div>
+      <div id="live-info" class="chips live-info">
+        <span id="live-chips" class="live-chips"></span>
+        <button type="button" id="live-verbrauch-knopf" class="chip live-verbrauch-knopf" aria-controls="live-verbrauch" aria-expanded="false" title="Verbrauch ändern">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span>6,5 l/100 km</span><i aria-hidden="true">✎</i></button>
+      </div>
       <p id="live-banner" class="live-banner" role="alert" hidden></p>
       <div id="live-stau" class="live-stau" role="alert" hidden>
         <p data-stau-text></p>
@@ -419,6 +424,20 @@
           <button type="button" class="ghost compact" data-tank="voll"><span>Voll getankt</span></button>
           <button type="button" class="ghost compact" data-tank="zu">Abbrechen</button>
         </div>
+      </form>
+      <form id="live-verbrauch" class="live-stau live-tank live-verbrauch" hidden>
+        <p>Dein Verbrauch gerade (laut Bordcomputer):</p>
+        <div class="live-tank-row">
+          <button type="button" class="ghost compact vb-schritt" data-vb-schritt="-0.1" aria-label="0,1 weniger">−</button>
+          <input name="l" type="text" inputmode="decimal" placeholder="5,7" aria-label="Verbrauch in Liter auf 100 km">
+          <button type="button" class="ghost compact vb-schritt" data-vb-schritt="0.1" aria-label="0,1 mehr">+</button>
+          <span>l/100 km</span>
+        </div>
+        <div class="live-stau-btns">
+          <button type="submit" class="primary compact">Übernehmen</button>
+          <button type="button" class="ghost compact" data-vb="zu">Abbrechen</button>
+        </div>
+        <p class="vb-hinweis">Gilt auch für Mein Auto. Reichweite, Füllmenge und Kosten rechnen gleich neu. Per Sprache: „Verbrauch 5,7“.</p>
       </form>
       <div id="live-sprache" class="live-banner live-sprache" role="status" aria-live="polite" hidden>
         <p id="live-sprache-text"></p>
