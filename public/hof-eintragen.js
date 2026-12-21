@@ -311,7 +311,10 @@ const STATUS = {
   abgelehnt: ['Nicht freigeschaltet', 'Dein Eintrag ist zurzeit nicht sichtbar.'],
 };
 
+let hofAktuell = null;
+
 function statusZeigen(hof) {
+  hofAktuell = hof;
   const [titel, text] = STATUS[hof.status] || ['', ''];
   const el = $('#hof-status');
   el.hidden = false;
@@ -331,22 +334,60 @@ function statusZeigen(hof) {
   $('#hof-loeschen').hidden = false;
 }
 
-// Eigene Hof-Seite: Link, QR-Aushang und Einbau-Code für die eigene Webseite. Gibt es ab der Freischaltung.
+// Eigene Hof-Seite und Druckvorlagen. Die Druckvorlagen gibt es sofort nach dem Eintragen, die Seite ab der Freischaltung.
+const DRUCK_WAS = { aufsteller: 'Tischaufsteller', aufkleber: 'Aufkleber', schild: 'Wetterfestes Schild (A4)', paket: 'Starterpaket (Schild, Aufsteller, Aufkleber)' };
+let scans = null;
+
+function scansText() {
+  if (!scans) return '';
+  if (!scans.gesamt) return '<p class="meta small">📊 Sobald jemand deinen gedruckten QR-Code scannt, siehst du hier, wie oft. Gezählt wird nur die Zahl, nichts über die Person.</p>';
+  return `<p class="hof-scans">📊 Dein QR-Code wurde <strong>diesen Monat ${scans.dieserMonat}-mal</strong> gescannt${scans.letzterMonat ? `, im Vormonat ${scans.letzterMonat}-mal` : ''}, insgesamt ${scans.gesamt}-mal.
+    <span class="meta small">Anonym gezählt: nur die Zahl, nichts über die Person.</span></p>`;
+}
+
+function druckAnfrageHtml(hof) {
+  const d = hof.druckanfrage;
+  return `<details class="hof-einbau" id="drucken-lassen" ${location.hash.includes('drucken-lassen') ? 'open' : ''}>
+      <summary>Lieber professionell drucken lassen?</summary>
+      ${d?.offen ? `<p class="meta">✓ Deine Anfrage vom ${new Date(d.am).toLocaleDateString('de-DE')} ist angekommen: ${esc(String(d.anzahl))} × ${esc(DRUCK_WAS[d.was] || d.was)}. Wir melden uns per E-Mail mit einem Angebot.</p>` : ''}
+      <p class="meta">Stabile Tischaufsteller, wetterfeste Schilder oder Aufkleberbögen mit deinem QR-Code, fertig gedruckt zu dir geschickt.
+        Schick uns eine unverbindliche Anfrage, wir melden uns per E-Mail mit Preis und Lieferzeit.</p>
+      <div class="row">
+        <label class="wide">Was? <select name="druck-was">${Object.entries(DRUCK_WAS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
+        <label>Stück <input name="druck-anzahl" type="number" min="1" max="500" value="${d?.anzahl || 2}" inputmode="numeric"></label>
+      </div>
+      <label>Hinweis (optional) <input name="druck-hinweis" maxlength="300" placeholder="z. B. Schild für den Eierautomaten, bis Ostern"></label>
+      <button type="button" class="primary compact" data-druck-anfrage>${d?.offen ? 'Anfrage ändern' : 'Unverbindlich anfragen'}</button>
+      <p class="meta small" data-druck-meldung role="status" aria-live="polite"></p>
+    </details>`;
+}
+
 function hofSeiteBox(hof) {
-  if (hof.status !== 'aktiv') {
-    return '<p class="meta">🌐 Sobald dein Hof freigeschaltet ist, bekommst du hier deine <strong>eigene Hof-Seite</strong> mit QR-Code zum Ausdrucken, kostenlos.</p>';
-  }
+  if (hof.status === 'abgelehnt') return '';
   const url = `${location.origin}${hofPfad({ id: hof.id, name: hof.daten.name })}`;
+  const druck = `<h4>🖨 Dein QR-Code zum Ausdrucken</h4>
+      <p class="meta">Fertige Vorlagen mit deinem eigenen QR-Code. Kunden scannen ihn und sehen deine aktuellen Preise und Specials.
+        Öffnen, dann „Drucken“ oder „Als PDF sichern“.${hof.status === 'pruefung' ? ' Du kannst schon jetzt drucken: Bis zur Freischaltung zeigt der Code „Hier entsteht gerade eine Hof-Seite“.' : ''}</p>
+      <div class="row">
+        <button type="button" class="ghost compact" data-druck="a4">Aushang A4</button>
+        <button type="button" class="ghost compact" data-druck="aufsteller">Tischaufsteller</button>
+        <button type="button" class="ghost compact" data-druck="aufkleber">Aufkleber „Wir sind dabei“</button>
+      </div>
+      ${scansText()}
+      ${druckAnfrageHtml(hof)}`;
+  if (hof.status !== 'aktiv') {
+    return `<div class="hof-seite-box">${druck}
+      <p class="meta">🌐 Sobald dein Hof freigeschaltet ist, bekommst du hier außerdem deine <strong>eigene Hof-Seite</strong> und einen Einbau-Code für deine Webseite, kostenlos.</p></div>`;
+  }
   return `<div class="hof-seite-box">
       <h4>🌐 Deine eigene Hof-Seite</h4>
       <p class="meta">Deine Produkte, Preise, Specials, Öffnungszeiten und eine Karte mit Route, immer auf dem Stand deines Eintrags.
-        Zum Weitergeben, für Social Media, Visitenkarten oder als Aushang im Laden.</p>
+        Zum Weitergeben, für Social Media oder Visitenkarten.</p>
       <input class="hof-link" readonly value="${esc(url)}" aria-label="Adresse deiner Hof-Seite">
       <div class="row">
         <a class="primary compact button" href="${esc(url)}" target="_blank" rel="noopener">Seite ansehen</a>
         <button type="button" class="ghost compact" data-seite-kopieren>Link kopieren</button>
-        <a class="ghost compact button" href="${esc(url)}/aushang" target="_blank" rel="noopener">🖨 QR-Aushang drucken</a>
-        <a class="ghost compact button" href="${esc(url)}/qr.svg" download>QR-Code laden</a>
+        <a class="ghost compact button" href="${esc(url)}/qr.svg" download>QR-Code als Bild</a>
       </div>
       <details class="hof-einbau">
         <summary>Auf deiner eigenen Webseite einbauen</summary>
@@ -359,7 +400,48 @@ function hofSeiteBox(hof) {
         </div>
       </details>
       ${hof.entwurf ? '<p class="meta small">Die Seite zeigt die freigegebene Fassung. Deine letzte Änderung erscheint dort nach der Freigabe.</p>' : ''}
-    </div>`;
+    </div>
+    <div class="hof-seite-box">${druck}</div>`;
+}
+
+// Druckvorlage holen (mit dem Bearbeitungsschlüssel, geht also schon vor der Freischaltung) und in einem neuen Fenster zeigen.
+async function druckOeffnen(format) {
+  const w = window.open('', '_blank');
+  try {
+    const res = await fetch(`/api/hoefe/eintrag?druck=${encodeURIComponent(format)}`, { headers: { 'x-hof-schluessel': schluessel } });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Die Vorlage konnte nicht geladen werden.');
+    const html = (await res.text()).replace('<head>', `<head><base href="${location.origin}/">`);
+    if (w) {
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+    } else {
+      location.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    }
+  } catch (err) {
+    w?.close();
+    meldung(err.message, true);
+  }
+}
+
+async function druckAnfragen(el, knopf) {
+  const box = el.querySelector('#drucken-lassen');
+  const ausgabe = box.querySelector('[data-druck-meldung]');
+  knopf.disabled = true;
+  try {
+    const { hof } = await api('/api/hoefe/eintrag', { druckanfrage: {
+      was: box.querySelector('[name=druck-was]').value,
+      anzahl: Number(box.querySelector('[name=druck-anzahl]').value),
+      hinweis: box.querySelector('[name=druck-hinweis]').value,
+    } });
+    statusZeigen(hof);
+    $('#drucken-lassen').open = true;
+    $('#drucken-lassen [data-druck-meldung]').textContent = 'Danke! Deine Anfrage ist angekommen. Wir melden uns per E-Mail.';
+  } catch (err) {
+    ausgabe.textContent = err.message;
+    ausgabe.classList.add('error');
+    knopf.disabled = false;
+  }
 }
 
 function hofSeiteBinden(el) {
@@ -370,6 +452,11 @@ function hofSeiteBinden(el) {
   const code = el.querySelector('.hof-einbau-code');
   if (link) kopieren(el.querySelector('[data-seite-kopieren]'), link.value, link);
   if (code) kopieren(el.querySelector('[data-einbau-kopieren]'), code.value, code);
+  el.querySelectorAll('[data-druck]').forEach((b) => b.addEventListener('click', () => druckOeffnen(b.dataset.druck)));
+  el.querySelector('[data-druck-anfrage]')?.addEventListener('click', (e) => druckAnfragen(el, e.currentTarget));
+  const was = el.querySelector('[name=druck-was]');
+  if (was && (hofAktuell?.druckanfrage?.was)) was.value = hofAktuell.druckanfrage.was;
+  if (location.hash.includes('drucken-lassen')) el.querySelector('#drucken-lassen')?.scrollIntoView({ block: 'center' });
 }
 
 function fertigZeigen(s, neu) {
@@ -447,7 +534,8 @@ async function loeschen() {
 
 async function laden() {
   try {
-    const { hof } = await api('/api/hoefe/eintrag');
+    const { hof, scans: zahlen } = await api('/api/hoefe/eintrag');
+    scans = zahlen || null;
     merken(schluessel);
     specials = (hof.specials || []).map((sp) => ({ ...sp }));
     feste = (hof.feste || []).map((f) => ({ ...f, bis: f.bis === f.datum ? '' : f.bis }));

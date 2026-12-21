@@ -1095,6 +1095,8 @@ form[hidden] { display: none; }
 .hof-einbau { margin-top: .9rem; }
 .hof-einbau summary { cursor: pointer; font-weight: 700; }
 .hof-einbau-code { width: 100%; font-family: ui-monospace, monospace; font-size: .78rem; margin-top: .4rem; }
+.hof-scans { margin: .9rem 0 0; }
+.hof-seite-box + .hof-seite-box { margin-top: .8rem; }
 a.ghost.button, a.primary.button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border-radius: var(--radius-sm); }
 .badge-abgelehnt { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); background: var(--bad-soft); }
 .admin-hof .hof-vorschau { font-size: .85rem; }
