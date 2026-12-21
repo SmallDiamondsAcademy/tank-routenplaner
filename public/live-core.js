@@ -164,3 +164,69 @@ export function bestAhead(stations, progressKm, { rangeLeftKm = null, startRange
     .filter((s) => s.routeKm - progressKm + (s.detourKm || 0) / 2 <= limit)
     .sort((a, b) => a.total - b.total)[0] || null;
 }
+
+// ---------- Abbiegehinweise (Navigation in der App) ----------
+
+const TURN = {
+  0: 'Links abbiegen', 1: 'Rechts abbiegen', 2: 'Scharf links abbiegen', 3: 'Scharf rechts abbiegen',
+  4: 'Leicht links abbiegen', 5: 'Leicht rechts abbiegen', 6: 'Geradeaus weiter', 8: 'Kreisverkehr verlassen',
+  9: 'Wenden', 11: 'Losfahren', 12: 'Links halten', 13: 'Rechts halten',
+};
+
+// Text für ein Manöver, in Du-Form. `viaLegs` = Zahl der Zwischenziele (Tankstelle).
+export function turnText(step, viaLegs = 0) {
+  if (step.type === 10) return step.leg < viaLegs ? 'Tankstelle erreicht' : 'Ziel erreicht';
+  if (step.type === 7) return `Im Kreisverkehr die ${step.exit || 1}. Ausfahrt nehmen${step.name ? ` auf ${step.name}` : ''}`;
+  const base = TURN[step.type] || 'Weiter';
+  if (!step.name) return base;
+  return step.type === 12 || step.type === 13 || step.type === 6 ? `${base} Richtung ${step.name}` : `${base} auf ${step.name}`;
+}
+
+// Pfeilrichtung in Grad für die Anzeige (0 = geradeaus).
+export function turnAngle(type) {
+  return { 0: -90, 1: 90, 2: -135, 3: 135, 4: -45, 5: 45, 9: 180, 12: -25, 13: 25 }[type] ?? 0;
+}
+
+// Nächstes Manöver vor mir (Losfahren und reines Geradeaus zählen nicht).
+export function nextStep(steps, progressKm) {
+  if (!Array.isArray(steps)) return null;
+  for (let i = 0; i < steps.length; i++) {
+    const st = steps[i];
+    if (st.type === 11 || st.type === 6) continue;
+    if (st.km > progressKm + 0.01) return { ...st, index: i };
+  }
+  return null;
+}
+
+// Ansagen je Manöver: früh, kurz davor, jetzt. Auf der Autobahn früher.
+export function turnStages(speedKmh) {
+  const fast = speedKmh > 80;
+  return [
+    { id: 'frueh', km: fast ? 1.5 : 0.5 },
+    { id: 'gleich', km: fast ? 0.4 : 0.15 },
+    { id: 'jetzt', km: fast ? 0.1 : 0.04 },
+  ];
+}
+
+export function dueTurnCall(distKm, speedKmh, fired = new Set()) {
+  const due = turnStages(speedKmh).filter((s) => distKm <= s.km);
+  if (!due.length) return null;
+  const tightest = due[due.length - 1];
+  return fired.has(tightest.id) ? null : tightest;
+}
+
+// Entfernung wie im Navi: „350 m“, „1,5 km“.
+export function formatDistance(km) {
+  if (km < 0.95) {
+    const m = km * 1000;
+    return `${m < 100 ? Math.max(10, Math.round(m / 10) * 10) : Math.round(m / 50) * 50} m`;
+  }
+  return `${(Math.round(km * 10) / 10).toLocaleString('de-DE')} km`;
+}
+
+// Gesprochene Entfernung: „In 500 Metern“, „In 1,5 Kilometern“.
+export function spokenDistance(km) {
+  if (km < 0.95) return `In ${Math.max(50, Math.round((km * 1000) / 50) * 50)} Metern`;
+  const r = Math.round(km * 10) / 10;
+  return `In ${r.toLocaleString('de-DE')} Kilometern`;
+}

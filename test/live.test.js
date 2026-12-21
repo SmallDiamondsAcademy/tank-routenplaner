@@ -104,3 +104,39 @@ test('bestAhead: günstigste erreichbare vor mir', () => {
 test('bearing: Osten = 90 Grad', () => {
   assert.ok(Math.abs(bearing([7, 51], [7.1, 51]) - 90) < 0.1);
 });
+
+import { turnText, nextStep, dueTurnCall, formatDistance, spokenDistance, turnAngle } from '../public/live-core.js';
+
+test('turnText: Du-Form mit Straße, Kreisverkehr, Tankstelle und Ziel', () => {
+  assert.equal(turnText({ type: 1, name: 'Hauptstraße' }), 'Rechts abbiegen auf Hauptstraße');
+  assert.equal(turnText({ type: 13, name: 'A40' }), 'Rechts halten Richtung A40');
+  assert.equal(turnText({ type: 7, exit: 2, name: '' }), 'Im Kreisverkehr die 2. Ausfahrt nehmen');
+  assert.equal(turnText({ type: 10, leg: 0 }, 1), 'Tankstelle erreicht');
+  assert.equal(turnText({ type: 10, leg: 1 }, 1), 'Ziel erreicht');
+  assert.equal(turnText({ type: 0, name: '' }), 'Links abbiegen');
+  assert.equal(turnAngle(1), 90);
+});
+
+test('nextStep: überspringt Start und Geradeaus', () => {
+  const steps = [{ km: 0, type: 11 }, { km: 1.2, type: 6 }, { km: 2, type: 1 }, { km: 5, type: 10 }];
+  assert.equal(nextStep(steps, 0).km, 2);
+  assert.equal(nextStep(steps, 2.5).type, 10);
+  assert.equal(nextStep(steps, 6), null);
+  assert.equal(nextStep(undefined, 0), null);
+});
+
+test('dueTurnCall: Stufen je nach Tempo, jede nur einmal', () => {
+  assert.equal(dueTurnCall(1.2, 120).id, 'frueh');
+  assert.equal(dueTurnCall(1.2, 40), null);
+  assert.equal(dueTurnCall(0.3, 120).id, 'gleich');
+  assert.equal(dueTurnCall(0.03, 30).id, 'jetzt');
+  assert.equal(dueTurnCall(0.3, 120, new Set(['gleich'])), null);
+});
+
+test('Entfernungen wie im Navi', () => {
+  assert.equal(formatDistance(0.347), '350 m');
+  assert.equal(formatDistance(0.04), '40 m');
+  assert.equal(formatDistance(1.46), '1,5 km');
+  assert.equal(spokenDistance(0.48), 'In 500 Metern');
+  assert.equal(spokenDistance(2.04), 'In 2 Kilometern');
+});

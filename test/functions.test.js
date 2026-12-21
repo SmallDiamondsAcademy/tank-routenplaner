@@ -105,6 +105,7 @@ test('ORS: Ortssuche nutzt Photon, Route den Host api.heigit.org', async () => {
   assert.deepEqual(places, [{ label: 'Bochum, Nordrhein-Westfalen, Deutschland', country: 'DE', coord: [7.2, 51.48] }]);
   const r = await route([7.2, 51.48], [6.9, 51.45], 'ors', fake);
   assert.equal(r.distanceKm, 20);
+  assert.deepEqual(r.steps, []);
   assert.deepEqual(seen, ['api.heigit.org/photon/v1/api', 'api.heigit.org/openrouteservice/v2/directions/driving-car/geojson']);
 });
 
@@ -115,4 +116,26 @@ test('Photon: Bezeichnungen für Adresse, Ort und Tankstelle', async () => {
   assert.equal(photonLabel({ name: 'Venlo', city: 'Venlo', state: 'Limburg', country: 'Niederlande' }), 'Venlo, Limburg, Niederlande');
   assert.equal(photonLabel({ name: 'Tinq', street: 'Eindhovenseweg', postcode: '5916 PA', city: 'Venlo', country: 'Niederlande' }),
     'Tinq, Eindhovenseweg, 5916 PA Venlo, Niederlande');
+});
+
+test('ORS: Abbiegehinweise mit km-Position, Abschnitt und Zwischenziel', async () => {
+  const { route, compactSteps } = await import('../lib/ors.js');
+  let sent;
+  const fake = async (url, init) => {
+    sent = JSON.parse(init.body);
+    return Response.json({ features: [{
+      geometry: { coordinates: [[7, 51], [7.01, 51], [7.02, 51], [7.03, 51]] },
+      properties: { summary: { distance: 2100, duration: 180 }, segments: [
+        { steps: [{ type: 11, name: 'Hauptstraße', distance: 800, way_points: [0, 1] }, { type: 1, name: 'A40', distance: 0, way_points: [1, 1] }, { type: 10, name: '-', distance: 0, way_points: [1, 1] }] },
+        { steps: [{ type: 7, name: '-', exit_number: 2, distance: 1300, way_points: [1, 3] }, { type: 10, name: '', distance: 0, way_points: [3, 3] }] },
+      ] },
+    }] });
+  };
+  const r = await route([7, 51], [7.03, 51], 'ors', fake, { via: [[7.01, 51]] });
+  assert.deepEqual(sent.coordinates, [[7, 51], [7.01, 51], [7.03, 51]]);
+  assert.equal(sent.language, 'de');
+  assert.deepEqual(r.steps.map((s) => [s.km, s.type, s.leg, s.name]), [[0, 11, 0, 'Hauptstraße'], [0.8, 1, 0, 'A40'], [0.8, 10, 0, ''], [0.8, 7, 1, ''], [2.1, 10, 1, '']]);
+  assert.equal(r.steps[3].exit, 2);
+  assert.deepEqual(r.steps[1].at, [7.01, 51]);
+  assert.deepEqual(compactSteps(undefined), []);
 });
