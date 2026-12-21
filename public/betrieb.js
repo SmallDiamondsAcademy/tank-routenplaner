@@ -3,6 +3,7 @@
 // Der Server prüft den Schlüssel bei jeder Anfrage; ohne ihn bleibt der Reiter unsichtbar.
 import { STATUS_TEXT, KATEGORIE_TEXT } from './wuensche.js';
 import { PRODUKTE } from './hof-produkte.js';
+import { specialZeile } from './hof-specials.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -165,6 +166,15 @@ function hofDaten(d, titel = '') {
     </div>`;
 }
 
+// Saison-Specials gelten ohne Prüfung sofort. Hier kann der Betreiber ein unpassendes herausnehmen.
+function specialsHtml(h) {
+  const liste = Array.isArray(h.specials) ? h.specials : [];
+  if (!liste.length) return '';
+  return `<div class="admin-specials"><p class="eyebrow">🎁 Specials (sofort sichtbar)</p><ul>${liste.map((s) => `<li>
+      <strong>${esc(specialZeile(s))}</strong>${s.text ? `<br><span class="meta">${esc(s.text)}</span>` : ''}
+      <button type="button" class="ghost small danger-text" data-hof-aktion="special-entfernen" data-special="${esc(s.id)}">Herausnehmen</button></li>`).join('')}</ul></div>`;
+}
+
 function zeigeHoefe() {
   const el = $('#admin-hoefe');
   if (!el) return;
@@ -182,6 +192,7 @@ function zeigeHoefe() {
           ${h.email ? `<a class="meta" href="mailto:${esc(h.email)}">${esc(h.email)}</a>` : ''}</div>
         ${h.daten ? hofDaten(h.daten, h.entwurf ? 'Jetzt sichtbar' : '') : ''}
         ${h.entwurf ? hofDaten(h.entwurf, 'Neue Fassung vom Hof') : ''}
+        ${specialsHtml(h)}
         <form class="admin-form">
           <label>Hinweis an den Hof (optional, z. B. Grund für Ablehnung)
             <textarea name="grund" rows="2" maxlength="300"></textarea></label>
@@ -196,7 +207,8 @@ function zeigeHoefe() {
     ${rest.length ? `<details><summary>${rest.length} weitere Höfe</summary><ul class="admin-hoefe-rest">${rest.map((h) => `<li data-hof="${esc(h.id)}">
       <strong>${esc(h.name)}</strong> <span class="meta">${esc(h.ort || '')} · ${esc(HOF_STATUS[h.status] || h.status)}</span>
       ${h.status === 'aktiv' ? '<button type="button" class="ghost small" data-hof-aktion="sperren">Ausblenden</button>' : '<button type="button" class="ghost small" data-hof-aktion="freischalten">Freischalten</button>'}
-      <button type="button" class="ghost small danger-text" data-hof-aktion="loeschen">Löschen</button></li>`).join('')}</ul></details>` : ''}`;
+      <button type="button" class="ghost small danger-text" data-hof-aktion="loeschen">Löschen</button>
+      ${specialsHtml(h)}</li>`).join('')}</ul></details>` : ''}`;
 }
 
 const HOF_MELDUNG = {
@@ -206,13 +218,14 @@ const HOF_MELDUNG = {
   'aenderung-uebernehmen': 'Änderung übernommen und sichtbar.',
   'aenderung-verwerfen': 'Änderung verworfen.',
   loeschen: 'Gelöscht.',
+  'special-entfernen': 'Special herausgenommen.',
 };
 
-async function hofAktion(id, aktion, grund) {
+async function hofAktion(id, aktion, grund, specialId) {
   if (aktion === 'loeschen' && !confirm('Diesen Hof endgültig löschen?')) return;
   try {
     setStatus('Speichere …');
-    const data = await api({ id, aktion, grund }, '/api/hoefe/admin');
+    const data = await api({ id, aktion, grund, specialId }, '/api/hoefe/admin');
     if (data.geloescht) hoefe = hoefe.filter((h) => h.id !== id);
     else hoefe = hoefe.map((h) => (h.id === id ? { ...data.hof, name: data.hof.daten.name, ort: data.hof.daten.ort } : h));
     setStatus(HOF_MELDUNG[aktion]);
@@ -235,7 +248,7 @@ function init() {
     const btn = e.target.closest('[data-hof-aktion]');
     if (!btn) return;
     const li = btn.closest('[data-hof]');
-    hofAktion(li.dataset.hof, btn.dataset.hofAktion, li.querySelector('textarea[name="grund"]')?.value || '');
+    hofAktion(li.dataset.hof, btn.dataset.hofAktion, li.querySelector('textarea[name="grund"]')?.value || '', btn.dataset.special);
   });
   $('#admin-neu-laden').addEventListener('click', () => laden());
   document.querySelectorAll('[data-ansicht]').forEach((b) => b.addEventListener('click', () => { ansicht = b.dataset.ansicht; zeigen(); }));

@@ -1,7 +1,7 @@
 import { json, error } from '../../../lib/http.js';
 import { kv } from '../../../lib/alarm-store.js';
 import { fail } from '../alarm/index.js';
-import { parseSchluessel, geheimHash, loadHof, saveHof, deleteHof, parseHof, fuerBesitzer } from '../../../lib/hoefe.js';
+import { parseSchluessel, geheimHash, loadHof, saveHof, deleteHof, parseHof, fuerBesitzer, gleicheDaten } from '../../../lib/hoefe.js';
 
 // Für den Hof selbst, mit dem Schlüssel aus dem Bearbeitungslink im Header "x-hof-schluessel" ("<id>.<geheim>").
 // GET  /api/hoefe/eintrag → eigener Eintrag mit Status (in Prüfung, freigeschaltet, abgelehnt) und offener Änderung
@@ -40,8 +40,13 @@ export async function onRequestPost({ request, env }) {
     }
     const parsed = parseHof(body);
     if (parsed.error) return error(parsed.error);
-    const neu = { ...hof, email: parsed.value.email, updatedAt: new Date().toISOString() };
-    if (hof.status === 'aktiv') neu.entwurf = parsed.value.daten;
+    const neu = { ...hof, email: parsed.value.email, specials: parsed.value.specials, updatedAt: new Date().toISOString() };
+    // Specials gelten sofort. Die übrigen Daten eines freigeschalteten Hofs warten als Entwurf auf Freigabe,
+    // aber nur, wenn sich daran wirklich etwas geändert hat.
+    if (hof.status === 'aktiv') {
+      if (gleicheDaten(parsed.value.daten, hof.daten)) neu.entwurf = null;
+      else if (!gleicheDaten(parsed.value.daten, hof.entwurf)) neu.entwurf = parsed.value.daten;
+    }
     else Object.assign(neu, { daten: parsed.value.daten, entwurf: null, status: 'pruefung', grund: '' });
     await saveHof(store, neu);
     return json({ hof: fuerBesitzer(neu) });

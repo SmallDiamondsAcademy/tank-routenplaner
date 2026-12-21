@@ -3,7 +3,8 @@
 // man alles bekommt. Die Liste bleibt nur auf dem Gerät.
 import { PRODUKTE, produkt } from './hof-produkte.js';
 import { regionenDerRoute, jetztDort } from './regionen.js';
-import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, offenJetzt, besondereHoefe, tippAngebot } from './hof-core.js';
+import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
+import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
 const SHOW_FIRST = 8;
@@ -52,13 +53,17 @@ function render() {
   const plan = liste.size ? einkaufsPlan(hoefe, liste) : null;
   const sortiert = sortiere(hoefe, liste);
   const sichtbar = alleZeigen ? sortiert : sortiert.slice(0, SHOW_FIRST);
-  const tipps = besondereHoefe(hoefe);
+  const mitSpecials = hoefeMitSpecials(hoefe);
+  // Höfe mit Special stehen schon oben, als Tipp nicht noch einmal.
+  const specialIds = new Set(mitSpecials.map((x) => x.hof.id));
+  const tipps = besondereHoefe(hoefe.filter((h) => !specialIds.has(h.id)));
 
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2>
     <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
       ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Hof' : 'Höfe und Automaten'} bis 3 km neben der Strecke.` : ''}
       ${state.unvollstaendig ? 'Für einen Teil der Strecke war der Kartendienst gerade nicht erreichbar, dort fehlen eventuell Höfe.' : ''}</p>
+    ${mitSpecials.length ? specialsRouteHtml(mitSpecials) : ''}
     ${tipps.length ? tippsHtml(tipps) : ''}
     ${regionenHtml(regionenDerRoute(state.coords || []))}
     ${listeHtml(liste)}
@@ -78,18 +83,45 @@ function render() {
     alleZeigen = true;
     render();
   });
+  const vorne = [...tipps, ...mitSpecials];
   el.querySelectorAll('[data-tipp-hin]').forEach((b) => b.addEventListener('click', () => {
-    const t = tipps.find((x) => x.hof.id === b.dataset.tippHin);
+    const t = vorne.find((x) => x.hof.id === b.dataset.tippHin);
     if (t) window.dispatchEvent(new CustomEvent('tankplaner:hof-hinfahren', { detail: t.hof }));
   }));
   el.querySelectorAll('[data-tipp-karte]').forEach((b) => b.addEventListener('click', () => {
-    const t = tipps.find((x) => x.hof.id === b.dataset.tippKarte);
+    const t = vorne.find((x) => x.hof.id === b.dataset.tippKarte);
     const map = state.getMap?.();
     if (!t || !map) return;
     map.setView([t.hof.lat, t.hof.lng], 14);
     map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
-  addMarkers(sortiert, plan, tipps);
+  addMarkers(sortiert, plan, tipps, mitSpecials);
+}
+
+// Saison-Specials eines Hofs als goldener Kasten (Hofkarte, Goldroute, Live-Popup).
+export function specialBoxHtml(h, now = new Date()) {
+  const liste = aktuelleSpecials(h, now);
+  if (!liste.length) return '';
+  return `<div class="special-box"><ul>${liste.map((sp) => `<li>
+      <span aria-hidden="true">🎁</span> <span class="special-titel">${esc(sp.titel)}</span>${preisText(sp) ? ` · ${esc(preisText(sp))}` : ''}
+      <span class="meta${sp.laeuft ? '' : ' bald'}">${esc(zeitraumText(sp, now))}${sp.text ? ` · ${esc(sp.text)}` : ''}</span></li>`).join('')}</ul></div>`;
+}
+
+// Bei der Planung: Höfe mit Saison-Special an der Route, ganz oben und gleich aufgeklappt.
+export function specialsRouteHtml(liste, now = new Date()) {
+  return `<div class="hof-specials-route">
+      <h3><span aria-hidden="true">🎁</span> Saison-Specials an deiner Route</h3>
+      ${liste.map(({ hof: h }) => `<div class="hof-tipp-body hof-special-route">
+          <div class="hof-head"><strong>${esc(h.name)}</strong> <span class="meta">km ${h.routeKm} · ${h.detourMin} Min Umweg</span></div>
+          ${specialBoxHtml(h, now)}
+          ${h.oeffnungszeiten ? `<p class="meta">Geöffnet: ${esc(h.oeffnungFrei ? h.oeffnungszeiten : oeffnungDeutsch(h.oeffnungszeiten))}</p>` : ''}
+          <div class="hof-tipp-btns">
+            <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
+            <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
+            ${h.telefon ? `<a class="ghost compact button" href="tel:${esc(h.telefon.replace(/[^\d+]/g, ''))}">Anrufen</a>` : ''}
+          </div>
+        </div>`).join('')}
+    </div>`;
 }
 
 // Regionale Spezialitäten der Gegenden, durch die die Route führt (siehe regionen.js), zugeklappt.
@@ -160,8 +192,10 @@ function hofCard(h, liste) {
         <span class="badge">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}</span>
         ${h.bio ? '<span class="badge good">Bio</span>' : ''}
         ${h.eingetragen ? '<span class="badge gold" title="Der Hof pflegt diesen Eintrag selbst">vom Hof eingetragen</span>' : ''}
+        ${aktuelleSpecials(h).length ? '<span class="badge special">🎁 Special</span>' : ''}
         ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
       ${where ? `<div class="meta">${where}</div>` : ''}
+      ${specialBoxHtml(h)}
       <div class="chips">${chips}</div>
       <div class="chips"><span class="chip">km ${h.routeKm}</span><span class="chip">Umweg ca. ${h.detourMin} Min · ${km(h.detourKm)} km</span></div>
       ${h.beschreibung ? `<p class="hof-text">${esc(h.beschreibung)}</p>` : ''}
@@ -195,7 +229,7 @@ function clearMarkers() {
 }
 
 // Auf der Karte: Höfe aus dem Einkaufsplan hervorgehoben, sonst nur die passenden (oder die ersten ohne Liste).
-function addMarkers(sortiert, plan, tipps = []) {
+function addMarkers(sortiert, plan, tipps = [], mitSpecials = []) {
   const map = state.getMap?.();
   if (!map || !window.L) return;
   clearMarkers();
@@ -203,12 +237,15 @@ function addMarkers(sortiert, plan, tipps = []) {
   const liste = loadList();
   const tippIds = new Set(tipps.map((t) => t.hof.id));
   const zeigen = liste.size ? sortiert.filter((h) => treffer(h, liste).length || tippIds.has(h.id)) : sortiert.slice(0, 20);
-  for (const t of tipps) if (!zeigen.includes(t.hof)) zeigen.push(t.hof);
+  for (const t of [...tipps, ...mitSpecials]) if (!zeigen.includes(t.hof)) zeigen.push(t.hof);
+  const specialIds = new Set(mitSpecials.map((x) => x.hof.id));
+  const symbol = (h) => (specialIds.has(h.id) ? '🎁' : tippIds.has(h.id) ? '⭐' : '🧺');
   layer = L.layerGroup(zeigen.map((h) => L.marker([h.lat, h.lng], {
     title: h.name,
-    icon: L.divIcon({ className: '', html: `<span class="pin hof-pin${imPlan.has(h.id) ? ' plan' : ''}${tippIds.has(h.id) ? ' tipp' : ''}">${tippIds.has(h.id) ? '⭐' : '🧺'}${imPlan.has(h.id) ? ` ${esc(h.name)}` : ''}</span>`, iconSize: null, iconAnchor: [0, 0] }),
-    zIndexOffset: imPlan.has(h.id) ? 800 : tippIds.has(h.id) ? 600 : 0,
-  }).bindPopup(`🧺 <strong>${esc(h.name)}</strong><br>${esc([h.adresse, h.ort].filter(Boolean).join(', '))}
+    icon: L.divIcon({ className: '', html: `<span class="pin hof-pin${imPlan.has(h.id) ? ' plan' : ''}${tippIds.has(h.id) ? ' tipp' : ''}${specialIds.has(h.id) ? ' special' : ''}">${symbol(h)}${imPlan.has(h.id) ? ` ${esc(h.name)}` : ''}</span>`, iconSize: null, iconAnchor: [0, 0] }),
+    zIndexOffset: imPlan.has(h.id) ? 800 : specialIds.has(h.id) || tippIds.has(h.id) ? 600 : 0,
+  }).bindPopup(`${symbol(h)} <strong>${esc(h.name)}</strong><br>${esc([h.adresse, h.ort].filter(Boolean).join(', '))}
+    ${aktuelleSpecials(h).map((sp) => `<br>🎁 <b>${esc(sp.titel)}</b> ${esc(zeitraumText(sp))}`).join('')}
     ${h.produkte.length ? `<br>${h.produkte.map((p) => esc(produkt(p.id).label)).join(', ')}` : ''}
     <br>Umweg ca. ${h.detourMin} Min`))).addTo(map);
 }

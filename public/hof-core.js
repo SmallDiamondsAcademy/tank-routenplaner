@@ -1,4 +1,5 @@
 // Rechenteil für die Hofläden an der Route (ohne DOM, damit testbar).
+import { aktuelleSpecials, specialZeile } from './hof-specials.js';
 
 // Welche Produkte der Einkaufsliste hat dieser Hof? Vermutete Produkte (aus dem Namen) zählen mit.
 export function treffer(hof, liste) {
@@ -226,6 +227,10 @@ export function besonderheit(h, now = new Date()) {
   if (h.bio) { punkte += 1; gruende.push('Bio'); }
   if (offen === true) { punkte += 2; gruende.push('jetzt offen'); }
   if (h.website) punkte += 0.5;
+  // Ein laufendes Saison-Special macht den Hof gerade besonders (bald beginnende zählen ein wenig).
+  const sp = aktuelleSpecials(h, now);
+  if (sp.some((x) => x.laeuft)) { punkte += 3; gruende.unshift(`🎁 ${sp[0].titel}`); }
+  else if (sp.length) { punkte += 1; gruende.unshift(`🎁 bald: ${sp[0].titel}`); }
   return { punkte, offen, gruende };
 }
 
@@ -255,9 +260,9 @@ export function besondererVoraus(hoefe, progressKm, { bisKm = 6, gezeigt = new S
 
 // Was es dort Besonderes gibt, als kurze Zeilen: eigene Preisliste (die ersten Produkte), dann die Spezialitäten
 // aus „Außerdem“, sonst die eingetragenen Produktgruppen. `name(id)` liefert Symbol und Namen einer Produktgruppe.
-export function tippAngebot(h, name, { max = 4 } = {}) {
-  const zeilen = [];
-  for (const r of (h.sortiment || []).slice(0, max)) {
+export function tippAngebot(h, name, { max = 4, now = new Date() } = {}) {
+  const zeilen = aktuelleSpecials(h, now).slice(0, 2).map((sp) => `🎁 ${specialZeile(sp, now)}`);
+  for (const r of (h.sortiment || []).slice(0, Math.max(0, max - zeilen.length))) {
     const preis = typeof r.preis === 'number'
       ? ` · ${r.preis.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}${r.einheit ? ` / ${r.einheit}` : ''}` : '';
     zeilen.push(`${r.produkt}${preis}`);
@@ -268,4 +273,30 @@ export function tippAngebot(h, name, { max = 4 } = {}) {
     if (sicher.length) zeilen.push(sicher.map((p) => name(p.id)).join(', '));
   }
   return zeilen;
+}
+
+// ---------- Saison-Specials ----------
+
+// Höfe mit Specials an der Route (laufende vor bald beginnenden, dann weniger Umweg). Gerade geschlossene Höfe
+// bleiben drin: Gänse bestellt man oft vor. Jeder Eintrag: { hof, specials }.
+export function hoefeMitSpecials(hoefe, { max = 4, now = new Date() } = {}) {
+  return hoefe
+    .map((hof) => ({ hof, specials: aktuelleSpecials(hof, now) }))
+    .filter((x) => x.specials.length)
+    .sort((a, b) => Number(b.specials[0].laeuft) - Number(a.specials[0].laeuft) || (a.hof.detourKm ?? a.hof.entfernungKm ?? 0) - (b.hof.detourKm ?? b.hof.entfernungKm ?? 0))
+    .slice(0, max);
+}
+
+export const SPECIAL_MAX_UMWEG_MIN = 15;
+
+// Live-Fahrt: der nächste Hof mit laufendem Special 0,5 bis `bisKm` Straßen-km voraus, nicht gerade geschlossen,
+// Umweg höchstens SPECIAL_MAX_UMWEG_MIN. Liefert { hof, special } oder null.
+export function specialVoraus(hoefe, progressKm, { bisKm = 8, gezeigt = new Set(), now = new Date() } = {}) {
+  const h = [...hoefe]
+    .sort((a, b) => a.routeKm - b.routeKm)
+    .find((x) => !gezeigt.has(x.id) && x.routeKm >= progressKm + 0.5 && x.routeKm <= progressKm + bisKm
+      && (x.detourMin ?? 0) <= SPECIAL_MAX_UMWEG_MIN
+      && offenJetzt(x.oeffnungszeiten, now) !== false
+      && aktuelleSpecials(x, now).some((sp) => sp.laeuft));
+  return h ? { hof: h, special: aktuelleSpecials(h, now).find((sp) => sp.laeuft) } : null;
 }

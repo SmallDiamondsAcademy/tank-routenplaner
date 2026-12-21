@@ -5,8 +5,9 @@
 // Besondere Erzeuger (siehe besonderheit in hof-core.js) erscheinen still als zugeklappte Tipp-Zeile,
 // die man antippt, um zu sehen, was es dort gibt. Höchstens TIPP_MAX pro Fahrt und mit TIPP_ABSTAND_MS Pause.
 import { produkt } from './hof-produkte.js';
-import { treffer, offenJetzt, oeffnungDeutsch, hofVoraus, besondererVoraus, tippAngebot } from './hof-core.js';
-import { hoefeDerRoute, loadList } from './hoflaeden.js';
+import { treffer, offenJetzt, oeffnungDeutsch, hofVoraus, besondererVoraus, tippAngebot, specialVoraus } from './hof-core.js';
+import { hoefeDerRoute, loadList, specialBoxHtml } from './hoflaeden.js';
+import { preisText, zeitraumText, aktuelleSpecials } from './hof-specials.js';
 import { locate } from './live-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -15,6 +16,8 @@ const HINT_MS = 25000;
 const TIPP_MS = 40000; // zugeklappt verschwindet der Tipp nach 40 s, aufgeklappt bleibt er bis „Weiter“
 const TIPP_MAX = 3;
 const TIPP_ABSTAND_MS = 10 * 60 * 1000;
+const SPECIAL_MAX = 3; // Saison-Specials: eigene Grenze, damit sie nicht hinter den Tipps verschwinden
+const SPECIAL_ABSTAND_MS = 5 * 60 * 1000;
 
 let hoefe = []; // mit routeKm auf der aktuellen Route
 let layer = null;
@@ -26,6 +29,7 @@ let gezeigt = new Set();
 let run = 0;
 let hintTimer;
 let tipps = { anzahl: 0, zuletzt: 0 };
+let specials = { anzahl: 0, zuletzt: 0 };
 
 // Beim Start der Live-Fahrt. `route` = geplante Route, `stop(hof)` baut den Hof als Zwischenstopp ein.
 export async function hofStart({ map: m, route, track: t, stop, stopId: vorab = null }) {
@@ -34,6 +38,7 @@ export async function hofStart({ map: m, route, track: t, stop, stopId: vorab = 
   hoefe = [];
   gezeigt = new Set(vorab ? [vorab] : []);
   tipps = { anzahl: 0, zuletzt: 0 };
+  specials = { anzahl: 0, zuletzt: 0 };
   stopId = vorab;
   onStop = stop;
   track = t;
@@ -85,6 +90,16 @@ export function hofUpdate(progressKm, now = new Date()) {
     showHint(h, liste, Math.max(0, h.routeKm - progressKm));
     return;
   }
+  // Saison-Special eines Hofs voraus (Weihnachtsgänse, Erdbeeren …): kleine Karte, still, auch ohne Einkaufsliste.
+  if (specials.anzahl < SPECIAL_MAX && Date.now() - specials.zuletzt >= SPECIAL_ABSTAND_MS) {
+    const sp = specialVoraus(kandidaten, progressKm, { gezeigt, now });
+    if (sp) {
+      gezeigt.add(sp.hof.id);
+      specials = { anzahl: specials.anzahl + 1, zuletzt: Date.now() };
+      showSpecial(sp, Math.max(0, sp.hof.routeKm - progressKm));
+      return;
+    }
+  }
   if (tipps.anzahl >= TIPP_MAX || Date.now() - tipps.zuletzt < TIPP_ABSTAND_MS) return;
   const t = besondererVoraus(kandidaten, progressKm, { gezeigt, now });
   if (!t) return;
@@ -121,10 +136,11 @@ function draw() {
   const liste = loadList();
   for (const h of hoefe) {
     const match = treffer(h, liste).length > 0;
+    const sp = aktuelleSpecials(h).some((x) => x.laeuft);
     const marker = L.marker([h.lat, h.lng], {
       icon: L.divIcon({
         className: '',
-        html: `<span class="hof-pin${match ? ' match' : ''}${h.id === stopId ? ' stopp' : ''}" title="${esc(h.name)}">🧺</span>`,
+        html: `<span class="hof-pin${match ? ' match' : ''}${h.id === stopId ? ' stopp' : ''}${sp ? ' special' : ''}" title="${esc(h.name)}">${sp ? '🎁' : '🧺'}</span>`,
         iconSize: [32, 32], iconAnchor: [16, 16],
       }),
       zIndexOffset: h.id === stopId ? 1200 : match ? 600 : 300,
@@ -161,6 +177,7 @@ export function popupHtml(h, liste = loadList(), now = new Date()) {
   return `<div class="hof-pop">
       <strong>${esc(h.name)}</strong>
       <div class="meta">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}${h.bio ? ' · Bio' : ''}${offen === true ? ' · <b class="ok">jetzt offen</b>' : offen === false ? ' · <b class="zu">jetzt zu</b>' : ''}</div>
+      ${specialBoxHtml(h, now)}
       <div class="chips">${produkte}</div>
       ${zeiten ? `<p class="meta">Geöffnet: ${esc(zeiten)}</p>` : '<p class="meta">Öffnungszeiten nicht eingetragen</p>'}
       <p class="meta">Umweg ca. ${h.detourMin} Min · ${String(h.detourKm).replace('.', ',')} km</p>
@@ -225,6 +242,31 @@ function showTipp(t, distKm) {
     clearTimeout(hintTimer);
     if (!e.target.open) hintTimer = setTimeout(hideHint, TIPP_MS);
   });
+  el.hidden = false;
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(hideHint, TIPP_MS);
+}
+
+// Saison-Special: eine kleine Karte mit Titel, Preis und Zeitraum, darunter Hinfahren/Weiter.
+export function specialHtml({ hof: h, special: sp }, distKm) {
+  const preis = preisText(sp);
+  return `<div class="live-special">
+      <p><span aria-hidden="true">🎁</span> Special in ${entfernung(distKm)}: <strong>${esc(h.name)}</strong><br>
+        <span class="live-special-zeile">${esc(sp.titel)}${preis ? ` · ${esc(preis)}` : ''}</span><br>
+        <span class="meta">${esc(zeitraumText(sp))}${sp.text ? ` · ${esc(sp.text.length > 90 ? `${sp.text.slice(0, 87)}…` : sp.text)}` : ''} · Umweg ca. ${h.detourMin} Min</span></p>
+    </div>
+    <div class="live-stau-btns">
+      <button type="button" class="primary compact" data-hof="ja">Hinfahren</button>
+      <button type="button" class="ghost compact" data-hof="nein">Weiter</button>
+    </div>`;
+}
+
+function showSpecial(t, distKm) {
+  const el = $('#live-hof');
+  if (!el) return;
+  el.innerHTML = specialHtml(t, distKm);
+  el.querySelector('[data-hof="ja"]').addEventListener('click', () => goTo(t.hof));
+  el.querySelector('[data-hof="nein"]').addEventListener('click', hideHint);
   el.hidden = false;
   clearTimeout(hintTimer);
   hintTimer = setTimeout(hideHint, TIPP_MS);

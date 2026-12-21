@@ -8,8 +8,9 @@ import { isHofId, loadHof, saveHof, deleteHof, listHoefe, fuerAdmin } from '../.
 // GET  /api/hoefe/admin → alle Einträge, zu prüfende (neu oder geändert) mit allen Daten
 // POST /api/hoefe/admin  Body: { id, aktion, grund? }
 //   aktion: freischalten | ablehnen | aenderung-uebernehmen | aenderung-verwerfen | sperren | loeschen
+//         | special-entfernen (mit specialId: nimmt ein unpassendes Special heraus)
 
-const AKTIONEN = ['freischalten', 'ablehnen', 'aenderung-uebernehmen', 'aenderung-verwerfen', 'sperren', 'loeschen'];
+const AKTIONEN = ['freischalten', 'ablehnen', 'aenderung-uebernehmen', 'aenderung-verwerfen', 'sperren', 'loeschen', 'special-entfernen'];
 
 function guard(request, env) {
   if (!env?.WUENSCHE_ADMIN_KEY) return error('Der Admin-Zugang ist noch nicht eingerichtet: In Cloudflare fehlt das Secret WUENSCHE_ADMIN_KEY.', 503);
@@ -24,7 +25,8 @@ export async function onRequestGet({ request, env }) {
     const store = kv(env);
     const liste = await listHoefe(store);
     // Volle Daten nur für die, die gerade eine Entscheidung brauchen; der Rest kommt aus den Metadaten.
-    const offen = await Promise.all(liste.filter((h) => h.status === 'pruefung' || h.entwurf).map((h) => loadHof(store, h.id)));
+    // Höfe mit laufenden Specials ebenfalls, damit der Betreiber Unpassendes herausnehmen kann.
+    const offen = await Promise.all(liste.filter((h) => h.status === 'pruefung' || h.entwurf || h.specials).map((h) => loadHof(store, h.id)));
     const voll = new Map(offen.filter(Boolean).map((h) => [h.id, fuerAdmin(h)]));
     return json({ hoefe: liste.map((h) => voll.get(h.id) || h) });
   } catch (err) {
@@ -51,6 +53,7 @@ export async function onRequestPost({ request, env }) {
     if (body.aktion === 'ablehnen' || body.aktion === 'sperren') Object.assign(neu, { status: 'abgelehnt', grund, entwurf: null });
     if (body.aktion === 'aenderung-uebernehmen' && hof.entwurf) Object.assign(neu, { daten: hof.entwurf, entwurf: null, grund: '' });
     if (body.aktion === 'aenderung-verwerfen') Object.assign(neu, { entwurf: null, grund });
+    if (body.aktion === 'special-entfernen') neu.specials = (hof.specials || []).filter((s) => s.id !== body.specialId);
     await saveHof(store, neu);
     return json({ hof: fuerAdmin(neu) });
   } catch (err) {
