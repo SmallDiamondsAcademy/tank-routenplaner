@@ -66,7 +66,7 @@ Im Reiter „🔔 Preis-Alarm“ legt man Ort, Umkreis, Kraftstoff und wahlweise
 
 Einrichtung (einmalig):
 1. Cloudflare-Dashboard → **Storage & Databases → KV → Create** (Name z. B. `tank-alarme`).
-2. Pages-Projekt → **Settings → Bindings → Add → KV namespace**: Variable name **`ALARME`**, den eben angelegten Namespace wählen, speichern, neu deployen.
+2. Die ID des Namespace in `wrangler.toml` unter `[[kv_namespaces]]` mit `binding = "ALARME"` eintragen (ist bereits erledigt). Weil das Repository eine `wrangler.toml` hat, verwaltet Cloudflare die Bindings dort und das Dashboard zeigt keinen „Add“-Knopf.
 3. Fertig. Die VAPID-Schlüssel erzeugt die App beim ersten Aufruf selbst und legt sie im KV ab. Wer eigene möchte, setzt `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (und optional `VAPID_SUBJECT`) als Secrets.
 4. Läuft die App nicht unter `tank-routenplaner.pages.dev`, in GitHub unter Settings → Secrets and variables → Actions → Variables `APP_URL` setzen.
 
