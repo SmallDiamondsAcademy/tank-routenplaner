@@ -498,3 +498,14 @@ body.live-on .tabs { display: none; }
   .live-dist strong { font-size: 1.7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .live-banner.alarm { animation: none; } }
+
+/* ---------- Eigener Standort auf der Routenkarte ---------- */
+.map-locate {
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 0; border-radius: 12px; background: var(--card); color: var(--muted); box-shadow: var(--shadow);
+}
+.map-locate svg { width: 24px; height: 24px; }
+.map-locate.on { color: #2563eb; }
+.map-locate.waiting svg { animation: blink 1.2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .map-locate.waiting svg { animation: none; } }
