@@ -4,6 +4,7 @@
 import { STATUS_TEXT, KATEGORIE_TEXT } from './wuensche.js';
 import { PRODUKTE } from './hof-produkte.js';
 import { specialZeile } from './hof-specials.js';
+import { hofPfad } from './hof-seite-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -206,6 +207,7 @@ function zeigeHoefe() {
       </div></li>`).join('')}</ol>` : '<p class="meta">Alle Höfe geprüft. Nichts zu tun.</p>'}
     ${rest.length ? `<details><summary>${rest.length} weitere Höfe</summary><ul class="admin-hoefe-rest">${rest.map((h) => `<li data-hof="${esc(h.id)}">
       <strong>${esc(h.name)}</strong> <span class="meta">${esc(h.ort || '')} · ${esc(HOF_STATUS[h.status] || h.status)}</span>
+      ${h.status === 'aktiv' ? `<a class="small" href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}
       ${h.status === 'aktiv' ? '<button type="button" class="ghost small" data-hof-aktion="sperren">Ausblenden</button>' : '<button type="button" class="ghost small" data-hof-aktion="freischalten">Freischalten</button>'}
       <button type="button" class="ghost small danger-text" data-hof-aktion="loeschen">Löschen</button>
       ${specialsHtml(h)}</li>`).join('')}</ul></details>` : ''}`;

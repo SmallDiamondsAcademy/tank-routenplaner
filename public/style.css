@@ -1071,7 +1071,13 @@ form[hidden] { display: none; }
 .hof-status h3 { margin: .2rem 0 .4rem; font-family: var(--serif); }
 .hof-fertig { border: 1px solid color-mix(in srgb, var(--gold-2) 55%, var(--line)); }
 .hof-link { width: 100%; font-family: ui-monospace, monospace; font-size: .85rem; margin: .4rem 0 0; }
-a.ghost.button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border-radius: var(--radius-sm); }
+.hof-seite-box { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--radius-sm); background: var(--card-2); border: 1px solid color-mix(in srgb, var(--gold-2) 45%, var(--line)); }
+.hof-seite-box h4 { margin: 0 0 .3rem; font-family: var(--serif); font-weight: 500; font-size: 1.15rem; }
+.hof-seite-box .row { margin-top: .6rem; flex-wrap: wrap; }
+.hof-einbau { margin-top: .9rem; }
+.hof-einbau summary { cursor: pointer; font-weight: 700; }
+.hof-einbau-code { width: 100%; font-family: ui-monospace, monospace; font-size: .78rem; margin-top: .4rem; }
+a.ghost.button, a.primary.button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border-radius: var(--radius-sm); }
 .badge-abgelehnt { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); background: var(--bad-soft); }
 .admin-hof .hof-vorschau { font-size: .85rem; }
 .admin-hof dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .8rem; margin: .5rem 0; font-size: .9rem; }
