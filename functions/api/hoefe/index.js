@@ -26,7 +26,7 @@ export async function onRequestPost(context) {
     const wer = `${hof.daten.name}, ${hof.daten.ort}`;
     await melde(context, hof.status === 'aktiv'
       ? { title: '🌾 Neuer Hof in der Goldroute', body: `${wer}. Er ist schon sichtbar, du musst nichts tun.`, tag: `hof-${hof.id}` }
-      : { title: '🌾 Neuer Hof, bitte kurz anschauen', body: `${wer}. Diesen Namen gibt es dort schon.`, tag: `hof-${hof.id}` });
+      : { title: '🌾 Neuer Hof, bitte kurz anschauen', body: `${wer}. Er ist dort vielleicht schon eingetragen.`, tag: `hof-${hof.id}` });
     return json({ id: hof.id, status: hof.status, schluessel }, { status: 201 });
   } catch (err) {
     return fail(err);

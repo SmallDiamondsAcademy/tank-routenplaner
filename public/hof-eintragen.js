@@ -7,6 +7,7 @@ import { sortimentAusCsv, vorlageCsv, pruefeSortiment, KATEGORIE_HILFE, MAX_ZEIL
 import { hofPfad, einbauCode } from './hof-seite-core.js';
 import { SPECIALS_MAX, TITEL_MAX, TEXT_MAX, EINHEIT_MAX, heute } from './hof-specials.js';
 import { TAGE, TAG_NAMEN, planAus, wocheAus } from './oeffnung-core.js';
+import { alsFormular, osmAus, vorhandeneHoefe } from './hof-vorhanden.js';
 import { FESTE_MAX, FEST_TITEL_MAX, FEST_TEXT_MAX, FEST_ZEIT_MAX, plusTage } from './hof-feste.js';
 
 const KEY = 'tankplaner-hof-schluessel';
@@ -20,6 +21,7 @@ let sortiment = [];
 let lage = null; // [lat, lng]
 let map = null;
 let marker = null;
+let osm = ''; // verknüpfter Karteneintrag aus OpenStreetMap, z. B. „node-123“
 
 const meldung = (text, fehler = false) => { $('#hof-meldung').textContent = text; $('#hof-meldung').className = fehler ? 'meta error' : 'meta'; };
 
@@ -67,6 +69,7 @@ function setzeLage(ll, zoomen = true) {
   } else marker.setLatLng(lage);
   if (zoomen) map.setView(lage, 16);
   $('#hof-lage').textContent = `Lage gesetzt: ${lage[0].toFixed(5)}, ${lage[1].toFixed(5)}`;
+  nachbarnSuchen();
 }
 
 async function adresseSuchen() {
@@ -86,6 +89,97 @@ async function adresseSuchen() {
     karte();
     meldung(err.message, true);
   }
+}
+
+// ---------- „Ist das dein Hof?“ ----------
+
+const SUCH_KM = 10;
+const NACHBAR_KM = 1;
+let gefunden = []; // Höfe aus beiden Listen, zum Übernehmen
+let nachbarTimer = null;
+
+function trefferHtml(h) {
+  const nr = gefunden.push(h) - 1;
+  const wo = [h.adresse, h.ort].filter(Boolean).join(', ');
+  const km = h.km.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+  return `<li><div><strong>${esc(h.name)}</strong><span class="meta small">${h.art === 'automat' ? 'Automat · ' : ''}${wo ? `${esc(wo)} · ` : ''}${km} km entfernt</span></div>
+    ${h.eingetragen ? '<span class="meta small">Schon selbst eingetragen. Nutze den Bearbeitungslink.</span>'
+    : `<button type="button" class="ghost compact" data-mein-hof="${nr}">Das ist mein Hof</button>`}</li>`;
+}
+
+function verknuepfungZeigen() {
+  $('#hof-suche-box').hidden = Boolean(osm);
+  $('#hof-verknuepft').hidden = !osm;
+  if (osm) $('#hof-nachbarn').hidden = true;
+}
+
+const eigenerEintrag = (h) => Boolean(schluessel) && h.id === `hof-${schluessel.split('.')[0]}`;
+
+async function ortSuchen() {
+  const ort = $('#hof-ort-suche').value.trim();
+  const status = $('#hof-ort-status');
+  if (ort.length < 2) { status.textContent = 'Bitte gib deinen Ort oder deine Postleitzahl ein.'; return; }
+  const knopf = $('#hof-ort-knopf');
+  knopf.disabled = true;
+  status.textContent = 'Suche Höfe …';
+  $('#hof-treffer').innerHTML = '';
+  try {
+    const res = await fetch(`/api/geocode?q=${encodeURIComponent(ort)}`);
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Ortssuche fehlgeschlagen.');
+    if (!body.results?.length) throw new Error('Den Ort haben wir nicht gefunden.');
+    const [lon, lat] = body.results[0].coord;
+    const hoefe = (await vorhandeneHoefe([lat, lon], SUCH_KM)).filter((h) => !eigenerEintrag(h));
+    status.textContent = hoefe.length ? `${hoefe.length} im Umkreis von ${SUCH_KM} km um ${body.results[0].label}. Nicht dabei? Dann füll einfach das Formular aus.`
+      : 'Hier kennt die App noch keinen Hof. Füll einfach das Formular aus.';
+    $('#hof-treffer').innerHTML = hoefe.map(trefferHtml).join('');
+  } catch (err) {
+    status.textContent = `${err.message} Du kannst das Formular trotzdem ausfüllen.`;
+  } finally {
+    knopf.disabled = false;
+  }
+}
+
+// Sobald die Nadel sitzt: Gibt es dort schon einen Karteneintrag? Fehler bleiben still, es ist nur eine Hilfe.
+function nachbarnSuchen() {
+  clearTimeout(nachbarTimer);
+  if (osm) return;
+  nachbarTimer = setTimeout(async () => {
+    const punkt = lage;
+    const hoefe = await vorhandeneHoefe(punkt, NACHBAR_KM).catch(() => []);
+    if (osm || punkt !== lage) return;
+    const liste = hoefe.filter((h) => !eigenerEintrag(h)).slice(0, 5);
+    $('#hof-nachbarn').hidden = !liste.length;
+    $('#hof-nachbarn-liste').innerHTML = liste.map(trefferHtml).join('');
+  }, 700);
+}
+
+// Karteneintrag übernehmen: verknüpfen und nur leere Felder füllen. Was der Hof schon eingetippt hat, bleibt.
+function uebernehmen(h) {
+  const d = alsFormular(h);
+  osm = d.osm;
+  verknuepfungZeigen();
+  const f = form.elements;
+  for (const k of ['name', 'strasse', 'ort', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail']) if (!f[k].value.trim()) f[k].value = d[k];
+  if (!schluessel) {
+    f.art.value = d.art;
+    if (d.bio) f.bio.checked = true;
+  }
+  for (const id of schluessel ? [] : d.produkte) kategorieAnkreuzen(id);
+  if (d.oeffnungsplan && !zeitenPlan()) zeitenZeigen(d.oeffnungsplan);
+  if (!lage) setzeLage([d.lat, d.lng]);
+  meldung(schluessel ? 'Verknüpft. Bitte noch speichern.' : 'Übernommen. Bitte prüf die Angaben und ergänze, was fehlt.');
+  $('#hof-vorhanden').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function vorhandenBinden() {
+  $('#hof-ort-knopf').addEventListener('click', ortSuchen);
+  $('#hof-ort-suche').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ortSuchen(); } });
+  form.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mein-hof]');
+    if (b) uebernehmen(gefunden[Number(b.dataset.meinHof)]);
+  });
+  $('#hof-loesen').addEventListener('click', () => { osm = ''; verknuepfungZeigen(); });
 }
 
 // ---------- Produkte und Tabelle ----------
@@ -396,7 +490,7 @@ function formularDaten() {
   return {
     name: f.name.value, art: f.art.value, bio: f.bio.checked,
     strasse: f.strasse.value, plz: f.plz.value, ort: f.ort.value,
-    lat: lage?.[0], lng: lage?.[1],
+    lat: lage?.[0], lng: lage?.[1], osm,
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
     mehr: f.mehr.value, sortiment, specials, feste,
     oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, telefon: f.telefon.value, kontaktmail: f.kontaktmail.value,
@@ -408,6 +502,8 @@ function formularFuellen(d, email) {
   const f = form.elements;
   for (const k of ['name', 'art', 'strasse', 'plz', 'ort', 'mehr', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail', 'beschreibung']) f[k].value = d[k] || '';
   f.bio.checked = Boolean(d.bio);
+  osm = osmAus(d.osm);
+  verknuepfungZeigen();
   f.email.value = email || '';
   f.zustimmung.checked = true;
   produkteZeigen(d.produkte || []);
@@ -436,7 +532,7 @@ function statusZeigen(hof) {
     <h3><span class="badge badge-${hof.status === 'aktiv' ? 'umgesetzt' : hof.status}">${esc(titel)}</span> ${esc(hof.daten.name)}</h3>
     <p>${esc(text)}</p>
     ${hof.grund ? `<p class="meta"><strong>Hinweis vom Betreiber:</strong> ${esc(hof.grund)}</p>` : ''}
-    ${hof.entwurf ? '<p class="meta">Den neuen Namen gibt es an diesem Ort schon. Wir schauen kurz nach, bis dahin sehen Nutzer die vorige Fassung.</p>' : ''}
+    ${hof.entwurf ? '<p class="meta">Diesen Hof hat hier anscheinend schon jemand eingetragen. Wir schauen kurz nach, bis dahin sehen Nutzer die vorige Fassung.</p>' : ''}
     ${hof.status === 'aktiv' && hof.sofortPause ? '<p class="meta"><strong>Deine Specials und Termine werden gerade geprüft</strong> und sind solange nicht zu sehen. Dein Hof selbst bleibt sichtbar.</p>' : ''}
     ${hof.status === 'aktiv' && !hof.sofortPause && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
     <p class="meta small">Zuletzt geändert: ${new Date(hof.updatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</p>
@@ -679,6 +775,7 @@ function init() {
   festeZeigen();
   festeBinden();
   zeitenBinden();
+  vorhandenBinden();
   karte();
   $('#hof-suchen').addEventListener('click', adresseSuchen);
   $('#hof-vorlage').addEventListener('click', vorlageLaden);

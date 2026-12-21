@@ -75,7 +75,7 @@ export async function onRequestPost(context) {
     await saveHof(store, neu);
     // Nur Sonderfälle melden, normale Änderungen stehen in der täglichen Zusammenfassung.
     if ((neu.entwurf && !hof.entwurf) || (neu.status === 'pruefung' && hof.status === 'abgelehnt')) {
-      await melde(context, { title: '🌾 Bitte kurz anschauen', body: `${hof.daten.name}, ${hof.daten.ort}: ${neu.entwurf ? 'Der neue Name gehört dort schon einem anderen Hof.' : 'Der ausgeblendete Hof hat seinen Eintrag überarbeitet.'}`, tag: `hof-${hof.id}` });
+      await melde(context, { title: '🌾 Bitte kurz anschauen', body: `${hof.daten.name}, ${hof.daten.ort}: ${neu.entwurf ? 'Name oder Karteneintrag gehören dort schon einem anderen Hof.' : 'Der ausgeblendete Hof hat seinen Eintrag überarbeitet.'}`, tag: `hof-${hof.id}` });
     }
     return json({ hof: fuerBesitzer(neu) });
   } catch (err) {
