@@ -496,7 +496,7 @@ function renderPlan(p, fuel) {
       bestes NL-Angebot: ${stationLabel(v.nl.station)} ca. ${literPrice(v.nl.station.price)} (${eur(v.nl.total)}).
       NL-Preise sind geschätzt (CBS-Durchschnitt ${literPrice(p.nl.price)}, Stand ${esc(p.nl.date)}), DE-Preise live.</span></p>`);
   } else if (v?.nl && !v.de) {
-    parts.push(`<p class="meta">Erreichbar sind nur Tankstellen in den Niederlanden. Preise dort sind geschätzt (CBS-Durchschnitt ${literPrice(p.nl.price)}).
+    parts.push(`<p class="meta">${p.dePricesUnavailable ? 'Für deutsche Tankstellen fehlen gerade Live-Preise, deshalb steht hier nur ein Vorschlag in den Niederlanden.' : 'Erreichbar sind nur Tankstellen in den Niederlanden.'} Preise dort sind geschätzt (CBS-Durchschnitt ${literPrice(p.nl.price)}).
       ${p.dePricesUnavailable && p.deAverage ? `Zum Vergleich: DE-Durchschnitt ${literPrice(p.deAverage.price)}.` : ''}</p>`);
   }
   el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">⛽</span> Dein Tankplan</h2>${parts.join('')}`;
