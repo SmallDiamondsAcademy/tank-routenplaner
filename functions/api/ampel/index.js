@@ -1,6 +1,6 @@
 import { json, error, handleError } from '../../../lib/http.js';
 import { cached } from '../../../lib/cache.js';
-import { loadSeries } from '../../../lib/ampel-store.js';
+import { freshSeries } from '../../../lib/ampel-store.js';
 import { FUELS, REGIONS, WINDOW_MS, fuelSeries, nearestRegion, regionById, verdict } from '../../../lib/ampel.js';
 
 // GET /api/ampel?region=ruhr&fuel=diesel  (oder ?lat=…&lng=… für die nächstgelegene Region)
@@ -22,7 +22,7 @@ export async function onRequestGet({ request, env }) {
     let points = [];
     let collecting = Boolean(env?.ALARME);
     if (collecting) {
-      const { value } = await cached(`ampel:v1:${region.id}`, 300, async () => (await loadSeries(env.ALARME))[region.id] || []);
+      const { value } = await cached(`ampel:v1:${region.id}`, 300, () => freshSeries(env, region.id));
       points = fuelSeries(value, fuel);
     }
     const now = Date.now();
