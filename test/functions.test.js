@@ -23,7 +23,7 @@ test('stations: rankt Tankerkönig-Ergebnisse und vergleicht mit NL', async () =
       ] });
     }
     if (u.hostname === 'opendata.cbs.nl') {
-      return Response.json({ value: [{ Perioden: '2026MM12DD19', BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
+      return Response.json({ value: [{ Perioden: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10).replaceAll('-', ''), BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
     }
     throw new Error('unerwartet ' + url);
   };
@@ -43,7 +43,7 @@ test('stations: ohne Tankerkönig-Schlüssel gibt es DE- und NL-Durchschnitt, ab
   globalThis.fetch = async (url) => {
     const u = new URL(url);
     if (u.hostname === 'opendata.cbs.nl') {
-      return Response.json({ value: [{ Perioden: '2026MM12DD19', BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
+      return Response.json({ value: [{ Perioden: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10).replaceAll('-', ''), BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
     }
     throw new Error('unerwartet ' + url);
   };

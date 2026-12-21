@@ -348,7 +348,9 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
         ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
           <span class="meta">(Durchschnitt laut ${esc(prices.deAverage.source)}, Stand ${esc(prices.deAverage.date)}).</span>`
         : `Für ${FUEL_NAMES[fuel]} liegt kein Durchschnittspreis für Deutschland vor.`}
-      Live-Preise einzelner Tankstellen sind noch nicht freigeschaltet. Bis dahin findest du sie bei
+      ${prices.deLimit
+        ? 'Heute haben schon sehr viele gesucht, deshalb holt die App bis Mitternacht keine neuen Live-Preise mehr. Einzelne Tankstellen findest du so lange bei'
+        : 'Live-Preise einzelner Tankstellen sind noch nicht freigeschaltet. Bis dahin findest du sie bei'}
       <a href="https://www.clever-tanken.de" target="_blank" rel="noopener">clever-tanken.de</a> oder
       <a href="https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/kraftstoffpreise/" target="_blank" rel="noopener">ADAC Spritpreise</a>.</p>`
       : best ? `<div class="best">
@@ -359,7 +361,8 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
       </div>
       ${prices.fetchedAt ? `<p class="meta">Preise von ${formatTime(prices.fetchedAt)} Uhr. Quelle: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, Daten der MTS-K (CC BY 4.0).
         Damit die App für alle schnell bleibt, gelten abgerufene Preise 5 Minuten, bei viel Andrang höchstens 15.</p>` : ''}
-      ${prices.dePartial ? '<p class="meta">Für einen Teil der Strecke kamen gerade keine Preise. Viele Nutzer gleichzeitig? In ein paar Minuten noch einmal versuchen.</p>' : ''}`
+      ${prices.dePartial && prices.deLimit ? '<p class="meta">Heute haben schon sehr viele gesucht. Für einen Teil der Strecke gibt es deshalb erst ab Mitternacht wieder neue Preise.</p>'
+        : prices.dePartial ? '<p class="meta">Für einen Teil der Strecke kamen gerade keine Preise. Viele Nutzer gleichzeitig? In ein paar Minuten noch einmal versuchen.</p>' : ''}`
       : prices.deUnavailable ? '<p>Die Live-Preise für Deutschland sind gerade nicht erreichbar (viele Anfragen gleichzeitig). Bitte in ein paar Minuten noch einmal versuchen.</p>'
       : '<p>Auf dieser Strecke wurden keine geöffneten Tankstellen in Deutschland gefunden.</p>'}`;
 
@@ -389,12 +392,12 @@ function renderNl({ nl, nlComparison, liters, dePricesUnavailable, deAverage, ve
   const { savingsInNl, nlPrice, bestDePrice } = nlComparison;
   const verdict = savingsInNl > 0
     ? `<span class="good">In den Niederlanden sparst du etwa ${eur(savingsInNl)}</span> pro Füllung (${liters} l), ohne die Anfahrt.`
-    : `<span class="bad">In Deutschland tanken ist günstiger</span>, um etwa ${eur(-savingsInNl)} pro Füllung (${liters} l).`;
+    : `<span class="bad">Nein, lohnt sich gerade nicht.</span> In Deutschland tankst du etwa ${eur(-savingsInNl)} günstiger pro Füllung (${liters} l).`;
   el.innerHTML = `<strong>Lohnt sich Tanken in den Niederlanden?</strong><br>${verdict}<br>
     <span class="meta">${dePricesUnavailable
       ? `Durchschnitt DE: ${literPrice(bestDePrice)} (${esc(deAverage.source)}, Stand ${esc(deAverage.date)})`
-      : `Bester Preis auf deiner Strecke in DE: ${literPrice(bestDePrice)}`}, Durchschnitt NL: ${literPrice(nlPrice)}
-    (${esc(nl.source)}, Stand ${esc(nl.date)}). Einzelne Automaten-Tankstellen in NL können günstiger sein als der Durchschnitt.</span>`;
+      : `Bester Preis auf deiner Strecke in DE: ${literPrice(bestDePrice)}`}, NL geschätzt: ca. ${literPrice(nlPrice)}
+    (Landesdurchschnitt, ${esc(nl.source)}, Stand ${esc(nl.date)}). Einzelne Automaten-Tankstellen in NL können günstiger sein als der Durchschnitt.</span>`;
 }
 
 function renderStations({ stations, nlStations = [], referencePrice, rangeKm }) {
@@ -470,7 +473,7 @@ function renderPlan(p, fuel) {
     const [a, b] = p.plan.stops;
     parts.push(`<p><strong>Erst wenig, dann voll.</strong></p>
       <ol class="steps">
-        <li>Bei km ${a.station.routeKm}: ${stationLabel(a.station)} nur <strong>${a.liters} l</strong> für ${literPrice(a.station.price)} (${eur(a.cost)}).</li>
+        <li>Bei km ${a.station.routeKm}: ${stationLabel(a.station)} nur <strong>${a.liters} l</strong> für ${a.station.estimated ? 'ca. ' : ''}${literPrice(a.station.price)} (${eur(a.cost)}).</li>
         <li>Bei km ${b.station.routeKm}: ${stationLabel(b.station)} den Rest, <strong>${b.liters} l</strong> für ${b.station.estimated ? 'ca. ' : ''}${literPrice(b.station.price)} (${eur(b.cost)}).</li>
       </ol>
       <p>Zusammen <strong>${eur(p.plan.total)}</strong> für ${p.liters} l inkl. Umwege, <span class="good">${eur(p.plan.savingsVsBestSingle)} günstiger</span>
@@ -486,14 +489,14 @@ function renderPlan(p, fuel) {
     const head = v.winner === 'NL'
       ? `<span class="good">Niederlande ist die bessere Wahl</span>, etwa ${eur(v.diff)} günstiger pro Füllung.`
       : v.winner === 'DE'
-        ? `<span class="good">Deutschland ist die bessere Wahl</span>, etwa ${eur(-v.diff)} günstiger pro Füllung.`
+        ? `<span class="bad">Tanken in den Niederlanden lohnt sich gerade nicht.</span> Deutschland ist etwa ${eur(-v.diff)} günstiger pro Füllung.`
         : 'Deutschland und die Niederlande liegen etwa gleich auf (Unterschied unter 1,50 €).';
     parts.push(`<p><strong>Niederlande oder Deutschland?</strong> ${head}<br>
       <span class="meta">Bestes DE-Angebot: ${stationLabel(v.de.station)} ${literPrice(v.de.station.price)} (${eur(v.de.total)}) ·
       bestes NL-Angebot: ${stationLabel(v.nl.station)} ca. ${literPrice(v.nl.station.price)} (${eur(v.nl.total)}).
       NL-Preise sind geschätzt (CBS-Durchschnitt ${literPrice(p.nl.price)}, Stand ${esc(p.nl.date)}), DE-Preise live.</span></p>`);
   } else if (v?.nl && !v.de) {
-    parts.push(`<p class="meta">Erreichbar sind nur Tankstellen in den Niederlanden. Preise dort sind geschätzt (CBS-Durchschnitt ${literPrice(p.nl.price)}).
+    parts.push(`<p class="meta">${p.dePricesUnavailable ? 'Für deutsche Tankstellen fehlen gerade Live-Preise, deshalb steht hier nur ein Vorschlag in den Niederlanden.' : 'Erreichbar sind nur Tankstellen in den Niederlanden.'} Preise dort sind geschätzt (CBS-Durchschnitt ${literPrice(p.nl.price)}).
       ${p.dePricesUnavailable && p.deAverage ? `Zum Vergleich: DE-Durchschnitt ${literPrice(p.deAverage.price)}.` : ''}</p>`);
   }
   el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">⛽</span> Dein Tankplan</h2>${parts.join('')}`;
