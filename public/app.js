@@ -1,3 +1,5 @@
+import { setTrip, setupLive } from './live.js';
+
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
 const statusEl = $('#status');
@@ -24,6 +26,7 @@ restoreSettings();
 updateSettingsSummary();
 setupTabs();
 setupInstall();
+setupLive();
 loadEinkauf();
 form.addEventListener('change', updateSettingsSummary);
 $('#swap').addEventListener('click', () => {
@@ -67,6 +70,7 @@ form.addEventListener('submit', async (e) => {
     });
 
     render({ start, end, route, prices, fuel: data.fuel });
+    setTrip({ start, end, route, prices, fuel: data.fuel, settings: data });
     renderEinkaufTeaser(start, end);
     setStatus('');
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -214,6 +214,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); overflow: hidden;
 }
 .leaflet-container { font: inherit; background: var(--card-2); }
+/* Die allgemeine Icon-Regel für svg darf die Linien-Ebene der Karte nicht verkleinern. */
+.leaflet-pane svg { width: auto; height: auto; }
 .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: var(--shadow-lg); }
 .leaflet-popup-content { margin: .8rem 1rem; line-height: 1.45; }
 .leaflet-bar a { border-radius: 10px !important; }
@@ -344,3 +346,92 @@ main.legal > .card:first-child { position: relative; margin-top: -2.6rem; box-sh
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Live-Fahrt ---------- */
+.live-start h2 { margin-bottom: .4rem; }
+.live-start .row { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.live-start .ghost { min-height: 54px; }
+body.live-on { overflow: hidden; }
+body.live-on .tabs { display: none; }
+.live[hidden] { display: none; }
+.live { position: fixed; inset: 0; z-index: 2000; background: var(--bg); display: flex; flex-direction: column; }
+#live-map { position: absolute; inset: 0; }
+.live-top {
+  position: absolute; z-index: 1000; left: 0; right: 0; top: 0; pointer-events: none;
+  padding: calc(.6rem + env(safe-area-inset-top)) max(.6rem, env(safe-area-inset-right)) 0 max(.6rem, env(safe-area-inset-left));
+  display: grid; gap: .5rem; max-width: 640px; margin: 0 auto;
+}
+.live-top > * { pointer-events: auto; }
+.live-ziel {
+  display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center;
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: .8rem .9rem;
+}
+.live-ziel:has(.live-big) { display: block; }
+.live-big { font-size: 1.2rem; font-weight: 800; }
+.live-price {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 5.4rem;
+  background: #11201c; color: #fcd34d; border-radius: 14px; padding: .5rem .55rem; line-height: 1;
+}
+.live-price .pump { font-size: 1.55rem; font-weight: 800; }
+.live-price .unit { color: #d1fae5; opacity: .8; margin-top: .2rem; }
+.live-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.live-text strong { font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-text .meta { font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-dist { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; font-variant-numeric: tabular-nums; }
+.live-dist strong { font-size: 2rem; font-weight: 850; letter-spacing: -.03em; color: var(--accent); }
+.live-dist span { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.live-dist small { margin-top: .35rem; font-size: .78rem; color: var(--muted); }
+.live-info { margin: 0; }
+.live-info .chip { background: var(--card); box-shadow: var(--shadow); padding: .45rem .65rem; }
+.live-banner {
+  margin: 0; padding: .7rem .9rem; border-radius: var(--radius-sm); font-weight: 650; font-size: .95rem; line-height: 1.35;
+  background: var(--card); box-shadow: var(--shadow-lg); border-left: 6px solid var(--accent);
+}
+.live-banner.alarm { background: #11201c; color: #fcd34d; border-left-color: #fcd34d; font-size: 1.25rem; font-weight: 800; padding: .9rem 1rem; animation: pulse 1s ease-in-out 3; }
+.live-banner.warn { background: var(--bad-soft); color: var(--bad); border-left-color: var(--bad); }
+.live-banner.ok { border-left-color: var(--brand-500); }
+@keyframes pulse { 50% { transform: scale(1.02); box-shadow: 0 0 0 6px rgba(252, 211, 77, .35); } }
+.live-sim {
+  justify-self: start; margin: 0; padding: .3rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 700;
+  background: var(--amber); color: #3a2a08;
+}
+.live-fab {
+  position: absolute; z-index: 1000; right: max(.8rem, env(safe-area-inset-right));
+  bottom: calc(6rem + env(safe-area-inset-bottom)); width: 54px; height: 54px; border-radius: 50%; border: 0;
+  display: grid; place-items: center; background: var(--card); color: var(--accent); box-shadow: var(--shadow-lg); cursor: pointer;
+}
+.live-fab svg { width: 26px; height: 26px; }
+.live-bar {
+  position: absolute; z-index: 1000; left: 0; right: 0; bottom: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem;
+  padding: .5rem max(.6rem, env(safe-area-inset-left)) calc(.5rem + env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-right));
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-top: 1px solid var(--line);
+}
+.live-btn {
+  font: inherit; font-size: .76rem; font-weight: 700; color: var(--text); text-decoration: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+  min-height: 58px; border: 0; border-radius: 14px; background: var(--card-2); cursor: pointer;
+}
+.live-btn svg { width: 24px; height: 24px; }
+.live-btn.danger { color: var(--bad); }
+.live-btn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.live-btn.primary-btn { color: #fff; background: linear-gradient(135deg, var(--brand-500), var(--brand-700)); }
+.live-btn[hidden] { display: none; }
+.live-pos { width: 44px; height: 44px; position: relative; border-radius: 50%; background: rgba(37, 99, 235, .18); }
+.live-pos::before {
+  content: ""; position: absolute; inset: 13px; border-radius: 50%; background: #2563eb; border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+.live-arrow {
+  position: absolute; inset: 0; transition: transform .4s, opacity .3s;
+  background: no-repeat center / 30px 30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l8 19-8-4.5L4 21z' fill='%232563eb' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#live-map .leaflet-control-attribution { margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
+@media (max-width: 420px) {
+  .live-price { min-width: 4.6rem; }
+  .live-price .pump { font-size: 1.3rem; }
+  .live-dist strong { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .live-banner.alarm { animation: none; } }
