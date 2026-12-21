@@ -4,6 +4,7 @@ import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './au
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive } from './live.js';
 import { attachLocation } from './standort.js';
+import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
 import { showEinkaufRoute, refreshEinkaufRoute } from './einkauf-route.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
@@ -598,7 +599,7 @@ function useMyLocation() {
   const btn = $('#locate');
   btn.disabled = true;
   setStatus('Bestimme deinen Standort …');
-  navigator.geolocation.getCurrentPosition(async (pos) => {
+  holeStandort().then(async (pos) => {
     try {
       const lat = pos.coords.latitude;
       const lon = pos.coords.longitude;
@@ -618,8 +619,8 @@ function useMyLocation() {
     }
   }, (err) => {
     btn.disabled = false;
-    setStatus(err.code === 1 ? 'Standortfreigabe wurde abgelehnt.' : 'Standort konnte nicht bestimmt werden.', true);
-  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    setStatus(standortFehlerText(err), true);
+  });
 }
 
 function readAuto() {

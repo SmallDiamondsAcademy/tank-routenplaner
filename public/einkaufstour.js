@@ -5,6 +5,7 @@ import { produkt } from './hof-produkte.js';
 import { einkaufsTour, fahrtkosten, oeffnungDeutsch, offenJetzt } from './hof-core.js';
 import { listeHtml, bindListe, loadList, sortimentHtml } from './hoflaeden.js';
 import { loadAuto } from './auto.js';
+import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 
 const START_KEY = 'tankplaner-tour';
 const $ = (sel) => document.querySelector(sel);
@@ -55,14 +56,13 @@ export function setupEinkaufstour() {
 function useGps(form) {
   if (!navigator.geolocation) return status('Dein Gerät gibt keinen Standort heraus.', true);
   status('Bestimme deinen Standort …');
-  navigator.geolocation.getCurrentPosition(
+  holeStandort().then(
     (pos) => {
       gpsStart = { label: 'Mein Standort', coord: [pos.coords.longitude, pos.coords.latitude] };
       form.elements.start.value = 'Mein Standort';
       status('');
     },
-    () => status('Standort nicht verfügbar. Gib den Ort bitte ein.', true),
-    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
+    (err) => status(standortFehlerText(err), true),
   );
 }
 
