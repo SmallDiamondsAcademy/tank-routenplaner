@@ -14,7 +14,7 @@ import {
 } from './getankt.js';
 import { loadAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt } from './live-hof.js';
-import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
+import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -825,7 +825,14 @@ function announceTraffic() {
   offerDetour();
 }
 
-// Ausweichroute um die nächsten bremsenden Stellen suchen und anbieten, wenn sie Zeit spart.
+// Spritpreis für die Umweg-Rechnung: Preis des Tankziels, sonst des Tankplans, sonst Richtwert.
+function fuelPrice() {
+  const p = trip?.prices || {};
+  return s?.targets?.[0]?.price ?? p.plan?.stops?.[0]?.station?.price ?? p.stations?.[0]?.price ?? p.deAverage?.price ?? 1.75;
+}
+
+// Ausweichroute um die nächsten bremsenden Stellen suchen und nur anbieten, wenn sie sich wirklich lohnt:
+// mindestens 10 Minuten schneller und der Zeitgewinn mehr wert als der zusätzliche Sprit (siehe compareRoutes).
 async function offerDetour() {
   const tr = s.traffic;
   if (tr.offer || tr.searching || tr.detours >= DETOUR_MAX || !s.point) return;
@@ -855,18 +862,27 @@ async function offerDetour() {
     const baseMin = (leftKm / s.avgKmh) * 60;
     const closed = relevant.some((m) => m.kind === 'sperrung');
     const delay = delaySum(relevant);
-    const cmp = compareRoutes({ baseMin, altMin: alt.durationMin, delayMin: delay, closed, minSave: 5 });
+    const cmp = compareRoutes({
+      baseMin, altMin: alt.durationMin, delayMin: delay, closed,
+      baseKm: leftKm, altKm: alt.distanceKm, consumption: autoNow().consumption, price: fuelPrice(),
+    });
     if (!cmp.worth) {
-      banner(`Ausweichen lohnt sich nicht: Die Umfahrung wäre nicht schneller. Bleib auf der Route.`, 'info', 7000);
+      // Kleine Gewinne oder teure Umwege: kein Ton, nur ein stiller Hinweis. Ohne bekannte Verzögerung gar nichts.
+      if (!cmp.unknown) {
+        banner(cmp.reason === 'kosten'
+          ? `Ausweichen lohnt sich nicht: ${cmp.saveMin} Minuten schneller, aber ${kostenText(cmp)}. Bleib auf der Route.`
+          : `Ausweichen lohnt sich nicht: Die Umfahrung spart ${cmp.saveMin > 0 ? `nur etwa ${cmp.saveMin} Minuten` : 'keine Zeit'}. Bleib auf der Route.`, 'info', 7000);
+      }
       return;
     }
     const first = relevant[0];
     const dist = Math.max(0, first.km - s.progressKm);
-    const gain = cmp.saveMin > 0 ? `spart etwa ${cmp.saveMin} Minuten` : cmp.unknown && cmp.extraMin != null
-      ? `ist ohne Stau ${cmp.extraMin ? `${cmp.extraMin} Minuten länger` : 'gleich schnell'}` : 'umfährt die Sperrung';
+    const gain = cmp.saveMin > 0 ? `spart etwa ${cmp.saveMin} Minuten` : 'umfährt die Sperrung';
+    const kosten = kostenText(cmp);
+    const gainText = kosten ? `${gain}, ${kosten}` : gain;
     tr.offer = { alt, from, via, labels, avoid, ids: relevant.map((m) => m.id) };
     const box = $('#live-stau');
-    box.querySelector('[data-stau-text]').textContent = `${shortLine(first)} in ${km1(dist)} km. Ausweichroute ${gain}.`
+    box.querySelector('[data-stau-text]').textContent = `${shortLine(first)} in ${km1(dist)} km. Ausweichroute ${gainText}.`
       + (s.simulate ? ' (Probefahrt: Route bleibt gleich.)' : '');
     box.hidden = false;
     drawDetour(alt);
