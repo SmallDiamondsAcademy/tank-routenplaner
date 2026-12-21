@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anleitung · Tankplaner</title>
+  <meta name="description" content="Alle Funktionen des Tankplaners kurz erklärt, mit allen Sprachbefehlen.">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!--
+    Bedienungsanleitung. So ergänzt du sie:
+    - Neue Funktion: einen <section class="anl-abschnitt" id="…"> im Block FUNKTIONEN einfügen
+      und denselben id-Wert im Inhaltsverzeichnis (nav.anl-inhalt) verlinken.
+    - Neuer Sprachbefehl: eine Zeile in der passenden Tabelle unter SPRACHBEFEHLE.
+      Jeder Beispielsatz steht in <q data-typ="…">; test/anleitung.test.js prüft, dass
+      sprache-core.js ihn wirklich so versteht (data-typ = typ aus verstehe(), data-stufe/data-feld optional).
+    - Keine Handelsketten nennen, nur Erzeuger.
+  -->
+  <header class="top">
+    <a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="32" height="32"><h1>Tankplaner</h1></a>
+  </header>
+  <main class="legal anleitung">
+    <div class="card">
+      <p class="eyebrow">Bedienungsanleitung</p>
+      <h2>So holst du alles aus dem Tankplaner</h2>
+      <p>
+        Der Tankplaner sucht dir die günstigsten Tankstellen auf deiner Strecke, in Deutschland und in den Niederlanden,
+        und bringt dich mit eigener Navigation hin. Hier steht jede Funktion in ein paar Sätzen, und ganz unten
+        findest du <a href="#sprachbefehle">alle Sprachbefehle</a>. Die kurze Bildertour gibt es weiterhin unter
+        <a href="/?einfuehrung">„So geht’s“</a>.
+      </p>
+      <nav class="anl-inhalt" aria-label="Inhalt">
+        <a href="#route">Route &amp; Tanken</a>
+        <a href="#routenwahl">Routenwahl</a>
+        <a href="#auto">Mein Auto</a>
+        <a href="#live">Live-Fahrt</a>
+        <a href="#verkehr">Verkehr &amp; Umleitung</a>
+        <a href="#getankt">Getankt &amp; Tanken</a>
+        <a href="#ersparnis">Deine Ersparnis</a>
+        <a href="#beutezug">Beutezug &amp; Goldroute</a>
+        <a href="#hoflaeden">Hofläden</a>
+        <a href="#alarm">Preis-Alarm</a>
+        <a href="#wuensche">Wünsche</a>
+        <a href="#sicherung">Datensicherung</a>
+        <a href="#app">Als App &amp; Updates</a>
+        <a href="#sprache">Sprachbedienung</a>
+        <a href="#sprachbefehle">Alle Sprachbefehle</a>
+      </nav>
+    </div>
+
+    <!-- ==================== FUNKTIONEN ==================== -->
+
+    <section class="card anl-abschnitt" id="route">
+      <h3><span aria-hidden="true">⛽</span> Route &amp; Tanken</h3>
+      <p>Der wichtigste Reiter. Hier planst du jede Fahrt.</p>
+      <ol>
+        <li>Trag <strong>Start</strong> und <strong>Ziel</strong> ein. Das Fadenkreuz neben „Start“ nimmt deinen Standort. Der Pfeil zwischen den Feldern tauscht Start und Ziel, das × leert ein Feld.</li>
+        <li>Gib die <strong>Restreichweite</strong> laut Bordcomputer ein. Dann zeigt dir der Planer nur Tankstellen, die du sicher erreichst.</li>
+        <li>Tipp auf <strong>Route planen</strong>.</li>
+      </ol>
+      <p>Du bekommst die Route auf der Karte, Preis-Fähnchen an den günstigen Tankstellen und deinen <strong>Tankplan</strong>: wo du tankst, wie viele Liter und was die Füllung samt Umweg kostet.</p>
+      <ul>
+        <li><strong>Deutschland oder Holland?</strong> Führt die Strecke in Grenznähe, rechnet der Planer aus, ob sich der Abstecher in die Niederlande lohnt. Umweg-Kilometer sind schon abgezogen. Preise einzelner Tankstellen in den Niederlanden sind geschätzt, weil es dort keine offenen Einzelpreise gibt.</li>
+        <li><strong>Preis-Ampel:</strong> vergleicht den Preis in deiner Region mit den letzten sieben Tagen. Grün heißt: guter Moment. Rot heißt: wenn es geht, später tanken.</li>
+        <li><strong>Fahrt teilen:</strong> schickt Start, Ziel und Reichweite als Link. Wer ihn öffnet, bekommt die Route frisch geplant. Deinen Standort enthält der Link nur, wenn du das Häkchen setzt.</li>
+      </ul>
+    </section>
+
+    <section class="card anl-abschnitt" id="routenwahl">
+      <h3><span aria-hidden="true">🛣️</span> Routenwahl</h3>
+      <p>Unter der Zusammenfassung steht „Deine Route wählen“ mit bis zu drei Möglichkeiten:</p>
+      <ul>
+        <li><strong>Günstigste:</strong> die wenigsten Kilometer, also der geringste Spritverbrauch.</li>
+        <li><strong>Schnellste:</strong> die kürzeste Fahrzeit.</li>
+        <li><strong>Empfohlen:</strong> der beste Mix aus Spritkosten und Zeit (eine Minute zählt dabei 20 Cent).</li>
+      </ul>
+      <p>Bei jeder Route stehen Kilometer, Fahrzeit und Spritkosten. Deine Wahl merkt sich die App und nutzt sie auch in der Live-Fahrt.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="auto">
+      <h3><span aria-hidden="true">🚗</span> Mein Auto</h3>
+      <p>Einmal einstellen, immer passend: Name, Kraftstoff, Tankgröße und Verbrauch auf 100 km. Danach rechnen Tankplan, Füllmenge, Routenwahl und Ersparnis mit deinen Werten.</p>
+      <p>Die Füllmenge ergibt sich aus Tankgröße minus dem, was laut Restreichweite noch drin ist. Ohne Reichweite rechnet der Planer mit 90 % Tank. Deine Angaben bleiben nur auf diesem Gerät.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="live">
+      <h3><span aria-hidden="true">🧭</span> Live-Fahrt</h3>
+      <p>Nach dem Planen startest du die <strong>Live-Fahrt</strong>. Die App navigiert dich selbst, mit Abbiegehinweisen und Sprachansagen, über die günstige Tankstelle zum Ziel.</p>
+      <ul>
+        <li><strong>Tank-Alarm:</strong> 10 km und 3 km vor der Tankstelle und noch einmal kurz davor, mit Ton, Vibration und Ansage.</li>
+        <li><strong>Mitlaufende Karte:</strong> Dein Standort und die Restreichweite laufen mit. Verschiebst du die Karte, holt dich der Knopf mit dem Fadenkreuz zurück.</li>
+        <li><strong>Neu berechnen:</strong> Verlässt du die Route, plant die App still neu.</li>
+        <li><strong>Tempolimit:</strong> Unten links steht das erlaubte Tempo (aus OpenStreetMap). Bist du mehr als 10 % zu schnell, sagt die App es dir einmal. Schild antippen schaltet die Warnung aus. Blitzer werden nicht gemeldet.</li>
+        <li><strong>Verbrauch:</strong> Oben neben der Reichweite steht dein Verbrauch (z. B. „5,7 l/100 km“). Antippen, mit − und + anpassen, „Übernehmen“. Reichweite, Füllmenge und Tankstopp rechnen sofort neu, Mein Auto merkt sich den Wert.</li>
+        <li><strong>Ansagen:</strong> Der Knopf schaltet zwischen „Ansagen“, „Nur Wichtiges“ und „Stumm“.</li>
+        <li><strong>Preise:</strong> Unterwegs werden die Preise regelmäßig geprüft. Mit „Preise“ holst du sie sofort.</li>
+        <li><strong>Nachtank-Vorschlag:</strong> Liegt vor dir eine deutlich günstigere Tankstelle und lohnt es sich bei deinem Tank, schlägt die App sie vor. „Hinfahren“ oder „Nein danke“.</li>
+        <li><strong>Hofläden unterwegs:</strong> Hofläden an der Strecke erscheinen als 🧺 auf der Karte. Antippen zeigt Produkte und Öffnungszeiten, „Hinfahren“ macht einen Zwischenstopp.</li>
+        <li><strong>Mikrofon</strong> unten links: Befehle sprechen, ohne zu tippen (siehe <a href="#live-befehle">Sprachbefehle unterwegs</a>).</li>
+        <li><strong>Probefahrt:</strong> zeigt die ganze Fahrt im Zeitraffer, ideal zum Ausprobieren im Stand.</li>
+      </ul>
+      <p class="hint">Die Live-Fahrt funktioniert nur, solange die App offen ist. Der Bildschirm bleibt dafür an. Bitte nur im Stand bedienen oder per Sprache.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="verkehr">
+      <h3><span aria-hidden="true">🚧</span> Verkehr &amp; Umleitung</h3>
+      <p>Staus, Baustellen und Sperrungen auf deutschen Autobahnen stehen direkt bei deiner Route (Daten der Autobahn GmbH des Bundes).</p>
+      <p>In der Live-Fahrt schaut die App alle paar Minuten auf die nächsten 200 km. Eine <strong>Ausweichroute</strong> schlägt sie nur vor, wenn sie mindestens 10 Minuten spart und sich auch beim Sprit rechnet. Bei einer Vollsperrung meldet sie sich immer, mit den Mehrkosten. Du entscheidest mit „Ausweichen“ oder „Route behalten“.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="getankt">
+      <h3><span aria-hidden="true">✅</span> Getankt &amp; Tanken</h3>
+      <ul>
+        <li><strong>Getankt:</strong> Trägst du eine höhere Restreichweite ein (oder in der Live-Fahrt den Knopf „Getankt“ mit Kilometern oder „Voll getankt“), erkennt die App den Tankstopp. Reicht der Tank jetzt bis zum Ziel, verschwinden die Tank-Hinweise. Sonst plant sie den Tankplan neu.</li>
+        <li><strong>Tanken:</strong> Reicht der Tank schon bis zum Ziel, heißt der Knopf „Tanken“. Willst du trotzdem tanken, sucht er frische Preise und führt dich zur günstigsten Füllung.</li>
+      </ul>
+    </section>
+
+    <section class="card anl-abschnitt" id="ersparnis">
+      <h3><span aria-hidden="true">💶</span> Deine Ersparnis</h3>
+      <p>Jeder erkannte Tankvorgang landet in „Deine Ersparnis“. Verglichen wird der Preis, den du gezahlt hast, mit den Tankstellen rund um deinen Startort. Die Liter schätzt die App aus der gewonnenen Reichweite, du kannst sie anpassen. So siehst du, was der Tankplaner dir übers Jahr gebracht hat.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="beutezug">
+      <h3><span aria-hidden="true">🧺</span> Beutezug &amp; Goldroute</h3>
+      <p>Im Reiter <strong>Beutezug</strong> verbindest du die Fahrt mit dem Einkauf direkt beim Erzeuger.</p>
+      <ol>
+        <li>Hak auf dem Einkaufszettel an, was du brauchst (Eier, Kartoffeln, Milch und mehr).</li>
+        <li>Der Planer sucht Hofläden und Hofautomaten nahe deiner Route.</li>
+        <li>Die <strong>Goldroute</strong> berechnet die kürzeste Tour durch bis zu vier passende Läden, mit Fahrtkosten nach deinem Verbrauch.</li>
+      </ol>
+      <p>Außerdem stehen dort Tipps, was sich in den Niederlanden günstiger einkaufen lässt, wenn du dort ohnehin tankst.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="hoflaeden">
+      <h3><span aria-hidden="true">🌾</span> Hofläden</h3>
+      <p>Die Hofläden kommen aus OpenStreetMap und von Höfen, die sich selbst eintragen. Hast du einen Hof oder Hofautomaten? Über <a href="/hof-eintragen.html">Hof eintragen</a> legst du ihn mit Öffnungszeiten und Preisliste an. Nach einer kurzen Prüfung erscheint er bei allen, die vorbeifahren.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="alarm">
+      <h3><span aria-hidden="true">🔔</span> Preis-Alarm</h3>
+      <p>Wähle deinen Ort, die Spritsorte und einen Wunschpreis. Das Handy meldet sich, sobald eine Tankstelle in deiner Nähe darunter liegt, oder jeden Tag zur Wunschuhrzeit mit der günstigsten. Geprüft wird etwa alle 30 Minuten zwischen 6 und 22 Uhr. Kein Konto nötig, jederzeit abschaltbar.</p>
+      <p class="hint">Am iPhone kommen Mitteilungen nur, wenn der Tankplaner auf dem Home-Bildschirm liegt (siehe <a href="#app">Als App</a>).</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="wuensche">
+      <h3><span aria-hidden="true">💡</span> Wünsche</h3>
+      <p>Im Reiter <strong>Wünsche</strong> schlägst du neue Funktionen vor und stimmst für die Ideen anderer ab, eine Stimme pro Gerät. Neue Wünsche werden kurz geprüft und erscheinen dann für alle, mit Status und Antwort.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="sicherung">
+      <h3><span aria-hidden="true">💾</span> Datensicherung</h3>
+      <p>Alles, was du einstellst (Mein Auto, Tankvorgänge, Einkaufszettel, Alarm), liegt nur auf deinem Gerät. Unter „Deine Daten sichern“ speicherst du es als Datei oder kopierst es als Code. Auf einem neuen Handy liest du die Datei oder den Code wieder ein. Tankvorgänge und Einkaufslisten werden dabei zusammengeführt, nicht überschrieben.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="app">
+      <h3><span aria-hidden="true">📱</span> Als App &amp; Updates</h3>
+      <ul>
+        <li><strong>iPhone:</strong> in Safari auf Teilen, dann „Zum Home-Bildschirm“.</li>
+        <li><strong>Android:</strong> in Chrome Menü ⋮, dann „App installieren“.</li>
+        <li><strong>Updates</strong> kommen von selbst, auch während der Live-Fahrt, aber nie kurz vor einer Abbiegung oder Tankstelle. Die Fahrt läuft danach einfach weiter. Die aktuelle Versionsnummer steht ganz unten auf der Startseite.</li>
+      </ul>
+    </section>
+
+    <section class="card anl-abschnitt" id="sprache">
+      <h3><span aria-hidden="true">🎙️</span> Sprachbedienung</h3>
+      <p>Tipp auf das <strong>Mikrofon</strong> über den Eingabefeldern (in der Live-Fahrt unten links) und sprich los. Die App bestätigt jeden Befehl mit einer kurzen Ansage. Groß- und Kleinschreibung, „bitte“ und „okay“ davor sind egal. Mit „Was kann ich sagen?“ zeigt sie dir Beispiele.</p>
+      <ul>
+        <li>Die Spracherkennung macht dein Browser. Beim Tankplaner kommt nur der erkannte Text an, keine Aufnahme (<a href="/datenschutz.html#sprache">Datenschutz</a>).</li>
+        <li><strong>iPhone:</strong> In Safari klappt es, wenn unter Einstellungen › Siri „Diktieren“ an ist. Als App vom Home-Bildschirm sperrt iOS die Erkennung oft. Dann ins Feld tippen und das Mikrofon der Tastatur nutzen.</li>
+        <li>Zahlen kannst du als Ziffern oder Wort sagen („Reichweite 180“ oder „Reichweite hundert“).</li>
+      </ul>
+    </section>
+
+    <!-- Platz für weitere Funktionen: neuen <section class="card anl-abschnitt" id="…"> hier einfügen -->
+
+    <!-- ==================== SPRACHBEFEHLE ==================== -->
+
+    <section class="card anl-abschnitt" id="sprachbefehle">
+      <h3><span aria-hidden="true">🗣️</span> Alle Sprachbefehle</h3>
+      <p>Die Beispiele sind Vorschläge. Ähnliche Sätze versteht die App meistens auch.</p>
+
+      <h4 id="planer-befehle">Beim Planen</h4>
+      <table class="anl-befehle">
+        <thead><tr><th scope="col">Du sagst</th><th scope="col">Das passiert</th></tr></thead>
+        <tbody>
+          <tr><td><q data-typ="route">Von Bochum nach Venlo</q></td><td>Start und Ziel eintragen und gleich planen.</td></tr>
+          <tr><td><q data-typ="route">Route nach Venlo</q> · <q data-typ="route">Nach Venlo</q></td><td>Ziel eintragen, Start ist dein Standort, und planen.</td></tr>
+          <tr><td><q data-typ="route">Von hier nach Venlo</q></td><td>Wie oben, ausdrücklich ab deinem Standort.</td></tr>
+          <tr><td><q data-typ="route">Nach Venlo, Reichweite 180</q></td><td>Ziel und Restreichweite in einem Satz.</td></tr>
+          <tr><td><q data-typ="route">Start Bochum</q> · <q data-typ="route">Ziel ist Venlo</q></td><td>Nur das Feld füllen, noch nicht planen.</td></tr>
+          <tr><td><q data-typ="route">Venlo</q></td><td>Nur ein Ort: wird als Ziel eingetragen.</td></tr>
+          <tr><td><q data-typ="reichweite">Reichweite 180</q> · <q data-typ="reichweite">Noch 180 Kilometer</q></td><td>Restreichweite eintragen.</td></tr>
+          <tr><td><q data-typ="reichweite">Getankt, Reichweite 600</q></td><td>Getankt: neue Reichweite, Tankplan passt sich an.</td></tr>
+          <tr><td><q data-typ="getankt">Voll getankt</q></td><td>Rechnet mit vollem Tank (aus Mein Auto).</td></tr>
+          <tr><td><q data-typ="planen">Route planen</q></td><td>Mit den eingetragenen Feldern planen.</td></tr>
+          <tr><td><q data-typ="tanken">Wo kann ich günstig tanken?</q></td><td>Plant die Route mit Tankplan.</td></tr>
+          <tr><td><q data-typ="fahrt">Fahrt starten</q> · <q data-typ="fahrt">Navigation starten</q></td><td>Live-Fahrt starten (plant vorher, falls nötig).</td></tr>
+          <tr><td><q data-typ="probe">Probefahrt</q></td><td>Fahrt im Zeitraffer ansehen.</td></tr>
+          <tr><td><q data-typ="tauschen">Tauschen</q> · <q data-typ="tauschen">Rückweg</q></td><td>Start und Ziel tauschen.</td></tr>
+          <tr><td><q data-typ="leeren" data-feld="end">Ziel löschen</q> · <q data-typ="leeren" data-feld="start">Start löschen</q> · <q data-typ="leeren" data-feld="rangeKm">Reichweite löschen</q></td><td>Ein Feld leeren.</td></tr>
+          <tr><td><q data-typ="leeren">Alles löschen</q></td><td>Start, Ziel und Reichweite leeren.</td></tr>
+          <tr><td><q data-typ="hilfe">Was kann ich sagen?</q></td><td>Beispiele anzeigen.</td></tr>
+          <tr><td><q data-typ="verbrauch">Verbrauch 5,7</q> · <q data-typ="verbrauch">Mein Verbrauch ist fünf Komma sieben</q></td><td>Verbrauch in Mein Auto ändern (Liter auf 100 km). Eine geplante Route rechnet neu.</td></tr>
+          <!-- neue Planer-Befehle hier -->
+        </tbody>
+      </table>
+
+      <h4 id="live-befehle">Während der Live-Fahrt</h4>
+      <p>Mikrofon unten links antippen.</p>
+      <table class="anl-befehle">
+        <thead><tr><th scope="col">Du sagst</th><th scope="col">Das passiert</th></tr></thead>
+        <tbody>
+          <tr><td><q data-typ="tanken">Tanken</q> · <q data-typ="tanken">Ich muss tanken</q></td><td>Frische Preise holen und zur günstigsten erreichbaren Tankstelle führen.</td></tr>
+          <tr><td><q data-typ="reichweite">Getankt, Reichweite 600</q></td><td>Getankt melden, Restreichweite neu setzen.</td></tr>
+          <tr><td><q data-typ="getankt">Voll getankt</q></td><td>Getankt mit vollem Tank.</td></tr>
+          <tr><td><q data-typ="ja">Hinfahren</q> · <q data-typ="ja">Ja</q></td><td>Angebot annehmen (Nachtank-Vorschlag oder Ausweichroute). Steht nichts zur Wahl, sucht „Ja“ eine günstige Tankstelle.</td></tr>
+          <tr><td><q data-typ="nein">Nein danke</q> · <q data-typ="nein">Route behalten</q></td><td>Angebot ablehnen.</td></tr>
+          <tr><td><q data-typ="ja">Ausweichen</q> · <q data-typ="ja">Stau umfahren</q></td><td>Vorgeschlagene Ausweichroute nehmen.</td></tr>
+          <tr><td><q data-typ="preise">Preise prüfen</q></td><td>Preise sofort aktualisieren.</td></tr>
+          <tr><td><q data-typ="ansagen" data-stufe="wichtig">Nur Wichtiges</q> · <q data-typ="ansagen" data-stufe="wichtig">Weniger Ansagen</q></td><td>Nur noch wichtige Ansagen.</td></tr>
+          <tr><td><q data-typ="ansagen" data-stufe="aus">Stumm</q> · <q data-typ="ansagen" data-stufe="aus">Ton aus</q></td><td>Keine Ansagen mehr.</td></tr>
+          <tr><td><q data-typ="ansagen" data-stufe="normal">Ansagen an</q></td><td>Alle Ansagen wieder an.</td></tr>
+          <tr><td><q data-typ="beenden">Fahrt beenden</q> · <q data-typ="beenden">Angekommen</q></td><td>Live-Fahrt beenden.</td></tr>
+          <tr><td><q data-typ="verbrauch">Verbrauch 5,7</q></td><td>Verbrauch ändern: Reichweite, Füllmenge und Tankstopp rechnen neu. Geht auch über den Knopf „l/100 km“ oben in der Karte.</td></tr>
+          <!-- neue Live-Befehle hier -->
+        </tbody>
+      </table>
+      <p>Eine neue Route planst du erst, wenn die Fahrt beendet ist.</p>
+    </section>
+
+    <p class="anl-zurueck"><a class="button primary" href="/">Zurück zum Planer</a></p>
+  </main>
+</body>
+</html>
