@@ -627,3 +627,43 @@ body.live-on .tabs { display: none; }
 .live-stau p { margin: 0 0 .6rem; }
 .live-stau-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
 .live-stau .ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+
+/* ---------- Hofläden an der Route ---------- */
+.hof-liste { border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem .9rem; margin: 1rem 0; background: var(--card-2); }
+.hof-liste legend { font-weight: 700; padding: 0 .35rem; }
+.hof-liste legend .meta { font-weight: 500; }
+.hof-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: .4rem; }
+.hof-check { display: flex; flex: none; flex-direction: row; width: auto; margin: 0; align-items: center; gap: .4rem; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); font-size: .88rem; font-weight: 550; letter-spacing: normal; text-transform: none; color: var(--text); cursor: pointer; }
+.hof-check input { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent); }
+.hof-check:has(input:checked) { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-strong); }
+.hof-plan { border-left: 3px solid var(--gold-2); background: var(--card-2); border-radius: 0 12px 12px 0; padding: .8rem 1rem; margin: 0 0 1rem; }
+.hof-plan ol { margin: .5rem 0 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
+.hof-list { list-style: none; padding: 0; margin: 0 0 .8rem; display: grid; gap: .7rem; }
+.hof { border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem; background: var(--card); }
+.hof.hof-match { border-color: var(--accent-line); box-shadow: inset 3px 0 0 var(--accent); }
+.hof .chips { margin-top: .5rem; }
+.chip.vermutet { font-style: italic; opacity: .85; }
+.hof-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .6rem; font-weight: 600; }
+.pin.hof-pin { background: #6b7a2f; font-family: inherit; }
+.pin.hof-pin::after { border-top-color: #6b7a2f; }
+.pin.hof-pin.plan { background: var(--ink); color: var(--gold); border-color: var(--gold); }
+.pin.hof-pin.plan::after { border-top-color: var(--ink); }
+.hof-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem; }
+.hof-head strong { margin-right: .2rem; }
+.hof-check span { line-height: 1.2; }
+
+/* ---------- Goldroute (Einkaufstour) ---------- */
+.tour-form { display: grid; gap: .8rem; margin-top: 1rem; }
+.tour-form [data-tour-gps] { justify-self: start; }
+.tour-form .check { font-size: .95rem; }
+.tour-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: .6rem; margin: 1rem 0; }
+.tour-summary > div { background: var(--ink); color: var(--gold); border-radius: 14px; padding: .7rem .8rem; display: grid; gap: .15rem; }
+.tour-summary .big { font: 650 1.2rem/1.1 var(--serif); white-space: nowrap; }
+.tour-summary .meta { color: #cfc6b2; font-size: .75rem; }
+.tour-stops { margin: 0 0 1rem; padding-left: 1.4rem; display: grid; gap: .7rem; }
+.tour-stops li { padding-left: .2rem; }
+.tour-home { color: var(--muted); font-weight: 600; margin: .4rem 0; }
+#tour-map { height: 300px; border-radius: 16px; overflow: hidden; margin-bottom: .8rem; border: 1px solid var(--line); }
+.button-link { display: inline-flex; align-items: center; text-decoration: none; }
+#tour-status.bad { color: var(--bad); }

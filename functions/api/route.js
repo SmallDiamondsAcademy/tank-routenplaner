@@ -16,8 +16,8 @@ export async function onRequestPost({ request, env }) {
   const round = ([lon, lat]) => [Math.round(lon * 1000) / 1000, Math.round(lat * 1000) / 1000];
   const start = round(body.start);
   const end = round(body.end);
-  // Zwischenziele, z. B. die Tankstelle für die Navigation in der App (höchstens 2).
-  const via = Array.isArray(body.via) ? body.via.filter(isCoord).slice(0, 2).map(round) : [];
+  // Zwischenziele, z. B. die Tankstelle für die Navigation oder die Höfe einer Einkaufstour (höchstens 4).
+  const via = Array.isArray(body.via) ? body.via.filter(isCoord).slice(0, 4).map(round) : [];
   // Stellen zum Umfahren, z. B. ein Stau für die Ausweichroute (höchstens 3).
   const avoid = Array.isArray(body.avoid) ? body.avoid.filter(isCoord).slice(0, 3).map(round) : [];
   try {
