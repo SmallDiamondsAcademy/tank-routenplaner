@@ -23,7 +23,7 @@ import { produkt } from './hof-produkte.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
 import { stoppsEinordnen } from './genuss-core.js';
 import {
-  tileOf, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
+  tileOf, tilesNear, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
 } from './tempo-core.js';
 import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
@@ -645,12 +645,18 @@ function update(point) {
 // Limit aus OpenStreetMap, Kachel unter mir und die nächste auf der Route werden geladen.
 // Ab 10 % zu schnell (mind. 3 s): kurzer Ton und Ansage „Bitte Geschwindigkeit reduzieren“, je nach Ansagen-Schalter.
 // Keine Blitzerwarnung (in Deutschland verboten).
-const TEMPO_RETRY_MS = 2 * 60 * 1000;
-const TEMPO_HOLD_MS = 8000; // kurz ohne Treffer (Kreuzung, GPS-Sprung): letztes Limit halten
+// Kacheln laden, bevor man drin ist: Eine Kachel ist gut 1 km lang, bei Tempo 120 ist man in 30 s durch,
+// und eine neue Kachel braucht beim ersten Abruf einige Sekunden (Overpass). Darum 5 km vorausladen.
+const TEMPO_RETRY_MS = 30 * 1000;
+const TEMPO_AHEAD_KM = 5;
+const TEMPO_PARALLEL = 3;
+// Kurz ohne Treffer (Kreuzung, GPS-Sprung, Auffahrt ohne Angabe in OpenStreetMap): letztes Limit halten.
+const TEMPO_HOLD_MS = 15000;
 
 async function loadTile(id) {
   const t = s.tempo;
-  if (t.tiles.has(id) || t.loading.has(id) || Date.now() - (t.failedAt.get(id) || 0) < TEMPO_RETRY_MS) return;
+  if (t.tiles.has(id) || t.loading.has(id) || t.loading.size >= TEMPO_PARALLEL
+    || Date.now() - (t.failedAt.get(id) || 0) < TEMPO_RETRY_MS) return;
   t.loading.add(id);
   try {
     const res = await fetch(`/api/tempo?t=${encodeURIComponent(id)}`);
@@ -664,20 +670,29 @@ async function loadTile(id) {
   }
 }
 
+// Erst die Kacheln unter mir, dann die auf der Route voraus (der Reihe nach, höchstens 3 gleichzeitig).
+function tempoLoad(point, onRoute) {
+  const ids = tilesNear(point);
+  if (onRoute) {
+    for (let km = 0.4; km <= TEMPO_AHEAD_KM; km += 0.4) {
+      const ahead = Math.min(s.track.totalKm, s.progressKm + km);
+      ids.push(tileOf(pointAt(s.track, ahead).point));
+      if (ahead >= s.track.totalKm) break;
+    }
+  }
+  for (const id of new Set(ids)) loadTile(id);
+}
+
 function tempoUpdate(point, onRoute) {
   const t = s.tempo;
-  const here = tileOf(point);
-  loadTile(here);
-  if (onRoute) {
-    const ahead = tileOf(pointAt(s.track, Math.min(s.track.totalKm, s.progressKm + 1.2)).point);
-    if (ahead !== here) loadTile(ahead);
-  }
-  const ways = t.tiles.get(here);
+  tempoLoad(point, onRoute);
+  const ways = tilesNear(point).flatMap((id) => t.tiles.get(id) || []);
   const accuracy = s.simulate ? 5 : s.accuracy;
-  const hit = ways ? matchWay(ways, point, s.speedKmh > 5 ? s.heading : null, accuracy) : null;
+  const hit = ways.length ? matchWay(ways, point, s.speedKmh > 5 ? s.heading : null, accuracy) : null;
+  const limit = hit ? limitOf(hit.way, hit.forward) : null;
   const now = Date.now();
-  if (hit) {
-    t.limit = limitOf(hit.way, hit.forward);
+  if (limit != null) {
+    t.limit = limit;
     t.matchAt = now;
   } else if (now - t.matchAt > TEMPO_HOLD_MS) {
     t.limit = null;
@@ -697,16 +712,19 @@ function tempoUpdate(point, onRoute) {
 function renderTempo() {
   const t = s.tempo;
   const el = $('#live-tempo');
-  const known = typeof t.limit === 'number' || t.limit === 'none';
+  const known = typeof t.limit === 'number' || t.limit === 'none' || t.limit === 'signals';
   el.hidden = !known;
   if (!known) return;
+  const anzeige = t.limit === 'signals';
   el.classList.toggle('zu-schnell', t.over && t.on);
   el.classList.toggle('ohne-limit', t.limit === 'none');
+  el.classList.toggle('anzeige', anzeige);
   el.classList.toggle('stumm', !t.on);
   el.classList.toggle('dreistellig', typeof t.limit === 'number' && t.limit >= 100);
-  el.querySelector('b').textContent = t.limit === 'none' ? '' : t.limit;
-  el.querySelector('small').textContent = s.speedKmh >= 3 ? `${Math.round(s.speedKmh)} km/h` : '';
-  el.setAttribute('aria-label', `${t.limit === 'none' ? 'Kein Tempolimit' : `Tempolimit ${t.limit}`}. Warnung ${t.on ? 'an' : 'aus'}. Tippen zum Umschalten.`);
+  el.querySelector('b').textContent = t.limit === 'none' ? '' : anzeige ? 'LED' : t.limit;
+  el.querySelector('small').textContent = s.speedKmh >= 3 ? `${Math.round(s.speedKmh)} km/h` : anzeige ? 'Anzeige' : '';
+  el.setAttribute('aria-label', `${t.limit === 'none' ? 'Kein Tempolimit'
+    : anzeige ? 'Tempolimit wechselt, bitte die Anzeigen über der Fahrbahn beachten' : `Tempolimit ${t.limit}`}. Warnung ${t.on ? 'an' : 'aus'}. Tippen zum Umschalten.`);
 }
 
 function toggleTempo() {

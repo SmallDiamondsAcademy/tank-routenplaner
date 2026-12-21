@@ -19,7 +19,9 @@ test('parseLimit: Zahlen, Länder-Angaben, Sonderfälle', () => {
   assert.equal(parseLimit('DE:zone:30'), 30);
   assert.equal(parseLimit('none'), 'none');
   assert.equal(parseLimit('walk'), 7);
-  assert.equal(parseLimit('signals'), null);
+  assert.equal(parseLimit('signals'), 'signals');
+  assert.equal(parseLimit('variable'), 'signals');
+  assert.equal(parseLimit('50;30'), null);
   assert.equal(parseLimit(undefined), null);
 });
 
@@ -135,4 +137,20 @@ test('/api/tempo: lädt Kachel einmal und speichert sie', async () => {
     globalThis.fetch = real;
     clearMemoryCache();
   }
+});
+
+test('Wechselverkehrszeichen: Schild „Anzeige beachten“, aber nie eine Warnung', () => {
+  assert.equal(limitOf({ m: 'signals' }), 'signals');
+  const w = createWatch();
+  for (let t = 0; t < 20000; t += 1000) assert.equal(watchStep(w, { limit: 'signals', speedKmh: 160, now: t }).warn, false);
+});
+
+test('tilesNear: Nachbarkachel nur nahe am Rand', () => {
+  const mitte = [7.25, 51.4875];
+  assert.deepEqual(core.tilesNear(mitte), [tileOf(mitte)]);
+  const rand = [7.26 - 0.0002, 51.4875]; // 14 m vor der Kachelgrenze bei 7,26°
+  const ids = core.tilesNear(rand);
+  assert.equal(ids[0], tileOf(rand));
+  assert.ok(ids.includes(tileOf([7.2601, 51.4875])));
+  assert.equal(ids.length, 2);
 });

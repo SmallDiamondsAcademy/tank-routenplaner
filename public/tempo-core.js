@@ -20,6 +20,17 @@ export function tileOf([lon, lat]) {
   return `${Math.floor(lat / TILE_LAT)}_${Math.floor(lon / TILE_LON)}`;
 }
 
+// Kachel unter dem Punkt plus Nachbarkacheln, wenn der Punkt näher als `randM` an deren Rand liegt.
+// Straßen, die nur in der Nachbarkachel liegen, würden sonst an der Kachelgrenze fehlen.
+export function tilesNear([lon, lat], randM = 60) {
+  const dLat = randM / 110540;
+  const dLon = randM / (111320 * Math.cos((lat * Math.PI) / 180));
+  const ids = new Set();
+  for (const y of [lat - dLat, lat, lat + dLat]) for (const x of [lon - dLon, lon, lon + dLon]) ids.add(tileOf([x, y]));
+  const here = tileOf([lon, lat]);
+  return [here, ...[...ids].filter((id) => id !== here)];
+}
+
 // Standardwerte für Angaben wie „DE:urban“. NL-Autobahn tagsüber 100 (vorsichtiger Wert).
 const IMPLICIT = {
   'DE:urban': 50, 'DE:rural': 100, 'DE:motorway': 'none', 'DE:living_street': 7, 'DE:bicycle_road': 30,
@@ -35,6 +46,8 @@ export function parseLimit(raw) {
   if (!v) return null;
   if (v === 'none') return 'none';
   if (v === 'walk') return 7;
+  // Wechselverkehrszeichen (Schilderbrücken mit LED-Anzeige, z. B. A40 im Ruhrgebiet): Zahl steht nur auf der Anzeige.
+  if (v === 'signals' || v === 'variable') return 'signals';
   const mph = /^(\d{1,3})\s*mph$/i.exec(v);
   if (mph) return Math.round(Number(mph[1]) * 1.609);
   const num = /^(\d{1,3})(?:\s*km\/h)?$/.exec(v);
@@ -42,7 +55,7 @@ export function parseLimit(raw) {
   if (IMPLICIT[v] != null) return IMPLICIT[v];
   const zone = /^[A-Z]{2}(?:-[A-Z]+)?:zone:?(\d{1,3})$/i.exec(v);
   if (zone) return Number(zone[1]);
-  return null; // signals, variable, Mehrfachangaben …
+  return null; // Mehrfachangaben, Unbekanntes …
 }
 
 const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
