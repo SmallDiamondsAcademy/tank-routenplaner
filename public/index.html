@@ -91,6 +91,31 @@
         <h2 id="stations-title" class="section-title">Günstigste Tankstellen auf der Strecke</h2>
         <ol id="stations"></ol>
       </section>
+
+      <section id="ampel" class="card ampel" aria-labelledby="ampel-title">
+        <div class="ampel-head">
+          <div class="ampel-light" aria-hidden="true"><i class="rot"></i><i class="gelb"></i><i class="gruen"></i></div>
+          <div class="ampel-say">
+            <p class="eyebrow">Preis-Ampel · <span id="ampel-fuel-name">Diesel</span></p>
+            <h2 id="ampel-title">Lade Preisverlauf …</h2>
+            <p id="ampel-text" class="ampel-text"></p>
+          </div>
+        </div>
+        <div id="ampel-chart" class="ampel-chart"></div>
+        <p id="ampel-note" class="meta"></p>
+        <div class="ampel-controls">
+          <label>Region
+            <select id="ampel-region"><option value="ruhr">Ruhrgebiet</option></select>
+          </label>
+          <label>Kraftstoff
+            <select id="ampel-fuel">
+              <option value="diesel">Diesel</option>
+              <option value="e10">Super E10</option>
+              <option value="e5">Super E5</option>
+            </select>
+          </label>
+        </div>
+      </section>
     </section>
 
     <section id="tab-einkauf" class="panel" hidden>
@@ -201,5 +226,6 @@
   <script src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/app.js"></script>
   <script type="module" src="/alarm.js"></script>
+  <script type="module" src="/ampel.js"></script>
 </body>
 </html>
