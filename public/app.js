@@ -550,8 +550,14 @@ function saveList(set) {
 
 function setupTabs() {
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
-  const fromHash = location.hash.slice(1);
-  if (fromHash === 'einkauf' || fromHash === 'alarm') showTab(fromHash);
+  const tabAusHash = () => {
+    const fromHash = location.hash.slice(1);
+    if (['einkauf', 'alarm', 'wuensche', 'betrieb'].includes(fromHash)) showTab(fromHash);
+    // Betreiber melden sich einmal über …/#admin an; danach zeigt die App den Reiter „Betrieb“.
+    if (fromHash === 'admin') showTab('betrieb');
+  };
+  tabAusHash();
+  window.addEventListener('hashchange', tabAusHash);
 }
 
 function showTab(name) {
@@ -559,6 +565,8 @@ function showTab(name) {
   $('#tab-route').hidden = name !== 'route';
   $('#tab-einkauf').hidden = name !== 'einkauf';
   $('#tab-alarm').hidden = name !== 'alarm';
+  $('#tab-wuensche').hidden = name !== 'wuensche';
+  $('#tab-betrieb').hidden = name !== 'betrieb';
   history.replaceState(null, '', name === 'route' ? location.pathname : `#${name}`);
   if (name === 'route' && map) setTimeout(() => map.invalidateSize(), 0);
   window.scrollTo({ top: 0 });

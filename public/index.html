@@ -46,6 +46,14 @@
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>
       <span>Preis-Alarm</span>
     </button>
+    <button type="button" class="tab" data-tab="wuensche" aria-selected="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>
+      <span>Wünsche</span>
+    </button>
+    <button type="button" class="tab" data-tab="betrieb" aria-selected="false" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>Betrieb</span>
+    </button>
   </nav>
 
   <main>
@@ -241,6 +249,77 @@
         </div>
       </div>
     </section>
+    <section id="tab-wuensche" class="panel" hidden>
+      <div class="card wunsch-intro">
+        <p class="eyebrow">Wunschbox</p>
+        <h2>Bau den Tankplaner mit</h2>
+        <p class="meta">Was fehlt dir, was nervt, was wäre genial? Schreib es hier rein. Nach einer kurzen Prüfung
+          steht dein Wunsch für alle zum Abstimmen bereit. Was die meisten Stimmen hat, bauen wir zuerst. Du siehst hier,
+          wenn dein Wunsch geplant, in Arbeit oder umgesetzt ist. Ganz ohne Anmeldung.</p>
+        <p id="wunsch-neuigkeit" class="hint" role="status" hidden></p>
+        <form id="wunsch-form" class="wunsch-form">
+          <label>Dein Wunsch <input name="titel" required minlength="5" maxlength="80" placeholder="z. B. Tankstellen mit Waschanlage zeigen" autocomplete="off"></label>
+          <label>Bereich
+            <select name="kategorie">
+              <option value="tanken">Tanken &amp; Preise</option>
+              <option value="route">Route &amp; Navigation</option>
+              <option value="einkauf">Einkaufen in NL</option>
+              <option value="alarm">Preis-Alarm</option>
+              <option value="design">Aussehen &amp; Bedienung</option>
+              <option value="sonstiges" selected>Sonstiges</option>
+            </select>
+          </label>
+          <label>Beschreibung (optional) <span id="wunsch-zeichen" class="zeichen">0/400</span>
+            <textarea name="text" rows="3" maxlength="400" placeholder="Wofür brauchst du das? Wie stellst du es dir vor?"></textarea>
+          </label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="meta small">Bitte keine Namen, Telefonnummern oder Adressen. Wünsche sind nach der Freigabe für alle sichtbar.</p>
+          <button type="submit" class="primary">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Wunsch abschicken
+          </button>
+        </form>
+        <p id="wunsch-status" class="meta" role="status" aria-live="polite"></p>
+      </div>
+      <div class="wunsch-kopf">
+        <h2 class="section-title">Wünsche der Community</h2>
+        <p id="wunsch-zahlen" class="wunsch-zahlen"></p>
+        <div class="wunsch-filter" role="group" aria-label="Wünsche sortieren">
+          <button type="button" data-filter="beliebt" aria-pressed="true">Beliebt</button>
+          <button type="button" data-filter="neu" aria-pressed="false">Neu</button>
+          <button type="button" data-filter="umgesetzt" aria-pressed="false">Umgesetzt</button>
+          <button type="button" data-filter="meine" id="wunsch-filter-meine" aria-pressed="false" hidden>Meine</button>
+        </div>
+      </div>
+      <ol id="wunsch-liste" class="wunsch-liste"></ol>
+    </section>
+    <section id="tab-betrieb" class="panel" hidden>
+      <form id="admin-login" class="card" hidden>
+        <p class="eyebrow">Nur für den Betreiber</p>
+        <h2>Betreiber-Anmeldung</h2>
+        <p class="meta">Gib den Admin-Schlüssel ein, den du in Cloudflare als Secret <code>WUENSCHE_ADMIN_KEY</code> hinterlegt hast.
+          Dieses Gerät merkt ihn sich, danach siehst du hier unten immer den Reiter „Betrieb“. Andere Nutzer sehen ihn nie.</p>
+        <label>Admin-Schlüssel <input name="key" type="password" required autocomplete="current-password"></label>
+        <button type="submit" class="primary">Anmelden</button>
+      </form>
+      <div id="admin" hidden>
+        <div class="card">
+          <p class="eyebrow">Betreiber-Ansicht</p>
+          <h2>So läuft der Tankplaner</h2>
+          <div id="admin-zahlen" class="admin-zahlen"></div>
+          <p id="github-info" class="meta small"></p>
+        </div>
+        <div class="wunsch-filter admin-filter" role="group" aria-label="Ansicht">
+          <button type="button" data-ansicht="pruefung" aria-pressed="true">Zu prüfen</button>
+          <button type="button" data-ansicht="offen" aria-pressed="false">Freigeschaltet</button>
+          <button type="button" data-ansicht="alle" aria-pressed="false">Alle</button>
+          <button type="button" id="admin-neu-laden">Neu laden</button>
+          <button type="button" id="abmelden">Abmelden</button>
+        </div>
+        <ol id="admin-liste" class="wunsch-liste"></ol>
+      </div>
+      <p id="admin-status" class="meta" role="status" aria-live="polite"></p>
+    </section>
   </main>
 
   <section id="live" class="live" hidden aria-label="Live-Fahrt">
@@ -304,5 +383,8 @@
   <script type="module" src="/alarm.js"></script>
   <script type="module" src="/ampel.js"></script>
   <script type="module" src="/version.js"></script>
+
+  <script type="module" src="/wuensche.js"></script>
+  <script type="module" src="/betrieb.js"></script>
 </body>
 </html>
