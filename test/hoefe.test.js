@@ -1,0 +1,149 @@
+import { test, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseHof, hoefeNahe, zusammenfuehren, parseSchluessel, safeWebsite } from '../lib/hoefe.js';
+import { parseHoflaeden } from '../lib/hoflaeden.js';
+import { sortimentAusCsv, vorlageCsv, preisAus, leseCsv } from '../public/hof-tabelle.js';
+import { onRequestPost as eintragen } from '../functions/api/hoefe/index.js';
+import { onRequestGet as eigenGet, onRequestPost as eigenPost } from '../functions/api/hoefe/eintrag.js';
+import { onRequestGet as adminGet, onRequestPost as adminPost } from '../functions/api/hoefe/admin.js';
+import { onRequestGet as umkreis } from '../functions/api/hof-umkreis.js';
+import { clearMemoryCache } from '../lib/cache.js';
+
+const realFetch = globalThis.fetch;
+afterEach(() => { globalThis.fetch = realFetch; clearMemoryCache(); });
+
+function fakeKv() {
+  const data = new Map();
+  return {
+    data,
+    async get(k, type) { const e = data.get(k); if (!e) return null; return type === 'json' ? JSON.parse(e.value) : e.value; },
+    async put(k, value, opts = {}) {
+      if (opts.metadata && new TextEncoder().encode(JSON.stringify(opts.metadata)).length > 1024) throw new Error('Metadaten zu groß');
+      data.set(k, { value, metadata: opts.metadata });
+    },
+    async delete(k) { data.delete(k); },
+    async list({ prefix }) {
+      return { keys: [...data].filter(([k]) => k.startsWith(prefix)).map(([name, e]) => ({ name, metadata: e.metadata })), list_complete: true };
+    },
+  };
+}
+
+const HOF = {
+  name: 'Hofladen Sonnenhof', art: 'hofladen', strasse: 'Feldweg 3', plz: '44879', ort: 'Bochum',
+  lat: 51.43, lng: 7.15, produkte: ['eier', 'quatsch'], oeffnungszeiten: 'Di–Sa 9–18 Uhr',
+  website: 'sonnenhof.de', email: 'Hof@Example.de', zustimmung: true,
+  sortiment: [{ produkt: 'Kartoffeln 5 kg', kategorie: 'Kartoffeln', preis: '4,50 €', einheit: '5 kg' }],
+};
+const req = (path, body, headers = {}) => new Request(`https://x${path}`, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
+const ADMIN = { 'x-admin-key': 'geheim' };
+const index = (env) => JSON.parse(env.ALARME.data.get('hoefe:index')?.value || '[]');
+
+test('parseHof: prüft Pflichtfelder, Links, Lage und übernimmt Tabellen-Kategorien', () => {
+  assert.ok(parseHof({ ...HOF, name: 'x' }).error);
+  assert.ok(parseHof({ ...HOF, zustimmung: false }).error);
+  assert.ok(parseHof({ ...HOF, email: 'keine' }).error);
+  assert.ok(parseHof({ ...HOF, lat: 40 }).error, 'außerhalb');
+  assert.ok(parseHof({ ...HOF, beschreibung: 'Mehr auf www.spam.de' }).error);
+  assert.ok(parseHof({ ...HOF, fax: 'bot' }).error);
+  assert.ok(parseHof({ ...HOF, produkte: [], sortiment: [], mehr: '' }).error, 'ohne Produkte');
+  assert.ok(parseHof({ ...HOF, sortiment: [{ produkt: 'Eier', preis: 'billig' }] }).error, 'Preis keine Zahl');
+  const { value } = parseHof(HOF);
+  assert.equal(value.email, 'hof@example.de');
+  assert.deepEqual(value.daten.produkte, ['eier', 'kartoffeln']);
+  assert.equal(value.daten.sortiment[0].preis, 4.5);
+  assert.equal(value.daten.website, 'https://sonnenhof.de/');
+  assert.equal(value.daten.email, undefined, 'E-Mail nicht in den öffentlichen Daten');
+  assert.equal(safeWebsite('javascript:alert(1)'), null);
+});
+
+test('Produkt-Tabelle: Excel-CSV mit Semikolon, Anführungszeichen und Kommapreisen', () => {
+  const csv = '\uFEFFProdukt;Kategorie;Preis in Euro;Einheit;Hinweis\r\n"Eier ""Freiland""";Eier;3,90;10 Stück;\r\nHonig;honig;1.234,50;;\r\nApfelsaft;Saft & Wein;2 €;1 l;Pfand 0,15\r\nKäse;Käse;teuer;;\r\n;;;;\r\n';
+  const { sortiment, fehler } = sortimentAusCsv(csv);
+  assert.equal(sortiment.length, 3);
+  assert.deepEqual(sortiment[0], { produkt: 'Eier "Freiland"', kategorie: 'eier', preis: 3.9, einheit: '10 Stück', hinweis: '' });
+  assert.equal(sortiment[1].preis, 1234.5);
+  assert.equal(sortiment[2].kategorie, 'getraenke');
+  assert.equal(fehler.length, 1);
+  assert.match(fehler[0], /Zeile 5 \(Käse\)/);
+  assert.equal(preisAus(''), null);
+  assert.equal(leseCsv('a,b\nc,d').length, 2, 'Komma als Trenner');
+  // Vorlage lässt sich wieder einlesen
+  const wieder = sortimentAusCsv(vorlageCsv(sortiment));
+  assert.deepEqual(wieder.sortiment, sortiment);
+  assert.equal(sortimentAusCsv(vorlageCsv()).sortiment.length, 4);
+});
+
+test('Eingetragene Höfe ersetzen den OSM-Hof an derselben Stelle und erscheinen an der Route', () => {
+  const eigen = { id: 'abc123', name: 'Sonnenhof', art: 'hofladen', lat: 51.43, lng: 7.15, produkte: ['eier'], sortiment: [], plz: '44879', ort: 'Bochum' };
+  assert.equal(hoefeNahe([eigen], [[7.2, 51.43]], 3).length, 0, '3,5 km weg');
+  assert.equal(hoefeNahe([eigen], [[7.16, 51.43]], 3).length, 1);
+  const osm = [
+    { type: 'node', id: 1, lat: 51.4305, lon: 7.1502, tags: { shop: 'farm', name: 'Sonnenhof' } },
+    { type: 'node', id: 2, lat: 51.44, lon: 7.16, tags: { shop: 'farm', name: 'Anderer Hof' } },
+  ];
+  const els = zusammenfuehren(osm, [eigen]);
+  assert.equal(els.length, 2);
+  const hoefe = parseHoflaeden(els, [[7.14, 51.43], [7.17, 51.43]], [0, 2]);
+  const s = hoefe.find((h) => h.eingetragen);
+  assert.equal(s.id, 'hof-abc123');
+  assert.deepEqual(s.produkte, [{ id: 'eier', sicher: true }]);
+  assert.equal(s.ort, '44879 Bochum');
+  assert.ok(s.detourKm >= 0);
+});
+
+test('Ablauf: eintragen, nicht öffentlich, freischalten, ändern als Entwurf, übernehmen, löschen', async () => {
+  const env = { ALARME: fakeKv(), WUENSCHE_ADMIN_KEY: 'geheim' };
+  let res = await eintragen({ request: req('/api/hoefe', HOF), env });
+  assert.equal(res.status, 201);
+  const { schluessel, id } = await res.json();
+  assert.ok(parseSchluessel(schluessel));
+  assert.ok(![...env.ALARME.data.values()].some((e) => e.value.includes(schluessel.split('.')[1])), 'Geheimnis nur als Hash gespeichert');
+  assert.deepEqual(index(env), [], 'vor Freischaltung nicht öffentlich');
+
+  // falscher Schlüssel
+  res = await eigenGet({ request: req('/api/hoefe/eintrag', null, { 'x-hof-schluessel': `${id}.${'0'.repeat(32)}` }), env });
+  assert.equal(res.status, 404);
+  const meins = { 'x-hof-schluessel': schluessel };
+  res = await eigenGet({ request: req('/api/hoefe/eintrag', null, meins), env });
+  assert.equal((await res.json()).hof.status, 'pruefung');
+
+  // Admin
+  assert.equal((await adminGet({ request: req('/api/hoefe/admin'), env })).status, 401);
+  res = await adminGet({ request: req('/api/hoefe/admin', null, ADMIN), env });
+  const liste = (await res.json()).hoefe;
+  assert.equal(liste[0].email, 'hof@example.de');
+  assert.equal(liste[0].schluessel, undefined);
+  res = await adminPost({ request: req('/api/hoefe/admin', { id, aktion: 'freischalten' }, ADMIN), env });
+  assert.equal((await res.json()).hof.status, 'aktiv');
+  let idx = index(env);
+  assert.equal(idx.length, 1);
+  assert.equal(idx[0].email, undefined, 'keine E-Mail im öffentlichen Index');
+
+  // Änderung durch den Hof wartet als Entwurf
+  res = await eigenPost({ request: req('/api/hoefe/eintrag', { ...HOF, name: 'Sonnenhof NEU' }, meins), env });
+  assert.equal((await res.json()).hof.entwurf.name, 'Sonnenhof NEU');
+  idx = index(env);
+  assert.equal(idx[0].name, 'Hofladen Sonnenhof', 'alte Fassung bleibt sichtbar');
+  await adminPost({ request: req('/api/hoefe/admin', { id, aktion: 'aenderung-uebernehmen' }, ADMIN), env });
+  idx = index(env);
+  assert.equal(idx[0].name, 'Sonnenhof NEU');
+
+  // in der Einkaufstour (Umkreis) sichtbar
+  globalThis.fetch = async () => Response.json({ elements: [] });
+  res = await umkreis({ request: req('/api/hof-umkreis?lat=51.43&lon=7.15&km=10'), env });
+  const body = await res.json();
+  assert.equal(body.hoflaeden[0].name, 'Sonnenhof NEU');
+  assert.equal(body.hoflaeden[0].sortiment[0].produkt, 'Kartoffeln 5 kg');
+
+  // Hof löscht sich selbst
+  res = await eigenPost({ request: req('/api/hoefe/eintrag', { loeschen: true }, meins), env });
+  assert.equal((await res.json()).geloescht, true);
+  assert.deepEqual(index(env), []);
+  assert.equal(env.ALARME.data.has(`hof:${id}`), false);
+});
+
+test('Tageslimit für neue Einträge', async () => {
+  const env = { ALARME: fakeKv() };
+  for (let i = 0; i < 3; i++) assert.equal((await eintragen({ request: req('/api/hoefe', HOF), env })).status, 201);
+  assert.equal((await eintragen({ request: req('/api/hoefe', HOF), env })).status, 429);
+});

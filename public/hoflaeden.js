@@ -10,6 +10,7 @@ const SHOW_FIRST = 8;
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const km = (n) => n.toLocaleString('de-DE');
+const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 
 let state = null; // { hoefe, getMap }
 let layer = null;
@@ -62,9 +63,10 @@ function render() {
       <ul class="hof-list">${sichtbar.map((h) => `<li>${hofCard(h, liste)}</li>`).join('')}</ul>
       ${sortiert.length > sichtbar.length ? `<button type="button" class="ghost compact" data-hof-alle>Alle ${sortiert.length} anzeigen</button>` : ''}`
     : '<p>An dieser Strecke ist in OpenStreetMap kein Hofladen eingetragen (bis 3 km Umkreis).</p>'}
-    <p class="meta">Hofläden aus OpenStreetMap. Produkte mit „?“ sind nur aus dem Namen vermutet, bei Höfen ohne Angabe lohnt ein Blick
+    <p class="meta">Hofläden aus OpenStreetMap und von Höfen, die sich selbst eingetragen haben. Produkte mit „?“ sind nur aus dem Namen vermutet, bei Höfen ohne Angabe lohnt ein Blick
       auf die Webseite. Viele Höfe haben saisonal oder nur an bestimmten Tagen offen, Automaten meist rund um die Uhr.
-      Fehlt dein Lieblingshof? Jeder kann ihn auf <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">openstreetmap.org</a> eintragen.</p>`;
+      Fehlt dein Lieblingshof? Jeder kann ihn auf <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">openstreetmap.org</a> eintragen.</p>
+    <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hofladen oder Hofautomaten? Trag ihn kostenlos ein →</a></p>`;
 
   bindListe(el);
   el.querySelector('[data-hof-alle]')?.addEventListener('click', () => {
@@ -101,17 +103,34 @@ function hofCard(h, liste) {
       <div class="hof-head"><strong>${esc(h.name)}</strong>
         <span class="badge">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}</span>
         ${h.bio ? '<span class="badge good">Bio</span>' : ''}
+        ${h.eingetragen ? '<span class="badge gold" title="Der Hof pflegt diesen Eintrag selbst">vom Hof eingetragen</span>' : ''}
         ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
       ${where ? `<div class="meta">${where}</div>` : ''}
       <div class="chips">${chips}</div>
       <div class="chips"><span class="chip">km ${h.routeKm}</span><span class="chip">Umweg ca. ${h.detourMin} Min · ${km(h.detourKm)} km</span></div>
-      ${h.oeffnungszeiten ? `<p class="meta">Geöffnet: ${esc(oeffnungDeutsch(h.oeffnungszeiten))}</p>` : ''}
+      ${h.beschreibung ? `<p class="hof-text">${esc(h.beschreibung)}</p>` : ''}
+      ${h.mehr ? `<p class="meta">Außerdem: ${esc(h.mehr)}</p>` : ''}
+      ${h.oeffnungszeiten ? `<p class="meta">Geöffnet: ${esc(h.oeffnungFrei ? h.oeffnungszeiten : oeffnungDeutsch(h.oeffnungszeiten))}</p>` : ''}
+      ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}
       <div class="hof-links">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
         ${h.website ? `<a href="${esc(h.website)}" target="_blank" rel="noopener">Webseite</a>` : ''}
         ${h.telefon ? `<a href="tel:${esc(h.telefon.replace(/[^\d+]/g, ''))}">Anrufen</a>` : ''}
       </div>
     </div>`;
+}
+
+// Preisliste, die der Hof selbst hochgeladen hat.
+export function sortimentHtml(sortiment) {
+  const mitPreis = sortiment.filter((r) => typeof r.preis === 'number').length;
+  return `<details class="hof-sortiment">
+      <summary>Sortiment${mitPreis ? ' und Preise' : ''} (${sortiment.length})</summary>
+      <table>
+        <tbody>${sortiment.map((r) => `<tr><td>${esc(r.produkt)}${r.hinweis ? `<br><span class="meta small">${esc(r.hinweis)}</span>` : ''}</td>
+          <td class="num">${typeof r.preis === 'number' ? eur(r.preis) : ''}${r.einheit ? `<span class="meta small"> / ${esc(r.einheit)}</span>` : ''}</td></tr>`).join('')}</tbody>
+      </table>
+      <p class="meta small">Angaben und Preise vom Hof selbst, ohne Gewähr.</p>
+    </details>`;
 }
 
 function clearMarkers() {
