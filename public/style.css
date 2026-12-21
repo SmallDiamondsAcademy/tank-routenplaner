@@ -347,6 +347,30 @@ h3.good::before, h3.bad::before { content: ""; width: .45rem; height: .45rem; bo
 .badge.good { color: var(--accent-strong); background: var(--accent-soft); border-color: var(--accent-line); }
 #einkauf-teaser { position: relative; background: linear-gradient(140deg, color-mix(in srgb, #e07b2a 8%, var(--card)), var(--card)); }
 #einkauf-teaser::before { content: ""; position: absolute; left: 0; top: 1.3rem; bottom: 1.3rem; width: 2px; border-radius: 2px; background: linear-gradient(#e07b2a, transparent); }
+/* Bester Einkaufsort an der Route */
+.einkauf-route { position: relative; }
+.einkauf-route::before { content: ""; position: absolute; left: 0; top: 1.3rem; bottom: 1.3rem; width: 2px; border-radius: 2px; background: linear-gradient(var(--amber), transparent); }
+.einkauf-route h3 { font-size: .95rem; margin: 1.1rem 0 .3rem; }
+.shop .shop-head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.shop .shop-head strong { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; margin-right: .2rem; }
+.shop .shop-head .badge { margin-left: 0; }
+.shop .chips { margin-top: .5rem; }
+.shop .nav {
+  display: inline-flex; align-items: center; margin-top: .55rem; padding: .5rem .9rem; border-radius: 999px;
+  color: var(--accent-strong); border: 1px solid var(--line); font-weight: 650; text-decoration: none; font-size: .88rem;
+}
+.shop-best { padding: 1rem; border-radius: 16px; background: var(--card-2); border: 1px solid color-mix(in srgb, var(--gold-2) 45%, var(--line)); }
+.shop-best .nav { background: var(--ink); color: var(--gold); border-color: transparent; }
+.route-laeden .shop .nav { margin-top: .45rem; }
+.badge.gold { color: var(--amber-text); background: var(--amber-soft); border-color: color-mix(in srgb, var(--gold-2) 40%, transparent); }
+.einkauf-budget { margin: 1rem 0 .3rem; }
+.einkauf-budget label { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-weight: 600; }
+.einkauf-budget input { width: 6.5rem; }
+.plan-shop { padding: .7rem .9rem; border-radius: var(--radius-sm); background: var(--amber-soft); border: var(--hair); }
+.pin.shop-pin { transform: translate(-50%, 8px); background: var(--card); color: var(--text); border-color: var(--gold-2); font-family: var(--sans); }
+.pin.shop-pin::after { bottom: auto; top: -6px; border: 5px solid transparent; border-bottom-color: var(--gold-2); border-top: 0; }
+.pin.shop-pin.best { background: var(--gold); color: var(--on-gold); border-color: var(--on-gold); font-size: .85rem; padding: .35rem .55rem; }
+.pin.shop-pin.best::after { border-bottom-color: var(--on-gold); }
 
 /* ---------- Preis-Alarm ---------- */
 #alarm-form { display: grid; gap: .25rem; }

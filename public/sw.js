@@ -4,7 +4,7 @@
 // App-Version: wird unten auf der Seite angezeigt. Bei jeder Änderung in public/ um 1 hochzählen.
 const VERSION = 14;
 const CACHE = `tankplaner-v${VERSION}`;
-const SHELL = ['/', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/standort.js', '/version.js', '/verkehr.js', '/verkehr-core.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
+const SHELL = ['/', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/standort.js', '/version.js', '/verkehr.js', '/verkehr-core.js', '/einkauf-route.js', '/einkauf-core.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
   '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css'];
 
 self.addEventListener('install', (e) => {
