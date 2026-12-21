@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { telefonAus, emailAus, telHref, kontaktHtml } from '../public/hof-kontakt.js';
+import { parseHoflaeden } from '../lib/hoflaeden.js';
+import { parseHof, alsElement } from '../lib/hoefe.js';
+import { hofSeiteHtml } from '../lib/hof-seite.js';
+import { oeffnungDeutsch, zeitenText, statusZeile, offenJetzt } from '../public/hof-core.js';
+
+const parse = (...els) => parseHoflaeden(els, [[7, 51.5]], [0]);
+const el = (id, tags) => ({ type: 'node', id, lat: 51.5, lon: 7, tags });
+
+test('Telefon und E-Mail: erste brauchbare Angabe, Unsinn fällt weg', () => {
+  assert.equal(telefonAus('n/a; +49 234 123456; +49 171 999999'), '+49 234 123456');
+  assert.equal(telefonAus('auf Anfrage'), null);
+  assert.equal(telefonAus(undefined), null);
+  assert.equal(emailAus('mailto:Info@Hof.de; b@hof.de'), 'info@hof.de');
+  assert.equal(emailAus('a@b.de?bcc=x@y.de'), null);
+  assert.equal(telHref('+49 (0)234 / 12-34'), 'tel:+492341234');
+  assert.equal(telHref('0234 1234'), 'tel:02341234');
+});
+
+test('OSM-Hof: Kontakt aus beiden Tag-Varianten', () => {
+  const [a, b] = parse(
+    el(1, { shop: 'farm', phone: '+49 234 111111;+49 234 222222', email: 'a@hof.de', opening_hours: 'Mo-Fr 09:00-18:00' }),
+    el(2, { shop: 'farm', 'contact:mobile': '0171 1234567', 'contact:email': 'b@hof.de' }),
+  );
+  assert.deepEqual([a.telefon, a.email, a.rundAngenommen], ['+49 234 111111', 'a@hof.de', false]);
+  assert.deepEqual([b.telefon, b.email], ['0171 1234567', 'b@hof.de']);
+  assert.equal(zeitenText(b), '', 'Hofladen ohne Zeiten bekommt keine Annahme');
+});
+
+test('Automat: 24/7 nur angenommen, wenn nichts eingetragen ist', () => {
+  const [ohne, rund, zeiten] = parse(
+    el(1, { amenity: 'vending_machine', vending: 'milk' }),
+    el(2, { amenity: 'vending_machine', vending: 'milk', opening_hours: '24/7' }),
+    el(3, { amenity: 'vending_machine', vending: 'milk', opening_hours: 'Mo-Su 06:00-22:00' }),
+  );
+  assert.match(zeitenText(ohne), /^24\/7 .*nicht bestätigt/);
+  assert.equal(offenJetzt(ohne.oeffnungszeiten), null, 'Annahme zählt nicht als „jetzt offen“');
+  assert.equal(zeitenText(rund), '24/7, rund um die Uhr');
+  assert.match(statusZeile(rund), /Jetzt offen/);
+  assert.equal(zeitenText(zeiten), 'Mo–So 06:00–22:00');
+});
+
+test('Eingetragener Hof: öffentliche E-Mail freiwillig, Rückfragen-Adresse bleibt geheim', () => {
+  const form = { name: 'Hof Test', art: 'automat', ort: 'Bochum', lat: 51.5, lng: 7, produkte: ['eier'], telefon: '0234 12345', email: 'geheim@example.de', zustimmung: true };
+  assert.ok(parseHof({ ...form, kontaktmail: 'quatsch' }).error);
+  assert.equal('kontaktmail' in parseHof(form).value.daten, false);
+  const { daten } = parseHof({ ...form, kontaktmail: 'Info@hof.de' }).value;
+  const [h] = parse(alsElement({ id: 'abc123', ...daten }));
+  assert.equal(h.email, 'info@hof.de');
+  assert.equal(h.rundAngenommen, true);
+  const html = hofSeiteHtml({ id: 'abc123', ...daten }, { origin: 'https://x' });
+  assert.match(html, /mailto:info@hof\.de/);
+  assert.match(html, /24\/7/);
+  assert.ok(!(html + JSON.stringify(h)).includes('geheim@'));
+});
+
+test('Kontaktzeile: Links zum Anrufen und Schreiben, Text maskiert', () => {
+  const [h] = parse(el(1, { shop: 'farm', name: 'Hof', phone: '0234 12345', email: 'a@hof.de', website: 'www.hof.de/laden' }));
+  const html = kontaktHtml(h);
+  for (const s of ['href="tel:023412345"', 'href="mailto:a@hof.de"', '> hof.de</a>']) assert.ok(html.includes(s), s);
+  assert.equal(kontaktHtml({}), '');
+  assert.ok(!kontaktHtml({ telefon: '1"><b>' }).includes('<b>'));
+});
+
+test('Öffnungszeiten aus OSM auf Deutsch: Monate, Bemerkungen, offen', () => {
+  assert.equal(oeffnungDeutsch('Mar-Oct: Mo-Su 07:00-18:00; PH off'), 'Mär–Okt: Mo–So 07:00–18:00 · Feiertag zu');
+  assert.equal(oeffnungDeutsch('"nach Vereinbarung"'), 'nach Vereinbarung');
+  assert.equal(oeffnungDeutsch('Jul-Apr open "Selbstbedienung"'), 'Jul–Apr offen Selbstbedienung');
+});

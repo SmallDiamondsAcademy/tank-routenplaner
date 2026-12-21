@@ -678,6 +678,9 @@ body.live-on .tabs { display: none; }
 .hof.hof-match { border-color: var(--accent-line); box-shadow: inset 3px 0 0 var(--accent); }
 .hof .chips { margin-top: .5rem; }
 .chip.vermutet { font-style: italic; opacity: .85; }
+.hof-kontakt { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-weight: 600; }
+.hof-kontakt a { display: inline-block; padding: .4rem 0; overflow-wrap: anywhere; }
+.leaflet-container .hof-kontakt a { color: #1d5a49; } /* Kartenfenster sind auch im Dunkelmodus weiß */
 .hof-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .6rem; font-weight: 600; }
 .pin.hof-pin { background: #6b7a2f; font-family: inherit; }
 .pin.hof-pin::after { border-top-color: #6b7a2f; }

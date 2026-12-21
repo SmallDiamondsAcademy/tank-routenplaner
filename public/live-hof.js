@@ -8,6 +8,7 @@ import { produkt } from './hof-produkte.js';
 import { treffer, offenJetzt, oeffnungDeutsch, zeitenText, statusZeile, hofVoraus, besondererVoraus, tippAngebot, specialVoraus } from './hof-core.js';
 import { hoefeDerRoute, loadList, specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { preisText, zeitraumText, aktuelleSpecials } from './hof-specials.js';
+import { kontaktHtml } from './hof-kontakt.js';
 import { locate } from './live-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -183,6 +184,7 @@ export function popupHtml(h, liste = loadList(), now = new Date()) {
       ${specialBoxHtml(h, now)}${festBoxHtml(h, now)}
       <div class="chips">${produkte}</div>
       ${zeiten ? `<p class="meta">Geöffnet: ${esc(zeiten)}</p>` : '<p class="meta">Öffnungszeiten nicht eingetragen</p>'}
+      ${kontaktHtml(h)}
       <p class="meta">Umweg ca. ${h.detourMin} Min · ${String(h.detourKm).replace('.', ',')} km</p>
       ${h.id === stopId
         ? '<p class="meta"><b>Ist als Zwischenstopp eingeplant.</b></p>'
