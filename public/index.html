@@ -11,6 +11,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Goldroute">
+  <!-- Vorschau, wenn der Link in WhatsApp & Co. geteilt wird -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Goldroute">
+  <meta property="og:title" content="Goldroute: Günstig tanken. Direkt vom Hof.">
+  <meta property="og:description" content="Günstige Tankstellen auf deiner Strecke und Hofläden direkt am Weg. Kostenlos, anonym, ohne Anmeldung.">
+  <meta property="og:image" content="https://tank-routenplaner.pages.dev/icons/icon-512.png">
+  <meta property="og:locale" content="de_DE">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -31,6 +38,10 @@
         </div>
       </div>
       <div class="top-actions">
+        <button type="button" class="ghost small help" data-empfehlen hidden aria-haspopup="dialog" aria-label="Goldroute teilen" title="Goldroute teilen">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg>
+          <span>Teilen</span>
+        </button>
         <button type="button" class="ghost small help" data-einfuehrung aria-haspopup="dialog" aria-label="So geht’s: Einführung öffnen" title="So geht’s">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/></svg>
           <span>So geht’s</span>
@@ -218,6 +229,10 @@
       <section id="ersparnis" class="card ersparnis" aria-labelledby="ersparnis-title">
         <h2 id="ersparnis-title"><span class="h-icon" aria-hidden="true">💶</span> Deine Ersparnis</h2>
         <div id="ersparnis-inhalt"></div>
+        <div class="empfehlen-zeile">
+          <p class="meta">Kennst du jemanden, der auch sparen möchte?</p>
+          <button type="button" class="ghost compact" data-empfehlen hidden aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg> Goldroute teilen</button>
+        </div>
       </section>
       <section id="sicherung" class="card sicherung" aria-labelledby="sicherung-title">
         <h2 id="sicherung-title"><span class="h-icon" aria-hidden="true">💾</span> Deine Daten sichern</h2>
@@ -505,6 +520,7 @@
       Spritpreise: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a> (MTS-K, CC BY 4.0) ·
       <a href="/?einfuehrung" class="footer-intro" data-einfuehrung>So geht’s</a> ·
       <a href="/anleitung.html">Anleitung</a> ·
+      <button type="button" class="empfehlen-link" data-empfehlen aria-haspopup="dialog">Goldroute teilen</button> ·
       <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>
     </p>
     <p class="app-version" id="app-version" aria-live="polite"></p>
@@ -527,6 +543,24 @@
     </details>
   </footer>
 
+  <dialog id="empfehlen" class="empfehlen" aria-labelledby="empfehlen-titel">
+    <div class="empfehlen-inhalt">
+      <form method="dialog"><button class="empfehlen-zu" aria-label="Schließen">×</button></form>
+      <h2 id="empfehlen-titel">Goldroute teilen</h2>
+      <p class="meta">Zeig den Code zum Scannen oder schick den Link weiter.</p>
+      <img id="empfehlen-qr" class="empfehlen-qr" src="/icons/qr-ersatz.svg" width="200" height="200" alt="QR-Code zur Goldroute" loading="lazy">
+      <p id="empfehlen-adresse" class="empfehlen-adresse"></p>
+      <button type="button" id="empfehlen-teilen" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg> Jetzt teilen</button>
+      <div class="empfehlen-knoepfe">
+        <a id="empfehlen-whatsapp" class="ghost button" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a id="empfehlen-mail" class="ghost button" href="mailto:">E-Mail</a>
+        <button type="button" id="empfehlen-kopieren" class="ghost">Link kopieren</button>
+      </div>
+      <p id="empfehlen-status" class="meta" role="status" aria-live="polite"></p>
+      <p class="meta">Der Link ist für alle gleich und verrät nichts über dich.</p>
+    </div>
+  </dialog>
+
   <script type="module" src="/datenschutz-zustimmung.js"></script>
   <script type="module" src="/spitzname.js"></script>
   <script src="/vendor/leaflet/leaflet.js"></script>
@@ -534,6 +568,7 @@
   <script type="module" src="/alarm.js"></script>
   <script type="module" src="/ampel.js"></script>
   <script type="module" src="/version.js"></script>
+  <script type="module" src="/empfehlen.js"></script>
   <script type="module" src="/sicherung.js"></script>
   <script type="module" src="/update.js"></script>
   <script type="module" src="/wuensche.js"></script>
