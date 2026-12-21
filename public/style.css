@@ -1130,6 +1130,26 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .sprache-beispiele { padding-left: 1.1rem; color: var(--muted); font-size: .92rem; display: grid; gap: .2rem; }
 @media (prefers-reduced-motion: reduce) { .sprache-knopf.hoert { animation: none; } }
 
+/* ---------- Routenwahl: günstigste, schnellste, empfohlene ---------- */
+.routen { display: grid; gap: .6rem; }
+@media (min-width: 640px) { .routen { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } }
+.route-opt {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; text-align: left; width: 100%;
+  font: inherit; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: .8rem .95rem; cursor: pointer; transition: border-color .25s var(--ease), box-shadow .25s var(--ease), transform .2s var(--ease);
+}
+.route-opt:hover { border-color: var(--accent-line); }
+.route-opt:active { transform: scale(.99); }
+.route-opt.is-on { background: var(--card); border-color: color-mix(in srgb, var(--amber) 70%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 14%, transparent), var(--shadow); }
+.rw-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.rw-tag { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .5rem; border-radius: 999px; background: var(--accent-soft); color: var(--muted); }
+.rw-tag.rw-optimal { background: var(--ink); color: var(--gold); }
+.rw-tag.rw-guenstig { background: var(--accent-soft); color: var(--accent-strong); }
+.rw-tag.rw-schnell { background: var(--amber-soft); color: var(--amber-text); }
+.rw-werte { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .8rem; }
+.rw-werte strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+.rw-werte span { color: var(--muted); font-weight: 600; }
+.route-opt.is-on .rw-werte span:last-child { color: var(--accent-strong); }
 /* ---------- Getankt (Live-Fahrt) und Deine Ersparnis ---------- */
 .live-tank { border-left-color: var(--gold); }
 .live-tank-row { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; }

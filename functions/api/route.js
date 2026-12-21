@@ -1,4 +1,4 @@
-import { route } from '../../lib/ors.js';
+import { route, routeVariants } from '../../lib/ors.js';
 import { json, error, requireEnv, handleError } from '../../lib/http.js';
 import { isCoord } from '../../lib/validate.js';
 import { cached } from '../../lib/cache.js';
@@ -20,12 +20,22 @@ export async function onRequestPost({ request, env }) {
   const via = Array.isArray(body.via) ? body.via.filter(isCoord).slice(0, 4).map(round) : [];
   // Stellen zum Umfahren, z. B. ein Stau für die Ausweichroute (höchstens 3).
   const avoid = Array.isArray(body.avoid) ? body.avoid.filter(isCoord).slice(0, 3).map(round) : [];
+  // Nummern der Zwischenziele, durch die nur hindurchgefahren wird (Stützpunkte einer gewählten Route).
+  const durch = Array.isArray(body.durch) ? body.durch.filter((i) => Number.isInteger(i) && i >= 0 && i < via.length) : [];
+  const preference = ['fastest', 'shortest', 'recommended'].includes(body.preference) ? body.preference : 'fastest';
   try {
     const apiKey = requireEnv(env, 'ORS_API_KEY');
-    const key = `ors-route:v2:${start}:${via.join(';')}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}`;
+    // Auswahl mehrerer Routen (günstigste, schnellste, optimale) für die Planung.
+    if (body.varianten === true && !via.length) {
+      const key = `ors-varianten:v1:${start}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}`;
+      const { value } = await cached(key, avoid.length ? 900 : 86400, () => routeVariants(start, end, apiKey, fetch, { avoid }));
+      // Oben die schnellste wie bisher, damit ältere Teile der App weiter funktionieren.
+      return json({ ...value[0], varianten: value });
+    }
+    const key = `ors-route:v3:${preference}:${durch.join(',')}:${start}:${via.join(';')}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}`;
     // Umfahrungen nur 15 Minuten speichern: Staus lösen sich auf.
     const ttl = avoid.length ? 900 : 86400;
-    const { value } = await cached(key, ttl, () => route(start, end, apiKey, fetch, { via, avoid }));
+    const { value } = await cached(key, ttl, () => route(start, end, apiKey, fetch, { via, avoid, durch, preference }));
     return json(value);
   } catch (err) {
     return handleError(err);

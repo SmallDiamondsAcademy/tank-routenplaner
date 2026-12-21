@@ -134,6 +134,9 @@ async function start(simulate) {
     arrived: false,
     // Verkehr: gemeldete Staus/Sperrungen, schon angesagte, abgelehnte, und die umfahrenen Stellen.
     avoid: trip.avoid || [],
+    // Gewählte Route (günstigste, schnellste, empfohlene): Neuberechnungen bleiben dabei.
+    preference: trip.wahl?.preference || 'fastest',
+    stuetz: trip.wahl?.stuetz ? { at: trip.wahl.stuetz, routeKm: locate(trip.wahl.stuetz, track).routeKm } : null,
     traffic: { messages: [], at: 0, busy: false, announced: new Set(), handled: new Set(), detours: 0, offer: null },
   };
   unlockAudio();
@@ -330,14 +333,14 @@ async function navigate(from, isReroute) {
     banner('Neue Route wird berechnet …', 'info', 4000);
   }
   const end = s.track.coords[s.track.coords.length - 1];
-  const { via, labels } = viaPoints();
+  const { via, labels, durch } = viaPoints();
   // Umfahrene Staus weiter meiden, außer ich stehe schon direkt davor oder dahinter.
   const avoid = s.avoid.filter((p) => haversineKm(p, from) > 1.5);
   try {
     const res = await fetch('/api/route', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ start: from, via, end, ...(avoid.length ? { avoid } : {}) }),
+      body: JSON.stringify({ start: from, via, end, ...routeWahl(durch), ...(avoid.length ? { avoid } : {}) }),
     });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Route konnte nicht berechnet werden.');
@@ -357,8 +360,19 @@ function viaPoints() {
   const stops = [];
   if (next) stops.push({ at: [next.lng, next.lat], km: next.routeKm, label: 'Tankstelle' });
   if (s.hofStop) stops.push({ at: [s.hofStop.lng, s.hofStop.lat], km: s.hofStop.routeKm ?? 0, label: s.hofStop.art === 'automat' ? 'Hofautomat' : 'Hofladen' });
+  // Stützpunkt der gewählten Alternativroute, solange er noch vor mir liegt.
+  if (s.stuetz && s.progressKm > s.stuetz.routeKm - 0.5) s.stuetz = null;
+  if (s.stuetz) stops.push({ at: s.stuetz.at, km: s.stuetz.routeKm, durch: true });
   stops.sort((a, b) => a.km - b.km);
-  return { via: stops.map((x) => x.at), labels: stops.map((x) => x.label) };
+  return {
+    via: stops.map((x) => x.at),
+    labels: stops.filter((x) => !x.durch).map((x) => x.label),
+    durch: stops.map((x, i) => (x.durch ? i : -1)).filter((i) => i >= 0),
+  };
+}
+
+function routeWahl(durch) {
+  return { ...(s.preference !== 'fastest' ? { preference: s.preference } : {}), ...(durch.length ? { durch } : {}) };
 }
 
 // Hof aus der Navi-Karte oder dem Hinweis als Zwischenstopp einbauen, danach weiter zum Ziel.
@@ -406,6 +420,7 @@ function useRoute(route, from, viaLegs) {
   s.targets = s.targets.map(place);
   s.allStations = s.allStations.map(place);
   if (s.hofStop) s.hofStop.routeKm = locate([s.hofStop.lng, s.hofStop.lat], s.track).routeKm;
+  if (s.stuetz) s.stuetz.routeKm = locate(s.stuetz.at, s.track).routeKm;
   if (s.simulate) s.simKm = s.progressKm;
   hofRoute(s.track);
   if (route.durationMin > 0) s.avgKmh = (route.distanceKm / route.durationMin) * 60;
@@ -711,7 +726,7 @@ async function offerDetour() {
   if (!ahead.length) return;
   const from = s.point;
   const end = s.track.coords[s.track.coords.length - 1];
-  const { via, labels } = viaPoints();
+  const { via, labels, durch } = viaPoints();
   const points = avoidPoints(ahead, [from, end, ...via]);
   if (!points.length) return;
   const relevant = ahead.filter((m) => points.includes(m.at));
@@ -724,7 +739,7 @@ async function offerDetour() {
     const res = await fetch('/api/route', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ start: from, via, end, avoid }),
+      body: JSON.stringify({ start: from, via, end, avoid, ...routeWahl(durch) }),
     });
     const alt = await res.json();
     if (!res.ok) throw new Error(alt.error);

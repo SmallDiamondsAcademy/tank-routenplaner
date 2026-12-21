@@ -11,6 +11,7 @@ import { showTraffic } from './verkehr.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { setupLoeschen } from './loeschen.js';
 import { setupSprache } from './sprache.js';
+import { bewerteRouten, waehle, unterschied, stuetzpunkt, ART_TEXT, RICHTPREIS } from './routenwahl-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
@@ -37,6 +38,9 @@ let fromSharedLink = false;
 let planning = false;
 // Ausweichroute: Stellen (Stau, Sperrung), die umfahren werden. Gilt nur für dieselbe Fahrt.
 let detour = { trip: '', avoid: [] };
+// Routenwahl: alle Routen der letzten Planung und die gerade gewählte.
+let wahl = null; // { start, end, varianten, bewertet, index, avoid, tripKey, auto, fill, data, rangeKm }
+const WAHL_KEY = 'tankplaner-routenwahl';
 
 setupLoeschen();
 setupSprache();
@@ -99,41 +103,15 @@ form.addEventListener('submit', async (e) => {
       findPlace(data.end),
     ]);
 
-    setStatus('Berechne Route …');
+    setStatus('Berechne Routen …');
     const tripKey = `${start.label}|${end.label}`;
     const avoid = detour.trip === tripKey ? detour.avoid : [];
-    const route = await api('/api/route', { start: start.coord, end: end.coord, ...(avoid.length ? { avoid } : {}) });
-
-    setStatus('Lade aktuelle Spritpreise entlang der Strecke …');
-    const prices = await api('/api/stations', {
-      coords: route.coords,
-      distanceKm: route.distanceKm,
-      rangeKm,
-      fuel: auto.fuel,
-      liters: fill.liters,
-      consumption: auto.consumption,
-    });
-    // Reicht die Reichweite nach dem Tanken bis zum Ziel, plant die App keinen Tankstopp mehr ein.
-    if (refuel) Object.assign(prices, { refuel, getankt: prices.reachesDestination === true });
-
-    render({ start, end, route, prices, fuel: auto.fuel, auto, fill });
-    lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm, inputs: { start: data.start, end: data.end } };
-    renderShare();
-    $('#shared-hint').hidden = true;
-    showHoflaeden({ route, getMap: () => map });
-    // Live-Fahrt fragt unterwegs mit denselben Werten nach (Füllmenge und Verbrauch aus „Mein Auto“).
-    setTrip({ start, end, route, prices, fuel: auto.fuel, avoid, settings: { ...data, liters: fill.liters, consumption: auto.consumption } });
-    showTraffic({
-      start, end, route, map, avoid,
-      onUse: (points) => {
-        detour = { trip: tripKey, avoid: points };
-        lastStart = start;
-        form.requestSubmit();
-      },
-    });
-    // Erst der Hinweis auf den Grenzort, dann (falls die Route durch NL führt) der beste Einkaufsort an der Strecke.
-    renderEinkaufTeaser(start, end).catch(() => {});
-    setStatus('');
+    const antwort = await api('/api/route', { start: start.coord, end: end.coord, varianten: true, ...(avoid.length ? { avoid } : {}) });
+    const varianten = antwort.varianten?.length ? antwort.varianten : [antwort];
+    const bewertet = bewerteRouten(varianten, { consumption: auto.consumption });
+    const index = waehle(bewertet, ladeVorliebe())?.index ?? 0;
+    wahl = { start, end, varianten, bewertet, index, avoid, tripKey, auto, fill, data, rangeKm, refuel };
+    await planeRoute(index);
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     setStatus(err.message, true);
@@ -162,6 +140,111 @@ function refuelFromForm(record) {
   }));
   window.dispatchEvent(new CustomEvent('tankplaner:getankt', { detail: entry }));
   return { ...det, entry };
+}
+
+// Preise, Tankplan, Hofläden und Live-Fahrt für eine der Routen berechnen.
+async function planeRoute(index) {
+  const { start, end, varianten, avoid, tripKey, auto, fill, data, rangeKm, refuel } = wahl;
+  wahl.index = index;
+  const route = varianten[index];
+  setStatus('Lade aktuelle Spritpreise entlang der Strecke …');
+  const prices = await api('/api/stations', {
+    coords: route.coords,
+    distanceKm: route.distanceKm,
+    rangeKm,
+    fuel: auto.fuel,
+    liters: fill.liters,
+    consumption: auto.consumption,
+  });
+  if (wahl.varianten !== varianten) return; // inzwischen neu geplant
+  // Reicht die Reichweite nach dem Tanken bis zum Ziel, plant die App keinen Tankstopp mehr ein.
+  if (refuel) Object.assign(prices, { refuel, getankt: prices.reachesDestination === true });
+
+  render({ start, end, route, prices, fuel: auto.fuel, auto, fill });
+  renderRoutenwahl(prices);
+  lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm, inputs: { start: data.start, end: data.end } };
+  renderShare();
+  $('#shared-hint').hidden = true;
+  showHoflaeden({ route, getMap: () => map });
+  // Live-Fahrt fragt unterwegs mit denselben Werten nach (Füllmenge und Verbrauch aus „Mein Auto“).
+  // Bei einer Alternativroute führt die Neuberechnung durch einen Stützpunkt, damit die gewählte Strecke bleibt.
+  const stuetz = route.alt > 0 ? stuetzpunkt(route.coords, varianten[0].coords) : null;
+  setTrip({
+    start, end, route, prices, fuel: auto.fuel, avoid,
+    wahl: { preference: route.preference || 'fastest', stuetz },
+    settings: { ...data, liters: fill.liters, consumption: auto.consumption },
+  });
+  showTraffic({
+    start, end, route, map, avoid,
+    onUse: (points) => {
+      detour = { trip: tripKey, avoid: points };
+      lastStart = start;
+      form.requestSubmit();
+    },
+  });
+  // Erst der Hinweis auf den Grenzort, dann (falls die Route durch NL führt) der beste Einkaufsort an der Strecke.
+  renderEinkaufTeaser(start, end).catch(() => {});
+  setStatus('');
+}
+
+// Literpreis, mit dem die Spritkosten der Routen verglichen werden: der Preis des Tankplans, sonst der beste
+// oder mittlere Preis der Strecke, sonst der Durchschnitt.
+function vergleichsPreis(p) {
+  return p.plan?.stops?.[0]?.station?.price ?? p.stations?.[0]?.price ?? p.referencePrice ?? p.deAverage?.price
+    ?? p.nlStations?.[0]?.price ?? p.nl?.price ?? RICHTPREIS;
+}
+
+function renderRoutenwahl(prices) {
+  const el = $('#routenwahl');
+  const { varianten, auto } = wahl;
+  if (varianten.length < 2) {
+    el.hidden = true;
+    return;
+  }
+  const price = vergleichsPreis(prices);
+  // Mit dem echten Preis neu rechnen; welche Route günstigste/schnellste/empfohlene ist, bleibt wie bei der Auswahl.
+  const echt = bewerteRouten(varianten, { consumption: auto.consumption, price });
+  const arten = new Map(wahl.bewertet.map((r) => [r.index, r.arten]));
+  const liste = wahl.bewertet.map((b) => ({ ...echt.find((r) => r.index === b.index), arten: arten.get(b.index) }));
+  const basis = liste.find((r) => r.index === wahl.index);
+  el.innerHTML = `
+    <h2><span class="h-icon" aria-hidden="true">🛣️</span> Deine Route wählen</h2>
+    <div class="routen" role="radiogroup" aria-label="Route wählen">
+      ${liste.map((r) => {
+        const an = r.index === wahl.index;
+        const tags = r.arten.map((a) => `<span class="rw-tag rw-${a}">${a === 'optimal' ? '★ ' : ''}${ART_TEXT[a]}</span>`).join('')
+          || '<span class="rw-tag">Weitere Route</span>';
+        return `<button type="button" class="route-opt${an ? ' is-on' : ''}" role="radio" aria-checked="${an}" data-route="${r.index}">
+          <span class="rw-tags">${tags}</span>
+          <span class="rw-werte"><strong>${formatDuration(r.durationMin)}</strong><span>${r.distanceKm.toLocaleString('de-DE')} km</span><span>${eur(r.kosten)} Sprit</span></span>
+          <span class="meta">${r.ueber.length ? `über ${esc(r.ueber.join(', '))}` : ''}${!an ? `${r.ueber.length ? ' · ' : ''}${esc(unterschied(r, basis, eur))}` : ''}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <p class="meta">Spritkosten: ${basis.liter.toLocaleString('de-DE')} l für diese Strecke bei ${literPrice(price)}. Empfohlen ist der beste Kompromiss:
+      jede Minute Fahrzeit zählt mit 20 ct. Tankplan, Hofläden und Live-Fahrt richten sich nach der gewählten Route.</p>`;
+  el.hidden = false;
+  el.querySelectorAll('[data-route]').forEach((b) => b.addEventListener('click', () => routeWaehlen(Number(b.dataset.route))));
+}
+
+async function routeWaehlen(index) {
+  if (!wahl || index === wahl.index) return;
+  const r = wahl.bewertet.find((x) => x.index === index);
+  // Die Art merken (z. B. immer die günstigste), damit die nächste Planung gleich so startet.
+  if (r?.arten.length) speichereVorliebe(r.arten.includes('optimal') ? 'optimal' : r.arten[0]);
+  try {
+    await planeRoute(index);
+  } catch (err) {
+    setStatus(err.message, true);
+  }
+}
+
+function ladeVorliebe() {
+  try { return localStorage.getItem(WAHL_KEY) || 'optimal'; } catch { return 'optimal'; }
+}
+
+function speichereVorliebe(v) {
+  try { localStorage.setItem(WAHL_KEY, v); } catch { /* privater Modus */ }
 }
 
 // Erst jetzt, da der Absende-Handler hängt, eine geteilte Fahrt aus dem Link öffnen,
@@ -384,6 +467,11 @@ function renderMap(route, stations) {
   const ends = [latlngs[0], latlngs[latlngs.length - 1]].map((p, i) =>
     L.circleMarker(p, { radius: 7, color: '#fff', weight: 3, fillColor: i ? '#c9a45c' : '#112620', fillOpacity: 1 }));
   const cheapest = Math.min(...stations.filter((s) => s.reachable !== false).map((s) => s.price));
+  // Die anderen Routen der Auswahl dünn und grau, antippen wählt sie aus.
+  const andere = (wahl?.varianten || []).map((v, i) => [v, i]).filter(([v]) => v !== route).map(([v, i]) =>
+    L.polyline(v.coords.map(([lon, lat]) => [lat, lon]), { color: '#8b8678', weight: 5, opacity: 0.55, dashArray: '2 8' })
+      .bindTooltip(`${formatDuration(v.durationMin)} · ${v.distanceKm.toLocaleString('de-DE')} km · antippen zum Wählen`)
+      .on('click', () => routeWaehlen(i)));
   const markers = stations.map((s) =>
     L.marker([s.lat, s.lng], {
       title: s.name,
@@ -399,7 +487,7 @@ function renderMap(route, stations) {
        <br>${esc(s.place)}${s.reachable === false ? '<br>nur mit Vortanken erreichbar' : ''}`,
     ),
   );
-  layer = L.featureGroup([casing, line, ...ends, ...markers]).addTo(map);
+  layer = L.featureGroup([...andere, casing, line, ...ends, ...markers]).addTo(map);
   map.fitBounds(layer.getBounds(), { padding: [20, 20] });
 }
 
