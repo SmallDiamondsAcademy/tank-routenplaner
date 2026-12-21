@@ -1,3 +1,4 @@
+import './karte-popup.js';
 // Live-Fahrt: Die Karte folgt dem GPS-Standort entlang der geplanten Route, zeigt die nächste
 // Tankstelle aus dem Tankplan und schlägt rechtzeitig Alarm (Ton, Vibration, Ansage, Mitteilung).
 // Am zuverlässigsten, solange die App offen und der Bildschirm an ist (Wake Lock hält ihn wach).
@@ -6,7 +7,7 @@
 // Auf dem iPhone hält iOS Web-Apps im Hintergrund ganz an; dort geht das nicht.
 import {
   buildTrack, locate, targetsFrom, nextTarget, key, dueStage, rangeNow, rangeStatus,
-  etaMin, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
+  etaMin, liveZoom, ankunftUhr, zielKarteZeigen, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
   turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenTurn,
   VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks, rangeForConsumption,
   schaetzeFortschritt, spokenTurnGeschaetzt, hintergrundText,
@@ -211,6 +212,7 @@ export function setupLive() {
   $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); } });
   $('#live-ton').addEventListener('click', cycleVoice);
   $('#live-tempo').addEventListener('click', toggleTempo);
+  $('#live-fahrt').addEventListener('click', toggleDetails);
   $('#live-preise').addEventListener('click', () => (s?.noTank ? wantTank() : refreshPrices(true)));
   $('#live-nachtanken [data-nt="ja"]').addEventListener('click', () => { const o = s?.topup.offer; hideTopUp(false); if (o) wantTank(o); });
   $('#live-nachtanken [data-nt="nein"]').addEventListener('click', () => hideTopUp(true));
@@ -427,6 +429,7 @@ function stop() {
   clearTimeout(s.traffic.offerTimer);
   $('#live-stau').hidden = true;
   $('#live-tempo').hidden = true;
+  $('#live-fahrt').hidden = true;
   hofEnde();
   regionEnde();
   pauseEnde();
@@ -534,9 +537,13 @@ function onFix(pos) {
   }
   if (typeof heading === 'number' && !Number.isNaN(heading) && speed > 1) s.heading = heading;
   else if (s.lastFix && haversineKm(s.lastFix, p) > 0.02) s.heading = bearing(s.lastFix, p);
+  // Manche Geräte liefern kein Tempo: dann aus Weg und Zeit seit dem letzten Standort schätzen.
+  const dtS = s.lastFixAt ? (Date.now() - s.lastFixAt) / 1000 : 0;
+  const geschaetzt = s.lastFix && dtS >= 0.5 && dtS < 30 ? (haversineKm(s.lastFix, p) / dtS) * 3600 : null;
   s.lastFix = p;
   s.lastFixAt = Date.now();
-  s.speedKmh = typeof speed === 'number' && speed >= 0 ? speed * 3.6 : s.speedKmh;
+  s.speedKmh = typeof speed === 'number' && speed >= 0 ? speed * 3.6
+    : geschaetzt != null && geschaetzt < 250 ? (s.speedKmh ? s.speedKmh * 0.4 + geschaetzt * 0.6 : geschaetzt) : s.speedKmh;
   s.accuracy = accuracy;
   if (!s.navStarted) { s.navStarted = true; navigate(p, false); }
   update(p);
@@ -722,7 +729,7 @@ function renderTempo() {
   el.classList.toggle('stumm', !t.on);
   el.classList.toggle('dreistellig', typeof t.limit === 'number' && t.limit >= 100);
   el.querySelector('b').textContent = t.limit === 'none' ? '' : anzeige ? 'LED' : t.limit;
-  el.querySelector('small').textContent = s.speedKmh >= 3 ? `${Math.round(s.speedKmh)} km/h` : anzeige ? 'Anzeige' : '';
+  el.querySelector('small').textContent = anzeige ? 'Anzeige' : '';
   el.setAttribute('aria-label', `${t.limit === 'none' ? 'Kein Tempolimit'
     : anzeige ? 'Tempolimit wechselt, bitte die Anzeigen über der Fahrbahn beachten' : `Tempolimit ${t.limit}`}. Warnung ${t.on ? 'an' : 'aus'}. Tippen zum Umschalten.`);
 }
@@ -1576,6 +1583,12 @@ function renderPanel() {
     el.innerHTML = `<div class="live-big">${s.noTank ? '✅ Reichweite reicht bis zum Ziel' : tanked ? '✅ Getankt, weiter zum Ziel' : s.targets.length ? 'Keine günstige Tankstelle mehr in Reichweite' : 'Keine Tankstelle mit Preis auf der Strecke'}</div>
       <span class="meta">Noch ${km1(Math.max(0, s.track.totalKm - s.progressKm))} km bis zum Ziel.</span>`;
   }
+  // Schlanke Ansicht (Standard): oben nur Abbiegehinweis, die Infokarte erst kurz vor dem Tankstopp.
+  // Antippen der Leiste unten (Tempo, Ankunft) zeigt alles.
+  const details = liveDetails();
+  el.hidden = !zielKarteZeigen({ details, arrived: s.arrived, targetDistKm: t ? s.distKm : null });
+  $('#live-info').hidden = !details;
+  renderFahrt(details);
   const info = [];
   if (s.rangeLeftKm != null) {
     info.push(`<span class="chip ${s.rangeStatus === 'ok' ? '' : 'bad'}">⛽ Reichweite ca. ${s.rangeLeftKm} km${s.rangeStatus === 'kritisch' ? ' · Reserve!' : ''}</span>`);
@@ -1602,6 +1615,32 @@ function renderPanel() {
     ? `https://maps.apple.com/?daddr=${lat},${lng}&dirflg=d`
     : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
   nav.querySelector('span').textContent = isIos ? 'Apple Karten' : 'Google Maps';
+}
+
+// ---------- Leiste unten: Tempo, Ankunft, Restweg ----------
+const DETAILS_KEY = 'tankplaner-live-details';
+function liveDetails() {
+  try { return localStorage.getItem(DETAILS_KEY) === 'an'; } catch { return false; }
+}
+function toggleDetails() {
+  if (!s) return;
+  const an = !liveDetails();
+  try { if (an) localStorage.setItem(DETAILS_KEY, 'an'); else localStorage.removeItem(DETAILS_KEY); } catch { /* privater Modus */ }
+  renderPanel();
+  if (s.follow) recenter();
+}
+function renderFahrt(details) {
+  const el = $('#live-fahrt');
+  if (s.arrived) { el.hidden = true; return; }
+  const restKm = Math.max(0, s.track.totalKm - s.progressKm);
+  const uhr = ankunftUhr(etaMin(restKm, s.speedKmh, s.avgKmh));
+  const kmh = !s.simulate && s.lastFix == null ? null : Math.round(s.speedKmh || 0);
+  el.querySelector('[data-kmh]').textContent = kmh == null ? '–' : kmh;
+  el.querySelector('[data-uhr]').textContent = uhr || '–';
+  el.querySelector('[data-rest]').textContent = `${km1(restKm)} km`;
+  el.setAttribute('aria-expanded', String(details));
+  el.setAttribute('aria-label', `${kmh == null ? 'Kein GPS' : `${kmh} km/h`}, Ankunft ${uhr || 'unbekannt'}, noch ${km1(restKm)} km. Antippen für ${details ? 'weniger' : 'mehr'} Infos.`);
+  el.hidden = false;
 }
 
 let liveMap; let posMarker; let drivenLine; let stationLayer; let routeLayer; let trafficLayer; let detourLayer;
@@ -1703,8 +1742,8 @@ function moveMarker() {
 
 function recenter() {
   if (!liveMap || !s?.point) return;
-  // Schneller unterwegs: weiter herauszoomen, damit die nächste Ausfahrt früh zu sehen ist.
-  const zoom = s.speedKmh > 90 ? 12 : s.speedKmh > 50 ? 13 : 15;
+  // Schneller unterwegs weiter heraus, vor dem Abbiegen nah heran (siehe liveZoom).
+  const zoom = liveZoom(s.speedKmh, s.turn && !s.arrived ? s.turnDistKm : null);
   // Den eigenen Punkt in die Mitte des freien Kartenbereichs legen (zwischen Infokarte oben und Leiste unten).
   const h = liveMap.getSize().y;
   const top = $('.live-top').getBoundingClientRect().bottom;
