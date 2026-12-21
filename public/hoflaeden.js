@@ -2,6 +2,7 @@
 // Dazu eine Einkaufsliste mit Grundprodukten zum Ankreuzen; die App schlägt vor, an welchen Höfen
 // man alles bekommt. Die Liste bleibt nur auf dem Gerät.
 import { PRODUKTE, produkt } from './hof-produkte.js';
+import { regionenDerRoute, jetztDort } from './regionen.js';
 import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, offenJetzt, besondereHoefe, tippAngebot } from './hof-core.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
@@ -35,7 +36,7 @@ export async function showHoflaeden({ route, getMap }) {
     const body = await res.json();
     if (my !== request) return; // inzwischen neue Route geplant
     if (!res.ok) throw new Error(body.error || 'Suche fehlgeschlagen');
-    state = { hoefe: body.hoflaeden || [], getMap, unvollstaendig: Boolean(body.unvollstaendig) };
+    state = { hoefe: body.hoflaeden || [], coords: route.coords, getMap, unvollstaendig: Boolean(body.unvollstaendig) };
     render();
   } catch (err) {
     if (my !== request) return;
@@ -59,6 +60,7 @@ function render() {
       ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Hof' : 'Höfe und Automaten'} bis 3 km neben der Strecke.` : ''}
       ${state.unvollstaendig ? 'Für einen Teil der Strecke war der Kartendienst gerade nicht erreichbar, dort fehlen eventuell Höfe.' : ''}</p>
     ${tipps.length ? tippsHtml(tipps) : ''}
+    ${regionenHtml(regionenDerRoute(state.coords || []))}
     ${listeHtml(liste)}
     ${plan ? planHtml(plan) : ''}
     ${hoefe.length ? `
@@ -88,6 +90,19 @@ function render() {
     map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
   addMarkers(sortiert, plan, tipps);
+}
+
+// Regionale Spezialitäten der Gegenden, durch die die Route führt (siehe regionen.js), zugeklappt.
+export function regionenHtml(regionen, now = new Date()) {
+  if (!regionen.length) return '';
+  return `<details class="hof-tipp hof-regionen">
+      <summary><span class="hof-tipp-name">🗺️ Regionale Spezialitäten unterwegs</span>
+        <span class="meta">${regionen.map((r) => esc(r.name)).join(' · ')}</span></summary>
+      <div class="hof-tipp-body">
+        ${regionen.map((r) => `<p><strong>${esc(r.name)}:</strong> ${jetztDort(r, now).map((d) => `${d.icon} ${esc(d.text)}${d.saison ? ' <em class="saison">(jetzt Saison)</em>' : ''}`).join(', ')}</p>`).join('')}
+        <p class="meta small">Typisch für die Gegend und direkt beim Erzeuger zu haben. In der Live-Fahrt blendet die Karte das beim Hineinfahren kurz ein.</p>
+      </div>
+    </details>`;
 }
 
 const produktName = (id) => { const p = produkt(id); return p ? `${p.icon} ${p.label}` : id; };

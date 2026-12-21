@@ -93,6 +93,11 @@ export function hofUpdate(progressKm, now = new Date()) {
   showTipp(t, Math.max(0, t.hof.routeKm - progressKm));
 }
 
+// Die Hofläden der laufenden Fahrt (z. B. für die Regionen-Einblendung).
+export function hofListe() {
+  return hoefe;
+}
+
 // Hof von außen (Planung, Sprache) als Zwischenstopp wählen.
 export function hofZiel(h) {
   goTo(h);

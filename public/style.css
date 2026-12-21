@@ -1296,3 +1296,15 @@ main.anleitung .hint { margin-top: .75rem; }
 @keyframes tempo-puls { 50% { box-shadow: 0 0 0 8px rgba(200, 16, 46, .35), var(--shadow-lg); transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .live-tempo.zu-schnell .tempo-schild { animation: none; } }
 .live-tempo.dreistellig .tempo-schild { font-size: 1.15rem; letter-spacing: -.05em; }
+
+/* Regionale Spezialitäten: Einblendung in der Live-Fahrt und zugeklappt bei der Planung. */
+.live-region { border-left-color: var(--gold-2, #c9a45c); }
+.live-region-kopf { display: flex; align-items: flex-start; gap: .4rem; margin: 0 0 .3rem; font-size: 1.02rem; }
+.live-region-kopf strong { font-weight: 750; color: var(--gold, #e3c583); }
+.live-region-zu { margin-left: auto; background: transparent; border: 0; color: #fff; font-size: 1.4rem; line-height: 1; padding: 0 .2rem; cursor: pointer; }
+.live-region ul { margin: .2rem 0 .4rem; padding: 0; list-style: none; display: grid; gap: .2rem; }
+.live-region p { margin: 0; }
+.live-region .meta { color: rgba(255,255,255,.8); font-size: .88rem; }
+.live-region-saison { font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; background: rgba(227,197,131,.2); color: var(--gold, #e3c583); white-space: nowrap; }
+.hof-regionen { margin: 0 0 1rem; }
+.hof-regionen .saison { font-style: normal; font-size: .85em; color: var(--accent-strong); font-weight: 650; }
