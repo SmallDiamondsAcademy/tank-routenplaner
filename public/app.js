@@ -6,6 +6,11 @@ const SETTINGS_KEY = 'tankplaner-settings';
 
 const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const literPrice = (n) => `${n.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/l`;
+// Preis wie an der Zapfsäule: 1,65⁹
+const pumpPrice = (n) => {
+  const t = n.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  return `${t.slice(0, -1)}<sup>${t.slice(-1)}</sup>`;
+};
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const LIST_KEY = 'tankplaner-einkaufsliste';
@@ -39,7 +44,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   saveSettings(data);
-  const button = form.querySelector('button');
+  const button = form.querySelector('button[type=submit]');
   button.disabled = true;
   try {
     setStatus('Suche Start und Ziel …');
@@ -95,8 +100,15 @@ function render({ start, end, route, prices, fuel }) {
   $('#result').hidden = false;
   const best = prices.stations[0];
   $('#summary').innerHTML = `
-    <strong>${esc(start.label)}</strong> → <strong>${esc(end.label)}</strong><br>
-    <span class="meta">${route.distanceKm.toLocaleString('de-DE')} km, etwa ${formatDuration(route.durationMin)}</span>
+    <div class="trip">
+      <div class="trip-line" aria-hidden="true"><span></span><i></i><span></span></div>
+      <div class="trip-places"><strong>${esc(start.label)}</strong><strong>${esc(end.label)}</strong></div>
+    </div>
+    <div class="chips">
+      <span class="chip">${route.distanceKm.toLocaleString('de-DE')} km</span>
+      <span class="chip">ca. ${formatDuration(route.durationMin)}</span>
+      <span class="chip">${FUEL_NAMES[fuel]}</span>
+    </div>
     ${prices.dePricesUnavailable ? `<p>${prices.deAverage
         ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
           <span class="meta">(Durchschnitt laut ${esc(prices.deAverage.source)}, Stand ${esc(prices.deAverage.date)}).</span>`
@@ -104,8 +116,12 @@ function render({ start, end, route, prices, fuel }) {
       Live-Preise einzelner Tankstellen sind noch nicht freigeschaltet. Bis dahin findest du sie bei
       <a href="https://www.clever-tanken.de" target="_blank" rel="noopener">clever-tanken.de</a> oder
       <a href="https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/kraftstoffpreise/" target="_blank" rel="noopener">ADAC Spritpreise</a>.</p>`
-      : best ? `<p>Beste Wahl: <strong>${esc(best.brand || best.name)}</strong>, ${esc(best.place)} für <span class="good">${literPrice(best.price)}</span>.
-      Eine Füllung (${prices.liters} l) kostet dort inklusive Umweg ${eur(best.total)}.</p>
+      : best ? `<div class="best">
+        <div class="best-price"><span class="pump">${best.estimated ? '<small>ca.</small> ' : ''}${pumpPrice(best.price)}</span><span class="unit">€/l</span></div>
+        <div class="best-text"><span class="eyebrow">Beste Wahl</span>
+          <strong>${flag(best)} ${esc(best.brand || best.name)}</strong>${best.place ? `<span>${esc(best.place)}</span>` : ''}
+          <span class="meta">Füllung (${prices.liters} l) inkl. Umweg: <strong>${eur(best.total)}</strong></span></div>
+      </div>
       ${prices.fetchedAt ? `<p class="meta">Preise von ${formatTime(prices.fetchedAt)} Uhr. Quelle: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, Daten der MTS-K (CC BY 4.0).
         Damit die App für alle schnell bleibt, gelten abgerufene Preise höchstens 5 Minuten.</p>` : ''}
       ${prices.dePartial ? '<p class="meta">Für einen Teil der Strecke kamen gerade keine Preise. Viele Nutzer gleichzeitig? In ein paar Minuten noch einmal versuchen.</p>' : ''}`
@@ -153,17 +169,27 @@ function renderStations({ stations, nlStations = [], referencePrice, rangeKm }) 
   $('#stations-title').textContent = rangeKm != null
     ? `Beste Tankstellen mit ${rangeKm.toLocaleString('de-DE')} km Restreichweite`
     : 'Günstigste Tankstellen auf der Strecke';
-  $('#stations').innerHTML = all.slice(0, 20).map((s) => `
-    <li class="${s.reachable === false ? 'unreachable' : ''}">
-      <span class="price">${s.estimated ? 'ca. ' : ''}${literPrice(s.price)}</span> · ${flag(s)} <strong>${esc(s.brand || s.name)}</strong>
-      ${s.estimated ? `<span class="badge">${s.motorway ? 'Autobahn, ' : s.unstaffed ? 'Automat, ' : ''}Preis geschätzt</span>` : ''}<br>
-      <span class="meta">${[s.address, s.place].filter(Boolean).map(esc).join(', ')}${s.address || s.place ? ' · ' : ''}bei km ${s.routeKm}
-        · Umweg ca. ${s.detourKm.toLocaleString('de-DE')} km (${eur(s.detourCost)})
-        ${s.reachable === false ? ' · <span class="bad">nur mit Vortanken erreichbar</span>'
-          : s.rangeLeftKm != null ? ` · bei Ankunft noch ca. ${s.rangeLeftKm} km Reichweite` : ''}</span><br>
-      Füllung inkl. Umweg: <strong>${eur(s.total)}</strong>
-      ${!s.estimated && s.savings > 0 ? ` · <span class="good">${eur(s.savings)} günstiger</span> als der Mittelwert der Strecke (${literPrice(referencePrice)})` : ''}
-      · <a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener">Navigation</a>
+  $('#stations').innerHTML = all.slice(0, 20).map((s, i) => `
+    <li class="station${s.reachable === false ? ' unreachable' : ''}${i === 0 && s.reachable !== false ? ' is-best' : ''}">
+      <div class="st-price">
+        <span class="pump">${pumpPrice(s.price)}</span>
+        <span class="unit">${s.estimated ? 'ca. ' : ''}€/l</span>
+      </div>
+      <div class="st-body">
+        <div class="st-name">${flag(s)} <strong>${esc(s.brand || s.name)}</strong>
+          ${s.estimated ? `<span class="badge">${s.motorway ? 'Autobahn, ' : s.unstaffed ? 'Automat, ' : ''}Preis geschätzt</span>` : ''}</div>
+        <div class="meta">${[s.address, s.place].filter(Boolean).map(esc).join(', ')}</div>
+        <div class="chips">
+          <span class="chip">km ${s.routeKm}</span>
+          <span class="chip">Umweg ${s.detourKm.toLocaleString('de-DE')} km · ${eur(s.detourCost)}</span>
+          ${s.reachable === false ? '<span class="chip bad">nur mit Vortanken erreichbar</span>'
+            : s.rangeLeftKm != null ? `<span class="chip">Reichweite danach ca. ${s.rangeLeftKm} km</span>` : ''}
+        </div>
+        <div class="st-total">Füllung inkl. Umweg <strong>${eur(s.total)}</strong>
+          ${!s.estimated && s.savings > 0 ? `<span class="chip good" title="gegenüber dem Mittelwert der Strecke (${literPrice(referencePrice)})">${eur(s.savings)} günstiger</span>` : ''}</div>
+      </div>
+      <a class="st-nav" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener" aria-label="Navigation zu ${esc(s.brand || s.name)}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Los</span></a>
     </li>`).join('') || '<li class="meta">Keine Tankstellen mit Preis gefunden.</li>';
 }
 
@@ -193,7 +219,7 @@ function renderPlan(p, fuel) {
     }
   } else if (p.plan.type === 'split') {
     const [a, b] = p.plan.stops;
-    parts.push(`<p><strong>Dein Tankplan: erst wenig, dann voll.</strong></p>
+    parts.push(`<p><strong>Erst wenig, dann voll.</strong></p>
       <ol class="steps">
         <li>Bei km ${a.station.routeKm}: ${stationLabel(a.station)} nur <strong>${a.liters} l</strong> für ${literPrice(a.station.price)} (${eur(a.cost)}).</li>
         <li>Bei km ${b.station.routeKm}: ${stationLabel(b.station)} den Rest, <strong>${b.liters} l</strong> für ${b.station.estimated ? 'ca. ' : ''}${literPrice(b.station.price)} (${eur(b.cost)}).</li>
@@ -202,7 +228,7 @@ function renderPlan(p, fuel) {
       als einmal voll an der besten sofort erreichbaren Tankstelle (${stationLabel(p.plan.bestSingle.stops[0].station)}).</p>`);
   } else {
     const a = p.plan.stops[0];
-    parts.push(`<p><strong>Dein Tankplan:</strong> bei km ${a.station.routeKm} ${stationLabel(a.station)} volltanken,
+    parts.push(`<p class="plan-single">Bei km ${a.station.routeKm} ${stationLabel(a.station)} volltanken,
       ${a.liters} l für ${a.station.estimated ? 'ca. ' : ''}${literPrice(a.station.price)}, zusammen <strong>${eur(a.cost)}</strong> inkl. Umweg.
       ${a.station.rangeLeftKm != null || p.rangeKm != null ? `Bei Ankunft hast du noch etwa ${Math.round(p.rangeKm - a.station.routeKm - a.station.detourKm / 2)} km Reichweite.` : ''}</p>`);
   }
@@ -221,7 +247,7 @@ function renderPlan(p, fuel) {
     parts.push(`<p class="meta">Erreichbar sind nur Tankstellen in den Niederlanden. Preise dort sind geschätzt (CBS-Durchschnitt ${literPrice(p.nl.price)}).
       ${p.dePricesUnavailable && p.deAverage ? `Zum Vergleich: DE-Durchschnitt ${literPrice(p.deAverage.price)}.` : ''}</p>`);
   }
-  el.innerHTML = `<h2>⛽ Tankplan</h2>${parts.join('')}`;
+  el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">⛽</span> Dein Tankplan</h2>${parts.join('')}`;
   el.hidden = false;
 }
 
@@ -235,14 +261,28 @@ function renderMap(route, stations) {
     }).addTo(map);
   }
   if (layer) layer.remove();
-  const line = L.polyline(route.coords.map(([lon, lat]) => [lat, lon]), { color: '#0b6e4f', weight: 5 });
+  const latlngs = route.coords.map(([lon, lat]) => [lat, lon]);
+  const casing = L.polyline(latlngs, { color: '#ffffff', weight: 9, opacity: 0.9 });
+  const line = L.polyline(latlngs, { color: '#0e9f6e', weight: 5 });
+  const ends = [latlngs[0], latlngs[latlngs.length - 1]].map((p, i) =>
+    L.circleMarker(p, { radius: 7, color: '#fff', weight: 3, fillColor: i ? '#f59e0b' : '#064e3b', fillOpacity: 1 }));
+  const cheapest = Math.min(...stations.filter((s) => s.reachable !== false).map((s) => s.price));
   const markers = stations.map((s) =>
-    L.marker([s.lat, s.lng], { title: s.name, opacity: s.reachable === false ? 0.45 : 1 }).bindPopup(
+    L.marker([s.lat, s.lng], {
+      title: s.name,
+      icon: L.divIcon({
+        className: '',
+        html: `<span class="pin${s.price === cheapest ? ' best' : ''}${s.reachable === false ? ' off' : ''}${s.country === 'NL' ? ' nl' : ''}">${s.estimated ? 'ca. ' : ''}${s.price.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>`,
+        iconSize: null,
+        iconAnchor: [0, 0],
+      }),
+      zIndexOffset: s.price === cheapest ? 1000 : 0,
+    }).bindPopup(
       `${flag(s)} <strong>${esc(s.brand || s.name)}</strong><br>${s.estimated ? 'ca. ' : ''}${literPrice(s.price)}${s.estimated ? ' (geschätzt)' : ''}
        <br>${esc(s.place)}${s.reachable === false ? '<br>nur mit Vortanken erreichbar' : ''}`,
     ),
   );
-  layer = L.featureGroup([line, ...markers]).addTo(map);
+  layer = L.featureGroup([casing, line, ...ends, ...markers]).addTo(map);
   map.fitBounds(layer.getBounds(), { padding: [20, 20] });
 }
 
@@ -456,6 +496,8 @@ function formatDuration(min) {
 function setStatus(text, isError = false) {
   statusEl.textContent = text;
   statusEl.classList.toggle('error', isError);
+  // Laufende Schritte enden mit „…“ und bekommen einen Lade-Kreisel.
+  statusEl.classList.toggle('loading', !isError && text.endsWith('…'));
 }
 
 function saveSettings({ fuel, liters, consumption }) {
