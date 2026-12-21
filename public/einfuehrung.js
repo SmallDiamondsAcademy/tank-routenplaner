@@ -78,9 +78,8 @@ export const SEITEN = [
   {
     id: 'einkauf', icon: 'einkauf', eyebrow: '{einkaufTab}',
     titel: 'Gleich mit einkaufen, wo es sich lohnt',
-    text: 'Wer in den Niederlanden tankt, kann dort auch günstiger einkaufen. Im Reiter „{einkaufTab}“ findest du Läden in der Nähe und Tipps, was sich drüben lohnt.',
-    punkte: ['Supermärkte und Drogerien in NL', 'Was dort oft günstiger ist als hier'],
-    punkteWenn: { '#einkauf-route': 'Der beste Supermarkt direkt an deiner Route' },
+    text: 'Wer in den Niederlanden tankt, kann dort auch günstiger einkaufen. Im Reiter „{einkaufTab}“ stehen Tipps, was sich drüben lohnt.',
+    punkte: ['Was in NL oft günstiger ist als hier', 'Praktisch zu verbinden mit dem Tankstopp drüben'],
     tab: 'einkauf',
   },
   {
@@ -306,7 +305,12 @@ function init() {
   let suche = location.search;
   try { suche = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href).search || suche; } catch { /* alter Browser */ }
   // Erst nach der Datenschutz-Bestätigung, damit nicht zwei Fenster übereinander liegen.
-  if (sollAutomatischZeigen(gespeichert, suche)) datenschutzBereit().then(() => setTimeout(() => oeffnen(0), 450));
+  // Nach dem Willkommen nachsehen, ob es die Einführung schon ersetzt hat (es setzt den Schlüssel).
+  if (sollAutomatischZeigen(gespeichert, suche)) datenschutzBereit().then(() => {
+    let jetzt = gespeichert;
+    try { jetzt = localStorage.getItem(SPEICHER_KEY); } catch { /* privater Modus */ }
+    if (sollAutomatischZeigen(jetzt, suche)) setTimeout(() => oeffnen(0), 450);
+  });
 
   window.tankplanerEinfuehrung = { oeffnen, schliessen };
 }

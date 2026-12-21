@@ -13,9 +13,9 @@ test('Seiten für fehlende Funktionen werden ausgeblendet', () => {
 });
 
 test('Zusatzpunkte erscheinen nur, wenn es den Bereich gibt', () => {
-  const einkauf = (hat) => sichtbareSeiten(hat).find((s) => s.id === 'einkauf');
-  assert.ok(!einkauf(() => false).punkte.some((p) => p.includes('an deiner Route')));
-  assert.ok(einkauf((sel) => sel === '#einkauf-route').punkte[0].includes('an deiner Route'));
+  const seiten = [{ id: 'x', titel: 't', text: 't', punkte: ['a'], punkteWenn: { '#extra': 'Zusatz' } }];
+  assert.deepEqual(sichtbareSeiten(() => false, seiten)[0].punkte, ['a']);
+  assert.deepEqual(sichtbareSeiten((sel) => sel === '#extra', seiten)[0].punkte, ['Zusatz', 'a']);
 });
 
 test('erscheint beim ersten Besuch, nicht bei geteilten Links, nicht nach dem Ansehen', () => {
