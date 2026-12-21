@@ -1,5 +1,6 @@
 # Eigener kleiner Cloudflare-Worker als Zeitplaner. Pages selbst kann keine Zeitpläne.
-name = "goldroute-zeitplan"
+# Muss so heißen wie der Worker in Cloudflare; dort wurde er als „tank-routenplaner“ angelegt (nicht die Pages-App).
+name = "tank-routenplaner"
 main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
@@ -9,3 +10,7 @@ crons = ["*/15 * * * *"]
 
 [vars]
 APP_URL = "https://tank-routenplaner.pages.dev"
+
+# Cloudflare baut für jeden Pull Request eine Vorschau und verlangt dafür diesen Block. Bewusst leer:
+# Ohne APP_URL kann eine Vorschau die echte App nicht anstoßen.
+[previews]

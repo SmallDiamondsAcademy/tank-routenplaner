@@ -22,7 +22,7 @@ export async function onRequestGet({ request, env }) {
     let points = [];
     let collecting = Boolean(env?.ALARME);
     if (collecting) {
-      const { value } = await cached(`ampel:v1:${region.id}`, 300, () => freshSeries(env, region.id));
+      const { value } = await cached(`ampel:v1:${region.id}`, 60, () => freshSeries(env, region.id));
       points = fuelSeries(value, fuel);
     }
     const now = Date.now();

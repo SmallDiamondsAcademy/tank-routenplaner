@@ -48,12 +48,15 @@ test('addSample verwirft alte Messungen', () => {
   assert.deepEqual(out.map((s) => s.t), [now - 1000, now]);
 });
 
-test('dueRegions: älteste zuerst, frisch gemessene nicht', () => {
-  const now = 100 * H;
-  const data = Object.fromEntries(REGIONS.map((r, i) => [r.id, [{ t: now - (i + 1) * 10 * 60e3 }]]));
-  const due = dueRegions(data, now, 2);
-  assert.deepEqual(due, [REGIONS.at(-1).id, REGIONS.at(-2).id]);
-  assert.equal(dueRegions(data, now, 100).length, REGIONS.length - 4, 'nur Regionen mit Messung älter als 50 Minuten');
+test('dueRegions: nur angesehene Regionen, älteste Messung zuerst, frisch gemessene nicht', () => {
+  const now = 1000 * H;
+  const data = {
+    ruhr: [{ t: now - 2 * H }], berlin: [{ t: now - 3 * H }], muenchen: [{ t: now - 10 * 60e3 }], kiel: [{ t: now - 200 * H }],
+    gesehen: { berlin: now - 24 * H, muenchen: now - H, kiel: now - 200 * H, hamburg: now - H },
+  };
+  assert.deepEqual(dueRegions(data, now, 10), ['hamburg', 'berlin', 'ruhr']);
+  assert.deepEqual(dueRegions(data, now, 1), ['hamburg']);
+  assert.deepEqual(dueRegions({}, now, 10), ['ruhr'], 'ohne Nutzung nur die Startregion');
 });
 
 test('nearestRegion: Venlo-Strecke ab Bochum → Ruhrgebiet', () => {
@@ -117,15 +120,16 @@ test('collect: misst höchstens MAX_REGIONS_PER_RUN Regionen pro Lauf und bremst
   };
   const ALARME = new FakeKV();
   const env = { ALARME, TANKERKOENIG_API_KEY: 'k' };
-  const r1 = await collect(env, 1e12);
-  assert.equal(r1.measured.length, MAX_REGIONS_PER_RUN);
-  assert.deepEqual((await collect(env, 1e12 + 60e3)).skipped, true);
-  const r3 = await collect(env, 1e12 + 6 * 60e3);
-  assert.equal(r3.measured.length, MAX_REGIONS_PER_RUN);
-  assert.notDeepEqual(r3.measured, r1.measured);
-  assert.equal(calls.length, 2 * MAX_REGIONS_PER_RUN);
+  assert.deepEqual((await collect(env, 1e12)).measured, ['ruhr']);
+  assert.equal((await collect(env, 1e12 + 60e3)).skipped, true);
+  await freshSeries(env, 'berlin', 1e12 + 5 * 60e3);
+  assert.deepEqual((await collect(env, 1e12 + 5 * 60e3 + 30e3)).measured, [], 'keine zwei Abfragen in einer Minute');
+  assert.equal(calls.length, 2);
+  const spaeter = [await collect(env, 1e12 + 70 * 60e3), await collect(env, 1e12 + 85 * 60e3)];
+  assert.deepEqual(spaeter.map((r) => r.measured), [['ruhr'], ['berlin']], 'angesehene Region wird weiter gemessen');
+  assert.equal(calls.length, 2 + 2 * MAX_REGIONS_PER_RUN);
   const data = JSON.parse(ALARME.m.get('ampel:v1'));
-  assert.deepEqual(data[r1.measured[0]][0].diesel, [1.65, 1.6]);
+  assert.deepEqual(data.ruhr[0].diesel, [1.65, 1.6]);
 });
 
 test('GET /api/ampel liefert Verlauf und Ansage; ohne KV nur die Faustregel', async () => {
@@ -167,6 +171,8 @@ test('freshSeries: misst die angezeigte Region nach, aber höchstens einmal pro 
   const env = { ALARME, TANKERKOENIG_API_KEY: 'k' };
   assert.deepEqual((await freshSeries(env, 'muensterland', 1e12)).at(-1).diesel, [1.65, 1.6]);
   await freshSeries(env, 'muensterland', 1e12 + 10 * 60e3);
+  assert.equal(calls, 1);
+  assert.equal((await freshSeries(env, 'kiel', 1e12 + 30e3)).length, 0, 'höchstens eine Abfrage pro Minute');
   assert.equal(calls, 1);
   assert.equal(JSON.parse(ALARME.m.get('ampel:v1')).ruhr.length, 1, 'andere Regionen bleiben erhalten');
   globalThis.fetch = async () => { throw new Error('weg'); };
