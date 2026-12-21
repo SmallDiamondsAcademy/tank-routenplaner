@@ -1,3 +1,4 @@
+import { showHoflaeden } from './hoflaeden.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive } from './live.js';
@@ -88,6 +89,7 @@ form.addEventListener('submit', async (e) => {
     lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm };
     renderShare();
     $('#shared-hint').hidden = true;
+    showHoflaeden({ route, getMap: () => map });
     // Live-Fahrt fragt unterwegs mit denselben Werten nach (Füllmenge und Verbrauch aus „Mein Auto“).
     setTrip({ start, end, route, prices, fuel: auto.fuel, settings: { ...data, liters: fill.liters, consumption: auto.consumption } });
     renderEinkaufTeaser(start, end);
