@@ -6,6 +6,7 @@ import { PRODUKTE } from './hof-produkte.js';
 import { sortimentAusCsv, vorlageCsv, KATEGORIE_HILFE } from './hof-tabelle.js';
 import { hofPfad, einbauCode } from './hof-seite-core.js';
 import { SPECIALS_MAX, TITEL_MAX, TEXT_MAX, EINHEIT_MAX, heute } from './hof-specials.js';
+import { FESTE_MAX, FEST_TITEL_MAX, FEST_TEXT_MAX, FEST_ZEIT_MAX, plusTage } from './hof-feste.js';
 
 const KEY = 'tankplaner-hof-schluessel';
 const $ = (sel) => document.querySelector(sel);
@@ -211,6 +212,70 @@ function specialsBinden() {
   });
 }
 
+// ---------- Hoffeste und Termine ----------
+
+const FEST_VORSCHLAEGE = [
+  { icon: '🎪', titel: 'Hoffest', zeit: '11–18 Uhr' },
+  { icon: '🚜', titel: 'Tag des offenen Hofs', zeit: '10–16 Uhr' },
+  { icon: '🥔', titel: 'Kartoffelfest', zeit: '11–17 Uhr' },
+  { icon: '🎃', titel: 'Kürbisfest', zeit: '11–17 Uhr' },
+  { icon: '🎄', titel: 'Adventsmarkt auf dem Hof', zeit: '14–20 Uhr' },
+  { icon: '🍓', titel: 'Erdbeerfest', zeit: '10–17 Uhr' },
+];
+
+let feste = [];
+
+// Nächster Samstag als Vorschlag für das Datum.
+function naechsterSamstag() {
+  const h = heute();
+  const tag = new Date(`${h}T12:00:00Z`).getUTCDay();
+  return plusTage(h, ((6 - tag + 7) % 7) || 7);
+}
+
+function festeZeigen() {
+  $('#hof-fest-vorschlaege').innerHTML = FEST_VORSCHLAEGE.map((v, i) => `<button type="button" class="chip" data-fest-vorschlag="${i}">${v.icon} ${esc(v.titel)}</button>`).join('');
+  $('#hof-fest-liste').innerHTML = feste.map((f, i) => `<div class="hof-special" data-i="${i}">
+      <div class="row">
+        <label class="wide">Titel <input data-feld="titel" maxlength="${FEST_TITEL_MAX}" value="${esc(f.titel)}" placeholder="z. B. Hoffest"></label>
+      </div>
+      <label>Was erwartet die Gäste? (optional) <input data-feld="text" maxlength="${FEST_TEXT_MAX}" value="${esc(f.text)}" placeholder="z. B. Treckerfahrten, Hofführung, Kaffee und Kuchen"></label>
+      <div class="row">
+        <label>Datum <input type="date" data-feld="datum" value="${esc(f.datum)}"></label>
+        <label>bis (bei mehreren Tagen) <input type="date" data-feld="bis" value="${esc(f.bis && f.bis !== f.datum ? f.bis : '')}"></label>
+        <label>Uhrzeit (optional) <input data-feld="zeit" maxlength="${FEST_ZEIT_MAX}" value="${esc(f.zeit)}" placeholder="11–17 Uhr"></label>
+      </div>
+      <button type="button" class="ghost compact danger-text" data-fest-weg="${i}">Termin entfernen</button>
+    </div>`).join('');
+  $('#hof-fest-neu').hidden = feste.length >= FESTE_MAX;
+  $('#hof-fest-vorschlaege').hidden = feste.length >= FESTE_MAX;
+}
+
+function festNeu(v = null) {
+  if (feste.length >= FESTE_MAX) return;
+  feste.push({ titel: v?.titel || '', text: '', zeit: v?.zeit || '', datum: naechsterSamstag(), bis: '' });
+  festeZeigen();
+  $('#hof-fest-liste').lastElementChild?.querySelector(v ? '[data-feld="datum"]' : '[data-feld="titel"]')?.focus();
+}
+
+function festeBinden() {
+  $('#hof-fest-neu').addEventListener('click', () => festNeu());
+  $('#hof-fest-vorschlaege').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fest-vorschlag]');
+    if (b) festNeu(FEST_VORSCHLAEGE[Number(b.dataset.festVorschlag)]);
+  });
+  $('#hof-fest-liste').addEventListener('input', (e) => {
+    const feld = e.target.dataset.feld;
+    const i = Number(e.target.closest('[data-i]')?.dataset.i);
+    if (feld && feste[i]) feste[i][feld] = e.target.value;
+  });
+  $('#hof-fest-liste').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fest-weg]');
+    if (!b) return;
+    feste.splice(Number(b.dataset.festWeg), 1);
+    festeZeigen();
+  });
+}
+
 // ---------- Formular ----------
 
 function formularDaten() {
@@ -220,7 +285,7 @@ function formularDaten() {
     strasse: f.strasse.value, plz: f.plz.value, ort: f.ort.value,
     lat: lage?.[0], lng: lage?.[1],
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
-    mehr: f.mehr.value, sortiment, specials,
+    mehr: f.mehr.value, sortiment, specials, feste,
     oeffnungszeiten: f.oeffnungszeiten.value, website: f.website.value, telefon: f.telefon.value,
     beschreibung: f.beschreibung.value, email: f.email.value, zustimmung: f.zustimmung.checked, fax: f.fax.value,
   };
@@ -236,6 +301,7 @@ function formularFuellen(d, email) {
   sortiment = d.sortiment || [];
   tabelleZeigen();
   specialsZeigen();
+  festeZeigen();
   if (typeof d.lat === 'number') setzeLage([d.lat, d.lng]);
 }
 
@@ -430,6 +496,8 @@ async function absenden(e) {
       const { hof } = await api('/api/hoefe/eintrag', daten);
       specials = (hof.specials || []).map((sp) => ({ ...sp }));
       specialsZeigen();
+      feste = (hof.feste || []).map((f) => ({ ...f, bis: f.bis === f.datum ? '' : f.bis }));
+      festeZeigen();
       statusZeigen(hof);
       meldung('');
       fertigZeigen(schluessel, false);
@@ -470,6 +538,7 @@ async function laden() {
     scans = zahlen || null;
     merken(schluessel);
     specials = (hof.specials || []).map((sp) => ({ ...sp }));
+    feste = (hof.feste || []).map((f) => ({ ...f, bis: f.bis === f.datum ? '' : f.bis }));
     formularFuellen(hof.entwurf || hof.daten, hof.email);
     statusZeigen(hof);
   } catch (err) {
@@ -486,6 +555,8 @@ function init() {
   tabelleZeigen();
   specialsZeigen();
   specialsBinden();
+  festeZeigen();
+  festeBinden();
   karte();
   $('#hof-suchen').addEventListener('click', adresseSuchen);
   $('#hof-vorlage').addEventListener('click', vorlageLaden);

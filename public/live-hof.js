@@ -6,7 +6,7 @@
 // die man antippt, um zu sehen, was es dort gibt. Höchstens TIPP_MAX pro Fahrt und mit TIPP_ABSTAND_MS Pause.
 import { produkt } from './hof-produkte.js';
 import { treffer, offenJetzt, oeffnungDeutsch, hofVoraus, besondererVoraus, tippAngebot, specialVoraus } from './hof-core.js';
-import { hoefeDerRoute, loadList, specialBoxHtml } from './hoflaeden.js';
+import { hoefeDerRoute, loadList, specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { preisText, zeitraumText, aktuelleSpecials } from './hof-specials.js';
 import { locate } from './live-core.js';
 
@@ -177,7 +177,7 @@ export function popupHtml(h, liste = loadList(), now = new Date()) {
   return `<div class="hof-pop">
       <strong>${esc(h.name)}</strong>
       <div class="meta">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}${h.bio ? ' · Bio' : ''}${offen === true ? ' · <b class="ok">jetzt offen</b>' : offen === false ? ' · <b class="zu">jetzt zu</b>' : ''}</div>
-      ${specialBoxHtml(h, now)}
+      ${specialBoxHtml(h, now)}${festBoxHtml(h, now)}
       <div class="chips">${produkte}</div>
       ${zeiten ? `<p class="meta">Geöffnet: ${esc(zeiten)}</p>` : '<p class="meta">Öffnungszeiten nicht eingetragen</p>'}
       <p class="meta">Umweg ca. ${h.detourMin} Min · ${String(h.detourKm).replace('.', ',')} km</p>

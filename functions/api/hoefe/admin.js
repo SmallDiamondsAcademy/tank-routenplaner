@@ -11,7 +11,7 @@ import { isHofId, loadHof, saveHof, deleteHof, listHoefe, fuerAdmin } from '../.
 //         | special-entfernen (mit specialId: nimmt ein unpassendes Special heraus)
 //         | druck-erledigt (Anfrage „drucken lassen“ ist beantwortet)
 
-const AKTIONEN = ['freischalten', 'ablehnen', 'aenderung-uebernehmen', 'aenderung-verwerfen', 'sperren', 'loeschen', 'special-entfernen', 'druck-erledigt'];
+const AKTIONEN = ['freischalten', 'ablehnen', 'aenderung-uebernehmen', 'aenderung-verwerfen', 'sperren', 'loeschen', 'special-entfernen', 'druck-erledigt', 'fest-entfernen'];
 
 function guard(request, env) {
   if (!env?.WUENSCHE_ADMIN_KEY) return error('Der Admin-Zugang ist noch nicht eingerichtet: In Cloudflare fehlt das Secret WUENSCHE_ADMIN_KEY.', 503);
@@ -27,7 +27,7 @@ export async function onRequestGet({ request, env }) {
     const liste = await listHoefe(store);
     // Volle Daten nur für die, die gerade eine Entscheidung brauchen; der Rest kommt aus den Metadaten.
     // Höfe mit laufenden Specials ebenfalls, damit der Betreiber Unpassendes herausnehmen kann.
-    const offen = await Promise.all(liste.filter((h) => h.status === 'pruefung' || h.entwurf || h.specials || h.druck).map((h) => loadHof(store, h.id)));
+    const offen = await Promise.all(liste.filter((h) => h.status === 'pruefung' || h.entwurf || h.specials || h.druck || h.feste).map((h) => loadHof(store, h.id)));
     const voll = new Map(offen.filter(Boolean).map((h) => [h.id, fuerAdmin(h)]));
     return json({ hoefe: liste.map((h) => voll.get(h.id) || h) });
   } catch (err) {
@@ -56,6 +56,7 @@ export async function onRequestPost({ request, env }) {
     if (body.aktion === 'aenderung-verwerfen') Object.assign(neu, { entwurf: null, grund });
     if (body.aktion === 'druck-erledigt' && hof.druckanfrage) neu.druckanfrage = { ...hof.druckanfrage, offen: false };
     if (body.aktion === 'special-entfernen') neu.specials = (hof.specials || []).filter((s) => s.id !== body.specialId);
+    if (body.aktion === 'fest-entfernen') neu.feste = (hof.feste || []).filter((f) => f.id !== body.festId);
     await saveHof(store, neu);
     return json({ hof: fuerAdmin(neu) });
   } catch (err) {

@@ -18,6 +18,7 @@ import {
 import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
+import { stoppsEinordnen } from './genuss-core.js';
 import {
   tileOf, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
 } from './tempo-core.js';
@@ -72,6 +73,22 @@ export function setTrip(t) {
        und lotst dich mit Abbiegehinweisen und Sprachansage hin und weiter zum Ziel.
        Vor der Tankstelle meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt mit Ton und Vibration.`
     : 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
+}
+
+// Genussroute (Ausflug mit Hofläden und Ausflugszielen) als Live-Fahrt: Rundfahrt über alle Stopps.
+// `stopps`: [{ id, name, typ: 'hof'|'ziel', lat, lng }] in Fahrtreihenfolge. Kein Tankplan, keine Tank-Infos
+// (mit „Tanken“ lässt sich trotzdem jederzeit eine günstige Tankstelle suchen).
+export function startGenuss({ start: from, label = 'Start', route, stopps, simulate = false }) {
+  if (s) stop();
+  const auto = loadAuto();
+  trip = {
+    start: { label, coord: from }, end: { label, coord: from }, route, fuel: auto.fuel, avoid: [],
+    prices: { stations: [], nlStations: [], reachesDestination: true, getankt: false },
+    wahl: { preference: 'fastest' },
+    settings: { fuel: auto.fuel, consumption: auto.consumption },
+    genuss: stopps.map(({ id, name, typ, lat, lng }) => ({ id, name, typ, lat, lng })),
+  };
+  start(simulate);
 }
 
 export function liveActive() {
@@ -200,6 +217,11 @@ async function start(simulate, restore = null, hofVorab = null) {
   if (s.noTank) s.targets = [];
   if (restore) applySnapshot(restore);
   // Aus der Planung „Hinfahren“ gewählt: der Hof ist von Anfang an Zwischenstopp (die erste Route führt schon hin).
+  // Genussroute: Stopps der Reihe nach einordnen (Rundfahrt: Start und Ziel liegen aufeinander).
+  if (trip.genuss) {
+    s.genuss = restore?.st?.genuss || stoppsEinordnen(trip.genuss, s.track, locate).map((g) => ({ ...g, erledigt: false }));
+    if (s.idx == null) s.idx = 0;
+  }
   if (hofVorab) s.hofStop = { id: hofVorab.id, name: hofVorab.name, art: hofVorab.art, lng: hofVorab.lng, lat: hofVorab.lat, routeKm: locate([hofVorab.lng, hofVorab.lat], track).routeKm };
   unlockAudio();
   document.body.classList.add('live-on');
@@ -215,6 +237,7 @@ async function start(simulate, restore = null, hofVorab = null) {
   setupMap();
   hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp, stopId: s.hofStop?.id });
   regionStart();
+  if (trip.genuss && !restore) banner(`🧺 Genussroute: ${trip.genuss.length} Stopps. Erster: ${trip.genuss[0]?.name || ''}. Viel Spaß!`, 'ok', 7000);
   if (hofVorab) banner(`🧺 Los geht's zu ${hofVorab.name}, danach weiter zum Ziel.`, 'ok', 6000);
   pauseStart({ map: liveMap, track: s.track, stop: hofAlsStopp, say, simulate, restore: restore?.st?.pause });
   await keepAwake();
@@ -269,7 +292,7 @@ export function liveSnapshot(version = null) {
       idx: s.idx, progressKm: s.progressKm, baseKm: s.baseKm, viaLegs: s.viaLegs,
       turnFired: [...s.turnFired].map(([k, v]) => [k, sets(v)]),
       reroutes: s.reroutes, odometerKm: s.odometerKm, lastFix: s.lastFix, heading: s.heading, avgKmh: s.avgKmh,
-      arrived: s.arrived, avoid: s.avoid, preference: s.preference, stuetz: s.stuetz, hofStop: s.hofStop || null,
+      arrived: s.arrived, avoid: s.avoid, preference: s.preference, stuetz: s.stuetz, hofStop: s.hofStop || null, genuss: s.genuss || null,
       pause: pauseSnapshot(),
       declined: sets(s.topup.declined), topupAt: s.topup.at,
       traffic: { announced: sets(s.traffic.announced), handled: sets(s.traffic.handled), detours: s.traffic.detours },
@@ -524,10 +547,12 @@ function update(point) {
   if (target && onRoute) checkStage(target);
   checkRange();
   checkHofStop(point);
+  checkGenuss(point);
   if (onRoute && !s.arrived) hofUpdate(s.progressKm);
   if (!s.arrived) regionUpdate(point, hofListe());
   if (!s.arrived) pauseUpdate({ progressKm: s.progressKm, kmh: s.speedKmh, odometerKm: s.odometerKm, idx: s.idx ?? 0, avgKmh: s.avgKmh });
-  if (!s.arrived && s.progressKm >= s.track.totalKm - 0.3) {
+  const genussOffen = s.genuss?.some((g) => !g.erledigt);
+  if (!s.arrived && !genussOffen && s.progressKm >= s.track.totalKm - 0.3) {
     s.arrived = true;
     banner('Ziel erreicht. Gute Ankunft!', 'ok', 0);
     say('Ziel erreicht.', 'ankunft');
@@ -658,6 +683,10 @@ function viaPoints() {
   const stops = [];
   if (next) stops.push({ at: [next.lng, next.lat], km: next.routeKm, label: 'Tankstelle' });
   if (s.hofStop) stops.push({ at: [s.hofStop.lng, s.hofStop.lat], km: s.hofStop.routeKm ?? 0, label: stoppName(s.hofStop) });
+  // Genussroute: alle noch offenen Stopps (die Route hat höchstens 8 Zwischenziele).
+  for (const g of (s.genuss || []).filter((x) => !x.erledigt).slice(0, 8 - stops.length - 1)) {
+    stops.push({ at: [g.lng, g.lat], km: g.routeKm ?? 0, label: g.name });
+  }
   // Stützpunkt der gewählten Alternativroute, solange er noch vor mir liegt.
   if (s.stuetz && s.progressKm > s.stuetz.routeKm - 0.5) s.stuetz = null;
   if (s.stuetz) stops.push({ at: s.stuetz.at, km: s.stuetz.routeKm, durch: true });
@@ -714,6 +743,22 @@ function checkHofStop(point) {
   if (there) banner(`🧺 Du bist am ${h.art === 'automat' ? 'Hofautomaten' : 'Hofladen'} ${h.name}. Danach geht es weiter zum Ziel.`, 'ok', 8000);
 }
 
+// Genussroute: am Stopp angekommen (bis 200 m) oder daran vorbeigefahren → abhaken, nächsten ansagen.
+function checkGenuss(point) {
+  const g = s.genuss?.find((x) => !x.erledigt);
+  if (!g) return;
+  const there = haversineKm(point, [g.lng, g.lat]) < 0.2;
+  const passed = s.progressKm > (g.routeKm ?? Infinity) + 1;
+  if (!there && !passed) return;
+  g.erledigt = true;
+  const next = s.genuss.find((x) => !x.erledigt);
+  if (there) {
+    const weiter = next ? ` Danach geht es weiter zu ${next.name}.` : ' Danach geht es zurück zum Start.';
+    banner(`${g.typ === 'hof' ? '🧺' : '📍'} Du bist da: ${g.name}. Viel Spaß!${weiter}`, 'ok', 10000);
+    say(`Du bist da: ${g.name}.`, 'ankunft');
+  }
+}
+
 function useRoute(route, from, viaLegs) {
   // Bisher gefahrene km festhalten, damit die Restreichweite stimmt.
   s.baseKm += s.progressKm;
@@ -732,6 +777,10 @@ function useRoute(route, from, viaLegs) {
   s.targets = s.targets.map(place);
   s.allStations = s.allStations.map(place);
   if (s.hofStop) s.hofStop.routeKm = locate([s.hofStop.lng, s.hofStop.lat], s.track).routeKm;
+  if (s.genuss) {
+    const offen = stoppsEinordnen(s.genuss.filter((g) => !g.erledigt), s.track, locate);
+    s.genuss = s.genuss.map((g) => offen.find((o) => o.id === g.id) || g);
+  }
   if (s.stuetz) s.stuetz.routeKm = locate(s.stuetz.at, s.track).routeKm;
   if (s.simulate) s.simKm = s.progressKm;
   hofRoute(s.track);
@@ -1415,6 +1464,16 @@ function renderPanel() {
         <span class="meta">${esc(action)}${t.estimated ? ' · Preis geschätzt' : ''}</span>
       </div>
       <div class="live-dist"><strong>${km1(s.distKm)}</strong><span>km</span>${eta != null ? `<small>ca. ${eta} min</small>` : ''}</div>`;
+  } else if (s.genuss?.some((g) => !g.erledigt)) {
+    // Genussroute: nächster Stopp groß, mit Nummer.
+    const g = s.genuss.find((x) => !x.erledigt);
+    const nr = s.genuss.indexOf(g) + 1;
+    const dist = Math.max(0, (g.routeKm ?? s.progressKm) - s.progressKm);
+    el.innerHTML = `<div class="live-text">
+        <span class="eyebrow">Genussroute · Stopp ${nr} von ${s.genuss.length}</span>
+        <strong>${g.typ === 'hof' ? '🧺' : '📍'} ${esc(g.name)}</strong>
+      </div>
+      <div class="live-dist"><strong>${km1(dist)}</strong><span>km</span></div>`;
   } else {
     const tanked = s.noTank || [...s.done].some((k) => s.visited.has(k)) || (s.simulate && s.done.size);
     el.innerHTML = `<div class="live-big">${s.noTank ? '✅ Reichweite reicht bis zum Ziel' : tanked ? '✅ Getankt, weiter zum Ziel' : s.targets.length ? 'Keine günstige Tankstelle mehr in Reichweite' : 'Keine Tankstelle mit Preis auf der Strecke'}</div>

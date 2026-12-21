@@ -675,6 +675,24 @@ body.live-on .tabs { display: none; }
 .button-link { display: inline-flex; align-items: center; text-decoration: none; }
 #tour-status.bad { color: var(--bad); }
 
+/* ---------- Genussrouten ---------- */
+.genuss-start-knoepfe { align-items: end; gap: .6rem; flex-wrap: wrap; }
+.genuss-region { flex: 1 1 100%; }
+.genuss-wahl { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.genuss-wahl legend { font-size: .8rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; padding: 0; }
+.genuss-wahl[hidden] { display: none; }
+.genuss-region-box { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem; margin: 1rem 0 .4rem; font-size: .92rem; }
+.genuss-tag { margin-top: 1.2rem; }
+.genuss-tag h3 { margin-bottom: .2rem; }
+.genuss-stopps { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .7rem; }
+.genuss-stopp { display: grid; grid-template-columns: 3.4rem 1fr; gap: .6rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.genuss-hof { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.genuss-zeit { font: 650 1rem/1.3 var(--serif); color: var(--accent-strong); }
+.genuss-karte { height: 300px; border-radius: 16px; overflow: hidden; margin-bottom: .8rem; border: 1px solid var(--line); }
+.genuss-knoepfe { flex-wrap: wrap; gap: .5rem; }
+.fest-box { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+#genuss-status.bad { color: var(--bad); }
+
 /* ---------- Wunschbox ---------- */
 .wunsch-intro .eyebrow { margin: 0 0 .2rem; }
 textarea {
