@@ -6,6 +6,7 @@ import { setTrip, setupLive } from './live.js';
 import { attachLocation } from './standort.js';
 import { showTraffic } from './verkehr.js';
 import { showEinkaufRoute, refreshEinkaufRoute } from './einkauf-route.js';
+import { datenschutzBereit } from './datenschutz-zustimmung.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
@@ -121,8 +122,9 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-// Erst jetzt, da der Absende-Handler hängt, eine geteilte Fahrt aus dem Link öffnen.
-openSharedTrip();
+// Erst jetzt, da der Absende-Handler hängt, eine geteilte Fahrt aus dem Link öffnen,
+// und erst, wenn die Datenschutzhinweise bestätigt sind (sonst gingen Orte schon vorher an den Server).
+datenschutzBereit().then(openSharedTrip);
 
 async function findPlace(text) {
   const res = await fetch(`/api/geocode?q=${encodeURIComponent(text)}`);

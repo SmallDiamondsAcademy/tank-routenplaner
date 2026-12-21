@@ -51,7 +51,7 @@ export async function onRequestPost({ request, env }) {
 
 export function publicWunsch(w) {
   return {
-    id: w.id, titel: w.titel, text: w.text, kategorie: w.kategorie, status: w.status, antwort: w.antwort || '',
+    id: w.id, titel: w.titel, text: w.text, kategorie: w.kategorie, status: w.status, antwort: w.antwort || '', name: w.name || '',
     stimmen: Array.isArray(w.stimmen) ? w.stimmen.length : w.stimmen, createdAt: w.createdAt, updatedAt: w.updatedAt,
   };
 }
