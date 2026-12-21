@@ -312,6 +312,8 @@ h3.good::before, h3.bad::before { content: ""; width: .6rem; height: .6rem; bord
 /* ---------- Fußzeile, Impressum, Datenschutz ---------- */
 footer { font-size: .8rem; color: var(--muted); padding-top: 1rem; padding-bottom: 1.5rem; }
 footer .legal-links { margin: .75rem 0 0; }
+footer .app-version { margin: .35rem 0 0; }
+footer .app-version button { font: inherit; color: var(--accent, inherit); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 footer summary { cursor: pointer; padding: .75rem 0; font-weight: 600; }
 footer a { color: inherit; }
 main.legal { padding-top: 0; padding-bottom: 2rem; }

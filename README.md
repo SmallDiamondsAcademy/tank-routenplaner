@@ -92,7 +92,7 @@ npm test                         # Tests ohne Internet
 - Die Einkaufstipps in `lib/einkauf-nl.js` sind Durchschnittswerte (Stand 12/2026) und sollten etwa halbjährlich aktualisiert werden.
 - Die NL-Preise pro Tankstelle sind Schätzungen. Die ACM hat am 05.11.2026 empfohlen, Preisdaten in NL verpflichtend und offen bereitzustellen. Sobald es das gibt, sollte `lib/nl-stations.js` darauf umgestellt werden.
 - Die Ladensuche nutzt die öffentliche Overpass-API. Antworten werden pro Ort einen Tag lang gecacht.
-- Nach Änderungen an Dateien in `public/` die Cache-Version in `public/sw.js` hochzählen, damit installierte Apps sie sicher laden.
+- Nach Änderungen an Dateien in `public/` die Versionsnummer `VERSION` in `public/sw.js` um 1 hochzählen. Sie ist zugleich die Cache-Version und wird unten auf der Seite angezeigt ("Version 13"). Liegt auf dem Server eine neuere Version als auf dem Gerät, bietet die Seite "Jetzt aktualisieren" an.
 
 ## Quellen und Lizenzen
 
