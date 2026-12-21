@@ -82,21 +82,37 @@ test('NL-Preis: CBS-Zeile wird gelesen, fehlerhafte nicht', () => {
   assert.ok(FALLBACK.diesel > 0);
 });
 
-test('ORS: Ortssuche und Route nutzen den neuen Host api.heigit.org', async () => {
+test('ORS: Ortssuche nutzt Photon, Route den Host api.heigit.org', async () => {
   const { geocode: geo, route } = await import('../lib/ors.js');
   const seen = [];
-  const fake = async (url) => {
+  const fake = async (url, init) => {
     const u = new URL(url);
     seen.push(u.hostname + u.pathname);
-    if (u.pathname.startsWith('/pelias/v1/search')) {
+    if (u.pathname === '/photon/v1/api') {
       assert.equal(u.searchParams.get('api_key'), 'ors');
-      return Response.json({ features: [{ properties: { label: 'Bochum, NW, Deutschland', country_code: 'de' }, geometry: { coordinates: [7.2, 51.48] } }] });
+      assert.equal(init.headers.authorization, 'ors');
+      assert.equal(u.searchParams.get('q'), 'Bochum');
+      assert.equal(u.searchParams.get('lang'), 'de');
+      assert.equal(u.searchParams.get('bbox'), '2.5,49.4,15.1,55.1');
+      return Response.json({ features: [
+        { properties: { name: 'Bochum', type: 'city', state: 'Nordrhein-Westfalen', country: 'Deutschland', countrycode: 'DE' }, geometry: { coordinates: [7.2, 51.48] } },
+        { properties: { name: 'Bochum', type: 'street', city: 'Bocholt', country: 'Frankreich', countrycode: 'FR' }, geometry: { coordinates: [3, 50] } },
+      ] });
     }
     return Response.json({ features: [{ geometry: { coordinates: [[7.2, 51.48], [6.9, 51.45]] }, properties: { summary: { distance: 20000, duration: 1200 } } }] });
   };
   const places = await geo('Bochum', 'ors', fake);
-  assert.deepEqual(places[0], { label: 'Bochum, NW, Deutschland', country: 'DE', coord: [7.2, 51.48] });
+  assert.deepEqual(places, [{ label: 'Bochum, Nordrhein-Westfalen, Deutschland', country: 'DE', coord: [7.2, 51.48] }]);
   const r = await route([7.2, 51.48], [6.9, 51.45], 'ors', fake);
   assert.equal(r.distanceKm, 20);
-  assert.deepEqual(seen, ['api.heigit.org/pelias/v1/search', 'api.heigit.org/openrouteservice/v2/directions/driving-car/geojson']);
+  assert.deepEqual(seen, ['api.heigit.org/photon/v1/api', 'api.heigit.org/openrouteservice/v2/directions/driving-car/geojson']);
+});
+
+test('Photon: Bezeichnungen für Adresse, Ort und Tankstelle', async () => {
+  const { photonLabel } = await import('../lib/ors.js');
+  assert.equal(photonLabel({ street: 'Kortumstraße', housenumber: '1', postcode: '44787', city: 'Bochum', state: 'Nordrhein-Westfalen', country: 'Deutschland' }),
+    'Kortumstraße 1, 44787 Bochum, Deutschland');
+  assert.equal(photonLabel({ name: 'Venlo', city: 'Venlo', state: 'Limburg', country: 'Niederlande' }), 'Venlo, Limburg, Niederlande');
+  assert.equal(photonLabel({ name: 'Tinq', street: 'Eindhovenseweg', postcode: '5916 PA', city: 'Venlo', country: 'Niederlande' }),
+    'Tinq, Eindhovenseweg, 5916 PA Venlo, Niederlande');
 });
