@@ -4,7 +4,7 @@ import { fail } from '../alarm/index.js';
 
 // POST /api/ampel/sammeln → misst die Preise der nächsten fälligen Regionen für die Preis-Ampel.
 // Wird von einem zeitgesteuerten GitHub-Workflow aufgerufen (.github/workflows/preis-ampel.yml).
-// Braucht keinen geheimen Schlüssel: höchstens ein Lauf pro 5 Minuten, je Lauf höchstens 10 Abfragen
+// Braucht keinen geheimen Schlüssel: höchstens ein Lauf pro 5 Minuten, je Lauf höchstens eine Abfrage
 // an Tankerkönig und je Region höchstens eine Messung pro Stunde.
 export async function onRequestPost({ env }) {
   try {

@@ -9,7 +9,7 @@ import { fail } from './index.js';
 // Braucht keinen geheimen Schlüssel: Läufe sind auf einen alle 10 Minuten begrenzt, und pro Lauf
 // gehen höchstens MAX_AREAS Abfragen an Tankerkönig.
 export const MIN_GAP_MS = 10 * 60 * 1000;
-export const MAX_AREAS = 3;
+export const MAX_AREAS = 1; // Tankerkönig erlaubt höchstens eine Umkreissuche pro Minute
 
 export async function onRequestPost({ request, env }) {
   try {
