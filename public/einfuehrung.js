@@ -4,6 +4,8 @@
 // Seiten zu Funktionen, die in dieser Version (noch) fehlen, werden ausgeblendet: Jede Seite kann
 // mit `braucht` einen CSS-Selektor nennen, der auf der Seite vorhanden sein muss.
 
+import { datenschutzBereit } from './datenschutz-zustimmung.js';
+
 export const SPEICHER_KEY = 'tankplaner-einfuehrung';
 /** Hochzählen, wenn die Einführung so viel Neues zeigt, dass alle sie noch einmal sehen sollen. */
 export const EINFUEHRUNG_STAND = 1;
@@ -303,7 +305,8 @@ function init() {
   // app.js räumt die Adresszeile beim Laden auf, darum die ursprüngliche Adresse des Seitenaufrufs nehmen.
   let suche = location.search;
   try { suche = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href).search || suche; } catch { /* alter Browser */ }
-  if (sollAutomatischZeigen(gespeichert, suche)) setTimeout(() => oeffnen(0), 450);
+  // Erst nach der Datenschutz-Bestätigung, damit nicht zwei Fenster übereinander liegen.
+  if (sollAutomatischZeigen(gespeichert, suche)) datenschutzBereit().then(() => setTimeout(() => oeffnen(0), 450));
 
   window.tankplanerEinfuehrung = { oeffnen, schliessen };
 }

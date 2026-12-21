@@ -4,6 +4,7 @@
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+import { leseName } from './spitzname.js';
 const VOTER_KEY = 'tankplaner-voter';
 const VOTED_KEY = 'tankplaner-stimmen';
 const MINE_KEY = 'tankplaner-meine-wuensche'; // { id: zuletzt gesehener Status }
@@ -113,6 +114,7 @@ function zeigen() {
           ${mine[w.id] ? '<span class="meta mein-tag">Dein Wunsch</span>' : ''}
         </div>
         <h3>${esc(w.titel)}</h3>
+        ${w.name ? `<p class="meta wunsch-von">von ${esc(w.name)}</p>` : ''}
         ${w.text ? `<p>${esc(w.text).replace(/\n/g, '<br>')}</p>` : ''}
         ${w.antwort ? `<p class="antwort"><span>Antwort vom Tankplaner</span>${esc(w.antwort).replace(/\n/g, '<br>')}</p>` : ''}
       </div>
@@ -151,6 +153,7 @@ async function einreichen(e) {
     const { wunsch } = await api('/api/wuensche', {
       titel: form.titel.value, text: form.text.value, kategorie: form.kategorie.value,
       website: form.website.value, voter: voterId(),
+      ...(form.mitname?.checked && leseName() ? { name: leseName() } : {}),
     });
     mine[wunsch.id] = wunsch.status;
     write(MINE_KEY, mine);
@@ -203,6 +206,14 @@ export function init() {
   if (!form) return;
   form.addEventListener('submit', einreichen);
   form.text.addEventListener('input', zaehlen);
+  const namensZeile = () => {
+    const name = leseName();
+    $('#wunsch-mitname').hidden = !name;
+    $('#wunsch-mitname-text').textContent = name ? `Mit meinem Spitznamen „${name}“ zeigen` : '';
+    if (!name) form.mitname.checked = false;
+  };
+  window.addEventListener('spitzname', namensZeile);
+  namensZeile();
   $('#wunsch-liste').addEventListener('click', (e) => {
     const btn = e.target.closest('.vote');
     if (btn && !btn.disabled) abstimmen(btn);
