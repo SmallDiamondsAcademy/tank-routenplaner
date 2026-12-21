@@ -37,7 +37,7 @@ test('stations: zwei Nutzer kurz nacheinander lösen nur einmal Tankerkönig-Anf
       tk++;
       return Response.json({ ok: true, stations: [{ id: '1', name: 'A', brand: 'Aral', lat: 51.48, lng: 7.21, diesel: 1.99, e10: 2.09, isOpen: true }] });
     }
-    if (u.hostname === 'opendata.cbs.nl') return Response.json({ value: [{ Perioden: '2026MM12DD19', BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
+    if (u.hostname === 'opendata.cbs.nl') return Response.json({ value: [{ Perioden: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10).replaceAll('-', ''), BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
     throw new Error('unerwartet ' + url);
   };
   const body = { coords: [[7.2, 51.48], [7.25, 51.48]], fuel: 'diesel' };
@@ -57,7 +57,7 @@ test('stations: Tankerkönig-Limit führt zu Hinweis statt Fehler', async () => 
   globalThis.fetch = async (url) => {
     const u = new URL(url);
     if (u.hostname === 'creativecommons.tankerkoenig.de') return new Response('', { status: 503 });
-    if (u.hostname === 'opendata.cbs.nl') return Response.json({ value: [{ Perioden: '2026MM12DD19', BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
+    if (u.hostname === 'opendata.cbs.nl') return Response.json({ value: [{ Perioden: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10).replaceAll('-', ''), BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
     throw new Error('unerwartet ' + url);
   };
   const res = await stations({ request: post('/api/stations', { coords: [[7.2, 51.48], [7.25, 51.48]] }), env });

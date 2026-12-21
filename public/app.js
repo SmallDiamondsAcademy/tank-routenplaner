@@ -348,7 +348,9 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
         ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
           <span class="meta">(Durchschnitt laut ${esc(prices.deAverage.source)}, Stand ${esc(prices.deAverage.date)}).</span>`
         : `Für ${FUEL_NAMES[fuel]} liegt kein Durchschnittspreis für Deutschland vor.`}
-      Live-Preise einzelner Tankstellen sind noch nicht freigeschaltet. Bis dahin findest du sie bei
+      ${prices.deLimit
+        ? 'Heute haben schon sehr viele gesucht, deshalb holt die App bis Mitternacht keine neuen Live-Preise mehr. Einzelne Tankstellen findest du so lange bei'
+        : 'Live-Preise einzelner Tankstellen sind noch nicht freigeschaltet. Bis dahin findest du sie bei'}
       <a href="https://www.clever-tanken.de" target="_blank" rel="noopener">clever-tanken.de</a> oder
       <a href="https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/kraftstoffpreise/" target="_blank" rel="noopener">ADAC Spritpreise</a>.</p>`
       : best ? `<div class="best">
@@ -359,7 +361,8 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
       </div>
       ${prices.fetchedAt ? `<p class="meta">Preise von ${formatTime(prices.fetchedAt)} Uhr. Quelle: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, Daten der MTS-K (CC BY 4.0).
         Damit die App für alle schnell bleibt, gelten abgerufene Preise 5 Minuten, bei viel Andrang höchstens 15.</p>` : ''}
-      ${prices.dePartial ? '<p class="meta">Für einen Teil der Strecke kamen gerade keine Preise. Viele Nutzer gleichzeitig? In ein paar Minuten noch einmal versuchen.</p>' : ''}`
+      ${prices.dePartial && prices.deLimit ? '<p class="meta">Heute haben schon sehr viele gesucht. Für einen Teil der Strecke gibt es deshalb erst ab Mitternacht wieder neue Preise.</p>'
+        : prices.dePartial ? '<p class="meta">Für einen Teil der Strecke kamen gerade keine Preise. Viele Nutzer gleichzeitig? In ein paar Minuten noch einmal versuchen.</p>' : ''}`
       : prices.deUnavailable ? '<p>Die Live-Preise für Deutschland sind gerade nicht erreichbar (viele Anfragen gleichzeitig). Bitte in ein paar Minuten noch einmal versuchen.</p>'
       : '<p>Auf dieser Strecke wurden keine geöffneten Tankstellen in Deutschland gefunden.</p>'}`;
 

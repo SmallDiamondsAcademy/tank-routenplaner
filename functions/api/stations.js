@@ -1,10 +1,11 @@
 import { rankStations, compareWithNl, dedupeById } from '../../lib/cost.js';
 import { FUELS } from '../../lib/tankerkoenig.js';
-import { gebiet, mittelpunkte, naheRoute, preiseFuer } from '../../lib/tk-gebiet.js';
+import { LimitError, gebiet, mittelpunkte, naheRoute, preiseFuer } from '../../lib/tk-gebiet.js';
 import { nlAveragePrices } from '../../lib/nl-price.js';
+import { sucheErlaubt } from '../../lib/tageslimit.js';
 import { deAveragePrice } from '../../lib/de-price.js';
 import { json, error, requireEnv, handleError } from '../../lib/http.js';
-import { cached } from '../../lib/cache.js';
+import { peek, remember } from '../../lib/cache.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 import { cumulativeKm, locateOnRoute, sliceRoute } from '../../lib/route-pos.js';
 import { nlStationsAlong } from '../../lib/nl-stations.js';
@@ -32,7 +33,7 @@ export async function onRequestPost({ request, env }) {
 
   // Ohne Tankerkönig-Schlüssel (Freischaltung dauert einige Tage) liefert die App trotzdem
   // Route, NL-Durchschnittspreise und Einkaufstipps, nur ohne Live-Preise für Deutschland.
-  if (!env?.TANKERKOENIG_API_KEY) {
+  const ohneLivePreise = async (extra, maxAge) => {
     const nl = await nlAverage();
     const nlPrice = nl[fuel] ?? null;
     const de = deAveragePrice(fuel);
@@ -44,15 +45,17 @@ export async function onRequestPost({ request, env }) {
         consumption,
         ...planning(nlStations, [], { rangeKm, routeKm, liters, consumption }),
         dePricesUnavailable: true,
+        ...extra,
         deAverage: de,
         referencePrice: de?.price ?? null,
         stations: [],
         nl: { ...nl, price: nlPrice },
         nlComparison: compareWithNl({ bestDePrice: de?.price, nlPrice, liters }),
       },
-      { maxAge: 300 },
+      { maxAge },
     );
-  }
+  };
+  if (!env?.TANKERKOENIG_API_KEY) return ohneLivePreise({}, 300);
 
   try {
     const apiKey = requireEnv(env, 'TANKERKOENIG_API_KEY');
@@ -61,17 +64,22 @@ export async function onRequestPost({ request, env }) {
     const found = [];
     const times = [];
     let missing = 0;
+    let deLimit = false;
+    let erlaubt; // Jede Suche zählt höchstens einmal, und nur, wenn sie neue Preise holt.
+    const darfNeu = () => (erlaubt ??= sucheErlaubt(env.ALARME));
     for (const p of points) {
       try {
-        const { value, cachedAt } = await gebiet(p, apiKey);
+        const { value, cachedAt } = await gebiet(p, apiKey, fetch, darfNeu);
         found.push(...preiseFuer(naheRoute(value, searchCoords), fuel));
         times.push(cachedAt);
       } catch (err) {
         if (/apikey|api-key|key/i.test(err.message)) throw err;
         // Einzelne Fehlschläge (z. B. Punkt in den Niederlanden oder Limit erreicht) überspringen.
+        if (err instanceof LimitError) deLimit = true;
         missing++;
       }
     }
+    if (deLimit && !found.length) return ohneLivePreise({ deLimit }, 0);
     // Ältester Abrufzeitpunkt, damit die Anzeige nie frischer wirkt, als die Daten sind.
     const fetchedAt = times.length ? times.sort()[0] : new Date().toISOString();
     const ranked = rankStations(dedupeById(found), { coords, liters, consumption });
@@ -89,6 +97,7 @@ export async function onRequestPost({ request, env }) {
         referencePrice,
         startPrice: startPrice(stations),
         fetchedAt,
+        deLimit,
         dePartial: missing > 0 && missing < points.length,
         deUnavailable: missing > 0 && missing === points.length,
         stations: markReachable(stations, rangeKm ?? Infinity).slice(0, 15),
@@ -102,9 +111,14 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-// CBS meldet den NL-Durchschnitt einmal täglich. Eine Stunde Zwischenspeicher reicht völlig.
+// CBS veröffentlicht den NL-Durchschnitt einmal pro Woche. Eine Stunde Zwischenspeicher reicht völlig,
+// den Rückfallwert nur kurz behalten.
 async function nlAverage() {
-  return (await cached('cbs:v1', 3600, () => nlAveragePrices())).value;
+  const hit = await peek('cbs:v2');
+  if (hit) return hit.value;
+  const value = await nlAveragePrices();
+  await remember('cbs:v2', value, value.source === 'CBS' ? 3600 : 600);
+  return value;
 }
 
 function withRoutePos(stations, coords, cum) {
