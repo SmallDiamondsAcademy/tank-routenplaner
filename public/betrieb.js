@@ -159,6 +159,7 @@ function hofDaten(d, titel = '') {
     ['Geöffnet', d.oeffnungszeiten],
     ['Webseite', d.website],
     ['Telefon', d.telefon],
+    ['E-Mail (öffentlich)', d.kontaktmail],
     ['Beschreibung', d.beschreibung],
   ].filter(([, v]) => v);
   return `<div class="${titel ? 'aenderung' : ''}">

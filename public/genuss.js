@@ -10,6 +10,7 @@ import { specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { loadAuto } from './auto.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { startGenuss } from './live.js';
+import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 
 export const GENUSS_KEY = 'tankplaner-genuss';
@@ -179,6 +180,7 @@ function stoppHtml(s) {
         ${specialBoxHtml(it)}${festBoxHtml(it)}
         ${it.mehr ? `<div class="meta">Spezialitäten: ${esc(it.mehr)}</div>` : ''}
         ${zeitenText(it) ? `<div class="meta">Geöffnet: ${esc(zeitenText(it))}${statusZeile(it)}</div>` : ''}
+        ${kontaktHtml(it)}
         <div class="meta small">ca. ${s.bleibMin} Min${[it.adresse, it.ort].filter(Boolean).length ? ` · ${esc([it.adresse, it.ort].filter(Boolean).join(', '))}` : ''}</div>
       </div></li>`;
   }

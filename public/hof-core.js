@@ -144,19 +144,24 @@ export function sortiere(hoefe, liste) {
 const TAGE_EN = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const TAGE_DE = { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So', PH: 'Feiertag' };
 
+const MONATE_DE = { Mar: 'Mär', May: 'Mai', Oct: 'Okt', Dec: 'Dez' };
+
 // OSM-Öffnungszeiten lesbar machen: „Mo-Fr 09:00-18:00; Su off“ → „Mo–Fr 09:00–18:00 · So zu“.
 export function oeffnungDeutsch(oh) {
   if (!oh) return '';
-  if (oh.trim() === '24/7') return 'rund um die Uhr';
+  if (oh.trim() === '24/7') return '24/7, rund um die Uhr';
   return oh
     .split(';')
     .map((r) => r.trim())
     .filter(Boolean)
     .map((r) => r
       .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, (d) => TAGE_DE[d])
+      .replace(/\b(Mar|May|Oct|Dec)\b/g, (m) => MONATE_DE[m])
       .replace(/\b(off|closed)\b/gi, 'zu')
+      .replace(/\bopen\b/gi, 'offen')
+      .replace(/"/g, '') // Bemerkungen wie "nach Vereinbarung"
       .replace(/(\d)-(\d)/g, '$1–$2')
-      .replace(/([A-Za-z])-([A-Za-z])/g, '$1–$2'))
+      .replace(/([A-Za-zä])-([A-Za-zä])/g, '$1–$2'))
     .join(' · ');
 }
 
@@ -311,9 +316,12 @@ export function specialVoraus(hoefe, progressKm, { bisKm = 8, gezeigt = new Set(
 
 // ---------- Öffnungszeiten-Text und Einkauf während der Navigation ----------
 
+// Automat ohne Angabe: als Annahme gekennzeichnet, gilt nirgends als sicher „jetzt offen“.
+export const RUND_ANGENOMMEN = '24/7 (bei Automaten üblich, nicht bestätigt)';
+
 // Öffnungszeiten eines Hofs als Text: Wochenplan lesbar, dazu ein Hinweis des Hofs; Freitext unverändert.
 export function zeitenText(h) {
-  if (!h?.oeffnungszeiten) return h?.oeffnungHinweis || '';
+  if (!h?.oeffnungszeiten) return h?.oeffnungHinweis || (h?.rundAngenommen ? RUND_ANGENOMMEN : '');
   if (h.oeffnungFrei) return h.oeffnungszeiten;
   return [oeffnungDeutsch(h.oeffnungszeiten), h.oeffnungHinweis].filter(Boolean).join(' · ');
 }

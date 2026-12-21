@@ -19,7 +19,7 @@ export async function onRequestGet({ env, request }) {
   const sprit = deAveragePrice(fuel) || deAveragePrice('e5');
   const box = umkreisBox(point, km);
   const [hofErg, kulturErg, naturErg, index] = await Promise.allSettled([
-    cached(`osm-hof-umkreis:v2:${pointsKey([point])}:${km}`, 7 * 86400,
+    cached(`osm-hof-umkreis:v3:${pointsKey([point])}:${km}`, 7 * 86400,
       () => fetchHofElements([point], { query: umkreisQuery(point, km * 1000) })),
     cached(`osm-ausflug-kultur:v1:${box.join(',')}`, 14 * 86400, () => fetchZiele(box, { teil: 'kultur' })),
     cached(`osm-ausflug-natur:v1:${box.join(',')}`, 14 * 86400, () => fetchZiele(box, { teil: 'natur' })),

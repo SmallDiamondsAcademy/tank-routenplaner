@@ -4,6 +4,7 @@
 import { produkt } from './hof-produkte.js';
 import { einkaufsTour, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
 import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml } from './hoflaeden.js';
+import { kontaktHtml } from './hof-kontakt.js';
 import { loadAuto } from './auto.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 
@@ -120,8 +121,8 @@ function specialsNaheHtml(hoefe, tourIds, km) {
       ${liste.map(({ hof: h }) => `<div class="hof-tipp-body">
           <div class="hof-head"><strong>${esc(h.name)}</strong> <span class="meta">${esc(h.ort || '')}${h.entfernungKm != null ? ` · ca. ${String(h.entfernungKm).replace('.', ',')} km` : ''}</span></div>
           ${specialBoxHtml(h)}
-          <div class="hof-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
-            ${h.telefon ? `<a href="tel:${esc(h.telefon.replace(/[^\d+]/g, ''))}">Anrufen</a>` : ''}</div>
+          <div class="hof-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a></div>
+          ${kontaktHtml(h)}
         </div>`).join('')}
       <p class="meta small">Von den Höfen selbst eingetragen, im Umkreis von ${km} km.</p>
     </div>`;
@@ -151,6 +152,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           ${specialBoxHtml(hof)}
           <div>Hier kaufen: ${produkte.map(name).join(', ')}</div>
           ${zeitenText(hof) ? `<div class="meta">Geöffnet: ${esc(zeitenText(hof))}${statusZeile(hof)}</div>` : ''}
+          ${kontaktHtml(hof)}
           ${hof.sortiment?.length ? sortimentHtml(hof.sortiment) : ''}
           ${hof.produkte.some((p) => produkte.includes(p.id) && !p.sicher) ? '<div class="meta">Angebot nur aus dem Namen vermutet, vorher kurz prüfen.</div>' : ''}
         </li>`;
