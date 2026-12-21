@@ -1,12 +1,15 @@
 // Live-Fahrt: Die Karte folgt dem GPS-Standort entlang der geplanten Route, zeigt die nächste
 // Tankstelle aus dem Tankplan und schlägt rechtzeitig Alarm (Ton, Vibration, Ansage, Mitteilung).
-// Läuft nur, solange die App offen und der Bildschirm an ist. Das ist eine Grenze von Web-Apps,
-// besonders auf dem iPhone. Deshalb hält die App den Bildschirm wach (Wake Lock).
+// Am zuverlässigsten, solange die App offen und der Bildschirm an ist (Wake Lock hält ihn wach).
+// Im Hintergrund (Telefonat, anderes App vorne) kommt meist kein GPS mehr: Dann schätzt die App die
+// Strecke weiter und sagt das Abbiegen trotzdem an, und eine Mitteilung zeigt das nächste Manöver.
+// Auf dem iPhone hält iOS Web-Apps im Hintergrund ganz an; dort geht das nicht.
 import {
   buildTrack, locate, targetsFrom, nextTarget, key, dueStage, rangeNow, rangeStatus,
   etaMin, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
   turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenTurn,
   VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks, rangeForConsumption,
+  schaetzeFortschritt, spokenTurnGeschaetzt, hintergrundText,
 } from './live-core.js';
 import { fetchTraffic } from './verkehr.js';
 import {
@@ -227,6 +230,7 @@ async function start(simulate, restore = null, hofVorab = null) {
     if (s) startSimulation();
   } else {
     s.watch = navigator.geolocation.watchPosition(onFix, onGeoError, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+    s.schaetzTimer = setInterval(schaetzTick, 2000);
     renderPanel();
   }
 }
@@ -316,6 +320,8 @@ function stop() {
   hideTopUp(false);
   if (s.watch != null) navigator.geolocation.clearWatch(s.watch);
   clearInterval(s.simTimer);
+  clearInterval(s.schaetzTimer);
+  naviMitteilungWeg();
   s.wakeLock?.release?.().catch(() => {});
   window.removeEventListener('popstate', onBack);
   speechSynthesis?.cancel?.();
@@ -350,8 +356,66 @@ function onVisibility() {
   if (!s) return;
   if (document.visibilityState === 'visible') {
     keepAwake();
-    banner('Willkommen zurück. Während die App im Hintergrund war, konnte sie dich nicht begleiten.', 'info', 5000);
+    naviMitteilungWeg();
+    if (s.geschaetzt) banner('Willkommen zurück. Im Hintergrund hat die App die Strecke geschätzt, jetzt zählt wieder das GPS.', 'info', 5000);
+    s.geschaetzt = false;
+  } else if (!s.simulate) {
+    // In den Hintergrund (Telefonat, anderes App): nächstes Manöver als Mitteilung, Ansagen laufen weiter.
+    naviMitteilung(s.turn, s.turnDistKm, false);
   }
+}
+
+// ---------- Im Hintergrund: Strecke schätzen und weiter ansagen ----------
+
+// Alle 2 s: Kommt kein GPS mehr (App im Hintergrund, Funkloch), Fortschritt aus letztem Tempo schätzen
+// und das nächste Abbiegen danach ansagen. Echte Standorte haben immer Vorrang.
+function schaetzTick() {
+  if (!s || s.simulate || s.arrived || s.offRouteKm > OFF_ROUTE_KM) return;
+  const est = schaetzeFortschritt({ progressKm: s.fixProgressKm ?? s.progressKm, fixAt: s.lastFixAt, now: Date.now(), speedKmh: s.speedKmh });
+  if (est == null) return;
+  s.geschaetzt = true;
+  const turn = nextStep(s.steps, est);
+  if (!turn || turn.type === 10) { naviMitteilungAlle30s(turn, turn ? turn.km - est : 0); return; }
+  const distKm = Math.max(0, turn.km - est);
+  if (!s.turnFired.has(turn.index)) s.turnFired.set(turn.index, new Set());
+  const fired = s.turnFired.get(turn.index);
+  // Geschätztes „Gleich …“ zählt getrennt, damit das echte „Jetzt …“ noch kommt, sobald GPS wieder da ist.
+  const f = new Set(fired);
+  if (fired.has('jetzt-g')) f.add('jetzt');
+  const prev = s.steps.slice(0, turn.index).reverse().find((st) => st.type !== 11 && st.type !== 6);
+  const stage = dueTurnCall(distKm, s.speedKmh, f, { type: turn.type, gapKm: prev ? turn.km - prev.km : Infinity, level: s.voice });
+  if (stage) {
+    fired.add('frueh');
+    if (stage.id === 'jetzt') fired.add('jetzt-g');
+    const text = spokenTurnGeschaetzt(turn, { stageId: stage.id, distKm, viaLegs: s.viaLegs });
+    say(`${text}.`, 'abbiegen', true);
+    navigator.vibrate?.(SOUNDS.bald.vibrate);
+    naviMitteilung(turn, distKm, true, true);
+    return;
+  }
+  naviMitteilungAlle30s(turn, distKm);
+}
+
+function naviMitteilungAlle30s(turn, distKm) {
+  if (document.visibilityState !== 'hidden' || Date.now() - (s.naviAt || 0) < 30000) return;
+  naviMitteilung(turn, distKm, true);
+}
+
+// Mitteilung mit dem nächsten Manöver. Leise, außer `laut` (dann vibriert sie wie eine Ansage).
+function naviMitteilung(turn, distKm, geschaetzt, laut = false) {
+  if (!s || !('Notification' in window) || Notification.permission !== 'granted') return;
+  s.naviAt = Date.now();
+  const body = hintergrundText(turn, distKm ?? 0, { geschaetzt, viaLegs: s.viaLegs });
+  navigator.serviceWorker?.ready.then((reg) => reg.showNotification('Tankplaner Navigation', {
+    body: `${body}${geschaetzt ? ' (geschätzt, App öffnen für GPS)' : ''}`,
+    tag: 'live-navi', renotify: laut, silent: !laut, icon: '/icons/icon-192.png', data: { live: true },
+    ...(laut ? { vibrate: SOUNDS.bald.vibrate } : {}),
+  })).catch(() => {});
+}
+
+function naviMitteilungWeg() {
+  navigator.serviceWorker?.ready.then((reg) => reg.getNotifications({ tag: 'live-navi' }))
+    .then((list) => list?.forEach((n) => n.close())).catch(() => {});
 }
 
 function askNotifications() {
@@ -377,6 +441,7 @@ function onFix(pos) {
   s.accuracy = accuracy;
   if (!s.navStarted) { s.navStarted = true; navigate(p, false); }
   update(p);
+  if (s) { s.fixProgressKm = s.progressKm; s.geschaetzt = s.geschaetzt && document.visibilityState === 'hidden'; }
 }
 
 function onGeoError(err) {
@@ -660,6 +725,7 @@ function useRoute(route, from, viaLegs) {
   const here = locate(from, s.track);
   s.idx = here.idx;
   s.progressKm = here.routeKm;
+  s.fixProgressKm = s.progressKm;
   s.baseKm -= s.progressKm;
   // Tankstellen auf der neuen Route einordnen (Straßen-km ab Start der neuen Route).
   const place = (x) => ({ ...x, routeKm: locate([x.lng, x.lat], s.track).routeKm });
