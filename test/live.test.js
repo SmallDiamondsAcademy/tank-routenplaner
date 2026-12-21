@@ -105,7 +105,10 @@ test('bearing: Osten = 90 Grad', () => {
   assert.ok(Math.abs(bearing([7, 51], [7.1, 51]) - 90) < 0.1);
 });
 
-import { turnText, nextStep, dueTurnCall, formatDistance, spokenDistance, turnAngle } from '../public/live-core.js';
+import {
+  turnText, nextStep, dueTurnCall, formatDistance, spokenDistance, turnAngle, spokenTurn,
+  voiceLevelFrom, nextVoiceLevel, speaks,
+} from '../public/live-core.js';
 
 test('turnText: Du-Form mit Straße, Kreisverkehr, Tankstelle und Ziel', () => {
   assert.equal(turnText({ type: 1, name: 'Hauptstraße' }), 'Rechts abbiegen auf Hauptstraße');
@@ -125,12 +128,49 @@ test('nextStep: überspringt Start und Geradeaus', () => {
   assert.equal(nextStep(undefined, 0), null);
 });
 
-test('dueTurnCall: Stufen je nach Tempo, jede nur einmal', () => {
+test('dueTurnCall: höchstens zwei Ansagen je Manöver, jede nur einmal', () => {
   assert.equal(dueTurnCall(1.2, 120).id, 'frueh');
   assert.equal(dueTurnCall(1.2, 40), null);
-  assert.equal(dueTurnCall(0.3, 120).id, 'gleich');
-  assert.equal(dueTurnCall(0.03, 30).id, 'jetzt');
-  assert.equal(dueTurnCall(0.3, 120, new Set(['gleich'])), null);
+  assert.equal(dueTurnCall(0.3, 40).id, 'frueh');
+  assert.equal(dueTurnCall(0.25, 120).id, 'jetzt');
+  assert.equal(dueTurnCall(0.05, 30).id, 'jetzt');
+  assert.equal(dueTurnCall(0.25, 120, new Set(['frueh', 'jetzt'])), null);
+  assert.equal(dueTurnCall(0.3, 40, new Set(['frueh'])), null);
+});
+
+test('dueTurnCall: nur „Jetzt“ bei dichten Manövern, leichten Kurven in der Stadt und „Nur Wichtiges“', () => {
+  assert.equal(dueTurnCall(0.3, 40, new Set(), { gapKm: 0.3 }), null);
+  assert.equal(dueTurnCall(0.05, 40, new Set(), { gapKm: 0.3 }).single, true);
+  assert.equal(dueTurnCall(0.3, 40, new Set(), { type: 5 }), null);
+  assert.equal(dueTurnCall(1.2, 120, new Set(), { type: 13 }).id, 'frueh');
+  assert.equal(dueTurnCall(1.2, 120, new Set(), { level: 'wichtig' }), null);
+  assert.equal(dueTurnCall(0.2, 120, new Set(), { level: 'wichtig' }).id, 'jetzt');
+  assert.equal(dueTurnCall(0.05, 30, new Set(), { level: 'aus' }), null);
+});
+
+test('spokenTurn: früh mit Entfernung und Straße, „Jetzt“ knapp', () => {
+  const st = { type: 1, name: 'Hauptstraße' };
+  assert.equal(spokenTurn(st, { stageId: 'frueh', distKm: 0.4 }), 'In 400 Metern rechts abbiegen auf Hauptstraße');
+  assert.equal(spokenTurn(st, { stageId: 'jetzt' }), 'Jetzt rechts abbiegen');
+  assert.equal(spokenTurn({ type: 13, name: 'A40' }, { stageId: 'jetzt', single: true }), 'Jetzt rechts halten Richtung A40');
+});
+
+test('Ansagen-Umfang: speichern, umschalten, was gesprochen wird', () => {
+  assert.equal(voiceLevelFrom(null), 'normal');
+  assert.equal(voiceLevelFrom(null, 'aus'), 'aus');
+  assert.equal(voiceLevelFrom('wichtig', 'aus'), 'wichtig');
+  assert.equal(voiceLevelFrom('quatsch'), 'normal');
+  assert.equal(nextVoiceLevel('normal'), 'wichtig');
+  assert.equal(nextVoiceLevel('wichtig'), 'aus');
+  assert.equal(nextVoiceLevel('aus'), 'normal');
+  assert.equal(speaks('normal', 'tank-vorschau'), true);
+  assert.equal(speaks('wichtig', 'tank-vorschau'), false);
+  assert.equal(speaks('wichtig', 'tank-jetzt'), true);
+  assert.equal(speaks('normal', 'stau'), true);
+  assert.equal(speaks('wichtig', 'stau'), false);
+  assert.equal(speaks('wichtig', 'stau-gross'), true);
+  assert.equal(speaks('normal', 'neuberechnung'), false);
+  assert.equal(speaks('aus', 'abbiegen'), false);
 });
 
 test('Entfernungen wie im Navi', () => {

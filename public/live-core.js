@@ -198,21 +198,65 @@ export function nextStep(steps, progressKm) {
   return null;
 }
 
-// Ansagen je Manöver: früh, kurz davor, jetzt. Auf der Autobahn früher.
+// Ansagen je Manöver: höchstens zweimal, einmal vorher („In 500 Metern …“) und einmal kurz davor („Jetzt …“).
+// Auf der Autobahn früher. Leichte Kurven und Spurhalten („Links halten“) nur einmal kurz davor,
+// außer bei Autobahntempo (dort sind das meist Ausfahrten und Abzweige).
 export function turnStages(speedKmh) {
   const fast = speedKmh > 80;
   return [
-    { id: 'frueh', km: fast ? 1.5 : 0.5 },
-    { id: 'gleich', km: fast ? 0.4 : 0.15 },
-    { id: 'jetzt', km: fast ? 0.1 : 0.04 },
+    { id: 'frueh', km: fast ? 1.5 : 0.4 },
+    { id: 'jetzt', km: fast ? 0.3 : 0.1 },
   ];
 }
 
-export function dueTurnCall(distKm, speedKmh, fired = new Set()) {
-  const due = turnStages(speedKmh).filter((s) => distKm <= s.km);
-  if (!due.length) return null;
-  const tightest = due[due.length - 1];
-  return fired.has(tightest.id) ? null : tightest;
+const MINOR_TURNS = new Set([4, 5, 12, 13]);
+
+// Welche Ansage ist für dieses Manöver fällig?
+// `gapKm`: Abstand zum vorigen Manöver. Ist er kürzer als die frühe Ansage, kommt nur „Jetzt …“,
+// sonst folgen zwei Ansagen direkt aufeinander. `level`: Ansagen-Umfang (siehe unten).
+export function dueTurnCall(distKm, speedKmh, fired = new Set(), { type = 1, gapKm = Infinity, level = 'normal' } = {}) {
+  if (level === 'aus') return null;
+  const [early, now] = turnStages(speedKmh);
+  const fast = speedKmh > 80;
+  const single = level === 'wichtig' || gapKm < early.km + 0.2 || (MINOR_TURNS.has(type) && !fast);
+  if (distKm <= now.km) return fired.has('jetzt') ? null : { ...now, single };
+  if (distKm <= early.km && !single) return fired.has('frueh') ? null : { ...early, single };
+  return null;
+}
+
+// Gesprochener Text für ein Manöver. Frühe Ansage mit Entfernung und Straße,
+// „Jetzt“-Ansage knapp ohne Straße, außer es ist die einzige Ansage für dieses Manöver.
+export function spokenTurn(step, { stageId, single = false, distKm = 0, viaLegs = 0 } = {}) {
+  const withName = stageId === 'frueh' || single;
+  const text = turnText(withName ? step : { ...step, name: '' }, viaLegs).replace(/^./, (ch) => ch.toLowerCase());
+  return stageId === 'frueh' ? `${spokenDistance(distKm)} ${text}` : `Jetzt ${text}`;
+}
+
+// ---------- Ansagen-Umfang: Normal / Nur Wichtiges / Aus ----------
+
+export const VOICE_KEY = 'tankplaner-ansagen';
+export const VOICE_LEVELS = ['normal', 'wichtig', 'aus'];
+export const VOICE_LABELS = { normal: 'Ansagen', wichtig: 'Nur Wichtiges', aus: 'Stumm' };
+
+// Gespeicherten Umfang lesen. Wer früher „Ton aus“ gewählt hatte, bleibt stumm.
+export function voiceLevelFrom(stored, oldSound = null) {
+  if (VOICE_LEVELS.includes(stored)) return stored;
+  return oldSound === 'aus' ? 'aus' : 'normal';
+}
+
+export function nextVoiceLevel(level) {
+  return VOICE_LEVELS[(VOICE_LEVELS.indexOf(level) + 1) % VOICE_LEVELS.length];
+}
+
+// Was wird bei welchem Umfang gesprochen? Alles andere erscheint nur als Hinweis auf dem Bildschirm.
+// Neuberechnung der Route und kleine Verkehrsmeldungen werden nie angesagt.
+const SPOKEN = {
+  normal: new Set(['abbiegen', 'tank-vorschau', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau', 'stau-gross', 'ausweichen', 'neues-ziel', 'ankunft']),
+  wichtig: new Set(['abbiegen', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau-gross', 'ausweichen', 'neues-ziel']),
+  aus: new Set(),
+};
+export function speaks(level, kind) {
+  return (SPOKEN[level] || SPOKEN.normal).has(kind);
 }
 
 // Entfernung wie im Navi: „350 m“, „1,5 km“.
