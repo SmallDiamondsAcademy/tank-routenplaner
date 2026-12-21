@@ -133,6 +133,24 @@ test('Melden: nach drei Anschlüssen sind Specials und Termine weg, der Hof blei
   assert.ok(!env.ALARME.data.has(`hofmeldung:${id}`));
 });
 
+test('Melden: ein nie bestätigter Hof verschwindet ganz, nach „Alles in Ordnung“ nicht noch einmal', async () => {
+  const env = neueEnv();
+  const { id, schluessel } = await (await eintragen({ request: post(HOF), env })).json();
+  const meld = (ip) => melden({ request: post({ id, grund: 'gibtsnicht' }, ip), env });
+  await meld('5.0.0.1');
+  await meld('5.0.0.2');
+  assert.equal(index(env).length, 1);
+  await meld('5.0.0.3');
+  assert.equal(index(env).length, 0);
+  // Der Hof kann sich nicht selbst wieder einblenden
+  await eigenPost({ request: post({ ...HOF, mehr: 'Honig' }, '1.1.1.1', { 'x-hof-schluessel': schluessel }), env });
+  assert.equal(index(env).length, 0);
+  await admin(env, { id, aktion: 'meldung-erledigt' });
+  assert.equal(index(env)[0].mehr, 'Honig');
+  for (const n of [4, 5, 6, 7]) await meld(`5.0.0.${n}`);
+  assert.equal(index(env).length, 1);
+});
+
 test('Melde-Knopf nur bei selbst eingetragenen Höfen', () => {
   assert.equal(meldenKnopf({ id: 'node-1', name: 'X' }), '');
   assert.match(meldenKnopf({ id: 'hof-abc123', name: '<b>', eingetragen: true }), /data-hof-melden="abc123" data-hof-name="&lt;b&gt;"/);

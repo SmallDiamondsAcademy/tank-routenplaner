@@ -1,6 +1,6 @@
 // Hoffeste und Veranstaltungen der Höfe: Hoffest, Tag des offenen Hofs, Kartoffelfest, Adventsmarkt auf dem Hof …
 // Ein Hof trägt sie selbst ein (gratis): Titel, Datum (bis 3 Tage lang), Uhrzeit als kurzer Text, Beschreibung.
-// Bei freigeschalteten Höfen gelten sie sofort, wie die Saison-Specials. Vorbei = fällt von selbst weg.
+// Sie gelten sofort, wie die Saison-Specials. Vorbei = fällt von selbst weg.
 // Gemeinsam für Server (Prüfung beim Speichern) und App (Anzeige), deshalb ohne DOM.
 import { heute } from './hof-specials.js';
 import { pruefeTexte } from './wortfilter.js';

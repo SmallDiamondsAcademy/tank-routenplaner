@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pruefeSpecials, aktuelleSpecials, nichtAbgelaufen, specialZeile, heute } from '../public/hof-specials.js';
 import { besonderheit, hoefeMitSpecials, specialVoraus, tippAngebot } from '../public/hof-core.js';
-import { parseHof, oeffentlich, gleicheDaten } from '../lib/hoefe.js';
+import { parseHof, oeffentlich } from '../lib/hoefe.js';
 
 // live-hof.js hängt über hoflaeden.js an window; für den Test reicht ein Platzhalter.
 globalThis.window ??= { addEventListener() {} };
@@ -62,8 +62,6 @@ test('Hof-Formular nimmt Specials an und hält sie aus den geprüften Daten hera
   assert.equal(value.specials.length, 1);
   assert.equal(value.daten.specials, undefined);
   assert.match(parseHof({ ...formular, specials: [{ ...gans, titel: 'x' }] }).error, /Titel/);
-  // Nur Specials geändert → Daten gleich → keine neue Prüfung nötig.
-  assert.ok(gleicheDaten(value.daten, parseHof(formular).value.daten));
 });
 
 test('öffentlicher Eintrag enthält nur nicht abgelaufene Specials', () => {
