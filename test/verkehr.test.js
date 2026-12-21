@@ -162,7 +162,8 @@ test('verkehr-core: was bremst, was umfahren wird, und ob es sich lohnt', () => 
   assert.deepEqual(avoidPoints([stau, klein, warn, sperr], [[7.5, 51.451]]), [[7.2, 51.45]], 'nicht direkt am Ziel');
   assert.equal(delaySum([stau, klein, sperr]), 20);
 
-  assert.deepEqual(compareRoutes({ baseMin: 60, altMin: 70, delayMin: 20 }), { saveMin: 10, worth: true, unknown: false });
+  assert.equal(compareRoutes({ baseMin: 60, altMin: 70, delayMin: 20 }).worth, true);
+  assert.equal(compareRoutes({ baseMin: 60, altMin: 70, delayMin: 20 }).saveMin, 10);
   assert.equal(compareRoutes({ baseMin: 60, altMin: 85, delayMin: 20 }).worth, false);
   assert.equal(compareRoutes({ baseMin: 60, altMin: 90, closed: true }).worth, true);
   assert.equal(compareRoutes({ baseMin: 60, altMin: 70, delayMin: 0 }).unknown, true);
@@ -183,4 +184,36 @@ test('voiceKind: was angesagt wird und was nur auf dem Bildschirm steht', () => 
   assert.equal(voiceKind({ kind: 'stau', delayMin: 3 }), null);
   assert.equal(voiceKind({ kind: 'stau', what: 'Stehender Verkehr' }), 'stau-gross');
   assert.equal(voiceKind({ kind: 'warnung', what: 'Baustelle' }), null);
+});
+
+import { kostenText, MIN_SAVE_MIN } from '../public/verkehr-core.js';
+
+test('compareRoutes: Ausweichen nur, wenn es echt Zeit spart und sich beim Sprit rechnet', () => {
+  const base = { baseMin: 60, baseKm: 100, consumption: 6.5, price: 1.8 };
+  // 8 Minuten gespart: zu wenig, auch ohne Umweg.
+  const wenig = compareRoutes({ ...base, altMin: 72, altKm: 101, delayMin: 20 });
+  assert.equal(wenig.worth, false);
+  assert.equal(wenig.reason, 'zeit');
+  // 15 Minuten gespart (3 € wert), 10 km Umweg (1,17 €): lohnt sich.
+  const gut = compareRoutes({ ...base, altMin: 65, altKm: 110, delayMin: 20 });
+  assert.equal(gut.worth, true);
+  assert.equal(gut.saveMin, 15);
+  assert.equal(gut.extraEur, 1.17);
+  assert.equal(gut.netEur, 1.83);
+  // 12 Minuten gespart (2,40 €), aber 40 km Umweg (4,68 €): zu teuer.
+  const teuer = compareRoutes({ ...base, altMin: 68, altKm: 140, delayMin: 20 });
+  assert.equal(teuer.worth, false);
+  assert.equal(teuer.reason, 'kosten');
+  // Ohne bekannte Verzögerung keine Empfehlung mehr (nur Anzeige).
+  assert.equal(compareRoutes({ ...base, altMin: 62, altKm: 102, delayMin: 0 }).worth, false);
+  // Sperrung: immer ausweichen, Mehrkosten werden genannt.
+  const sperr = compareRoutes({ ...base, altMin: 90, altKm: 130, closed: true });
+  assert.equal(sperr.worth, true);
+  assert.equal(sperr.extraKm, 30);
+  assert.equal(MIN_SAVE_MIN, 10);
+
+  assert.equal(kostenText(gut), 'etwa 1,17 € mehr Sprit (10 km Umweg)');
+  assert.equal(kostenText({ extraKm: -3, extraEur: -0.35 }), 'spart auch Sprit');
+  assert.equal(kostenText({ extraKm: 0.4, extraEur: 0.05 }), 'kaum Umweg');
+  assert.equal(kostenText({ extraKm: null, extraEur: 0 }), '');
 });
