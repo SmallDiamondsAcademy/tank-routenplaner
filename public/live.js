@@ -17,6 +17,9 @@ import {
 } from './getankt.js';
 import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
+import { hoefeDerRoute, loadList, listeHtml, bindListe } from './hoflaeden.js';
+import { einkaufUnterwegs } from './hof-core.js';
+import { produkt } from './hof-produkte.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
 import { stoppsEinordnen } from './genuss-core.js';
 import {
@@ -73,6 +76,68 @@ export function setTrip(t) {
        und lotst dich mit Abbiegehinweisen und Sprachansage hin und weiter zum Ziel.
        Vor der Tankstelle meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt mit Ton und Vibration.`
     : 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
+  renderEinkauf();
+}
+
+// ---------- „Unterwegs beim Hof einkaufen“ ----------
+// Schalter auf der Startkarte: Ist er an, plant die Live-Fahrt die Hofläden für die Einkaufsliste als
+// Zwischenstopps ein, und zwar nur solche, die bei der geschätzten Ankunft offen haben. Gemerkt wird nur an/aus.
+const EINKAUF_KEY = 'tankplaner-live-einkauf';
+const einkaufAn = () => localStorage.getItem(EINKAUF_KEY) === 'an';
+const uhr = (d) => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+const produktNamen = (ids) => ids.map((id) => { const p = produkt(id); return p ? `${p.icon} ${p.label}` : id; });
+
+function einkaufPlanJetzt() {
+  if (!trip) return null;
+  const hoefe = hoefeDerRoute();
+  if (!hoefe) return null;
+  const kmh = trip.route.durationMin > 0 ? (trip.route.distanceKm / trip.route.durationMin) * 60 : 70;
+  return einkaufUnterwegs(hoefe, loadList(), { kmh });
+}
+
+function renderEinkauf() {
+  const box = $('#live-einkauf');
+  if (!box || !trip) return;
+  const an = einkaufAn();
+  $('#live-einkauf-an').checked = an;
+  const info = box.querySelector('[data-einkauf-info]');
+  const listeEl = box.querySelector('[data-einkauf-liste]');
+  const liste = loadList();
+  listeEl.hidden = !an || liste.size > 0;
+  if (!an) {
+    info.textContent = 'Plant Hofläden an deiner Strecke als Zwischenstopps ein, passend zu deiner Einkaufsliste und nur, wenn sie bei deiner Ankunft offen haben.';
+    return;
+  }
+  if (!liste.size) {
+    info.textContent = 'Was brauchst du? Kreuz es an, dann suche ich die passenden Hofläden an der Strecke.';
+    if (!listeEl.innerHTML) { listeEl.innerHTML = listeHtml(liste); bindListe(listeEl); }
+    return;
+  }
+  listeEl.innerHTML = '';
+  const plan = einkaufPlanJetzt();
+  if (!plan) { info.textContent = 'Hofläden an der Strecke werden noch gesucht …'; return; }
+  if (!plan.stopps.length) {
+    info.innerHTML = `Für ${esc(produktNamen([...liste]).join(', '))} hat gerade kein Hof an der Strecke offen.${plan.zu.length ? ` ${plan.zu.length} ${plan.zu.length === 1 ? 'Hof hätte' : 'Höfe hätten'} es, ${plan.zu.length === 1 ? 'hat' : 'haben'} bei deiner Ankunft aber zu.` : ''} Die Navigation fährt dann direkt.`;
+    return;
+  }
+  const zeilen = plan.stopps.map(({ hof, produkte, ankunft }) => `<li><strong>${esc(hof.name)}</strong>
+      <span class="meta">${esc(produktNamen(produkte).join(', '))} · an ca. ${uhr(ankunft)} Uhr · Umweg ca. ${hof.detourMin} Min</span></li>`).join('');
+  info.innerHTML = `${plan.stopps.length === 1 ? 'Dieser Hof wird' : `Diese ${plan.stopps.length} Höfe werden`} als Zwischenstopp eingeplant:
+    <ol class="live-einkauf-stopps">${zeilen}</ol>
+    ${plan.fehlt.length ? `<span>Nicht unterwegs zu bekommen: ${esc(produktNamen(plan.fehlt).join(', '))}.</span>` : ''}`;
+}
+
+// Vor dem Start: geplante Einkaufs-Stopps in die Fahrt übernehmen (oder alte entfernen).
+function einkaufVorbereiten() {
+  if (!trip) return;
+  if (trip.genussArt === 'einkauf') { delete trip.genuss; delete trip.genussArt; }
+  if (trip.genuss || !einkaufAn()) return;
+  const plan = einkaufPlanJetzt();
+  if (!plan?.stopps.length) return;
+  trip.genuss = plan.stopps.map(({ hof, produkte }) => ({
+    id: hof.id, name: hof.name, typ: 'hof', lat: hof.lat, lng: hof.lng, kaufen: produktNamen(produkte),
+  }));
+  trip.genussArt = 'einkauf';
 }
 
 // Genussroute (Ausflug mit Hofläden und Ausflugszielen) als Live-Fahrt: Rundfahrt über alle Stopps.
@@ -87,6 +152,7 @@ export function startGenuss({ start: from, label = 'Start', route, stopps, simul
     wahl: { preference: 'fastest' },
     settings: { fuel: auto.fuel, consumption: auto.consumption },
     genuss: stopps.map(({ id, name, typ, lat, lng }) => ({ id, name, typ, lat, lng })),
+    genussArt: 'genuss',
   };
   start(simulate);
 }
@@ -133,8 +199,14 @@ export function setupLive() {
     const km = e.detail?.voll ? fullRangeKm(loadAuto()) : Number(e.detail?.km);
     if (Number.isFinite(km) && km > 0) setRange(km);
   });
-  card.querySelector('[data-live="start"]').addEventListener('click', () => start(false));
-  card.querySelector('[data-live="probe"]').addEventListener('click', () => start(true));
+  card.querySelector('[data-live="start"]').addEventListener('click', () => { einkaufVorbereiten(); start(false); });
+  card.querySelector('[data-live="probe"]').addEventListener('click', () => { einkaufVorbereiten(); start(true); });
+  $('#live-einkauf-an')?.addEventListener('change', (e) => {
+    try { localStorage.setItem(EINKAUF_KEY, e.target.checked ? 'an' : 'aus'); } catch { /* privater Modus */ }
+    renderEinkauf();
+  });
+  window.addEventListener('hofliste', renderEinkauf);
+  window.addEventListener('tankplaner:hoflaeden', renderEinkauf);
   $('#live-ende').addEventListener('click', stop);
   $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); } });
   $('#live-ton').addEventListener('click', cycleVoice);
@@ -237,7 +309,11 @@ async function start(simulate, restore = null, hofVorab = null) {
   setupMap();
   hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp, stopId: s.hofStop?.id });
   regionStart();
-  if (trip.genuss && !restore) banner(`🧺 Genussroute: ${trip.genuss.length} Stopps. Erster: ${trip.genuss[0]?.name || ''}. Viel Spaß!`, 'ok', 7000);
+  if (trip.genuss && !restore) {
+    banner(trip.genussArt === 'einkauf'
+      ? `🧺 Einkauf unterwegs: ${trip.genuss.length === 1 ? '1 Hofladen' : `${trip.genuss.length} Hofläden`} eingeplant. Erster: ${trip.genuss[0]?.name || ''}, danach weiter zum Ziel.`
+      : `🧺 Genussroute: ${trip.genuss.length} Stopps. Erster: ${trip.genuss[0]?.name || ''}. Viel Spaß!`, 'ok', 7000);
+  }
   if (hofVorab) banner(`🧺 Los geht's zu ${hofVorab.name}, danach weiter zum Ziel.`, 'ok', 6000);
   pauseStart({ map: liveMap, track: s.track, stop: hofAlsStopp, say, simulate, restore: restore?.st?.pause });
   await keepAwake();
@@ -753,8 +829,10 @@ function checkGenuss(point) {
   g.erledigt = true;
   const next = s.genuss.find((x) => !x.erledigt);
   if (there) {
-    const weiter = next ? ` Danach geht es weiter zu ${next.name}.` : ' Danach geht es zurück zum Start.';
-    banner(`${g.typ === 'hof' ? '🧺' : '📍'} Du bist da: ${g.name}. Viel Spaß!${weiter}`, 'ok', 10000);
+    const einkauf = trip?.genussArt === 'einkauf';
+    const weiter = next ? ` Danach geht es weiter zu ${next.name}.` : einkauf ? ' Danach geht es weiter zum Ziel.' : ' Danach geht es zurück zum Start.';
+    const kaufen = g.kaufen?.length ? ` Hier gibt es: ${g.kaufen.join(', ')}.` : ' Viel Spaß!';
+    banner(`${g.typ === 'hof' ? '🧺' : '📍'} Du bist da: ${g.name}.${kaufen}${weiter}`, 'ok', 10000);
     say(`Du bist da: ${g.name}.`, 'ankunft');
   }
 }
@@ -1470,8 +1548,9 @@ function renderPanel() {
     const nr = s.genuss.indexOf(g) + 1;
     const dist = Math.max(0, (g.routeKm ?? s.progressKm) - s.progressKm);
     el.innerHTML = `<div class="live-text">
-        <span class="eyebrow">Genussroute · Stopp ${nr} von ${s.genuss.length}</span>
+        <span class="eyebrow">${trip?.genussArt === 'einkauf' ? 'Einkauf unterwegs' : 'Genussroute'} · Stopp ${nr} von ${s.genuss.length}</span>
         <strong>${g.typ === 'hof' ? '🧺' : '📍'} ${esc(g.name)}</strong>
+        ${g.kaufen?.length ? `<span class="meta">${esc(g.kaufen.join(', '))}</span>` : ''}
       </div>
       <div class="live-dist"><strong>${km1(dist)}</strong><span>km</span></div>`;
   } else {

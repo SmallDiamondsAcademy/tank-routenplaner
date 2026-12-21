@@ -1,6 +1,16 @@
 // Hof-Seite, Aushang und Einbau-Ansicht: Karte, Teilen, Drucken und (eingebettet) die eigene Höhe an die Webseite melden.
 // Kein Zähler, keine Cookies, nichts wird gespeichert.
 
+import { statusText } from './oeffnung-core.js';
+
+// „Jetzt offen · bis 18:00 Uhr“ nach der Uhr des Besuchers.
+document.querySelectorAll('.hs-status[data-plan]').forEach((el) => {
+  const t = statusText(el.dataset.plan);
+  if (!t) return;
+  el.textContent = t;
+  el.classList.add(t.startsWith('Jetzt offen') ? 'offen' : 'zu');
+});
+
 const karte = document.getElementById('hs-karte');
 if (karte && window.L) {
   const ll = [Number(karte.dataset.lat), Number(karte.dataset.lng)];

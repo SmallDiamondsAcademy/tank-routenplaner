@@ -3,7 +3,7 @@
 // Natur) zu einer Rundfahrt mit Uhrzeiten. Start per Live-Fahrt oder Probefahrt.
 // Gespeichert wird nur auf diesem Gerät: eingetippter Startort, Dauer, Tag und Interessen (nie der GPS-Standort).
 import { ARTEN, DAUER, planeGenussroute, regionenBei } from './genuss-core.js';
-import { fahrtkosten, oeffnungDeutsch } from './hof-core.js';
+import { fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile } from './hof-core.js';
 import { hoefeMitFesten, festZeile } from './hof-feste.js';
 import { REGIONEN } from './regionen.js';
 import { specialBoxHtml, festBoxHtml } from './hoflaeden.js';
@@ -155,7 +155,7 @@ function stoppHtml(s) {
         ${s.gruende?.filter((g) => !/^[🎁🎪]/u.test(g)).length ? `<div class="meta">${esc(s.gruende.filter((g) => !/^[🎁🎪]/u.test(g)).slice(0, 3).join(' · '))}</div>` : ''}
         ${specialBoxHtml(it)}${festBoxHtml(it)}
         ${it.mehr ? `<div class="meta">Spezialitäten: ${esc(it.mehr)}</div>` : ''}
-        ${it.oeffnungszeiten ? `<div class="meta">Geöffnet: ${esc(it.oeffnungFrei ? it.oeffnungszeiten : oeffnungDeutsch(it.oeffnungszeiten))}</div>` : ''}
+        ${zeitenText(it) ? `<div class="meta">Geöffnet: ${esc(zeitenText(it))}${statusZeile(it)}</div>` : ''}
         <div class="meta small">ca. ${s.bleibMin} Min${[it.adresse, it.ort].filter(Boolean).length ? ` · ${esc([it.adresse, it.ort].filter(Boolean).join(', '))}` : ''}</div>
       </div></li>`;
   }

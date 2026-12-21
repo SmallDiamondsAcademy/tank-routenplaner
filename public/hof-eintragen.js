@@ -6,6 +6,7 @@ import { PRODUKTE } from './hof-produkte.js';
 import { sortimentAusCsv, vorlageCsv, KATEGORIE_HILFE } from './hof-tabelle.js';
 import { hofPfad, einbauCode } from './hof-seite-core.js';
 import { SPECIALS_MAX, TITEL_MAX, TEXT_MAX, EINHEIT_MAX, heute } from './hof-specials.js';
+import { TAGE, TAG_NAMEN, planAus, wocheAus } from './oeffnung-core.js';
 import { FESTE_MAX, FEST_TITEL_MAX, FEST_TEXT_MAX, FEST_ZEIT_MAX, plusTage } from './hof-feste.js';
 
 const KEY = 'tankplaner-hof-schluessel';
@@ -276,6 +277,78 @@ function festeBinden() {
   });
 }
 
+// ---------- Öffnungszeiten als Wochenplan ----------
+// Pro Tag: Haken „offen“, ein Zeitfenster und auf Wunsch ein zweites (Mittagspause).
+
+function zeitenZeigen(plan = '') {
+  const w = wocheAus(plan) || wocheAus('');
+  form.elements.rund.checked = w.rund;
+  $('#hof-zeiten-tage').innerHTML = TAGE.map((t) => {
+    const [a = ['', ''], b = null] = w.woche[t];
+    const offen = w.woche[t].length > 0;
+    return `<div class="hof-zeiten-tag${offen ? ' offen' : ''}" data-tag="${t}">
+        <label class="hof-check"><input type="checkbox" data-z="offen" ${offen ? 'checked' : ''}> <span>${TAG_NAMEN[t]}</span></label>
+        <span class="hof-zeiten-fenster">
+          <input type="time" data-z="von1" value="${esc(a[0] || '09:00')}" aria-label="${TAG_NAMEN[t]} von">
+          <span aria-hidden="true">–</span>
+          <input type="time" data-z="bis1" value="${esc(a[1] || '18:00')}" aria-label="${TAG_NAMEN[t]} bis">
+        </span>
+        <span class="hof-zeiten-fenster zwei" ${b ? '' : 'hidden'}>
+          <span class="meta">und</span>
+          <input type="time" data-z="von2" value="${esc(b?.[0] || '14:00')}" aria-label="${TAG_NAMEN[t]} zweites Fenster von">
+          <span aria-hidden="true">–</span>
+          <input type="time" data-z="bis2" value="${esc(b?.[1] || '18:00')}" aria-label="${TAG_NAMEN[t]} zweites Fenster bis">
+        </span>
+        <button type="button" class="link-btn" data-z="pause">${b ? '− Pause entfernen' : '＋ Mittagspause'}</button>
+      </div>`;
+  }).join('');
+  zeitenRund();
+}
+
+function zeitenRund() {
+  $('#hof-zeiten-tage').hidden = form.elements.rund.checked;
+  document.querySelector('.hof-zeiten-knoepfe').hidden = form.elements.rund.checked;
+}
+
+function zeitenPlan() {
+  const woche = {};
+  document.querySelectorAll('.hof-zeiten-tag').forEach((row) => {
+    const v = (k) => row.querySelector(`[data-z="${k}"]`).value;
+    if (!row.querySelector('[data-z="offen"]').checked) { woche[row.dataset.tag] = []; return; }
+    const f = [[v('von1'), v('bis1')]];
+    if (!row.querySelector('.zwei').hidden) f.push([v('von2'), v('bis2')]);
+    woche[row.dataset.tag] = f;
+  });
+  return planAus(woche, { rund: form.elements.rund.checked });
+}
+
+function zeitenBinden() {
+  zeitenZeigen();
+  form.elements.rund.addEventListener('change', zeitenRund);
+  const box = $('#hof-zeiten-tage');
+  box.addEventListener('change', (e) => {
+    if (e.target.dataset.z === 'offen') e.target.closest('.hof-zeiten-tag').classList.toggle('offen', e.target.checked);
+  });
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-z="pause"]');
+    if (!b) return;
+    const zwei = b.closest('.hof-zeiten-tag').querySelector('.zwei');
+    zwei.hidden = !zwei.hidden;
+    if (!zwei.hidden) {
+      const row = b.closest('.hof-zeiten-tag');
+      if (row.querySelector('[data-z="bis1"]').value === '18:00') row.querySelector('[data-z="bis1"]').value = '12:30';
+    }
+    b.textContent = zwei.hidden ? '＋ Mittagspause' : '− Pause entfernen';
+  });
+  document.querySelector('[data-zeiten="werktage"]').addEventListener('click', () => {
+    const w = wocheAus(zeitenPlan());
+    if (!w) return;
+    for (const t of ['Tu', 'We', 'Th', 'Fr']) w.woche[t] = w.woche.Mo.map((f) => [...f]);
+    zeitenZeigen(planAus(w.woche));
+  });
+  document.querySelector('[data-zeiten="leeren"]').addEventListener('click', () => zeitenZeigen(''));
+}
+
 // ---------- Formular ----------
 
 function formularDaten() {
@@ -286,7 +359,7 @@ function formularDaten() {
     lat: lage?.[0], lng: lage?.[1],
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
     mehr: f.mehr.value, sortiment, specials, feste,
-    oeffnungszeiten: f.oeffnungszeiten.value, website: f.website.value, telefon: f.telefon.value,
+    oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, telefon: f.telefon.value,
     beschreibung: f.beschreibung.value, email: f.email.value, zustimmung: f.zustimmung.checked, fax: f.fax.value,
   };
 }
@@ -298,6 +371,7 @@ function formularFuellen(d, email) {
   f.email.value = email || '';
   f.zustimmung.checked = true;
   produkteZeigen(d.produkte || []);
+  zeitenZeigen(d.oeffnungsplan || '');
   sortiment = d.sortiment || [];
   tabelleZeigen();
   specialsZeigen();
@@ -557,6 +631,7 @@ function init() {
   specialsBinden();
   festeZeigen();
   festeBinden();
+  zeitenBinden();
   karte();
   $('#hof-suchen').addEventListener('click', adresseSuchen);
   $('#hof-vorlage').addEventListener('click', vorlageLaden);
