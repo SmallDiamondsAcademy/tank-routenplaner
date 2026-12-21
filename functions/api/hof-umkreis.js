@@ -6,8 +6,8 @@ import { json, error, handleError } from '../../lib/http.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 
 // GET /api/hof-umkreis?lat=51.48&lon=7.22&km=20&fuel=diesel
-// → { hoflaeden, sprit } Hofläden und Hofautomaten im Umkreis (höchstens 30 km) für die Einkaufstour,
-//   dazu der DE-Durchschnittspreis des Kraftstoffs für die Fahrtkosten.
+// → { hoflaeden, sprit } Hofläden und Hofautomaten im Umkreis (höchstens 30 km) für die Goldroute,
+//   dazu der DE-Durchschnittspreis des Kraftstoffs für die Fahrtkosten. Keine Handelsketten.
 export async function onRequestGet({ request, env }) {
   const params = new URL(request.url).searchParams;
   // Auf ~1 km runden: schont Overpass, und Nachbarn teilen sich den Zwischenspeicher.
@@ -18,18 +18,13 @@ export async function onRequestGet({ request, env }) {
   const sprit = deAveragePrice(fuel) || deAveragePrice('e5');
   try {
     const [{ value }, index] = await Promise.all([
-      cached(`osm-hof-umkreis:v1:${pointsKey([point])}:${km}`, 7 * 86400,
+      cached(`osm-hof-umkreis:v2:${pointsKey([point])}:${km}`, 7 * 86400,
         () => fetchHofElements([point], { query: umkreisQuery(point, km * 1000) })),
       eingetrageneHoefe(env),
     ]);
     const eigene = hoefeNahe(index, [point], km);
     // Ein einzelner „Routenpunkt“ zu Hause: detourKm ist dann die Fahrt hin und zurück.
-    // Höchstens 60 Höfe und die 6 nächsten Discounter, damit die Stadt nicht nur aus Discountern besteht.
-    const alle = parseHoflaeden(zusammenfuehren(value, eigene), [point], [0], { max: Infinity }).sort((a, b) => a.entfernungKm - b.entfernungKm);
-    const hoflaeden = [
-      ...alle.filter((h) => h.art !== 'discounter').slice(0, 60),
-      ...alle.filter((h) => h.art === 'discounter').slice(0, 6),
-    ];
+    const hoflaeden = parseHoflaeden(zusammenfuehren(value, eigene), [point], [0], { max: 60 }).sort((a, b) => a.entfernungKm - b.entfernungKm);
     return json({ hoflaeden, sprit: sprit && { price: sprit.price, date: sprit.date, fuel }, quelle: 'OpenStreetMap' });
   } catch (err) {
     return handleError(err);

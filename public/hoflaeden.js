@@ -86,7 +86,7 @@ function planHtml({ stopps, fehlt }) {
       <strong>So bekommst du deine Liste${stopps.length > 1 ? ` mit ${stopps.length} Stopps` : ' mit einem Stopp'}:</strong>
       <ol>${stopps.map(({ hof, produkte }) => `<li><strong>${esc(hof.name)}</strong>${hof.ort ? ` in ${esc(hof.ort)}` : ''}
         <span class="meta">bei km ${hof.routeKm}, ca. ${hof.detourMin} Min Umweg</span><br>${produkte.map((id) => `${produkt(id)?.icon || ''} ${esc(name(id))}`).join(', ')}</li>`).join('')}</ol>
-      ${fehlt.length ? `<p class="meta">Nicht an der Strecke gefunden: ${fehlt.map((id) => esc(name(id))).join(', ')}. Das bekommst du im Supermarkt.</p>` : ''}
+      ${fehlt.length ? `<p class="meta">An dieser Strecke nicht direkt beim Erzeuger erhältlich: ${fehlt.map((id) => esc(name(id))).join(', ')}.</p>` : ''}
     </div>`;
 }
 

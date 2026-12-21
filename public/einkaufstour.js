@@ -1,5 +1,5 @@
 // Einkaufstour ab einem Startort (zu Hause, Arbeit …): Einkaufsliste ankreuzen, und die App sucht die
-// Hofläden (und für den Rest Discounter), die alles abdecken und zusammen die kürzeste Rundfahrt ergeben.
+// Hofläden und Hofautomaten (nur Erzeuger, keine Handelsketten), die zusammen die kürzeste Rundfahrt ergeben.
 // Danach rechnet openrouteservice die echte Strecke, und die Fahrtkosten kommen mit dem Verbrauch aus „Mein Auto“.
 import { produkt } from './hof-produkte.js';
 import { einkaufsTour, fahrtkosten, oeffnungDeutsch, offenJetzt } from './hof-core.js';
@@ -11,7 +11,7 @@ const START_KEY = 'tankplaner-tour';
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-const ART = { hofladen: 'Hofladen', automat: 'Hofautomat', discounter: 'Discounter' };
+const ART = { hofladen: 'Hofladen', automat: 'Hofautomat' };
 
 let map = null;
 let layer = null;
@@ -24,7 +24,7 @@ export function setupEinkaufstour() {
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">✨</span> Goldroute</h2>
     <p class="meta">Deine günstigste Einkaufstour. Kreuze an, was du brauchst. Die App sucht die Läden, die zusammen alles haben, mit möglichst wenig Fahrt.
-      Zuerst Hofläden und Erzeuger, den Rest beim Discounter. Klappt auch mitten in der Stadt.</p>
+      Nur Hofläden und Erzeuger, das Geld geht direkt an sie. Klappt auch mitten in der Stadt.</p>
     <div data-tour-liste>${listeHtml()}</div>
     <form id="tour-form" class="tour-form">
       <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse" autocomplete="street-address" value="${esc(saved.start || '')}" required></label>
@@ -32,8 +32,6 @@ export function setupEinkaufstour() {
       <label>Umkreis
         <select name="km">${[5, 10, 20, 30].map((k) => `<option value="${k}" ${k === (saved.km || 10) ? 'selected' : ''}>${k} km</option>`).join('')}</select>
       </label>
-      <label class="check"><input type="checkbox" name="hof" ${saved.hof === false ? '' : 'checked'}>
-        <span>Hofläden bevorzugen (Geld geht direkt an die Erzeuger)</span></label>
       <button type="submit" class="primary">Goldroute berechnen</button>
     </form>
     <p id="tour-status" class="meta" role="status" aria-live="polite"></p>
@@ -71,10 +69,9 @@ async function plan(form) {
   const out = $('#tour-result');
   if (!liste.size) return status('Kreuze zuerst an, was du einkaufen willst.', true);
   const km = Number(form.elements.km.value);
-  const hofZuerst = form.elements.hof.checked;
   const text = form.elements.start.value.trim();
   // Eigener Standort wird nicht gespeichert, nur ein eingetippter Ort.
-  saveSaved({ start: gpsStart ? '' : text, km, hof: hofZuerst });
+  saveSaved({ start: gpsStart ? '' : text, km });
   const button = form.querySelector('button[type=submit]');
   button.disabled = true;
   out.hidden = true;
@@ -82,9 +79,9 @@ async function plan(form) {
     status('Suche den Startort …');
     const start = gpsStart || await findPlace(text);
     const auto = loadAuto();
-    status('Suche Hofläden und Discounter in der Nähe …');
+    status('Suche Hofläden in der Nähe …');
     const near = await getJson(`/api/hof-umkreis?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${km}&fuel=${auto.fuel}`);
-    const tour = einkaufsTour(start.coord, near.hoflaeden, liste, { hofZuerst });
+    const tour = einkaufsTour(start.coord, near.hoflaeden, liste);
     if (!tour.stopps.length) {
       status('');
       out.innerHTML = `<p>Im Umkreis von ${km} km ist für deine Liste kein passender Laden eingetragen. Versuch einen größeren Umkreis.</p>`;
@@ -129,7 +126,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
       ${tour.stopps.map(({ hof, produkte }) => {
         const offen = offenJetzt(hof.oeffnungszeiten);
         return `<li>
-          <div class="hof-head"><strong>${esc(hof.name)}</strong> <span class="badge${hof.art === 'discounter' ? '' : ' good'}">${ART[hof.art]}</span>
+          <div class="hof-head"><strong>${esc(hof.name)}</strong> <span class="badge good">${ART[hof.art]}</span>
             ${hof.bio ? '<span class="badge good">Bio</span>' : ''}
             ${hof.eingetragen ? '<span class="badge gold">vom Hof eingetragen</span>' : ''}
             ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
@@ -142,13 +139,13 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
       }).join('')}
     </ol>
     <p class="tour-home">Zurück: ${esc(start.label)}</p>
-    ${tour.fehlt.length ? `<p class="meta">Im Umkreis von ${km} km nicht gefunden: ${tour.fehlt.map(name).join(', ')}.</p>` : ''}
+    ${tour.fehlt.length ? `<p class="meta">Im Umkreis von ${km} km nicht direkt beim Erzeuger erhältlich: ${tour.fehlt.map(name).join(', ')}. Versuch einen größeren Umkreis.</p>` : ''}
     <div id="tour-map"></div>
     <div class="row"><a class="primary compact button-link" href="${gmaps}" target="_blank" rel="noopener">Goldroute in Google Maps öffnen</a></div>
     <p class="meta">Die App wählt die Läden nach der kürzesten Fahrt, die deine ganze Liste abdeckt${geschaetzt ? '' : ', Strecke von openrouteservice'}.
       Fahrtkosten mit dem deutschen Durchschnittspreis${preis ? ` (${preis.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €/l)` : ''}.
       Ladenpreise einzelner Produkte sind in Deutschland nicht öffentlich abrufbar, die vergleicht die App deshalb nicht.
-      Discounter sind für Grundprodukte meist die günstigste Wahl, Hofläden bringen Frische und das Geld direkt zum Erzeuger.
+      Handelsketten lässt die Goldroute bewusst weg: Hier kaufst du frisch beim Erzeuger, und das Geld bleibt bei ihm.
       Läden aus OpenStreetMap.</p>`;
   out.hidden = false;
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
