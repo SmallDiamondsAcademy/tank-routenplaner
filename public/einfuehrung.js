@@ -1,4 +1,4 @@
-// Einführung für neue Nutzer: ein paar ruhige Seiten, die zeigen, was der Tankplaner kann.
+// Einführung für neue Nutzer: ein paar ruhige Seiten, die zeigen, was die Goldroute kann.
 // Erscheint beim ersten Besuch von selbst (nicht bei geteilten Fahrt-Links) und lässt sich
 // jederzeit über „So geht’s“ oben oder unten im Fußbereich wieder öffnen.
 // Seiten zu Funktionen, die in dieser Version (noch) fehlen, werden ausgeblendet: Jede Seite kann
@@ -33,7 +33,7 @@ export const SEITEN = [
   {
     id: 'willkommen', icon: 'willkommen', eyebrow: 'Willkommen',
     titel: 'Günstig tanken, ohne lange zu suchen',
-    text: 'Der Tankplaner schaut für dich auf deine ganze Strecke, in Deutschland und in den Niederlanden. Du gibst Start und Ziel ein, er sagt dir, wo sich das Tanken lohnt.',
+    text: 'Die Goldroute schaut für dich auf deine ganze Strecke, in Deutschland und in den Niederlanden. Du gibst Start und Ziel ein, sie sagt dir, wo sich das Tanken lohnt.',
     punkte: ['Kostenlos und ohne Anmeldung', 'Live-Preise aller deutschen Tankstellen', 'Läuft im Browser und als App auf dem Handy'],
   },
   {
@@ -60,7 +60,7 @@ export const SEITEN = [
     id: 'alarm', icon: 'alarm', eyebrow: 'Preis-Alarm',
     titel: 'Das Handy meldet sich, wenn es günstig wird',
     text: 'Wähle deinen Ort und einen Wunschpreis. Du bekommst eine Mitteilung, sobald eine Tankstelle in deiner Nähe darunter liegt, oder jeden Tag zur Wunschuhrzeit die günstigste.',
-    punkte: ['Geprüft etwa alle 30 Minuten zwischen 6 und 22 Uhr', 'Kein Konto nötig, jederzeit abschaltbar', 'Am iPhone nur, wenn der Tankplaner auf dem Home-Bildschirm liegt, Anleitung weiter hinten'],
+    punkte: ['Geprüft etwa alle 30 Minuten zwischen 6 und 22 Uhr', 'Kein Konto nötig, jederzeit abschaltbar', 'Am iPhone nur, wenn die Goldroute auf dem Home-Bildschirm liegt, Anleitung weiter hinten'],
     tab: 'alarm',
   },
   {
@@ -83,9 +83,9 @@ export const SEITEN = [
     tab: 'einkauf',
   },
   {
-    id: 'beutezug', icon: 'hof', eyebrow: 'Beutezug & Goldroute', braucht: '#hoflaeden',
+    id: 'beutezug', icon: 'hof', eyebrow: 'Beutezug & Hoftour', braucht: '#hoflaeden',
     titel: 'Hofläden an der Strecke, Geld direkt beim Erzeuger',
-    text: 'Der Planer findet Hofläden und Hofautomaten nahe deiner Route. Hak auf deinem Einkaufszettel ab, was du brauchst, und die Goldroute berechnet die kürzeste Tour durch die passenden Läden.',
+    text: 'Der Planer findet Hofläden und Hofautomaten nahe deiner Route. Hak auf deinem Einkaufszettel ab, was du brauchst, und die Hoftour berechnet die kürzeste Tour durch die passenden Läden.',
     punkte: ['Bis zu vier Läden in der besten Reihenfolge', 'Fahrtkosten mit deinem Verbrauch gerechnet', 'Hofläden auf Wunsch bevorzugt'],
     tab: 'einkauf',
   },
@@ -98,11 +98,11 @@ export const SEITEN = [
   },
   {
     id: 'installieren', icon: 'handy', eyebrow: 'Als App aufs Handy', nurImBrowser: true,
-    titel: 'Ein Tipp, und der Tankplaner ist eine App',
-    text: 'Leg den Tankplaner auf deinen Home-Bildschirm. Dann öffnet er sich wie eine richtige App, ohne Browserleiste. Am iPhone ist das sogar nötig, damit der Preis-Alarm Mitteilungen schicken darf.',
+    titel: 'Ein Tipp, und die Goldroute ist eine App',
+    text: 'Leg die Goldroute auf deinen Home-Bildschirm. Dann öffnet sie sich wie eine richtige App, ohne Browserleiste. Am iPhone ist das sogar nötig, damit der Preis-Alarm Mitteilungen schicken darf.',
     plattform: {
-      ios: ['In Safari auf Teilen tippen (Quadrat mit Pfeil nach oben, je nach iOS erst auf „⋯“)', 'Nach unten wischen und „Zum Home-Bildschirm“ wählen', 'Mit „Hinzufügen“ bestätigen und den Tankplaner ab jetzt über das neue Symbol öffnen'],
-      android: ['In Chrome oben rechts auf das Menü ⋮ tippen', '„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen', 'Bestätigen und den Tankplaner ab jetzt über das neue Symbol öffnen'],
+      ios: ['In Safari auf Teilen tippen (Quadrat mit Pfeil nach oben, je nach iOS erst auf „⋯“)', 'Nach unten wischen und „Zum Home-Bildschirm“ wählen', 'Mit „Hinzufügen“ bestätigen und die Goldroute ab jetzt über das neue Symbol öffnen'],
+      android: ['In Chrome oben rechts auf das Menü ⋮ tippen', '„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen', 'Bestätigen und die Goldroute ab jetzt über das neue Symbol öffnen'],
       sonst: ['iPhone: in Safari Teilen, dann „Zum Home-Bildschirm“', 'Android: in Chrome Menü ⋮, dann „App installieren“', 'Am Rechner: Symbol „Installieren“ rechts in der Adressleiste'],
     },
     nummeriert: true,
@@ -126,7 +126,7 @@ export function plattformVon(userAgent = '', touchMac = false) {
 
 /**
  * Liefert die Seiten, die zu dieser Version der App und diesem Gerät passen.
- * `hat(selektor)` prüft, ob es einen Bereich gibt; `alsApp` ist wahr, wenn der Tankplaner schon vom Home-Bildschirm läuft.
+ * `hat(selektor)` prüft, ob es einen Bereich gibt; `alsApp` ist wahr, wenn die Goldroute schon vom Home-Bildschirm läuft.
  */
 export function sichtbareSeiten(hat, seiten = SEITEN, { plattform = 'sonst', alsApp = false } = {}) {
   return seiten

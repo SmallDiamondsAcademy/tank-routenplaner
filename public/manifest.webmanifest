@@ -1,7 +1,7 @@
 {
-  "name": "Tank- und Routenplaner",
-  "short_name": "Tankplaner",
-  "description": "Günstig tanken entlang deiner Route, mit Vergleich zu den Niederlanden und Einkaufstipps.",
+  "name": "Goldroute",
+  "short_name": "Goldroute",
+  "description": "Günstig tanken entlang deiner Route und direkt beim Erzeuger einkaufen: Hofläden, Navigation und Genussrouten, kostenlos und anonym.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",

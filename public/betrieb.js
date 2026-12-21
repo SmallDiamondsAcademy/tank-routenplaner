@@ -204,7 +204,7 @@ function zeigeHoefe() {
       <strong>${esc(h.daten?.name || h.name)}</strong> <span class="meta">${esc(h.daten?.ort || h.ort || '')}</span><br>
       ${esc(String(h.druckanfrage.anzahl))} × ${esc(DRUCK_WAS[h.druckanfrage.was] || h.druckanfrage.was)}${h.druckanfrage.hinweis ? ` · „${esc(h.druckanfrage.hinweis)}“` : ''}
       <span class="meta">${new Date(h.druckanfrage.am).toLocaleDateString('de-DE')}</span>
-      ${h.email ? `<a class="small" href="mailto:${esc(h.email)}?subject=${encodeURIComponent('Ihre Druck-Anfrage beim Tankplaner')}">Antworten</a>` : ''}
+      ${h.email ? `<a class="small" href="mailto:${esc(h.email)}?subject=${encodeURIComponent('Ihre Druck-Anfrage bei der Goldroute')}">Antworten</a>` : ''}
       <button type="button" class="ghost small" data-hof-aktion="druck-erledigt">Erledigt</button></li>`).join('')}</ul>` : ''}
     ${offen.length ? `<ol class="wunsch-liste">${offen.map((h) => `<li class="wunsch admin-hof" data-hof="${esc(h.id)}">
       <div class="wunsch-body">

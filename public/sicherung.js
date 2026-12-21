@@ -55,7 +55,7 @@ async function speichern() {
   // Am Handy: Teilen-Menü (Dateien sichern, iCloud, Drive, Mail an sich selbst …). Sonst normaler Download.
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: 'Tankplaner-Sicherung' });
+      await navigator.share({ files: [file], title: 'Goldroute-Sicherung' });
       gemacht();
       meldung('Sicherung weitergegeben. Leg sie an einem Ort ab, an den du auch vom neuen Handy kommst.');
       return;
@@ -99,7 +99,7 @@ if (box) {
     const f = e.target.files?.[0];
     e.target.value = '';
     if (!f) return;
-    if (f.size > 2_000_000) { meldung('Die Datei ist zu groß für eine Tankplaner-Sicherung.', true); return; }
+    if (f.size > 2_000_000) { meldung('Die Datei ist zu groß für eine Goldroute-Sicherung.', true); return; }
     einspielen(await f.text());
   });
   $('#sicherung-kopieren').addEventListener('click', async () => {

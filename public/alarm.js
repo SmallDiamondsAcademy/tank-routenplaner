@@ -29,7 +29,7 @@ function init() {
 
   if (!supported) {
     hint(isIos && !standalone
-      ? 'Auf dem iPhone geht der Preis-Alarm nur, wenn der Tankplaner auf dem Home-Bildschirm liegt: in Safari Teilen → „Zum Home-Bildschirm“ wählen und die App dann von dort öffnen.'
+      ? 'Auf dem iPhone geht der Preis-Alarm nur, wenn die Goldroute auf dem Home-Bildschirm liegt: in Safari Teilen → „Zum Home-Bildschirm“ wählen und die App dann von dort öffnen.'
       : 'Dieser Browser kann leider keine Push-Mitteilungen empfangen. Am Handy klappt es mit Chrome (Android) oder als App auf dem Home-Bildschirm (iPhone).');
     form.querySelector('button[type=submit]').disabled = true;
     return;
