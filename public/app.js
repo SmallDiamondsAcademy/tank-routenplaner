@@ -2,6 +2,7 @@ import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './au
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive } from './live.js';
 import { attachLocation } from './standort.js';
+import { showEinkaufRoute, refreshEinkaufRoute } from './einkauf-route.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
@@ -90,7 +91,10 @@ form.addEventListener('submit', async (e) => {
     $('#shared-hint').hidden = true;
     // Live-Fahrt fragt unterwegs mit denselben Werten nach (Füllmenge und Verbrauch aus „Mein Auto“).
     setTrip({ start, end, route, prices, fuel: auto.fuel, settings: { ...data, liters: fill.liters, consumption: auto.consumption } });
-    renderEinkaufTeaser(start, end);
+    // Erst der Hinweis auf den Grenzort, dann (falls die Route durch NL führt) der beste Einkaufsort an der Strecke.
+    renderEinkaufTeaser(start, end).catch(() => {}).then(() => showEinkaufRoute({
+      route, prices, consumption: auto.consumption, guenstiger: einkaufData?.guenstiger, getMap: () => map,
+    }));
     setStatus('');
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
@@ -442,6 +446,7 @@ function renderEinkauf() {
       const l = loadList();
       if (cb.checked) l.add(cb.dataset.id); else l.delete(cb.dataset.id);
       saveList(l);
+      refreshEinkaufRoute();
     }));
   const ortInput = $('#laden-form').elements.ort;
   if (d.grenzort && !ortInput.value) ortInput.value = d.grenzort.name;
