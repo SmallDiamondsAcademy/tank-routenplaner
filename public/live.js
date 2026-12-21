@@ -14,6 +14,9 @@ import {
 } from './getankt.js';
 import { loadAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel } from './live-hof.js';
+import {
+  tileOf, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
+} from './tempo-core.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -93,6 +96,7 @@ export function setupLive() {
   $('#live-ende').addEventListener('click', stop);
   $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); } });
   $('#live-ton').addEventListener('click', cycleVoice);
+  $('#live-tempo').addEventListener('click', toggleTempo);
   $('#live-preise').addEventListener('click', () => (s?.noTank ? wantTank() : refreshPrices(true)));
   $('#live-nachtanken [data-nt="ja"]').addEventListener('click', () => { const o = s?.topup.offer; hideTopUp(false); if (o) wantTank(o); });
   $('#live-nachtanken [data-nt="nein"]').addEventListener('click', () => hideTopUp(true));
@@ -160,6 +164,11 @@ async function start(simulate, restore = null, hofVorab = null) {
     preference: trip.wahl?.preference || 'fastest',
     stuetz: trip.wahl?.stuetz ? { at: trip.wahl.stuetz, routeKm: locate(trip.wahl.stuetz, track).routeKm } : null,
     traffic: { messages: [], at: 0, busy: false, announced: new Set(), handled: new Set(), detours: 0, offer: null },
+    // Tempolimit: geladene Kacheln, Warn-Zustand, Warnung an/aus (Schild bleibt immer sichtbar).
+    tempo: {
+      tiles: new Map(), loading: new Set(), failedAt: new Map(), watch: createWatch(),
+      on: localStorage.getItem(TEMPO_KEY) !== 'aus', limit: null, matchAt: 0, over: false,
+    },
   };
   if (s.noTank) s.targets = [];
   if (restore) applySnapshot(restore);
@@ -284,6 +293,7 @@ function stop() {
   speechSynthesis?.cancel?.();
   clearTimeout(s.traffic.offerTimer);
   $('#live-stau').hidden = true;
+  $('#live-tempo').hidden = true;
   hofEnde();
   s = null;
   $('#live').hidden = true;
@@ -428,8 +438,88 @@ function update(point) {
   maybeRefresh();
   maybeTopUp();
   maybeTraffic();
+  tempoUpdate(point, onRoute);
   renderPanel();
   moveMarker();
+}
+
+// ---------- Tempolimit und Warnung bei zu schnellem Fahren ----------
+// Limit aus OpenStreetMap, Kachel unter mir und die nächste auf der Route werden geladen.
+// Ab 10 % zu schnell (mind. 3 s): kurzer Ton und Ansage „Bitte Geschwindigkeit reduzieren“, je nach Ansagen-Schalter.
+// Keine Blitzerwarnung (in Deutschland verboten).
+const TEMPO_RETRY_MS = 2 * 60 * 1000;
+const TEMPO_HOLD_MS = 8000; // kurz ohne Treffer (Kreuzung, GPS-Sprung): letztes Limit halten
+
+async function loadTile(id) {
+  const t = s.tempo;
+  if (t.tiles.has(id) || t.loading.has(id) || Date.now() - (t.failedAt.get(id) || 0) < TEMPO_RETRY_MS) return;
+  t.loading.add(id);
+  try {
+    const res = await fetch(`/api/tempo?t=${encodeURIComponent(id)}`);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    if (s?.tempo === t) t.tiles.set(id, data.ways || []);
+  } catch {
+    t.failedAt.set(id, Date.now());
+  } finally {
+    t.loading.delete(id);
+  }
+}
+
+function tempoUpdate(point, onRoute) {
+  const t = s.tempo;
+  const here = tileOf(point);
+  loadTile(here);
+  if (onRoute) {
+    const ahead = tileOf(pointAt(s.track, Math.min(s.track.totalKm, s.progressKm + 1.2)).point);
+    if (ahead !== here) loadTile(ahead);
+  }
+  const ways = t.tiles.get(here);
+  const accuracy = s.simulate ? 5 : s.accuracy;
+  const hit = ways ? matchWay(ways, point, s.speedKmh > 5 ? s.heading : null, accuracy) : null;
+  const now = Date.now();
+  if (hit) {
+    t.limit = limitOf(hit.way, hit.forward);
+    t.matchAt = now;
+  } else if (now - t.matchAt > TEMPO_HOLD_MS) {
+    t.limit = null;
+  }
+  const r = watchStep(t.watch, { limit: t.limit, speedKmh: s.speedKmh, now });
+  t.over = r.over;
+  if (r.warn && t.on && !s.arrived) {
+    if (speaks(s.voice, 'tempo')) {
+      beep([[988, 0.14, 0.06], [740, 0.22, 0]]);
+      say(warnText(t.limit), 'tempo');
+    }
+    navigator.vibrate?.([120, 80, 120]);
+  }
+  renderTempo();
+}
+
+function renderTempo() {
+  const t = s.tempo;
+  const el = $('#live-tempo');
+  const known = typeof t.limit === 'number' || t.limit === 'none';
+  el.hidden = !known;
+  if (!known) return;
+  el.classList.toggle('zu-schnell', t.over && t.on);
+  el.classList.toggle('ohne-limit', t.limit === 'none');
+  el.classList.toggle('stumm', !t.on);
+  el.classList.toggle('dreistellig', typeof t.limit === 'number' && t.limit >= 100);
+  el.querySelector('b').textContent = t.limit === 'none' ? '' : t.limit;
+  el.querySelector('small').textContent = s.speedKmh >= 3 ? `${Math.round(s.speedKmh)} km/h` : '';
+  el.setAttribute('aria-label', `${t.limit === 'none' ? 'Kein Tempolimit' : `Tempolimit ${t.limit}`}. Warnung ${t.on ? 'an' : 'aus'}. Tippen zum Umschalten.`);
+}
+
+function toggleTempo() {
+  if (!s) return;
+  const t = s.tempo;
+  t.on = !t.on;
+  if (t.on) localStorage.removeItem(TEMPO_KEY); else localStorage.setItem(TEMPO_KEY, 'aus');
+  banner(t.on
+    ? 'Tempo-Warnung an: ab 10 % über dem Limit kommt ein kurzer Hinweis. Limits aus OpenStreetMap, die Schilder gehen vor.'
+    : 'Tempo-Warnung aus. Das Limit siehst du weiter auf dem Schild.', 'info', 5000);
+  renderTempo();
 }
 
 // ---------- Navigation in der App ----------
