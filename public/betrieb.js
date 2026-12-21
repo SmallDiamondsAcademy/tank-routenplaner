@@ -4,6 +4,7 @@
 import { STATUS_TEXT, KATEGORIE_TEXT } from './wuensche.js';
 import { PRODUKTE } from './hof-produkte.js';
 import { specialZeile } from './hof-specials.js';
+import { festZeile } from './hof-feste.js';
 import { hofPfad } from './hof-seite-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -176,6 +177,15 @@ function specialsHtml(h) {
       <button type="button" class="ghost small danger-text" data-hof-aktion="special-entfernen" data-special="${esc(s.id)}">Herausnehmen</button></li>`).join('')}</ul></div>`;
 }
 
+// Hoffeste gelten wie Specials sofort. Unpassende kann der Betreiber herausnehmen.
+function festeHtml(h) {
+  const liste = Array.isArray(h.feste) ? h.feste : [];
+  if (!liste.length) return '';
+  return `<div class="admin-specials"><p class="eyebrow">🎪 Hoffeste und Termine (sofort sichtbar)</p><ul>${liste.map((f) => `<li>
+      <strong>${esc(festZeile(f))}</strong>${f.text ? `<br><span class="meta">${esc(f.text)}</span>` : ''}
+      <button type="button" class="ghost small danger-text" data-hof-aktion="fest-entfernen" data-fest="${esc(f.id)}">Herausnehmen</button></li>`).join('')}</ul></div>`;
+}
+
 function zeigeHoefe() {
   const el = $('#admin-hoefe');
   if (!el) return;
@@ -194,6 +204,7 @@ function zeigeHoefe() {
         ${h.daten ? hofDaten(h.daten, h.entwurf ? 'Jetzt sichtbar' : '') : ''}
         ${h.entwurf ? hofDaten(h.entwurf, 'Neue Fassung vom Hof') : ''}
         ${specialsHtml(h)}
+        ${festeHtml(h)}
         <form class="admin-form">
           <label>Hinweis an den Hof (optional, z. B. Grund für Ablehnung)
             <textarea name="grund" rows="2" maxlength="300"></textarea></label>
@@ -210,7 +221,7 @@ function zeigeHoefe() {
       ${h.status === 'aktiv' ? `<a class="small" href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}
       ${h.status === 'aktiv' ? '<button type="button" class="ghost small" data-hof-aktion="sperren">Ausblenden</button>' : '<button type="button" class="ghost small" data-hof-aktion="freischalten">Freischalten</button>'}
       <button type="button" class="ghost small danger-text" data-hof-aktion="loeschen">Löschen</button>
-      ${specialsHtml(h)}</li>`).join('')}</ul></details>` : ''}`;
+      ${specialsHtml(h)}${festeHtml(h)}</li>`).join('')}</ul></details>` : ''}`;
 }
 
 const HOF_MELDUNG = {
@@ -221,13 +232,14 @@ const HOF_MELDUNG = {
   'aenderung-verwerfen': 'Änderung verworfen.',
   loeschen: 'Gelöscht.',
   'special-entfernen': 'Special herausgenommen.',
+  'fest-entfernen': 'Termin herausgenommen.',
 };
 
-async function hofAktion(id, aktion, grund, specialId) {
+async function hofAktion(id, aktion, grund, specialId, festId) {
   if (aktion === 'loeschen' && !confirm('Diesen Hof endgültig löschen?')) return;
   try {
     setStatus('Speichere …');
-    const data = await api({ id, aktion, grund, specialId }, '/api/hoefe/admin');
+    const data = await api({ id, aktion, grund, specialId, festId }, '/api/hoefe/admin');
     if (data.geloescht) hoefe = hoefe.filter((h) => h.id !== id);
     else hoefe = hoefe.map((h) => (h.id === id ? { ...data.hof, name: data.hof.daten.name, ort: data.hof.daten.ort } : h));
     setStatus(HOF_MELDUNG[aktion]);
@@ -250,7 +262,7 @@ function init() {
     const btn = e.target.closest('[data-hof-aktion]');
     if (!btn) return;
     const li = btn.closest('[data-hof]');
-    hofAktion(li.dataset.hof, btn.dataset.hofAktion, li.querySelector('textarea[name="grund"]')?.value || '', btn.dataset.special);
+    hofAktion(li.dataset.hof, btn.dataset.hofAktion, li.querySelector('textarea[name="grund"]')?.value || '', btn.dataset.special, btn.dataset.fest);
   });
   $('#admin-neu-laden').addEventListener('click', () => laden());
   document.querySelectorAll('[data-ansicht]').forEach((b) => b.addEventListener('click', () => { ansicht = b.dataset.ansicht; zeigen(); }));

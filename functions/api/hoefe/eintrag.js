@@ -40,8 +40,8 @@ export async function onRequestPost({ request, env }) {
     }
     const parsed = parseHof(body);
     if (parsed.error) return error(parsed.error);
-    const neu = { ...hof, email: parsed.value.email, specials: parsed.value.specials, updatedAt: new Date().toISOString() };
-    // Specials gelten sofort. Die übrigen Daten eines freigeschalteten Hofs warten als Entwurf auf Freigabe,
+    const neu = { ...hof, email: parsed.value.email, specials: parsed.value.specials, feste: parsed.value.feste, updatedAt: new Date().toISOString() };
+    // Specials und Hoffeste gelten sofort. Die übrigen Daten eines freigeschalteten Hofs warten als Entwurf auf Freigabe,
     // aber nur, wenn sich daran wirklich etwas geändert hat.
     if (hof.status === 'aktiv') {
       if (gleicheDaten(parsed.value.daten, hof.daten)) neu.entwurf = null;
