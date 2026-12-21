@@ -28,6 +28,7 @@
   <nav class="tabs" aria-label="Bereiche">
     <button type="button" class="tab" data-tab="route" aria-selected="true">⛽ Route &amp; Tanken</button>
     <button type="button" class="tab" data-tab="einkauf" aria-selected="false">🛒 Einkaufen in NL</button>
+    <button type="button" class="tab" data-tab="alarm" aria-selected="false">🔔 Preis-Alarm</button>
   </nav>
 
   <main>
@@ -86,6 +87,73 @@
       </div>
       <div id="einkauf" class="card"><p class="meta">Lade Einkaufstipps …</p></div>
     </section>
+    <section id="tab-alarm" class="panel" hidden>
+      <div class="card">
+        <h2>Preis-Alarm aufs Handy</h2>
+        <p class="meta">Der Tankplaner meldet sich mit der günstigsten geöffneten Tankstelle in deiner Nähe:
+          einmal am Tag zur gewählten Uhrzeit und/oder sobald der Preis unter deinen Wunschpreis fällt.
+          Live-Preise aus Deutschland, geprüft etwa alle 30 Minuten zwischen 6 und 22 Uhr.</p>
+        <p id="alarm-hinweis" class="hint" hidden></p>
+        <form id="alarm-form">
+          <div class="place">
+            <label>Ort <input name="ort" required placeholder="z. B. Bochum" autocomplete="off" enterkeyhint="next"></label>
+            <button type="button" id="alarm-locate" class="icon" title="Mein Standort" aria-label="Mein Standort als Ort">📍</button>
+          </div>
+          <div class="row">
+            <label>Umkreis
+              <select name="radiusKm">
+                <option value="3">3 km</option>
+                <option value="5" selected>5 km</option>
+                <option value="10">10 km</option>
+                <option value="15">15 km</option>
+              </select>
+            </label>
+            <label>Kraftstoff
+              <select name="fuel">
+                <option value="diesel">Diesel</option>
+                <option value="e10">Super E10</option>
+                <option value="e5">Super E5</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Günstigste Tanke melden
+              <select name="dailyHour">
+                <option value="">nicht täglich</option>
+                <option value="6">täglich 6 Uhr</option>
+                <option value="7">täglich 7 Uhr</option>
+                <option value="8">täglich 8 Uhr</option>
+                <option value="9">täglich 9 Uhr</option>
+                <option value="10">täglich 10 Uhr</option>
+                <option value="11">täglich 11 Uhr</option>
+                <option value="12">täglich 12 Uhr</option>
+                <option value="13">täglich 13 Uhr</option>
+                <option value="14">täglich 14 Uhr</option>
+                <option value="15">täglich 15 Uhr</option>
+                <option value="16">täglich 16 Uhr</option>
+                <option value="17">täglich 17 Uhr</option>
+                <option value="18">täglich 18 Uhr</option>
+                <option value="19" selected>täglich 19 Uhr</option>
+                <option value="20">täglich 20 Uhr</option>
+                <option value="21">täglich 21 Uhr</option>
+              </select>
+            </label>
+            <label>Wunschpreis (€/l)
+              <input name="maxPrice" inputmode="decimal" placeholder="optional, z. B. 1,65" autocomplete="off">
+            </label>
+          </div>
+          <button type="submit" class="primary">Alarm einschalten</button>
+        </form>
+        <p id="alarm-status" class="meta" role="status" aria-live="polite"></p>
+        <div id="alarm-aktiv" class="alarm-aktiv" hidden>
+          <p id="alarm-info"></p>
+          <div class="row">
+            <button type="button" id="alarm-test" class="ghost">Probe-Mitteilung senden</button>
+            <button type="button" id="alarm-aus" class="ghost">Alarm ausschalten</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -114,5 +182,6 @@
 
   <script src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/app.js"></script>
+  <script type="module" src="/alarm.js"></script>
 </body>
 </html>
