@@ -1,7 +1,10 @@
-import { test } from 'node:test';
+import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { alleKacheln, kachelnFuer, kachelQuery, kachelnFuellen } from '../lib/nl-speicher.js';
+import { clearMemoryCache } from '../lib/cache.js';
 import { nlStationsAlong } from '../lib/nl-stations.js';
+
+beforeEach(clearMemoryCache);
 
 const kv = () => {
   const m = new Map();
@@ -32,13 +35,16 @@ test('NL-Kacheln: Route Bochum–Venlo braucht wenige, Venlo kommt im Zeitplan z
 
 test('NL-Tankstellen: einmal geladen, danach auch bei Overpass-Ausfall da, nur nahe der Route', async () => {
   const store = kv();
-  await assert.rejects(nlStationsAlong(route, { ...opt, store, fetchImpl: kaputt }));
-  await assert.rejects(nlStationsAlong(route, { ...opt, store, fetchImpl: antwort(tango) }), 'ohne Landesgrenze unbrauchbar');
+  assert.deepEqual(await nlStationsAlong(route, { ...opt, store, fetchImpl: kaputt }), []);
+  clearMemoryCache();
+  assert.deepEqual(await nlStationsAlong(route, { ...opt, store, fetchImpl: antwort(tango) }), [], 'ohne Landesgrenze unbrauchbar');
+  clearMemoryCache();
   assert.equal(store.m.size, 0);
   const erst = await nlStationsAlong(route, { ...opt, store, fetchImpl: antwort(gebiet, tango, fern) });
   assert.deepEqual(erst.map((s) => s.id), ['osm-node-5']);
   assert.deepEqual(await nlStationsAlong(route, { ...opt, store, fetchImpl: kaputt }), erst);
   assert.ok(![...store.m.values()].some((x) => x.v.includes('website')));
+  clearMemoryCache();
   // Eine Kachel fehlt und Overpass fällt aus: die übrigen Tankstellen bleiben sichtbar.
   store.m.delete([...store.m].find(([, x]) => x.v === '[]')[0]);
   assert.deepEqual(await nlStationsAlong(route, { ...opt, store, fetchImpl: kaputt }), erst);
@@ -56,4 +62,19 @@ test('Zeitplan füllt nach und nach alle Kacheln und erneuert sie nach 30 Tagen'
   now += 31 * 864e5;
   assert.match((await kachelnFuellen(store, { fetchImpl: kaputt, now })).fehler, /weg/);
   assert.equal(store.m.size, alleKacheln().length, 'alte Standorte bleiben bei Ausfall erhalten');
+});
+
+test('NL-Tankstellen: langsames Overpass hält die Suche nicht auf und lädt im Hintergrund weiter', async () => {
+  const store = kv();
+  let fertig;
+  let anfragen = 0;
+  const langsam = () => { anfragen++; return new Promise((r) => { fertig = () => r(Response.json({ elements: [gebiet, tango] })); }); };
+  let hintergrund;
+  const o = { ...opt, store, fetchImpl: langsam, warteMs: 20, imHintergrund: (p) => { hintergrund = p; } };
+  assert.deepEqual(await nlStationsAlong(route, o), []);
+  assert.deepEqual(await nlStationsAlong(route, o), []);
+  assert.equal(anfragen, 1, 'gleichzeitige Suchen fragen nicht doppelt');
+  fertig();
+  await hintergrund;
+  assert.deepEqual((await nlStationsAlong(route, o)).map((s) => s.id), ['osm-node-5']);
 });

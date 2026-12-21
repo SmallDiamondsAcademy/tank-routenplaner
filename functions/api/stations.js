@@ -13,7 +13,9 @@ import { markReachable, planTank, countryVerdict, reserveKm, startPrice } from '
 
 // Body: { coords: [[lon,lat],...], fuel, liters, consumption, distanceKm?, rangeKm? }
 // rangeKm = Restreichweite laut Bordcomputer. Ohne Angabe wird so gerechnet, als reiche der Tank für alles.
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const imHintergrund = context.waitUntil && ((p) => context.waitUntil(p));
   let body;
   try {
     body = await request.json();
@@ -37,7 +39,7 @@ export async function onRequestPost({ request, env }) {
     const nl = await nlAverage();
     const nlPrice = nl[fuel] ?? null;
     const de = deAveragePrice(fuel);
-    const nlStations = await loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store: env?.ALARME });
+    const nlStations = await loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store: env?.ALARME, imHintergrund });
     return json(
       {
         fuel,
@@ -87,7 +89,7 @@ export async function onRequestPost({ request, env }) {
     const stations = withRoutePos(ranked.stations, coords, cum).map((s) => ({ ...s, country: 'DE' }));
     const nl = await nlAverage();
     const nlPrice = nl[fuel] ?? null;
-    const nlStations = await loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store: env?.ALARME });
+    const nlStations = await loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store: env?.ALARME, imHintergrund });
     return json(
       {
         fuel,
@@ -126,10 +128,10 @@ function withRoutePos(stations, coords, cum) {
 }
 
 // Tankstellen in NL (OpenStreetMap) mit geschätztem Preis. Fehler dort sollen die Suche nicht kippen.
-async function loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store }) {
+async function loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consumption, store, imHintergrund }) {
   if (typeof nlPrice !== 'number') return [];
   try {
-    const found = await nlStationsAlong(searchCoords, { nlAverage: nlPrice, fuel, store });
+    const found = await nlStationsAlong(searchCoords, { nlAverage: nlPrice, fuel, store, imHintergrund });
     const { stations } = rankStations(found, { coords, liters, consumption });
     return withRoutePos(stations, coords, cum);
   } catch {
