@@ -8,7 +8,7 @@ import { cached } from '../../lib/cache.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 import { cumulativeKm, locateOnRoute, sliceRoute } from '../../lib/route-pos.js';
 import { nlStationsAlong } from '../../lib/nl-stations.js';
-import { markReachable, planTank, countryVerdict, reserveKm } from '../../lib/tankplan.js';
+import { markReachable, planTank, countryVerdict, reserveKm, startPrice } from '../../lib/tankplan.js';
 
 // Body: { coords: [[lon,lat],...], fuel, liters, consumption, distanceKm?, rangeKm? }
 // rangeKm = Restreichweite laut Bordcomputer. Ohne Angabe wird so gerechnet, als reiche der Tank für alles.
@@ -92,6 +92,7 @@ export async function onRequestPost({ request, env }) {
         consumption,
         ...planning(nlStations, stations, { rangeKm, routeKm, liters, consumption }),
         referencePrice,
+        startPrice: startPrice(stations),
         fetchedAt,
         dePartial: missing > 0 && missing < points.length,
         deUnavailable: missing > 0 && missing === points.length,

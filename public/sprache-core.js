@@ -41,7 +41,8 @@ const IST_HIER = /^(hier|mein(em)? standort|meinem ort|aktuelle(r|n)? (standort|
 /**
  * Text → Befehl. Rückgabe:
  *  { typ: 'route', start?, ziel?, startHier?, reichweite?, planen } – Felder füllen, ggf. planen
- *  { typ: 'reichweite', km }        – nur Reichweite setzen
+ *  { typ: 'reichweite', km, getankt? } – nur Reichweite setzen (getankt: so angesagt)
+ *  { typ: 'getankt', voll: true }   – voll getankt, Reichweite = voller Tank
  *  { typ: 'planen' }                – Route planen
  *  { typ: 'fahrt' }                 – Live-Fahrt starten (plant vorher, falls nötig)
  *  { typ: 'probe' }                 – Probefahrt
@@ -62,6 +63,14 @@ export function verstehe(text) {
   if (/^(alles\s+)?(löschen|leeren|zurücksetzen|neu anfangen|von vorne)$|^(alles|eingaben)\s+(löschen|leeren|weg)$|^lösche alles$/.test(t)) return { typ: 'leeren' };
 
   if (/^(start und ziel\s+)?(tauschen|umdrehen|vertauschen)$|^(tausche|vertausche) start und ziel$|^rückweg$|^zurück nach hause$/.test(t)) return { typ: 'tauschen' };
+
+  // Getankt: „voll getankt“, „ich habe getankt, Reichweite 600“, „getankt 600 Kilometer“
+  const gt = t.match(/^(?:ich\s+)?(?:habe\s+|hab\s+)?(voll\s*)?getankt(?:\s+(?:und\s+|jetzt\s+)*(?:(?:rest)?reichweite\s+(?:ist\s+|von\s+)?|noch\s+)?(\w+)(?:\s*(?:kilometer|km))?(?:\s+(?:rest)?reichweite)?)?$/);
+  if (gt) {
+    const km = gt[2] != null ? zahl(gt[2]) : null;
+    if (km != null) return { typ: 'reichweite', km, getankt: true };
+    if (gt[2] == null) return { typ: 'getankt', voll: true };
+  }
 
   if (/^probefahrt( starten| zeigen| ansehen)?$/.test(t)) return { typ: 'probe' };
   if (/^((live[- ]?)?fahrt|navigation|navi|live)\s+(starten|beginnen|los)$|^(starte|beginne)\s+(die\s+)?((live[- ]?)?fahrt|navigation)$|^(los geht's|los gehts|losfahren|los|abfahrt)$/.test(t)) return { typ: 'fahrt' };
@@ -120,7 +129,8 @@ export function bestaetigung(b) {
       if (b.reichweite != null) teile.push(`mit ${b.reichweite} Kilometern Reichweite`);
       return `${b.planen ? 'Ich plane die Route' : 'Eingetragen'} ${teile.join(' ')}.`.replace(/\s+\./, '.');
     }
-    case 'reichweite': return `Restreichweite ${b.km} Kilometer.`;
+    case 'reichweite': return `${b.getankt ? 'Getankt. ' : ''}Restreichweite ${b.km} Kilometer.`;
+    case 'getankt': return 'Voll getankt. Ich rechne mit vollem Tank.';
     case 'planen': return 'Ich plane die Route.';
     case 'fahrt': return 'Live-Fahrt startet.';
     case 'probe': return 'Probefahrt startet.';

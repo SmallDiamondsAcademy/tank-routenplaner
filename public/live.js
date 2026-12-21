@@ -9,6 +9,8 @@ import {
   VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks,
 } from './live-core.js';
 import { fetchTraffic } from './verkehr.js';
+import { detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation } from './getankt.js';
+import { loadAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt } from './live-hof.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
 
@@ -50,12 +52,33 @@ export function setTrip(t) {
     ? `Die Karte folgt dir, zeigt ${targets.length > 1 ? 'deine beiden Tankstopps' : `${flag(targets[0])} <strong>${esc(targets[0].brand || targets[0].name)}</strong>`}
        und lotst dich mit Abbiegehinweisen und Sprachansage hin und weiter zum Ziel.
        Vor der Tankstelle meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt mit Ton und Vibration.`
-    : 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
+    : t.prices.getankt
+      ? 'Getankt, die Reichweite reicht bis zum Ziel. Die Karte folgt dir und lotst dich direkt zum Ziel, ohne Tankstopp und ohne Tank-Alarm.'
+      : 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
+}
+
+export function liveActive() {
+  return Boolean(s);
 }
 
 export function setupLive() {
   const card = $('#live-start');
   if (!card) return;
+  // Reichweite unterwegs ändern: Knopf „Getankt“, Eingabe, „Voll getankt“ oder Sprachbefehl (Ereignis).
+  $('#live-getankt').addEventListener('click', toggleTankPanel);
+  const panel = $('#live-tank');
+  panel.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const km = Number(panel.elements.km.value);
+    if (Number.isFinite(km) && km > 0) { closeTankPanel(); setRange(km); }
+  });
+  panel.querySelector('[data-tank="voll"]').addEventListener('click', () => { closeTankPanel(); setRange(fullRangeKm(loadAuto())); });
+  panel.querySelector('[data-tank="zu"]').addEventListener('click', closeTankPanel);
+  window.addEventListener('tankplaner:reichweite', (e) => {
+    if (!s) return;
+    const km = e.detail?.voll ? fullRangeKm(loadAuto()) : Number(e.detail?.km);
+    if (Number.isFinite(km) && km > 0) setRange(km);
+  });
   card.querySelector('[data-live="start"]').addEventListener('click', () => start(false));
   card.querySelector('[data-live="probe"]').addEventListener('click', () => start(true));
   $('#live-ende').addEventListener('click', stop);
@@ -87,6 +110,9 @@ async function start(simulate) {
     fired: new Map(), // Ziel → Set der gemeldeten Stufen
     rangeFired: new Set(),
     startRangeKm: prices.rangeKm ?? null,
+    // Vergleichspreis für „Deine Ersparnis“: Tankstellen am Startort der geplanten Fahrt.
+    startRef: startReference(prices),
+    noTank: Boolean(prices.getankt),
     pricesAt: prices.fetchedAt ? Date.parse(prices.fetchedAt) : Date.now(),
     lastRefresh: 0,
     idx: null,
@@ -140,6 +166,7 @@ async function start(simulate) {
 
 function stop() {
   if (!s) return;
+  closeTankPanel();
   if (s.watch != null) navigator.geolocation.clearWatch(s.watch);
   clearInterval(s.simTimer);
   s.wakeLock?.release?.().catch(() => {});
@@ -270,7 +297,7 @@ function update(point) {
     else passedUnvisited = true;
   }
   let target = nextTarget(s.targets, s.progressKm, s.done);
-  if (!target && passedUnvisited && !s.arrived) target = replacementTarget('passiert');
+  if (!target && passedUnvisited && !s.arrived && !s.noTank) target = replacementTarget('passiert');
 
   s.target = target;
   s.distKm = target ? Math.max(0, target.routeKm - s.progressKm) : null;
@@ -430,7 +457,8 @@ function checkTurn(turn) {
 function refueled(t) {
   const full = t.step === t.steps;
   if (s.startRangeKm != null) {
-    if (full) s.startRangeKm = null;
+    // Reichweite vor dem Tanken merken: Gibt man danach die neue ein, zählt das als Tankvorgang.
+    if (full) { s.rangeBeforeRefuel = s.rangeLeftKm; s.startRangeKm = null; }
     else {
       const extra = Math.round((t.liters / Number(trip.settings.consumption || 6.5)) * 100);
       s.startRangeKm += extra;
@@ -440,6 +468,86 @@ function refueled(t) {
   banner(full ? `${s.simulate ? 'Probefahrt: angenommen, du hast getankt.' : 'Getankt?'} Gute Fahrt!`
     : `Stopp 1 erledigt. ${s.simulate ? '' : 'Reichweite um etwa ' + Math.round((t.liters / Number(trip.settings.consumption || 6.5)) * 100) + ' km erhöht. '}Weiter zum zweiten Stopp.`, 'ok', 6000);
   drawStations();
+}
+
+// ---------- Getankt: Reichweite unterwegs neu eingeben ----------
+
+function toggleTankPanel() {
+  const panel = $('#live-tank');
+  if (!panel.hidden) { closeTankPanel(); return; }
+  panel.elements.km.value = '';
+  panel.querySelector('[data-tank="voll"] span').textContent = `Voll getankt (ca. ${fullRangeKm(loadAuto()).toLocaleString('de-DE')} km)`;
+  panel.hidden = false;
+  $('#live-getankt').setAttribute('aria-expanded', 'true');
+  panel.elements.km.focus();
+}
+
+function closeTankPanel() {
+  const panel = $('#live-tank');
+  if (!panel) return;
+  panel.hidden = true;
+  $('#live-getankt')?.setAttribute('aria-expanded', 'false');
+}
+
+// Neue Restreichweite laut Bordcomputer. Mindestens 40 km mehr als bisher = getankt.
+// Reicht sie bis zum Ziel: offene Tankstopps streichen, kein Tank-Alarm mehr, Route ohne Tankstelle.
+// Reicht sie nicht: neues Tankziel mit der neuen Reichweite.
+function setRange(km) {
+  if (!s) return;
+  km = Math.round(km);
+  const driven = Math.max(s.baseKm + s.progressKm, s.odometerKm);
+  const remaining = Math.max(0, s.track.totalKm - s.progressKm);
+  const det = detectRefuel({ beforeKm: s.rangeLeftKm ?? s.rangeBeforeRefuel, afterKm: km, remainingKm: remaining });
+  s.rangeBeforeRefuel = null;
+  s.startRangeKm = km + driven;
+  s.rangeLeftKm = km;
+  s.rangeFired.clear();
+  if (det) logLiveRefuel(det, km);
+  const open = s.targets.filter((t) => !s.done.has(key(t)));
+  const { reaches } = reach(km, remaining);
+  if (reaches) {
+    for (const t of open) s.done.add(key(t));
+    s.noTank = true;
+    s.target = null;
+    banner(`${det ? '✅ Getankt erkannt. ' : ''}Reichweite ${km} km reicht bis zum Ziel (noch ${km1(remaining)} km).${open.length ? ' Tankstopp gestrichen, es geht direkt zum Ziel.' : ''}`, 'ok', 10000);
+    say(`${det ? 'Getankt erkannt. ' : ''}Die Reichweite reicht bis zum Ziel.`, 'reichweite');
+    if (open.length) rerouteNow();
+  } else if (det) {
+    s.noTank = false;
+    for (const t of open) s.done.add(key(t));
+    const t = replacementTarget('getankt');
+    banner(`⛽ Getankt erkannt. ${km} km reichen noch nicht bis zum Ziel (${km1(remaining)} km).${t ? ` Nächster Tankstopp: ${t.brand || t.name}, bei km ${Math.round(t.routeKm)}.` : ''}`, 'info', 10000);
+    say('Getankt erkannt. Die Reichweite reicht noch nicht bis zum Ziel.', 'reichweite');
+    if (!t && open.length) rerouteNow();
+  } else {
+    banner(`Reichweite ${km} km übernommen.`, 'info', 4000);
+  }
+  drawStations();
+  renderPanel();
+}
+
+// Tankvorgang merken. Tankstelle: die, an der ich gerade bin (bis 1,5 km), sonst der zuletzt besuchte Stopp.
+function logLiveRefuel(det, km) {
+  const here = s.point;
+  let station = here ? nearestStation([...s.targets, ...s.allStations], here) : null;
+  if (!station) {
+    const visited = s.targets.filter((t) => s.visited.has(key(t)));
+    station = visited[visited.length - 1] || null;
+  }
+  const entry = addEntry(buildEntry({
+    beforeKm: km - det.gainedKm, afterKm: km, auto: { ...loadAuto(), consumption: Number(trip.settings.consumption) || loadAuto().consumption },
+    station, ref: s.startRef, trip: `${trip.start.label} → ${trip.end.label}`,
+  }));
+  window.dispatchEvent(new CustomEvent('tankplaner:getankt', { detail: entry }));
+}
+
+function rerouteNow() {
+  const go = () => {
+    if (!s) return;
+    if (s.navigating) { setTimeout(go, 1000); return; }
+    navigate(s.point || pointAt(s.track, s.progressKm).point, false);
+  };
+  go();
 }
 
 // Am geplanten Stopp vorbei (oder Preise geändert)? Die nächstbeste erreichbare Tankstelle vorne übernehmen.
@@ -478,7 +586,9 @@ function checkStage(target) {
 }
 
 function checkRange() {
-  const status = rangeStatus({ startRangeKm: s.startRangeKm, rangeLeftKm: s.rangeLeftKm, kmToTarget: s.target ? s.distKm + (s.target.detourKm || 0) / 2 : null });
+  // Ohne Tankstopp (Reichweite reicht): Puffer bis zum Ziel zählt, nicht bis zur nächsten Tankstelle.
+  const kmToTarget = s.target ? s.distKm + (s.target.detourKm || 0) / 2 : s.noTank ? Math.max(0, s.track.totalKm - s.progressKm) : null;
+  const status = rangeStatus({ startRangeKm: s.startRangeKm, rangeLeftKm: s.rangeLeftKm, kmToTarget });
   s.rangeStatus = status;
   if (!status || status === 'ok' || s.rangeFired.has(status)) return;
   s.rangeFired.add(status);
@@ -534,6 +644,11 @@ async function refreshPrices(manual) {
     s.allStations = s.allStations.map((x) => (byId.has(x.id) ? { ...x, price: byId.get(x.id).price, total: byId.get(x.id).total } : x));
     for (const x of fresh) if (!s.allStations.some((y) => y.id === x.id)) s.allStations.push(x);
     s.targets = s.targets.map((t) => (byId.has(t.id) ? { ...t, price: byId.get(t.id).price, total: byId.get(t.id).total } : t));
+    if (!s.target) {
+      if (manual) banner(s.noTank ? 'Preise geprüft. Ein Tankstopp ist nicht nötig.' : 'Preise geprüft.', 'ok', 4000);
+      drawStations();
+      return;
+    }
     const current = s.targets.find((t) => key(t) === key(s.target)) || s.target;
     const better = bestAhead(s.allStations, s.progressKm, { rangeLeftKm: s.rangeLeftKm, startRangeKm: s.startRangeKm, skip: s.done });
     // Nur wechseln, wenn es sich wirklich lohnt (mehr als 1,50 € pro Füllung) und nicht kurz vor der Ausfahrt.
@@ -812,8 +927,8 @@ function renderPanel() {
       </div>
       <div class="live-dist"><strong>${km1(s.distKm)}</strong><span>km</span>${eta != null ? `<small>ca. ${eta} min</small>` : ''}</div>`;
   } else {
-    const tanked = [...s.done].some((k) => s.visited.has(k)) || (s.simulate && s.done.size);
-    el.innerHTML = `<div class="live-big">${tanked ? '✅ Getankt, weiter zum Ziel' : s.targets.length ? 'Keine günstige Tankstelle mehr in Reichweite' : 'Keine Tankstelle mit Preis auf der Strecke'}</div>
+    const tanked = s.noTank || [...s.done].some((k) => s.visited.has(k)) || (s.simulate && s.done.size);
+    el.innerHTML = `<div class="live-big">${s.noTank ? '✅ Reichweite reicht bis zum Ziel' : tanked ? '✅ Getankt, weiter zum Ziel' : s.targets.length ? 'Keine günstige Tankstelle mehr in Reichweite' : 'Keine Tankstelle mit Preis auf der Strecke'}</div>
       <span class="meta">Noch ${km1(Math.max(0, s.track.totalKm - s.progressKm))} km bis zum Ziel.</span>`;
   }
   const info = [];

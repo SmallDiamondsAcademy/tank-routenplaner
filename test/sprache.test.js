@@ -54,3 +54,12 @@ test('Seite hat Kreuze, Mikrofon und Datenschutzabschnitt; Service Worker kennt 
   const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
   for (const f of ['loeschen.js', 'sprache.js', 'sprache-core.js']) assert.match(sw, new RegExp(`'/${f}'`));
 });
+
+test('versteht „getankt“ mit und ohne neue Reichweite', () => {
+  assert.deepEqual(verstehe('Getankt, Reichweite 600'), { typ: 'reichweite', km: 600, getankt: true });
+  assert.deepEqual(verstehe('ich habe getankt 600 Kilometer'), { typ: 'reichweite', km: 600, getankt: true });
+  assert.deepEqual(verstehe('getankt noch sechshundert Kilometer'), { typ: 'reichweite', km: 600, getankt: true });
+  assert.deepEqual(verstehe('voll getankt'), { typ: 'getankt', voll: true });
+  assert.deepEqual(verstehe('habe getankt'), { typ: 'getankt', voll: true });
+  assert.equal(bestaetigung({ typ: 'reichweite', km: 600, getankt: true }), 'Getankt. Restreichweite 600 Kilometer.');
+});

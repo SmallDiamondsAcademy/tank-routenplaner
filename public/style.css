@@ -1150,3 +1150,20 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .rw-werte strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
 .rw-werte span { color: var(--muted); font-weight: 600; }
 .route-opt.is-on .rw-werte span:last-child { color: var(--accent-strong); }
+/* ---------- Getankt (Live-Fahrt) und Deine Ersparnis ---------- */
+.live-tank { border-left-color: var(--gold); }
+.live-tank-row { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; }
+.live-tank-row input { width: 8rem; font: inherit; font-size: 1.3rem; font-weight: 700; padding: .45rem .6rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.4); }
+.getankt-ok { background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius-sm); padding: .7rem .9rem; }
+.ers-kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .4rem 0 .8rem; }
+.ers-kachel { display: flex; flex-direction: column; gap: .15rem; padding: .7rem .8rem; border-radius: var(--radius-sm); background: var(--card-2); border: var(--hair); min-width: 0; }
+.ers-kachel strong { font-family: var(--serif); font-size: 1.45rem; line-height: 1.1; }
+.ers-kachel .bad, .ers-betrag .bad { color: var(--bad); }
+.ers-liste { list-style: none; margin: .6rem 0; padding: 0; display: grid; gap: .5rem; }
+.ers-liste li { padding: .65rem .8rem; border-radius: var(--radius-sm); border: var(--hair); background: var(--card); }
+.ers-zeile { display: flex; justify-content: space-between; gap: .8rem; align-items: flex-start; }
+.ers-betrag { font-size: 1.1rem; white-space: nowrap; }
+.ers-knoepfe { display: flex; gap: .4rem; margin-top: .4rem; }
+.ers-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end; margin-top: .5rem; }
+.ers-form input { width: 7rem; }
+@media (max-width: 420px) { .ers-kachel strong { font-size: 1.15rem; } .ers-kachel { padding: .55rem .6rem; } }

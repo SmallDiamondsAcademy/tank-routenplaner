@@ -149,7 +149,10 @@ export async function fuehreAus(text) {
       else ['start', 'end', 'rangeKm'].forEach((n) => leere(f[n]));
       return;
     case 'tauschen': $('#swap').click(); return;
-    case 'reichweite': f.rangeKm.value = String(b.km); f.rangeKm.dispatchEvent(new Event('input', { bubbles: true })); return;
+    // Reichweite über das gemeinsame Ereignis: Formular (app.js) oder laufende Live-Fahrt (live.js) übernehmen sie
+    // und erkennen dabei, ob getankt wurde.
+    case 'reichweite': window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { km: b.km } })); return;
+    case 'getankt': window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { voll: true } })); return;
     case 'planen':
       if (!f.end.value) throw new Error('Es fehlt noch das Ziel. Sag z. B. „Route nach Venlo“.');
       if (!f.start.value) await standortAlsStart(form);
