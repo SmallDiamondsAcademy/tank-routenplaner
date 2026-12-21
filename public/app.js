@@ -1,8 +1,9 @@
+import { loadAuto, saveAuto, fillLiters, fullRangeKm } from './auto.js';
+
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
 const statusEl = $('#status');
 const FUEL_NAMES = { diesel: 'Diesel', e10: 'Super E10', e5: 'Super E5' };
-const SETTINGS_KEY = 'tankplaner-settings';
 
 const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const literPrice = (n) => `${n.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/l`;
@@ -20,12 +21,16 @@ let layer;
 let einkaufData;
 let lastStart;
 
-restoreSettings();
-updateSettingsSummary();
+restoreAuto();
+updateAutoInfo();
 setupTabs();
 setupInstall();
 loadEinkauf();
-form.addEventListener('change', updateSettingsSummary);
+form.addEventListener('input', updateAutoInfo);
+form.addEventListener('change', (e) => {
+  if (e.target.closest('#auto')) storeAuto();
+  updateAutoInfo();
+});
 $('#swap').addEventListener('click', () => {
   const { start, end } = form.elements;
   [start.value, end.value] = [end.value, start.value];
@@ -43,7 +48,9 @@ if ('serviceWorker' in navigator) {
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
-  saveSettings(data);
+  const auto = storeAuto();
+  const rangeKm = data.rangeKm === '' ? null : Number(data.rangeKm);
+  const fill = fillLiters(auto, rangeKm);
   const button = form.querySelector('button[type=submit]');
   button.disabled = true;
   try {
@@ -60,13 +67,13 @@ form.addEventListener('submit', async (e) => {
     const prices = await api('/api/stations', {
       coords: route.coords,
       distanceKm: route.distanceKm,
-      rangeKm: data.rangeKm === '' ? null : Number(data.rangeKm),
-      fuel: data.fuel,
-      liters: Number(data.liters),
-      consumption: Number(data.consumption),
+      rangeKm,
+      fuel: auto.fuel,
+      liters: fill.liters,
+      consumption: auto.consumption,
     });
 
-    render({ start, end, route, prices, fuel: data.fuel });
+    render({ start, end, route, prices, fuel: auto.fuel, auto, fill });
     renderEinkaufTeaser(start, end);
     setStatus('');
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -96,7 +103,7 @@ async function api(path, payload) {
   return body;
 }
 
-function render({ start, end, route, prices, fuel }) {
+function render({ start, end, route, prices, fuel, auto, fill }) {
   $('#result').hidden = false;
   const best = prices.stations[0];
   $('#summary').innerHTML = `
@@ -108,6 +115,7 @@ function render({ start, end, route, prices, fuel }) {
       <span class="chip">${route.distanceKm.toLocaleString('de-DE')} km</span>
       <span class="chip">ca. ${formatDuration(route.durationMin)}</span>
       <span class="chip">${FUEL_NAMES[fuel]}</span>
+      ${auto ? `<span class="chip chip-auto">${auto.name ? `${esc(auto.name)} · ` : ''}${fill.estimated ? 'ca. ' : ''}${fill.liters} l tanken</span>` : ''}
     </div>
     ${prices.dePricesUnavailable ? `<p>${prices.deAverage
         ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
@@ -477,10 +485,50 @@ function useMyLocation() {
   }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
 }
 
-function updateSettingsSummary() {
-  const { fuel, liters, consumption } = form.elements;
-  $('#settings-summary').textContent =
-    `${FUEL_NAMES[fuel.value]} · ${liters.value} l · ${Number(consumption.value).toLocaleString('de-DE')} l/100 km`;
+function readAuto() {
+  const f = form.elements;
+  return { name: f.autoName.value, fuel: f.fuel.value, tankL: f.tankL.value, consumption: f.consumption.value };
+}
+
+function storeAuto() {
+  const auto = saveAuto(readAuto());
+  $('#auto-intro').hidden = true;
+  return auto;
+}
+
+function restoreAuto() {
+  const auto = loadAuto();
+  const f = form.elements;
+  f.autoName.value = auto.name;
+  f.fuel.value = auto.fuel;
+  f.tankL.value = auto.tankL;
+  f.consumption.value = auto.consumption;
+  // Beim ersten Besuch das Auto aufgeklappt zeigen, damit jeder seine Werte einträgt.
+  if (!auto.saved) {
+    $('#auto').open = true;
+    $('#auto-intro').hidden = false;
+  }
+}
+
+function autoLabel(auto) {
+  return [auto.name, FUEL_NAMES[auto.fuel], `${auto.tankL}\u2011l\u2011Tank`, `${auto.consumption.toLocaleString('de-DE')} l/100 km`]
+    .filter(Boolean).join(' · ');
+}
+
+function updateAutoInfo() {
+  const raw = readAuto();
+  const auto = { ...raw, tankL: Number(raw.tankL), consumption: Number(String(raw.consumption).replace(',', '.')) };
+  const valid = auto.tankL >= 10 && auto.tankL <= 150 && auto.consumption >= 2 && auto.consumption <= 30;
+  const shown = valid ? auto : loadAuto();
+  $('#settings-summary').textContent = autoLabel(shown);
+  const rangeVal = form.elements.rangeKm.value;
+  const fill = fillLiters(shown, rangeVal === '' ? null : Number(rangeVal));
+  $('#auto-fill').textContent = !valid
+    ? 'Bitte Tankgröße (10 bis 150 l) und Verbrauch (2 bis 30 l/100 km) prüfen.'
+    : `Voller Tank reicht etwa ${fullRangeKm(shown).toLocaleString('de-DE')} km. `
+      + (fill.estimated
+        ? `Ohne Restreichweite rechnen wir mit ${fill.liters} l Füllmenge (Tank fast leer).`
+        : `Bei ${Number(rangeVal).toLocaleString('de-DE')} km Restreichweite passen noch etwa ${fill.liters} l rein.`);
 }
 
 function formatTime(iso) {
@@ -498,18 +546,4 @@ function setStatus(text, isError = false) {
   statusEl.classList.toggle('error', isError);
   // Laufende Schritte enden mit „…“ und bekommen einen Lade-Kreisel.
   statusEl.classList.toggle('loading', !isError && text.endsWith('…'));
-}
-
-function saveSettings({ fuel, liters, consumption }) {
-  try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ fuel, liters, consumption }));
-  } catch { /* privater Modus */ }
-}
-
-function restoreSettings() {
-  try {
-    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
-    if (!s) return;
-    for (const [k, v] of Object.entries(s)) if (form.elements[k] && v) form.elements[k].value = v;
-  } catch { /* ignorieren */ }
 }

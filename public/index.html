@@ -60,9 +60,11 @@
         <label class="range">Restreichweite laut Bordcomputer (km)
           <input name="rangeKm" type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="optional, z. B. 180">
         </label>
-        <details class="settings">
-          <summary>Fahrzeug: <span id="settings-summary">Diesel · 50 l · 6,5 l/100 km</span></summary>
+        <details class="settings" id="auto">
+          <summary><svg class="auto-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></svg><em class="auto-title">Mein Auto:</em> <span id="settings-summary">Diesel · 50‑l‑Tank · 6,5 l/100 km</span></summary>
+          <p id="auto-intro" class="auto-hint" hidden>Trag einmal dein Auto ein. Dann rechnen Tankplan, Füllmenge und Ersparnis mit deinen Werten. Die Angaben bleiben nur auf diesem Gerät.</p>
           <div class="row">
+            <label class="wide">Name (optional) <input name="autoName" maxlength="40" placeholder="z. B. Golf Variant" autocomplete="off"></label>
             <label>Kraftstoff
               <select name="fuel">
                 <option value="diesel">Diesel</option>
@@ -70,9 +72,10 @@
                 <option value="e5">Super E5</option>
               </select>
             </label>
-            <label>Tankmenge (l) <input name="liters" type="number" inputmode="numeric" min="5" max="150" step="1" value="50"></label>
-            <label>Verbrauch (l/100 km) <input name="consumption" type="number" inputmode="decimal" min="2" max="30" step="0.1" value="6.5"></label>
+            <label>Tankgröße (l) <input name="tankL" type="number" inputmode="numeric" min="10" max="150" step="1" value="50" required></label>
+            <label>Verbrauch (l/100 km) <input name="consumption" type="number" inputmode="decimal" min="2" max="30" step="0.1" value="6.5" required></label>
           </div>
+          <p id="auto-fill" class="auto-hint"></p>
         </details>
         <button type="submit" class="primary">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
