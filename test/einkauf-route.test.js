@@ -134,5 +134,5 @@ test('/api/einkauf-route fragt Overpass nur bei Routen durch NL und speichert zw
 test('/api/einkauf-route meldet Overpass-Fehler', async () => {
   globalThis.fetch = async () => new Response('busy', { status: 429 });
   const res = await post({ coords: line([7.22, 51.48], [6.17, 51.37]), distanceKm: 85 });
-  assert.equal(res.status, 502);
+  assert.equal(res.status, 503);
 });

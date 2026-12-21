@@ -148,11 +148,12 @@ test('overpass: weicht bei Sperre, Überlast und Zeitüberschreitung auf den nä
     assert.match(init.headers['user-agent'], /tank-routenplaner/);
     if (gefragt.length === 1) return new Response('blocked', { status: 406 });
     if (gefragt.length === 2) return Response.json({ elements: [], remark: 'runtime error: Query timed out' });
-    if (gefragt.length === 3) throw new TypeError('fetch failed');
     return Response.json({ elements: [{ type: 'node', id: 1 }] });
   };
   const els = await overpass('[out:json];node(1);out;', { fetchImpl });
   assert.equal(els.length, 1);
-  assert.equal(gefragt.length, 4);
+  assert.deepEqual(gefragt, OVERPASS_SERVER.map((u) => new URL(u).hostname));
+  const netzfehler = async () => { throw new TypeError('fetch failed'); };
+  await assert.rejects(overpass('x', { fetchImpl: netzfehler }), /fetch failed/);
   await assert.rejects(overpass('x', { fetchImpl: async () => new Response('', { status: 429 }) }), /nicht erreichbar.*429/);
 });
