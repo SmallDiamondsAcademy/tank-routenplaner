@@ -70,6 +70,8 @@ export function locate(point, track, hintIdx = null) {
 // Ziele der Fahrt aus der Antwort von /api/stations: die Stopps des Tankplans,
 // sonst die beste erreichbare Tankstelle.
 export function targetsFrom(prices) {
+  // Getankt und die Reichweite reicht bis zum Ziel: kein Tankstopp, kein Tank-Alarm.
+  if (prices?.getankt) return [];
   if (prices?.plan?.stops?.length) {
     return prices.plan.stops.map((s, i) => ({ ...s.station, liters: s.liters, step: i + 1, steps: prices.plan.stops.length }));
   }

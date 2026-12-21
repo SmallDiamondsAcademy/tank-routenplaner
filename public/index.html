@@ -80,7 +80,7 @@
           <ul id="sprache-beispiele" class="sprache-beispiele" hidden>
             <li>„Von Bochum nach Venlo“</li>
             <li>„Route nach Venlo“ (startet bei deinem Standort)</li>
-            <li>„Reichweite 180“</li>
+            <li>„Reichweite 180“ · „Getankt, Reichweite 600“ · „Voll getankt“</li>
             <li>„Fahrt starten“ · „Probefahrt“</li>
             <li>„Ziel löschen“ · „Alles löschen“ · „Tauschen“</li>
           </ul>
@@ -191,6 +191,10 @@
             </select>
           </label>
         </div>
+      </section>
+      <section id="ersparnis" class="card ersparnis" aria-labelledby="ersparnis-title">
+        <h2 id="ersparnis-title"><span class="h-icon" aria-hidden="true">💶</span> Deine Ersparnis</h2>
+        <div id="ersparnis-inhalt"></div>
       </section>
     </section>
 
@@ -367,6 +371,18 @@
         </div>
       </div>
       <div id="live-hof" class="live-stau live-hof" role="status" hidden></div>
+      <form id="live-tank" class="live-stau live-tank" hidden>
+        <p>Getankt? Neue Restreichweite laut Bordcomputer:</p>
+        <div class="live-tank-row">
+          <input name="km" type="number" inputmode="numeric" min="1" max="2000" step="1" placeholder="z. B. 650" aria-label="Neue Restreichweite in km">
+          <span>km</span>
+          <button type="submit" class="primary compact">Übernehmen</button>
+        </div>
+        <div class="live-stau-btns">
+          <button type="button" class="ghost compact" data-tank="voll"><span>Voll getankt</span></button>
+          <button type="button" class="ghost compact" data-tank="zu">Abbrechen</button>
+        </div>
+      </form>
       <p id="live-sim" class="live-sim" hidden>Probefahrt im Zeitraffer</p>
     </div>
     <button type="button" id="live-mitte" class="live-fab" hidden aria-label="Karte wieder auf mich zentrieren">
@@ -377,6 +393,8 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Beenden</span></button>
       <button type="button" id="live-ton" class="live-btn" aria-pressed="true">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Ansagen</span></button>
+      <button type="button" id="live-getankt" class="live-btn" aria-controls="live-tank" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span>Getankt</span></button>
       <button type="button" id="live-preise" class="live-btn">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span>Preise prüfen</span></button>
       <a id="live-nav" class="live-btn" target="_blank" rel="noopener">

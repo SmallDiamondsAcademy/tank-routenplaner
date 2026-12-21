@@ -2,7 +2,9 @@ import { showHoflaeden } from './hoflaeden.js';
 import { setupEinkaufstour } from './einkaufstour.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
-import { setTrip, setupLive } from './live.js';
+import { setTrip, setupLive, liveActive } from './live.js';
+import { detectRefuel, buildEntry, addEntry, startReference } from './getankt.js';
+import { setupErsparnis } from './ersparnis.js';
 import { attachLocation } from './standort.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
@@ -32,6 +34,7 @@ let einkaufData;
 let lastStart;
 let lastTrip;
 let fromSharedLink = false;
+let planning = false;
 // Ausweichroute: Stellen (Stau, Sperrung), die umfahren werden. Gilt nur für dieselbe Fahrt.
 let detour = { trip: '', avoid: [] };
 
@@ -43,7 +46,21 @@ setupTabs();
 setupInstall();
 setupEinkaufstour();
 setupLive();
+setupErsparnis();
 loadEinkauf();
+// Restreichweite erhöht, nachdem eine Fahrt geplant ist? Dann wurde wohl getankt: gleich neu planen.
+form.elements.rangeKm.addEventListener('change', () => {
+  if (!planning && refuelFromForm(false)) form.requestSubmit();
+});
+// Reichweite von außen (z. B. Sprachbefehl „Reichweite 600“). Während der Live-Fahrt kümmert sich live.js.
+window.addEventListener('tankplaner:reichweite', (e) => {
+  if (liveActive()) return;
+  const km = e.detail?.voll ? fullRangeKm(normalizeAuto(readAuto())) : Number(e.detail?.km);
+  if (!Number.isFinite(km) || km < 0) return;
+  form.elements.rangeKm.value = String(Math.round(km));
+  updateAutoInfo();
+  if (!planning && refuelFromForm(false)) form.requestSubmit();
+});
 form.addEventListener('input', updateAutoInfo);
 form.addEventListener('change', (e) => {
   if (e.target.closest('#auto')) storeAuto();
@@ -71,6 +88,10 @@ form.addEventListener('submit', async (e) => {
   const fill = fillLiters(auto, rangeKm);
   const button = form.querySelector('button[type=submit]');
   button.disabled = true;
+  planning = true;
+  // Getankt? (Restreichweite für dieselbe Fahrt deutlich erhöht.) Wird hier gemerkt und gleich ausgewertet.
+  const refuel = refuelFromForm(true);
+  if (refuel) lastStart = lastTrip.start;
   try {
     setStatus('Suche Start und Ziel …');
     const [start, end] = await Promise.all([
@@ -92,9 +113,11 @@ form.addEventListener('submit', async (e) => {
       liters: fill.liters,
       consumption: auto.consumption,
     });
+    // Reicht die Reichweite nach dem Tanken bis zum Ziel, plant die App keinen Tankstopp mehr ein.
+    if (refuel) Object.assign(prices, { refuel, getankt: prices.reachesDestination === true });
 
     render({ start, end, route, prices, fuel: auto.fuel, auto, fill });
-    lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm };
+    lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm, inputs: { start: data.start, end: data.end } };
     renderShare();
     $('#shared-hint').hidden = true;
     showHoflaeden({ route, getMap: () => map });
@@ -116,8 +139,30 @@ form.addEventListener('submit', async (e) => {
     setStatus(err.message, true);
   } finally {
     button.disabled = false;
+    planning = false;
   }
 });
+
+// Prüft, ob die eingetragene Restreichweite nach Tanken aussieht (gleiche Fahrt, mindestens 40 km mehr).
+// Mit `record` wird der Tankvorgang gespeichert (Vergleich: Tankstellen am Startort gegen den geplanten Stopp).
+function refuelFromForm(record) {
+  if (!lastTrip) return null;
+  const { start, end, rangeKm } = form.elements;
+  if (start.value !== lastTrip.inputs.start || end.value !== lastTrip.inputs.end || rangeKm.value === '') return null;
+  const beforeKm = lastTrip.rangeKm === '' || lastTrip.rangeKm == null ? null : Number(lastTrip.rangeKm);
+  const det = detectRefuel({ beforeKm, afterKm: Number(rangeKm.value), remainingKm: lastTrip.route.distanceKm });
+  if (!det || !record) return det;
+  const p = lastTrip.prices;
+  const station = p.plan?.stops?.[0]?.station
+    || [...(p.stations || []), ...(p.nlStations || [])].filter((x) => x.reachable !== false).sort((a, b) => a.total - b.total)[0]
+    || null;
+  const entry = addEntry(buildEntry({
+    beforeKm, afterKm: Number(rangeKm.value), auto: normalizeAuto(readAuto()), station, assumed: true,
+    ref: startReference(p), trip: `${lastTrip.start.label} → ${lastTrip.end.label}`,
+  }));
+  window.dispatchEvent(new CustomEvent('tankplaner:getankt', { detail: entry }));
+  return { ...det, entry };
+}
 
 // Erst jetzt, da der Absende-Handler hängt, eine geteilte Fahrt aus dem Link öffnen,
 // und erst, wenn die Datenschutzhinweise bestätigt sind (sonst gingen Orte schon vorher an den Server).
@@ -251,6 +296,19 @@ function stationLabel(s) {
 function renderPlan(p, fuel) {
   const el = $('#tankplan');
   const parts = [];
+  if (p.getankt) {
+    el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">⛽</span> Dein Tankplan</h2>
+      <p class="getankt-ok"><strong>✅ Getankt erkannt. Die Reichweite reicht bis zum Ziel.</strong></p>
+      <p>Mit ${p.rangeKm} km Restreichweite kommst du ohne weiteren Tankstopp an (${p.routeKm} km, ${p.reserveKm} km Reserve eingeplant).
+        Der Tankstopp ist erledigt, die Live-Fahrt lotst dich direkt zum Ziel und meldet keine Tankstelle mehr.</p>
+      ${refuelSavedLine(p.refuel)}`;
+    el.hidden = false;
+    return;
+  }
+  if (p.refuel) {
+    parts.push(`<p class="getankt-ok"><strong>⛽ Getankt erkannt (+${p.refuel.gainedKm} km).</strong>
+      Die Reichweite reicht aber noch nicht bis zum Ziel, darum ist der Tankplan neu berechnet.</p>${refuelSavedLine(p.refuel)}`);
+  }
   if (p.rangeKm != null) {
     parts.push(p.reachesDestination
       ? `<p>Mit ${p.rangeKm} km Restreichweite kommst du ohne Tankstopp ans Ziel (${p.routeKm} km, ${p.reserveKm} km Reserve eingeplant).
@@ -296,6 +354,17 @@ function renderPlan(p, fuel) {
   }
   el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">⛽</span> Dein Tankplan</h2>${parts.join('')}`;
   el.hidden = false;
+}
+
+function refuelSavedLine(refuel) {
+  const e = refuel?.entry;
+  if (!e) return '';
+  const where = e.station ? `${esc(e.station.name)}${e.price ? ` für ${literPrice(e.price)}` : ''}` : 'unbekannter Tankstelle';
+  const saved = e.savedEur == null ? '' : e.savedEur >= 0
+    ? ` Gegenüber den ${esc(e.refLabel)} gespart: <strong class="good">${eur(e.savedEur)}</strong>.`
+    : ` Gegenüber den ${esc(e.refLabel)} ${eur(-e.savedEur)} teurer.`;
+  return `<p class="meta">Gemerkt in „Deine Ersparnis“: ca. ${e.liters} l bei ${where}${e.stationAssumed ? ' (angenommen, laut Tankplan)' : ''}.${saved}
+    Stimmt etwas nicht? Liter und Preis kannst du dort ändern.</p>`;
 }
 
 function renderMap(route, stations) {
