@@ -288,3 +288,33 @@ export function rangeForConsumption(rangeKm, oldL, newL) {
   if (rangeKm == null || !(oldL > 0) || !(newL > 0)) return rangeKm ?? null;
   return Math.max(0, Math.round((rangeKm * oldL) / newL));
 }
+
+// ---------- Ansagen, wenn die App im Hintergrund ist ----------
+// Web-Apps bekommen im Hintergrund (Telefonat, anderes App vorne, Bildschirm aus) meist keinen
+// GPS-Standort mehr. Damit trotzdem keine Ausfahrt verpasst wird, schätzt die App, wie weit man
+// seit dem letzten Standort gefahren ist (letztes Tempo × vergangene Zeit), und sagt das nächste
+// Abbiegen danach an. Nur bei flüssiger Fahrt und höchstens 15 Minuten lang, sonst wäre es Raten.
+export const SCHAETZ_AB_MS = 6000;
+export const SCHAETZ_MAX_MS = 15 * 60 * 1000;
+export const SCHAETZ_MIN_KMH = 25;
+
+export function schaetzeFortschritt({ progressKm, fixAt, now, speedKmh }) {
+  if (fixAt == null || !(speedKmh >= SCHAETZ_MIN_KMH)) return null;
+  const ms = now - fixAt;
+  if (ms < SCHAETZ_AB_MS || ms > SCHAETZ_MAX_MS) return null;
+  return progressKm + (speedKmh * ms) / 3600000;
+}
+
+// Gesprochene Ansage nach Schätzung: ehrlich „etwa“ bzw. „gleich“ statt einer genauen Entfernung.
+export function spokenTurnGeschaetzt(step, { stageId, distKm = 0, viaLegs = 0 } = {}) {
+  const text = turnText(step, viaLegs).replace(/^./, (ch) => ch.toLowerCase());
+  if (stageId === 'jetzt') return `Gleich ${text}`;
+  const d = spokenDistance(Math.max(0.5, Math.round(distKm * 2) / 2)).replace(/^In /, 'In etwa ');
+  return `${d} ${text}`;
+}
+
+// Text der Mitteilung im Hintergrund: „In 3,2 km: Rechts auf A40“ (bzw. „etwa“, wenn geschätzt).
+export function hintergrundText(step, distKm, { geschaetzt = false, viaLegs = 0 } = {}) {
+  if (!step) return 'Weiter der Route folgen.';
+  return `${geschaetzt ? 'In etwa' : 'In'} ${formatDistance(distKm)}: ${turnText(step, viaLegs)}`;
+}
