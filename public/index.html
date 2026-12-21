@@ -66,22 +66,41 @@
   <main>
     <section id="tab-route" class="panel">
       <form id="plan" class="card hero-card">
+        <div id="sprache" class="sprache">
+          <button type="button" class="ghost sprache-knopf" data-sprache="mikro" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+            <span>Sprechen</span>
+          </button>
+          <button type="button" class="ghost small sprache-hilfe" data-sprache="hilfe" aria-controls="sprache-beispiele">Was kann ich sagen?</button>
+          <div id="sprache-hinweis" class="hint sprache-hinweis" hidden>
+            <p>Die Spracherkennung macht dein Browser: Deine Stimme geht dafür an Apple (iPhone, Safari) oder Google (Chrome, Android) und wird dort in Text umgewandelt. Beim Tankplaner kommt nur der erkannte Text an, keine Aufnahme. Mehr in der <a href="/datenschutz.html#sprache">Datenschutzerklärung</a>.</p>
+            <button type="button" class="primary compact" data-sprache="ok">Verstanden, Mikrofon an</button>
+          </div>
+          <p id="sprache-text" class="sprache-text" role="status" aria-live="polite" hidden></p>
+          <ul id="sprache-beispiele" class="sprache-beispiele" hidden>
+            <li>„Von Bochum nach Venlo“</li>
+            <li>„Route nach Venlo“ (startet bei deinem Standort)</li>
+            <li>„Reichweite 180“</li>
+            <li>„Fahrt starten“ · „Probefahrt“</li>
+            <li>„Ziel löschen“ · „Alles löschen“ · „Tauschen“</li>
+          </ul>
+        </div>
         <div class="place">
-          <label>Start <input name="start" required placeholder="z. B. Bochum" autocomplete="off" enterkeyhint="next"></label>
+          <label>Start <input name="start" data-loeschbar required placeholder="z. B. Bochum" autocomplete="off" enterkeyhint="next"></label>
           <button type="button" id="locate" class="icon" title="Mein Standort als Start" aria-label="Mein Standort als Start"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
         </div>
         <div class="place">
-          <label>Ziel <input name="end" required placeholder="z. B. Venlo" autocomplete="off" enterkeyhint="go"></label>
+          <label>Ziel <input name="end" data-loeschbar required placeholder="z. B. Venlo" autocomplete="off" enterkeyhint="go"></label>
           <button type="button" id="swap" class="icon" title="Start und Ziel tauschen" aria-label="Start und Ziel tauschen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button>
         </div>
         <label class="range">Restreichweite laut Bordcomputer (km)
-          <input name="rangeKm" type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="optional, z. B. 180">
+          <input name="rangeKm" data-loeschbar type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="optional, z. B. 180">
         </label>
         <details class="settings" id="auto">
           <summary><svg class="auto-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></svg><em class="auto-title">Mein Auto:</em> <span id="settings-summary">Diesel · 50‑l‑Tank · 6,5 l/100 km</span></summary>
           <p id="auto-intro" class="auto-hint" hidden>Trag einmal dein Auto ein. Dann rechnen Tankplan, Füllmenge und Ersparnis mit deinen Werten. Die Angaben bleiben nur auf diesem Gerät.</p>
           <div class="row">
-            <label class="wide">Name (optional) <input name="autoName" maxlength="40" placeholder="z. B. Golf Variant" autocomplete="off"></label>
+            <label class="wide">Name (optional) <input name="autoName" data-loeschbar maxlength="40" placeholder="z. B. Golf Variant" autocomplete="off"></label>
             <label>Kraftstoff
               <select name="fuel">
                 <option value="diesel">Diesel</option>
@@ -194,7 +213,7 @@
         <p id="alarm-hinweis" class="hint" hidden></p>
         <form id="alarm-form">
           <div class="place">
-            <label>Ort <input name="ort" required placeholder="z. B. Bochum" autocomplete="off" enterkeyhint="next"></label>
+            <label>Ort <input name="ort" data-loeschbar required placeholder="z. B. Bochum" autocomplete="off" enterkeyhint="next"></label>
             <button type="button" id="alarm-locate" class="icon" title="Mein Standort" aria-label="Mein Standort als Ort"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
           </div>
           <div class="row">
@@ -237,7 +256,7 @@
               </select>
             </label>
             <label>Wunschpreis (€/l)
-              <input name="maxPrice" inputmode="decimal" placeholder="optional, z. B. 1,65" autocomplete="off">
+              <input name="maxPrice" data-loeschbar inputmode="decimal" placeholder="optional, z. B. 1,65" autocomplete="off">
             </label>
           </div>
           <button type="submit" class="primary">Alarm einschalten</button>
