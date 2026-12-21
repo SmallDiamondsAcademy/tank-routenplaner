@@ -55,6 +55,3 @@ export function produkteAus(tags = {}) {
   return out;
 }
 
-// Was jeder Discounter (Aldi, Lidl, Netto, Penny, Norma) sicher führt: alles außer dem Weihnachtsbaum.
-export const GRUNDSORTIMENT = PRODUKTE.filter((p) => p.id !== 'baum').map((p) => p.id);
-export const DISCOUNTER = /aldi|lidl|netto|penny|norma/i;
