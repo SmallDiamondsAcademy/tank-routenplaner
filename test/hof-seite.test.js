@@ -7,7 +7,12 @@ import { onRequestGet as seite } from '../functions/hof/[[pfad]].js';
 
 function fakeKv(eintraege = {}) {
   const data = new Map(Object.entries(eintraege).map(([k, v]) => [k, JSON.stringify(v)]));
-  return { async get(k, type) { const v = data.get(k); return v == null ? null : type === 'json' ? JSON.parse(v) : v; } };
+  return {
+    data,
+    async get(k, type) { const v = data.get(k); return v == null ? null : type === 'json' ? JSON.parse(v) : v; },
+    async put(k, v) { data.set(k, v); },
+    async delete(k) { data.delete(k); },
+  };
 }
 
 const heute = new Date().toISOString().slice(0, 10);
@@ -26,7 +31,7 @@ const HOF = {
   specials: [{ id: 'gans1', titel: 'Weihnachtsgänse', text: 'Bitte vorbestellen', preis: 14.9, einheit: 'kg', von: heute, bis: bald }],
 };
 const PFAD = '/hof/hofladen-soennenhof-soehne-mkx3a9b2c';
-const call = (pfad, env) => seite({ request: new Request(`https://tank.example${pfad}`), env, params: { pfad: pfad.split('/').slice(2) } });
+const call = (pfad, env) => seite({ request: new Request(`https://tank.example${pfad}`), env, params: { pfad: pfad.split('?')[0].split('/').slice(2) } });
 
 test('Adresse der Hof-Seite: lesbarer Name plus ID', () => {
   assert.equal(hofSlug('Hofladen Sönnenhof & Söhne'), 'hofladen-soennenhof-soehne');
@@ -56,8 +61,13 @@ test('Hof-Seite zeigt Angebot, Specials und Route, aber nie die E-Mail', async (
   assert.ok(!/google-analytics|gtag|plausible|matomo|document\.cookie/i.test(html));
 });
 
-test('Nicht freigeschaltet, unbekannt oder ohne Speicher: 404', async () => {
-  assert.equal((await call(PFAD, { ALARME: fakeKv({ [`hof:${HOF.id}`]: { ...HOF, status: 'pruefung' } }) })).status, 404);
+test('Hof in Prüfung: Platzhalter ohne Hofdaten; abgelehnt, unbekannt oder ohne Speicher: 404', async () => {
+  const pruef = await call(PFAD, { ALARME: fakeKv({ [`hof:${HOF.id}`]: { ...HOF, status: 'pruefung' } }) });
+  assert.equal(pruef.status, 200);
+  const text = await pruef.text();
+  assert.ok(text.includes('Hier entsteht gerade eine Hof-Seite') && !text.includes('Sönnenhof'));
+  assert.equal((await call(`${PFAD}/aushang`, { ALARME: fakeKv({ [`hof:${HOF.id}`]: { ...HOF, status: 'pruefung' } }) })).status, 404);
+  assert.equal((await call(PFAD, { ALARME: fakeKv({ [`hof:${HOF.id}`]: { ...HOF, status: 'abgelehnt' } }) })).status, 404);
   assert.equal((await call('/hof/gibts-nicht-abcdef12', { ALARME: fakeKv() })).status, 404);
   assert.equal((await call(PFAD, {})).status, 404);
   assert.equal((await call(`${PFAD}/quatsch`, { ALARME: fakeKv({ [`hof:${HOF.id}`]: HOF }) })).status, 404);
@@ -108,4 +118,32 @@ test('Hof ohne Preisliste zeigt Produkt-Kacheln', () => {
   const html = hofSeiteHtml({ id: HOF.id, ...HOF.daten, sortiment: [], specials: [] }, { origin: 'https://x' });
   assert.ok(html.includes('hs-kacheln') && html.includes('Eier'));
   assert.ok(!html.includes('hs-specials'));
+});
+
+test('gescannter QR-Code wird anonym gezählt und leitet auf die saubere Adresse', async () => {
+  const env = { ALARME: fakeKv({ [`hof:${HOF.id}`]: HOF }) };
+  let res = await call(`${PFAD}?qr=t`, env);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), PFAD);
+  await call(`${PFAD}?qr=a`, env);
+  await call(`${PFAD}?qr=quatsch`, env);
+  const z = JSON.parse(env.ALARME.data.get(`qrzahl:${HOF.id}`));
+  assert.equal(z.gesamt, 2);
+  assert.deepEqual(z.arten, { t: 1, a: 1 });
+  assert.deepEqual(Object.keys(z).sort(), ['arten', 'gesamt', 'monate'], 'nur Zahlen, nichts über Besucher');
+  // auch in Prüfung wird gezählt
+  const env2 = { ALARME: fakeKv({ [`hof:${HOF.id}`]: { ...HOF, status: 'pruefung' } }) };
+  assert.equal((await call(`${PFAD}?qr=k`, env2)).status, 302);
+  assert.ok(env2.ALARME.data.has(`qrzahl:${HOF.id}`));
+});
+
+test('Druckvorlagen: Aushang, Tischaufsteller, Aufkleber mit eigener QR-Kennung', async () => {
+  const env = { ALARME: fakeKv({ [`hof:${HOF.id}`]: HOF }) };
+  for (const [format, merkmal] of [['a4', 'hs-format-a4'], ['aufsteller', 'hs-zelt'], ['aufkleber', 'hs-kleberbogen']]) {
+    const html = await (await call(`${PFAD}/aushang?format=${format}`, env)).text();
+    assert.ok(html.includes(merkmal), format);
+    assert.ok(html.includes('Wir sind dabei'), format);
+  }
+  const kleber = await (await call(`${PFAD}/aushang?format=aufkleber`, env)).text();
+  assert.equal((kleber.match(/class="hs-kleber"/g) || []).length, 8);
 });
