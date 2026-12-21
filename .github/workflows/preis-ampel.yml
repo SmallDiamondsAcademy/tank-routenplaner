@@ -1,0 +1,22 @@
+# Sammelt Spritpreise für die Preis-Ampel (7-Tage-Verlauf). Rund um die Uhr alle 15 Minuten;
+# jeder Lauf misst höchstens 2 der 8 Regionen, so kommt jede Region etwa einmal pro Stunde dran.
+# Eine andere Adresse als tank-routenplaner.pages.dev unter Settings → Secrets and variables → Actions
+# → Variables als APP_URL eintragen.
+name: Preis-Ampel sammeln
+
+on:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sammeln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Preise messen
+        env:
+          APP_URL: ${{ vars.APP_URL || 'https://tank-routenplaner.pages.dev' }}
+        run: curl -fsS --max-time 60 -X POST "$APP_URL/api/ampel/sammeln"

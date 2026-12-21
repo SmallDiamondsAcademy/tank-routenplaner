@@ -362,3 +362,48 @@ main.legal > .card:first-child { position: relative; margin-top: -2.6rem; box-sh
 .share #share-status:empty { display: none; }
 .share #share-status { margin: .6rem 0 0; word-break: break-all; }
 #shared-hint { margin: 1rem 0 0; }
+
+/* ---------- Preis-Ampel ---------- */
+.ampel { --signal: var(--muted); border-left: 4px solid var(--signal); }
+.ampel[data-level="gruen"] { --signal: #16a34a; }
+.ampel[data-level="gelb"] { --signal: #f59e0b; }
+.ampel[data-level="rot"] { --signal: #dc2626; }
+.ampel[aria-busy="true"] .ampel-say, .ampel[aria-busy="true"] .ampel-chart { opacity: .55; transition: opacity .2s; }
+.ampel-head { display: flex; gap: 1rem; align-items: center; }
+.ampel-light {
+  display: grid; gap: 5px; padding: 7px; border-radius: 16px; flex: none;
+  background: #11201c; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .06), var(--shadow);
+}
+.ampel-light i { display: block; width: 22px; height: 22px; border-radius: 50%; background: #2a3a35; transition: background-color .3s, box-shadow .3s; }
+.ampel[data-level="rot"] .ampel-light .rot { background: #ef4444; box-shadow: 0 0 14px #ef4444; }
+.ampel[data-level="gelb"] .ampel-light .gelb { background: #fbbf24; box-shadow: 0 0 14px #fbbf24; }
+.ampel[data-level="gruen"] .ampel-light .gruen { background: #22c55e; box-shadow: 0 0 14px #22c55e; }
+.ampel-say { min-width: 0; }
+.ampel-say .eyebrow { margin: 0; }
+.ampel .ampel-say h2 { margin: .1rem 0 .2rem; font-size: 1.45rem; letter-spacing: -.02em; }
+.ampel-text { margin: 0; font-size: 1rem; }
+.ampel-chart { position: relative; margin-top: 1rem; }
+.ampel-chart svg { width: 100%; height: auto; display: block; touch-action: pan-y; stroke: none; stroke-width: 0; fill: none; }
+.ampel-chart svg text { stroke: none; }
+.ampel-chart .grid { stroke: var(--line); stroke-width: 1; }
+.ampel-chart .axis { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ampel-chart .evening { fill: var(--accent-soft); }
+.ampel-chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ampel-chart .now, .ampel-chart .hover { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.ampel-chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.ampel-tip {
+  position: absolute; top: 0; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  display: grid; gap: .05rem; padding: .35rem .55rem; border-radius: 10px; font-size: .78rem; line-height: 1.3;
+  background: color-mix(in srgb, var(--card) 94%, transparent); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+}
+.ampel-tip[hidden] { display: none; }
+.ampel-tip span { color: var(--muted); }
+.ampel-legend { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: .4rem 0 0; font-size: .8rem; color: var(--muted); }
+.ampel-legend .key-line { width: 16px; height: 2px; background: var(--accent); border-radius: 2px; }
+.ampel-legend .key-evening { width: 14px; height: 12px; background: var(--accent-soft); border-radius: 3px; margin-left: .6rem; }
+.ampel-table { margin-top: .4rem; font-size: .85rem; }
+.ampel-table summary { cursor: pointer; color: var(--muted); }
+.ampel-table table { width: 100%; border-collapse: collapse; margin-top: .4rem; font-variant-numeric: tabular-nums; }
+.ampel-table th, .ampel-table td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid var(--line); }
+#ampel-note:empty { display: none; }
+.ampel-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .8rem; }
