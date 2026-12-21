@@ -82,6 +82,7 @@ async function start(simulate) {
   };
   unlockAudio();
   document.body.classList.add('live-on');
+  window.dispatchEvent(new CustomEvent('tankplaner:live', { detail: true }));
   $('#live').hidden = false;
   $('#live-ton').setAttribute('aria-pressed', String(s.sound));
   $('#live-sim').hidden = !simulate;
@@ -111,6 +112,7 @@ function stop() {
   s = null;
   $('#live').hidden = true;
   document.body.classList.remove('live-on');
+  window.dispatchEvent(new CustomEvent('tankplaner:live', { detail: false }));
   if (history.state?.live) history.back();
 }
 
