@@ -9,6 +9,7 @@ import {
   VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks,
 } from './live-core.js';
 import { fetchTraffic } from './verkehr.js';
+import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt } from './live-hof.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -119,6 +120,7 @@ async function start(simulate) {
     ? 'Probefahrt im Zeitraffer: So sehen Karte und Alarm unterwegs aus.'
     : 'Live-Fahrt läuft. Lass die App offen, dann bleibt der Bildschirm an und der Alarm kommt.', 'info', 6000);
   setupMap();
+  hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp });
   await keepAwake();
   askNotifications();
   history.pushState({ live: true }, '');
@@ -142,6 +144,7 @@ function stop() {
   speechSynthesis?.cancel?.();
   clearTimeout(s.traffic.offerTimer);
   $('#live-stau').hidden = true;
+  hofEnde();
   s = null;
   $('#live').hidden = true;
   document.body.classList.remove('live-on');
@@ -208,20 +211,24 @@ function onGeoError(err) {
 function startSimulation() {
   // Start kurz vor dem ersten Stopp, damit alle Alarmstufen in gut einer Minute zu sehen sind.
   const first = s.targets[0];
-  let km = first ? Math.max(0, first.routeKm - 13) : 0;
-  s.odometerKm = km;
+  s.simKm = first ? Math.max(0, first.routeKm - 13) : 0;
+  s.odometerBase = s.simKm;
+  s.odometerKm = s.simKm;
   s.simTimer = setInterval(() => {
     if (!s) return;
+    let km = s.simKm;
     // Alle 0,5 s im 20-fachen Zeitraffer: 120 km/h auf freier Strecke, vor Abbiegungen langsamer
     // (kleine Schritte, damit die „Jetzt“-Ansage kurz vor dem Abbiegen nicht übersprungen wird).
     const turn = nextStep(s.steps, km);
     const slow = turn && turn.km - km < 1.2;
     s.speedKmh = slow ? 50 : 120;
     km += slow ? 0.07 : 0.33;
+    s.odometerBase += slow ? 0.07 : 0.33;
+    s.simKm = km;
     const { point } = pointAt(s.track, km);
     const prev = s.lastFix;
     if (prev) s.heading = bearing(prev, point);
-    s.odometerKm = km;
+    s.odometerKm = s.odometerBase;
     s.lastFix = point;
     update(point);
     if (km >= s.track.totalKm) clearInterval(s.simTimer);
@@ -271,6 +278,8 @@ function update(point) {
 
   if (target && onRoute) checkStage(target);
   checkRange();
+  checkHofStop(point);
+  if (onRoute && !s.arrived) hofUpdate(s.progressKm);
   if (!s.arrived && s.progressKm >= s.track.totalKm - 0.3) {
     s.arrived = true;
     banner('Ziel erreicht. Gute Ankunft!', 'ok', 0);
@@ -294,8 +303,7 @@ async function navigate(from, isReroute) {
     banner('Neue Route wird berechnet …', 'info', 4000);
   }
   const end = s.track.coords[s.track.coords.length - 1];
-  const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
-  const via = next ? [[next.lng, next.lat]] : [];
+  const { via, labels } = viaPoints();
   // Umfahrene Staus weiter meiden, außer ich stehe schon direkt davor oder dahinter.
   const avoid = s.avoid.filter((p) => haversineKm(p, from) > 1.5);
   try {
@@ -307,13 +315,51 @@ async function navigate(from, isReroute) {
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Route konnte nicht berechnet werden.');
     if (!s) return;
-    useRoute(body, from, via.length);
+    useRoute(body, from, labels);
   } catch (err) {
     if (s && isReroute) banner(`${err.message} Die bisherige Route bleibt.`, 'warn', 6000);
     else if (s && !s.steps.length) banner('Abbiegehinweise sind gerade nicht verfügbar. Karte und Tank-Alarm laufen weiter.', 'warn', 6000);
   } finally {
     if (s) s.navigating = false;
   }
+}
+
+// Zwischenziele der Route in Fahrtrichtung: ein angetippter Hofladen und die nächste Tankstelle.
+function viaPoints() {
+  const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
+  const stops = [];
+  if (next) stops.push({ at: [next.lng, next.lat], km: next.routeKm, label: 'Tankstelle' });
+  if (s.hofStop) stops.push({ at: [s.hofStop.lng, s.hofStop.lat], km: s.hofStop.routeKm ?? 0, label: s.hofStop.art === 'automat' ? 'Hofautomat' : 'Hofladen' });
+  stops.sort((a, b) => a.km - b.km);
+  return { via: stops.map((x) => x.at), labels: stops.map((x) => x.label) };
+}
+
+// Hof aus der Navi-Karte oder dem Hinweis als Zwischenstopp einbauen, danach weiter zum Ziel.
+function hofAlsStopp(h) {
+  if (!s) return;
+  const from = s.point || pointAt(s.track, s.progressKm).point;
+  s.follow = true;
+  toggleCenter();
+  s.hofStop = { id: h.id, name: h.name, art: h.art, lng: h.lng, lat: h.lat, routeKm: locate([h.lng, h.lat], s.track).routeKm };
+  banner(`🧺 ${h.name} ist als Zwischenstopp eingeplant. Danach geht es weiter zum Ziel.`, 'ok', 6000);
+  const go = () => {
+    if (!s?.hofStop) return;
+    if (s.navigating) { setTimeout(go, 1000); return; }
+    navigate(s.point || from, false);
+  };
+  go();
+}
+
+// Am Hof angekommen (bis 150 m) oder daran vorbeigefahren: Zwischenstopp abhaken.
+function checkHofStop(point) {
+  const h = s.hofStop;
+  if (!h) return;
+  const there = haversineKm(point, [h.lng, h.lat]) < 0.15;
+  const passed = s.progressKm > h.routeKm + 1;
+  if (!there && !passed) return;
+  s.hofStop = null;
+  hofStopErledigt();
+  if (there) banner(`🧺 Du bist am ${h.art === 'automat' ? 'Hofautomaten' : 'Hofladen'} ${h.name}. Danach geht es weiter zum Ziel.`, 'ok', 8000);
 }
 
 function useRoute(route, from, viaLegs) {
@@ -332,6 +378,9 @@ function useRoute(route, from, viaLegs) {
   const place = (x) => ({ ...x, routeKm: locate([x.lng, x.lat], s.track).routeKm });
   s.targets = s.targets.map(place);
   s.allStations = s.allStations.map(place);
+  if (s.hofStop) s.hofStop.routeKm = locate([s.hofStop.lng, s.hofStop.lat], s.track).routeKm;
+  if (s.simulate) s.simKm = s.progressKm;
+  hofRoute(s.track);
   if (route.durationMin > 0) s.avgKmh = (route.distanceKm / route.durationMin) * 60;
   // Meldungen auf die neue Route umrechnen: beim nächsten Durchlauf neu holen.
   s.traffic.messages = [];
@@ -547,8 +596,7 @@ async function offerDetour() {
   if (!ahead.length) return;
   const from = s.point;
   const end = s.track.coords[s.track.coords.length - 1];
-  const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
-  const via = next ? [[next.lng, next.lat]] : [];
+  const { via, labels } = viaPoints();
   const points = avoidPoints(ahead, [from, end, ...via]);
   if (!points.length) return;
   const relevant = ahead.filter((m) => points.includes(m.at));
@@ -579,7 +627,7 @@ async function offerDetour() {
     const dist = Math.max(0, first.km - s.progressKm);
     const gain = cmp.saveMin > 0 ? `spart etwa ${cmp.saveMin} Minuten` : cmp.unknown && cmp.extraMin != null
       ? `ist ohne Stau ${cmp.extraMin ? `${cmp.extraMin} Minuten länger` : 'gleich schnell'}` : 'umfährt die Sperrung';
-    tr.offer = { alt, from, via, avoid, ids: relevant.map((m) => m.id) };
+    tr.offer = { alt, from, via, labels, avoid, ids: relevant.map((m) => m.id) };
     const box = $('#live-stau');
     box.querySelector('[data-stau-text]').textContent = `${shortLine(first)} in ${km1(dist)} km. Ausweichroute ${gain}.`
       + (s.simulate ? ' (Probefahrt: Route bleibt gleich.)' : '');
@@ -598,7 +646,7 @@ async function offerDetour() {
 
 function answerDetour(take) {
   if (!s?.traffic.offer) return;
-  const { alt, via, avoid } = s.traffic.offer;
+  const { alt, labels, avoid } = s.traffic.offer;
   s.traffic.offer = null;
   clearTimeout(s.traffic.offerTimer);
   $('#live-stau').hidden = true;
@@ -609,7 +657,7 @@ function answerDetour(take) {
     return;
   }
   s.avoid = avoid;
-  useRoute(alt, s.point, via.length);
+  useRoute(alt, s.point, labels);
   banner('Ausweichroute übernommen.', 'ok', 5000);
 }
 

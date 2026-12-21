@@ -181,6 +181,11 @@ window.addEventListener('hofliste', () => {
   if (state) render();
 });
 
+// Für die Live-Fahrt: die schon geladenen Hofläden der geplanten Route (oder null, solange sie laden).
+export function hoefeDerRoute() {
+  return state?.hoefe || null;
+}
+
 export function loadList() {
   try {
     const ids = JSON.parse(localStorage.getItem(LIST_KEY) || '[]');

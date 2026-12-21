@@ -1083,3 +1083,20 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .hof-tabelle .row { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .wk-art { stroke: none; } .wk-art text, .wk-sterne circle, .wk-auto, .wk-gold, .wk-nadel circle { stroke: none; }
 .wk h2:focus { outline: none; }
+
+/* ---------- Hofläden in der Live-Fahrt ---------- */
+.live-hof { border-left-color: var(--gold-2, #c9a45c); font-weight: 550; }
+.live-hof strong { font-weight: 750; }
+.live-hof .meta { color: rgba(255,255,255,.8); font-size: .88rem; }
+.hof-pin { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: 17px; line-height: 1;
+  background: #fffdf7; border: 2px solid #b9a77a; box-shadow: 0 2px 6px rgba(0,0,0,.25); cursor: pointer; opacity: .85; }
+.hof-pin.match { border-color: #1d5a49; border-width: 3px; opacity: 1; }
+.hof-pin.stopp { border-color: #c9a45c; border-width: 3px; opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 4px rgba(201,164,92,.35), 0 2px 6px rgba(0,0,0,.3); }
+.hof-pop { display: grid; gap: .35rem; min-width: 200px; }
+.hof-pop strong { font-size: 1rem; }
+.hof-pop p { margin: 0; }
+.hof-pop .chips { gap: .25rem; }
+.hof-pop .chip { font-size: .78rem; }
+.hof-pop .ok { color: #1d5a49; }
+.hof-pop .zu { color: #b42318; }
+.hof-pop button { margin-top: .2rem; width: 100%; }
