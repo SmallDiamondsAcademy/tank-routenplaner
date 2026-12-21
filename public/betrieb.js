@@ -6,6 +6,8 @@ import { PRODUKTE } from './hof-produkte.js';
 import { specialZeile } from './hof-specials.js';
 import { hofPfad } from './hof-seite-core.js';
 
+const DRUCK_WAS = { aufsteller: 'Tischaufsteller', aufkleber: 'Aufkleber', schild: 'Wetterfestes Schild (A4)', paket: 'Starterpaket' };
+
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'tankplaner-admin-key';
@@ -83,6 +85,7 @@ function zeigen() {
     kachel(zuPruefen, 'Wünsche zu prüfen', zuPruefen > 0),
     kachel(hoefe.filter(hofOffen).length, 'Hofläden zu prüfen', hoefe.some(hofOffen)),
     kachel(hoefe.filter((h) => h.status === 'aktiv').length, 'Hofläden freigeschaltet'),
+    hoefe.some((h) => h.druckanfrage?.offen) ? kachel(hoefe.filter((h) => h.druckanfrage?.offen).length, 'Druck-Anfragen', true) : '',
     kachel(liste.length - zuPruefen, 'Wünsche öffentlich'),
     kachel(stimmen, 'Stimmen insgesamt'),
     kachel(liste.filter((w) => w.status === 'umgesetzt').length, 'umgesetzt'),
@@ -185,7 +188,14 @@ function zeigeHoefe() {
   }
   const offen = hoefe.filter(hofOffen);
   const rest = hoefe.filter((h) => !hofOffen(h));
+  const druck = hoefe.filter((h) => h.druckanfrage?.offen);
   el.innerHTML = `
+    ${druck.length ? `<h4>🖨 Druck-Anfragen</h4><ul class="admin-hoefe-rest">${druck.map((h) => `<li data-hof="${esc(h.id)}">
+      <strong>${esc(h.daten?.name || h.name)}</strong> <span class="meta">${esc(h.daten?.ort || h.ort || '')}</span><br>
+      ${esc(String(h.druckanfrage.anzahl))} × ${esc(DRUCK_WAS[h.druckanfrage.was] || h.druckanfrage.was)}${h.druckanfrage.hinweis ? ` · „${esc(h.druckanfrage.hinweis)}“` : ''}
+      <span class="meta">${new Date(h.druckanfrage.am).toLocaleDateString('de-DE')}</span>
+      ${h.email ? `<a class="small" href="mailto:${esc(h.email)}?subject=${encodeURIComponent('Ihre Druck-Anfrage beim Tankplaner')}">Antworten</a>` : ''}
+      <button type="button" class="ghost small" data-hof-aktion="druck-erledigt">Erledigt</button></li>`).join('')}</ul>` : ''}
     ${offen.length ? `<ol class="wunsch-liste">${offen.map((h) => `<li class="wunsch admin-hof" data-hof="${esc(h.id)}">
       <div class="wunsch-body">
         <div class="wunsch-tags"><span class="badge badge-${esc(h.status)}">${h.entwurf ? 'Änderung' : esc(HOF_STATUS[h.status] || h.status)}</span>
@@ -214,6 +224,7 @@ function zeigeHoefe() {
 }
 
 const HOF_MELDUNG = {
+  'druck-erledigt': 'Druck-Anfrage als erledigt markiert.',
   freischalten: 'Freigeschaltet. Der Hof ist jetzt in der App sichtbar.',
   ablehnen: 'Abgelehnt. Der Hof sieht deinen Hinweis über seinen Link.',
   sperren: 'Ausgeblendet.',

@@ -147,3 +147,26 @@ test('Tageslimit für neue Einträge', async () => {
   for (let i = 0; i < 3; i++) assert.equal((await eintragen({ request: req('/api/hoefe', HOF), env })).status, 201);
   assert.equal((await eintragen({ request: req('/api/hoefe', HOF), env })).status, 429);
 });
+
+test('Hof holt Druckvorlage schon vor der Freischaltung, fragt Druck an, Betreiber erledigt sie', async () => {
+  const env = { ALARME: fakeKv(), WUENSCHE_ADMIN_KEY: 'geheim' };
+  const { id, schluessel } = await (await eintragen({ request: req('/api/hoefe', HOF), env })).json();
+  const meins = { 'x-hof-schluessel': schluessel };
+  let res = await eigenGet({ request: req('/api/hoefe/eintrag?druck=aufsteller', null, meins), env });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/html/);
+  assert.ok((await res.text()).includes('?qr=t'));
+  assert.equal((await eigenGet({ request: req('/api/hoefe/eintrag?druck=quatsch', null, meins), env })).status, 400);
+  assert.equal((await eigenGet({ request: req('/api/hoefe/eintrag?druck=a4'), env })).status, 401);
+  res = await eigenGet({ request: req('/api/hoefe/eintrag', null, meins), env });
+  assert.deepEqual((await res.json()).scans, { gesamt: 0, dieserMonat: 0, letzterMonat: 0, arten: {} });
+
+  res = await eigenPost({ request: req('/api/hoefe/eintrag', { druckanfrage: { was: 'aufsteller', anzahl: 0 } }, meins), env });
+  assert.equal(res.status, 400);
+  res = await eigenPost({ request: req('/api/hoefe/eintrag', { druckanfrage: { was: 'aufsteller', anzahl: 3, hinweis: 'für die Theke' } }, meins), env });
+  assert.equal((await res.json()).hof.druckanfrage.anzahl, 3);
+  const liste = (await (await adminGet({ request: req('/api/hoefe/admin', null, ADMIN), env })).json()).hoefe;
+  assert.equal(liste.find((h) => h.id === id).druckanfrage.was, 'aufsteller');
+  res = await adminPost({ request: req('/api/hoefe/admin', { id, aktion: 'druck-erledigt' }, ADMIN), env });
+  assert.equal((await res.json()).hof.druckanfrage.offen, false);
+});
