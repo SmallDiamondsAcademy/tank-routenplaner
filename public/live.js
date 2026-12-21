@@ -1,0 +1,551 @@
+// Live-Fahrt: Die Karte folgt dem GPS-Standort entlang der geplanten Route, zeigt die nächste
+// Tankstelle aus dem Tankplan und schlägt rechtzeitig Alarm (Ton, Vibration, Ansage, Mitteilung).
+// Läuft nur, solange die App offen und der Bildschirm an ist. Das ist eine Grenze von Web-Apps,
+// besonders auf dem iPhone. Deshalb hält die App den Bildschirm wach (Wake Lock).
+import {
+  buildTrack, locate, targetsFrom, nextTarget, key, dueStage, rangeNow, rangeStatus,
+  etaMin, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
+} from './live-core.js';
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const price3 = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const pump = (n) => { const t = price3(n); return `${t.slice(0, -1)}<sup>${t.slice(-1)}</sup>`; };
+const km1 = (n) => (n < 10 ? n.toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : Math.round(n).toLocaleString('de-DE'));
+const flag = (s) => (s.country === 'NL' ? '🇳🇱' : '🇩🇪');
+const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+// Preise unterwegs höchstens alle 10 Minuten neu prüfen (Tankerkönig-Limit, geteilter 5-Minuten-Speicher).
+const REFRESH_EVERY_MS = 10 * 60 * 1000;
+const REFRESH_WITHIN_KM = 20;
+const SOUND_KEY = 'tankplaner-live-ton';
+
+let trip = null; // { route, prices, start, end, fuel, settings }
+let s = null; // Zustand der laufenden Fahrt
+
+export function setTrip(t) {
+  trip = t;
+  const card = $('#live-start');
+  if (!card) return;
+  const targets = targetsFrom(t.prices);
+  card.hidden = false;
+  card.querySelector('[data-live-ziel]').innerHTML = targets.length
+    ? `Die Karte folgt dir, zeigt ${targets.length > 1 ? 'deine beiden Tankstopps' : `${flag(targets[0])} <strong>${esc(targets[0].brand || targets[0].name)}</strong>`}
+       und meldet sich 10 km, 3 km und kurz vor der Ausfahrt mit Ton, Vibration und Ansage.`
+    : 'Die Karte folgt dir entlang der Route. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
+}
+
+export function setupLive() {
+  const card = $('#live-start');
+  if (!card) return;
+  card.querySelector('[data-live="start"]').addEventListener('click', () => start(false));
+  card.querySelector('[data-live="probe"]').addEventListener('click', () => start(true));
+  $('#live-ende').addEventListener('click', stop);
+  $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); } });
+  $('#live-ton').addEventListener('click', toggleSound);
+  $('#live-preise').addEventListener('click', () => refreshPrices(true));
+  document.addEventListener('visibilitychange', onVisibility);
+}
+
+// ---------- Start und Ende ----------
+
+async function start(simulate) {
+  if (!trip) return;
+  if (!simulate && !navigator.geolocation) {
+    alert('Dein Browser kann den Standort nicht bestimmen. Die Probefahrt funktioniert trotzdem.');
+    return;
+  }
+  const { route, prices } = trip;
+  const track = buildTrack(route.coords, route.distanceKm);
+  s = {
+    simulate,
+    track,
+    targets: targetsFrom(prices),
+    allStations: [...(prices.stations || []), ...(prices.nlStations || [])],
+    done: new Set(),
+    visited: new Set(), // Tankstellen, an denen man tatsächlich war (getankt)
+    fired: new Map(), // Ziel → Set der gemeldeten Stufen
+    rangeFired: new Set(),
+    startRangeKm: prices.rangeKm ?? null,
+    pricesAt: prices.fetchedAt ? Date.parse(prices.fetchedAt) : Date.now(),
+    lastRefresh: 0,
+    idx: null,
+    progressKm: 0,
+    odometerKm: 0,
+    lastFix: null,
+    speedKmh: 0,
+    heading: null,
+    follow: true,
+    sound: localStorage.getItem(SOUND_KEY) !== 'aus',
+    avgKmh: route.durationMin > 0 ? (route.distanceKm / route.durationMin) * 60 : 80,
+    arrived: false,
+  };
+  unlockAudio();
+  document.body.classList.add('live-on');
+  $('#live').hidden = false;
+  $('#live-ton').setAttribute('aria-pressed', String(s.sound));
+  $('#live-sim').hidden = !simulate;
+  banner(simulate
+    ? 'Probefahrt im Zeitraffer: So sehen Karte und Alarm unterwegs aus.'
+    : 'Live-Fahrt läuft. Lass die App offen, dann bleibt der Bildschirm an und der Alarm kommt.', 'info', 6000);
+  setupMap();
+  await keepAwake();
+  askNotifications();
+  history.pushState({ live: true }, '');
+  window.addEventListener('popstate', onBack);
+
+  if (simulate) startSimulation();
+  else {
+    s.watch = navigator.geolocation.watchPosition(onFix, onGeoError, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+    renderPanel();
+  }
+}
+
+function stop() {
+  if (!s) return;
+  if (s.watch != null) navigator.geolocation.clearWatch(s.watch);
+  clearInterval(s.simTimer);
+  s.wakeLock?.release?.().catch(() => {});
+  window.removeEventListener('popstate', onBack);
+  speechSynthesis?.cancel?.();
+  s = null;
+  $('#live').hidden = true;
+  document.body.classList.remove('live-on');
+  if (history.state?.live) history.back();
+}
+
+function onBack() {
+  window.removeEventListener('popstate', onBack);
+  if (s) { history.replaceState(null, ''); stop(); }
+}
+
+async function keepAwake() {
+  try {
+    if (!('wakeLock' in navigator)) throw new Error();
+    s.wakeLock = await navigator.wakeLock.request('screen');
+  } catch {
+    banner('Dieser Browser kann den Bildschirm nicht wach halten. Bitte die automatische Sperre für die Fahrt verlängern.', 'warn', 8000);
+  }
+}
+
+function onVisibility() {
+  if (!s) return;
+  if (document.visibilityState === 'visible') {
+    keepAwake();
+    banner('Willkommen zurück. Während die App im Hintergrund war, konnte sie dich nicht begleiten.', 'info', 5000);
+  }
+}
+
+function askNotifications() {
+  // Mitteilungen helfen, wenn der Bildschirm doch kurz ausgeht (Android). Nur fragen, wenn noch offen.
+  if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+}
+
+// ---------- Standort ----------
+
+function onFix(pos) {
+  if (!s) return;
+  const { latitude, longitude, speed, heading, accuracy } = pos.coords;
+  const p = [longitude, latitude];
+  if (s.lastFix && accuracy < 60) {
+    const d = haversineKm(s.lastFix, p);
+    if (d > 0.015 && d < 5) s.odometerKm += d;
+  }
+  if (typeof heading === 'number' && !Number.isNaN(heading) && speed > 1) s.heading = heading;
+  else if (s.lastFix && haversineKm(s.lastFix, p) > 0.02) s.heading = bearing(s.lastFix, p);
+  s.lastFix = p;
+  s.lastFixAt = Date.now();
+  s.speedKmh = typeof speed === 'number' && speed >= 0 ? speed * 3.6 : s.speedKmh;
+  s.accuracy = accuracy;
+  update(p);
+}
+
+function onGeoError(err) {
+  if (!s) return;
+  // Kurze Aussetzer (Tunnel, Zeitüberschreitung) nicht melden, solange vor Kurzem noch ein Standort kam.
+  if (err.code !== 1 && s.lastFixAt && Date.now() - s.lastFixAt < 30000) return;
+  banner(err.code === 1
+    ? 'Ohne Standortfreigabe geht die Live-Fahrt nicht. Bitte in den Einstellungen erlauben oder die Probefahrt nutzen.'
+    : 'Warte auf GPS-Signal …', err.code === 1 ? 'warn' : 'info', err.code === 1 ? 0 : 4000);
+}
+
+function startSimulation() {
+  // Start kurz vor dem ersten Stopp, damit alle Alarmstufen in gut einer Minute zu sehen sind.
+  const first = s.targets[0];
+  let km = first ? Math.max(0, first.routeKm - 13) : 0;
+  const stepKm = 0.33; // alle 0,5 s, ca. 120 km/h im 20-fachen Zeitraffer
+  s.odometerKm = km;
+  s.speedKmh = 120;
+  s.simTimer = setInterval(() => {
+    if (!s) return;
+    km += stepKm;
+    const { point } = pointAt(s.track, km);
+    const prev = s.lastFix;
+    if (prev) s.heading = bearing(prev, point);
+    s.odometerKm = km;
+    s.lastFix = point;
+    update(point);
+    if (km >= s.track.totalKm) clearInterval(s.simTimer);
+  }, 500);
+}
+
+// ---------- Herzstück: bei jeder Position ----------
+
+function update(point) {
+  const pos = locate(point, s.track, s.idx);
+  const onRoute = pos.offRouteKm <= OFF_ROUTE_KM;
+  // Rückwärtssprünge über 1 km nur akzeptieren, wenn man wirklich auf der Route ist (Kreuzungen, GPS-Ausreißer).
+  if (onRoute && (pos.routeKm >= s.progressKm - 1 || s.idx == null)) {
+    s.idx = pos.idx;
+    s.progressKm = Math.max(s.progressKm, pos.routeKm);
+  }
+  s.offRouteKm = pos.offRouteKm;
+  s.point = point;
+
+  // An der Tankstelle gewesen? (bis 250 m heran). In der Probefahrt tun wir so, als wäre getankt worden.
+  for (const t of s.targets) {
+    if (!s.visited.has(key(t)) && haversineKm(point, [t.lng, t.lat]) < 0.25) s.visited.add(key(t));
+  }
+  // Geplante Stopps abhaken, die hinter mir liegen.
+  let passedUnvisited = false;
+  for (const t of s.targets) {
+    if (s.done.has(key(t)) || t.routeKm + 1 > s.progressKm) continue;
+    s.done.add(key(t));
+    if (s.visited.has(key(t)) || s.simulate) refueled(t);
+    else passedUnvisited = true;
+  }
+  let target = nextTarget(s.targets, s.progressKm, s.done);
+  if (!target && passedUnvisited && !s.arrived) target = replacementTarget('passiert');
+
+  s.target = target;
+  s.distKm = target ? Math.max(0, target.routeKm - s.progressKm) : null;
+  s.rangeLeftKm = rangeNow(s.startRangeKm, s.progressKm, s.odometerKm);
+
+  if (target && onRoute) checkStage(target);
+  checkRange();
+  if (!s.arrived && s.progressKm >= s.track.totalKm - 0.3) {
+    s.arrived = true;
+    banner('Ziel erreicht. Gute Ankunft!', 'ok', 0);
+    say('Ziel erreicht.');
+  }
+  maybeRefresh();
+  renderPanel();
+  moveMarker();
+}
+
+// Nach dem Tanken: Reichweite anpassen. Volltanken → Reichweite unbekannt, keine Warnungen mehr.
+function refueled(t) {
+  const full = t.step === t.steps;
+  if (s.startRangeKm != null) {
+    if (full) s.startRangeKm = null;
+    else {
+      const extra = Math.round((t.liters / Number(trip.settings.consumption || 6.5)) * 100);
+      s.startRangeKm += extra;
+      s.rangeFired.clear();
+    }
+  }
+  banner(full ? `${s.simulate ? 'Probefahrt: angenommen, du hast getankt.' : 'Getankt?'} Gute Fahrt!`
+    : `Stopp 1 erledigt. ${s.simulate ? '' : 'Reichweite um etwa ' + Math.round((t.liters / Number(trip.settings.consumption || 6.5)) * 100) + ' km erhöht. '}Weiter zum zweiten Stopp.`, 'ok', 6000);
+  drawStations();
+}
+
+// Am geplanten Stopp vorbei (oder Preise geändert)? Die nächstbeste erreichbare Tankstelle vorne übernehmen.
+function replacementTarget(reason) {
+  const next = bestAhead(s.allStations, s.progressKm, { rangeLeftKm: s.rangeLeftKm, startRangeKm: s.startRangeKm, skip: s.done });
+  if (!next) return null;
+  const t = { ...next, liters: trip.prices.liters, step: 1, steps: 1, replaced: reason };
+  s.targets = [...s.targets.filter((x) => s.done.has(key(x))), t];
+  if (reason === 'passiert') {
+    banner(`Tankstelle passiert. Neues Ziel: ${t.brand || t.name}, ${price3(t.price)} €/l, bei km ${Math.round(t.routeKm)}.`, 'info', 8000);
+    say(`Neues Tankziel: ${t.brand || t.name}.`);
+  }
+  drawStations();
+  return t;
+}
+
+function checkStage(target) {
+  const k = key(target);
+  if (!s.fired.has(k)) s.fired.set(k, new Set());
+  const fired = s.fired.get(k);
+  const stage = dueStage(s.distKm, fired);
+  if (!stage) return;
+  // Alle weiteren Stufen gelten mit als gemeldet.
+  for (const st of ['vorschau', 'bald', 'jetzt']) { fired.add(st); if (st === stage.id) break; }
+  const name = target.brand || target.name;
+  const liters = target.steps > 1 && target.step === 1 ? `nur ${target.liters} Liter` : 'volltanken';
+  const priceText = `${target.estimated ? 'ca. ' : ''}${price3(target.price)} €/l`;
+  const texts = {
+    vorschau: [`In ${km1(s.distKm)} km: ${name}, ${priceText}. Dort ${liters}.`, `In ${Math.round(s.distKm)} Kilometern kommt ${name}. Dort ${liters}.`],
+    bald: [`In ${km1(s.distKm)} km abfahren: ${name}, ${priceText}.`, `In ${Math.max(1, Math.round(s.distKm))} Kilometern abfahren zur Tankstelle ${name}.`],
+    jetzt: [`Jetzt abfahren: ${name}. ${liters[0].toUpperCase()}${liters.slice(1)}.`, `Jetzt abfahren zur Tankstelle ${name}.`],
+  };
+  const [text, spoken] = texts[stage.id];
+  alarm(stage.id, text, spoken);
+}
+
+function checkRange() {
+  const status = rangeStatus({ startRangeKm: s.startRangeKm, rangeLeftKm: s.rangeLeftKm, kmToTarget: s.target ? s.distKm + (s.target.detourKm || 0) / 2 : null });
+  s.rangeStatus = status;
+  if (!status || status === 'ok' || s.rangeFired.has(status)) return;
+  s.rangeFired.add(status);
+  if (status === 'kritisch') {
+    alarm('jetzt', `Reichweite kritisch: nur noch etwa ${s.rangeLeftKm} km. Bitte an der nächsten Tankstelle tanken.`,
+      `Achtung, nur noch etwa ${s.rangeLeftKm} Kilometer Reichweite. Bitte bald tanken.`, 'warn');
+  } else {
+    alarm('bald', `Reichweite wird knapp: noch etwa ${s.rangeLeftKm} km${s.target ? `, bis zur Tankstelle ${km1(s.distKm)} km` : ''}. Lieber früher tanken.`,
+      `Die Reichweite wird knapp. Noch etwa ${s.rangeLeftKm} Kilometer.`, 'warn');
+  }
+}
+
+// ---------- Preise unterwegs prüfen ----------
+
+async function maybeRefresh() {
+  if (!s || !s.target || s.target.estimated || s.refreshing) return;
+  const old = Date.now() - s.pricesAt > REFRESH_EVERY_MS;
+  const due = Date.now() - s.lastRefresh > REFRESH_EVERY_MS;
+  if (s.distKm <= REFRESH_WITHIN_KM && old && due) refreshPrices(false);
+}
+
+async function refreshPrices(manual) {
+  if (!s || s.refreshing || s.idx == null && !s.simulate) return;
+  if (manual && Date.now() - s.lastRefresh < 60 * 1000) {
+    banner('Preise wurden gerade erst geprüft.', 'info', 3000);
+    return;
+  }
+  s.refreshing = true;
+  s.lastRefresh = Date.now();
+  renderPanel();
+  try {
+    const offset = s.track.cum[s.idx ?? 0];
+    const coords = remainingCoords(s.track, s.idx ?? 0, 45);
+    const { settings } = trip;
+    const res = await fetch('/api/stations', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        coords,
+        fuel: trip.fuel,
+        liters: Number(settings.liters),
+        consumption: Number(settings.consumption),
+        rangeKm: s.rangeLeftKm,
+      }),
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Preisprüfung fehlgeschlagen');
+    if (!s) return;
+    const fresh = (body.stations || []).map((x) => ({ ...x, routeKm: x.routeKm + offset }));
+    if (!fresh.length) { if (manual) banner('Gerade keine neuen Preise verfügbar.', 'info', 4000); return; }
+    s.pricesAt = body.fetchedAt ? Date.parse(body.fetchedAt) : Date.now();
+    const byId = new Map(fresh.map((x) => [x.id, x]));
+    s.allStations = s.allStations.map((x) => (byId.has(x.id) ? { ...x, price: byId.get(x.id).price, total: byId.get(x.id).total } : x));
+    for (const x of fresh) if (!s.allStations.some((y) => y.id === x.id)) s.allStations.push(x);
+    s.targets = s.targets.map((t) => (byId.has(t.id) ? { ...t, price: byId.get(t.id).price, total: byId.get(t.id).total } : t));
+    const current = s.targets.find((t) => key(t) === key(s.target)) || s.target;
+    const better = bestAhead(s.allStations, s.progressKm, { rangeLeftKm: s.rangeLeftKm, startRangeKm: s.startRangeKm, skip: s.done });
+    // Nur wechseln, wenn es sich wirklich lohnt (mehr als 1,50 € pro Füllung) und nicht kurz vor der Ausfahrt.
+    if (better && key(better) !== key(current) && current.total - better.total > 1.5 && s.distKm > 3 && current.steps === 1) {
+      s.targets = [...s.targets.filter((t) => s.done.has(key(t))), { ...better, liters: trip.prices.liters, step: 1, steps: 1 }];
+      banner(`Preise geändert. Neues Ziel: ${better.brand || better.name}, ${price3(better.price)} €/l, spart etwa ${(current.total - better.total).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}.`, 'ok', 9000);
+      say(`Preise geändert. Neues Tankziel: ${better.brand || better.name}.`);
+    } else if (manual) {
+      banner(`Preise geprüft: ${current.brand || current.name} kostet ${price3(current.price)} €/l.`, 'ok', 4000);
+    }
+    drawStations();
+  } catch (err) {
+    if (manual) banner(err.message, 'warn', 5000);
+  } finally {
+    if (s) { s.refreshing = false; renderPanel(); }
+  }
+}
+
+// ---------- Alarm: Ton, Vibration, Ansage, Mitteilung ----------
+
+let audioCtx;
+function unlockAudio() {
+  // iPhone: Ton und Ansage gehen nur, wenn sie einmal durch einen Fingertipp freigeschaltet wurden.
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    if ('speechSynthesis' in window) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
+  } catch { /* ohne Ton */ }
+}
+
+function beep(pattern) {
+  if (!audioCtx || !s?.sound) return;
+  let t = audioCtx.currentTime + 0.05;
+  for (const [freq, dur, pause] of pattern) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+    t += dur + pause;
+  }
+}
+
+const SOUNDS = {
+  vorschau: { tone: [[880, 0.18, 0.08], [1175, 0.25, 0]], vibrate: [200, 100, 200] },
+  bald: { tone: [[880, 0.2, 0.08], [1175, 0.2, 0.08], [1568, 0.35, 0]], vibrate: [300, 120, 300, 120, 300] },
+  jetzt: { tone: [[1568, 0.25, 0.1], [1568, 0.25, 0.1], [1568, 0.25, 0.1], [2093, 0.5, 0]], vibrate: [500, 150, 500, 150, 800] },
+};
+
+function say(text) {
+  if (!s?.sound || !('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  setTimeout(() => speechSynthesis.speak(u), 900);
+}
+
+function alarm(stageId, text, spoken, kind = 'alarm') {
+  const snd = SOUNDS[stageId];
+  beep(snd.tone);
+  if (s?.sound) navigator.vibrate?.(snd.vibrate);
+  say(spoken);
+  banner(text, kind, stageId === 'jetzt' ? 15000 : 9000);
+  if (document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted') {
+    navigator.serviceWorker?.ready.then((reg) => reg.showNotification('Tankplaner', {
+      body: text, tag: 'live-fahrt', renotify: true, icon: '/icons/icon-192.png', vibrate: snd.vibrate, data: { live: true },
+    })).catch(() => {});
+  }
+}
+
+function toggleSound() {
+  s.sound = !s.sound;
+  localStorage.setItem(SOUND_KEY, s.sound ? 'an' : 'aus');
+  $('#live-ton').setAttribute('aria-pressed', String(s.sound));
+  if (s.sound) { unlockAudio(); beep([[1175, 0.15, 0]]); }
+}
+
+let bannerTimer;
+function banner(text, kind = 'info', ms = 6000) {
+  const el = $('#live-banner');
+  el.textContent = text;
+  el.className = `live-banner ${kind}`;
+  el.hidden = false;
+  clearTimeout(bannerTimer);
+  if (ms) bannerTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+// ---------- Anzeige ----------
+
+function renderPanel() {
+  if (!s) return;
+  const t = s.target;
+  const el = $('#live-ziel');
+  if (s.arrived) {
+    el.innerHTML = '<div class="live-big">🏁 Ziel erreicht</div>';
+  } else if (t) {
+    const eta = etaMin(s.distKm, s.speedKmh, s.avgKmh);
+    const action = t.steps > 1 && t.step === 1 ? `nur ${t.liters} l tanken` : 'volltanken';
+    el.innerHTML = `
+      <div class="live-price"><span class="pump">${t.estimated ? '<small>ca.</small>' : ''}${pump(t.price)}</span><span class="unit">€/l</span></div>
+      <div class="live-text">
+        <span class="eyebrow">${t.steps > 1 ? `Tankstopp ${t.step} von ${t.steps}` : t.replaced ? 'Neues Tankziel' : 'Nächster Tankstopp'}</span>
+        <strong>${flag(t)} ${esc(t.brand || t.name)}</strong>
+        <span class="meta">${esc([t.address, t.place].filter(Boolean).join(', '))}</span>
+        <span class="meta">${esc(action)}${t.estimated ? ' · Preis geschätzt' : ''}</span>
+      </div>
+      <div class="live-dist"><strong>${km1(s.distKm)}</strong><span>km</span>${eta != null ? `<small>ca. ${eta} min</small>` : ''}</div>`;
+  } else {
+    const tanked = [...s.done].some((k) => s.visited.has(k)) || (s.simulate && s.done.size);
+    el.innerHTML = `<div class="live-big">${tanked ? '✅ Getankt, weiter zum Ziel' : s.targets.length ? 'Keine günstige Tankstelle mehr in Reichweite' : 'Keine Tankstelle mit Preis auf der Strecke'}</div>
+      <span class="meta">Noch ${km1(Math.max(0, s.track.totalKm - s.progressKm))} km bis zum Ziel.</span>`;
+  }
+  const info = [];
+  if (s.rangeLeftKm != null) {
+    info.push(`<span class="chip ${s.rangeStatus === 'ok' ? '' : 'bad'}">⛽ Reichweite ca. ${s.rangeLeftKm} km${s.rangeStatus === 'kritisch' ? ' · Reserve!' : ''}</span>`);
+  }
+  info.push(`<span class="chip">Ziel in ${km1(Math.max(0, s.track.totalKm - s.progressKm))} km</span>`);
+  if (s.offRouteKm > OFF_ROUTE_KM && !s.simulate) info.push(`<span class="chip bad">${km1(s.offRouteKm)} km neben der Route</span>`);
+  if (!s.simulate && s.lastFix == null) info.push('<span class="chip">Suche GPS …</span>');
+  if (t && !t.estimated) {
+    const age = Math.round((Date.now() - s.pricesAt) / 60000);
+    info.push(`<span class="chip">${s.refreshing ? 'Prüfe Preise …' : `Preis von vor ${age} min`}</span>`);
+  }
+  $('#live-info').innerHTML = info.join('');
+  // Navigation zur Tankstelle, danach zum Ziel.
+  const nav = $('#live-nav');
+  const [lng, lat] = t ? [t.lng, t.lat] : s.track.coords[s.track.coords.length - 1];
+  nav.href = isIos
+    ? `https://maps.apple.com/?daddr=${lat},${lng}&dirflg=d`
+    : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
+  nav.querySelector('span').textContent = t ? 'Zur Tankstelle' : 'Zum Ziel';
+}
+
+let liveMap; let posMarker; let drivenLine; let stationLayer;
+function setupMap() {
+  if (!window.L) return;
+  const latlngs = s.track.coords.map(([lon, lat]) => [lat, lon]);
+  if (!liveMap) {
+    liveMap = L.map('live-map', { zoomControl: false, attributionControl: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(liveMap);
+    liveMap.on('dragstart', () => { if (s) { s.follow = false; toggleCenter(); } });
+  }
+  liveMap.eachLayer((l) => { if (!(l instanceof L.TileLayer)) l.remove(); });
+  L.polyline(latlngs, { color: '#ffffff', weight: 11, opacity: 0.9 }).addTo(liveMap);
+  L.polyline(latlngs, { color: '#0e9f6e', weight: 7 }).addTo(liveMap);
+  drivenLine = L.polyline([], { color: '#94a3b8', weight: 7 }).addTo(liveMap);
+  L.circleMarker(latlngs[latlngs.length - 1], { radius: 8, color: '#fff', weight: 3, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(liveMap);
+  posMarker = L.marker(latlngs[0], {
+    icon: L.divIcon({ className: '', html: '<div class="live-pos"><div class="live-arrow"></div></div>', iconSize: [44, 44], iconAnchor: [22, 22] }),
+    zIndexOffset: 2000, interactive: false,
+  }).addTo(liveMap);
+  stationLayer = L.layerGroup().addTo(liveMap);
+  drawStations();
+  setTimeout(() => { liveMap.invalidateSize(); liveMap.setView(latlngs[0], 15); }, 0);
+  toggleCenter();
+}
+
+function drawStations() {
+  if (!stationLayer) return;
+  stationLayer.clearLayers();
+  const targetKeys = new Set(s.targets.filter((t) => !s.done.has(key(t))).map(key));
+  for (const st of s.allStations) {
+    const isTarget = targetKeys.has(key(st));
+    const tgt = s.targets.find((t) => key(t) === key(st));
+    const p = tgt || st;
+    L.marker([st.lat, st.lng], {
+      icon: L.divIcon({
+        className: '',
+        html: `<span class="pin${isTarget ? ' best' : ''}${st.country === 'NL' ? ' nl' : ''}${s.done.has(key(st)) ? ' off' : ''}">${p.estimated ? 'ca. ' : ''}${price3(p.price)}</span>`,
+        iconSize: null, iconAnchor: [0, 0],
+      }),
+      zIndexOffset: isTarget ? 1000 : 0,
+    }).bindPopup(`${flag(st)} <strong>${esc(st.brand || st.name)}</strong><br>${price3(p.price)} €/l<br>${esc(st.place || '')}`).addTo(stationLayer);
+  }
+}
+
+function moveMarker() {
+  if (!liveMap || !s.point) return;
+  const ll = [s.point[1], s.point[0]];
+  posMarker.setLatLng(ll);
+  const arrow = posMarker.getElement()?.querySelector('.live-arrow');
+  if (arrow) {
+    arrow.style.transform = `rotate(${s.heading ?? 0}deg)`;
+    arrow.style.opacity = s.heading == null ? '0' : '1';
+  }
+  if (s.idx != null) drivenLine.setLatLngs(s.track.coords.slice(0, s.idx + 1).map(([lon, lat]) => [lat, lon]).concat([ll]));
+  if (s.follow) recenter();
+}
+
+function recenter() {
+  if (!liveMap || !s?.point) return;
+  // Schneller unterwegs: weiter herauszoomen, damit die nächste Ausfahrt früh zu sehen ist.
+  const zoom = s.speedKmh > 90 ? 12 : s.speedKmh > 50 ? 13 : 15;
+  // Den eigenen Punkt in die Mitte des freien Kartenbereichs legen (zwischen Infokarte oben und Leiste unten).
+  const h = liveMap.getSize().y;
+  const top = $('.live-top').getBoundingClientRect().bottom;
+  const bar = $('.live-bar').getBoundingClientRect().top;
+  const shift = Math.max(-h / 3, Math.min(h / 3, (top + bar) / 2 - h / 2));
+  const px = liveMap.project([s.point[1], s.point[0]], zoom).subtract([0, shift]);
+  liveMap.setView(liveMap.unproject(px, zoom), zoom, { animate: true });
+}
+
+function toggleCenter() {
+  $('#live-mitte').hidden = !s || s.follow;
+}
