@@ -1,0 +1,284 @@
+// Einführung für neue Nutzer: ein paar ruhige Seiten, die zeigen, was der Tankplaner kann.
+// Erscheint beim ersten Besuch von selbst (nicht bei geteilten Fahrt-Links) und lässt sich
+// jederzeit über „So geht’s“ oben oder unten im Fußbereich wieder öffnen.
+// Seiten zu Funktionen, die in dieser Version (noch) fehlen, werden ausgeblendet: Jede Seite kann
+// mit `braucht` einen CSS-Selektor nennen, der auf der Seite vorhanden sein muss.
+
+export const SPEICHER_KEY = 'tankplaner-einfuehrung';
+/** Hochzählen, wenn die Einführung so viel Neues zeigt, dass alle sie noch einmal sehen sollen. */
+export const EINFUEHRUNG_STAND = 1;
+
+const ICONS = {
+  willkommen: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+  tankplan: '<path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h5v4H7z"/>',
+  holland: '<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/><path d="M12 4V2"/>',
+  ampel: '<rect x="8" y="2.5" width="8" height="19" rx="4"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/>',
+  alarm: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',
+  live: '<path d="M3 11l18-8-8 18-2-8z"/>',
+  verkehr: '<path d="M8 3h8l3 18H5zM12 6v2M12 11v2M12 16v2"/>',
+  einkauf: '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/>',
+  hof: '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6M9 12h6"/>',
+  auto: '<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/>',
+  los: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+
+/**
+ * Alle Seiten der Einführung. `tab` öffnet beim Knopf „Ausprobieren“ den passenden Reiter,
+ * `ziel` springt zu einem Bereich. {einkaufTab} wird durch den aktuellen Reiternamen ersetzt.
+ */
+export const SEITEN = [
+  {
+    id: 'willkommen', icon: 'willkommen', eyebrow: 'Willkommen',
+    titel: 'Günstig tanken, ohne lange zu suchen',
+    text: 'Der Tankplaner schaut für dich auf deine ganze Strecke, in Deutschland und in den Niederlanden. Du gibst Start und Ziel ein, er sagt dir, wo sich das Tanken lohnt.',
+    punkte: ['Kostenlos und ohne Anmeldung', 'Live-Preise aller deutschen Tankstellen', 'Läuft im Browser und als App auf dem Handy'],
+  },
+  {
+    id: 'tankplan', icon: 'tankplan', eyebrow: 'Route & Tanken',
+    titel: 'Dein Tankplan nach Restreichweite',
+    text: 'Trag ein, wie weit dein Tank laut Bordcomputer noch reicht. Der Planer zeigt dir die günstigsten Tankstellen, die du sicher erreichst, und wie viele Liter du dort tankst.',
+    punkte: ['Einzelpreise direkt von der Markttransparenzstelle', 'Preis-Fähnchen auf der Karte zeigen, wo es günstig ist', 'Kosten der Füllung samt Umweg auf einen Blick'],
+    tab: 'route', ziel: 'input[name="rangeKm"]',
+  },
+  {
+    id: 'holland', icon: 'holland', eyebrow: 'Deutschland oder Holland?',
+    titel: 'Ein klares Urteil, Umweg eingerechnet',
+    text: 'Führt deine Strecke in die Nähe der Grenze, vergleicht der Planer: Lohnt sich der Abstecher in die Niederlande, oder ist die deutsche Tankstelle unterm Strich günstiger?',
+    punkte: ['Umweg-Kilometer und Spritkosten sind schon abgezogen', 'Preise in NL sind geschätzt, weil es dort keine offenen Einzelpreise gibt', 'Discounter und Autobahn-Raststätten werden berücksichtigt'],
+  },
+  {
+    id: 'ampel', icon: 'ampel', eyebrow: 'Preis-Ampel',
+    titel: 'Jetzt tanken oder lieber warten?',
+    text: 'Die Ampel vergleicht den aktuellen Preis in deiner Region mit den letzten sieben Tagen. Grün heißt: guter Moment. Rot heißt: wenn es geht, später tanken.',
+    punkte: ['Verlauf als kleine Kurve', 'Für Diesel, Super E10 und E5', 'Region frei wählbar'],
+    tab: 'route', ziel: '#ampel',
+  },
+  {
+    id: 'alarm', icon: 'alarm', eyebrow: 'Preis-Alarm',
+    titel: 'Das Handy meldet sich, wenn es günstig wird',
+    text: 'Wähle deinen Ort und einen Wunschpreis. Du bekommst eine Mitteilung, sobald eine Tankstelle in deiner Nähe darunter liegt, oder jeden Tag zur Wunschuhrzeit die günstigste.',
+    punkte: ['Geprüft etwa alle 30 Minuten zwischen 6 und 22 Uhr', 'Kein Konto nötig, jederzeit abschaltbar'],
+    tab: 'alarm',
+  },
+  {
+    id: 'live', icon: 'live', eyebrow: 'Live-Fahrt',
+    titel: 'Navigation mit eingebautem Tank-Alarm',
+    text: 'Nach der Planung startest du die Live-Fahrt. Die App führt dich mit Abbiegehinweisen und Ansage zur günstigen Tankstelle und erinnert dich rechtzeitig, bevor du daran vorbeifährst.',
+    punkte: ['Alarm 10 km und 3 km vorher und noch einmal kurz davor', 'Restreichweite zählt unterwegs mit', 'Mit „Probefahrt ansehen“ erst einmal gefahrlos ausprobieren', 'Dein Standort als mitlaufender Punkt auf der Karte'],
+  },
+  {
+    id: 'verkehr', icon: 'verkehr', eyebrow: 'Verkehr', braucht: '#verkehr',
+    titel: 'Stau voraus? Du erfährst es früh',
+    text: 'Baustellen, Staus und Sperrungen auf deutschen Autobahnen stehen direkt bei deiner Route. Während der Live-Fahrt meldet sich die App und bietet dir eine Ausweichroute an.',
+    punkte: ['Daten der Autobahn GmbH des Bundes', 'Ausweichen mit einem Tipp, oder Route behalten'],
+  },
+  {
+    id: 'einkauf', icon: 'einkauf', eyebrow: '{einkaufTab}',
+    titel: 'Gleich mit einkaufen, wo es sich lohnt',
+    text: 'Wer in den Niederlanden tankt, kann dort auch günstiger einkaufen. Im Reiter „{einkaufTab}“ findest du Läden in der Nähe und Tipps, was sich drüben lohnt.',
+    punkte: ['Supermärkte und Drogerien in NL', 'Was dort oft günstiger ist als hier'],
+    punkteWenn: { '#einkauf-route': 'Der beste Supermarkt direkt an deiner Route' },
+    tab: 'einkauf',
+  },
+  {
+    id: 'beutezug', icon: 'hof', eyebrow: 'Beutezug & Goldroute', braucht: '#hoflaeden',
+    titel: 'Hofläden an der Strecke, Geld direkt beim Erzeuger',
+    text: 'Der Planer findet Hofläden und Hofautomaten nahe deiner Route. Hak auf deinem Einkaufszettel ab, was du brauchst, und die Goldroute berechnet die kürzeste Tour durch die passenden Läden.',
+    punkte: ['Bis zu vier Läden in der besten Reihenfolge', 'Fahrtkosten mit deinem Verbrauch gerechnet', 'Hofläden auf Wunsch bevorzugt'],
+    tab: 'einkauf',
+  },
+  {
+    id: 'auto', icon: 'auto', eyebrow: 'Mein Auto & Fahrt teilen',
+    titel: 'Einmal einstellen, immer passend',
+    text: 'Unter „Mein Auto“ trägst du Kraftstoff, Tankgröße und Verbrauch ein. Danach rechnen Tankplan, Füllmenge und Ersparnis mit deinen Werten. Eine geplante Fahrt schickst du per Link an andere.',
+    punkte: ['Deine Angaben bleiben nur auf diesem Gerät', 'Geteilte Links enthalten deinen Standort nur, wenn du es erlaubst'],
+    tab: 'route', ziel: '#auto',
+  },
+  {
+    id: 'los', icon: 'los', eyebrow: 'Los geht’s',
+    titel: 'Wohin fährst du?',
+    text: 'Tipp auf „Route planen“ und gib Start und Ziel ein. Am Handy kannst du den Tankplaner über das Browser-Menü auf den Startbildschirm legen, dann öffnet er sich wie eine App.',
+    punkte: ['Diese Einführung findest du jederzeit unter „So geht’s“'],
+    letzte: true,
+  },
+];
+
+/** Liefert die Seiten, die zu dieser Version der App passen. `hat(selektor)` prüft, ob es einen Bereich gibt. */
+export function sichtbareSeiten(hat, seiten = SEITEN) {
+  return seiten
+    .filter((s) => !s.braucht || hat(s.braucht))
+    .map((s) => {
+      const extra = Object.entries(s.punkteWenn || {}).filter(([sel]) => hat(sel)).map(([, p]) => p);
+      return extra.length ? { ...s, punkte: [...extra, ...s.punkte] } : s;
+    });
+}
+
+/** Soll die Einführung beim Öffnen von selbst erscheinen? */
+export function sollAutomatischZeigen(gespeichert, suche = '') {
+  const p = new URLSearchParams(suche);
+  if (p.has('einfuehrung')) return true;
+  // Wer einen geteilten Fahrt-Link öffnet, will zuerst die Route sehen.
+  if (p.has('von') || p.has('nach')) return false;
+  return !(Number(gespeichert) >= EINFUEHRUNG_STAND);
+}
+
+// ---------------------------------------------------------------- Oberfläche
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function einsetzen(text, werte) {
+  return text.replace(/\{(\w+)\}/g, (_, k) => werte[k] ?? '');
+}
+
+function init() {
+  if (typeof document === 'undefined') return;
+  const hat = (sel) => !!document.querySelector(sel);
+  const einkaufTab = document.querySelector('.tab[data-tab="einkauf"] span')?.textContent.trim() || 'Einkaufen in NL';
+  const seiten = sichtbareSeiten(hat);
+  let index = 0;
+  let zuletztFokus = null;
+
+  const box = document.createElement('div');
+  box.id = 'einfuehrung';
+  box.className = 'intro';
+  box.hidden = true;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-labelledby', 'intro-titel');
+  box.innerHTML = `
+    <div class="intro-sheet">
+      <div class="intro-head">
+        <p class="intro-count" aria-live="polite"></p>
+        <button type="button" class="intro-skip" data-intro="zu">Überspringen</button>
+      </div>
+      <div class="intro-track">${seiten.map((s, i) => `
+        <article class="intro-slide" data-i="${i}" aria-hidden="true">
+          <div class="intro-emblem" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[s.icon] || ''}</svg></div>
+          <p class="eyebrow">${esc(einsetzen(s.eyebrow, { einkaufTab }))}</p>
+          <h2 ${i === 0 ? 'id="intro-titel"' : ''}>${esc(s.titel)}</h2>
+          <p class="intro-text">${esc(einsetzen(s.text, { einkaufTab }))}</p>
+          <ul class="intro-points">${s.punkte.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+          ${s.tab ? `<button type="button" class="intro-try" data-intro="zeigen" data-i="${i}">Gleich ansehen <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}
+        </article>`).join('')}
+      </div>
+      <div class="intro-foot">
+        <button type="button" class="ghost intro-back" data-intro="zurueck">Zurück</button>
+        <div class="intro-dots" role="tablist" aria-label="Seiten der Einführung">${seiten.map((s, i) =>
+          `<button type="button" role="tab" data-intro="punkt" data-i="${i}" aria-label="Seite ${i + 1}: ${esc(s.titel)}"></button>`).join('')}
+        </div>
+        <button type="button" class="primary intro-next" data-intro="weiter">Weiter</button>
+      </div>
+    </div>`;
+  document.body.append(box);
+
+  const slides = [...box.querySelectorAll('.intro-slide')];
+  const dots = [...box.querySelectorAll('[data-intro="punkt"]')];
+  const next = box.querySelector('.intro-next');
+  const back = box.querySelector('.intro-back');
+  const count = box.querySelector('.intro-count');
+
+  function zeige(i) {
+    index = Math.max(0, Math.min(seiten.length - 1, i));
+    slides.forEach((el, n) => {
+      el.classList.toggle('aktiv', n === index);
+      el.classList.toggle('vorbei', n < index);
+      el.setAttribute('aria-hidden', String(n !== index));
+      el.inert = n !== index;
+    });
+    dots.forEach((d, n) => d.setAttribute('aria-selected', String(n === index)));
+    count.textContent = `${index + 1} von ${seiten.length}`;
+    back.style.visibility = index === 0 ? 'hidden' : 'visible';
+    const letzte = index === seiten.length - 1;
+    next.textContent = letzte ? 'Route planen' : 'Weiter';
+    box.querySelector('[data-intro="zu"]').style.visibility = letzte ? 'hidden' : 'visible';
+    box.querySelector('h2[id="intro-titel"]')?.removeAttribute('id');
+    slides[index].querySelector('h2').id = 'intro-titel';
+  }
+
+  function oeffnen(start = 0) {
+    zuletztFokus = document.activeElement;
+    box.hidden = false;
+    document.documentElement.classList.add('intro-offen');
+    zeige(start);
+    requestAnimationFrame(() => box.classList.add('sichtbar'));
+    next.focus({ preventScroll: true });
+  }
+
+  function schliessen(danach) {
+    try { localStorage.setItem(SPEICHER_KEY, String(EINFUEHRUNG_STAND)); } catch { /* privater Modus */ }
+    box.classList.remove('sichtbar');
+    document.documentElement.classList.remove('intro-offen');
+    setTimeout(() => {
+      box.hidden = true;
+      if (danach) danach();
+      else zuletztFokus?.focus?.({ preventScroll: true });
+    }, 280);
+  }
+
+  function hinZu(seite) {
+    if (seite.tab) document.querySelector(`.tab[data-tab="${seite.tab}"]`)?.click();
+    const ziel = seite.ziel && document.querySelector(seite.ziel);
+    if (ziel) {
+      if (ziel.tagName === 'DETAILS') ziel.open = true;
+      ziel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (ziel.matches('input, select, summary, button')) ziel.focus({ preventScroll: true });
+      else ziel.querySelector('summary, input')?.focus({ preventScroll: true });
+    } else {
+      document.scrollingElement?.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.scrollTo?.({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-intro]');
+    if (!b) { if (e.target === box) schliessen(); return; }
+    const art = b.dataset.intro;
+    if (art === 'weiter') {
+      if (index === seiten.length - 1) {
+        schliessen(() => { document.querySelector('.tab[data-tab="route"]')?.click(); document.querySelector('input[name="start"]')?.focus(); });
+      } else zeige(index + 1);
+    } else if (art === 'zurueck') zeige(index - 1);
+    else if (art === 'punkt') zeige(Number(b.dataset.i));
+    else if (art === 'zu') schliessen();
+    else if (art === 'zeigen') { const s = seiten[Number(b.dataset.i)]; schliessen(() => hinZu(s)); }
+  });
+
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') schliessen();
+    else if (e.key === 'ArrowRight') zeige(index + 1);
+    else if (e.key === 'ArrowLeft') zeige(index - 1);
+    else if (e.key === 'Tab') {
+      // Fokus bleibt im Dialog
+      const f = [...box.querySelectorAll('button')].filter((x) => x.offsetParent && !x.closest('[inert]') && x.style.visibility !== 'hidden');
+      if (!f.length) return;
+      const erst = f[0], letzt = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === erst) { e.preventDefault(); letzt.focus(); }
+      else if (!e.shiftKey && document.activeElement === letzt) { e.preventDefault(); erst.focus(); }
+    }
+  });
+
+  // Wischen am Handy
+  let startX = null, startY = 0;
+  const track = box.querySelector('.intro-track');
+  track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) zeige(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  document.querySelectorAll('[data-einfuehrung]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); oeffnen(0); }));
+
+  let gespeichert = null;
+  try { gespeichert = localStorage.getItem(SPEICHER_KEY); } catch { /* privater Modus */ }
+  // app.js räumt die Adresszeile beim Laden auf, darum die ursprüngliche Adresse des Seitenaufrufs nehmen.
+  let suche = location.search;
+  try { suche = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href).search || suche; } catch { /* alter Browser */ }
+  if (sollAutomatischZeigen(gespeichert, suche)) setTimeout(() => oeffnen(0), 450);
+
+  window.tankplanerEinfuehrung = { oeffnen, schliessen };
+}
+
+init();

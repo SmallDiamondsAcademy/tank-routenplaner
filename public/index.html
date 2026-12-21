@@ -29,7 +29,13 @@
           <p class="tagline">Günstig tanken auf deiner Strecke, in Deutschland und den Niederlanden</p>
         </div>
       </div>
-      <button id="install" class="ghost small" type="button" hidden>App installieren</button>
+      <div class="top-actions">
+        <button type="button" class="ghost small help" data-einfuehrung aria-haspopup="dialog" aria-label="So geht’s: Einführung öffnen" title="So geht’s">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/></svg>
+          <span>So geht’s</span>
+        </button>
+        <button id="install" class="ghost small" type="button" hidden>App installieren</button>
+      </div>
     </div>
   </header>
 
@@ -265,6 +271,7 @@
   <footer>
     <p class="legal-links">
       Spritpreise: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a> (MTS-K, CC BY 4.0) ·
+      <a href="/?einfuehrung" class="footer-intro" data-einfuehrung>So geht’s</a> ·
       <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>
     </p>
     <details>
@@ -290,5 +297,6 @@
   <script type="module" src="/app.js"></script>
   <script type="module" src="/alarm.js"></script>
   <script type="module" src="/ampel.js"></script>
+  <script type="module" src="/einfuehrung.js"></script>
 </body>
 </html>
