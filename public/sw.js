@@ -1,8 +1,8 @@
 // Service Worker: Die App-Oberfläche funktioniert auch bei schlechtem Netz.
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
-const CACHE = 'tankplaner-v9';
-const SHELL = ['/', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
+const CACHE = 'tankplaner-v10';
+const SHELL = ['/', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
   '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css'];
 
 self.addEventListener('install', (e) => {
@@ -61,6 +61,12 @@ self.addEventListener('push', (e) => {
 
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
+  if (e.notification.data?.live) {
+    // Live-Fahrt: zurück in das offene Fenster, damit die laufende Fahrt nicht verloren geht.
+    e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) =>
+      (list[0] ? list[0].focus() : self.clients.openWindow('/'))));
+    return;
+  }
   e.waitUntil(self.clients.openWindow(e.notification.data?.url || '/#alarm'));
 });
 

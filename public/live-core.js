@@ -1,0 +1,166 @@
+// Live-Fahrt: reine Rechenlogik ohne Browser-Abhängigkeiten (auch in Node testbar).
+// Koordinaten sind [lon, lat] wie in GeoJSON.
+
+const EARTH_RADIUS_KM = 6371;
+const toRad = (d) => (d * Math.PI) / 180;
+
+export function haversineKm([lon1, lat1], [lon2, lat2]) {
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(a));
+}
+
+// Alarmstufen: Entfernung (Straßen-km) bis zur Ausfahrt zur Tankstelle.
+export const STAGES = [
+  { id: 'vorschau', km: 10, text: 'In etwa 10 km' },
+  { id: 'bald', km: 3, text: 'In 3 km abfahren' },
+  { id: 'jetzt', km: 0.8, text: 'Jetzt abfahren' },
+];
+// Restreichweite: Warnung, wenn weniger als so viele km über der Reserve bleiben.
+export const RANGE_WARN_KM = 25;
+// Ab dieser Entfernung zur Route gilt man als „abseits der Route“.
+export const OFF_ROUTE_KM = 0.6;
+
+// Strecke mit kumulierten Straßenkilometern je Punkt (Luftlinie hochgerechnet auf die Routenlänge).
+export function buildTrack(coords, roadKm) {
+  const cum = [0];
+  for (let i = 1; i < coords.length; i++) cum.push(cum[i - 1] + haversineKm(coords[i - 1], coords[i]));
+  const total = cum[cum.length - 1];
+  const scale = roadKm > 0 && total > 0 ? roadKm / total : 1;
+  return { coords, cum: cum.map((k) => k * scale), totalKm: total * scale };
+}
+
+// Projektion eines Punktes auf ein Segment, lokal eben gerechnet (für kurze Segmente genau genug).
+function project(p, a, b) {
+  const kx = Math.cos(toRad(p[1])) * 111.32;
+  const ky = 110.57;
+  const ax = (a[0] - p[0]) * kx; const ay = (a[1] - p[1]) * ky;
+  const bx = (b[0] - p[0]) * kx; const by = (b[1] - p[1]) * ky;
+  const dx = bx - ax; const dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 ? Math.min(1, Math.max(0, -(ax * dx + ay * dy) / len2)) : 0;
+  const x = ax + t * dx; const y = ay + t * dy;
+  return { t, distKm: Math.hypot(x, y) };
+}
+
+// Wo auf der Route bin ich? Liefert { routeKm, offRouteKm, idx }.
+// `hintIdx` (letzte Position) beschleunigt die Suche und verhindert Sprünge bei Kreuzungen der eigenen Route.
+export function locate(point, track, hintIdx = null) {
+  const { coords, cum } = track;
+  const n = coords.length;
+  const search = (from, to) => {
+    let best = { distKm: Infinity, idx: 0, t: 0 };
+    for (let i = Math.max(0, from); i < Math.min(n - 1, to); i++) {
+      const r = project(point, coords[i], coords[i + 1]);
+      if (r.distKm < best.distKm) best = { distKm: r.distKm, idx: i, t: r.t };
+    }
+    return best;
+  };
+  let best = hintIdx == null ? search(0, n) : search(hintIdx - 20, hintIdx + 600);
+  if (hintIdx != null && best.distKm > OFF_ROUTE_KM) {
+    const all = search(0, n);
+    if (all.distKm < best.distKm) best = all;
+  }
+  if (n === 1) best = { distKm: haversineKm(point, coords[0]), idx: 0, t: 0 };
+  const segKm = n > 1 ? cum[best.idx + 1] - cum[best.idx] : 0;
+  return { routeKm: cum[best.idx] + best.t * segKm, offRouteKm: best.distKm, idx: best.idx };
+}
+
+// Ziele der Fahrt aus der Antwort von /api/stations: die Stopps des Tankplans,
+// sonst die beste erreichbare Tankstelle.
+export function targetsFrom(prices) {
+  if (prices?.plan?.stops?.length) {
+    return prices.plan.stops.map((s, i) => ({ ...s.station, liters: s.liters, step: i + 1, steps: prices.plan.stops.length }));
+  }
+  const all = [...(prices?.stations || []), ...(prices?.nlStations || [])]
+    .filter((s) => s.reachable !== false && typeof s.routeKm === 'number')
+    .sort((a, b) => a.total - b.total);
+  return all.length ? [{ ...all[0], liters: prices.liters, step: 1, steps: 1 }] : [];
+}
+
+// Nächstes Ziel, das noch vor mir liegt. Eine Tankstelle gilt 1 km nach ihrer Ausfahrt als passiert.
+export function nextTarget(targets, progressKm, done = new Set()) {
+  return targets.find((t) => !done.has(key(t)) && t.routeKm + 1 > progressKm) || null;
+}
+
+export function key(s) {
+  return s.id || `${s.lat},${s.lng}`;
+}
+
+// Welche Alarmstufe ist bei dieser Entfernung fällig, die noch nicht gemeldet wurde?
+// Meldet nur die engste fällige Stufe, damit beim Start kurz vor der Tankstelle nicht drei Alarme kommen.
+export function dueStage(distKm, fired = new Set()) {
+  const due = STAGES.filter((s) => distKm <= s.km);
+  if (!due.length) return null;
+  const tightest = due[due.length - 1];
+  return fired.has(tightest.id) ? null : tightest;
+}
+
+// Restreichweite unterwegs: Angabe beim Planen minus gefahrene km.
+// Gefahren = Maximum aus Fortschritt auf der Route und GPS-Wegstrecke (vorsichtig gerechnet).
+export function rangeNow(startRangeKm, progressKm, odometerKm = 0) {
+  if (startRangeKm == null) return null;
+  return Math.max(0, Math.round(startRangeKm - Math.max(progressKm, odometerKm)));
+}
+
+// Reserve wie im Tankplan (lib/tankplan.js): 10 % der Reichweite, mindestens 30 km.
+export function reserveKm(rangeKm) {
+  return Math.max(30, Math.round(rangeKm * 0.1));
+}
+
+// Lage der Reichweite: 'ok', 'knapp' (Ziel nur noch mit wenig Puffer) oder 'kritisch' (Reserve angebrochen).
+export function rangeStatus({ startRangeKm, rangeLeftKm, kmToTarget }) {
+  if (rangeLeftKm == null) return null;
+  const reserve = reserveKm(startRangeKm);
+  if (rangeLeftKm <= reserve) return 'kritisch';
+  if (kmToTarget != null && rangeLeftKm - kmToTarget < reserve) return 'knapp';
+  if (kmToTarget == null && rangeLeftKm <= reserve + RANGE_WARN_KM) return 'knapp';
+  return 'ok';
+}
+
+// Ankunftszeit in Minuten: aktuelle Geschwindigkeit, sonst Durchschnitt der geplanten Route.
+export function etaMin(distKm, speedKmh, avgKmh) {
+  const v = speedKmh > 15 ? speedKmh * 0.6 + avgKmh * 0.4 : avgKmh;
+  return v > 0 ? Math.max(0, Math.round((distKm / v) * 60)) : null;
+}
+
+// Fahrtrichtung in Grad (0 = Norden) zwischen zwei Punkten.
+export function bearing([lon1, lat1], [lon2, lat2]) {
+  const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+  const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+// Punkt bei `km` Straßenkilometern auf der Route (für die Probefahrt).
+export function pointAt(track, km) {
+  const { coords, cum } = track;
+  if (km <= 0) return { point: coords[0], idx: 0 };
+  for (let i = 1; i < coords.length; i++) {
+    if (cum[i] >= km) {
+      const seg = cum[i] - cum[i - 1];
+      const t = seg ? (km - cum[i - 1]) / seg : 0;
+      const [a, b] = [coords[i - 1], coords[i]];
+      return { point: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], idx: i - 1 };
+    }
+  }
+  return { point: coords[coords.length - 1], idx: coords.length - 1 };
+}
+
+// Rest der Route ab Index, für eine erneute Preisprüfung unterwegs (begrenzt auf `maxKm`).
+export function remainingCoords(track, idx, maxKm) {
+  const { coords, cum } = track;
+  const out = [];
+  for (let i = Math.max(0, idx); i < coords.length && cum[i] - cum[idx] <= maxKm; i++) out.push(coords[i]);
+  return out.length >= 2 ? out : coords.slice(-2);
+}
+
+// Beste Tankstelle, die noch vor mir liegt und mit der Restreichweite (abzüglich Reserve) erreichbar ist.
+// Gebraucht, wenn man am geplanten Stopp vorbeigefahren ist oder die Preise sich geändert haben.
+export function bestAhead(stations, progressKm, { rangeLeftKm = null, startRangeKm = null, skip = new Set() } = {}) {
+  const limit = rangeLeftKm == null ? Infinity : rangeLeftKm - reserveKm(startRangeKm ?? rangeLeftKm);
+  return stations
+    .filter((s) => typeof s.routeKm === 'number' && s.routeKm > progressKm + 0.8 && !skip.has(key(s)))
+    .filter((s) => s.routeKm - progressKm + (s.detourKm || 0) / 2 <= limit)
+    .sort((a, b) => a.total - b.total)[0] || null;
+}
