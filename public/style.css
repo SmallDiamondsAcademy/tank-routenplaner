@@ -344,3 +344,11 @@ main.legal > .card:first-child { position: relative; margin-top: -2.6rem; box-sh
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Mein Auto */
+.settings summary .auto-icon { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.settings .wide { grid-column: 1 / -1; }
+.auto-hint { margin: .7rem 0 0; font-size: .85rem; color: var(--muted); }
+#auto-intro { color: var(--text); }
+.chip-auto { font-weight: 650; }
+.settings summary .auto-title { font-style: normal; white-space: nowrap; }
