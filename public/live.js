@@ -19,8 +19,7 @@ import {
 } from './getankt.js';
 import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
-import { hoefeDerRoute, loadList, listeHtml, bindListe } from './hoflaeden.js';
-import { einkaufUnterwegs } from './hof-core.js';
+import { loadList, einkaufAn, setEinkaufAn, einkaufPlan, hoefeFehler } from './hoflaeden.js';
 import { produkt } from './hof-produkte.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
 import { stoppsEinordnen } from './genuss-core.js';
@@ -29,6 +28,7 @@ import {
 } from './tempo-core.js';
 import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
+import { versionText } from './update-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -82,51 +82,23 @@ export function setTrip(t) {
 }
 
 // ---------- „Unterwegs beim Hof einkaufen“ ----------
-// Schalter auf der Startkarte: Ist er an, plant die Live-Fahrt die Hofläden für die Einkaufsliste als
-// Zwischenstopps ein, und zwar nur solche, die bei der geschätzten Ankunft offen haben. Gemerkt wird nur an/aus.
-const EINKAUF_KEY = 'tankplaner-live-einkauf';
-const einkaufAn = () => localStorage.getItem(EINKAUF_KEY) === 'an';
-const uhr = (d) => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+// Gefragt wird schon im Planungsformular (einkauf-frage.js), Einzelheiten stehen in der Karte #einkauf-plan.
+// Hier auf der Startkarte bleibt der Schalter mit einer kurzen Zusammenfassung.
 const produktNamen = (ids) => ids.map((id) => { const p = produkt(id); return p ? `${p.icon} ${p.label}` : id; });
-
-function einkaufPlanJetzt() {
-  if (!trip) return null;
-  const hoefe = hoefeDerRoute();
-  if (!hoefe) return null;
-  const kmh = trip.route.durationMin > 0 ? (trip.route.distanceKm / trip.route.durationMin) * 60 : 70;
-  return einkaufUnterwegs(hoefe, loadList(), { kmh });
-}
 
 function renderEinkauf() {
   const box = $('#live-einkauf');
   if (!box || !trip) return;
   const an = einkaufAn();
   $('#live-einkauf-an').checked = an;
-  const info = box.querySelector('[data-einkauf-info]');
-  const listeEl = box.querySelector('[data-einkauf-liste]');
-  const liste = loadList();
-  listeEl.hidden = !an || liste.size > 0;
-  if (!an) {
-    info.textContent = 'Plant Hofläden an deiner Strecke als Zwischenstopps ein, passend zu deiner Einkaufsliste und nur, wenn sie bei deiner Ankunft offen haben.';
-    return;
-  }
-  if (!liste.size) {
-    info.textContent = 'Was brauchst du? Kreuz es an, dann suche ich die passenden Hofläden an der Strecke.';
-    if (!listeEl.innerHTML) { listeEl.innerHTML = listeHtml(liste); bindListe(listeEl); }
-    return;
-  }
-  listeEl.innerHTML = '';
-  const plan = einkaufPlanJetzt();
-  if (!plan) { info.textContent = 'Hofläden an der Strecke werden noch gesucht …'; return; }
-  if (!plan.stopps.length) {
-    info.innerHTML = `Für ${esc(produktNamen([...liste]).join(', '))} hat gerade kein Hof an der Strecke offen.${plan.zu.length ? ` ${plan.zu.length} ${plan.zu.length === 1 ? 'Hof hätte' : 'Höfe hätten'} es, ${plan.zu.length === 1 ? 'hat' : 'haben'} bei deiner Ankunft aber zu.` : ''} Die Navigation fährt dann direkt.`;
-    return;
-  }
-  const zeilen = plan.stopps.map(({ hof, produkte, ankunft }) => `<li><strong>${esc(hof.name)}</strong>
-      <span class="meta">${esc(produktNamen(produkte).join(', '))} · an ca. ${uhr(ankunft)} Uhr · Umweg ca. ${hof.detourMin} Min</span></li>`).join('');
-  info.innerHTML = `${plan.stopps.length === 1 ? 'Dieser Hof wird' : `Diese ${plan.stopps.length} Höfe werden`} als Zwischenstopp eingeplant:
-    <ol class="live-einkauf-stopps">${zeilen}</ol>
-    ${plan.fehlt.length ? `<span>Nicht unterwegs zu bekommen: ${esc(produktNamen(plan.fehlt).join(', '))}.</span>` : ''}`;
+  const plan = einkaufPlan();
+  box.querySelector('[data-einkauf-info]').textContent = !an
+    ? 'Plant Hofläden an deiner Strecke als Zwischenstopps ein, passend zu deiner Einkaufsliste und nur, wenn sie bei deiner Ankunft nicht geschlossen sind.'
+    : hoefeFehler() ? 'Die Hofläden konnten gerade nicht geladen werden. Die Navigation fährt direkt.'
+    : !plan ? 'Hofläden an der Strecke werden noch gesucht …'
+    : !loadList().size ? 'Tippe oben unter „Dein Einkauf unterwegs“ an, was du brauchst.'
+    : !plan.stopps.length ? 'Kein passender Hof hat bei deiner Ankunft offen. Die Navigation fährt direkt.'
+    : `Zwischenstopps: ${plan.stopps.map((x) => x.hof.name).join(', ')}.`;
 }
 
 // Vor dem Start: geplante Einkaufs-Stopps in die Fahrt übernehmen (oder alte entfernen).
@@ -134,10 +106,10 @@ function einkaufVorbereiten() {
   if (!trip) return;
   if (trip.genussArt === 'einkauf') { delete trip.genuss; delete trip.genussArt; }
   if (trip.genuss || !einkaufAn()) return;
-  const plan = einkaufPlanJetzt();
+  const plan = einkaufPlan();
   if (!plan?.stopps.length) return;
   trip.genuss = plan.stopps.map(({ hof, produkte }) => ({
-    id: hof.id, name: hof.name, typ: 'hof', lat: hof.lat, lng: hof.lng, kaufen: produktNamen(produkte),
+    id: hof.id, name: hof.name, typ: 'hof', lat: hof.lat, lng: hof.lng, kaufen: produktNamen(produkte), produkte,
   }));
   trip.genussArt = 'einkauf';
 }
@@ -161,6 +133,23 @@ export function startGenuss({ start: from, label = 'Start', route, stopps, simul
 
 export function liveActive() {
   return Boolean(s);
+}
+
+// „Losfahren“ im Formular: Live-Fahrt direkt nach der Suche. Soll eingekauft werden, erst auf die Hofläden
+// warten (höchstens 15 s), damit sie als Zwischenstopps dabei sind.
+export async function losfahren(onWarten) {
+  if (einkaufAn() && loadList().size && !einkaufPlan() && !hoefeFehler()) {
+    onWarten?.();
+    await new Promise((fertig) => {
+      const ende = () => { clearTimeout(t); window.removeEventListener('tankplaner:hoflaeden', da); fertig(); };
+      const da = () => { if (einkaufPlan() || hoefeFehler()) ende(); };
+      const t = setTimeout(ende, 15000);
+      window.addEventListener('tankplaner:hoflaeden', da);
+    });
+  }
+  if (s) return;
+  einkaufVorbereiten();
+  await start(false);
 }
 
 export function setupLive() {
@@ -203,10 +192,8 @@ export function setupLive() {
   });
   card.querySelector('[data-live="start"]').addEventListener('click', () => { einkaufVorbereiten(); start(false); });
   card.querySelector('[data-live="probe"]').addEventListener('click', () => { einkaufVorbereiten(); start(true); });
-  $('#live-einkauf-an')?.addEventListener('change', (e) => {
-    try { localStorage.setItem(EINKAUF_KEY, e.target.checked ? 'an' : 'aus'); } catch { /* privater Modus */ }
-    renderEinkauf();
-  });
+  $('#live-einkauf-an')?.addEventListener('change', (e) => setEinkaufAn(e.target.checked));
+  window.addEventListener('tankplaner:einkauf', renderEinkauf);
   window.addEventListener('hofliste', renderEinkauf);
   window.addEventListener('tankplaner:hoflaeden', renderEinkauf);
   $('#live-ende').addEventListener('click', stop);
@@ -307,12 +294,12 @@ async function start(simulate, restore = null, hofVorab = null) {
   renderVoice();
   $('#live-sim').hidden = !simulate;
   banner(restore
-    ? `App aktualisiert${restore.version ? ` auf Version ${restore.version}` : ''}. Die Navigation läuft weiter.`
+    ? `App aktualisiert${restore.version ? ` auf Version ${versionText(restore.version)}` : ''}. Die Navigation läuft weiter.`
     : simulate
     ? 'Probefahrt im Zeitraffer: So sehen Karte und Alarm unterwegs aus.'
     : 'Live-Fahrt läuft. Lass die App offen, dann bleibt der Bildschirm an und der Alarm kommt.', restore ? 'ok' : 'info', 6000);
   setupMap();
-  hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp, stopId: s.hofStop?.id });
+  hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp, stopId: s.hofStop?.id, eingeplant: s.genuss || [] });
   regionStart();
   if (trip.genuss && !restore) {
     banner(trip.genussArt === 'einkauf'
@@ -323,7 +310,7 @@ async function start(simulate, restore = null, hofVorab = null) {
   pauseStart({ map: liveMap, track: s.track, stop: hofAlsStopp, say, simulate, restore: restore?.st?.pause });
   await keepAwake();
   if (restore && s) {
-    banner(`App aktualisiert${restore.version ? ` auf Version ${restore.version}` : ''}. Die Navigation läuft weiter.${s.wakeLock ? '' : ' Bitte die automatische Bildschirmsperre verlängern.'}`, 'ok', 7000);
+    banner(`App aktualisiert${restore.version ? ` auf Version ${versionText(restore.version)}` : ''}. Die Navigation läuft weiter.${s.wakeLock ? '' : ' Bitte die automatische Bildschirmsperre verlängern.'}`, 'ok', 7000);
   }
   askNotifications();
   history.pushState({ live: true }, '');
@@ -1438,7 +1425,7 @@ function answerDetour(take) {
 // ---------- Alarm: Ton, Vibration, Ansage, Mitteilung ----------
 
 let audioCtx;
-function unlockAudio() {
+export function unlockAudio() {
   // iPhone: Ton und Ansage gehen nur, wenn sie einmal durch einen Fingertipp freigeschaltet wurden.
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();

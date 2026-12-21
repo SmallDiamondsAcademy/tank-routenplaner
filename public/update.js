@@ -4,7 +4,7 @@
 // sessionStorage) und macht danach genau dort weiter. Gespeicherte Daten (localStorage) bleiben ohnehin erhalten.
 import { installedVersion, serverVersion } from './version.js';
 import { liveActive, liveRuhig, liveSnapshot, RESUME_KEY } from './live.js';
-import { sollNeuLaden, UPDATE_KEY, FORM_EVENT } from './update-core.js';
+import { sollNeuLaden, versionText, UPDATE_KEY, FORM_EVENT } from './update-core.js';
 
 const PRUEF_MS = 5 * 60 * 1000;
 const RUHE_MS = 20 * 1000; // so lange nach dem letzten Tippen nicht neu laden (außer in der Live-Fahrt)
@@ -25,7 +25,7 @@ function meldungNachUpdate() {
   const el = document.createElement('div');
   el.className = 'update-toast';
   el.setAttribute('role', 'status');
-  el.textContent = `✨ Aktualisiert auf Version ${info.nach}. Deine Daten sind alle noch da.`;
+  el.textContent = `✨ Aktualisiert auf Version ${versionText(info.nach)}. Deine Daten sind alle noch da.`;
   document.body.append(el);
   setTimeout(() => el.classList.add('weg'), 5000);
   setTimeout(() => el.remove(), 6000);

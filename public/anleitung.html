@@ -42,6 +42,7 @@
         <a href="#ersparnis">Deine Ersparnis</a>
         <a href="#genuss">Genussrouten</a>
         <a href="#beutezug">Beutezug &amp; Hoftour</a>
+        <a href="#einkaufen-unterwegs">Unterwegs einkaufen</a>
         <a href="#hoflaeden">Hofläden</a>
         <a href="#hof-seite">Eigene Hof-Seite</a>
         <a href="#alarm">Preis-Alarm</a>
@@ -61,7 +62,7 @@
       <ol>
         <li>Trag <strong>Start</strong> und <strong>Ziel</strong> ein. Das Fadenkreuz neben „Start“ nimmt deinen Standort. Der Pfeil zwischen den Feldern tauscht Start und Ziel, das × leert ein Feld.</li>
         <li>Gib die <strong>Restreichweite</strong> laut Bordcomputer ein. Dann zeigt dir der Planer nur Tankstellen, die du sicher erreichst.</li>
-        <li>Tipp auf <strong>Route planen</strong>.</li>
+        <li>Tipp auf <strong>Losfahren</strong>: Nach der Suche startet die Navigation von selbst. Mit <strong>Nur planen und ansehen</strong> schaust du dir erst Route, Preise und Tankplan an.</li>
       </ol>
       <p>Du bekommst die Route auf der Karte, Preis-Fähnchen an den günstigen Tankstellen und deinen <strong>Tankplan</strong>: wo du tankst, wie viele Liter und was die Füllung samt Umweg kostet.</p>
       <ul>
@@ -90,7 +91,7 @@
 
     <section class="card anl-abschnitt" id="live">
       <h3><span aria-hidden="true">🧭</span> Live-Fahrt</h3>
-      <p>Nach dem Planen startest du die <strong>Live-Fahrt</strong>. Die App navigiert dich selbst, mit Abbiegehinweisen und Sprachansagen, über die günstige Tankstelle zum Ziel.</p>
+      <p>Mit <strong>Losfahren</strong> startet die <strong>Live-Fahrt</strong> direkt nach der Suche. Hast du nur geplant, startest du sie über den Knopf unter der Route. Die App navigiert dich selbst, mit Abbiegehinweisen und Sprachansagen, über die günstige Tankstelle zum Ziel.</p>
       <ul>
         <li><strong>Tank-Alarm:</strong> 10 km und 3 km vor der Tankstelle und noch einmal kurz davor, mit Ton, Vibration und Ansage.</li>
         <li><strong>Mitlaufende Karte:</strong> Dein Standort und die Restreichweite laufen mit. Verschiebst du die Karte, holt dich der Knopf mit dem Fadenkreuz zurück.</li>
@@ -169,6 +170,12 @@
       <p>Außerdem stehen dort Tipps, was sich in den Niederlanden günstiger einkaufen lässt, wenn du dort ohnehin tankst.</p>
     </section>
 
+    <section class="card anl-abschnitt" id="einkaufen-unterwegs">
+      <h3><span aria-hidden="true">🧺</span> Unterwegs beim Hof einkaufen</h3>
+      <p>Klapp beim Planen <strong>Unterwegs einkaufen?</strong> auf und tippe an, was du brauchst (Eier, Gemüse, Fleisch und mehr). Mit „Nein“ schaltest du es wieder aus, deine Auswahl bleibt gemerkt.</p>
+      <p>Nach dem Planen zeigt „Dein Einkauf unterwegs“ bis zu drei passende Höfe mit Umweg und Ankunftszeit. Höfe, die dann geschlossen haben, lässt die App weg. Darunter siehst du, was es an deiner Strecke gibt, und kannst die Auswahl ändern. Die Live-Fahrt führt dich über diese Höfe zum Ziel.</p>
+    </section>
+
     <section class="card anl-abschnitt" id="hoflaeden">
       <h3><span aria-hidden="true">🌾</span> Hofläden</h3>
       <p>Die Hofläden kommen aus OpenStreetMap und von Höfen, die sich selbst eintragen. Hast du einen Hof oder Hofautomaten? Über <a href="/hof-eintragen.html">Hof eintragen</a> legst du ihn mit Öffnungszeiten und Preisliste an. Nach einer kurzen Prüfung erscheint er bei allen, die vorbeifahren.</p>
@@ -241,8 +248,8 @@
       <table class="anl-befehle">
         <thead><tr><th scope="col">Du sagst</th><th scope="col">Das passiert</th></tr></thead>
         <tbody>
-          <tr><td><q data-typ="route">Von Bochum nach Venlo</q></td><td>Start und Ziel eintragen und gleich planen.</td></tr>
-          <tr><td><q data-typ="route">Route nach Venlo</q> · <q data-typ="route">Nach Venlo</q></td><td>Ziel eintragen, Start ist dein Standort, und planen.</td></tr>
+          <tr><td><q data-typ="route">Von Bochum nach Venlo</q></td><td>Start und Ziel eintragen, planen und gleich losfahren.</td></tr>
+          <tr><td><q data-typ="route">Route nach Venlo</q> · <q data-typ="route">Nach Venlo</q></td><td>Ziel eintragen, Start ist dein Standort, planen und gleich losfahren.</td></tr>
           <tr><td><q data-typ="route">Von hier nach Venlo</q></td><td>Wie oben, ausdrücklich ab deinem Standort.</td></tr>
           <tr><td><q data-typ="route">Nach Venlo, Reichweite 180</q></td><td>Ziel und Restreichweite in einem Satz.</td></tr>
           <tr><td><q data-typ="route">Start Bochum</q> · <q data-typ="route">Ziel ist Venlo</q></td><td>Nur das Feld füllen, noch nicht planen.</td></tr>
@@ -250,7 +257,7 @@
           <tr><td><q data-typ="reichweite">Reichweite 180</q> · <q data-typ="reichweite">Noch 180 Kilometer</q></td><td>Restreichweite eintragen.</td></tr>
           <tr><td><q data-typ="reichweite">Getankt, Reichweite 600</q></td><td>Getankt: neue Reichweite, Tankplan passt sich an.</td></tr>
           <tr><td><q data-typ="getankt">Voll getankt</q></td><td>Rechnet mit vollem Tank (aus Mein Auto).</td></tr>
-          <tr><td><q data-typ="planen">Route planen</q></td><td>Mit den eingetragenen Feldern planen.</td></tr>
+          <tr><td><q data-typ="planen">Route planen</q></td><td>Mit den eingetragenen Feldern nur planen, ohne loszufahren.</td></tr>
           <tr><td><q data-typ="tanken">Wo kann ich günstig tanken?</q></td><td>Plant die Route mit Tankplan.</td></tr>
           <tr><td><q data-typ="fahrt">Fahrt starten</q> · <q data-typ="fahrt">Navigation starten</q></td><td>Live-Fahrt starten (plant vorher, falls nötig).</td></tr>
           <tr><td><q data-typ="probe">Probefahrt</q></td><td>Fahrt im Zeitraffer ansehen.</td></tr>

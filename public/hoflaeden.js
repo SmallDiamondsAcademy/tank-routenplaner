@@ -3,12 +3,13 @@
 // man alles bekommt. Die Liste bleibt nur auf dem Gerät.
 import { PRODUKTE, produkt } from './hof-produkte.js';
 import { regionenDerRoute, jetztDort } from './regionen.js';
-import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
+import { treffer, einkaufsPlan, einkaufUnterwegs, sortiere, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
 import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
 import { hoefeMitFesten, kommendeFeste, festZeile } from './hof-feste.js';
 import { hofPfad } from './hof-seite-core.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
+const EINKAUF_KEY = 'tankplaner-live-einkauf'; // „Unterwegs einkaufen?“ an/aus
 const SHOW_FIRST = 8;
 
 const $ = (sel) => document.querySelector(sel);
@@ -17,6 +18,7 @@ const km = (n) => n.toLocaleString('de-DE');
 const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 
 let state = null; // { hoefe, getMap }
+let fehler = false;
 let layer = null;
 let request = 0;
 let alleZeigen = false;
@@ -26,10 +28,12 @@ export async function showHoflaeden({ route, getMap }) {
   const el = $('#hoflaeden');
   const my = ++request;
   state = null;
+  fehler = false;
   alleZeigen = false;
   clearMarkers();
   el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2><p class="meta">Suche Hofläden entlang der Strecke …</p>`;
   el.hidden = false;
+  window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
   try {
     const res = await fetch('/api/hoflaeden', {
       method: 'POST',
@@ -39,13 +43,15 @@ export async function showHoflaeden({ route, getMap }) {
     const body = await res.json();
     if (my !== request) return; // inzwischen neue Route geplant
     if (!res.ok) throw new Error(body.error || 'Suche fehlgeschlagen');
-    state = { hoefe: body.hoflaeden || [], coords: route.coords, getMap, unvollstaendig: Boolean(body.unvollstaendig) };
+    state = { hoefe: body.hoflaeden || [], coords: route.coords, route, getMap, unvollstaendig: Boolean(body.unvollstaendig) };
     render();
     window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
   } catch (err) {
     if (my !== request) return;
     el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2>
       <p class="meta">Die Hofläden konnten gerade nicht geladen werden (${esc(err.message)}). Plane die Route später noch einmal.</p>`;
+    fehler = true;
+    window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
   }
 }
 
@@ -53,7 +59,9 @@ function render() {
   const el = $('#hoflaeden');
   const { hoefe } = state;
   const liste = loadList();
-  const plan = liste.size ? einkaufsPlan(hoefe, liste) : null;
+  // Mit „Unterwegs einkaufen“ steht der Plan oben in der eigenen Karte (#einkauf-plan); hier nicht noch einmal.
+  const unterwegs = einkaufAn();
+  const plan = !liste.size ? null : unterwegs ? einkaufPlan() : einkaufsPlan(hoefe, liste);
   const sortiert = sortiere(hoefe, liste);
   const sichtbar = alleZeigen ? sortiert : sortiert.slice(0, SHOW_FIRST);
   const mitSpecials = hoefeMitSpecials(hoefe);
@@ -72,7 +80,7 @@ function render() {
     ${tipps.length ? tippsHtml(tipps) : ''}
     ${regionenHtml(regionenDerRoute(state.coords || []))}
     ${listeHtml(liste)}
-    ${plan ? planHtml(plan) : ''}
+    ${plan && !unterwegs ? planHtml(plan) : ''}
     ${hoefe.length ? `
       <h3>${liste.size ? 'Passende Hofläden zuerst' : 'Alle Hofläden in Fahrtrichtung'}</h3>
       <ul class="hof-list">${sichtbar.map((h) => `<li>${hofCard(h, liste)}</li>`).join('')}</ul>
@@ -95,10 +103,7 @@ function render() {
   }));
   el.querySelectorAll('[data-tipp-karte]').forEach((b) => b.addEventListener('click', () => {
     const t = vorne.find((x) => x.hof.id === b.dataset.tippKarte);
-    const map = state.getMap?.();
-    if (!t || !map) return;
-    map.setView([t.hof.lat, t.hof.lng], 14);
-    map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (t) zeigeHof(t.hof.id);
   }));
   addMarkers(sortiert, plan, tipps, mitSpecials);
 }
@@ -282,9 +287,9 @@ function addMarkers(sortiert, plan, tipps = [], mitSpecials = []) {
 
 // Einkaufsliste zum Ankreuzen, auch im Reiter „Einkaufen“ (Einkaufstour). Beide Stellen bleiben gleich,
 // weil jede Änderung das Ereignis „hofliste“ auslöst.
-export function listeHtml(liste = loadList()) {
+export function listeHtml(liste = loadList(), { titel = 'Meine Einkaufsliste', zusatz = 'zum Ankreuzen' } = {}) {
   return `<fieldset class="hof-liste">
-      <legend>Meine Einkaufsliste <span class="meta">zum Ankreuzen</span></legend>
+      <legend>${titel} <span class="meta">${zusatz}</span></legend>
       <div class="hof-checks">
         ${PRODUKTE.map((p) => `<label class="hof-check"><input type="checkbox" data-produkt="${p.id}" ${liste.has(p.id) ? 'checked' : ''}>
           <span>${p.icon} ${esc(p.label)}</span></label>`).join('')}
@@ -301,9 +306,33 @@ export function bindListe(el) {
   }));
 }
 
-window.addEventListener('hofliste', () => {
-  if (state) render();
-});
+for (const ev of ['hofliste', 'tankplaner:einkauf']) window.addEventListener(ev, () => { if (state) render(); });
+
+export const einkaufAn = () => {
+  try { return localStorage.getItem(EINKAUF_KEY) === 'an'; } catch { return false; }
+};
+
+export function setEinkaufAn(an) {
+  try { localStorage.setItem(EINKAUF_KEY, an ? 'an' : 'aus'); } catch { /* privater Modus */ }
+  window.dispatchEvent(new CustomEvent('tankplaner:einkauf'));
+}
+
+// Höfe für die Einkaufsliste, die bei der geschätzten Ankunft offen haben (oder null, solange sie laden).
+export function einkaufPlan() {
+  if (!state) return null;
+  const { distanceKm, durationMin } = state.route;
+  return einkaufUnterwegs(state.hoefe, loadList(), { kmh: durationMin > 0 ? (distanceKm / durationMin) * 60 : 70 });
+}
+
+export const hoefeFehler = () => fehler;
+
+export function zeigeHof(id) {
+  const h = state?.hoefe.find((x) => x.id === id);
+  const map = state?.getMap?.();
+  if (!h || !map) return;
+  map.setView([h.lat, h.lng], 14);
+  map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
 // Für die Live-Fahrt: die schon geladenen Hofläden der geplanten Route (oder null, solange sie laden).
 export function hoefeDerRoute() {

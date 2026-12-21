@@ -12,7 +12,7 @@ const meldung = (text, fehler = false) => {
 };
 
 function appVersion() {
-  const m = /Version (\d+)/.exec($('#app-version')?.textContent || '');
+  const m = /^(\d+)$/.exec($('#app-version')?.dataset.version || '');
   return m ? Number(m[1]) : null;
 }
 

@@ -110,7 +110,7 @@ export const SEITEN = [
   {
     id: 'los', icon: 'los', eyebrow: 'Los geht’s',
     titel: 'Wohin fährst du?',
-    text: 'Tipp auf „Route planen“ und gib Start und Ziel ein. Der Planer sucht dir die günstigsten Tankstellen auf deiner Strecke heraus.',
+    text: 'Gib Start und Ziel ein und tippe auf „Losfahren“: Die App sucht die günstigsten Tankstellen und startet gleich die Navigation. Mit „Nur planen und ansehen“ schaust du dir erst alles an.',
     punkte: ['Diese Einführung findest du jederzeit unter „So geht’s“', 'Alle Funktionen und Sprachbefehle stehen in der Anleitung'],
     link: { href: '/anleitung.html', text: 'Zur Anleitung' },
     letzte: true,
