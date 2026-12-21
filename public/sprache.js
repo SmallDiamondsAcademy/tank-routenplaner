@@ -13,18 +13,33 @@ let hoertZu = false;
 const Erkennung = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 const alsApp = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
 
+const imLive = () => document.body.classList.contains('live-on');
+const sichtbar = (sel) => { const el = $(sel); return !!el && !el.hidden; };
+
+function hinweisGesehen() {
+  try { return !!localStorage.getItem(HINWEIS_KEY); } catch { return true; }
+}
+function hinweisMerken() {
+  try { localStorage.setItem(HINWEIS_KEY, '1'); } catch { /* privat */ }
+}
+
+function mikroTipp(ort) {
+  if (hoertZu) { erkennung?.stop(); return; }
+  if (!Erkennung) { zeige(sprachFehlerText('nicht-da'), true); return; }
+  if (!hinweisGesehen()) {
+    if (ort === 'live') { $('#live-sprache-ok').hidden = false; zeige($('#sprache-hinweis p').textContent); return; }
+    $('#sprache-hinweis').hidden = false;
+    return;
+  }
+  hoere();
+}
+
 export function setupSprache() {
   const box = $('#sprache');
   if (!box) return;
-  const knopf = box.querySelector('[data-sprache="mikro"]');
-  knopf.addEventListener('click', () => {
-    if (hoertZu) { erkennung?.stop(); return; }
-    if (!Erkennung) { zeige(sprachFehlerText('nicht-da'), true); return; }
-    if (!localStorage.getItem(HINWEIS_KEY)) { $('#sprache-hinweis').hidden = false; return; }
-    hoere();
-  });
+  box.querySelector('[data-sprache="mikro"]').addEventListener('click', () => mikroTipp('plan'));
   box.querySelector('[data-sprache="ok"]').addEventListener('click', () => {
-    try { localStorage.setItem(HINWEIS_KEY, '1'); } catch { /* privat */ }
+    hinweisMerken();
     $('#sprache-hinweis').hidden = true;
     hoere();
   });
@@ -32,10 +47,29 @@ export function setupSprache() {
     const b = $('#sprache-beispiele');
     b.hidden = !b.hidden;
   });
+  // Mikrofon in der Live-Fahrt: großer Knopf unten links, gut mit dem Daumen zu treffen.
+  $('#live-sprechen')?.addEventListener('click', () => mikroTipp('live'));
+  $('#live-sprache-ok')?.addEventListener('click', () => {
+    hinweisMerken();
+    $('#live-sprache-ok').hidden = true;
+    hoere();
+  });
+  window.addEventListener('tankplaner:live', (e) => {
+    if (!e.detail) { erkennung?.abort?.(); $('#live-sprache').hidden = true; }
+  });
 }
 
+let zeigeTimer;
 function zeige(text, fehler = false) {
-  const el = $('#sprache-text');
+  const el = imLive() ? $('#live-sprache-text') : $('#sprache-text');
+  if (imLive()) {
+    const box = $('#live-sprache');
+    box.hidden = !text;
+    box.classList.toggle('error', fehler);
+    clearTimeout(zeigeTimer);
+    // In der Fahrt nicht ewig die Karte verdecken.
+    if (text && !hoertZu && $('#live-sprache-ok').hidden) zeigeTimer = setTimeout(() => { box.hidden = true; }, fehler ? 9000 : 4500);
+  }
   el.textContent = text;
   el.classList.toggle('error', fehler);
   el.hidden = !text;
@@ -47,6 +81,11 @@ function setHoert(an) {
   knopf.classList.toggle('hoert', an);
   knopf.setAttribute('aria-pressed', an ? 'true' : 'false');
   knopf.querySelector('span').textContent = an ? 'Ich höre zu …' : 'Sprechen';
+  const live = $('#live-sprechen');
+  if (live) {
+    live.classList.toggle('hoert', an);
+    live.setAttribute('aria-pressed', an ? 'true' : 'false');
+  }
 }
 
 function hoere() {
@@ -62,7 +101,10 @@ function hoere() {
   erkennung.maxAlternatives = 1;
   let endText = '';
   let fehler = null;
-  erkennung.onstart = () => { setHoert(true); zeige('Sag z. B. „Von Bochum nach Venlo“ oder „Fahrt starten“.'); };
+  erkennung.onstart = () => {
+    setHoert(true);
+    zeige(imLive() ? 'Sag z. B. „Tanken“, „Getankt, Reichweite 600“, „Nur Wichtiges“ oder „Fahrt beenden“.' : 'Sag z. B. „Von Bochum nach Venlo“ oder „Fahrt starten“.');
+  };
   erkennung.onresult = (e) => {
     let t = '';
     for (const r of e.results) t += r[0].transcript;
@@ -86,6 +128,8 @@ function hoere() {
 /** Kurz vorlesen, was verstanden wurde – beim Fahren schaut man nicht aufs Handy. */
 function sage(text) {
   if (!('speechSynthesis' in window)) return;
+  // In der Live-Fahrt mit „Stumm“ auch keine Bestätigungen vorlesen.
+  if (imLive() && $('#live-ton')?.dataset.voice === 'aus') return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'de-DE';
   speechSynthesis.cancel();
@@ -134,6 +178,7 @@ export async function fuehreAus(text) {
   const form = $('#plan');
   const b = verstehe(text);
   const f = form.elements;
+  if (imLive()) return fuehreLiveAus(b, text);
   if (b.typ === 'unbekannt' || b.typ === 'hilfe') {
     $('#sprache-beispiele').hidden = false;
     zeige(b.typ === 'hilfe' ? 'Das kannst du sagen:' : `„${text.trim()}“ habe ich nicht verstanden. Beispiele:`, b.typ !== 'hilfe');
@@ -173,6 +218,60 @@ export async function fuehreAus(text) {
       if (b.startHier || (b.planen && !f.start.value)) await standortAlsStart(form);
       if (b.planen) await plane(form);
       return;
+    default:
+  }
+}
+
+// ---------- Befehle während der Live-Fahrt ----------
+
+const LIVE_BEISPIELE = '„Tanken“, „Getankt, Reichweite 600“, „Voll getankt“, „Hinfahren“, „Preise prüfen“, „Nur Wichtiges“, „Stumm“, „Fahrt beenden“';
+
+async function fuehreLiveAus(b, text) {
+  const nurPlanung = ['route', 'planen', 'fahrt', 'probe', 'tauschen', 'leeren'];
+  if (b.typ === 'unbekannt' || b.typ === 'hilfe') {
+    zeige(`${b.typ === 'hilfe' ? 'Du kannst sagen' : `„${text.trim()}“ habe ich nicht verstanden. Sag z. B.`}: ${LIVE_BEISPIELE}.`, b.typ !== 'hilfe');
+    if (b.typ === 'unbekannt') sage('Das habe ich nicht verstanden.');
+    return;
+  }
+  if (nurPlanung.includes(b.typ)) {
+    const msg = b.typ === 'fahrt' ? 'Die Fahrt läuft schon.' : 'Das geht während der Fahrt nicht. Für eine neue Route erst „Fahrt beenden“ sagen.';
+    zeige(msg, b.typ !== 'fahrt');
+    sage(msg);
+    return;
+  }
+  if (b.typ === 'ja' || b.typ === 'nein') {
+    const ja = b.typ === 'ja';
+    // Was steht gerade zur Wahl? Angebot zum Nachtanken oder Stau-Ausweichroute.
+    const tank = sichtbar('#live-nachtanken');
+    const stau = sichtbar('#live-stau');
+    const knopf = (b.was === 'stau' || (!tank && stau))
+      ? (stau ? $(`#live-stau [data-stau="${ja ? 'ja' : 'nein'}"]`) : null)
+      : (tank ? $(`#live-nachtanken [data-nt="${ja ? 'ja' : 'nein'}"]`) : null);
+    if (!knopf) {
+      if (ja && !b.was) { zeige(bestaetigung({ typ: 'tanken' })); sage(bestaetigung({ typ: 'tanken' })); window.dispatchEvent(new CustomEvent('tankplaner:tanken')); return; }
+      const msg = 'Gerade gibt es nichts zu bestätigen.';
+      zeige(msg); sage(msg); return;
+    }
+    const msg = bestaetigung(b);
+    zeige(msg); sage(msg);
+    knopf.click();
+    return;
+  }
+  const msg = bestaetigung(b);
+  zeige(msg);
+  switch (b.typ) {
+    case 'beenden': sage(msg); $('#live-ende').click(); return;
+    case 'ansagen': {
+      // Den Ansagen-Knopf so oft weiterschalten, bis die gewünschte Stufe erreicht ist (höchstens 3 Stufen).
+      const ton = $('#live-ton');
+      for (let i = 0; i < 3 && ton.dataset.voice !== b.stufe; i += 1) ton.click();
+      if (b.stufe !== 'aus') sage(msg);
+      return;
+    }
+    case 'preise': sage(msg); $('#live-preise').click(); return;
+    case 'tanken': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:tanken')); return;
+    case 'reichweite': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { km: b.km } })); return;
+    case 'getankt': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { voll: true } })); return;
     default:
   }
 }

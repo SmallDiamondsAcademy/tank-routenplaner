@@ -70,3 +70,23 @@ test('versteht „tanken“ als Wunsch, eine Tankstelle zu suchen', () => {
   }
   assert.equal(verstehe('Getankt, Reichweite 600').typ, 'reichweite');
 });
+
+test('versteht Befehle für die Live-Fahrt', () => {
+  assert.deepEqual(verstehe('Fahrt beenden'), { typ: 'beenden' });
+  assert.deepEqual(verstehe('Stumm'), { typ: 'ansagen', stufe: 'aus' });
+  assert.deepEqual(verstehe('Ansagen leiser'), { typ: 'ansagen', stufe: 'wichtig' });
+  assert.deepEqual(verstehe('Nur Wichtiges'), { typ: 'ansagen', stufe: 'wichtig' });
+  assert.deepEqual(verstehe('Ansagen an'), { typ: 'ansagen', stufe: 'normal' });
+  assert.deepEqual(verstehe('Preise prüfen'), { typ: 'preise' });
+  assert.deepEqual(verstehe('Hinfahren'), { typ: 'ja' });
+  assert.deepEqual(verstehe('Ja bitte'), { typ: 'ja' });
+  assert.deepEqual(verstehe('Ausweichen'), { typ: 'ja', was: 'stau' });
+  assert.deepEqual(verstehe('Nein danke'), { typ: 'nein' });
+  assert.equal(bestaetigung(verstehe('Stumm')), 'Ansagen aus.');
+});
+
+test('Live-Fahrt hat einen Mikrofon-Knopf', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /id="live-sprechen"/);
+  assert.match(html, /id="live-sprache-text"/);
+});
