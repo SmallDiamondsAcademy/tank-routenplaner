@@ -18,12 +18,17 @@ export async function onRequestGet({ env, request }) {
   const fuel = ['diesel', 'e5', 'e10'].includes(params.get('fuel')) ? params.get('fuel') : 'diesel';
   const sprit = deAveragePrice(fuel) || deAveragePrice('e5');
   const box = umkreisBox(point, km);
-  const [hofErg, zielErg, index] = await Promise.allSettled([
+  const [hofErg, kulturErg, naturErg, index] = await Promise.allSettled([
     cached(`osm-hof-umkreis:v2:${pointsKey([point])}:${km}`, 7 * 86400,
       () => fetchHofElements([point], { query: umkreisQuery(point, km * 1000) })),
-    cached(`osm-ausflug:v1:${box.join(',')}`, 14 * 86400, () => fetchZiele(box)),
+    cached(`osm-ausflug-kultur:v1:${box.join(',')}`, 14 * 86400, () => fetchZiele(box, { teil: 'kultur' })),
+    cached(`osm-ausflug-natur:v1:${box.join(',')}`, 14 * 86400, () => fetchZiele(box, { teil: 'natur' })),
     eingetrageneHoefe(env),
   ]);
+  const zielTeile = [kulturErg, naturErg];
+  const zielErg = zielTeile.some((r) => r.status === 'fulfilled')
+    ? { status: 'fulfilled', value: { value: zielTeile.flatMap((r) => (r.status === 'fulfilled' ? r.value.value : [])) } }
+    : { status: 'rejected' };
   const eigene = hoefeNahe(index.status === 'fulfilled' ? index.value : [], [point], km);
   const osm = hofErg.status === 'fulfilled' ? hofErg.value.value : [];
   if (hofErg.status === 'rejected' && zielErg.status === 'rejected' && !eigene.length) {
@@ -35,7 +40,9 @@ export async function onRequestGet({ env, request }) {
   return json({
     hoflaeden,
     ziele,
-    fehlt: [hofErg.status === 'rejected' && 'hoefe', zielErg.status === 'rejected' && 'ziele'].filter(Boolean),
+    fehlt: [hofErg.status === 'rejected' && 'hoefe', kulturErg.status === 'rejected' && 'kultur', naturErg.status === 'rejected' && 'natur'].filter(Boolean),
+    // Kurzer Grund, falls OpenStreetMap nicht antwortet (hilft bei der Fehlersuche, keine Nutzerdaten).
+    grund: [hofErg, kulturErg, naturErg].filter((r) => r.status === 'rejected').map((r) => String(r.reason?.message || r.reason).slice(0, 200)),
     sprit: sprit && { price: sprit.price, date: sprit.date, fuel },
     quelle: 'OpenStreetMap',
   });
