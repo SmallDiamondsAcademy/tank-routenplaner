@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tank- und Routenplaner</title>
-  <meta name="description" content="Günstig tanken entlang deiner Route, mit Vergleich zu den Niederlanden und Einkaufstipps.">
+  <title>Goldroute</title>
+  <meta name="description" content="Günstig tanken entlang deiner Route und direkt beim Erzeuger einkaufen: Hofläden, Navigation und Genussrouten, kostenlos und anonym.">
   <meta name="theme-color" content="#112620" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Tankplaner">
+  <meta name="apple-mobile-web-app-title" content="Goldroute">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -25,8 +25,8 @@
       <div class="brand">
         <img src="/icons/icon.svg" alt="" width="36" height="36">
         <div>
-          <h1>Tankplaner</h1>
-          <p class="tagline">Günstig tanken auf deiner Strecke, in Deutschland und den Niederlanden</p>
+          <h1>Goldroute</h1>
+          <p class="tagline">Günstig tanken. Direkt vom Hof.</p>
           <p id="gruss" class="gruss" hidden><span data-gruss-text></span> <button type="button" class="link-btn" data-gruss-aendern aria-label="Spitznamen ändern">ändern</button></p>
         </div>
       </div>
@@ -73,7 +73,7 @@
           </button>
           <button type="button" class="ghost small sprache-hilfe" data-sprache="hilfe" aria-controls="sprache-beispiele">Was kann ich sagen?</button>
           <div id="sprache-hinweis" class="hint sprache-hinweis" hidden>
-            <p>Die Spracherkennung macht dein Browser: Deine Stimme geht dafür an Apple (iPhone, Safari) oder Google (Chrome, Android) und wird dort in Text umgewandelt. Beim Tankplaner kommt nur der erkannte Text an, keine Aufnahme. Mehr in der <a href="/datenschutz.html#sprache">Datenschutzerklärung</a>.</p>
+            <p>Die Spracherkennung macht dein Browser: Deine Stimme geht dafür an Apple (iPhone, Safari) oder Google (Chrome, Android) und wird dort in Text umgewandelt. Bei der Goldroute kommt nur der erkannte Text an, keine Aufnahme. Mehr in der <a href="/datenschutz.html#sprache">Datenschutzerklärung</a>.</p>
             <button type="button" class="primary compact" data-sprache="ok">Verstanden, Mikrofon an</button>
           </div>
           <p id="sprache-text" class="sprache-text" role="status" aria-live="polite" hidden></p>
@@ -251,7 +251,7 @@
     <section id="tab-alarm" class="panel" hidden>
       <div class="card">
         <h2>Preis-Alarm aufs Handy</h2>
-        <p class="meta">Der Tankplaner meldet sich mit der günstigsten geöffneten Tankstelle in deiner Nähe:
+        <p class="meta">Die Goldroute meldet sich mit der günstigsten geöffneten Tankstelle in deiner Nähe:
           einmal am Tag zur gewählten Uhrzeit und/oder sobald der Preis unter deinen Wunschpreis fällt.
           Live-Preise aus Deutschland, geprüft etwa alle 30 Minuten zwischen 6 und 22 Uhr.</p>
         <p id="alarm-hinweis" class="hint" hidden></p>
@@ -318,7 +318,7 @@
     <section id="tab-wuensche" class="panel" hidden>
       <div class="card wunsch-intro">
         <p class="eyebrow">Wunschbox</p>
-        <h2>Bau den Tankplaner mit</h2>
+        <h2>Bau die Goldroute mit</h2>
         <p class="meta">Was fehlt dir, was nervt, was wäre genial? Schreib es hier rein. Nach einer kurzen Prüfung
           steht dein Wunsch für alle zum Abstimmen bereit. Was die meisten Stimmen hat, bauen wir zuerst. Du siehst hier,
           wenn dein Wunsch geplant, in Arbeit oder umgesetzt ist. Ganz ohne Anmeldung.</p>
@@ -372,7 +372,7 @@
       <div id="admin" hidden>
         <div class="card">
           <p class="eyebrow">Betreiber-Ansicht</p>
-          <h2>So läuft der Tankplaner</h2>
+          <h2>So läuft die Goldroute</h2>
           <div id="admin-zahlen" class="admin-zahlen"></div>
           <p id="github-info" class="meta small"></p>
         </div>

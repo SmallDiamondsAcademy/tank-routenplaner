@@ -22,7 +22,7 @@ export function setupEinkaufstour() {
   if (!el) return;
   const saved = loadSaved();
   el.innerHTML = `
-    <h2><span class="h-icon" aria-hidden="true">✨</span> Goldroute</h2>
+    <h2><span class="h-icon" aria-hidden="true">✨</span> Hoftour</h2>
     <p class="meta">Deine günstigste Einkaufstour. Kreuze an, was du brauchst. Die App sucht die Läden, die zusammen alles haben, mit möglichst wenig Fahrt.
       Nur Hofläden und Erzeuger, das Geld geht direkt an sie. Klappt auch mitten in der Stadt.</p>
     <div data-tour-liste>${listeHtml()}</div>
@@ -32,7 +32,7 @@ export function setupEinkaufstour() {
       <label>Umkreis
         <select name="km">${[5, 10, 20, 30].map((k) => `<option value="${k}" ${k === (saved.km || 10) ? 'selected' : ''}>${k} km</option>`).join('')}</select>
       </label>
-      <button type="submit" class="primary">Goldroute berechnen</button>
+      <button type="submit" class="primary">Hoftour berechnen</button>
     </form>
     <p id="tour-status" class="meta" role="status" aria-live="polite"></p>
     <div id="tour-result" hidden></div>`;
@@ -111,7 +111,7 @@ async function plan(form) {
   }
 }
 
-// Saison-Specials der Höfe im Umkreis, die nicht schon in der Goldroute sind (Gänse, Erdbeeren …).
+// Saison-Specials der Höfe im Umkreis, die nicht schon in der Hoftour sind (Gänse, Erdbeeren …).
 function specialsNaheHtml(hoefe, tourIds, km) {
   const liste = hoefeMitSpecials((hoefe || []).filter((h) => !tourIds.includes(h.id)), { max: 4 });
   if (!liste.length) return '';
@@ -160,11 +160,11 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
     ${tour.fehlt.length ? `<p class="meta">Im Umkreis von ${km} km nicht direkt beim Erzeuger erhältlich: ${tour.fehlt.map(name).join(', ')}. Versuch einen größeren Umkreis.</p>` : ''}
     ${specialsNaheHtml(alle, tour.stopps.map((s) => s.hof.id), km)}
     <div id="tour-map"></div>
-    <div class="row"><a class="primary compact button-link" href="${gmaps}" target="_blank" rel="noopener">Goldroute in Google Maps öffnen</a></div>
+    <div class="row"><a class="primary compact button-link" href="${gmaps}" target="_blank" rel="noopener">Hoftour in Google Maps öffnen</a></div>
     <p class="meta">Die App wählt die Läden nach der kürzesten Fahrt, die deine ganze Liste abdeckt${geschaetzt ? '' : ', Strecke von openrouteservice'}.
       Fahrtkosten mit dem deutschen Durchschnittspreis${preis ? ` (${preis.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €/l)` : ''}.
       Ladenpreise einzelner Produkte sind in Deutschland nicht öffentlich abrufbar, die vergleicht die App deshalb nicht.
-      Handelsketten lässt die Goldroute bewusst weg: Hier kaufst du frisch beim Erzeuger, und das Geld bleibt bei ihm.
+      Handelsketten lässt die Hoftour bewusst weg: Hier kaufst du frisch beim Erzeuger, und das Geld bleibt bei ihm.
       Läden aus OpenStreetMap.</p>`;
   out.hidden = false;
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -46,7 +46,7 @@ function render() {
   if (!box) return;
   const list = loadLog().sort((a, b) => b.at.localeCompare(a.at));
   if (!list.length) {
-    box.innerHTML = `<p>Hier siehst du, wie viel Geld dir der Tankplaner spart.</p>
+    box.innerHTML = `<p>Hier siehst du, wie viel Geld dir die Goldroute spart.</p>
       <p class="meta">So geht’s: Plane eine Fahrt mit Restreichweite. Hast du getankt, trag einfach die neue, höhere Restreichweite ein
         (oder in der Live-Fahrt auf „Getankt“ tippen). Die App erkennt das Tanken, merkt es sich hier und vergleicht deinen Preis
         mit den Tankstellen an deinem Startort. Alles bleibt nur auf diesem Gerät.</p>`;

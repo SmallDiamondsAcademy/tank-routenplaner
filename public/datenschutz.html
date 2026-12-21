@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Datenschutz · Tankplaner</title>
+  <title>Datenschutz · Goldroute</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="32" height="32"><h1>Tankplaner</h1></a>
+    <a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="32" height="32"><h1>Goldroute</h1></a>
   </header>
   <main class="legal">
     <div class="card">
@@ -24,7 +24,7 @@
 
       <h3>2. Kurz gesagt</h3>
       <p>
-        Der Tankplaner braucht kein Konto, setzt keine Cookies und nutzt kein Tracking und keine Werbung.
+        Die Goldroute braucht kein Konto, setzt keine Cookies und nutzt kein Tracking und keine Werbung.
         Verarbeitet wird nur, was für die Suche nötig ist: die eingegebenen Orte, die daraus berechnete Route
         und, wenn du auf 📍 tippst, dein ungefährer Standort. Nur wenn du den Preis-Alarm einschaltest, speichern
         wir dafür Ort und Push-Adresse deines Geräts (siehe Abschnitt 8). Reichst du einen Wunsch ein oder stimmst ab,
@@ -56,12 +56,12 @@
       <h3>4. Suche, Route und Preise</h3>
       <p>
         Was du als Start und Ziel eingibst, schickt unser Server an die folgenden Dienste weiter. Deine IP-Adresse
-        gibt er dabei nicht weiter, die Anfragen kommen vom Server des Tankplaners:
+        gibt er dabei nicht weiter, die Anfragen kommen vom Server der Goldroute:
       </p>
       <ul>
         <li><strong>openrouteservice</strong> (HeiGIT gGmbH, Heidelberg): Ortssuche und Route. Übermittelt werden der Suchtext bzw. Start- und Zielkoordinaten.</li>
         <li><strong>Tankerkönig</strong> (Tankerkönig, Deutschland): Spritpreise. Übermittelt werden einige auf etwa 2 km gerundete Punkte entlang der Route.</li>
-        <li><strong>Overpass API</strong> (OpenStreetMap-Daten; zuerst overpass.private.coffee, bei Ausfall ovp.dresel.systems oder overpass-api.de der FOSSGIS e. V.): Tankstellen in den Niederlanden sowie Hofläden und Hofautomaten entlang der Route bzw. im Umkreis des Startorts der Goldroute und der Genussroute, für die Genussroute außerdem Ausflugsziele (Aussichtspunkte, Burgen, Museen, Seen, Naturschutzgebiete) im Umkreis. Übermittelt werden Punkte entlang der Route bzw. der gesuchte Ort. Für Pausenvorschläge in der Live-Fahrt (Rastplätze, Cafés, Bäckereien) fragt unser Server nur Kartenausschnitte um die nächsten etwa 45 km deiner Route ab; dein genauer Standort und die Fahrzeit gehen nicht mit.</li>
+        <li><strong>Overpass API</strong> (OpenStreetMap-Daten; zuerst overpass.private.coffee, bei Ausfall ovp.dresel.systems oder overpass-api.de der FOSSGIS e. V.): Tankstellen in den Niederlanden sowie Hofläden und Hofautomaten entlang der Route bzw. im Umkreis des Startorts der Hoftour und der Genussroute, für die Genussroute außerdem Ausflugsziele (Aussichtspunkte, Burgen, Museen, Seen, Naturschutzgebiete) im Umkreis. Übermittelt werden Punkte entlang der Route bzw. der gesuchte Ort. Für Pausenvorschläge in der Live-Fahrt (Rastplätze, Cafés, Bäckereien) fragt unser Server nur Kartenausschnitte um die nächsten etwa 45 km deiner Route ab; dein genauer Standort und die Fahrzeit gehen nicht mit.</li>
         <li><strong>CBS</strong> (Centraal Bureau voor de Statistiek, Niederlande): Durchschnittspreise. Es werden keine Daten von dir übermittelt.</li>
         <li><strong>Preis-Ampel:</strong> Für die Ampel schickt die App nur die gewählte Region (z. B. „Ruhrgebiet“) und die Kraftstoffsorte an unseren Server, keinen Standort. Den Preisverlauf sammelt unser Server selbst; dabei werden keine Daten von dir verarbeitet.</li>
         <li><strong>Autobahn GmbH des Bundes</strong> (verkehr.autobahn.de): Staus, Sperrungen und Warnungen. Unser Server fragt dort nur die Meldungen ganzer Autobahnen ab (z. B. „A 40“); welche davon auf deiner Route liegen, rechnet er selbst aus. Es werden keine Daten von dir übermittelt. Für die Fahrtrichtung einer Meldung schlägt er den Zielort aus der Meldung (z. B. „Richtung Dortmund“) bei openrouteservice nach.</li>
@@ -111,7 +111,7 @@
       <h3 id="sprache">5a. Sprachbedienung („Sprechen“)</h3>
       <p>
         Tippst du in der Routenplanung auf „Sprechen“ oder in der Live-Fahrt auf das Mikrofon, nimmt dein Browser kurz über das Mikrofon auf, bis du fertig
-        gesprochen hast. Die Umwandlung in Text übernimmt nicht der Tankplaner, sondern die eingebaute Spracherkennung
+        gesprochen hast. Die Umwandlung in Text übernimmt nicht die Goldroute, sondern die eingebaute Spracherkennung
         deines Browsers bzw. Geräts: in Safari auf iPhone, iPad und Mac ist das Apple (Siri und Diktierfunktion), in
         Chrome und auf Android-Geräten Google. Je nach Gerät geschieht das auf dem Gerät selbst oder auf Servern dieser
         Anbieter, für die deren Datenschutzregeln gelten
@@ -152,7 +152,7 @@
         <li><strong>Mein Auto:</strong> optionaler Name des Autos, Kraftstoff, Tankgröße, Verbrauch, und ob du beruflich fährst.</li>
         <li><strong>Lenkzeit</strong> (nur mit „Ich fahre beruflich“): bisherige Lenkzeit seit der letzten Pause und am Tag sowie der Zeitpunkt der letzten Messung, damit die Hinweise auch über mehrere Fahrten stimmen. Wird nach 9 Stunden Ruhe neu begonnen und beim Abwählen gelöscht. Die Müdigkeits-Bewertung für Pausenvorschläge läuft nur während der Fahrt im Arbeitsspeicher und wird nicht gespeichert.</li>
         <li><strong>Deine Ersparnis:</strong> erkannte Tankvorgänge (Datum, Restreichweite vorher und nachher, Liter, Tankstelle, Preis, Start und Ziel der Fahrt). Löschbar in der Übersicht.</li>
-        <li><strong>Einkaufen:</strong> Einkaufsliste und Budget für die Niederlande, Merkliste der Hofläden, Startort und Einstellungen der Einkaufstour („Goldroute“), so wie du ihn eingetippt hast (ein Startort aus „Mein Standort“ wird nicht gespeichert).</li>
+        <li><strong>Einkaufen:</strong> Einkaufsliste und Budget für die Niederlande, Merkliste der Hofläden, Startort und Einstellungen der Einkaufstour („Hoftour“), so wie du ihn eingetippt hast (ein Startort aus „Mein Standort“ wird nicht gespeichert).</li>
         <li><strong>Genussrouten:</strong> der eingetippte Startort oder die gewählte Gegend, Dauer, Tag und Interessen (<code>tankplaner-genuss</code>). Ein Startort aus „Mein Standort“ wird nicht gespeichert. Die geplante Tour selbst bleibt nur, solange die Seite offen ist; für die Genussroute schickt die App den Startort (auf etwa 1 km gerundet) und die Stopps an unseren Server, der sie nur für die Rechnung nutzt und nicht speichert.</li>
         <li><strong>Einstellungen:</strong> gewählte Region der Preis-Ampel, ob der Standortpunkt auf der Karte an ist, ob die Live-Fahrt Töne spielt, ob du die Einführung und den Hinweis zur Sprachbedienung schon gesehen hast.</li>
         <li><strong>Wunschbox:</strong> deine zufällige Gerätekennung, deine eigenen Wünsche und wofür du gestimmt hast.</li>
@@ -227,7 +227,7 @@
       </p>
       <p>
         <strong>Öffentlich</strong> werden nur die Angaben zum Hof, und erst nachdem wir den Eintrag geprüft und
-        freigeschaltet haben: Nutzer sehen sie bei Hofläden an ihrer Route, in der Goldroute und in der Live-Fahrt.
+        freigeschaltet haben: Nutzer sehen sie bei Hofläden an ihrer Route, in der Hoftour und in der Live-Fahrt.
         Saison-Specials und Hoffeste eines freigeschalteten Hofs sind sofort öffentlich (auch in Genussrouten) und werden nach ihrem Enddatum nicht mehr angezeigt. Die E-Mail-Adresse sieht
         nur der Betreiber der App; sie wird nie angezeigt oder weitergegeben. Bitte trag als Telefonnummer und Adresse nur
         geschäftliche Angaben des Hofs ein.
@@ -274,7 +274,7 @@
       </p>
       <p>
         <strong>Daten mitnehmen:</strong> Mit „Deine Daten sichern“ auf der Startseite speicherst du alles als Datei und spielst es auf einem neuen Gerät wieder ein.
-        <strong>Alles auf deinem Gerät löschen:</strong> In den Browser-Einstellungen die Websitedaten für den Tankplaner
+        <strong>Alles auf deinem Gerät löschen:</strong> In den Browser-Einstellungen die Websitedaten für die Goldroute
         löschen (bzw. die App vom Home-Bildschirm entfernen). Danach fragt die App beim nächsten Öffnen wieder nach der Bestätigung.
       </p>
       <p><a href="/impressum.html">Impressum</a> · <a href="/">Zurück zum Planer</a></p>

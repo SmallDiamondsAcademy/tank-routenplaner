@@ -70,13 +70,13 @@ export function lies(text) {
     }
     return pruefe(JSON.parse(s));
   } catch {
-    return { fehler: 'Das ist keine Tankplaner-Sicherung (Datei oder Code beschädigt?).' };
+    return { fehler: 'Das ist keine Goldroute-Sicherung (Datei oder Code beschädigt?).' };
   }
 }
 
 export function pruefe(obj) {
   if (!obj || typeof obj !== 'object' || obj.app !== APP || !obj.daten || typeof obj.daten !== 'object') {
-    return { fehler: 'Das ist keine Tankplaner-Sicherung.' };
+    return { fehler: 'Das ist keine Goldroute-Sicherung.' };
   }
   if (!Number.isInteger(obj.format) || obj.format > FORMAT) {
     return { fehler: 'Diese Sicherung stammt aus einer neueren App-Version. Bitte erst die App aktualisieren.' };

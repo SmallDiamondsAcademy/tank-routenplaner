@@ -536,7 +536,7 @@ function hofSeiteBinden(el) {
 function fertigZeigen(s, neu) {
   const link = linkAusSchluessel(s);
   const email = form.elements.email.value.trim();
-  const mail = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Mein Bearbeitungslink für den Tankplaner')}&body=${encodeURIComponent(`Mit diesem Link kann ich meinen Hof-Eintrag ändern oder löschen. Nicht weitergeben!\n\n${link}`)}`;
+  const mail = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Mein Bearbeitungslink für die Goldroute')}&body=${encodeURIComponent(`Mit diesem Link kann ich meinen Hof-Eintrag ändern oder löschen. Nicht weitergeben!\n\n${link}`)}`;
   const el = $('#hof-fertig');
   el.hidden = false;
   el.innerHTML = `<p class="eyebrow">${neu ? 'Geschafft' : 'Gespeichert'}</p>
@@ -553,7 +553,7 @@ function fertigZeigen(s, neu) {
   el.querySelector('[data-kopieren]').addEventListener('click', async (e) => {
     try { await navigator.clipboard.writeText(link); e.target.textContent = 'Kopiert ✓'; } catch { el.querySelector('.hof-link').select(); }
   });
-  el.querySelector('[data-teilen]')?.addEventListener('click', () => navigator.share({ title: 'Mein Hof im Tankplaner', url: link }).catch(() => {}));
+  el.querySelector('[data-teilen]')?.addEventListener('click', () => navigator.share({ title: 'Mein Hof in der Goldroute', url: link }).catch(() => {}));
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 

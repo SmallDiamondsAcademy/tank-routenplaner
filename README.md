@@ -46,7 +46,7 @@ Für die Niederlande gibt es keine offene Preis-API pro Tankstelle. Deshalb verg
 3. Unter **Settings → Variables and Secrets** zwei Secrets anlegen:
    - `TANKERKOENIG_API_KEY`
    - `ORS_API_KEY`
-4. Neu deployen. Die App ist dann unter `https://tank-routenplaner.pages.dev` erreichbar (oder einer eigenen Domain).
+4. Neu deployen. Die App ist dann unter `https://goldroute.smalldiamonds.de` erreichbar (eigene Domain, zusätzlich weiter unter `https://tank-routenplaner.pages.dev`).
 
 Jeder Push auf `main` wird danach automatisch veröffentlicht.
 

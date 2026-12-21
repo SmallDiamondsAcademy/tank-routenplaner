@@ -511,7 +511,7 @@ function naviMitteilung(turn, distKm, geschaetzt, laut = false) {
   if (!s || !('Notification' in window) || Notification.permission !== 'granted') return;
   s.naviAt = Date.now();
   const body = hintergrundText(turn, distKm ?? 0, { geschaetzt, viaLegs: s.viaLegs });
-  navigator.serviceWorker?.ready.then((reg) => reg.showNotification('Tankplaner Navigation', {
+  navigator.serviceWorker?.ready.then((reg) => reg.showNotification('Goldroute Navigation', {
     body: `${body}${geschaetzt ? ' (geschätzt, App öffnen für GPS)' : ''}`,
     tag: 'live-navi', renotify: laut, silent: !laut, icon: '/icons/icon-192.png', data: { live: true },
     ...(laut ? { vibrate: SOUNDS.bald.vibrate } : {}),
@@ -1491,7 +1491,7 @@ function alarm(stageId, text, spoken, kind = 'alarm', voiceKindId = `tank-${stag
   }
   banner(text, kind, stageId === 'jetzt' ? 15000 : 9000);
   if (document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted') {
-    navigator.serviceWorker?.ready.then((reg) => reg.showNotification('Tankplaner', {
+    navigator.serviceWorker?.ready.then((reg) => reg.showNotification('Goldroute', {
       body: text, tag: 'live-fahrt', renotify: true, icon: '/icons/icon-192.png', vibrate: snd.vibrate, data: { live: true },
     })).catch(() => {});
   }
