@@ -1,8 +1,8 @@
 import { test, afterEach } from 'node:test';
-import { OVERPASS_SERVER, overpass } from '../lib/overpass.js';
+import { OVERPASS_SERVER, overpass, fehlerText } from '../lib/overpass.js';
 import assert from 'node:assert/strict';
 import { produkteAus } from '../public/hof-produkte.js';
-import { routePoints, routeBoxes, overpassQuery, parseHoflaeden, MAX_POINTS } from '../lib/hoflaeden.js';
+import { routePoints, routeBoxes, overpassQuery, parseHoflaeden, fetchRouteHoefe, MAX_POINTS } from '../lib/hoflaeden.js';
 import { cumulativeKm } from '../lib/route-pos.js';
 import { einkaufsPlan, einkaufsTour, rundfahrt, fahrtkosten, sortiere, offenJetzt, oeffnungDeutsch } from '../public/hof-core.js';
 import { onRequestGet as umkreis } from '../functions/api/hof-umkreis.js';
@@ -170,4 +170,28 @@ test('overpass: weicht bei Sperre, Überlast und Zeitüberschreitung auf den nä
   const netzfehler = async () => { throw new TypeError('fetch failed'); };
   await assert.rejects(overpass('x', { fetchImpl: netzfehler }), /fetch failed/);
   await assert.rejects(overpass('x', { fetchImpl: async () => new Response('', { status: 429 }) }), /nicht erreichbar.*429/);
+});
+
+test('overpass: XML-Fehlerseite mit Status 200 führt zum nächsten Server, Grund lesbar', async () => {
+  const xml = '<?xml version="1.0" encoding="UTF-8"?><osm><remark> runtime error: Query timed out in "query" at line 3 after 26 seconds. </remark></osm>';
+  assert.equal(fehlerText(xml), 'runtime error: Query timed out in "query" at line 3 after 26 seconds.');
+  assert.equal(fehlerText('<html><body><p><strong style="color:#FF0000">Error</strong>: rate_limited</p></body></html>'), 'rate_limited');
+  let n = 0;
+  const els = await overpass('q', { fetchImpl: async () => (++n === 1 ? new Response(xml, { status: 200 }) : Response.json({ elements: [{ id: 1 }] })) });
+  assert.equal(els.length, 1);
+  await assert.rejects(overpass('q', { fetchImpl: async () => new Response(xml) }), /Query timed out/);
+});
+
+test('fetchRouteHoefe: Rechtecke einzeln, Teilausfall liefert den Rest', async () => {
+  const boxes = [[51.4, 6.9, 51.5, 7.3], [51.3, 6.5, 51.45, 6.95], [51.3, 6.1, 51.4, 6.5]];
+  const fetchImpl = async (url, init) => {
+    const q = new URLSearchParams(init.body.toString()).get('data');
+    if (q.includes('51.3,6.5,51.45,6.95')) return new Response('', { status: 504 });
+    const id = q.includes('51.4,6.9') ? 1 : 2;
+    return Response.json({ elements: [{ type: 'node', id, lat: 51.4, lon: 7, tags: { shop: 'farm' } }, { type: 'node', id: 7, lat: 51.4, lon: 7, tags: { shop: 'farm' } }] });
+  };
+  const r = await fetchRouteHoefe(boxes, { fetchImpl });
+  assert.deepEqual(r.elements.map((e) => e.id).sort(), [1, 2, 7]);
+  assert.equal(r.fehlend, 1);
+  await assert.rejects(fetchRouteHoefe([[1, 2, 3, 4]], { fetchImpl: async () => new Response('', { status: 503 }) }), /nicht erreichbar/);
 });

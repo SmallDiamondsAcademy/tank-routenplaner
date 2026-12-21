@@ -1,7 +1,6 @@
-import { routePoints, routeBoxes, overpassQuery, pointsKey, fetchHofElements, parseHoflaeden, HOF_RADIUS_M } from '../../lib/hoflaeden.js';
+import { routePoints, routeBoxes, fetchRouteHoefe, parseHoflaeden, HOF_RADIUS_M } from '../../lib/hoflaeden.js';
 import { eingetrageneHoefe, hoefeNahe, zusammenfuehren } from '../../lib/hoefe.js';
 import { cumulativeKm } from '../../lib/route-pos.js';
-import { cached } from '../../lib/cache.js';
 import { json, error, handleError } from '../../lib/http.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 
@@ -22,12 +21,14 @@ export async function onRequestPost({ request, env }) {
   const cum = cumulativeKm(coords, clampNumber(body.distanceKm, 0, 5000, 0));
   try {
     // Selbst eingetragene Höfe kommen frisch dazu (nicht im Wochen-Zwischenspeicher), damit Freischaltungen gleich wirken.
-    const [{ value }, index] = await Promise.all([
-      cached(`osm-hof:v2:${pointsKey(boxes)}`, 7 * 86400, () => fetchHofElements(boxes, { query: overpassQuery(boxes) })),
+    const [{ elements, fehlend, fehler }, index] = await Promise.all([
+      fetchRouteHoefe(boxes).catch((fehler) => ({ elements: [], fehlend: boxes.length, fehler })),
       eingetrageneHoefe(env),
     ]);
     const eigene = hoefeNahe(index, points, HOF_RADIUS_M / 1000);
-    return json({ hoflaeden: parseHoflaeden(zusammenfuehren(value, eigene), coords, cum, { maxAbstandKm: HOF_RADIUS_M / 1000 }), quelle: 'OpenStreetMap', eingetragen: eigene.length });
+    // OpenStreetMap ganz ausgefallen und kein selbst eingetragener Hof in der Nähe: dann ehrlich einen Fehler melden.
+    if (fehler && !eigene.length) throw fehler;
+    return json({ hoflaeden: parseHoflaeden(zusammenfuehren(elements, eigene), coords, cum, { maxAbstandKm: HOF_RADIUS_M / 1000 }), quelle: 'OpenStreetMap', eingetragen: eigene.length, unvollstaendig: fehlend > 0 });
   } catch (err) {
     return handleError(err);
   }

@@ -35,7 +35,7 @@ export async function showHoflaeden({ route, getMap }) {
     const body = await res.json();
     if (my !== request) return; // inzwischen neue Route geplant
     if (!res.ok) throw new Error(body.error || 'Suche fehlgeschlagen');
-    state = { hoefe: body.hoflaeden || [], getMap };
+    state = { hoefe: body.hoflaeden || [], getMap, unvollstaendig: Boolean(body.unvollstaendig) };
     render();
   } catch (err) {
     if (my !== request) return;
@@ -55,7 +55,8 @@ function render() {
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2>
     <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
-      ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Hof' : 'Höfe und Automaten'} bis 3 km neben der Strecke.` : ''}</p>
+      ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Hof' : 'Höfe und Automaten'} bis 3 km neben der Strecke.` : ''}
+      ${state.unvollstaendig ? 'Für einen Teil der Strecke war der Kartendienst gerade nicht erreichbar, dort fehlen eventuell Höfe.' : ''}</p>
     ${listeHtml(liste)}
     ${plan ? planHtml(plan) : ''}
     ${hoefe.length ? `
