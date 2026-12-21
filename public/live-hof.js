@@ -2,14 +2,19 @@
 // Antippen zeigt Produkte und Öffnungszeiten; „Hinfahren“ baut den Hof als Zwischenstopp in die Route ein.
 // Kommt ein Hof mit etwas von der Einkaufsliste in Sicht (bis 4 km voraus), erscheint ein stiller Hinweis
 // (keine Ansage, damit die Navigation ruhig bleibt).
+// Besondere Erzeuger (siehe besonderheit in hof-core.js) erscheinen still als zugeklappte Tipp-Zeile,
+// die man antippt, um zu sehen, was es dort gibt. Höchstens TIPP_MAX pro Fahrt und mit TIPP_ABSTAND_MS Pause.
 import { produkt } from './hof-produkte.js';
-import { treffer, offenJetzt, oeffnungDeutsch, hofVoraus } from './hof-core.js';
+import { treffer, offenJetzt, oeffnungDeutsch, hofVoraus, besondererVoraus, tippAngebot } from './hof-core.js';
 import { hoefeDerRoute, loadList } from './hoflaeden.js';
 import { locate } from './live-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const HINT_MS = 25000;
+const TIPP_MS = 40000; // zugeklappt verschwindet der Tipp nach 40 s, aufgeklappt bleibt er bis „Weiter“
+const TIPP_MAX = 3;
+const TIPP_ABSTAND_MS = 10 * 60 * 1000;
 
 let hoefe = []; // mit routeKm auf der aktuellen Route
 let layer = null;
@@ -20,14 +25,16 @@ let stopId = null;
 let gezeigt = new Set();
 let run = 0;
 let hintTimer;
+let tipps = { anzahl: 0, zuletzt: 0 };
 
 // Beim Start der Live-Fahrt. `route` = geplante Route, `stop(hof)` baut den Hof als Zwischenstopp ein.
-export async function hofStart({ map: m, route, track: t, stop }) {
+export async function hofStart({ map: m, route, track: t, stop, stopId: vorab = null }) {
   map = m;
   const my = ++run;
   hoefe = [];
-  gezeigt = new Set();
-  stopId = null;
+  gezeigt = new Set(vorab ? [vorab] : []);
+  tipps = { anzahl: 0, zuletzt: 0 };
+  stopId = vorab;
   onStop = stop;
   track = t;
   hideHint();
@@ -64,14 +71,31 @@ export function hofEnde() {
   hoefe = [];
 }
 
-// Bei jeder Position: stillen Hinweis zeigen, wenn ein passender Hof näher kommt.
-export function hofUpdate(progressKm) {
+// Bei jeder Position: stillen Hinweis zeigen, wenn ein passender Hof näher kommt; sonst ab und zu einen
+// besonderen Hof als Tipp. Ein sichtbarer Hinweis wird nicht überschrieben.
+export function hofUpdate(progressKm, now = new Date()) {
   if (!hoefe.length) return;
+  const el = $('#live-hof');
+  if (el && !el.hidden) return;
   const liste = loadList();
-  const h = hofVoraus(hoefe.filter((x) => x.id !== stopId), progressKm, liste, { gezeigt });
-  if (!h) return;
-  gezeigt.add(h.id);
-  showHint(h, liste, Math.max(0, h.routeKm - progressKm));
+  const kandidaten = hoefe.filter((x) => x.id !== stopId);
+  const h = hofVoraus(kandidaten, progressKm, liste, { gezeigt, now });
+  if (h) {
+    gezeigt.add(h.id);
+    showHint(h, liste, Math.max(0, h.routeKm - progressKm));
+    return;
+  }
+  if (tipps.anzahl >= TIPP_MAX || Date.now() - tipps.zuletzt < TIPP_ABSTAND_MS) return;
+  const t = besondererVoraus(kandidaten, progressKm, { gezeigt, now });
+  if (!t) return;
+  gezeigt.add(t.hof.id);
+  tipps = { anzahl: tipps.anzahl + 1, zuletzt: Date.now() };
+  showTipp(t, Math.max(0, t.hof.routeKm - progressKm));
+}
+
+// Hof von außen (Planung, Sprache) als Zwischenstopp wählen.
+export function hofZiel(h) {
+  goTo(h);
 }
 
 // Am Hof angekommen oder vorbei: Zwischenstopp ist erledigt.
@@ -163,6 +187,42 @@ function showHint(h, liste, distKm) {
   el.hidden = false;
   clearTimeout(hintTimer);
   hintTimer = setTimeout(hideHint, HINT_MS);
+}
+
+const entfernung = (km) => (km < 1 ? `${Math.round(km * 10) * 100} m` : `${Math.round(km)} km`);
+
+// Tipp: eine schmale Zeile, aufklappen zeigt das Besondere und „Hinfahren“.
+export function tippHtml({ hof: h, gruende }, distKm) {
+  const name = (id) => { const p = produkt(id); return p ? `${p.icon} ${p.label}` : id; };
+  const angebot = tippAngebot(h, name, { max: 3 });
+  return `<details class="live-tipp">
+      <summary><span aria-hidden="true">⭐</span> Tipp in ${entfernung(distKm)}: <strong>${esc(h.name)}</strong></summary>
+      <div class="live-tipp-body">
+        ${gruende.length ? `<p class="meta">${esc(gruende.join(' · '))} · Umweg ca. ${h.detourMin} Min</p>` : `<p class="meta">Umweg ca. ${h.detourMin} Min</p>`}
+        ${angebot.length ? `<ul>${angebot.map((z) => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}
+        ${h.beschreibung ? `<p class="meta">${esc(h.beschreibung.length > 140 ? `${h.beschreibung.slice(0, 137)}…` : h.beschreibung)}</p>` : ''}
+      </div>
+    </details>
+    <div class="live-stau-btns">
+      <button type="button" class="primary compact" data-hof="ja">Hinfahren</button>
+      <button type="button" class="ghost compact" data-hof="nein">Weiter</button>
+    </div>`;
+}
+
+function showTipp(t, distKm) {
+  const el = $('#live-hof');
+  if (!el) return;
+  el.innerHTML = tippHtml(t, distKm);
+  el.querySelector('[data-hof="ja"]').addEventListener('click', () => goTo(t.hof));
+  el.querySelector('[data-hof="nein"]').addEventListener('click', hideHint);
+  // Aufgeklappt bleibt der Tipp stehen, bis man „Hinfahren“ oder „Weiter“ wählt.
+  el.querySelector('details').addEventListener('toggle', (e) => {
+    clearTimeout(hintTimer);
+    if (!e.target.open) hintTimer = setTimeout(hideHint, TIPP_MS);
+  });
+  el.hidden = false;
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(hideHint, TIPP_MS);
 }
 
 function hideHint() {
