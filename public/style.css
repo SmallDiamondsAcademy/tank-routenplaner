@@ -320,6 +320,14 @@ main.legal p, main.legal li { line-height: 1.6; }
 body:has(main.legal) { padding-bottom: env(safe-area-inset-bottom); }
 main.legal > .card:first-child { position: relative; margin-top: -2.6rem; box-shadow: var(--shadow-lg); }
 
+/* ---------- Handy: Seite scrollt im body, nicht im Dokument ----------
+   Sonst blendet Safari beim Scrollen seine Leisten ein und aus und schiebt
+   die App-Leiste unten mit. So bleibt sie fest stehen. */
+@media (max-width: 699px) {
+  html { height: 100%; overflow: hidden; }
+  body { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+}
+
 /* ---------- Größere Bildschirme ---------- */
 @media (min-width: 700px) {
   :root { --tabbar-h: 0px; }
