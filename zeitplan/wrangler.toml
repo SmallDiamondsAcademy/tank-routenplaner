@@ -1,5 +1,6 @@
 # Eigener kleiner Cloudflare-Worker als Zeitplaner. Pages selbst kann keine Zeitpläne.
-name = "goldroute-zeitplan"
+# Muss so heißen wie der Worker in Cloudflare; dort wurde er als „tank-routenplaner“ angelegt (nicht die Pages-App).
+name = "tank-routenplaner"
 main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
