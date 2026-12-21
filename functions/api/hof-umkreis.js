@@ -18,7 +18,7 @@ export async function onRequestGet({ request, env }) {
   const sprit = deAveragePrice(fuel) || deAveragePrice('e5');
   try {
     const [{ value }, index] = await Promise.all([
-      cached(`osm-hof-umkreis:v2:${pointsKey([point])}:${km}`, 7 * 86400,
+      cached(`osm-hof-umkreis:v3:${pointsKey([point])}:${km}`, 7 * 86400,
         () => fetchHofElements([point], { query: umkreisQuery(point, km * 1000) })),
       eingetrageneHoefe(env),
     ]);

@@ -359,14 +359,14 @@ function formularDaten() {
     lat: lage?.[0], lng: lage?.[1],
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
     mehr: f.mehr.value, sortiment, specials, feste,
-    oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, telefon: f.telefon.value,
+    oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, telefon: f.telefon.value, kontaktmail: f.kontaktmail.value,
     beschreibung: f.beschreibung.value, email: f.email.value, zustimmung: f.zustimmung.checked, fax: f.fax.value,
   };
 }
 
 function formularFuellen(d, email) {
   const f = form.elements;
-  for (const k of ['name', 'art', 'strasse', 'plz', 'ort', 'mehr', 'oeffnungszeiten', 'website', 'telefon', 'beschreibung']) f[k].value = d[k] || '';
+  for (const k of ['name', 'art', 'strasse', 'plz', 'ort', 'mehr', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail', 'beschreibung']) f[k].value = d[k] || '';
   f.bio.checked = Boolean(d.bio);
   f.email.value = email || '';
   f.zustimmung.checked = true;

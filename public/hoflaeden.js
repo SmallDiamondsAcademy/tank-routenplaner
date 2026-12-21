@@ -6,6 +6,7 @@ import { regionenDerRoute, jetztDort } from './regionen.js';
 import { treffer, einkaufsPlan, einkaufUnterwegs, sortiere, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
 import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
 import { hoefeMitFesten, kommendeFeste, festZeile } from './hof-feste.js';
+import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
@@ -149,10 +150,10 @@ export function specialsRouteHtml(liste, now = new Date()) {
           <div class="hof-head"><strong>${esc(h.name)}</strong> <span class="meta">km ${h.routeKm} · ${h.detourMin} Min Umweg</span></div>
           ${specialBoxHtml(h, now)}
           ${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
+      ${kontaktHtml(h)}
           <div class="hof-tipp-btns">
             <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
             <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
-            ${h.telefon ? `<a class="ghost compact button" href="tel:${esc(h.telefon.replace(/[^\d+]/g, ''))}">Anrufen</a>` : ''}
           </div>
         </div>`).join('')}
     </div>`;
@@ -187,6 +188,7 @@ export function tippsHtml(tipps) {
             ${h.beschreibung ? `<p class="hof-text">${esc(h.beschreibung)}</p>` : ''}
             ${angebot.length ? `<p class="hof-tipp-was"><strong>Das gibt es dort:</strong></p><ul class="hof-tipp-liste">${angebot.map((z) => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}
             ${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
+      ${kontaktHtml(h)}
             <div class="hof-tipp-btns">
               <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
               <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
@@ -235,12 +237,11 @@ function hofCard(h, liste) {
       ${h.beschreibung ? `<p class="hof-text">${esc(h.beschreibung)}</p>` : ''}
       ${h.mehr ? `<p class="meta">Außerdem: ${esc(h.mehr)}</p>` : ''}
       ${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
+      ${kontaktHtml(h)}
       ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}
       <div class="hof-links">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
         ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}
-        ${h.website ? `<a href="${esc(h.website)}" target="_blank" rel="noopener">Webseite</a>` : ''}
-        ${h.telefon ? `<a href="tel:${esc(h.telefon.replace(/[^\d+]/g, ''))}">Anrufen</a>` : ''}
       </div>
     </div>`;
 }
@@ -282,7 +283,8 @@ function addMarkers(sortiert, plan, tipps = [], mitSpecials = []) {
   }).bindPopup(`${symbol(h)} <strong>${esc(h.name)}</strong><br>${esc([h.adresse, h.ort].filter(Boolean).join(', '))}
     ${aktuelleSpecials(h).map((sp) => `<br>🎁 <b>${esc(sp.titel)}</b> ${esc(zeitraumText(sp))}`).join('')}
     ${h.produkte.length ? `<br>${h.produkte.map((p) => esc(produkt(p.id).label)).join(', ')}` : ''}
-    <br>Umweg ca. ${h.detourMin} Min`))).addTo(map);
+    ${zeitenText(h) ? `<br>Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}` : ''}
+    <br>Umweg ca. ${h.detourMin} Min${kontaktHtml(h)}`))).addTo(map);
 }
 
 // Einkaufsliste zum Ankreuzen, auch im Reiter „Einkaufen“ (Einkaufstour). Beide Stellen bleiben gleich,
