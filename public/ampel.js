@@ -1,4 +1,7 @@
 // Preis-Ampel: Preisverlauf der letzten 7 Tage und die Ansage „jetzt tanken“ oder „lieber warten“.
+import { REGIONS, TEILE, nearestRegion, regionById } from './ampel-regionen.js';
+import { holeStandort, standortFehlerText } from './geo-hilfe.js';
+
 const $ = (sel) => document.querySelector(sel);
 const card = $('#ampel');
 const regionSel = $('#ampel-region');
@@ -6,6 +9,8 @@ const fuelSel = $('#ampel-fuel');
 const chartEl = $('#ampel-chart');
 const FUEL_NAMES = { diesel: 'Diesel', e10: 'Super E10', e5: 'Super E5' };
 const REGION_KEY = 'tankplaner-ampel-region';
+const STANDORT = 'standort'; // gespeichert wird nur diese Wahl, nie der Standort oder die gefundene Region
+let gezeigt = 'ruhr'; // zuletzt geladene Region
 const euro = (n, d = 3) => n.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
 const timeFmt = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit' });
 const hourFmt = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' });
@@ -29,27 +34,59 @@ function init() {
     const fuel = JSON.parse(localStorage.getItem('tankplaner-settings') || '{}').fuel;
     if (fuel && FUEL_NAMES[fuel]) fuelSel.value = fuel;
   } catch { /* egal */ }
+  regionSel.replaceChildren(new Option('📍 Aktueller Standort', STANDORT), ...TEILE.map((teil) => {
+    const group = document.createElement('optgroup');
+    group.label = teil;
+    group.append(...REGIONS.filter((r) => r.teil === teil)
+      .sort((a, b) => a.name.localeCompare(b.name, 'de')).map((r) => new Option(r.name, r.id)));
+    return group;
+  }));
   regionSel.addEventListener('change', () => {
-    localStorage.setItem(REGION_KEY, regionSel.value);
-    load();
+    if (regionSel.value === STANDORT) { loadStandort(); return; }
+    saveRegion(regionSel.value);
+    load(regionSel.value);
   });
-  fuelSel.addEventListener('change', () => load());
+  fuelSel.addEventListener('change', () => load(gezeigt, { standort: regionSel.value === STANDORT }));
 
   // Gewählte Region bleibt gespeichert (nur auf dem Gerät). Ohne Wahl: Ruhrgebiet.
   const saved = localStorage.getItem(REGION_KEY);
-  load({ region: saved || 'ruhr' });
+  if (saved === STANDORT) loadStandort();
+  else load(regionById(saved)?.id || 'ruhr');
 }
 
-async function load(where = { region: regionSel.value }) {
+function saveRegion(value) {
+  try { localStorage.setItem(REGION_KEY, value); } catch { /* privater Modus */ }
+}
+
+// Standort einmal abfragen und auf dem Gerät die nächste Region suchen. An den Server geht nur die Region.
+async function loadStandort() {
   const run = ++loading;
+  regionSel.value = STANDORT;
   card.setAttribute('aria-busy', 'true');
-  const q = new URLSearchParams({ ...where, fuel: fuelSel.value });
+  $('#ampel-text').textContent = 'Bestimme deinen Standort …';
+  try {
+    const { coords } = await holeStandort();
+    if (run !== loading) return;
+    saveRegion(STANDORT);
+    await load(nearestRegion(coords.latitude, coords.longitude).id, { standort: true });
+  } catch (err) {
+    if (run !== loading) return;
+    await load(gezeigt, { hinweis: standortFehlerText(err) });
+  }
+}
+
+async function load(region, { standort = false, hinweis = '' } = {}) {
+  const run = ++loading;
+  gezeigt = region;
+  regionSel.value = standort ? STANDORT : region;
+  card.setAttribute('aria-busy', 'true');
+  const q = new URLSearchParams({ region, fuel: fuelSel.value });
   try {
     const res = await fetch(`/api/ampel?${q}`);
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Preisverlauf nicht verfügbar.');
     if (run !== loading) return;
-    render(body);
+    render(body, hinweis);
   } catch (err) {
     if (run !== loading) return;
     card.dataset.level = '';
@@ -60,18 +97,14 @@ async function load(where = { region: regionSel.value }) {
   }
 }
 
-function render({ region, regions, fuel, series, verdict: v, collecting }) {
-  if (regionSel.options.length !== regions.length) {
-    regionSel.replaceChildren(...regions.map((r) => new Option(r.name, r.id)));
-  }
-  regionSel.value = region.id;
+function render({ region, fuel, series, verdict: v, collecting }, hinweis) {
   fuelSel.value = fuel;
   card.dataset.level = v.level;
   $('#ampel-fuel-name').textContent = `${FUEL_NAMES[fuel]} · ${region.name}`;
   $('#ampel-title').textContent = v.title;
   $('#ampel-text').textContent = v.text;
 
-  const notes = [];
+  const notes = hinweis ? [hinweis] : [];
   if (v.current) notes.push(`Mittlerer Preis in der Region: ${euro(v.current.price)} € (Stand ${hourFmt.format(v.current.t)} Uhr)`);
   if (v.week) {
     const t = Math.round(v.week.trend * 100);
@@ -82,7 +115,7 @@ function render({ region, regions, fuel, series, verdict: v, collecting }) {
       ? 'Der Verlauf wird noch gesammelt. Bis dahin gilt der typische Tagesverlauf: morgens teuer, abends zwischen 19 und 22 Uhr am günstigsten.'
       : 'Noch keine eigenen Messungen. Die Ansage folgt dem typischen Tagesverlauf: morgens teuer, abends zwischen 19 und 22 Uhr am günstigsten.');
   }
-  $('#ampel-note').textContent = notes.join('. ') + (notes.length ? '.' : '');
+  $('#ampel-note').textContent = notes.map((n) => `${n.replace(/\.$/, '')}.`).join(' ');
   drawChart(series, v);
 }
 

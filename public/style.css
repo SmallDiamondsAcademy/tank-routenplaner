@@ -492,6 +492,7 @@ main.legal > .card:first-child { position: relative; margin-top: -2.6rem; box-sh
 .ampel-table th, .ampel-table td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid var(--line); }
 #ampel-note:empty { display: none; }
 .ampel-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .8rem; }
+@media (max-width: 480px) { .ampel-controls { grid-template-columns: 1fr; } }
 
 /* ---------- Live-Fahrt ---------- */
 .live-start h2 { margin-bottom: .4rem; }
