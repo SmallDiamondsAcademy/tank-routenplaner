@@ -72,6 +72,8 @@ Einrichtung (einmalig):
 3. Fertig. Die VAPID-Schlüssel erzeugt die App beim ersten Aufruf selbst und legt sie im KV ab. Wer eigene möchte, setzt `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (und optional `VAPID_SUBJECT`) als Secrets.
 4. Läuft die App nicht unter `tank-routenplaner.pages.dev`, in GitHub unter Settings → Secrets and variables → Actions → Variables `APP_URL` setzen.
 
+**Zuverlässiger Zeitplan:** GitHub lässt geplante Läufe oft stundenlang aus. Deshalb gibt es im Ordner `zeitplan/` einen kleinen Cloudflare-Worker, der alle 15 Minuten Preis-Ampel und (6 bis 22 Uhr) Preis-Alarm anstößt. Einmalig einrichten: Cloudflare-Dashboard → **Workers & Pages → Create → Workers → Import a repository** → `tank-routenplaner` wählen, Name `goldroute-zeitplan`, Root directory `zeitplan`, Deploy command `npx wrangler deploy`. Die GitHub-Workflows laufen als Reserve weiter.
+
 Hinweis: GitHub pausiert zeitgesteuerte Workflows, wenn das Repository 60 Tage keine Commits hatte. Dann unter Actions → „Preis-Alarm prüfen“ wieder aktivieren.
 
 ### Lokal testen
