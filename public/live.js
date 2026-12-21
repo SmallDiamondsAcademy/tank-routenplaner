@@ -13,7 +13,8 @@ import {
   detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation, freeLiters, stationsAhead, topUpOffer, TOPUP_MIN_L,
 } from './getankt.js';
 import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
-import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel } from './live-hof.js';
+import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
+import { regionStart, regionUpdate, regionEnde } from './live-region.js';
 import {
   tileOf, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
 } from './tempo-core.js';
@@ -207,6 +208,7 @@ async function start(simulate, restore = null, hofVorab = null) {
     : 'Live-Fahrt läuft. Lass die App offen, dann bleibt der Bildschirm an und der Alarm kommt.', restore ? 'ok' : 'info', 6000);
   setupMap();
   hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp, stopId: s.hofStop?.id });
+  regionStart();
   if (hofVorab) banner(`🧺 Los geht's zu ${hofVorab.name}, danach weiter zum Ziel.`, 'ok', 6000);
   await keepAwake();
   if (restore && s) {
@@ -316,6 +318,7 @@ function stop() {
   $('#live-stau').hidden = true;
   $('#live-tempo').hidden = true;
   hofEnde();
+  regionEnde();
   s = null;
   $('#live').hidden = true;
   document.body.classList.remove('live-on');
@@ -451,6 +454,7 @@ function update(point) {
   checkRange();
   checkHofStop(point);
   if (onRoute && !s.arrived) hofUpdate(s.progressKm);
+  if (!s.arrived) regionUpdate(point, hofListe());
   if (!s.arrived && s.progressKm >= s.track.totalKm - 0.3) {
     s.arrived = true;
     banner('Ziel erreicht. Gute Ankunft!', 'ok', 0);
