@@ -6,7 +6,6 @@ import { setTrip, setupLive } from './live.js';
 import { attachLocation } from './standort.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
-import { showEinkaufRoute, refreshEinkaufRoute } from './einkauf-route.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -54,11 +53,6 @@ $('#locate').addEventListener('click', useMyLocation);
 form.elements.start.addEventListener('input', () => { lastStart = null; });
 $('#share-btn').addEventListener('click', shareTrip);
 $('#share-copy').addEventListener('click', copyTripLink);
-$('#laden-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const ort = e.target.elements.ort.value.trim();
-  if (ort) searchLaeden(ort);
-});
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
@@ -111,9 +105,7 @@ form.addEventListener('submit', async (e) => {
       },
     });
     // Erst der Hinweis auf den Grenzort, dann (falls die Route durch NL führt) der beste Einkaufsort an der Strecke.
-    renderEinkaufTeaser(start, end).catch(() => {}).then(() => showEinkaufRoute({
-      route, prices, consumption: auto.consumption, guenstiger: einkaufData?.guenstiger, getMap: () => map,
-    }));
+    renderEinkaufTeaser(start, end).catch(() => {});
     setStatus('');
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
@@ -445,8 +437,6 @@ function renderEinkauf() {
         <span><strong>${esc(i.was)}</strong></span></label>` : `<strong>${esc(i.was)}</strong>`}
       <div class="meta">${esc(i.hinweis)}${i.beispiel ? `<br>Beispiel: ${esc(i.beispiel)}` : ''}</div>
     </li>`;
-  const ketten = d.ketten.map((k) => `<li><strong>${esc(k.name)}</strong>
-      <span class="${k.abweichung < 0 ? 'good' : 'meta'}">${k.abweichung === 0 ? '±0 %' : `${k.abweichung > 0 ? '+' : ''}${k.abweichung} %`}</span></li>`).join('');
   $('#einkauf').innerHTML = `
     <h2>Was lohnt sich in den Niederlanden?</h2>
     <p class="meta">Hake an, was du mitnehmen willst. Die Liste bleibt auf diesem Gerät gespeichert.</p>
@@ -454,9 +444,6 @@ function renderEinkauf() {
     <ul class="tips">${d.guenstiger.map((i) => item(i, true)).join('')}</ul>
     <h3 class="bad">Lieber in Deutschland kaufen</h3>
     <ul class="tips">${d.teurer.map((i) => item(i, false)).join('')}</ul>
-    <h3>Günstigste Supermärkte</h3>
-    <ul class="ketten">${ketten}</ul>
-    <p class="meta">Preisniveau gegenüber dem NL-Durchschnitt, ohne Angebote (Consumentenbond, Mai 2026).</p>
     <h3>Gut zu wissen</h3>
     <ul class="tips plain">${d.tipps.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     <p class="meta">Stand ${esc(d.stand)}. Durchschnittswerte, einzelne Angebote können abweichen. Quellen:
@@ -466,10 +453,7 @@ function renderEinkauf() {
       const l = loadList();
       if (cb.checked) l.add(cb.dataset.id); else l.delete(cb.dataset.id);
       saveList(l);
-      refreshEinkaufRoute();
     }));
-  const ortInput = $('#laden-form').elements.ort;
-  if (d.grenzort && !ortInput.value) ortInput.value = d.grenzort.name;
 }
 
 async function renderEinkaufTeaser(start, end) {
@@ -480,65 +464,18 @@ async function renderEinkaufTeaser(start, end) {
   const liste = loadList();
   const top = d.guenstiger.slice(0, 3).map((i) => esc(i.was)).join(', ');
   if (nlPlace) {
-    $('#laden-form').elements.ort.value = nlPlace.label;
     el.innerHTML = `<strong>🛒 Einkaufen in ${esc(nlPlace.label)}</strong><br>
       Günstiger als in Deutschland: ${top} und mehr.
       ${liste.size ? `Auf deiner Liste: ${liste.size} Sachen.` : ''}
-      <div class="actions"><button type="button" class="primary compact" data-go-einkauf="laden">Günstige Läden am Ziel zeigen</button></div>`;
-    el.dataset.coord = JSON.stringify(nlPlace.coord);
+      <div class="actions"><button type="button" class="primary compact" data-go-einkauf="tipps">Einkaufstipps ansehen</button></div>`;
   } else if (d.grenzort) {
     el.innerHTML = `<strong>🛒 Einkaufen in den Niederlanden</strong><br>
       Nächster Einkaufsort hinter der Grenze: <strong>${esc(d.grenzort.name)}</strong>, etwa ${d.grenzort.km} km Luftlinie von deinem Start.
       Günstiger als in Deutschland: ${top} und mehr.
       <div class="actions"><button type="button" class="ghost compact" data-go-einkauf="tipps">Einkaufstipps ansehen</button></div>`;
-    delete el.dataset.coord;
   }
   el.hidden = false;
-  el.querySelector('[data-go-einkauf]')?.addEventListener('click', (e) => {
-    showTab('einkauf');
-    if (e.target.dataset.goEinkauf === 'laden' && el.dataset.coord) {
-      showLaeden(JSON.parse(el.dataset.coord), nlPlace.label);
-    }
-  });
-}
-
-async function searchLaeden(ort) {
-  const st = $('#laden-status');
-  st.textContent = 'Suche Ort …';
-  try {
-    const place = await findPlace(ort);
-    if (place.country && place.country !== 'NL') {
-      st.textContent = `${place.label} liegt nicht in den Niederlanden. Versuch es z. B. mit Venlo oder Enschede.`;
-      $('#laeden').innerHTML = '';
-      return;
-    }
-    await showLaeden(place.coord, place.label);
-  } catch (err) {
-    st.textContent = err.message;
-  }
-}
-
-async function showLaeden([lon, lat], label) {
-  const st = $('#laden-status');
-  st.textContent = `Suche Supermärkte bei ${label} …`;
-  $('#laeden').innerHTML = '';
-  try {
-    const res = await fetch(`/api/laeden?lat=${lat}&lon=${lon}`);
-    const body = await res.json();
-    if (!res.ok) throw new Error(body.error || 'Ladensuche fehlgeschlagen');
-    if (!body.laeden.length) { st.textContent = `Keine Supermärkte im Umkreis von 5 km um ${label} gefunden.`; return; }
-    st.textContent = `Günstige Ketten zuerst, dann nach Entfernung. Umkreis 5 km um ${label}.`;
-    $('#laeden').innerHTML = body.laeden.map((l) => `<li>
-        <div><strong>${esc(l.name)}</strong>
-          ${l.preisniveau != null && l.preisniveau < 0 ? `<span class="badge good">${l.preisniveau} %</span>` : ''}
-          ${l.art !== 'Supermarkt' ? `<span class="badge">${esc(l.art)}</span>` : ''}</div>
-        <div class="meta">${l.adresse ? `${esc(l.adresse)} · ` : ''}${l.entfernungKm.toLocaleString('de-DE')} km
-          ${l.oeffnungszeiten ? `<br>Geöffnet: ${esc(l.oeffnungszeiten)}` : ''}</div>
-        <a class="nav" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Navigation</a>
-      </li>`).join('');
-  } catch (err) {
-    st.textContent = err.message;
-  }
+  el.querySelector('[data-go-einkauf]')?.addEventListener('click', () => showTab('einkauf'));
 }
 
 function loadList() {
