@@ -1,7 +1,8 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { summarize, addSample, dueRegions, verdict, hourProfile, nearestRegion, REGIONS, KEEP_MS } from '../lib/ampel.js';
-import { collect } from '../lib/ampel-store.js';
+import { TEILE } from '../public/ampel-regionen.js';
+import { collect, freshSeries, MAX_REGIONS_PER_RUN } from '../lib/ampel-store.js';
 import { onRequestGet as ampelGet } from '../functions/api/ampel/index.js';
 import { clearMemoryCache } from '../lib/cache.js';
 
@@ -51,13 +52,14 @@ test('dueRegions: älteste zuerst, frisch gemessene nicht', () => {
   const now = 100 * H;
   const data = Object.fromEntries(REGIONS.map((r, i) => [r.id, [{ t: now - (i + 1) * 10 * 60e3 }]]));
   const due = dueRegions(data, now, 2);
-  assert.deepEqual(due, [REGIONS[7].id, REGIONS[6].id]);
-  assert.equal(dueRegions(data, now, 10).length, 4, 'nur Regionen mit Messung älter als 50 Minuten');
+  assert.deepEqual(due, [REGIONS.at(-1).id, REGIONS.at(-2).id]);
+  assert.equal(dueRegions(data, now, 100).length, REGIONS.length - 4, 'nur Regionen mit Messung älter als 50 Minuten');
 });
 
 test('nearestRegion: Venlo-Strecke ab Bochum → Ruhrgebiet', () => {
   assert.equal(nearestRegion(51.48, 7.22).id, 'ruhr');
   assert.equal(nearestRegion(48.2, 11.6).id, 'muenchen');
+  assert.equal(nearestRegion(51.96, 7.63).id, 'muensterland');
 });
 
 test('hourProfile erkennt den eigenen Tagesverlauf', () => {
@@ -101,7 +103,7 @@ test('verdict ohne Messungen: Faustregel', () => {
   assert.equal(v2.level, 'gruen');
 });
 
-test('collect: misst höchstens 2 Regionen pro Lauf und bremst zu schnelle Läufe', async () => {
+test('collect: misst höchstens MAX_REGIONS_PER_RUN Regionen pro Lauf und bremst zu schnelle Läufe', async () => {
   const calls = [];
   globalThis.fetch = async (url) => {
     const u = new URL(url);
@@ -116,12 +118,12 @@ test('collect: misst höchstens 2 Regionen pro Lauf und bremst zu schnelle Läuf
   const ALARME = new FakeKV();
   const env = { ALARME, TANKERKOENIG_API_KEY: 'k' };
   const r1 = await collect(env, 1e12);
-  assert.equal(r1.measured.length, 2);
+  assert.equal(r1.measured.length, MAX_REGIONS_PER_RUN);
   assert.deepEqual((await collect(env, 1e12 + 60e3)).skipped, true);
   const r3 = await collect(env, 1e12 + 6 * 60e3);
-  assert.equal(r3.measured.length, 2);
+  assert.equal(r3.measured.length, MAX_REGIONS_PER_RUN);
   assert.notDeepEqual(r3.measured, r1.measured);
-  assert.equal(calls.length, 4);
+  assert.equal(calls.length, 2 * MAX_REGIONS_PER_RUN);
   const data = JSON.parse(ALARME.m.get('ampel:v1'));
   assert.deepEqual(data[r1.measured[0]][0].diesel, [1.65, 1.6]);
 });
@@ -146,4 +148,27 @@ test('GET /api/ampel liefert Verlauf und Ansage; ohne KV nur die Faustregel', as
   assert.equal(body2.series.length, 0);
   assert.equal(body2.verdict.profileSource, 'faustregel');
   assert.equal((await ampelGet({ request: new Request('https://x/api/ampel?fuel=lpg'), env: {} })).status, 400);
+});
+
+test('Messregionen: eindeutig, in Deutschland, mit Gruppe', () => {
+  assert.equal(new Set(REGIONS.map((r) => r.id)).size, REGIONS.length);
+  for (const r of REGIONS) {
+    assert.ok(TEILE.includes(r.teil), r.id);
+    assert.ok(r.lat > 47 && r.lat < 55.5 && r.lng > 5.5 && r.lng < 15.5, r.id);
+    assert.equal(nearestRegion(r.lat, r.lng).id, r.id);
+  }
+});
+
+test('freshSeries: misst die angezeigte Region nach, aber höchstens einmal pro Stunde', async () => {
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return Response.json({ ok: true, stations: [1.7, 1.6, 1.65].map((diesel) => ({ isOpen: true, diesel })) }); };
+  const ALARME = new FakeKV();
+  await ALARME.put('ampel:v1', JSON.stringify({ ruhr: [{ t: 1e12 - H, diesel: [1.8, 1.7] }] }));
+  const env = { ALARME, TANKERKOENIG_API_KEY: 'k' };
+  assert.deepEqual((await freshSeries(env, 'muensterland', 1e12)).at(-1).diesel, [1.65, 1.6]);
+  await freshSeries(env, 'muensterland', 1e12 + 10 * 60e3);
+  assert.equal(calls, 1);
+  assert.equal(JSON.parse(ALARME.m.get('ampel:v1')).ruhr.length, 1, 'andere Regionen bleiben erhalten');
+  globalThis.fetch = async () => { throw new Error('weg'); };
+  assert.equal((await freshSeries(env, 'ruhr', 1e12)).length, 1, 'bei Ausfall die alten Werte');
 });

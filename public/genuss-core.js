@@ -202,8 +202,9 @@ export function planeGenussroute({ start, hoefe, ziele, wann = 'heute', dauer = 
 // Regionale Spezialitäten rund um den Startort (siehe regionen.js): passt zum Einkauf beim Hof.
 export function regionenBei(start, km, { now = new Date(), regionen = REGIONEN } = {}) {
   return regionen
-    .filter((r) => luftKm(start, [r.lng, r.lat]) <= r.km + km)
-    .map((r) => ({ region: r, dinge: jetztDort(r, now) }))
+    .map((r) => ({ region: r, dinge: jetztDort(r, now), abstand: luftKm(start, [r.lng, r.lat]) - r.km }))
+    .filter((x) => x.abstand <= km)
+    .sort((a, b) => a.abstand - b.abstand)
     .filter((x) => x.dinge.length)
     .slice(0, 3);
 }

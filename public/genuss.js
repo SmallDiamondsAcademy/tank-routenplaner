@@ -5,7 +5,7 @@
 import { ARTEN, DAUER, planeGenussroute, regionenBei } from './genuss-core.js';
 import { fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile } from './hof-core.js';
 import { hoefeMitFesten, festZeile } from './hof-feste.js';
-import { REGIONEN } from './regionen.js';
+import { REGIONEN, TEILE } from './regionen.js';
 import { specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { loadAuto } from './auto.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
@@ -20,6 +20,7 @@ const kmText = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 1 });
 const WOCHENTAG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 const WANN = { heute: 'Heute', samstag: 'Samstag', sonntag: 'Sonntag' };
 
+const STANDORT = 'standort'; // Auswahl „Aktueller Standort“ in der Gegend-Liste, wird nicht gespeichert
 let gpsStart = null; // { label, coord } aus „Mein Standort“
 let ergebnis = null; // { start, tage: [{ ...plan, route }] }
 let karten = [];
@@ -38,7 +39,7 @@ export function setupGenuss() {
       <div class="row genuss-start-knoepfe">
         <button type="button" class="ghost compact" data-genuss-gps>📍 Mein Standort</button>
         <label class="genuss-region">oder eine Gegend entdecken
-          <select name="region"><option value="">wählen …</option>${REGIONEN.map((r) => `<option value="${esc(r.id)}" ${saved.region === r.id ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select>
+          <select name="region"><option value="">wählen …</option><option value="${STANDORT}">📍 Aktueller Standort</option>${gegendenHtml(saved.region)}</select>
         </label>
       </div>
       <fieldset class="genuss-wahl"><legend>Wie lange?</legend>
@@ -60,8 +61,12 @@ export function setupGenuss() {
   const dauerWechsel = () => { wannBox.hidden = form.elements.dauer.value === 'wochenende'; };
   form.addEventListener('change', (e) => { if (e.target.name === 'dauer') dauerWechsel(); });
   dauerWechsel();
-  form.elements.start.addEventListener('input', () => { gpsStart = null; if (form.elements.start.value) form.elements.region.value = ''; });
-  form.elements.region.addEventListener('change', () => { if (form.elements.region.value) { form.elements.start.value = ''; gpsStart = null; } });
+  form.elements.start.addEventListener('input', () => { gpsStart = null; if (form.elements.start.value || form.elements.region.value === STANDORT) form.elements.region.value = ''; });
+  form.elements.region.addEventListener('change', () => {
+    if (form.elements.region.value === STANDORT) { useGps(form); return; }
+    if (!form.elements.region.value && gpsStart) { form.elements.start.value = ''; gpsStart = null; }
+    if (form.elements.region.value) { form.elements.start.value = ''; gpsStart = null; status(''); }
+  });
   el.querySelector('[data-genuss-gps]').addEventListener('click', () => useGps(form));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -70,22 +75,40 @@ export function setupGenuss() {
   el.querySelector('#genuss-result').addEventListener('click', onResultClick);
 }
 
+function gegendenHtml(gewaehlt) {
+  return TEILE.map((teil) => `<optgroup label="${esc(teil)}">${REGIONEN.filter((r) => r.teil === teil)
+    .sort((a, b) => a.name.localeCompare(b.name, 'de'))
+    .map((r) => `<option value="${esc(r.id)}" ${gewaehlt === r.id ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`).join('');
+}
+
 function useGps(form) {
-  if (!navigator.geolocation) return status('Dein Gerät gibt keinen Standort heraus.', true);
+  const f = form.elements;
+  if (!navigator.geolocation) {
+    f.region.value = '';
+    return status('Dein Gerät gibt keinen Standort heraus.', true);
+  }
+  gpsStart = null;
+  f.start.value = '';
+  f.region.value = STANDORT;
   status('Bestimme deinen Standort …');
   holeStandort().then(
     (pos) => {
+      if (f.region.value !== STANDORT) return; // inzwischen etwas anderes gewählt
       gpsStart = { label: 'Mein Standort', coord: [pos.coords.longitude, pos.coords.latitude] };
-      form.elements.start.value = 'Mein Standort';
-      form.elements.region.value = '';
+      f.start.value = 'Mein Standort';
       status('');
     },
-    (err) => status(standortFehlerText(err), true),
+    (err) => {
+      if (f.region.value !== STANDORT) return;
+      f.region.value = '';
+      status(standortFehlerText(err), true);
+    },
   );
 }
 
 async function startOrt(form) {
   if (gpsStart) return gpsStart;
+  if (form.elements.region.value === STANDORT) throw new Error('Dein Standort wird noch bestimmt. Tippe gleich noch einmal auf „Genussroute planen“.');
   const region = REGIONEN.find((r) => r.id === form.elements.region.value);
   if (region) return { label: region.name, coord: [region.lng, region.lat], region: true };
   const text = form.elements.start.value.trim();
@@ -101,7 +124,7 @@ async function plan(form) {
   const dauer = f.dauer.value || 'tag';
   const wann = f.wann.value || 'samstag';
   const interessen = new Set([...form.querySelectorAll('input[name="interesse"]:checked')].map((c) => c.value));
-  saveSaved({ start: gpsStart ? '' : f.start.value.trim(), region: f.region.value, dauer, wann, interessen: [...interessen] });
+  saveSaved({ start: gpsStart ? '' : f.start.value.trim(), region: f.region.value === STANDORT ? '' : f.region.value, dauer, wann, interessen: [...interessen] });
   const button = form.querySelector('button[type=submit]');
   button.disabled = true;
   out.hidden = true;
