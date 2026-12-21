@@ -1,4 +1,5 @@
 import { test, afterEach } from 'node:test';
+import { OVERPASS_SERVER, overpass } from '../lib/overpass.js';
 import assert from 'node:assert/strict';
 import { produkteAus } from '../public/hof-produkte.js';
 import { routePoints, overpassQuery, parseHoflaeden, MAX_POINTS } from '../lib/hoflaeden.js';
@@ -75,7 +76,7 @@ test('offenJetzt und oeffnungDeutsch', () => {
 test('/api/hoflaeden fragt Overpass einmal und nutzt danach den Zwischenspeicher', async () => {
   let calls = 0;
   globalThis.fetch = async (url, init) => {
-    assert.equal(new URL(url).hostname, 'overpass-api.de');
+    assert.equal(url, OVERPASS_SERVER[0]);
     assert.match(init.body.toString(), /shop/);
     calls++;
     return Response.json({ elements: [{ type: 'node', id: 9, lat: 51.5, lon: 7.05, tags: { shop: 'farm', name: 'Hof X', produce: 'honey', fixme: 'x' } }] });
@@ -138,4 +139,21 @@ test('/api/hof-umkreis liefert Höfe, Discounter und Spritpreis', async () => {
   assert.deepEqual(body.hoflaeden.map((x) => x.art), ['hofladen', 'discounter']);
   assert.equal(body.sprit.fuel, 'diesel');
   assert.ok(body.sprit.price > 1);
+});
+
+test('overpass: weicht bei Sperre, Überlast und Zeitüberschreitung auf den nächsten Server aus', async () => {
+  const gefragt = [];
+  const fetchImpl = async (url, init) => {
+    gefragt.push(new URL(url).hostname);
+    assert.match(init.headers['user-agent'], /tank-routenplaner/);
+    if (gefragt.length === 1) return new Response('blocked', { status: 406 });
+    if (gefragt.length === 2) return Response.json({ elements: [], remark: 'runtime error: Query timed out' });
+    return Response.json({ elements: [{ type: 'node', id: 1 }] });
+  };
+  const els = await overpass('[out:json];node(1);out;', { fetchImpl });
+  assert.equal(els.length, 1);
+  assert.deepEqual(gefragt, OVERPASS_SERVER.map((u) => new URL(u).hostname));
+  const netzfehler = async () => { throw new TypeError('fetch failed'); };
+  await assert.rejects(overpass('x', { fetchImpl: netzfehler }), /fetch failed/);
+  await assert.rejects(overpass('x', { fetchImpl: async () => new Response('', { status: 429 }) }), /nicht erreichbar.*429/);
 });
