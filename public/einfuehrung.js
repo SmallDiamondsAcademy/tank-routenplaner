@@ -306,7 +306,12 @@ function init() {
   let suche = location.search;
   try { suche = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href).search || suche; } catch { /* alter Browser */ }
   // Erst nach der Datenschutz-Bestätigung, damit nicht zwei Fenster übereinander liegen.
-  if (sollAutomatischZeigen(gespeichert, suche)) datenschutzBereit().then(() => setTimeout(() => oeffnen(0), 450));
+  // Nach dem Willkommen nachsehen, ob es die Einführung schon ersetzt hat (es setzt den Schlüssel).
+  if (sollAutomatischZeigen(gespeichert, suche)) datenschutzBereit().then(() => {
+    let jetzt = gespeichert;
+    try { jetzt = localStorage.getItem(SPEICHER_KEY); } catch { /* privater Modus */ }
+    if (sollAutomatischZeigen(jetzt, suche)) setTimeout(() => oeffnen(0), 450);
+  });
 
   window.tankplanerEinfuehrung = { oeffnen, schliessen };
 }
