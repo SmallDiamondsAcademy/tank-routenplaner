@@ -538,6 +538,7 @@ function showTab(name) {
   history.replaceState(null, '', name === 'route' ? location.pathname : `#${name}`);
   if (name === 'route' && map) setTimeout(() => map.invalidateSize(), 0);
   window.scrollTo({ top: 0 });
+  document.body.scrollTo({ top: 0 }); // am Handy scrollt der body
 }
 
 function setupInstall() {
