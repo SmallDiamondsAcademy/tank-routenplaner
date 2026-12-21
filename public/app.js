@@ -1,3 +1,5 @@
+import { buildShareUrl, parseShareParams, shareText } from './share.js';
+
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
 const statusEl = $('#status');
@@ -19,6 +21,8 @@ let map;
 let layer;
 let einkaufData;
 let lastStart;
+let lastTrip;
+let fromSharedLink = false;
 
 restoreSettings();
 updateSettingsSummary();
@@ -31,6 +35,9 @@ $('#swap').addEventListener('click', () => {
   [start.value, end.value] = [end.value, start.value];
 });
 $('#locate').addEventListener('click', useMyLocation);
+form.elements.start.addEventListener('input', () => { lastStart = null; });
+$('#share-btn').addEventListener('click', shareTrip);
+$('#share-copy').addEventListener('click', copyTripLink);
 $('#laden-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const ort = e.target.elements.ort.value.trim();
@@ -43,7 +50,9 @@ if ('serviceWorker' in navigator) {
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
-  saveSettings(data);
+  // Eine geteilte Fahrt soll die eigenen Fahrzeug-Einstellungen nicht überschreiben.
+  if (!fromSharedLink) saveSettings(data);
+  fromSharedLink = false;
   const button = form.querySelector('button[type=submit]');
   button.disabled = true;
   try {
@@ -67,6 +76,9 @@ form.addEventListener('submit', async (e) => {
     });
 
     render({ start, end, route, prices, fuel: data.fuel });
+    lastTrip = { start, end, route, prices, fuel: data.fuel, rangeKm: data.rangeKm };
+    renderShare();
+    $('#shared-hint').hidden = true;
     renderEinkaufTeaser(start, end);
     setStatus('');
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -76,6 +88,9 @@ form.addEventListener('submit', async (e) => {
     button.disabled = false;
   }
 });
+
+// Erst jetzt, da der Absende-Handler hängt, eine geteilte Fahrt aus dem Link öffnen.
+openSharedTrip();
 
 async function findPlace(text) {
   const res = await fetch(`/api/geocode?q=${encodeURIComponent(text)}`);
@@ -286,6 +301,89 @@ function renderMap(route, stations) {
   map.fitBounds(layer.getBounds(), { padding: [20, 20] });
 }
 
+// ---------- Fahrt teilen ----------
+
+function renderShare() {
+  const el = $('#share');
+  const gps = Boolean(lastTrip?.start.fromGps);
+  $('#share-gps').hidden = !gps;
+  $('#share-gps-check').checked = false;
+  $('#share-gps-label').textContent = gps ? lastTrip.start.label : '';
+  $('#share-status').textContent = '';
+  el.hidden = !lastTrip;
+}
+
+function tripShareData() {
+  const t = lastTrip;
+  // Startort aus dem GPS-Standort nur mit ausdrücklicher Zustimmung mitschicken.
+  const withStart = !t.start.fromGps || $('#share-gps-check').checked;
+  const url = buildShareUrl(location.origin, {
+    start: withStart ? t.start.label : '',
+    end: t.end.label,
+    rangeKm: t.rangeKm,
+    fuel: t.fuel,
+  });
+  const text = shareText({
+    startLabel: withStart ? t.start.label : '',
+    endLabel: t.end.label,
+    distanceKm: t.route.distanceKm,
+    fuelName: FUEL_NAMES[t.fuel],
+    prices: t.prices,
+  });
+  return { url, text };
+}
+
+async function shareTrip() {
+  if (!lastTrip) return;
+  const { url, text } = tripShareData();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Meine Fahrt im Tankplaner', text, url });
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+    }
+  }
+  // Ohne Teilen-Menü (meist am Computer): WhatsApp im neuen Fenster öffnen.
+  window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, '_blank', 'noopener');
+}
+
+async function copyTripLink() {
+  if (!lastTrip) return;
+  const { url, text } = tripShareData();
+  const st = $('#share-status');
+  try {
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    st.textContent = 'Kopiert. Jetzt einfach in WhatsApp oder eine Mail einfügen.';
+  } catch {
+    st.textContent = url;
+  }
+}
+
+function openSharedTrip() {
+  const trip = parseShareParams(location.search);
+  if (!trip) return;
+  const { start, end, rangeKm, fuel } = form.elements;
+  start.value = trip.start;
+  end.value = trip.end;
+  rangeKm.value = trip.rangeKm ?? '';
+  if (trip.fuel) fuel.value = trip.fuel;
+  updateSettingsSummary();
+  const hint = $('#shared-hint');
+  hint.textContent = trip.start
+    ? 'Dir wurde eine Fahrt geschickt. Die Preise werden gerade frisch berechnet.'
+    : 'Dir wurde ein Ziel geschickt. Trag deinen Start ein und tippe auf „Route planen“.';
+  hint.hidden = false;
+  // Adresse aufräumen, damit ein Neuladen nicht wieder die geteilte Fahrt lädt.
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (trip.start) {
+    fromSharedLink = true;
+    form.requestSubmit();
+  } else {
+    start.focus();
+  }
+}
+
 // ---------- Einkaufen in den Niederlanden ----------
 
 async function loadEinkauf(point) {
@@ -463,6 +561,7 @@ function useMyLocation() {
       if (!res.ok) throw new Error(body.error || 'Standortsuche fehlgeschlagen');
       const place = body.results[0] || { label: 'Mein Standort', country: '', coord: [lon, lat] };
       place.coord = [lon, lat];
+      place.fromGps = true;
       lastStart = place;
       form.elements.start.value = place.label;
       setStatus('');
