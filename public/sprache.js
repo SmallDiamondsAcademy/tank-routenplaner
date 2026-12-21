@@ -154,13 +154,14 @@ async function standortAlsStart(form) {
   if (!ok) throw new Error('Dein Standort kam nicht. Sag „Start Bochum“ oder tippe den Start ein.');
 }
 
-async function plane(form) {
+// `los`: nach der Suche gleich die Live-Fahrt starten (wie der Knopf „Losfahren“).
+async function plane(form, los = false) {
   const knopf = form.querySelector('button[type=submit]');
   if (!form.elements.start.value || !form.elements.end.value) return false;
   // Gleiche Route schon fertig? Dann nicht neu rechnen.
-  form.requestSubmit();
+  form.requestSubmit(form.querySelector(los ? '[data-losfahren]' : '.nur-planen'));
   await warte(300);
-  await bis(() => !knopf.disabled, 60000);
+  await bis(() => !knopf.disabled, 80000);
   return !$('#result').hidden && !$('#status').classList.contains('error');
 }
 
@@ -169,6 +170,7 @@ async function starteFahrt(form, probe = false) {
   if (karte.hidden) {
     if (!form.elements.end.value) throw new Error('Wohin soll es gehen? Sag z. B. „Route nach Venlo“.');
     if (!form.elements.start.value) await standortAlsStart(form);
+    if (!probe) { await plane(form, true); return; }
     if (!(await plane(form))) return;
     await bis(() => !karte.hidden, 3000);
   }
@@ -219,7 +221,7 @@ export async function fuehreAus(text) {
       if (b.ziel) { f.end.value = b.ziel; f.end.dispatchEvent(new Event('input', { bubbles: true })); }
       if (b.start) { f.start.value = b.start; f.start.dispatchEvent(new Event('input', { bubbles: true })); }
       if (b.startHier || (b.planen && !f.start.value)) await standortAlsStart(form);
-      if (b.planen) await plane(form);
+      if (b.planen) await plane(form, true);
       return;
     default:
   }

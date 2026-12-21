@@ -134,6 +134,23 @@ export function liveActive() {
   return Boolean(s);
 }
 
+// „Losfahren“ im Formular: Live-Fahrt direkt nach der Suche. Soll eingekauft werden, erst auf die Hofläden
+// warten (höchstens 15 s), damit sie als Zwischenstopps dabei sind.
+export async function losfahren(onWarten) {
+  if (einkaufAn() && loadList().size && !einkaufPlan() && !hoefeFehler()) {
+    onWarten?.();
+    await new Promise((fertig) => {
+      const ende = () => { clearTimeout(t); window.removeEventListener('tankplaner:hoflaeden', da); fertig(); };
+      const da = () => { if (einkaufPlan() || hoefeFehler()) ende(); };
+      const t = setTimeout(ende, 15000);
+      window.addEventListener('tankplaner:hoflaeden', da);
+    });
+  }
+  if (s) return;
+  einkaufVorbereiten();
+  await start(false);
+}
+
 export function setupLive() {
   const card = $('#live-start');
   if (!card) return;
@@ -1407,7 +1424,7 @@ function answerDetour(take) {
 // ---------- Alarm: Ton, Vibration, Ansage, Mitteilung ----------
 
 let audioCtx;
-function unlockAudio() {
+export function unlockAudio() {
   // iPhone: Ton und Ansage gehen nur, wenn sie einmal durch einen Fingertipp freigeschaltet wurden.
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();

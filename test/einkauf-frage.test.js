@@ -38,3 +38,9 @@ test('Formular fragt vor dem Absenden, und die App lädt das Modul auch offline'
   assert.ok(html.indexOf('id="einkauf-frage"') < html.indexOf('type="submit"'));
   assert.ok(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8').includes("'/einkauf-frage.js'"));
 });
+
+test('Formular: „Losfahren“ ist der Hauptknopf, „Nur planen“ der zweite', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const form = html.slice(html.indexOf('id="plan"'), html.indexOf('</form>', html.indexOf('id="plan"')));
+  assert.deepEqual([...form.matchAll(/type="submit" class="([^"]+)"( data-losfahren)?/g)].map((m) => [m[1], Boolean(m[2])]), [['primary', true], ['ghost nur-planen', false]]);
+});

@@ -5,7 +5,7 @@ import { setupEinkaufstour } from './einkaufstour.js';
 import { setupGenuss } from './genuss.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
-import { setTrip, setupLive, liveActive, resumeLive } from './live.js';
+import { setTrip, setupLive, liveActive, resumeLive, losfahren, unlockAudio } from './live.js';
 import { FORM_KEY, FORM_EVENT, formularGueltig } from './update-core.js';
 import { detectRefuel, buildEntry, addEntry, startReference } from './getankt.js';
 import { setupErsparnis } from './ersparnis.js';
@@ -109,8 +109,12 @@ form.addEventListener('submit', async (e) => {
   fromSharedLink = false;
   const rangeKm = data.rangeKm === '' ? null : Number(data.rangeKm);
   const fill = fillLiters(auto, rangeKm);
-  const button = form.querySelector('button[type=submit]');
-  button.disabled = true;
+  // „Losfahren“: nach der Suche startet die Live-Fahrt von selbst. Geteilte Fahrten und automatisches Neuplanen
+  // haben keinen Knopf (submitter) und planen nur. Ton muss schon beim Antippen freigeschaltet werden (iPhone).
+  const los = e.submitter?.hasAttribute('data-losfahren') ?? false;
+  if (los) unlockAudio();
+  const buttons = form.querySelectorAll('button[type=submit]');
+  buttons.forEach((b) => { b.disabled = true; });
   planning = true;
   // Getankt? (Restreichweite für dieselbe Fahrt deutlich erhöht.) Wird hier gemerkt und gleich ausgewertet.
   const refuel = refuelFromForm(true);
@@ -132,10 +136,14 @@ form.addEventListener('submit', async (e) => {
     wahl = { start, end, varianten, bewertet, index, avoid, tripKey, auto, fill, data, rangeKm, refuel };
     await planeRoute(index);
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (los) {
+      await losfahren(() => setStatus('Suche Hofläden für deinen Einkauf, dann geht es los …'));
+      setStatus('');
+    }
   } catch (err) {
     setStatus(err.message, true);
   } finally {
-    button.disabled = false;
+    buttons.forEach((b) => { b.disabled = false; });
     planning = false;
   }
 });
@@ -627,7 +635,7 @@ function openSharedTrip() {
   const hint = $('#shared-hint');
   hint.textContent = trip.start
     ? 'Dir wurde eine Fahrt geschickt. Die Preise werden gerade frisch berechnet.'
-    : 'Dir wurde ein Ziel geschickt. Trag deinen Start ein und tippe auf „Route planen“.';
+    : 'Dir wurde ein Ziel geschickt. Trag deinen Start ein und tippe auf „Losfahren“ oder „Nur planen und ansehen“.';
   hint.hidden = false;
   // Adresse aufräumen, damit ein Neuladen nicht wieder die geteilte Fahrt lädt.
   history.replaceState(null, '', location.pathname + location.hash);

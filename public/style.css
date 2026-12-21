@@ -1450,6 +1450,9 @@ main.anleitung .hint { margin-top: .75rem; }
 }
 .leaflet-popup-content h3, .leaflet-popup-content strong:first-child { padding-right: 1.4rem; }
 
+#plan { grid-template-columns: minmax(0, 1fr); }
+.nur-planen { min-height: 48px; }
+
 /* ---------- Frage „Unterwegs beim Hof einkaufen?“ im Formular und Ergebnis ---------- */
 .settings.einkauf-frage[open] { padding-bottom: .7rem; }
 .einkauf-frage summary span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
