@@ -291,9 +291,9 @@ function renderMap(route, stations) {
   if (layer) layer.remove();
   const latlngs = route.coords.map(([lon, lat]) => [lat, lon]);
   const casing = L.polyline(latlngs, { color: '#ffffff', weight: 9, opacity: 0.9 });
-  const line = L.polyline(latlngs, { color: '#0e9f6e', weight: 5 });
+  const line = L.polyline(latlngs, { color: '#1d5a49', weight: 5 });
   const ends = [latlngs[0], latlngs[latlngs.length - 1]].map((p, i) =>
-    L.circleMarker(p, { radius: 7, color: '#fff', weight: 3, fillColor: i ? '#f59e0b' : '#064e3b', fillOpacity: 1 }));
+    L.circleMarker(p, { radius: 7, color: '#fff', weight: 3, fillColor: i ? '#c9a45c' : '#112620', fillOpacity: 1 }));
   const cheapest = Math.min(...stations.filter((s) => s.reachable !== false).map((s) => s.price));
   const markers = stations.map((s) =>
     L.marker([s.lat, s.lng], {
