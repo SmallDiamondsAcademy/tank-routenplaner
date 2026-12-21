@@ -1100,3 +1100,32 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .hof-pop .ok { color: #1d5a49; }
 .hof-pop .zu { color: #b42318; }
 .hof-pop button { margin-top: .2rem; width: 100%; }
+
+/* ---------- Kreuz zum Löschen in Eingabefeldern ---------- */
+.eingabe { position: relative; display: block; }
+.eingabe input { padding-right: 3.2rem; }
+.eingabe input[type=number] { -moz-appearance: textfield; }
+.eingabe input[type=number]::-webkit-inner-spin-button, .eingabe input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.loeschen {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; min-height: 40px; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; background: transparent; color: var(--muted);
+}
+.loeschen:active:not(:disabled) { transform: translateY(-50%) scale(.9); }
+.loeschen[hidden] { display: none; }
+.loeschen svg { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 18%, transparent); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; box-sizing: content-box; }
+.loeschen:hover { color: var(--text); }
+
+/* ---------- Sprachbedienung ---------- */
+.sprache { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .7rem; }
+.sprache-knopf { display: inline-flex; align-items: center; gap: .55rem; min-height: 52px; font-size: 1rem; border-radius: 999px; padding: .6rem 1.3rem .6rem 1.05rem; }
+.sprache-knopf svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sprache-knopf.hoert { color: var(--on-gold, #1b1407); background: var(--gold, #e3c583); border-color: var(--gold, #e3c583); animation: sprache-puls 1.4s ease-in-out infinite; }
+@keyframes sprache-puls { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold, #e3c583) 55%, transparent); } 50% { box-shadow: 0 0 0 10px transparent; } }
+.sprache-hilfe { color: var(--muted); border-color: transparent; }
+.sprache-hinweis, .sprache-text, .sprache-beispiele { flex-basis: 100%; margin: 0; }
+.sprache-hinweis p { margin: 0 0 .7rem; }
+.sprache-text { font-size: .95rem; color: var(--text); }
+.sprache-text.error { color: var(--bad); }
+.sprache-beispiele { padding-left: 1.1rem; color: var(--muted); font-size: .92rem; display: grid; gap: .2rem; }
+@media (prefers-reduced-motion: reduce) { .sprache-knopf.hoert { animation: none; } }

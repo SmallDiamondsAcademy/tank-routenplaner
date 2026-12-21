@@ -1,0 +1,147 @@
+// Sprachbefehle verstehen: aus erkanntem Text („Von Bochum nach Venlo“) wird ein Befehl.
+// Reine Logik ohne Browser, damit sie sich testen lässt. Bedienung in sprache.js.
+
+const ZAHLWOERTER = {
+  zehn: 10, zwanzig: 20, dreißig: 30, dreissig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70,
+  achtzig: 80, neunzig: 90, hundert: 100, einhundert: 100, zweihundert: 200, dreihundert: 300,
+  vierhundert: 400, fünfhundert: 500, sechshundert: 600, siebenhundert: 700, achthundert: 800,
+};
+
+const FELDER = { start: 'start', startort: 'start', ziel: 'end', zielort: 'end', reichweite: 'rangeKm', restreichweite: 'rangeKm' };
+
+/** Erkannten Text vereinheitlichen: klein, ohne Satzzeichen, Füllwörter am Anfang weg. */
+export function normalisiere(text) {
+  let t = String(text ?? '').toLowerCase()
+    .replace(/[.,!?;:„“"»«]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // Höflichkeit und Füllwörter vorne abschneiden („bitte“, „okay“, „hey tankplaner“ …)
+  t = t.replace(/^((bitte|okay|ok|hey|hallo|äh|ähm|also|tankplaner|tank planer)\s+)+/, '');
+  t = t.replace(/\s+bitte$/, '');
+  return t;
+}
+
+/** Ort aufräumen: „nach Venlo bitte“ → „Venlo“, Groß-/Kleinschreibung wie gesprochen gibt's nicht, also Wortanfänge groß. */
+export function ortName(roh) {
+  const t = String(roh ?? '')
+    .replace(/^(der|die|das)\s+/, '')
+    .replace(/\s+(fahren|planen|navigieren|bitte|route)$/g, '')
+    .trim();
+  if (!t) return '';
+  return t.replace(/(^|[\s-])(\p{L})/gu, (m, vor, b) => vor + b.toUpperCase());
+}
+
+function zahl(w) {
+  if (/^\d+$/.test(w)) return Number(w);
+  return ZAHLWOERTER[w] ?? null;
+}
+
+const IST_HIER = /^(hier|mein(em)? standort|meinem ort|aktuelle(r|n)? (standort|position)|hier von)$/;
+
+/**
+ * Text → Befehl. Rückgabe:
+ *  { typ: 'route', start?, ziel?, startHier?, reichweite?, planen } – Felder füllen, ggf. planen
+ *  { typ: 'reichweite', km }        – nur Reichweite setzen
+ *  { typ: 'planen' }                – Route planen
+ *  { typ: 'fahrt' }                 – Live-Fahrt starten (plant vorher, falls nötig)
+ *  { typ: 'probe' }                 – Probefahrt
+ *  { typ: 'tauschen' }              – Start und Ziel tauschen
+ *  { typ: 'leeren', feld? }         – alles oder ein Feld löschen (feld: start | end | rangeKm)
+ *  { typ: 'hilfe' }                 – Beispiele zeigen
+ *  { typ: 'unbekannt', text }
+ */
+export function verstehe(text) {
+  let t = normalisiere(text);
+  if (!t) return { typ: 'unbekannt', text: '' };
+
+  if (/^(hilfe|was kann ich sagen|was kannst du|befehle)$/.test(t)) return { typ: 'hilfe' };
+
+  // Löschen: „alles löschen“, „Ziel löschen“, „lösche den Start“
+  let m = t.match(/^(?:lösche?|leere?|entferne?)\s+(?:das\s+|den\s+|die\s+)?(\w+)$/) || t.match(/^(?:das\s+|den\s+|die\s+)?(\w+)\s+(?:löschen|leeren|entfernen|weg)$/);
+  if (m && FELDER[m[1]]) return { typ: 'leeren', feld: FELDER[m[1]] };
+  if (/^(alles\s+)?(löschen|leeren|zurücksetzen|neu anfangen|von vorne)$|^(alles|eingaben)\s+(löschen|leeren|weg)$|^lösche alles$/.test(t)) return { typ: 'leeren' };
+
+  if (/^(start und ziel\s+)?(tauschen|umdrehen|vertauschen)$|^(tausche|vertausche) start und ziel$|^rückweg$|^zurück nach hause$/.test(t)) return { typ: 'tauschen' };
+
+  if (/^probefahrt( starten| zeigen| ansehen)?$/.test(t)) return { typ: 'probe' };
+  if (/^((live[- ]?)?fahrt|navigation|navi|live)\s+(starten|beginnen|los)$|^(starte|beginne)\s+(die\s+)?((live[- ]?)?fahrt|navigation)$|^(los geht's|los gehts|losfahren|los|abfahrt)$/.test(t)) return { typ: 'fahrt' };
+  if (/^((die\s+)?route\s+)?(planen|berechnen|suchen|zeigen)$|^plane?\s+(die\s+)?route$|^(berechne|zeig|zeige)\s+(die\s+)?route$|^route$/.test(t)) return { typ: 'planen' };
+
+  // Reichweite irgendwo im Satz: „Reichweite 180“, „noch 180 Kilometer“, „180 km Reichweite“
+  let reichweite;
+  const rw = t.match(/(?:rest)?reichweite\s+(?:ist\s+|noch\s+|von\s+)?(\w+)(?:\s*(?:kilometer|km))?/)
+    || t.match(/(?:noch|habe noch|ich habe noch)\s+(\w+)\s*(?:kilometer|km)(?:\s+reichweite)?/)
+    || t.match(/(\w+)\s*(?:kilometer|km)\s+(?:rest)?reichweite/);
+  if (rw && zahl(rw[1]) != null) {
+    reichweite = zahl(rw[1]);
+    t = (t.slice(0, rw.index) + ' ' + t.slice(rw.index + rw[0].length)).replace(/\s+(und|mit)\s*$/, '').replace(/^\s*(und|mit)\s+/, '').replace(/\s+/g, ' ').trim();
+    if (!t) return { typ: 'reichweite', km: reichweite };
+  }
+
+  const mitRw = (o) => (reichweite != null ? { ...o, reichweite } : o);
+  const VERB = '(?:(?:plane?|zeig(?:e)?|berechne)\\s+(?:mir\\s+)?(?:die\\s+|eine\\s+)?route|route|fahrt|fahre?|fahren|navigiere?|navigation|navi|bring mich|wir fahren|ich (?:will|möchte|muss) (?:fahren\\s+)?)?\\s*';
+
+  // „von X nach Y“ (auch „von X bis Y“, „X nach Y“ nach einem Verb)
+  m = t.match(new RegExp(`^${VERB}von\\s+(.+?)\\s+(?:nach|bis(?:\\s+nach)?|zu|zum|zur)\\s+(.+)$`));
+  if (m) {
+    const s = m[1].trim();
+    const hier = IST_HIER.test(s);
+    return mitRw({ typ: 'route', ...(hier ? { startHier: true } : { start: ortName(s) }), ziel: ortName(m[2]), planen: true });
+  }
+  // „nach Y“ / „Route nach Y“ / „fahr nach Y“ / „nach Y von X“
+  m = t.match(new RegExp(`^${VERB}(?:nach|zu|zum|zur|bis)\\s+(.+?)(?:\\s+von\\s+(.+))?$`));
+  if (m) {
+    const s = m[2]?.trim();
+    if (s) return mitRw({ typ: 'route', ...(IST_HIER.test(s) ? { startHier: true } : { start: ortName(s) }), ziel: ortName(m[1]), planen: true });
+    return mitRw({ typ: 'route', ziel: ortName(m[1]), planen: true });
+  }
+  // „Start Bochum“, „Start ist hier“, „Ziel ist Venlo“
+  m = t.match(/^(start|startort|ziel|zielort)\s+(?:ist\s+|in\s+)?(.+)$/);
+  if (m) {
+    const feld = FELDER[m[1]];
+    if (feld === 'start') return mitRw(IST_HIER.test(m[2]) ? { typ: 'route', startHier: true, planen: false } : { typ: 'route', start: ortName(m[2]), planen: false });
+    return mitRw({ typ: 'route', ziel: ortName(m[2]), planen: false });
+  }
+  if (reichweite != null) return { typ: 'reichweite', km: reichweite };
+
+  // Nur ein Ortsname („Venlo“): kurz, ohne Befehlswort → als Ziel nehmen, nicht gleich planen.
+  if (t.split(' ').length <= 4 && !/\d{3,}/.test(t)) return { typ: 'route', ziel: ortName(t), planen: false };
+  return { typ: 'unbekannt', text: t };
+}
+
+/** Kurze Bestätigung zum Vorlesen und Anzeigen. */
+export function bestaetigung(b) {
+  switch (b.typ) {
+    case 'route': {
+      const teile = [];
+      if (b.startHier) teile.push('ab deinem Standort');
+      else if (b.start) teile.push(`von ${b.start}`);
+      if (b.ziel) teile.push(`nach ${b.ziel}`);
+      if (b.reichweite != null) teile.push(`mit ${b.reichweite} Kilometern Reichweite`);
+      return `${b.planen ? 'Ich plane die Route' : 'Eingetragen'} ${teile.join(' ')}.`.replace(/\s+\./, '.');
+    }
+    case 'reichweite': return `Restreichweite ${b.km} Kilometer.`;
+    case 'planen': return 'Ich plane die Route.';
+    case 'fahrt': return 'Live-Fahrt startet.';
+    case 'probe': return 'Probefahrt startet.';
+    case 'tauschen': return 'Start und Ziel getauscht.';
+    case 'leeren': return b.feld ? `${{ start: 'Start', end: 'Ziel', rangeKm: 'Reichweite' }[b.feld]} gelöscht.` : 'Alles gelöscht.';
+    default: return 'Das habe ich nicht verstanden.';
+  }
+}
+
+/** Was tun, wenn die Spracherkennung einen Fehler meldet? Text mit Ausweg je Gerät. */
+export function sprachFehlerText(fehler, art = 'andere', alsApp = false) {
+  if (fehler === 'not-allowed' || fehler === 'service-not-allowed') {
+    if (art === 'ios' && alsApp) return 'Als App vom Home-Bildschirm lässt das iPhone die Spracheingabe hier leider nicht zu. Tippe ins Feld und nutze das Mikrofon unten auf der Tastatur, oder öffne den Tankplaner in Safari.';
+    if (art === 'ios') return 'Das iPhone erlaubt das Mikrofon gerade nicht. Einstellungen › Apps › Safari › Mikrofon auf „Fragen“ oder „Erlauben“, und unter Einstellungen › Siri „Diktieren“ einschalten. Alternativ: ins Feld tippen und das Mikrofon der Tastatur nutzen.';
+    if (art === 'android') return 'Das Mikrofon ist gesperrt. Tippe links neben der Adresse auf das Schloss › Berechtigungen › Mikrofon erlauben.';
+    return 'Das Mikrofon ist gesperrt. Erlaube es in den Website-Einstellungen deines Browsers (Schloss neben der Adresse).';
+  }
+  if (fehler === 'no-speech') return 'Ich habe nichts gehört. Tippe noch einmal auf das Mikrofon und sprich gleich los.';
+  if (fehler === 'audio-capture') return 'Kein Mikrofon gefunden.';
+  if (fehler === 'network') return 'Die Spracherkennung braucht Internet. Gerade keine Verbindung?';
+  if (fehler === 'language-not-supported') return 'Deutsch wird von der Spracherkennung dieses Browsers nicht unterstützt.';
+  if (fehler === 'nicht-da') return 'Dieser Browser kann keine Spracheingabe. Tippe ins Feld und nutze das Mikrofon auf der Tastatur (iPhone und Android haben eins).';
+  return 'Die Spracheingabe hat gerade nicht geklappt. Versuch es noch einmal.';
+}

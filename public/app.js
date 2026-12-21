@@ -7,6 +7,8 @@ import { attachLocation } from './standort.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
+import { setupLoeschen } from './loeschen.js';
+import { setupSprache } from './sprache.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
@@ -33,6 +35,8 @@ let fromSharedLink = false;
 // Ausweichroute: Stellen (Stau, Sperrung), die umfahren werden. Gilt nur für dieselbe Fahrt.
 let detour = { trip: '', avoid: [] };
 
+setupLoeschen();
+setupSprache();
 restoreAuto();
 updateAutoInfo();
 setupTabs();

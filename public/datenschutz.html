@@ -36,6 +36,7 @@
         <li><strong>Immer beim Aufruf:</strong> IP-Adresse, Zeitpunkt, Browserkennung beim Hoster Cloudflare (Abschnitt 3) und beim Laden der Karte bei OpenStreetMap (Abschnitt 6).</li>
         <li><strong>Bei einer Suche:</strong> Start, Ziel, Route, Kraftstoff, Füllmenge und Verbrauch, nur für die Rechnung (Abschnitt 4).</li>
         <li><strong>Nur auf Knopfdruck:</strong> dein Standort für „Mein Standort“, den Standortpunkt und die Live-Fahrt (Abschnitt 5).</li>
+        <li><strong>Nur wenn du „Sprechen“ tippst:</strong> deine Stimme geht zur Spracherkennung deines Browsers an Apple oder Google, nicht an uns (Abschnitt 5a).</li>
         <li><strong>Nur auf deinem Gerät:</strong> „Mein Auto“, Spitzname, Listen, gemerkte Orte und Einstellungen (Abschnitt 7).</li>
         <li><strong>Auf unserem Server dauerhaft:</strong> nur, wenn du den Preis-Alarm einschaltest (Abschnitt 8) oder die Wunschbox nutzt (Abschnitt 9). Für Hofläden, die sich eintragen: siehe Abschnitt 10.</li>
         <li><strong>Nicht:</strong> Cookies, Tracking, Analyse-Tools, Werbung, Konten, Google Fonts oder sonstige eingebundene Dienste Dritter.</li>
@@ -107,6 +108,23 @@
         Standortabfrage.
       </p>
 
+      <h3 id="sprache">5a. Sprachbedienung („Sprechen“)</h3>
+      <p>
+        Tippst du in der Routenplanung auf „Sprechen“, nimmt dein Browser kurz über das Mikrofon auf, bis du fertig
+        gesprochen hast. Die Umwandlung in Text übernimmt nicht der Tankplaner, sondern die eingebaute Spracherkennung
+        deines Browsers bzw. Geräts: in Safari auf iPhone, iPad und Mac ist das Apple (Siri und Diktierfunktion), in
+        Chrome und auf Android-Geräten Google. Je nach Gerät geschieht das auf dem Gerät selbst oder auf Servern dieser
+        Anbieter, für die deren Datenschutzregeln gelten
+        (<a href="https://www.apple.com/de/legal/privacy/data/de/ask-siri-dictation/" target="_blank" rel="noopener">Apple: Siri und Diktieren</a>,
+        <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Google</a>).
+        Wir bekommen keine Aufnahme. Der erkannte Text bleibt in deinem Browser und wird nur in die Felder (Start, Ziel,
+        Restreichweite) eingetragen; danach läuft alles wie bei einer getippten Suche (Abschnitt 4). Vor dem ersten
+        Einschalten weist die App darauf hin; auf deinem Gerät wird nur vermerkt, dass du den Hinweis gesehen hast.
+        Das Mikrofon erlaubst du in deinem Browser und kannst es dort jederzeit wieder sperren. Rechtsgrundlage ist
+        deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Statt „Sprechen“ kannst du auch die Diktiertaste deiner
+        Tastatur nutzen; dann gelten allein die Regeln deines Geräteherstellers.
+      </p>
+
       <h3>6. Karte</h3>
       <p>
         Die Kartenbilder lädt dein Browser direkt von den Servern der OpenStreetMap Foundation (St John’s Innovation
@@ -133,7 +151,7 @@
         <li><strong>Spitzname</strong> (freiwillig): wie die App dich begrüßen soll, im Klartext. Er verlässt dein Gerät nur, wenn du ihn in der Wunschbox ausdrücklich mitschickst (Abschnitt 9). Ändern oder löschen über „ändern“ neben der Begrüßung.</li>
         <li><strong>Mein Auto:</strong> optionaler Name des Autos, Kraftstoff, Tankgröße, Verbrauch.</li>
         <li><strong>Einkaufen:</strong> Einkaufsliste und Budget für die Niederlande, Merkliste der Hofläden, Startort und Einstellungen der Einkaufstour („Goldroute“), so wie du ihn eingetippt hast (ein Startort aus „Mein Standort“ wird nicht gespeichert).</li>
-        <li><strong>Einstellungen:</strong> gewählte Region der Preis-Ampel, ob der Standortpunkt auf der Karte an ist, ob die Live-Fahrt Töne spielt, ob du die Einführung schon gesehen hast.</li>
+        <li><strong>Einstellungen:</strong> gewählte Region der Preis-Ampel, ob der Standortpunkt auf der Karte an ist, ob die Live-Fahrt Töne spielt, ob du die Einführung und den Hinweis zur Sprachbedienung schon gesehen hast.</li>
         <li><strong>Wunschbox:</strong> deine zufällige Gerätekennung, deine eigenen Wünsche und wofür du gestimmt hast.</li>
         <li><strong>App-Dateien</strong> im Speicher des Browsers (Service Worker), damit die App auch bei schlechtem Netz startet. Spritpreise und andere Antworten werden dort nicht gespeichert, nur die Einkaufstipps.</li>
       </ul>
