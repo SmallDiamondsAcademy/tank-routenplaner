@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { pruefeFeste, kommendeFeste, festZeile, festeNichtVorbei, hoefeMitFesten, festeAnTagen } from '../public/hof-feste.js';
+import { planeTag, planeGenussroute, ausflugTage, amTagZu, einfuegen, stoppsEinordnen, regionenBei, DAUER } from '../public/genuss-core.js';
+import { parseZiele, ausflugQuery, umkreisBox } from '../lib/ausflug.js';
+import { parseHof } from '../lib/hoefe.js';
+import { buildTrack, locate } from '../public/live-core.js';
+import { readFileSync } from 'node:fs';
+
+const NOW = new Date('2026-12-21T10:00:00Z'); // Montag
+
+test('Hoffeste: Prüfung, Ablauf, Zeile', () => {
+  const ok = pruefeFeste([{ titel: 'Hoffest', datum: '2026-12-26', zeit: '11–17 Uhr', text: 'Treckerfahrten' }], NOW);
+  assert.equal(ok.feste.length, 1);
+  assert.equal(ok.feste[0].bis, '2026-12-26');
+  assert.match(pruefeFeste([{ titel: 'Ho', datum: '2026-12-26' }], NOW).error, /Titel/);
+  assert.match(pruefeFeste([{ titel: 'Hoffest', datum: '2026-12-26', bis: '2026-12-30' }], NOW).error, /höchstens 3 Tage/);
+  assert.match(pruefeFeste([{ titel: 'Hoffest', datum: '2026-12-26', text: 'mehr auf www.hof.de' }], NOW).error, /Links/);
+  assert.equal(pruefeFeste([{ titel: 'Altes Fest', datum: '2026-12-01' }], NOW).feste.length, 0);
+  assert.equal(pruefeFeste([{}, { titel: '', datum: '' }], NOW).feste.length, 0);
+  const h = { feste: [{ id: 'a', titel: 'Hoffest', datum: '2026-12-26', bis: '2026-12-26', zeit: '11–17 Uhr' }, { id: 'b', titel: 'Sommerfest', datum: '2027-07-01', bis: '2027-07-01' }] };
+  const kommend = kommendeFeste(h, NOW);
+  assert.deepEqual(kommend.map((f) => f.id), ['a']); // Sommerfest liegt außerhalb der 45 Tage
+  assert.equal(festZeile(kommend[0], NOW), 'Hoffest · am Samstag · 11–17 Uhr');
+  assert.equal(festeNichtVorbei([{ bis: '2026-12-20' }, { bis: '2026-12-21' }], NOW).length, 1);
+  assert.equal(festeAnTagen(h, ['2026-12-26']).length, 1);
+  assert.equal(hoefeMitFesten([{ id: 1, ...h }, { id: 2 }], { now: NOW }).length, 1);
+});
+
+test('Hof-Formular nimmt Hoffeste an', () => {
+  const body = {
+    name: 'Sonnenhof', ort: 'Bochum', lat: 51.48, lng: 7.22, produkte: ['eier'], email: 'a@b.de', zustimmung: true,
+    feste: [{ titel: 'Hoffest', datum: new Date(Date.now() + 20 * 86400000).toISOString().slice(0, 10) }],
+  };
+  const r = parseHof(body);
+  assert.equal(r.value.feste.length, 1);
+  assert.match(parseHof({ ...body, feste: 'x' }).error, /Format/);
+});
+
+const START = [7.22, 51.48];
+const hof = (i, extra = {}) => ({ id: `h${i}`, name: `Hof ${i}`, art: 'hofladen', lat: 51.48 + Math.sin(i) * 0.1, lng: 7.22 + Math.cos(i) * 0.14, produkte: [{ id: 'eier', sicher: true }], ...extra });
+const ziel = (i, art) => ({ id: `z${i}`, name: `Ziel ${i}`, art, lat: 51.48 + Math.sin(i + 2) * 0.08, lng: 7.22 + Math.cos(i + 2) * 0.1, bekannt: 2 });
+
+test('Genussroute: Höfe und Ziele, Hoffest bevorzugt, Wochenende ohne Doppelte', () => {
+  const hoefe = [...Array(10)].map((_, i) => hof(i, i === 7 ? { feste: [{ id: 'f', titel: 'Hoffest', datum: '2026-12-26', bis: '2026-12-26' }] } : {}));
+  const ziele = [ziel(1, 'burg'), ziel(2, 'aussicht'), ziel(3, 'museum'), ziel(4, 'wasser')];
+  const tag = planeTag({ start: START, hoefe, ziele, datum: '2026-12-26', dauer: 'tag' });
+  assert.equal(tag.stopps.filter((s) => s.typ === 'hof').length, DAUER.tag.hoefe);
+  assert.equal(tag.stopps.filter((s) => s.typ === 'ziel').length, DAUER.tag.ziele);
+  assert.ok(tag.stopps.some((s) => s.item.id === 'h7' && s.fest), 'Hof mit Hoffest ist dabei');
+  assert.ok(tag.gesamtMin <= DAUER.tag.minuten);
+  assert.match(tag.stopps[0].ankunft, /^\d\d:\d\d$/);
+  const arten = tag.stopps.filter((s) => s.typ === 'ziel').map((s) => s.item.art);
+  assert.equal(new Set(arten).size, arten.length, 'verschiedene Arten');
+
+  const nurBurg = planeTag({ start: START, hoefe, ziele, datum: '2026-12-26', dauer: 'tag', interessen: new Set(['burg']) });
+  assert.deepEqual(nurBurg.stopps.filter((s) => s.typ === 'ziel').map((s) => s.item.art), ['burg']);
+
+  const we = planeGenussroute({ start: START, hoefe, ziele, dauer: 'wochenende', now: NOW });
+  assert.deepEqual(we.map((t) => t.datum), ['2026-12-26', '2026-12-27']);
+  const ids = we.flatMap((t) => t.stopps.map((s) => s.item.id));
+  assert.equal(new Set(ids).size, ids.length);
+
+  assert.equal(planeTag({ start: START, hoefe: [], ziele: [], datum: '2026-12-26' }).leer, true);
+});
+
+test('Genussroute: geschlossene Höfe fallen weg, Tage, Einfügen', () => {
+  const zu = hof(1, { oeffnungszeiten: 'Mo-Fr 08:00-18:00' });
+  assert.equal(amTagZu(zu.oeffnungszeiten, '2026-12-26'), true);
+  assert.equal(amTagZu(zu.oeffnungszeiten, '2026-12-28'), false);
+  const tag = planeTag({ start: START, hoefe: [zu, hof(2), hof(3)], ziele: [], datum: '2026-12-26', dauer: 'tag' });
+  assert.ok(!tag.stopps.some((s) => s.item.id === 'h1'));
+  assert.deepEqual(ausflugTage('samstag', NOW), ['2026-12-26']);
+  assert.deepEqual(ausflugTage('sonntag', NOW), ['2026-12-27']);
+  assert.deepEqual(ausflugTage('heute', NOW), ['2026-12-21']);
+  assert.equal(einfuegen(START, [], [7.3, 51.5]).index, 0);
+  assert.ok(regionenBei([6.35, 51.62], 10, { now: NOW }).some((r) => r.region.id === 'niederrhein'));
+});
+
+test('Genussroute: Stopps auf einer Rundfahrt der Reihe nach einordnen', () => {
+  const coords = [[7, 51], [7.1, 51], [7.2, 51], [7.1, 51.001], [7, 51.001]]; // hin und fast gleich zurück
+  const track = buildTrack(coords, 0);
+  const stopps = stoppsEinordnen([{ id: 'a', lng: 7.2, lat: 51 }, { id: 'b', lng: 7.1, lat: 51.001 }], track, locate);
+  assert.ok(stopps[1].routeKm > stopps[0].routeKm, 'zweiter Stopp liegt auf dem Rückweg');
+});
+
+test('Ausflugsziele: nur Natur und Kultur, keine Marken, Bekanntes zuerst', () => {
+  const box = umkreisBox(START, 25);
+  assert.equal(box.length, 4);
+  assert.match(ausflugQuery(box), /tourism"="viewpoint/);
+  assert.doesNotMatch(ausflugQuery(box), /theme_park|zoo|water_park/);
+  const ziele = parseZiele([
+    { type: 'node', id: 1, lat: 51.5, lon: 7.25, tags: { name: 'Burg Blankenstein', historic: 'castle', wikipedia: 'de:Burg Blankenstein' } },
+    { type: 'way', id: 2, center: { lat: 51.43, lon: 7.17 }, tags: { name: 'Kemnader See', natural: 'water', water: 'reservoir', wikidata: 'Q1' } },
+    { type: 'way', id: 3, center: { lat: 51.431, lon: 7.171 }, tags: { name: 'Kemnader See', natural: 'water', water: 'reservoir', wikidata: 'Q1' } },
+    { type: 'node', id: 4, lat: 51.49, lon: 7.2, tags: { name: 'Erlebnis-Museum', tourism: 'museum', brand: 'Kette' } },
+    { type: 'node', id: 5, lat: 51.49, lon: 7.2, tags: { tourism: 'viewpoint' } },
+    { type: 'node', id: 6, lat: 53.5, lon: 7.2, tags: { name: 'Weit weg', tourism: 'viewpoint' } },
+  ], START, 25);
+  assert.deepEqual(ziele.map((z) => z.name), ['Burg Blankenstein', 'Kemnader See']);
+  assert.equal(ziele[0].art, 'burg');
+  assert.equal(ziele[1].art, 'wasser');
+});
+
+test('Genussroute ist eingebunden: Seite, Cache, Anleitung, Datenschutz', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /id="genuss"/);
+  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+  for (const f of ['/genuss.js', '/genuss-core.js', '/hof-feste.js']) assert.ok(sw.includes(`'${f}'`), f);
+  assert.match(readFileSync(new URL('../public/anleitung.html', import.meta.url), 'utf8'), /id="genuss"/);
+  assert.match(readFileSync(new URL('../public/datenschutz.html', import.meta.url), 'utf8'), /tankplaner-genuss/);
+});

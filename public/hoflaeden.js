@@ -5,6 +5,7 @@ import { PRODUKTE, produkt } from './hof-produkte.js';
 import { regionenDerRoute, jetztDort } from './regionen.js';
 import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
 import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
+import { hoefeMitFesten, kommendeFeste, festZeile } from './hof-feste.js';
 import { hofPfad } from './hof-seite-core.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
@@ -58,12 +59,14 @@ function render() {
   // Höfe mit Special stehen schon oben, als Tipp nicht noch einmal.
   const specialIds = new Set(mitSpecials.map((x) => x.hof.id));
   const tipps = besondereHoefe(hoefe.filter((h) => !specialIds.has(h.id)));
+  const feste = hoefeMitFesten(hoefe);
 
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2>
     <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
       ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Hof' : 'Höfe und Automaten'} bis 3 km neben der Strecke.` : ''}
       ${state.unvollstaendig ? 'Für einen Teil der Strecke war der Kartendienst gerade nicht erreichbar, dort fehlen eventuell Höfe.' : ''}</p>
+    ${feste.length ? festeRouteHtml(feste) : ''}
     ${mitSpecials.length ? specialsRouteHtml(mitSpecials) : ''}
     ${tipps.length ? tippsHtml(tipps) : ''}
     ${regionenHtml(regionenDerRoute(state.coords || []))}
@@ -84,7 +87,7 @@ function render() {
     alleZeigen = true;
     render();
   });
-  const vorne = [...tipps, ...mitSpecials];
+  const vorne = [...tipps, ...mitSpecials, ...feste];
   el.querySelectorAll('[data-tipp-hin]').forEach((b) => b.addEventListener('click', () => {
     const t = vorne.find((x) => x.hof.id === b.dataset.tippHin);
     if (t) window.dispatchEvent(new CustomEvent('tankplaner:hof-hinfahren', { detail: t.hof }));
@@ -106,6 +109,30 @@ export function specialBoxHtml(h, now = new Date()) {
   return `<div class="special-box"><ul>${liste.map((sp) => `<li>
       <span aria-hidden="true">🎁</span> <span class="special-titel">${esc(sp.titel)}</span>${preisText(sp) ? ` · ${esc(preisText(sp))}` : ''}
       <span class="meta${sp.laeuft ? '' : ' bald'}">${esc(zeitraumText(sp, now))}${sp.text ? ` · ${esc(sp.text)}` : ''}</span></li>`).join('')}</ul></div>`;
+}
+
+// Hoffeste und Termine eines Hofs (Hofkarte, Live-Popup, Genussroute).
+export function festBoxHtml(h, now = new Date(), { tage } = {}) {
+  const liste = kommendeFeste(h, now, tage ? { tage } : undefined);
+  if (!liste.length) return '';
+  return `<div class="special-box fest-box"><ul>${liste.map((f) => `<li>
+      <span aria-hidden="true">🎪</span> <span class="special-titel">${esc(f.titel)}</span>
+      <span class="meta${f.laeuft ? '' : ' bald'}">${esc(festZeile({ ...f, titel: '' }, now).replace(/^ · /, ''))}${f.text ? ` · ${esc(f.text)}` : ''}</span></li>`).join('')}</ul></div>`;
+}
+
+// Bei der Planung: „Hoffest am Samstag an deiner Route“, ganz oben.
+export function festeRouteHtml(liste, now = new Date()) {
+  return `<div class="hof-specials-route hof-feste-route">
+      ${liste.map(({ hof: h, fest: f }) => `<div class="hof-tipp-body hof-special-route">
+          <h3><span aria-hidden="true">🎪</span> ${esc(f.titel)} ${esc(festZeile({ ...f, titel: '', zeit: '' }, now).replace(/^ · /, ''))} an deiner Route</h3>
+          <div class="hof-head"><strong>${esc(h.name)}</strong> <span class="meta">km ${h.routeKm} · ${h.detourMin} Min Umweg</span></div>
+          ${festBoxHtml(h, now)}
+          <div class="hof-tipp-btns">
+            <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
+            <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
 }
 
 // Bei der Planung: Höfe mit Saison-Special an der Route, ganz oben und gleich aufgeklappt.
@@ -196,7 +223,7 @@ function hofCard(h, liste) {
         ${aktuelleSpecials(h).length ? '<span class="badge special">🎁 Special</span>' : ''}
         ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
       ${where ? `<div class="meta">${where}</div>` : ''}
-      ${specialBoxHtml(h)}
+      ${specialBoxHtml(h)}${festBoxHtml(h)}
       <div class="chips">${chips}</div>
       <div class="chips"><span class="chip">km ${h.routeKm}</span><span class="chip">Umweg ca. ${h.detourMin} Min · ${km(h.detourKm)} km</span></div>
       ${h.beschreibung ? `<p class="hof-text">${esc(h.beschreibung)}</p>` : ''}

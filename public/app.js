@@ -1,5 +1,6 @@
 import { showHoflaeden } from './hoflaeden.js';
 import { setupEinkaufstour } from './einkaufstour.js';
+import { setupGenuss } from './genuss.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive, liveActive, resumeLive } from './live.js';
@@ -51,6 +52,7 @@ restoreAuto();
 updateAutoInfo();
 setupTabs();
 setupInstall();
+setupGenuss();
 setupEinkaufstour();
 setupLive();
 setupErsparnis();
