@@ -85,6 +85,7 @@ test('/api/geocode mit Standort nutzt die Umkehrsuche', async () => {
   globalThis.fetch = async (url) => {
     const u = new URL(url);
     assert.equal(u.pathname, '/photon/v1/reverse');
+    assert.equal(u.searchParams.has('api_key'), false);
     assert.equal(u.searchParams.get('lat'), '51.4818');
     assert.equal(u.searchParams.get('lon'), '7.2162');
     return Response.json({ features: [{ properties: { street: 'Kortumstraße', housenumber: '1', postcode: '44787', city: 'Bochum', country: 'Deutschland', countrycode: 'DE' }, geometry: { coordinates: [7.2161, 51.4819] } }] });

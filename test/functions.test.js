@@ -89,11 +89,11 @@ test('ORS: Ortssuche nutzt Photon, Route den Host api.heigit.org', async () => {
     const u = new URL(url);
     seen.push(u.hostname + u.pathname);
     if (u.pathname === '/photon/v1/api') {
-      assert.equal(u.searchParams.get('api_key'), 'ors');
+      assert.equal(u.searchParams.has('api_key'), false, 'Photon lehnt unbekannte Parameter ab');
       assert.equal(init.headers.authorization, 'ors');
       assert.equal(u.searchParams.get('q'), 'Bochum');
       assert.equal(u.searchParams.get('lang'), 'de');
-      assert.equal(u.searchParams.get('bbox'), '2.5,49.4,15.1,55.1');
+      assert.deepEqual(u.searchParams.getAll('countrycode'), ['DE', 'NL', 'BE', 'LU']);
       return Response.json({ features: [
         { properties: { name: 'Bochum', type: 'city', state: 'Nordrhein-Westfalen', country: 'Deutschland', countrycode: 'DE' }, geometry: { coordinates: [7.2, 51.48] } },
         { properties: { name: 'Bochum', type: 'street', city: 'Bocholt', country: 'Frankreich', countrycode: 'FR' }, geometry: { coordinates: [3, 50] } },
