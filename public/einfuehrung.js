@@ -78,9 +78,8 @@ export const SEITEN = [
   {
     id: 'einkauf', icon: 'einkauf', eyebrow: '{einkaufTab}',
     titel: 'Gleich mit einkaufen, wo es sich lohnt',
-    text: 'Wer in den Niederlanden tankt, kann dort auch günstiger einkaufen. Im Reiter „{einkaufTab}“ findest du Läden in der Nähe und Tipps, was sich drüben lohnt.',
-    punkte: ['Supermärkte und Drogerien in NL', 'Was dort oft günstiger ist als hier'],
-    punkteWenn: { '#einkauf-route': 'Der beste Supermarkt direkt an deiner Route' },
+    text: 'Wer in den Niederlanden tankt, kann dort auch günstiger einkaufen. Im Reiter „{einkaufTab}“ stehen Tipps, was sich drüben lohnt.',
+    punkte: ['Was in NL oft günstiger ist als hier', 'Praktisch zu verbinden mit dem Tankstopp drüben'],
     tab: 'einkauf',
   },
   {
