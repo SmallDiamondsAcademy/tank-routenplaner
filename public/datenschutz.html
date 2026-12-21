@@ -51,6 +51,7 @@
         <li><strong>Tankerkönig</strong> (Tankerkönig, Deutschland): Spritpreise. Übermittelt werden einige auf etwa 2 km gerundete Punkte entlang der Route.</li>
         <li><strong>Overpass API</strong> (OpenStreetMap-Daten, Server in Deutschland): Tankstellen und Supermärkte in den Niederlanden. Übermittelt werden Punkte entlang der Route bzw. der gesuchte Ort.</li>
         <li><strong>CBS</strong> (Centraal Bureau voor de Statistiek, Niederlande): Durchschnittspreise. Es werden keine Daten von dir übermittelt.</li>
+        <li><strong>Autobahn GmbH des Bundes</strong> (verkehr.autobahn.de): Staus, Sperrungen und Warnungen. Unser Server fragt dort nur die Meldungen ganzer Autobahnen ab (z. B. „A 40“); welche davon auf deiner Route liegen, rechnet er selbst aus. Es werden keine Daten von dir übermittelt. Für die Fahrtrichtung einer Meldung schlägt er den Zielort aus der Meldung (z. B. „Richtung Dortmund“) bei openrouteservice nach.</li>
       </ul>
       <p>
         Damit die App auch bei vielen Nutzern funktioniert, speichert der Server Ergebnisse kurz zwischen
@@ -86,7 +87,10 @@
         auch unterwegs dein Standort (auf etwa 100 m gerundet) zusammen mit Tankstelle und Ziel an unseren Server und von
         dort an openrouteservice, um die Route mit Abbiegehinweisen zu berechnen. Das passiert höchstens alle 30 Sekunden
         und höchstens 20 Mal pro Fahrt. Nähert sich die Tankstelle oder tippst du „Preise prüfen“, geht der vor dir liegende
-        Teil der Route an unseren Server, um aktuelle Preise abzufragen. Gespeichert wird dabei nichts dauerhaft; Routen
+        Teil der Route an unseren Server, um aktuelle Preise abzufragen. Alle 5 Minuten geht außerdem der vor dir liegende
+        Teil der Route (bis 200 km) an unseren Server, um Staus und Sperrungen darauf zu finden. Findet er welche, kann
+        eine Ausweichroute ab deinem Standort berechnet werden (wie oben über openrouteservice, höchstens 4 Mal pro Fahrt).
+        Gespeichert wird dabei nichts dauerhaft; Routen
         liegen wie bei der normalen Suche bis zu einen Tag im Zwischenspeicher. Beendest du die Live-Fahrt, endet auch die
         Standortabfrage.
       </p>

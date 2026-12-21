@@ -2,6 +2,7 @@ import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './au
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive } from './live.js';
 import { attachLocation } from './standort.js';
+import { showTraffic } from './verkehr.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
@@ -25,6 +26,8 @@ let einkaufData;
 let lastStart;
 let lastTrip;
 let fromSharedLink = false;
+// Ausweichroute: Stellen (Stau, Sperrung), die umfahren werden. Gilt nur für dieselbe Fahrt.
+let detour = { trip: '', avoid: [] };
 
 restoreAuto();
 updateAutoInfo();
@@ -72,7 +75,9 @@ form.addEventListener('submit', async (e) => {
     ]);
 
     setStatus('Berechne Route …');
-    const route = await api('/api/route', { start: start.coord, end: end.coord });
+    const tripKey = `${start.label}|${end.label}`;
+    const avoid = detour.trip === tripKey ? detour.avoid : [];
+    const route = await api('/api/route', { start: start.coord, end: end.coord, ...(avoid.length ? { avoid } : {}) });
 
     setStatus('Lade aktuelle Spritpreise entlang der Strecke …');
     const prices = await api('/api/stations', {
@@ -89,7 +94,15 @@ form.addEventListener('submit', async (e) => {
     renderShare();
     $('#shared-hint').hidden = true;
     // Live-Fahrt fragt unterwegs mit denselben Werten nach (Füllmenge und Verbrauch aus „Mein Auto“).
-    setTrip({ start, end, route, prices, fuel: auto.fuel, settings: { ...data, liters: fill.liters, consumption: auto.consumption } });
+    setTrip({ start, end, route, prices, fuel: auto.fuel, avoid, settings: { ...data, liters: fill.liters, consumption: auto.consumption } });
+    showTraffic({
+      start, end, route, map, avoid,
+      onUse: (points) => {
+        detour = { trip: tripKey, avoid: points };
+        lastStart = start;
+        form.requestSubmit();
+      },
+    });
     renderEinkaufTeaser(start, end);
     setStatus('');
     $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
