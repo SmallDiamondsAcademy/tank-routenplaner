@@ -1,7 +1,7 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { cached, clearMemoryCache } from '../lib/cache.js';
-import { onRequestPost as stations, snapToGrid } from '../functions/api/stations.js';
+import { onRequestPost as stations } from '../functions/api/stations.js';
 import { onRequestPost as route } from '../functions/api/route.js';
 import { onRequestGet as geocode } from '../functions/api/geocode.js';
 
@@ -29,17 +29,13 @@ test('cached: abgelaufene Einträge werden neu geladen', async () => {
   assert.equal(again.value, 2);
 });
 
-test('snapToGrid: rundet auf ca. 2 km', () => {
-  assert.deepEqual(snapToGrid([7.2134, 51.4791]), [7.22, 51.48]);
-});
-
 test('stations: zwei Nutzer kurz nacheinander lösen nur einmal Tankerkönig-Anfragen aus', async () => {
   let tk = 0;
   globalThis.fetch = async (url) => {
     const u = new URL(url);
     if (u.hostname === 'creativecommons.tankerkoenig.de') {
       tk++;
-      return Response.json({ ok: true, stations: [{ id: '1', name: 'A', brand: 'Aral', lat: 51.48, lng: 7.21, price: 1.99, isOpen: true }] });
+      return Response.json({ ok: true, stations: [{ id: '1', name: 'A', brand: 'Aral', lat: 51.48, lng: 7.21, diesel: 1.99, e10: 2.09, isOpen: true }] });
     }
     if (u.hostname === 'opendata.cbs.nl') return Response.json({ value: [{ Perioden: '2026MM12DD19', BenzineEuro95_1: 2.07, Diesel_2: 2.12 }] });
     throw new Error('unerwartet ' + url);
@@ -51,6 +47,9 @@ test('stations: zwei Nutzer kurz nacheinander lösen nur einmal Tankerkönig-Anf
   const second = await (await stations({ request: post('/api/stations', body), env })).json();
   assert.equal(tk, afterFirst, 'keine neuen Anfragen');
   assert.equal(second.stations[0].id, '1');
+  const e10 = await (await stations({ request: post('/api/stations', { ...body, fuel: 'e10' }), env })).json();
+  assert.equal(tk, afterFirst, 'andere Sorte braucht keine neue Anfrage');
+  assert.equal(e10.stations[0].price, 2.09);
   assert.equal(second.fetchedAt, first.fetchedAt, 'Abrufzeit zeigt das Alter der Daten');
 });
 

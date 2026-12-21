@@ -15,11 +15,11 @@ test('stations: rankt Tankerkönig-Ergebnisse und vergleicht mit NL', async () =
   globalThis.fetch = async (url) => {
     const u = new URL(url);
     if (u.hostname === 'creativecommons.tankerkoenig.de') {
-      assert.equal(u.searchParams.get('type'), 'diesel');
+      assert.equal(u.searchParams.get('type'), 'all');
       return Response.json({ ok: true, stations: [
-        { id: '1', name: 'A', brand: 'Aral', lat: 51.48, lng: 7.21, price: 1.99, isOpen: true },
-        { id: '2', name: 'B', brand: 'Shell', lat: 51.48, lng: 7.22, price: 2.05, isOpen: true },
-        { id: '3', name: 'C', brand: 'Zu', lat: 51.48, lng: 7.22, price: 1.50, isOpen: false },
+        { id: '1', name: 'A', brand: 'Aral', lat: 51.48, lng: 7.21, diesel: 1.99, isOpen: true },
+        { id: '2', name: 'B', brand: 'Shell', lat: 51.48, lng: 7.22, diesel: 2.05, isOpen: true },
+        { id: '3', name: 'C', brand: 'Zu', lat: 51.48, lng: 7.22, diesel: 1.50, isOpen: false },
       ] });
     }
     if (u.hostname === 'opendata.cbs.nl') {
