@@ -118,6 +118,17 @@
           <label class="check beruf-check"><input type="checkbox" id="berufsfahrer"> <span>Ich fahre beruflich: Lenkzeiten nach EU-Regeln in der Live-Fahrt beachten</span></label>
           <p id="beruf-hint" class="auto-hint" hidden>Hinweis vor 4,5 Std. Lenkzeit (dann 45 Min. Pause, teilbar in 15 + 30) und vor 9 Std. am Tag; Pausenvorschläge zuerst mit Rastplätzen. Nur eine Hilfe, ersetzt nicht den Fahrtenschreiber.</p>
         </details>
+        <details id="einkauf-frage" class="settings einkauf-frage">
+          <summary><em class="auto-title">🧺 Unterwegs einkaufen?</em> <span id="einkauf-frage-stand">Nein</span></summary>
+          <div class="einkauf-frage-kopf">
+            <span id="einkauf-frage-text">Hofläden einplanen</span>
+            <div class="ja-nein" role="group" aria-labelledby="einkauf-frage-text">
+              <button type="button" data-frage="nein" aria-pressed="true">Nein</button>
+              <button type="button" data-frage="ja" aria-pressed="false">Ja</button>
+            </div>
+          </div>
+          <div data-frage-liste></div>
+        </details>
         <button type="submit" class="primary">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           Route planen
@@ -132,6 +143,7 @@
         <div id="routenwahl" class="card routenwahl" hidden></div>
         <div id="verkehr" class="card verkehr" hidden></div>
         <div id="tankplan" class="card plan" hidden></div>
+        <div id="einkauf-plan" class="card einkauf-plan" hidden></div>
         <div id="share" class="card share" hidden>
           <div class="share-row">
             <div>
@@ -161,7 +173,6 @@
           <div class="live-einkauf" id="live-einkauf">
             <label class="hof-check live-einkauf-schalter"><input type="checkbox" id="live-einkauf-an"> <span>🧺 Unterwegs beim Hof einkaufen</span></label>
             <div class="meta" data-einkauf-info></div>
-            <div data-einkauf-liste hidden></div>
           </div>
           <div class="row">
             <button type="button" class="primary" data-live="start">

@@ -1,5 +1,6 @@
 import './karte-popup.js';
 import { showHoflaeden } from './hoflaeden.js';
+import { setupEinkaufFrage } from './einkauf-frage.js';
 import { setupEinkaufstour } from './einkaufstour.js';
 import { setupGenuss } from './genuss.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
@@ -55,6 +56,7 @@ setupTabs();
 setupInstall();
 setupGenuss();
 setupEinkaufstour();
+setupEinkaufFrage();
 setupLive();
 setupErsparnis();
 loadEinkauf();

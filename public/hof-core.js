@@ -7,6 +7,13 @@ export function treffer(hof, liste) {
   return hof.produkte.filter((p) => liste.has(p.id)).map((p) => p.id);
 }
 
+// Welche Kategorien gibt es an der Strecke, und an wie vielen Höfen? → Map(id → Anzahl)
+export function angebotAnRoute(hoefe) {
+  const n = new Map();
+  for (const h of hoefe || []) for (const p of h.produkte) n.set(p.id, (n.get(p.id) || 0) + 1);
+  return n;
+}
+
 export const ROAD_FACTOR = 1.4;
 
 function luftKm([lon1, lat1], [lon2, lat2]) {

@@ -26,17 +26,20 @@ let track = null;
 let onStop = null;
 let stopId = null;
 let gezeigt = new Set();
+let abgedeckt = new Set();
 let run = 0;
 let hintTimer;
 let tipps = { anzahl: 0, zuletzt: 0 };
 let specials = { anzahl: 0, zuletzt: 0 };
 
 // Beim Start der Live-Fahrt. `route` = geplante Route, `stop(hof)` baut den Hof als Zwischenstopp ein.
-export async function hofStart({ map: m, route, track: t, stop, stopId: vorab = null }) {
+export async function hofStart({ map: m, route, track: t, stop, stopId: vorab = null, eingeplant = [] }) {
   map = m;
   const my = ++run;
   hoefe = [];
-  gezeigt = new Set(vorab ? [vorab] : []);
+  // Schon eingeplante Einkaufs-Stopps nicht noch einmal vorschlagen, und nichts, was es dort ohnehin gibt.
+  gezeigt = new Set([...(vorab ? [vorab] : []), ...eingeplant.map((g) => g.id)]);
+  abgedeckt = new Set(eingeplant.flatMap((g) => g.produkte || []));
   tipps = { anzahl: 0, zuletzt: 0 };
   specials = { anzahl: 0, zuletzt: 0 };
   stopId = vorab;
@@ -82,7 +85,7 @@ export function hofUpdate(progressKm, now = new Date()) {
   if (!hoefe.length) return;
   const el = $('#live-hof');
   if (el && !el.hidden) return;
-  const liste = loadList();
+  const liste = new Set([...loadList()].filter((id) => !abgedeckt.has(id)));
   const kandidaten = hoefe.filter((x) => x.id !== stopId);
   const h = hofVoraus(kandidaten, progressKm, liste, { gezeigt, now });
   if (h) {

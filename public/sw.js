@@ -2,10 +2,10 @@
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
 // App-Version: wird unten auf der Seite angezeigt. Bei jeder Änderung in public/ um 1 hochzählen.
-const VERSION = 48;
+const VERSION = 49;
 const CACHE = `tankplaner-v${VERSION}`;
 const SHELL = ['/', '/anleitung.html', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/tempo-core.js', '/karte-popup.js', '/routenwahl-core.js',
-  '/live-hof.js', '/live-pause.js', '/pause-core.js', '/live-region.js', '/regionen.js', '/getankt.js', '/ersparnis.js', '/standort.js', '/geo-hilfe.js', '/version.js', '/verkehr.js', '/verkehr-core.js', '/hoflaeden.js', '/hof-core.js', '/oeffnung-core.js', '/hof-produkte.js', '/hof-specials.js', '/hof-feste.js', '/genuss.js', '/genuss-core.js', '/hof-seite-core.js', '/einkaufstour.js', '/wuensche.js', '/betrieb.js', '/hof-tabelle.js', '/einfuehrung.js', '/datenschutz-zustimmung.js', '/spitzname.js', '/loeschen.js', '/sprache.js', '/sprache-core.js', '/sicherung.js', '/sicherung-core.js', '/update.js', '/update-core.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
+  '/live-hof.js', '/live-pause.js', '/pause-core.js', '/live-region.js', '/regionen.js', '/getankt.js', '/ersparnis.js', '/standort.js', '/geo-hilfe.js', '/version.js', '/verkehr.js', '/verkehr-core.js', '/hoflaeden.js', '/hof-core.js', '/oeffnung-core.js', '/hof-produkte.js', '/hof-specials.js', '/hof-feste.js', '/genuss.js', '/genuss-core.js', '/hof-seite-core.js', '/einkaufstour.js', '/einkauf-frage.js', '/wuensche.js', '/betrieb.js', '/hof-tabelle.js', '/einfuehrung.js', '/datenschutz-zustimmung.js', '/spitzname.js', '/loeschen.js', '/sprache.js', '/sprache-core.js', '/sicherung.js', '/sicherung-core.js', '/update.js', '/update-core.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
   '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css'];
 
 self.addEventListener('install', (e) => {
