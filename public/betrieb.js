@@ -272,8 +272,8 @@ function gemeldetHtml(liste) {
 // Gleicher Name am gleichen Ort: vielleicht doppelt, vielleicht gibt sich jemand als der Hof aus.
 function doppeltHtml(h) {
   const k = (x) => `${x.daten?.name || x.name}|${x.daten?.ort || x.ort}`.toLowerCase().replace(/[^a-z0-9äöüß|]/g, '');
-  return hoefe.some((x) => x.id !== h.id && k(x) === k(h))
-    ? '<p class="admin-pause">⚠ Diesen Namen gibt es an diesem Ort schon. Im Zweifel beim Hof nachfragen, bevor du ihn freischaltest.</p>' : '';
+  return hoefe.some((x) => x.id !== h.id && k(x) === k(h)) || /anscheinend schon jemand/.test(h.grund || '')
+    ? '<p class="admin-pause">⚠ Diesen Hof gibt es hier vielleicht schon. Im Zweifel beim Hof nachfragen, bevor du ihn freischaltest.</p>' : '';
 }
 
 function zeigeHoefe() {

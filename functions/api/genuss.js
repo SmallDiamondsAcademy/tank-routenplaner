@@ -34,7 +34,7 @@ export async function onRequestGet({ env, request }) {
   if (hofErg.status === 'rejected' && zielErg.status === 'rejected' && !eigene.length) {
     return error('OpenStreetMap-Daten sind gerade nicht erreichbar. Bitte später noch einmal versuchen.', 503);
   }
-  const hoflaeden = parseHoflaeden(zusammenfuehren(osm, eigene), [point], [0], { max: 80 })
+  const hoflaeden = parseHoflaeden(zusammenfuehren(osm, eigene, index), [point], [0], { max: 80 })
     .sort((a, b) => a.entfernungKm - b.entfernungKm);
   const ziele = zielErg.status === 'fulfilled' ? parseZiele(zielErg.value.value, point, km) : [];
   return json({

@@ -1512,3 +1512,16 @@ main.anleitung .hint { margin-top: .75rem; }
 .anl-tabelle { overflow-x: auto; }
 @media print { .top, .anl-inhalt, .anl-zurueck, .legal-links, .nicht-drucken { display: none; } .card { box-shadow: none; break-inside: avoid; } }
 .hof-preise-knoepfe [hidden], .admin-kopf-knoepfe [hidden] { display: none; }
+/* „Ist das dein Hof?“ (hof-eintragen.html) */
+.hof-vorhanden, .hof-vorhanden-hinweis { border: 1px solid color-mix(in srgb, var(--gold-2) 45%, var(--line)); border-radius: var(--radius-sm); padding: .9rem 1rem 1rem; background: var(--card-2); }
+.hof-form fieldset.hof-vorhanden { margin: 0 0 1.4rem; }
+.hof-vorhanden legend { font-weight: 700; padding: 0 .3rem; }
+.hof-vorhanden .meta { padding: 0; }
+.hof-vorhanden-hinweis { margin-top: .6rem; }
+.hof-vorhanden-hinweis p { margin: 0; }
+.hof-vorhanden [hidden], .hof-vorhanden-hinweis[hidden] { display: none; }
+.hof-vorhanden-suche { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; margin-top: .6rem; }
+.hof-treffer { list-style: none; margin: .5rem 0 0; padding: 0; max-height: 22rem; overflow-y: auto; }
+.hof-treffer li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; padding: .6rem 0; border-top: 1px solid var(--line); }
+.hof-treffer li > div { display: grid; flex: 1 1 10rem; }
+.hof-treffer .meta { margin: 0; padding: 0; }

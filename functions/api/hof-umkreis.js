@@ -24,7 +24,7 @@ export async function onRequestGet({ request, env }) {
     ]);
     const eigene = hoefeNahe(index, [point], km);
     // Ein einzelner „Routenpunkt“ zu Hause: detourKm ist dann die Fahrt hin und zurück.
-    const hoflaeden = parseHoflaeden(zusammenfuehren(value, eigene), [point], [0], { max: 60 }).sort((a, b) => a.entfernungKm - b.entfernungKm);
+    const hoflaeden = parseHoflaeden(zusammenfuehren(value, eigene, index), [point], [0], { max: 60 }).sort((a, b) => a.entfernungKm - b.entfernungKm);
     return json({ hoflaeden, sprit: sprit && { price: sprit.price, date: sprit.date, fuel }, quelle: 'OpenStreetMap' });
   } catch (err) {
     return handleError(err);

@@ -33,6 +33,23 @@
     <div id="hof-status" class="card hof-status" hidden></div>
 
     <form id="hof-form" class="card hof-form" novalidate>
+      <fieldset class="hof-vorhanden" id="hof-vorhanden">
+        <legend>Bist du schon auf der Karte?</legend>
+        <div id="hof-suche-box">
+          <p class="meta">Viele Höfe kennt die App schon. Such deinen und übernimm ihn, dann musst du weniger tippen und bist nicht doppelt zu sehen.</p>
+          <div class="hof-vorhanden-suche">
+            <input id="hof-ort-suche" maxlength="60" placeholder="Dein Ort oder PLZ" aria-label="Dein Ort oder deine Postleitzahl" autocomplete="postal-code">
+            <button type="button" class="ghost compact" id="hof-ort-knopf">Suchen</button>
+          </div>
+          <p id="hof-ort-status" class="meta small" role="status" aria-live="polite"></p>
+          <ul id="hof-treffer" class="hof-treffer"></ul>
+        </div>
+        <div id="hof-verknuepft" hidden>
+          <p><strong>✓ Mit deinem Karteneintrag verknüpft.</strong> Sobald du speicherst, ersetzt dein eigener Eintrag den alten.</p>
+          <button type="button" class="link-btn" id="hof-loesen">Das ist doch nicht mein Hof</button>
+        </div>
+      </fieldset>
+
       <h3>Dein Hof</h3>
       <div class="row">
         <label class="wide">Name des Hofs oder Ladens <input name="name" required maxlength="80" placeholder="z. B. Hofladen Sonnenhof"></label>
@@ -55,6 +72,10 @@
       <p class="meta small">Prüf die Nadel und zieh sie notfalls genau auf deinen Hof oder Automaten. Tippen auf die Karte setzt sie auch.</p>
       <div id="hof-karte" class="hof-karte" aria-label="Karte zur Lage des Hofs"></div>
       <p id="hof-lage" class="meta small"></p>
+      <div id="hof-nachbarn" class="hof-vorhanden-hinweis" hidden>
+        <p><strong>Hier in der Nähe gibt es schon einen Eintrag. Ist das dein Hof?</strong></p>
+        <ul id="hof-nachbarn-liste" class="hof-treffer"></ul>
+      </div>
 
       <h3>Was gibt es bei dir?</h3>
       <div class="hof-checks" id="hof-produkte"></div>
