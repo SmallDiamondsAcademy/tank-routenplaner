@@ -2,7 +2,8 @@ import { showHoflaeden } from './hoflaeden.js';
 import { setupEinkaufstour } from './einkaufstour.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
-import { setTrip, setupLive, liveActive } from './live.js';
+import { setTrip, setupLive, liveActive, resumeLive } from './live.js';
+import { FORM_KEY, FORM_EVENT, formularGueltig } from './update-core.js';
 import { detectRefuel, buildEntry, addEntry, startReference } from './getankt.js';
 import { setupErsparnis } from './ersparnis.js';
 import { attachLocation } from './standort.js';
@@ -249,7 +250,40 @@ function speichereVorliebe(v) {
 
 // Erst jetzt, da der Absende-Handler hängt, eine geteilte Fahrt aus dem Link öffnen,
 // und erst, wenn die Datenschutzhinweise bestätigt sind (sonst gingen Orte schon vorher an den Server).
-datenschutzBereit().then(openSharedTrip);
+datenschutzBereit().then(() => {
+  const weiter = nachUpdateWeiter();
+  if (!weiter) openSharedTrip();
+});
+
+// ---------- Automatisches Update (update.js): Eingaben und geplante Fahrt mitnehmen ----------
+window.addEventListener(FORM_EVENT, () => {
+  const { start, end, rangeKm } = form.elements;
+  const f = {
+    at: Date.now(), start: start.value, end: end.value, rangeKm: rangeKm.value,
+    lastStart: lastStart && lastStart.label === start.value ? lastStart : null,
+    geplant: !$('#result').hidden,
+  };
+  try { sessionStorage.setItem(FORM_KEY, JSON.stringify(f)); } catch { /* egal */ }
+});
+
+function nachUpdateWeiter() {
+  let f = null;
+  try {
+    f = JSON.parse(sessionStorage.getItem(FORM_KEY) || 'null');
+    sessionStorage.removeItem(FORM_KEY);
+  } catch { /* egal */ }
+  const live = resumeLive();
+  if (!formularGueltig(f)) return live;
+  const { start, end, rangeKm } = form.elements;
+  start.value = f.start;
+  end.value = f.end;
+  rangeKm.value = f.rangeKm ?? '';
+  if (f.lastStart?.coord) lastStart = f.lastStart;
+  updateAutoInfo();
+  // Die geplante Fahrt mit frischen Preisen wieder anzeigen. Während der Live-Fahrt nicht nötig.
+  if (f.geplant && !live && f.start && f.end) form.requestSubmit();
+  return true;
+}
 
 async function findPlace(text) {
   const res = await fetch(`/api/geocode?q=${encodeURIComponent(text)}`);

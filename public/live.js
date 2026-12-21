@@ -105,7 +105,7 @@ export function setupLive() {
 
 // ---------- Start und Ende ----------
 
-async function start(simulate) {
+async function start(simulate, restore = null) {
   if (!trip) return;
   if (!simulate && !navigator.geolocation) {
     alert('Dein Browser kann den Standort nicht bestimmen. Die Probefahrt funktioniert trotzdem.');
@@ -155,18 +155,24 @@ async function start(simulate) {
     traffic: { messages: [], at: 0, busy: false, announced: new Set(), handled: new Set(), detours: 0, offer: null },
   };
   if (s.noTank) s.targets = [];
+  if (restore) applySnapshot(restore);
   unlockAudio();
   document.body.classList.add('live-on');
   window.dispatchEvent(new CustomEvent('tankplaner:live', { detail: true }));
   $('#live').hidden = false;
   renderVoice();
   $('#live-sim').hidden = !simulate;
-  banner(simulate
+  banner(restore
+    ? `App aktualisiert${restore.version ? ` auf Version ${restore.version}` : ''}. Die Navigation läuft weiter.`
+    : simulate
     ? 'Probefahrt im Zeitraffer: So sehen Karte und Alarm unterwegs aus.'
-    : 'Live-Fahrt läuft. Lass die App offen, dann bleibt der Bildschirm an und der Alarm kommt.', 'info', 6000);
+    : 'Live-Fahrt läuft. Lass die App offen, dann bleibt der Bildschirm an und der Alarm kommt.', restore ? 'ok' : 'info', 6000);
   setupMap();
   hofStart({ map: liveMap, route, track: s.track, stop: hofAlsStopp });
   await keepAwake();
+  if (restore && s) {
+    banner(`App aktualisiert${restore.version ? ` auf Version ${restore.version}` : ''}. Die Navigation läuft weiter.${s.wakeLock ? '' : ' Bitte die automatische Bildschirmsperre verlängern.'}`, 'ok', 7000);
+  }
   askNotifications();
   history.pushState({ live: true }, '');
   window.addEventListener('popstate', onBack);
@@ -178,6 +184,83 @@ async function start(simulate) {
     s.watch = navigator.geolocation.watchPosition(onFix, onGeoError, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
     renderPanel();
   }
+}
+
+// ---------- Weiterfahren nach einem automatischen App-Update ----------
+// Vor dem Neuladen hält version.js den Stand der Fahrt in sessionStorage fest (nur dieser Tab, kein Server);
+// danach startet die Live-Fahrt mit derselben Route, denselben Stopps und derselben Restreichweite wieder.
+
+export const RESUME_KEY = 'tankplaner-update-fahrt';
+const RESUME_MAX_MS = 10 * 60 * 1000;
+
+/** Kann jetzt neu geladen werden, ohne die Fahrt zu stören? (Nicht kurz vor dem Abbiegen oder der Tankstelle.) */
+export function liveRuhig() {
+  if (!s) return true;
+  if (s.simulate || s.navigating || !s.navStarted) return false;
+  if (s.turnDistKm != null && s.turnDistKm < 1.5) return false;
+  if (s.distKm != null && s.distKm < 4) return false;
+  if (s.hofStop && Math.abs((s.hofStop.routeKm ?? 0) - s.progressKm) < 2) return false;
+  if (!$('#live-stau').hidden || !$('#live-tank').hidden || !$('#live-nachtanken').hidden) return false;
+  return true;
+}
+
+/** Laufende Fahrt als JSON-fähiges Objekt (null ohne echte Fahrt). */
+export function liveSnapshot(version = null) {
+  if (!s || s.simulate || !trip) return null;
+  const sets = (x) => [...x];
+  return {
+    at: Date.now(),
+    version,
+    trip,
+    route: { coords: s.track.coords, distanceKm: s.track.totalKm, steps: s.steps },
+    st: {
+      targets: s.targets, allStations: s.allStations, done: sets(s.done), visited: sets(s.visited),
+      fired: [...s.fired].map(([k, v]) => [k, sets(v)]), rangeFired: sets(s.rangeFired),
+      startRangeKm: s.startRangeKm, startRef: s.startRef, noTank: s.noTank, pricesAt: s.pricesAt, lastRefresh: s.lastRefresh,
+      idx: s.idx, progressKm: s.progressKm, baseKm: s.baseKm, viaLegs: s.viaLegs,
+      turnFired: [...s.turnFired].map(([k, v]) => [k, sets(v)]),
+      reroutes: s.reroutes, odometerKm: s.odometerKm, lastFix: s.lastFix, heading: s.heading, avgKmh: s.avgKmh,
+      arrived: s.arrived, avoid: s.avoid, preference: s.preference, stuetz: s.stuetz, hofStop: s.hofStop || null,
+      declined: sets(s.topup.declined), topupAt: s.topup.at,
+      traffic: { announced: sets(s.traffic.announced), handled: sets(s.traffic.handled), detours: s.traffic.detours },
+    },
+  };
+}
+
+function applySnapshot(snap) {
+  const st = snap.st;
+  s.track = buildTrack(snap.route.coords, snap.route.distanceKm);
+  s.steps = snap.route.steps || [];
+  Object.assign(s, {
+    targets: st.targets, allStations: st.allStations, done: new Set(st.done), visited: new Set(st.visited),
+    fired: new Map(st.fired.map(([k, v]) => [k, new Set(v)])), rangeFired: new Set(st.rangeFired),
+    startRangeKm: st.startRangeKm, startRef: st.startRef, noTank: st.noTank, pricesAt: st.pricesAt, lastRefresh: st.lastRefresh,
+    idx: st.idx, progressKm: st.progressKm, baseKm: st.baseKm, viaLegs: st.viaLegs,
+    turnFired: new Map(st.turnFired.map(([k, v]) => [k, new Set(v)])),
+    reroutes: st.reroutes, odometerKm: st.odometerKm, lastFix: st.lastFix, heading: st.heading, avgKmh: st.avgKmh,
+    arrived: st.arrived, avoid: st.avoid || [], preference: st.preference, stuetz: st.stuetz, hofStop: st.hofStop,
+    // Route steht schon (mit Abbiegehinweisen): nicht neu bei openrouteservice anfragen.
+    navStarted: true,
+  });
+  s.topup.declined = new Set(st.declined);
+  s.topup.at = st.topupAt;
+  Object.assign(s.traffic, { announced: new Set(st.traffic.announced), handled: new Set(st.traffic.handled), detours: st.traffic.detours });
+}
+
+/** Nach dem Neuladen: gemerkte Fahrt fortsetzen. Liefert true, wenn eine Fahrt wieder läuft. */
+export function resumeLive() {
+  let snap = null;
+  try {
+    snap = JSON.parse(sessionStorage.getItem(RESUME_KEY) || 'null');
+    sessionStorage.removeItem(RESUME_KEY);
+  } catch { return false; }
+  if (!snap?.trip || !snap.route?.coords?.length || Date.now() - snap.at > RESUME_MAX_MS) return false;
+  setTrip(snap.trip);
+  start(false, snap);
+  // iPhone: Ton und Ansage brauchen nach dem Neuladen einen Fingertipp.
+  const freigeben = () => { if (s) unlockAudio(); };
+  document.addEventListener('pointerdown', freigeben, { once: true, capture: true });
+  return true;
 }
 
 function stop() {

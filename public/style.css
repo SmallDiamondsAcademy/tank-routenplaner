@@ -1169,3 +1169,26 @@ a.ghost.button { display: inline-flex; align-items: center; justify-content: cen
 .ers-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end; margin-top: .5rem; }
 .ers-form input { width: 7rem; }
 @media (max-width: 420px) { .ers-kachel strong { font-size: 1.15rem; } .ers-kachel { padding: .55rem .6rem; } }
+
+/* ---------- Sicherung der eigenen Daten ---------- */
+.sicherung > .meta { margin: .3rem 0 .6rem; }
+.sicherung-stand { font-weight: 600; color: var(--text); }
+.sicherung-knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+.sicherung-knoepfe button { display: inline-flex; align-items: center; gap: .45rem; }
+.sicherung-knoepfe svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sicherung-admin { display: flex; align-items: center; gap: .5rem; text-transform: none; letter-spacing: 0; font-size: .88rem; font-weight: 500; margin: .4rem 0; }
+.sicherung-admin input { width: auto; min-height: 0; }
+.sicherung-warnung { color: var(--amber); }
+.sicherung-code { margin-top: .6rem; }
+.sicherung-code summary { cursor: pointer; color: var(--muted); font-size: .88rem; padding: .5rem 0; }
+.sicherung-code textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 13px; }
+
+/* Kurze Meldung nach einem automatischen Update */
+.update-toast {
+  position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3000;
+  background: var(--ink, #112620); color: #fff; padding: .75rem 1.1rem; border-radius: 999px; box-shadow: var(--shadow-lg);
+  font-size: .9rem; font-weight: 600; max-width: calc(100vw - 2rem); text-align: center; transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.update-toast.weg { opacity: 0; transform: translate(-50%, 10px); }
+#sicherung-meldung.error { color: var(--bad); }
+.sicherung-admin[hidden] { display: none; }
