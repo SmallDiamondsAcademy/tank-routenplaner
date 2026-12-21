@@ -10,3 +10,7 @@ crons = ["*/15 * * * *"]
 
 [vars]
 APP_URL = "https://tank-routenplaner.pages.dev"
+
+# Cloudflare baut für jeden Pull Request eine Vorschau und verlangt dafür diesen Block. Bewusst leer:
+# Ohne APP_URL kann eine Vorschau die echte App nicht anstoßen.
+[previews]
