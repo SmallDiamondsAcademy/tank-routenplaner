@@ -76,6 +76,10 @@ Einrichtung (einmalig):
 
 Hinweis: GitHub pausiert zeitgesteuerte Workflows, wenn das Repository 60 Tage keine Commits hatte. Dann unter Actions → „Preis-Alarm prüfen“ wieder aktivieren.
 
+### Höfe und Betreiber-Nachrichten
+
+Hofläden tragen sich unter `/hof-eintragen.html` selbst ein und sind nach der automatischen Prüfung (Pflichtfelder, Wortfilter, Limits) sofort sichtbar, ebenso ihre Änderungen (`lib/hoefe.js`). Anschauen muss der Betreiber nur Sonderfälle: gleicher Name am gleichen Ort, mehrfach gemeldete und zuvor ausgeblendete Höfe. Im Reiter „Betrieb“ (`/#admin`, Secret `WUENSCHE_ADMIN_KEY`) schaltet er Push-Nachrichten für sein Gerät ein (`lib/betreiber.js`): sofort bei neuem Hof, Meldung und Druck-Anfrage, dazu ab 8 Uhr eine Zusammenfassung, wenn es Neues gibt. Anleitung für Höfe: `/hof-anleitung.html`.
+
 ### Lokal testen
 
 ```bash

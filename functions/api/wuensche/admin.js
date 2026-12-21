@@ -1,35 +1,24 @@
 import { json, error } from '../../../lib/http.js';
-import { kv, listAlarmIds } from '../../../lib/alarm-store.js';
+import { kv } from '../../../lib/alarm-store.js';
+import { adminSperre } from '../../../lib/betreiber.js';
 import { fail } from '../alarm/index.js';
 import { publicWunsch } from './index.js';
 import {
-  isAdmin, isWunschId, loadWunsch, saveWunsch, deleteWunsch, listWuensche, createIssue, STATUS, ANTWORT_MAX,
+  isWunschId, loadWunsch, saveWunsch, deleteWunsch, listWuensche, createIssue, STATUS, ANTWORT_MAX,
 } from '../../../lib/wuensche.js';
 
 // Nur für den Betreiber. Header "x-admin-key" muss dem Secret WUENSCHE_ADMIN_KEY entsprechen.
-// GET  /api/wuensche/admin  → alle Wünsche (ungecacht, mit GitHub-Issue-Nummer) und Kennzahlen zum Betrieb
+// GET  /api/wuensche/admin  → alle Wünsche (ungecacht, mit GitHub-Issue-Nummer)
 // POST /api/wuensche/admin  Body: { id, freischalten?, status?, antwort?, loeschen? }
 //   freischalten: macht den Wunsch öffentlich und legt (falls eingerichtet) das GitHub-Issue an.
 
-function guard(request, env) {
-  if (!env?.WUENSCHE_ADMIN_KEY) return error('Der Admin-Zugang ist noch nicht eingerichtet: In Cloudflare fehlt das Secret WUENSCHE_ADMIN_KEY.', 503);
-  if (!isAdmin(request, env)) return error('Falscher Admin-Schlüssel.', 401);
-  return null;
-}
-
 export async function onRequestGet({ request, env }) {
   try {
-    const denied = guard(request, env);
+    const denied = adminSperre(request, env);
     if (denied) return denied;
     const store = kv(env);
-    const [list, alarme] = await Promise.all([listWuensche(store), listAlarmIds(store).catch(() => [])]);
     return json({
-      wuensche: list,
-      betrieb: {
-        alarme: alarme.length,
-        tankerkoenig: Boolean(env.TANKERKOENIG_API_KEY),
-        ors: Boolean(env.ORS_API_KEY),
-      },
+      wuensche: await listWuensche(store),
       github: Boolean(env.GITHUB_TOKEN && env.GITHUB_REPO),
       repo: env.GITHUB_REPO || null,
     });
@@ -40,7 +29,7 @@ export async function onRequestGet({ request, env }) {
 
 export async function onRequestPost({ request, env }) {
   try {
-    const denied = guard(request, env);
+    const denied = adminSperre(request, env);
     if (denied) return denied;
     const body = await request.json().catch(() => null);
     if (!isWunschId(body?.id)) return error('Unbekannter Wunsch.');

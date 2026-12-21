@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anleitung für Höfe · Goldroute</title>
+  <meta name="description" content="Schritt für Schritt: Hofladen kostenlos eintragen, Preisliste pflegen, Specials und Hoffeste ankündigen, QR-Aushang drucken.">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Neue Funktion für Höfe: einen Abschnitt ergänzen und im Inhaltsverzeichnis verlinken (test/hof-anleitung.test.js prüft die Ziele). -->
+  <header class="top">
+    <a class="brand" href="/"><img src="/icons/icon.svg" alt="" width="32" height="32"><h1>Goldroute</h1></a>
+  </header>
+  <main class="legal anleitung">
+    <div class="card">
+      <p class="eyebrow">Für Hofläden, Erzeuger und Hofautomaten</p>
+      <h2>So pflegst du deinen Hof selbst</h2>
+      <p>Dein Eintrag ist kostenlos und gehört dir: Du trägst ihn ein, du änderst ihn, du löschst ihn. Ohne Konto, ohne Passwort,
+        ohne Warten. Was du speicherst, sehen die Nutzer sofort. Zum Eintragen brauchst du etwa zehn Minuten.</p>
+      <p class="nicht-drucken"><a class="primary button" href="/hof-eintragen.html">Hof eintragen oder bearbeiten</a></p>
+      <nav class="anl-inhalt" aria-label="Inhalt">
+        <a href="#eintragen">1. Eintragen</a>
+        <a href="#link">2. Bearbeitungslink</a>
+        <a href="#preise">3. Preise ändern</a>
+        <a href="#tabelle">Preisliste mit Excel</a>
+        <a href="#zeiten">4. Öffnungszeiten</a>
+        <a href="#specials">5. Specials &amp; Feste</a>
+        <a href="#qr">6. QR-Aushang</a>
+        <a href="#fragen">Häufige Fragen</a>
+      </nav>
+    </div>
+
+    <section class="card anl-abschnitt" id="eintragen">
+      <h3>1. Hof eintragen</h3>
+      <ol>
+        <li>Öffne <a href="/hof-eintragen.html">Dein Hof in der App</a> und gib Name und Adresse an.</li>
+        <li>Tipp auf <strong>📍 Adresse auf der Karte zeigen</strong>. Zieh die Nadel genau auf deinen Laden oder Automaten, dorthin führt die Navigation.</li>
+        <li>Kreuz an, was es bei dir gibt. Preise kannst du gleich oder später eintragen.</li>
+        <li>Gib eine E-Mail-Adresse für Rückfragen an. Sie wird nie angezeigt.</li>
+        <li>Tipp auf <strong>Hof kostenlos eintragen</strong>. Fertig, dein Hof ist sichtbar.</li>
+      </ol>
+    </section>
+
+    <section class="card anl-abschnitt" id="link">
+      <h3>2. Bearbeitungslink sichern (wichtig!)</h3>
+      <p>Direkt nach dem Eintragen bekommst du deinen <strong>persönlichen Bearbeitungslink</strong>. Er ist dein Schlüssel: Nur damit änderst du deinen Hof.</p>
+      <ul>
+        <li>Tipp auf <strong>Link an mich mailen</strong> oder kopiere ihn in deine Notizen.</li>
+        <li>Das Gerät, mit dem du dich eingetragen hast, merkt sich den Link. Für jedes andere Gerät brauchst du ihn.</li>
+        <li>Gib ihn nur Leuten, die den Eintrag pflegen dürfen, zum Beispiel deiner Familie. Wer den Link hat, kann alles ändern.</li>
+      </ul>
+    </section>
+
+    <section class="card anl-abschnitt" id="preise">
+      <h3>3. Preise ändern</h3>
+      <ol>
+        <li>Öffne deinen Bearbeitungslink und geh zu <strong>Produkt- und Preisliste</strong>.</li>
+        <li>Tipp den neuen Preis ein, zum Beispiel <em>3,90</em>. Mit <strong>＋ Produkt hinzufügen</strong> kommt etwas dazu, mit <strong>✕</strong> fällt etwas weg.</li>
+        <li>Tipp auf <strong>Preise speichern</strong>. Nach etwa einer Minute stehen die Preise überall: in der App, auf deiner Hof-Seite und hinter deinem QR-Code.</li>
+      </ol>
+      <p>Die <strong>Kategorie</strong> sorgt dafür, dass dich jemand findet, der zum Beispiel „Eier“ auf der Einkaufsliste hat.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="tabelle">
+      <h3>Viele Produkte? Preisliste mit Excel</h3>
+      <p>Bis zu 80 Produkte passen in die Liste. Am Computer geht das am schnellsten mit einer Tabelle:</p>
+      <ol>
+        <li>Klapp unter der Preisliste <strong>Mit Excel-Tabelle geht es schneller</strong> auf und tipp auf <strong>⬇ Vorlage herunterladen</strong>. Hast du schon Preise eingetragen, stehen sie in der Datei.</li>
+        <li>Öffne die Datei in Excel, Numbers oder LibreOffice. Lass die erste Zeile stehen und trag darunter pro Zeile ein Produkt ein.</li>
+        <li>Speichere sie als <strong>CSV</strong>. In Excel: <em>Datei → Speichern unter → CSV UTF-8 (durch Trennzeichen getrennt)</em>. In Numbers: <em>Ablage → Exportieren → CSV</em>.</li>
+        <li>Tipp auf <strong>⬆ Tabelle hochladen</strong>, wähl die Datei und prüf die Liste.</li>
+        <li><strong>Preise speichern</strong> nicht vergessen.</li>
+      </ol>
+      <div class="anl-tabelle"><table class="hof-vorschau">
+        <thead><tr><th>Produkt</th><th>Kategorie</th><th class="num">Preis in Euro</th><th>Einheit</th><th>Hinweis</th></tr></thead>
+        <tbody>
+          <tr><td>Eier Freiland</td><td>Eier</td><td class="num">3,90</td><td>10 Stück</td><td>täglich frisch</td></tr>
+          <tr><td>Kartoffeln festkochend</td><td>Kartoffeln</td><td class="num">4,50</td><td>5 kg</td><td></td></tr>
+          <tr><td>Hofkäse mittelalt</td><td>Käse</td><td class="num">2,40</td><td>100 g</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta">Eine hochgeladene Tabelle ersetzt die ganze Liste. Der Preis darf leer bleiben, das Produkt nicht.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="zeiten">
+      <h3>4. Öffnungszeiten</h3>
+      <p>Hak im Wochenplan die Tage an, an denen offen ist, und stell die Uhrzeiten ein, auf Wunsch mit Mittagspause. Für Automaten gibt es <strong>Rund um die Uhr</strong>.
+        Die App zeigt dann „Jetzt offen“ und schickt dir nur Leute, die auch vor offener Tür stehen. Für Ferien oder Winterpause nutzt du das Hinweisfeld darunter.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="specials">
+      <h3>5. Saison-Specials und Hoffeste</h3>
+      <ul>
+        <li><strong>🎁 Specials:</strong> Weihnachtsgänse, Spargel, Erdbeeren … Titel, Zeitraum und auf Wunsch einen Preis eintragen. Fünf gehen gleichzeitig, jedes bis zu 120 Tage. Wer in der Nähe fährt, bekommt einen Tipp.</li>
+        <li><strong>🎪 Hoffeste und Termine:</strong> Datum, Uhrzeit und was die Gäste erwartet. Sie erscheinen auch in den Genussrouten.</li>
+      </ul>
+      <p>Beides verschwindet nach dem Enddatum von selbst.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="qr">
+      <h3>6. QR-Aushang und eigene Hof-Seite</h3>
+      <ol>
+        <li>Auf deiner Bearbeitungsseite findest du <strong>🖨 Dein QR-Code zum Ausdrucken</strong>: Aushang A4, Tischaufsteller und Aufkleber.</li>
+        <li>Vorlage öffnen, dann <strong>Drucken</strong> oder <strong>Als PDF sichern</strong>.</li>
+        <li>An Ladentür, Kasse oder Automat hängen. Kunden scannen den Code und sehen deine aktuellen Preise. Einmal drucken genügt, der Code bleibt gleich.</li>
+      </ol>
+      <p>Der Code führt auf deine <strong>eigene Hof-Seite</strong>. Ihren Link kannst du auch bei Facebook, WhatsApp oder auf Visitenkarten nutzen. Hast du schon eine Webseite, baust du deine Preisliste dort mit dem Einbau-Code ein.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="fragen">
+      <h3>Häufige Fragen</h3>
+      <h4>Was kostet das?</h4>
+      <p>Nichts. Eintrag, Hof-Seite und Druckvorlagen sind kostenlos.</p>
+      <h4>Ich habe meinen Bearbeitungslink verloren.</h4>
+      <p>Öffne <a href="/hof-eintragen.html">die Eintragsseite</a> auf dem Gerät, mit dem du dich eingetragen hast, dann ist alles wieder da. Klappt das nicht, schreib uns über das <a href="/impressum.html">Impressum</a>, am besten von der E-Mail-Adresse, die du beim Eintragen angegeben hast.</p>
+      <h4>Mein Eintrag „wird angeschaut“. Warum?</h4>
+      <p>Das passiert selten: wenn es am gleichen Ort schon einen Hof mit deinem Namen gibt oder wenn Nutzer deinen Eintrag gemeldet haben. Wir schauen dann kurz nach.</p>
+      <h4>Ein Text wird nicht angenommen.</h4>
+      <p>Links gehören ins Feld „Webseite“, in anderen Feldern sind sie gesperrt. Auch grobe Schimpfwörter lehnt die App ab.</p>
+      <h4>Wie lösche ich meinen Hof?</h4>
+      <p>Bearbeitungslink öffnen, ganz unten <strong>Eintrag löschen</strong>. Alle Daten sind sofort weg.</p>
+    </section>
+
+    <p class="anl-zurueck"><a class="primary button" href="/hof-eintragen.html">Hof eintragen oder bearbeiten</a></p>
+    <p class="meta legal-links"><a href="/hof-bedingungen.html">Bedingungen für Höfe</a> · <a href="/datenschutz.html#hoefe">Datenschutz</a> · <a href="/impressum.html">Impressum</a> · <a href="/">Zur Goldroute</a></p>
+  </main>
+</body>
+</html>

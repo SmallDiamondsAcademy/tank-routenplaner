@@ -2,6 +2,7 @@
 // Kein Zähler, keine Cookies, nichts wird gespeichert.
 
 import { statusText } from './oeffnung-core.js';
+import './hof-melden.js';
 
 // „Jetzt offen · bis 18:00 Uhr“ nach der Uhr des Besuchers.
 document.querySelectorAll('.hs-status[data-plan]').forEach((el) => {

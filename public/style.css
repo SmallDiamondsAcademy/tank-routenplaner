@@ -1471,3 +1471,44 @@ main.anleitung .hint { margin-top: .75rem; }
 .einkauf-stopps { margin: .6rem 0 1rem; padding-left: 1.3rem; display: grid; gap: .9rem; }
 .einkauf-stopps li > span { display: block; margin-top: .15rem; }
 .einkauf-stopps button { margin-top: .45rem; }
+
+.admin-pause { margin: .5rem 0; padding: .5rem .7rem; border-radius: 10px; background: var(--amber-soft); }
+
+/* Preisliste direkt im Formular bearbeiten (hof-eintragen.html) */
+.hof-preise { display: grid; gap: .6rem; margin-top: .7rem; }
+.hof-preis { display: grid; grid-template-columns: minmax(0, 2fr) 5.5rem minmax(0, 1.2fr) auto; gap: .4rem; padding: .6rem; border: var(--hair); border-radius: var(--radius-sm); background: var(--card-2); }
+.hof-preis .p-name { grid-column: 1; grid-row: 1; }
+.hof-preis .p-preis { grid-column: 2; grid-row: 1; text-align: right; }
+.hof-preis .p-einheit { grid-column: 3; grid-row: 1; }
+.hof-preis .p-weg { grid-column: 4; grid-row: 1; min-width: 2.8rem; padding: 0 .6rem; }
+.hof-preis .p-kat { grid-column: 1; grid-row: 2; }
+.hof-preis .p-hinweis { grid-column: 2 / -1; grid-row: 2; }
+.hof-preis input, .hof-preis select { width: 100%; min-width: 0; }
+.hof-preise-knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .7rem; }
+@media (max-width: 560px) {
+  .hof-preis { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; }
+  .hof-preis .p-name { grid-column: 1 / 3; }
+  .hof-preis .p-weg { grid-column: 3; }
+  .hof-preis .p-preis { grid-column: 1; grid-row: 2; }
+  .hof-preis .p-einheit { grid-column: 2 / -1; grid-row: 2; }
+  .hof-preis .p-kat { grid-column: 1 / -1; grid-row: 3; }
+  .hof-preis .p-hinweis { grid-column: 1 / -1; grid-row: 4; }
+}
+/* Betreiber-Übersicht */
+.admin-heute { font-weight: 650; }
+.admin-heute.warn { padding: .6rem .8rem; border-radius: 10px; background: var(--amber-soft); }
+.admin-zahlen small { font-size: .85rem; color: var(--muted); }
+.admin-kopf-knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+.admin-hoefe-alle { list-style: none; margin: .6rem 0 0; padding: 0; }
+.admin-hoefe-alle > li { padding: .8rem 0; border-top: 1px solid var(--line); }
+.admin-hoefe-alle p { margin: .25rem 0; }
+.admin-hof-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.admin-hof-knoepfe { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.admin-technik { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: .45rem 1rem; margin: .4rem 0 0; font-size: .95rem; }
+.admin-technik dt { color: var(--muted); }
+.admin-technik dd { margin: 0; }
+.admin-technik .error, [data-push-status].error { color: var(--bad); }
+/* Anleitung für Höfe */
+.anl-tabelle { overflow-x: auto; }
+@media print { .top, .anl-inhalt, .anl-zurueck, .legal-links, .nicht-drucken { display: none; } .card { box-shadow: none; break-inside: avoid; } }
+.hof-preise-knoepfe [hidden], .admin-kopf-knoepfe [hidden] { display: none; }

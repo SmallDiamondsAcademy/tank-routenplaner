@@ -91,42 +91,47 @@ test('Eingetragene Höfe ersetzen den OSM-Hof an derselben Stelle und erscheinen
   assert.ok(s.detourKm >= 0);
 });
 
-test('Ablauf: eintragen, nicht öffentlich, freischalten, ändern als Entwurf, übernehmen, löschen', async () => {
+test('Ablauf: eintragen, sofort öffentlich, selbst ändern, ausblenden bleibt ausgeblendet, löschen', async () => {
   const env = { ALARME: fakeKv(), WUENSCHE_ADMIN_KEY: 'geheim' };
   let res = await eintragen({ request: req('/api/hoefe', HOF), env });
   assert.equal(res.status, 201);
-  const { schluessel, id } = await res.json();
+  const { schluessel, id, status } = await res.json();
+  assert.equal(status, 'aktiv');
   assert.ok(parseSchluessel(schluessel));
   assert.ok(![...env.ALARME.data.values()].some((e) => e.value.includes(schluessel.split('.')[1])), 'Geheimnis nur als Hash gespeichert');
-  assert.deepEqual(index(env), [], 'vor Freischaltung nicht öffentlich');
+  assert.equal(index(env)[0].name, 'Hofladen Sonnenhof', 'ohne Freigabe sichtbar');
+  assert.equal(index(env)[0].email, undefined, 'keine E-Mail im öffentlichen Index');
 
   // falscher Schlüssel
   res = await eigenGet({ request: req('/api/hoefe/eintrag', null, { 'x-hof-schluessel': `${id}.${'0'.repeat(32)}` }), env });
   assert.equal(res.status, 404);
   const meins = { 'x-hof-schluessel': schluessel };
-  res = await eigenGet({ request: req('/api/hoefe/eintrag', null, meins), env });
-  assert.equal((await res.json()).hof.status, 'pruefung');
 
-  // Admin
+  // Admin: Liste ohne persönliche Angaben, Einzelansicht mit allem außer dem Schlüssel
   assert.equal((await adminGet({ request: req('/api/hoefe/admin'), env })).status, 401);
-  res = await adminGet({ request: req('/api/hoefe/admin', null, ADMIN), env });
-  const liste = (await res.json()).hoefe;
-  assert.equal(liste[0].email, 'hof@example.de');
-  assert.equal(liste[0].schluessel, undefined);
-  res = await adminPost({ request: req('/api/hoefe/admin', { id, aktion: 'freischalten' }, ADMIN), env });
-  assert.equal((await res.json()).hof.status, 'aktiv');
-  let idx = index(env);
-  assert.equal(idx.length, 1);
-  assert.equal(idx[0].email, undefined, 'keine E-Mail im öffentlichen Index');
+  const [zeile] = (await (await adminGet({ request: req('/api/hoefe/admin', null, ADMIN), env })).json()).hoefe;
+  assert.deepEqual([zeile.name, zeile.preise, zeile.email, zeile.scans.gesamt], ['Hofladen Sonnenhof', 1, undefined, 0]);
+  assert.equal((await adminGet({ request: req(`/api/hoefe/admin?id=${id}`), env })).status, 401);
+  const { hof: voll } = await (await adminGet({ request: req(`/api/hoefe/admin?id=${id}`, null, ADMIN), env })).json();
+  assert.deepEqual([voll.email, voll.schluessel], ['hof@example.de', undefined]);
+  assert.equal((await adminGet({ request: req('/api/hoefe/admin?id=gibtsnicht', null, ADMIN), env })).status, 404);
 
-  // Änderung durch den Hof wartet als Entwurf
-  res = await eigenPost({ request: req('/api/hoefe/eintrag', { ...HOF, name: 'Sonnenhof NEU' }, meins), env });
-  assert.equal((await res.json()).hof.entwurf.name, 'Sonnenhof NEU');
-  idx = index(env);
-  assert.equal(idx[0].name, 'Hofladen Sonnenhof', 'alte Fassung bleibt sichtbar');
-  await adminPost({ request: req('/api/hoefe/admin', { id, aktion: 'aenderung-uebernehmen' }, ADMIN), env });
-  idx = index(env);
-  assert.equal(idx[0].name, 'Sonnenhof NEU');
+  // Änderung durch den Hof ist sofort sichtbar
+  const speichern = (teil) => eigenPost({ request: req('/api/hoefe/eintrag', { ...HOF, ...teil }, meins), env });
+  res = await speichern({ name: 'Sonnenhof NEU', sortiment: [{ produkt: 'Eier', preis: '3,20' }] });
+  assert.equal((await res.json()).hof.entwurf, null);
+  assert.deepEqual([index(env)[0].name, index(env)[0].sortiment[0].preis], ['Sonnenhof NEU', 3.2]);
+
+  // Ausgeblendet: Speichern macht den Hof nicht wieder sichtbar, erst der Betreiber
+  const admin = (aktion) => adminPost({ request: req('/api/hoefe/admin', { id, aktion }, ADMIN), env });
+  await admin('sperren');
+  assert.deepEqual(index(env), []);
+  res = await speichern({ name: 'Sonnenhof NEU', sortiment: HOF.sortiment });
+  assert.equal((await res.json()).hof.status, 'pruefung');
+  await speichern({ name: 'Sonnenhof NEU', sortiment: HOF.sortiment });
+  assert.deepEqual(index(env), []);
+  await admin('freischalten');
+  assert.equal(index(env).length, 1);
 
   // in der Einkaufstour (Umkreis) sichtbar
   globalThis.fetch = async () => Response.json({ elements: [] });
@@ -142,13 +147,25 @@ test('Ablauf: eintragen, nicht öffentlich, freischalten, ändern als Entwurf, �
   assert.equal(env.ALARME.data.has(`hof:${id}`), false);
 });
 
+test('Gleicher Name am gleichen Ort: neuer Hof und Umbenennung warten auf den Betreiber', async () => {
+  const env = { ALARME: fakeKv(), WUENSCHE_ADMIN_KEY: 'geheim' };
+  await eintragen({ request: req('/api/hoefe', HOF), env });
+  const zweiter = await (await eintragen({ request: req('/api/hoefe', { ...HOF, name: 'hofladen  SONNENHOF' }), env })).json();
+  assert.equal(zweiter.status, 'pruefung');
+  const dritter = await (await eintragen({ request: req('/api/hoefe', { ...HOF, name: 'Hof Drei' }), env })).json();
+  assert.equal(dritter.status, 'aktiv');
+  const res = await eigenPost({ request: req('/api/hoefe/eintrag', HOF, { 'x-hof-schluessel': dritter.schluessel }), env });
+  assert.equal((await res.json()).hof.entwurf.name, HOF.name);
+  assert.deepEqual(index(env).map((h) => h.name).sort(), ['Hof Drei', 'Hofladen Sonnenhof']);
+});
+
 test('Tageslimit für neue Einträge', async () => {
   const env = { ALARME: fakeKv() };
   for (let i = 0; i < 3; i++) assert.equal((await eintragen({ request: req('/api/hoefe', HOF), env })).status, 201);
   assert.equal((await eintragen({ request: req('/api/hoefe', HOF), env })).status, 429);
 });
 
-test('Hof holt Druckvorlage schon vor der Freischaltung, fragt Druck an, Betreiber erledigt sie', async () => {
+test('Hof holt Druckvorlage, fragt Druck an, Betreiber erledigt sie', async () => {
   const env = { ALARME: fakeKv(), WUENSCHE_ADMIN_KEY: 'geheim' };
   const { id, schluessel } = await (await eintragen({ request: req('/api/hoefe', HOF), env })).json();
   const meins = { 'x-hof-schluessel': schluessel };

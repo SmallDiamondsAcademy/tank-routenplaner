@@ -8,6 +8,7 @@ import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
 import { hoefeMitFesten, kommendeFeste, festZeile } from './hof-feste.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
+import { meldenKnopf } from './hof-melden.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
 const EINKAUF_KEY = 'tankplaner-live-einkauf'; // „Unterwegs einkaufen?“ an/aus
@@ -242,6 +243,7 @@ function hofCard(h, liste) {
       <div class="hof-links">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
         ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}
+        ${meldenKnopf(h)}
       </div>
     </div>`;
 }

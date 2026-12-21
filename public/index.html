@@ -18,6 +18,7 @@
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/hof-melden.css">
 </head>
 <body>
   <header class="top">
@@ -385,23 +386,44 @@
         <div class="card">
           <p class="eyebrow">Betreiber-Ansicht</p>
           <h2>So läuft die Goldroute</h2>
+          <p id="admin-heute" class="admin-heute"></p>
           <div id="admin-zahlen" class="admin-zahlen"></div>
-          <p id="github-info" class="meta small"></p>
+          <div class="row admin-kopf-knoepfe">
+            <button type="button" class="ghost compact" id="admin-neu-laden">Neu laden</button>
+            <button type="button" class="ghost compact" id="abmelden">Abmelden</button>
+          </div>
         </div>
-        <div class="wunsch-filter admin-filter" role="group" aria-label="Ansicht">
-          <button type="button" data-ansicht="pruefung" aria-pressed="true">Zu prüfen</button>
-          <button type="button" data-ansicht="offen" aria-pressed="false">Freigeschaltet</button>
-          <button type="button" data-ansicht="alle" aria-pressed="false">Alle</button>
-          <button type="button" id="admin-neu-laden">Neu laden</button>
-          <button type="button" id="abmelden">Abmelden</button>
+        <div class="card" id="admin-push">
+          <p class="eyebrow">Nachrichten aufs Handy</p>
+          <p data-push-text></p>
+          <div class="row admin-kopf-knoepfe">
+            <button type="button" class="primary compact" data-push-knopf></button>
+            <button type="button" class="ghost compact" data-push-probe hidden>Probe schicken</button>
+          </div>
+          <p class="meta small" data-push-status role="status" aria-live="polite"></p>
         </div>
-        <ol id="admin-liste" class="wunsch-liste"></ol>
         <div class="card" id="admin-hoefe-karte">
           <p class="eyebrow">Hofläden</p>
           <h2>Eingetragene Höfe</h2>
-          <p class="meta">Höfe tragen sich auf <a href="/hof-eintragen.html" target="_blank">/hof-eintragen.html</a> selbst ein und pflegen ihren Eintrag über ihren Bearbeitungslink.
-            Du musst nur freischalten, und bei späteren Änderungen auf „Übernehmen“ tippen.</p>
+          <p class="meta">Höfe tragen sich <a href="/hof-eintragen.html" target="_blank">selbst ein</a>, sind sofort sichtbar und pflegen Preise, Zeiten und Specials allein
+            (<a href="/hof-anleitung.html" target="_blank">Anleitung für Höfe</a>). Du musst nur etwas tun, wenn oben „Offen“ steht.</p>
           <div id="admin-hoefe"></div>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Wunschbox</p>
+          <h2>Wünsche der Nutzer</h2>
+          <p id="github-info" class="meta small"></p>
+          <div class="wunsch-filter admin-filter" role="group" aria-label="Ansicht">
+            <button type="button" data-ansicht="pruefung" aria-pressed="true">Zu prüfen</button>
+            <button type="button" data-ansicht="offen" aria-pressed="false">Freigeschaltet</button>
+            <button type="button" data-ansicht="alle" aria-pressed="false">Alle</button>
+          </div>
+          <ol id="admin-liste" class="wunsch-liste"></ol>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Technik</p>
+          <h2>Läuft alles?</h2>
+          <dl id="admin-technik" class="admin-technik"></dl>
         </div>
       </div>
       <p id="admin-status" class="meta" role="status" aria-live="polite"></p>
