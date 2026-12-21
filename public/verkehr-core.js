@@ -29,6 +29,15 @@ export function significant(m) {
   return m.what === 'Stehender Verkehr' || m.what === 'Stau';
 }
 
+// Wie wichtig ist eine Meldung für die Sprachansage? 'stau-gross' (Sperrung, ab 15 Minuten Verzögerung
+// oder stehender Verkehr ohne Zeitangabe), 'stau' (spürbar, ab 5 Minuten) oder null (nur auf dem Bildschirm).
+export function voiceKind(m) {
+  if (!significant(m)) return null;
+  if (m.kind === 'sperrung') return 'stau-gross';
+  if (m.delayMin != null) return m.delayMin >= 15 ? 'stau-gross' : 'stau';
+  return m.what === 'Stehender Verkehr' ? 'stau-gross' : 'stau';
+}
+
 // Stellen, die die Ausweichroute umfahren soll. Nicht direkt an Start, Ziel oder Tankstelle
 // (dort kann die Route nicht ausweichen), höchstens 3.
 export function avoidPoints(messages, keepClear = [], { fromKm = 0 } = {}) {

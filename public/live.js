@@ -5,10 +5,11 @@
 import {
   buildTrack, locate, targetsFrom, nextTarget, key, dueStage, rangeNow, rangeStatus,
   etaMin, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
-  turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenDistance,
+  turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenTurn,
+  VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks,
 } from './live-core.js';
 import { fetchTraffic } from './verkehr.js';
-import { significant, avoidPoints, delaySum, compareRoutes, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
+import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -21,7 +22,7 @@ const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfor
 // Preise unterwegs höchstens alle 10 Minuten neu prüfen (Tankerkönig-Limit, geteilter 5-Minuten-Speicher).
 const REFRESH_EVERY_MS = 10 * 60 * 1000;
 const REFRESH_WITHIN_KM = 20;
-const SOUND_KEY = 'tankplaner-live-ton';
+const SOUND_KEY = 'tankplaner-live-ton'; // alter Schalter (nur an/aus), wird in VOICE_KEY übernommen
 // Navigation: ab 100 m neben der Route (3 Mal hintereinander) neu berechnen, höchstens alle 30 s,
 // höchstens 20 Mal pro Fahrt (openrouteservice: ca. 2.000 Routen pro Tag für alle Nutzer).
 const REROUTE_OFF_KM = 0.1;
@@ -58,7 +59,7 @@ export function setupLive() {
   card.querySelector('[data-live="probe"]').addEventListener('click', () => start(true));
   $('#live-ende').addEventListener('click', stop);
   $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); } });
-  $('#live-ton').addEventListener('click', toggleSound);
+  $('#live-ton').addEventListener('click', cycleVoice);
   $('#live-preise').addEventListener('click', () => refreshPrices(true));
   $('#live-stau [data-stau="ja"]')?.addEventListener('click', () => answerDetour(true));
   $('#live-stau [data-stau="nein"]')?.addEventListener('click', () => answerDetour(false));
@@ -101,7 +102,7 @@ async function start(simulate) {
     speedKmh: 0,
     heading: null,
     follow: true,
-    sound: localStorage.getItem(SOUND_KEY) !== 'aus',
+    voice: voiceLevelFrom(localStorage.getItem(VOICE_KEY), localStorage.getItem(SOUND_KEY)),
     avgKmh: route.durationMin > 0 ? (route.distanceKm / route.durationMin) * 60 : 80,
     arrived: false,
     // Verkehr: gemeldete Staus/Sperrungen, schon angesagte, abgelehnte, und die umfahrenen Stellen.
@@ -112,7 +113,7 @@ async function start(simulate) {
   document.body.classList.add('live-on');
   window.dispatchEvent(new CustomEvent('tankplaner:live', { detail: true }));
   $('#live').hidden = false;
-  $('#live-ton').setAttribute('aria-pressed', String(s.sound));
+  renderVoice();
   $('#live-sim').hidden = !simulate;
   banner(simulate
     ? 'Probefahrt im Zeitraffer: So sehen Karte und Alarm unterwegs aus.'
@@ -211,11 +212,12 @@ function startSimulation() {
   s.odometerKm = km;
   s.simTimer = setInterval(() => {
     if (!s) return;
-    // Alle 0,5 s im 20-fachen Zeitraffer: 120 km/h auf freier Strecke, 50 km/h vor Abbiegungen.
+    // Alle 0,5 s im 20-fachen Zeitraffer: 120 km/h auf freier Strecke, vor Abbiegungen langsamer
+    // (kleine Schritte, damit die „Jetzt“-Ansage kurz vor dem Abbiegen nicht übersprungen wird).
     const turn = nextStep(s.steps, km);
     const slow = turn && turn.km - km < 1.2;
     s.speedKmh = slow ? 50 : 120;
-    km += slow ? 0.14 : 0.33;
+    km += slow ? 0.07 : 0.33;
     const { point } = pointAt(s.track, km);
     const prev = s.lastFix;
     if (prev) s.heading = bearing(prev, point);
@@ -272,7 +274,7 @@ function update(point) {
   if (!s.arrived && s.progressKm >= s.track.totalKm - 0.3) {
     s.arrived = true;
     banner('Ziel erreicht. Gute Ankunft!', 'ok', 0);
-    say('Ziel erreicht.');
+    say('Ziel erreicht.', 'ankunft');
   }
   maybeRefresh();
   maybeTraffic();
@@ -290,7 +292,6 @@ async function navigate(from, isReroute) {
   if (isReroute) {
     s.reroutes++;
     banner('Neue Route wird berechnet …', 'info', 4000);
-    say('Route wird neu berechnet.');
   }
   const end = s.track.coords[s.track.coords.length - 1];
   const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
@@ -345,17 +346,20 @@ function checkTurn(turn) {
   if (turn.type === 10) return; // Ankunft an Tankstelle und Ziel melden Tank-Alarm bzw. update() selbst
   if (!s.turnFired.has(turn.index)) s.turnFired.set(turn.index, new Set());
   const fired = s.turnFired.get(turn.index);
-  const stage = dueTurnCall(s.turnDistKm, s.speedKmh, fired);
+  // Abstand zum vorigen echten Manöver: Folgen zwei dicht aufeinander, nur noch „Jetzt …“ ansagen.
+  const prev = s.steps.slice(0, turn.index).reverse().find((st) => st.type !== 11 && st.type !== 6);
+  const gapKm = prev ? turn.km - prev.km : Infinity;
+  const stage = dueTurnCall(s.turnDistKm, s.speedKmh, fired, { type: turn.type, gapKm, level: s.voice });
   if (!stage) return;
-  for (const st of ['frueh', 'gleich', 'jetzt']) { fired.add(st); if (st === stage.id) break; }
-  const text = turnText(turn, s.viaLegs);
-  // Folgt das nächste Manöver dicht darauf, gleich mit ansagen.
+  fired.add('frueh');
+  if (stage.id === 'jetzt') fired.add('jetzt');
+  let text = spokenTurn(turn, { stageId: stage.id, single: stage.single, distKm: s.turnDistKm, viaLegs: s.viaLegs });
+  // Folgt das nächste Manöver dicht darauf, kurz mit ansagen (ohne Straßennamen).
   const after = nextStep(s.steps, turn.km + 0.001);
-  const soon = stage.id !== 'frueh' && after && after.km - turn.km < 0.2 && after.type !== 10
-    ? `, danach ${turnText(after, s.viaLegs).replace(/^./, (ch) => ch.toLowerCase())}` : '';
-  if (s.sound) beep([[stage.id === 'jetzt' ? 1320 : 990, 0.12, 0]]);
-  say(stage.id === 'jetzt' ? `Jetzt ${text.replace(/^./, (ch) => ch.toLowerCase())}${soon}.`
-    : `${spokenDistance(s.turnDistKm)} ${text.replace(/^./, (ch) => ch.toLowerCase())}${soon}.`);
+  if (stage.id === 'jetzt' && after && after.km - turn.km < 0.2 && after.type !== 10) {
+    text += `, danach ${turnText({ ...after, name: '' }, s.viaLegs).replace(/^./, (ch) => ch.toLowerCase())}`;
+  }
+  say(`${text}.`, 'abbiegen', stage.id === 'jetzt');
 }
 
 // Nach dem Tanken: Reichweite anpassen. Volltanken → Reichweite unbekannt, keine Warnungen mehr.
@@ -383,7 +387,7 @@ function replacementTarget(reason) {
   s.needReroute = true;
   if (reason === 'passiert') {
     banner(`Tankstelle passiert. Neues Ziel: ${t.brand || t.name}, ${price3(t.price)} €/l, bei km ${Math.round(t.routeKm)}.`, 'info', 8000);
-    say(`Neues Tankziel: ${t.brand || t.name}.`);
+    say(`Neues Tankziel: ${t.brand || t.name}.`, 'neues-ziel');
   }
   drawStations();
   return t;
@@ -401,7 +405,7 @@ function checkStage(target) {
   const liters = target.steps > 1 && target.step === 1 ? `nur ${target.liters} Liter` : 'volltanken';
   const priceText = `${target.estimated ? 'ca. ' : ''}${price3(target.price)} €/l`;
   const texts = {
-    vorschau: [`In ${km1(s.distKm)} km: ${name}, ${priceText}. Dort ${liters}.`, `In ${Math.round(s.distKm)} Kilometern kommt ${name}. Dort ${liters}.`],
+    vorschau: [`In ${km1(s.distKm)} km: ${name}, ${priceText}. Dort ${liters}.`, `In ${Math.round(s.distKm)} Kilometern tanken bei ${name}.`],
     bald: [`In ${km1(s.distKm)} km abfahren: ${name}, ${priceText}.`, `In ${Math.max(1, Math.round(s.distKm))} Kilometern abfahren zur Tankstelle ${name}.`],
     jetzt: [`Jetzt abfahren: ${name}. ${liters[0].toUpperCase()}${liters.slice(1)}.`, `Jetzt abfahren zur Tankstelle ${name}.`],
   };
@@ -416,10 +420,10 @@ function checkRange() {
   s.rangeFired.add(status);
   if (status === 'kritisch') {
     alarm('jetzt', `Reichweite kritisch: nur noch etwa ${s.rangeLeftKm} km. Bitte an der nächsten Tankstelle tanken.`,
-      `Achtung, nur noch etwa ${s.rangeLeftKm} Kilometer Reichweite. Bitte bald tanken.`, 'warn');
+      `Achtung, nur noch etwa ${s.rangeLeftKm} Kilometer Reichweite. Bitte bald tanken.`, 'warn', 'reichweite');
   } else {
     alarm('bald', `Reichweite wird knapp: noch etwa ${s.rangeLeftKm} km${s.target ? `, bis zur Tankstelle ${km1(s.distKm)} km` : ''}. Lieber früher tanken.`,
-      `Die Reichweite wird knapp. Noch etwa ${s.rangeLeftKm} Kilometer.`, 'warn');
+      `Die Reichweite wird knapp. Noch etwa ${s.rangeLeftKm} Kilometer.`, 'warn', 'reichweite');
   }
 }
 
@@ -473,7 +477,7 @@ async function refreshPrices(manual) {
       s.targets = [...s.targets.filter((t) => s.done.has(key(t))), { ...better, liters: trip.prices.liters, step: 1, steps: 1 }];
       s.needReroute = true;
       banner(`Preise geändert. Neues Ziel: ${better.brand || better.name}, ${price3(better.price)} €/l, spart etwa ${(current.total - better.total).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}.`, 'ok', 9000);
-      say(`Preise geändert. Neues Tankziel: ${better.brand || better.name}.`);
+      say(`Preise geändert. Neues Tankziel: ${better.brand || better.name}.`, 'neues-ziel');
     } else if (manual) {
       banner(`Preise geprüft: ${current.brand || current.name} kostet ${price3(current.price)} €/l.`, 'ok', 4000);
     }
@@ -526,10 +530,12 @@ function announceTraffic() {
   const top = [...due].sort((a, b) => (significant(b) - significant(a)) || rank[a.kind] - rank[b.kind] || a.km - b.km)[0];
   const dist = Math.max(0, top.km - s.progressKm);
   const more = due.length > 1 ? ` (+${due.length - 1} weitere Meldung${due.length > 2 ? 'en' : ''})` : '';
-  if (s.sound) beep([[660, 0.15, 0], [520, 0.2, 0.2]]);
-  if (significant(top)) navigator.vibrate?.([200, 100, 200]);
+  // Kleine Meldungen (Baustelle, zähfließend, unter 5 Minuten) nur auf dem Bildschirm, ohne Ton.
+  const kind = voiceKind(top);
+  const loud = kind && speaks(s.voice, kind);
+  if (loud) { beep([[660, 0.15, 0], [520, 0.2, 0.2]]); navigator.vibrate?.([200, 100, 200]); }
   banner(`${top.kind === 'sperrung' ? '⛔' : top.kind === 'stau' ? '🚗' : '⚠️'} ${shortLine(top)} in ${km1(dist)} km${more}`, significant(top) ? 'warn' : 'info', 12000);
-  say(spokenMessage(top, dist));
+  if (loud) say(spokenMessage(top, dist), kind);
   offerDetour();
 }
 
@@ -579,7 +585,7 @@ async function offerDetour() {
       + (s.simulate ? ' (Probefahrt: Route bleibt gleich.)' : '');
     box.hidden = false;
     drawDetour(alt);
-    say(`Ausweichroute verfügbar, sie ${gain}. Tippe auf Ausweichen, um sie zu fahren.`);
+    say(`Ausweichroute ${gain}.`, 'ausweichen');
     // Ohne Antwort nach 90 Sekunden ausblenden: dann bleibt die Route.
     clearTimeout(tr.offerTimer);
     tr.offerTimer = setTimeout(() => answerDetour(false), 90 * 1000);
@@ -605,7 +611,6 @@ function answerDetour(take) {
   s.avoid = avoid;
   useRoute(alt, s.point, via.length);
   banner('Ausweichroute übernommen.', 'ok', 5000);
-  say('Ausweichroute übernommen.');
 }
 
 // ---------- Alarm: Ton, Vibration, Ansage, Mitteilung ----------
@@ -621,7 +626,7 @@ function unlockAudio() {
 }
 
 function beep(pattern) {
-  if (!audioCtx || !s?.sound) return;
+  if (!audioCtx || !s || s.voice === 'aus') return;
   let t = audioCtx.currentTime + 0.05;
   for (const [freq, dur, pause] of pattern) {
     const osc = audioCtx.createOscillator();
@@ -644,18 +649,24 @@ const SOUNDS = {
   jetzt: { tone: [[1568, 0.25, 0.1], [1568, 0.25, 0.1], [1568, 0.25, 0.1], [2093, 0.5, 0]], vibrate: [500, 150, 500, 150, 800] },
 };
 
-function say(text) {
-  if (!s?.sound || !('speechSynthesis' in window)) return;
+// Sprechen, wenn der gewählte Ansagen-Umfang diese Art Meldung vorsieht.
+// `urgent`: Abbiegen „Jetzt …“ verdrängt ältere Ansagen, die noch in der Warteschlange stehen.
+function say(text, kind, urgent = false) {
+  if (!s || !speaks(s.voice, kind) || !('speechSynthesis' in window)) return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'de-DE';
+  if (urgent) { speechSynthesis.cancel(); speechSynthesis.speak(u); return; }
   setTimeout(() => speechSynthesis.speak(u), 900);
 }
 
-function alarm(stageId, text, spoken, kind = 'alarm') {
+// Tank- und Reichweiten-Alarm. Bei „Nur Wichtiges“ kommt die 10-km-Vorschau nur auf den Bildschirm.
+function alarm(stageId, text, spoken, kind = 'alarm', voiceKindId = `tank-${stageId}`) {
   const snd = SOUNDS[stageId];
-  beep(snd.tone);
-  if (s?.sound) navigator.vibrate?.(snd.vibrate);
-  say(spoken);
+  if (speaks(s?.voice, voiceKindId)) {
+    beep(snd.tone);
+    navigator.vibrate?.(snd.vibrate);
+    say(spoken, voiceKindId);
+  }
   banner(text, kind, stageId === 'jetzt' ? 15000 : 9000);
   if (document.visibilityState === 'hidden' && 'Notification' in window && Notification.permission === 'granted') {
     navigator.serviceWorker?.ready.then((reg) => reg.showNotification('Tankplaner', {
@@ -664,11 +675,29 @@ function alarm(stageId, text, spoken, kind = 'alarm') {
   }
 }
 
-function toggleSound() {
-  s.sound = !s.sound;
-  localStorage.setItem(SOUND_KEY, s.sound ? 'an' : 'aus');
-  $('#live-ton').setAttribute('aria-pressed', String(s.sound));
-  if (s.sound) { unlockAudio(); beep([[1175, 0.15, 0]]); }
+const VOICE_HINTS = {
+  normal: 'Ansagen: Abbiegen, Tank-Alarm und Staus ab 5 Minuten.',
+  wichtig: 'Nur Wichtiges: Abbiegen einmal kurz vorher, Tankstelle ab 3 km, Sperrungen und lange Staus.',
+  aus: 'Ansagen aus: nur Hinweise auf dem Bildschirm.',
+};
+
+// Schalter Ansagen-Umfang: Normal → Nur Wichtiges → Aus → Normal.
+function cycleVoice() {
+  s.voice = nextVoiceLevel(s.voice);
+  localStorage.setItem(VOICE_KEY, s.voice);
+  localStorage.removeItem(SOUND_KEY);
+  if (s.voice === 'aus') speechSynthesis?.cancel?.();
+  renderVoice();
+  banner(VOICE_HINTS[s.voice], 'info', 4000);
+  if (s.voice !== 'aus') { unlockAudio(); beep([[1175, 0.15, 0]]); }
+}
+
+function renderVoice() {
+  const btn = $('#live-ton');
+  btn.setAttribute('aria-pressed', String(s.voice !== 'aus'));
+  btn.dataset.voice = s.voice;
+  btn.querySelector('span').textContent = VOICE_LABELS[s.voice];
+  btn.title = VOICE_HINTS[s.voice];
 }
 
 let bannerTimer;

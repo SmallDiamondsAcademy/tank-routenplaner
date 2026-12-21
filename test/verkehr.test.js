@@ -173,3 +173,14 @@ test('verkehr-core: was bremst, was umfahren wird, und ob es sich lohnt', () => 
   assert.deepEqual(dueMessages([stau, sperr], 0, new Set(), 45).map((m) => m.id), ['a']);
   assert.deepEqual(roadNames([{ name: 'A 40' }, { name: '' }, { name: 'A 40' }, { name: 'A 43' }]), ['A 40', 'A 43']);
 });
+
+import { voiceKind } from '../public/verkehr-core.js';
+
+test('voiceKind: was angesagt wird und was nur auf dem Bildschirm steht', () => {
+  assert.equal(voiceKind({ kind: 'sperrung' }), 'stau-gross');
+  assert.equal(voiceKind({ kind: 'stau', delayMin: 20 }), 'stau-gross');
+  assert.equal(voiceKind({ kind: 'stau', delayMin: 8 }), 'stau');
+  assert.equal(voiceKind({ kind: 'stau', delayMin: 3 }), null);
+  assert.equal(voiceKind({ kind: 'stau', what: 'Stehender Verkehr' }), 'stau-gross');
+  assert.equal(voiceKind({ kind: 'warnung', what: 'Baustelle' }), null);
+});
