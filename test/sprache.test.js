@@ -63,3 +63,10 @@ test('versteht „getankt“ mit und ohne neue Reichweite', () => {
   assert.deepEqual(verstehe('habe getankt'), { typ: 'getankt', voll: true });
   assert.equal(bestaetigung({ typ: 'reichweite', km: 600, getankt: true }), 'Getankt. Restreichweite 600 Kilometer.');
 });
+
+test('versteht „tanken“ als Wunsch, eine Tankstelle zu suchen', () => {
+  for (const t of ['Tanken', 'ich will tanken', 'jetzt tanken', 'Tankstelle suchen', 'wo kann ich günstig tanken', 'nachtanken']) {
+    assert.deepEqual(verstehe(t), { typ: 'tanken' }, t);
+  }
+  assert.equal(verstehe('Getankt, Reichweite 600').typ, 'reichweite');
+});

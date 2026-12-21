@@ -153,6 +153,12 @@ export async function fuehreAus(text) {
     // und erkennen dabei, ob getankt wurde.
     case 'reichweite': window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { km: b.km } })); return;
     case 'getankt': window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { voll: true } })); return;
+    case 'tanken':
+      // Läuft die Live-Fahrt, sucht live.js eine Tankstelle. Sonst Route mit Tankplan planen.
+      if (document.body.classList.contains('live-on')) window.dispatchEvent(new CustomEvent('tankplaner:tanken'));
+      else if (f.end.value) await plane(form);
+      else throw new Error('Sag erst, wohin es geht, z. B. „Route nach Venlo“. Dann zeige ich dir die günstigste Tankstelle.');
+      return;
     case 'planen':
       if (!f.end.value) throw new Error('Es fehlt noch das Ziel. Sag z. B. „Route nach Venlo“.');
       if (!f.start.value) await standortAlsStart(form);

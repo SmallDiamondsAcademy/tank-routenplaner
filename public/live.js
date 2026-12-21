@@ -9,7 +9,9 @@ import {
   VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks,
 } from './live-core.js';
 import { fetchTraffic } from './verkehr.js';
-import { detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation } from './getankt.js';
+import {
+  detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation, freeLiters, stationsAhead, topUpOffer, TOPUP_MIN_L,
+} from './getankt.js';
 import { loadAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt } from './live-hof.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
@@ -38,6 +40,11 @@ const TRAFFIC_AHEAD_KM = 200;
 const TRAFFIC_ANNOUNCE_KM = 60;
 const DETOUR_MIN_KM = 4;
 const DETOUR_MAX = 4;
+// Reicht der Tank bis zum Ziel, blendet die Live-Fahrt Tank-Infos aus. Alle 15 Minuten prüft sie still,
+// ob sich günstiges Nachtanken lohnt (siehe topUpOffer). Hinweise zum Tanken verschwinden nach 12 s.
+const TOPUP_EVERY_MS = 15 * 60 * 1000;
+const TOPUP_SHOW_MS = 45 * 1000;
+const NOTE_MS = 12000;
 
 let trip = null; // { route, prices, start, end, fuel, settings }
 let s = null; // Zustand der laufenden Fahrt
@@ -46,15 +53,17 @@ export function setTrip(t) {
   trip = t;
   const card = $('#live-start');
   if (!card) return;
-  const targets = targetsFrom(t.prices);
+  const enough = Boolean(t.prices.getankt) || t.prices.reachesDestination === true;
+  const targets = enough ? [] : targetsFrom(t.prices);
   card.hidden = false;
-  card.querySelector('[data-live-ziel]').innerHTML = targets.length
+  card.querySelector('[data-live-ziel]').innerHTML = enough
+    ? `${t.prices.getankt ? 'Getankt, die' : 'Deine'} Reichweite reicht bis zum Ziel. Die Karte folgt dir und lotst dich direkt hin.
+       Tank-Infos blendet sie aus. Lohnt sich unterwegs günstiges Nachtanken, meldet sie sich. Mit dem Knopf „Tanken“ suchst du jederzeit eine günstige Tankstelle.`
+    : targets.length
     ? `Die Karte folgt dir, zeigt ${targets.length > 1 ? 'deine beiden Tankstopps' : `${flag(targets[0])} <strong>${esc(targets[0].brand || targets[0].name)}</strong>`}
        und lotst dich mit Abbiegehinweisen und Sprachansage hin und weiter zum Ziel.
        Vor der Tankstelle meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt mit Ton und Vibration.`
-    : t.prices.getankt
-      ? 'Getankt, die Reichweite reicht bis zum Ziel. Die Karte folgt dir und lotst dich direkt zum Ziel, ohne Tankstopp und ohne Tank-Alarm.'
-      : 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
+    : 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
 }
 
 export function liveActive() {
@@ -84,7 +93,11 @@ export function setupLive() {
   $('#live-ende').addEventListener('click', stop);
   $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); } });
   $('#live-ton').addEventListener('click', cycleVoice);
-  $('#live-preise').addEventListener('click', () => refreshPrices(true));
+  $('#live-preise').addEventListener('click', () => (s?.noTank ? wantTank() : refreshPrices(true)));
+  $('#live-nachtanken [data-nt="ja"]').addEventListener('click', () => { const o = s?.topup.offer; hideTopUp(false); if (o) wantTank(o); });
+  $('#live-nachtanken [data-nt="nein"]').addEventListener('click', () => hideTopUp(true));
+  // „Tanken“ (z. B. per Sprache): neue Preissuche auf der restlichen Strecke, günstigste erreichbare Tankstelle anfahren.
+  window.addEventListener('tankplaner:tanken', () => { if (s) wantTank(); });
   $('#live-stau [data-stau="ja"]')?.addEventListener('click', () => answerDetour(true));
   $('#live-stau [data-stau="nein"]')?.addEventListener('click', () => answerDetour(false));
   document.addEventListener('visibilitychange', onVisibility);
@@ -112,7 +125,9 @@ async function start(simulate) {
     startRangeKm: prices.rangeKm ?? null,
     // Vergleichspreis für „Deine Ersparnis“: Tankstellen am Startort der geplanten Fahrt.
     startRef: startReference(prices),
-    noTank: Boolean(prices.getankt),
+    // Reicht der Tank bis zum Ziel, gibt es keinen Tankstopp und keine Tank-Infos, bis man „Tanken“ wählt.
+    noTank: Boolean(prices.getankt) || prices.reachesDestination === true,
+    topup: { at: 0, declined: new Set(), offer: null, timer: null },
     pricesAt: prices.fetchedAt ? Date.parse(prices.fetchedAt) : Date.now(),
     lastRefresh: 0,
     idx: null,
@@ -139,6 +154,7 @@ async function start(simulate) {
     stuetz: trip.wahl?.stuetz ? { at: trip.wahl.stuetz, routeKm: locate(trip.wahl.stuetz, track).routeKm } : null,
     traffic: { messages: [], at: 0, busy: false, announced: new Set(), handled: new Set(), detours: 0, offer: null },
   };
+  if (s.noTank) s.targets = [];
   unlockAudio();
   document.body.classList.add('live-on');
   window.dispatchEvent(new CustomEvent('tankplaner:live', { detail: true }));
@@ -167,6 +183,7 @@ async function start(simulate) {
 function stop() {
   if (!s) return;
   closeTankPanel();
+  hideTopUp(false);
   if (s.watch != null) navigator.geolocation.clearWatch(s.watch);
   clearInterval(s.simTimer);
   s.wakeLock?.release?.().catch(() => {});
@@ -316,6 +333,7 @@ function update(point) {
     say('Ziel erreicht.', 'ankunft');
   }
   maybeRefresh();
+  maybeTopUp();
   maybeTraffic();
   renderPanel();
   moveMarker();
@@ -509,14 +527,15 @@ function setRange(km) {
     for (const t of open) s.done.add(key(t));
     s.noTank = true;
     s.target = null;
-    banner(`${det ? '✅ Getankt erkannt. ' : ''}Reichweite ${km} km reicht bis zum Ziel (noch ${km1(remaining)} km).${open.length ? ' Tankstopp gestrichen, es geht direkt zum Ziel.' : ''}`, 'ok', 10000);
+    s.topup.at = Date.now();
+    banner(`${det ? '✅ Getankt erkannt. ' : ''}Reichweite ${km} km reicht bis zum Ziel (noch ${km1(remaining)} km).${open.length ? ' Tankstopp gestrichen, es geht direkt zum Ziel.' : ''}`, 'ok', NOTE_MS);
     say(`${det ? 'Getankt erkannt. ' : ''}Die Reichweite reicht bis zum Ziel.`, 'reichweite');
     if (open.length) rerouteNow();
   } else if (det) {
     s.noTank = false;
     for (const t of open) s.done.add(key(t));
     const t = replacementTarget('getankt');
-    banner(`⛽ Getankt erkannt. ${km} km reichen noch nicht bis zum Ziel (${km1(remaining)} km).${t ? ` Nächster Tankstopp: ${t.brand || t.name}, bei km ${Math.round(t.routeKm)}.` : ''}`, 'info', 10000);
+    banner(`⛽ Getankt erkannt. ${km} km reichen noch nicht bis zum Ziel (${km1(remaining)} km).${t ? ` Nächster Tankstopp: ${t.brand || t.name}, bei km ${Math.round(t.routeKm)}.` : ''}`, 'info', NOTE_MS);
     say('Getankt erkannt. Die Reichweite reicht noch nicht bis zum Ziel.', 'reichweite');
     if (!t && open.length) rerouteNow();
   } else {
@@ -548,6 +567,92 @@ function rerouteNow() {
     navigate(s.point || pointAt(s.track, s.progressKm).point, false);
   };
   go();
+}
+
+// ---------- Tanken auf Wunsch und günstig Nachtanken ----------
+
+function autoNow() {
+  const a = loadAuto();
+  return { tankL: a.tankL, consumption: Number(trip.settings.consumption) || a.consumption };
+}
+
+// Neue Preissuche auf der restlichen Strecke und die günstigste erreichbare Füllung anfahren
+// (oder den angenommenen Nachtank-Vorschlag).
+async function wantTank(offer = null) {
+  if (!s) return;
+  hideTopUp(false);
+  const wasNoTank = s.noTank;
+  s.noTank = false;
+  banner('Suche günstige Tankstellen auf der restlichen Strecke …', 'info', 0);
+  if (!offer) say('Ich suche eine günstige Tankstelle.', 'neues-ziel');
+  await refreshPrices(false, { force: true });
+  if (!s) return;
+  const auto = autoNow();
+  const free = freeLiters(s.rangeLeftKm, auto);
+  const liters = s.rangeLeftKm == null ? Number(trip.prices.liters) || auto.tankL : Math.max(5, free);
+  const fresh = offer && s.allStations.find((x) => key(x) === key(offer.station));
+  const pick = fresh || offer?.station
+    || stationsAhead(s.allStations, { progressKm: s.progressKm, rangeLeftKm: s.rangeLeftKm, liters, consumption: auto.consumption })[0];
+  if (!pick) {
+    s.noTank = wasNoTank;
+    banner('Keine Tankstelle mit Preis in Reichweite gefunden. Versuch es in ein paar Kilometern noch einmal.', 'warn', NOTE_MS);
+    renderPanel();
+    return;
+  }
+  s.done.delete(key(pick));
+  s.visited.delete(key(pick));
+  const t = { ...pick, liters, step: 1, steps: 1, replaced: 'tanken' };
+  s.targets = [...s.targets.filter((x) => s.done.has(key(x)) && key(x) !== key(t)), t];
+  s.fired.delete(key(t));
+  const dist = Math.max(0, t.routeKm - s.progressKm);
+  banner(`Tankziel: ${t.brand || t.name}, ${t.estimated ? 'ca. ' : ''}${price3(t.price)} €/l, in ${km1(dist)} km. Es passen etwa ${liters} l rein.`, 'ok', NOTE_MS);
+  say(`Tankziel ${t.brand || t.name}, in ${Math.max(1, Math.round(dist))} Kilometern.`, 'neues-ziel');
+  drawStations();
+  renderPanel();
+  rerouteNow();
+}
+
+// Still prüfen, ob sich Nachtanken lohnt, obwohl der Tank bis zum Ziel reicht (höchstens alle 15 Minuten).
+function maybeTopUp() {
+  if (!s || !s.noTank || s.arrived || s.refreshing || s.topup.offer) return;
+  if (Date.now() - s.topup.at < TOPUP_EVERY_MS) return;
+  if (s.idx == null && !s.simulate) return;
+  const auto = autoNow();
+  if (freeLiters(s.rangeLeftKm, auto) < TOPUP_MIN_L) return;
+  if (s.track.totalKm - s.progressKm < 15) return;
+  s.topup.at = Date.now();
+  refreshPrices(false, { force: true }).finally(() => {
+    if (!s || !s.noTank || s.topup.offer) return;
+    const o = topUpOffer(s.allStations, { progressKm: s.progressKm, rangeLeftKm: s.rangeLeftKm, ...autoNow(), skip: s.topup.declined });
+    if (o) showTopUp(o);
+  });
+}
+
+function showTopUp(o) {
+  s.topup.offer = o;
+  const st = o.station;
+  const name = st.brand || st.name;
+  const cent = Math.round((o.typicalPrice - st.price) * 100);
+  const box = $('#live-nachtanken');
+  box.querySelector('p').textContent = `Günstig nachtanken? ${name}, ${price3(st.price)} €/l, ${cent} ct unter dem Üblichen auf deiner Strecke, in ${km1(Math.max(0, st.routeKm - s.progressKm))} km. `
+    + `Mit ${o.liters} l sparst du etwa ${o.savingEur.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}.`;
+  box.hidden = false;
+  beep([[880, 0.15, 0.06], [1175, 0.2, 0]]);
+  say(`Günstig nachtanken möglich bei ${name}. Spart etwa ${Math.round(o.savingEur)} Euro.`, 'neues-ziel');
+  clearTimeout(s.topup.timer);
+  s.topup.timer = setTimeout(() => hideTopUp(true), TOPUP_SHOW_MS);
+  drawStations();
+}
+
+// Vorschlag schließen. `declined`: diese Tankstelle nicht noch einmal vorschlagen.
+function hideTopUp(declined) {
+  const box = $('#live-nachtanken');
+  if (box) box.hidden = true;
+  if (!s) return;
+  clearTimeout(s.topup.timer);
+  if (declined && s.topup.offer) s.topup.declined.add(key(s.topup.offer.station));
+  s.topup.offer = null;
+  drawStations();
 }
 
 // Am geplanten Stopp vorbei (oder Preise geändert)? Die nächstbeste erreichbare Tankstelle vorne übernehmen.
@@ -610,8 +715,10 @@ async function maybeRefresh() {
   if (s.distKm <= REFRESH_WITHIN_KM && old && due) refreshPrices(false);
 }
 
-async function refreshPrices(manual) {
+// `force`: auch kurz nach der letzten Prüfung (Tanken gewünscht, Nachtank-Prüfung), ohne eigene Meldungen.
+async function refreshPrices(manual, { force = false } = {}) {
   if (!s || s.refreshing || s.idx == null && !s.simulate) return;
+  if (force && Date.now() - s.lastRefresh < 60 * 1000) return; // Preise sind ohnehin frisch
   if (manual && Date.now() - s.lastRefresh < 60 * 1000) {
     banner('Preise wurden gerade erst geprüft.', 'info', 3000);
     return;
@@ -943,6 +1050,7 @@ function renderPanel() {
     info.push(`<span class="chip">${s.refreshing ? 'Prüfe Preise …' : `Preis von vor ${age} min`}</span>`);
   }
   $('#live-info').innerHTML = info.join('');
+  $('#live-preise span').textContent = s.noTank ? 'Tanken' : 'Preise prüfen';
   // Navigation zur Tankstelle, danach zum Ziel.
   const nav = $('#live-nav');
   const [lng, lat] = t ? [t.lng, t.lat] : s.track.coords[s.track.coords.length - 1];
@@ -989,6 +1097,17 @@ function setupMap() {
 function drawStations() {
   if (!stationLayer) return;
   stationLayer.clearLayers();
+  // Tank reicht bis zum Ziel: keine Preis-Fähnchen, außer einem Nachtank-Vorschlag.
+  if (s.noTank) {
+    const o = s.topup.offer?.station;
+    if (o) {
+      L.marker([o.lat, o.lng], {
+        icon: L.divIcon({ className: '', html: `<span class="pin best">${price3(o.price)}</span>`, iconSize: null, iconAnchor: [0, 0] }),
+        zIndexOffset: 1000,
+      }).addTo(stationLayer);
+    }
+    return;
+  }
   const targetKeys = new Set(s.targets.filter((t) => !s.done.has(key(t))).map(key));
   for (const st of s.allStations) {
     const isTarget = targetKeys.has(key(st));

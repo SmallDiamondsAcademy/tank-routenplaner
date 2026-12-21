@@ -386,6 +386,7 @@ function renderPlan(p, fuel) {
         Der Tankstopp ist erledigt, die Live-Fahrt lotst dich direkt zum Ziel und meldet keine Tankstelle mehr.</p>
       ${refuelSavedLine(p.refuel)}`;
     el.hidden = false;
+    fadeRefuelNote(el);
     return;
   }
   if (p.refuel) {
@@ -437,6 +438,17 @@ function renderPlan(p, fuel) {
   }
   el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">⛽</span> Dein Tankplan</h2>${parts.join('')}`;
   el.hidden = false;
+  fadeRefuelNote(el);
+}
+
+// Die grüne „Getankt erkannt“-Meldung nach 12 Sekunden ausblenden. Der Plan darunter bleibt.
+function fadeRefuelNote(el) {
+  const note = el.querySelector('.getankt-ok');
+  if (!note) return;
+  setTimeout(() => {
+    note.classList.add('weg');
+    setTimeout(() => note.remove(), 600);
+  }, 12000);
 }
 
 function refuelSavedLine(refuel) {

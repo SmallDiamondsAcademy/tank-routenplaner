@@ -169,3 +169,44 @@ export function nearestStation(stations, [lon, lat], maxKm = 1.5) {
   }
   return best?.station || null;
 }
+
+// ---------- Nachtanken unterwegs ----------
+
+export const TOPUP_MIN_L = 15; // erst ab so viel freiem Platz im Tank lohnt ein Stopp
+export const TOPUP_MIN_EUR = 2; // so viel muss ein Nachtank-Stopp mindestens sparen
+export const TOPUP_MIN_CENT = 0.05; // und so viel unter dem üblichen Preis der Strecke liegen (€/l)
+
+// Wie viel passt gerade in den Tank? (Tankgröße minus Restreichweite × Verbrauch)
+export function freeLiters(rangeLeftKm, { tankL, consumption }) {
+  if (!Number.isFinite(rangeLeftKm)) return 0;
+  return Math.max(0, Math.round(tankL - (rangeLeftKm * consumption) / 100));
+}
+
+// Erreichbare Tankstellen vor mir (mit Reserve), günstigste Füllung zuerst.
+export function stationsAhead(stations, { progressKm, rangeLeftKm, liters, consumption, skip = new Set() }) {
+  const usable = Number.isFinite(rangeLeftKm) ? rangeLeftKm - reserveKm(rangeLeftKm) : Infinity;
+  const cost = (s) => s.price * liters + ((s.detourKm || 0) * consumption) / 100 * s.price;
+  return (stations || [])
+    .filter((s) => typeof s.price === 'number' && typeof s.routeKm === 'number' && s.routeKm > progressKm + 0.8)
+    .filter((s) => !skip.has(s.id || `${s.lat},${s.lng}`))
+    .filter((s) => s.routeKm - progressKm + (s.detourKm || 0) / 2 <= usable)
+    .map((s) => ({ ...s, fillCost: round(cost(s)) }))
+    .sort((a, b) => a.fillCost - b.fillCost);
+}
+
+// Lohnt sich unterwegs Nachtanken, obwohl die Reichweite bis zum Ziel reicht?
+// Ja, wenn eine Tankstelle vor mir deutlich unter dem üblichen Preis der Strecke (Median) liegt
+// und die Füllung samt Umweg mindestens TOPUP_MIN_EUR spart. Geschätzte NL-Preise zählen nicht.
+export function topUpOffer(stations, { progressKm, rangeLeftKm, tankL, consumption, skip }) {
+  const liters = freeLiters(rangeLeftKm, { tankL, consumption });
+  if (liters < TOPUP_MIN_L) return null;
+  const ahead = stationsAhead((stations || []).filter((s) => !s.estimated), { progressKm, rangeLeftKm, liters, consumption, skip });
+  if (ahead.length < 3) return null;
+  const prices = ahead.map((s) => s.price).sort((a, b) => a - b);
+  const mid = prices.length >> 1;
+  const typical = prices.length % 2 ? prices[mid] : (prices[mid - 1] + prices[mid]) / 2;
+  const best = ahead[0];
+  const saving = round((typical - best.price) * liters - ((best.detourKm || 0) * consumption) / 100 * best.price);
+  if (typical - best.price < TOPUP_MIN_CENT || saving < TOPUP_MIN_EUR) return null;
+  return { station: best, liters, savingEur: saving, typicalPrice: round(typical, 3) };
+}
