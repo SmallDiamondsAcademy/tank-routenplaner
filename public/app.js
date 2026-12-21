@@ -1,6 +1,7 @@
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive } from './live.js';
+import { attachLocation } from './standort.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
@@ -285,6 +286,7 @@ function renderMap(route, stations) {
       maxZoom: 18,
       attribution: '© OpenStreetMap',
     }).addTo(map);
+    attachLocation(map);
   }
   if (layer) layer.remove();
   const latlngs = route.coords.map(([lon, lat]) => [lat, lon]);
