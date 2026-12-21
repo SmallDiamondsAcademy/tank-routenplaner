@@ -214,7 +214,7 @@ function render() {
     <p class="meta">Uhrzeiten sind grob geschätzt (Landstraße, typische Aufenthalte). Öffnungszeiten vor allem kleiner Höfe bitte vorher prüfen.
       Die App wählt Höfe nach Besonderheit (Hoffest, Saison-Special, eigene Preisliste, Bio) und Ausflugsziele nach Bekanntheit und kurzem Umweg.
       Nur Erzeuger und Natur und Kultur: keine Handelsketten, keine Freizeitparks.
-      ${fehlt.includes('ziele') ? 'Ausflugsziele waren gerade nicht abrufbar, deshalb nur Höfe. ' : ''}${fehlt.includes('hoefe') ? 'Hofläden aus OpenStreetMap waren gerade nicht abrufbar. ' : ''}
+      ${fehlt.includes('kultur') && fehlt.includes('natur') ? 'Ausflugsziele waren gerade nicht abrufbar, deshalb nur Höfe. ' : fehlt.includes('kultur') || fehlt.includes('natur') ? 'Ein Teil der Ausflugsziele war gerade nicht abrufbar. ' : ''}${fehlt.includes('hoefe') ? 'Hofläden aus OpenStreetMap waren gerade nicht abrufbar. ' : ''}
       Daten aus OpenStreetMap und von Höfen, die sich selbst eingetragen haben.</p>`;
   out.hidden = false;
   drawMaps();
