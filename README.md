@@ -48,6 +48,14 @@ Für die Niederlande gibt es keine offene Preis-API pro Tankstelle. Deshalb verg
 
 Jeder Push auf `main` wird danach automatisch veröffentlicht.
 
+### Preis-Ampel mit 7-Tage-Verlauf
+
+Unter dem Routenformular zeigt eine Ampel, ob man jetzt tanken oder lieber warten sollte, dazu eine Grafik mit dem mittleren Preis (Median) der gewählten Region in den letzten 7 Tagen.
+
+- Daten: Ein GitHub-Workflow (`.github/workflows/preis-ampel.yml`) ruft rund um die Uhr alle 15 Minuten `/api/ampel/sammeln` auf. Jeder Lauf misst höchstens 2 der 8 Regionen (Ruhrgebiet, Rheinland, Hannover, Hamburg, Berlin, Rhein-Main, Stuttgart, München) mit je einer Tankerkönig-Abfrage (25 km, alle Sorten auf einmal), jede Region etwa einmal pro Stunde. Gespeichert wird nur Median und Tiefstpreis je Sorte, 8 Tage lang, in einem einzigen KV-Eintrag (`ampel:v1`) im Binding `ALARME`. Keine Einrichtung nötig, wenn der Preis-Alarm schon eingerichtet ist.
+- Ansage (`lib/ampel.js`): Aus den Messungen entsteht der typische Tagesverlauf der Region. Ist es in den nächsten Stunden (6 bis 22 Uhr) voraussichtlich mindestens 3 Cent günstiger → rot „Lieber warten“. Liegt der Preis im unteren Bereich der Woche und es wird kaum günstiger → grün „Jetzt tanken“. Sonst gelb „Geht so“. Solange noch keine 7 Tage gesammelt sind, gilt der bekannte Tagesverlauf (morgens teuer, abends 19 bis 22 Uhr günstig) als Faustregel.
+- Ohne KV-Binding zeigt die Ampel nur die Faustregel, ohne Grafik.
+
 ### Preis-Alarm aufs Handy (optional)
 
 Im Reiter „🔔 Preis-Alarm“ legt man Ort, Umkreis, Kraftstoff und wahlweise einen Wunschpreis und/oder eine Uhrzeit fest. Das Handy bekommt dann eine Push-Mitteilung mit der günstigsten geöffneten Tankstelle: einmal täglich zur gewählten Stunde und sofort, wenn der Preis unter den Wunschpreis fällt (erneut erst nach weiteren 2 Cent oder wenn er zwischendurch wieder drüber war). Nachts (22 bis 6 Uhr) kommt nichts. Ein Tipp auf die Mitteilung startet die Navigation in Google Maps.
