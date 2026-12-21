@@ -1,4 +1,5 @@
 import { showHoflaeden } from './hoflaeden.js';
+import { setupEinkaufstour } from './einkaufstour.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive } from './live.js';
@@ -31,6 +32,7 @@ restoreAuto();
 updateAutoInfo();
 setupTabs();
 setupInstall();
+setupEinkaufstour();
 setupLive();
 loadEinkauf();
 form.addEventListener('input', updateAutoInfo);

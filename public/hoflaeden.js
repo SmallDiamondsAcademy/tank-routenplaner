@@ -55,13 +55,7 @@ function render() {
     <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden an deiner Route</h2>
     <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
       ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Hof' : 'Höfe und Automaten'} bis 3 km neben der Strecke.` : ''}</p>
-    <fieldset class="hof-liste">
-      <legend>Meine Einkaufsliste <span class="meta">zum Ankreuzen</span></legend>
-      <div class="hof-checks">
-        ${PRODUKTE.map((p) => `<label class="hof-check"><input type="checkbox" data-produkt="${p.id}" ${liste.has(p.id) ? 'checked' : ''}>
-          <span>${p.icon} ${esc(p.label)}</span></label>`).join('')}
-      </div>
-    </fieldset>
+    ${listeHtml(liste)}
     ${plan ? planHtml(plan) : ''}
     ${hoefe.length ? `
       <h3>${liste.size ? 'Passende Hofläden zuerst' : 'Alle Hofläden in Fahrtrichtung'}</h3>
@@ -72,12 +66,7 @@ function render() {
       auf die Webseite. Viele Höfe haben saisonal oder nur an bestimmten Tagen offen, Automaten meist rund um die Uhr.
       Fehlt dein Lieblingshof? Jeder kann ihn auf <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">openstreetmap.org</a> eintragen.</p>`;
 
-  el.querySelectorAll('[data-produkt]').forEach((cb) => cb.addEventListener('change', () => {
-    const l = loadList();
-    if (cb.checked) l.add(cb.dataset.produkt); else l.delete(cb.dataset.produkt);
-    saveList(l);
-    render();
-  }));
+  bindListe(el);
   el.querySelector('[data-hof-alle]')?.addEventListener('click', () => {
     alleZeigen = true;
     render();
@@ -147,7 +136,32 @@ function addMarkers(sortiert, plan) {
     <br>Umweg ca. ${h.detourMin} Min`))).addTo(map);
 }
 
-function loadList() {
+// Einkaufsliste zum Ankreuzen, auch im Reiter „Einkaufen“ (Einkaufstour). Beide Stellen bleiben gleich,
+// weil jede Änderung das Ereignis „hofliste“ auslöst.
+export function listeHtml(liste = loadList()) {
+  return `<fieldset class="hof-liste">
+      <legend>Meine Einkaufsliste <span class="meta">zum Ankreuzen</span></legend>
+      <div class="hof-checks">
+        ${PRODUKTE.map((p) => `<label class="hof-check"><input type="checkbox" data-produkt="${p.id}" ${liste.has(p.id) ? 'checked' : ''}>
+          <span>${p.icon} ${esc(p.label)}</span></label>`).join('')}
+      </div>
+    </fieldset>`;
+}
+
+export function bindListe(el) {
+  el.querySelectorAll('[data-produkt]').forEach((cb) => cb.addEventListener('change', () => {
+    const l = loadList();
+    if (cb.checked) l.add(cb.dataset.produkt); else l.delete(cb.dataset.produkt);
+    saveList(l);
+    window.dispatchEvent(new CustomEvent('hofliste'));
+  }));
+}
+
+window.addEventListener('hofliste', () => {
+  if (state) render();
+});
+
+export function loadList() {
   try {
     const ids = JSON.parse(localStorage.getItem(LIST_KEY) || '[]');
     return new Set(ids.filter((id) => produkt(id)));

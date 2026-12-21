@@ -1,0 +1,199 @@
+// Einkaufstour ab einem Startort (zu Hause, Arbeit …): Einkaufsliste ankreuzen, und die App sucht die
+// Hofläden (und für den Rest Discounter), die alles abdecken und zusammen die kürzeste Rundfahrt ergeben.
+// Danach rechnet openrouteservice die echte Strecke, und die Fahrtkosten kommen mit dem Verbrauch aus „Mein Auto“.
+import { produkt } from './hof-produkte.js';
+import { einkaufsTour, fahrtkosten, oeffnungDeutsch, offenJetzt } from './hof-core.js';
+import { listeHtml, bindListe, loadList } from './hoflaeden.js';
+import { loadAuto } from './auto.js';
+
+const START_KEY = 'tankplaner-tour';
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+const ART = { hofladen: 'Hofladen', automat: 'Hofautomat', discounter: 'Discounter' };
+
+let map = null;
+let layer = null;
+let gpsStart = null; // { label, coord } aus „Mein Standort“
+
+export function setupEinkaufstour() {
+  const el = $('#tour');
+  if (!el) return;
+  const saved = loadSaved();
+  el.innerHTML = `
+    <h2><span class="h-icon" aria-hidden="true">✨</span> Goldroute</h2>
+    <p class="meta">Deine günstigste Einkaufstour. Kreuze an, was du brauchst. Die App sucht die Läden, die zusammen alles haben, mit möglichst wenig Fahrt.
+      Zuerst Hofläden und Erzeuger, den Rest beim Discounter. Klappt auch mitten in der Stadt.</p>
+    <div data-tour-liste>${listeHtml()}</div>
+    <form id="tour-form" class="tour-form">
+      <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse" autocomplete="street-address" value="${esc(saved.start || '')}" required></label>
+      <button type="button" class="ghost compact" data-tour-gps>📍 Mein Standort</button>
+      <label>Umkreis
+        <select name="km">${[5, 10, 20, 30].map((k) => `<option value="${k}" ${k === (saved.km || 10) ? 'selected' : ''}>${k} km</option>`).join('')}</select>
+      </label>
+      <label class="check"><input type="checkbox" name="hof" ${saved.hof === false ? '' : 'checked'}>
+        <span>Hofläden bevorzugen (Geld geht direkt an die Erzeuger)</span></label>
+      <button type="submit" class="primary">Goldroute berechnen</button>
+    </form>
+    <p id="tour-status" class="meta" role="status" aria-live="polite"></p>
+    <div id="tour-result" hidden></div>`;
+
+  bindListe(el.querySelector('[data-tour-liste]'));
+  window.addEventListener('hofliste', () => {
+    el.querySelector('[data-tour-liste]').innerHTML = listeHtml();
+    bindListe(el.querySelector('[data-tour-liste]'));
+  });
+  const form = el.querySelector('#tour-form');
+  form.elements.start.addEventListener('input', () => { gpsStart = null; });
+  el.querySelector('[data-tour-gps]').addEventListener('click', () => useGps(form));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    plan(form);
+  });
+}
+
+function useGps(form) {
+  if (!navigator.geolocation) return status('Dein Gerät gibt keinen Standort heraus.', true);
+  status('Bestimme deinen Standort …');
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      gpsStart = { label: 'Mein Standort', coord: [pos.coords.longitude, pos.coords.latitude] };
+      form.elements.start.value = 'Mein Standort';
+      status('');
+    },
+    () => status('Standort nicht verfügbar. Gib den Ort bitte ein.', true),
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
+  );
+}
+
+async function plan(form) {
+  const liste = loadList();
+  const out = $('#tour-result');
+  if (!liste.size) return status('Kreuze zuerst an, was du einkaufen willst.', true);
+  const km = Number(form.elements.km.value);
+  const hofZuerst = form.elements.hof.checked;
+  const text = form.elements.start.value.trim();
+  // Eigener Standort wird nicht gespeichert, nur ein eingetippter Ort.
+  saveSaved({ start: gpsStart ? '' : text, km, hof: hofZuerst });
+  const button = form.querySelector('button[type=submit]');
+  button.disabled = true;
+  out.hidden = true;
+  try {
+    status('Suche den Startort …');
+    const start = gpsStart || await findPlace(text);
+    const auto = loadAuto();
+    status('Suche Hofläden und Discounter in der Nähe …');
+    const near = await getJson(`/api/hof-umkreis?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${km}&fuel=${auto.fuel}`);
+    const tour = einkaufsTour(start.coord, near.hoflaeden, liste, { hofZuerst });
+    if (!tour.stopps.length) {
+      status('');
+      out.innerHTML = `<p>Im Umkreis von ${km} km ist für deine Liste kein passender Laden eingetragen. Versuch einen größeren Umkreis.</p>`;
+      out.hidden = false;
+      return;
+    }
+    status('Berechne die Strecke …');
+    const stops = tour.stopps.map((s) => [s.hof.lng, s.hof.lat]);
+    let route = null;
+    try {
+      route = await getJson('/api/route', { start: start.coord, end: start.coord, via: stops });
+    } catch {
+      // Ohne echte Strecke bleibt die Schätzung aus der Luftlinie.
+    }
+    const strecke = route ? route.distanceKm : Math.round(tour.km * 10) / 10;
+    const minuten = route ? route.durationMin : Math.round((tour.km / 35) * 60);
+    const preis = near.sprit?.price;
+    const kosten = preis ? fahrtkosten(strecke, auto.consumption, preis) : null;
+    status('');
+    render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt: !route, km });
+    drawMap(start, tour, route);
+  } catch (err) {
+    status(err.message, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt, km }) {
+  const out = $('#tour-result');
+  const name = (id) => `${produkt(id)?.icon || ''} ${esc(produkt(id)?.label || id)}`;
+  const gmaps = `https://www.google.com/maps/dir/?api=1&origin=${start.coord[1]},${start.coord[0]}&destination=${start.coord[1]},${start.coord[0]}`
+    + `&waypoints=${tour.stopps.map((s) => `${s.hof.lat},${s.hof.lng}`).join('%7C')}&travelmode=driving`;
+  out.innerHTML = `
+    <div class="tour-summary">
+      <div><span class="big">${strecke.toLocaleString('de-DE')} km</span><span class="meta">Rundfahrt${geschaetzt ? ', geschätzt' : ''}</span></div>
+      <div><span class="big">${minuten} Min</span><span class="meta">reine Fahrzeit</span></div>
+      ${kosten != null ? `<div><span class="big">${eur(kosten)}</span><span class="meta">Sprit bei ${auto.consumption.toLocaleString('de-DE')} l/100 km</span></div>` : ''}
+    </div>
+    <p class="tour-home">Start: ${esc(start.label)}</p>
+    <ol class="tour-stops">
+      ${tour.stopps.map(({ hof, produkte }) => {
+        const offen = offenJetzt(hof.oeffnungszeiten);
+        return `<li>
+          <div class="hof-head"><strong>${esc(hof.name)}</strong> <span class="badge${hof.art === 'discounter' ? '' : ' good'}">${ART[hof.art]}</span>
+            ${hof.bio ? '<span class="badge good">Bio</span>' : ''}
+            ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
+          ${[hof.adresse, hof.ort].filter(Boolean).length ? `<div class="meta">${esc([hof.adresse, hof.ort].filter(Boolean).join(', '))}</div>` : ''}
+          <div>Hier kaufen: ${produkte.map(name).join(', ')}</div>
+          ${hof.oeffnungszeiten ? `<div class="meta">Geöffnet: ${esc(oeffnungDeutsch(hof.oeffnungszeiten))}</div>` : ''}
+          ${hof.produkte.some((p) => produkte.includes(p.id) && !p.sicher) ? '<div class="meta">Angebot nur aus dem Namen vermutet, vorher kurz prüfen.</div>' : ''}
+        </li>`;
+      }).join('')}
+    </ol>
+    <p class="tour-home">Zurück: ${esc(start.label)}</p>
+    ${tour.fehlt.length ? `<p class="meta">Im Umkreis von ${km} km nicht gefunden: ${tour.fehlt.map(name).join(', ')}.</p>` : ''}
+    <div id="tour-map"></div>
+    <div class="row"><a class="primary compact button-link" href="${gmaps}" target="_blank" rel="noopener">Goldroute in Google Maps öffnen</a></div>
+    <p class="meta">Die App wählt die Läden nach der kürzesten Fahrt, die deine ganze Liste abdeckt${geschaetzt ? '' : ', Strecke von openrouteservice'}.
+      Fahrtkosten mit dem deutschen Durchschnittspreis${preis ? ` (${preis.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €/l)` : ''}.
+      Ladenpreise einzelner Produkte sind in Deutschland nicht öffentlich abrufbar, die vergleicht die App deshalb nicht.
+      Discounter sind für Grundprodukte meist die günstigste Wahl, Hofläden bringen Frische und das Geld direkt zum Erzeuger.
+      Läden aus OpenStreetMap.</p>`;
+  out.hidden = false;
+  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function drawMap(start, tour, route) {
+  if (!window.L) return;
+  map?.remove();
+  map = L.map('tour-map');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
+  const home = [start.coord[1], start.coord[0]];
+  const items = [L.circleMarker(home, { radius: 8, color: '#fff', weight: 3, fillColor: '#112620', fillOpacity: 1 }).bindPopup(esc(start.label))];
+  if (route?.coords) {
+    const ll = route.coords.map(([lon, lat]) => [lat, lon]);
+    items.push(L.polyline(ll, { color: '#ffffff', weight: 9, opacity: 0.9 }), L.polyline(ll, { color: '#1d5a49', weight: 5 }));
+  }
+  tour.stopps.forEach(({ hof }, i) => items.push(L.marker([hof.lat, hof.lng], {
+    title: hof.name,
+    icon: L.divIcon({ className: '', html: `<span class="pin hof-pin plan">${i + 1} ${esc(hof.name)}</span>`, iconSize: null, iconAnchor: [0, 0] }),
+  })));
+  layer = L.featureGroup(items).addTo(map);
+  map.fitBounds(layer.getBounds(), { padding: [30, 30] });
+}
+
+async function findPlace(text) {
+  const body = await getJson(`/api/geocode?q=${encodeURIComponent(text)}`);
+  if (!body.results?.length) throw new Error(`„${text}“ wurde nicht gefunden.`);
+  return body.results[0];
+}
+
+async function getJson(url, post) {
+  const res = await fetch(url, post ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(post) } : undefined);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || 'Anfrage fehlgeschlagen');
+  return body;
+}
+
+function status(text, bad = false) {
+  const el = $('#tour-status');
+  el.textContent = text;
+  el.classList.toggle('bad', bad);
+}
+
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem(START_KEY) || '{}') || {}; } catch { return {}; }
+}
+
+function saveSaved(v) {
+  try { localStorage.setItem(START_KEY, JSON.stringify(v)); } catch { /* privater Modus */ }
+}

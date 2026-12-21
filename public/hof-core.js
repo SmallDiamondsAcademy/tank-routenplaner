@@ -5,29 +5,126 @@ export function treffer(hof, liste) {
   return hof.produkte.filter((p) => liste.has(p.id)).map((p) => p.id);
 }
 
-// Wenige Stopps, die zusammen möglichst viel von der Liste abdecken (gierig: erst der Hof mit den meisten
-// fehlenden Produkten, bei Gleichstand der mit dem kleineren Umweg; eingetragene Produkte vor vermuteten).
-// Ergebnis: { stopps: [{ hof, produkte }], fehlt: [ids] }, Stopps in Fahrtrichtung.
-export function einkaufsPlan(hoefe, liste, maxStopps = 3) {
-  const offen = new Set(liste);
-  const stopps = [];
-  const genutzt = new Set();
-  while (offen.size && stopps.length < maxStopps) {
-    let best = null;
-    for (const hof of hoefe) {
-      if (genutzt.has(hof.id)) continue;
-      const neu = hof.produkte.filter((p) => offen.has(p.id));
-      if (!neu.length) continue;
-      const score = neu.length * 10 + neu.filter((p) => p.sicher).length;
-      if (!best || score > best.score || (score === best.score && hof.detourKm < best.hof.detourKm)) best = { hof, neu, score };
+export const ROAD_FACTOR = 1.4;
+
+function luftKm([lon1, lat1], [lon2, lat2]) {
+  const r = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2
+    + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+}
+
+const istHof = (h) => h.art !== 'discounter';
+const hat = (h, id) => h.produkte.some((p) => p.id === id);
+const sicherFuer = (h, id) => (h.produkte.find((p) => p.id === id)?.sicher ? 1 : 0);
+
+// Kandidaten begrenzen, damit die Suche schnell bleibt: je Produkt der Liste die 5 Höfe und die 2 Discounter
+// mit dem kleinsten Umweg (eingetragene Produkte vor vermuteten).
+function kandidaten(hoefe, liste) {
+  const ids = new Set();
+  for (const id of liste) {
+    for (const [art, n] of [[true, 5], [false, 2]]) {
+      hoefe
+        .filter((h) => istHof(h) === art && hat(h, id))
+        .sort((a, b) => sicherFuer(b, id) - sicherFuer(a, id) || a.detourKm - b.detourKm)
+        .slice(0, n)
+        .forEach((h) => ids.add(h.id));
     }
-    if (!best) break;
-    genutzt.add(best.hof.id);
-    best.neu.forEach((p) => offen.delete(p.id));
-    stopps.push({ hof: best.hof, produkte: best.neu.map((p) => p.id) });
   }
-  stopps.sort((a, b) => a.hof.routeKm - b.hof.routeKm);
-  return { stopps, fehlt: [...offen] };
+  return hoefe.filter((h) => ids.has(h.id));
+}
+
+function* teilmengen(arr, k, startAt = 0, prefix = []) {
+  if (prefix.length) yield prefix;
+  if (prefix.length === k) return;
+  for (let i = startAt; i < arr.length; i++) yield* teilmengen(arr, k, i + 1, [...prefix, arr[i]]);
+}
+
+const abgedeckt = (laeden, liste) => new Set(laeden.flatMap((h) => h.produkte.filter((p) => liste.has(p.id)).map((p) => p.id)));
+
+// Jeder Halt muss etwas beitragen. Höfe zählen gegeneinander, ein Discounter nur für das, was die Höfe
+// der Auswahl nicht haben (wer Höfe bevorzugt, kauft dort und nimmt den Rest beim Discounter).
+function jederHaltNoetig(auswahl, liste, hofZuerst) {
+  return auswahl.every((h) => {
+    const andere = auswahl.filter((o) => o !== h && (!hofZuerst || !istHof(h) || istHof(o)));
+    const rest = abgedeckt(andere, liste);
+    return h.produkte.some((p) => liste.has(p.id) && !rest.has(p.id));
+  });
+}
+
+// Die beste Auswahl von höchstens `maxStopps` Läden: erst möglichst viel von der Liste, dann (mit hofZuerst)
+// möglichst viel davon direkt beim Erzeuger, dann möglichst wenig Fahrt laut `kosten(auswahl)` → { km, reihenfolge }.
+export function besteAuswahl(hoefe, liste, kosten, { maxStopps = 3, hofZuerst = true } = {}) {
+  const kand = kandidaten(hoefe, liste);
+  let best = null;
+  for (const auswahl of teilmengen(kand, maxStopps)) {
+    if (!jederHaltNoetig(auswahl, liste, hofZuerst)) continue;
+    const alle = abgedeckt(auswahl, liste);
+    const vomHof = abgedeckt(auswahl.filter(istHof), liste);
+    const sicher = new Set(auswahl.flatMap((h) => h.produkte.filter((p) => p.sicher && liste.has(p.id)).map((p) => p.id)));
+    const score = alle.size * 10000 + (hofZuerst ? vomHof.size * 100 : 0) + sicher.size;
+    if (best && score < best.score) continue;
+    const k = kosten(auswahl);
+    if (!best || score > best.score || k.km < best.km - 1e-9) best = { score, ...k, alle };
+  }
+  if (!best) return { stopps: [], fehlt: [...liste], km: 0 };
+  // Jedes Produkt einem Halt zuordnen: lieber beim Hof (falls bevorzugt), sonst beim ersten passenden Halt.
+  const zuordnung = new Map();
+  for (const id of liste) {
+    const passend = best.reihenfolge.filter((h) => hat(h, id));
+    const wahl = (hofZuerst && passend.find((h) => istHof(h) && sicherFuer(h, id))) || (hofZuerst && passend.find(istHof)) || passend[0];
+    if (wahl) zuordnung.set(id, wahl);
+  }
+  return {
+    stopps: best.reihenfolge.map((hof) => ({ hof, produkte: [...liste].filter((id) => zuordnung.get(id) === hof) })),
+    fehlt: [...liste].filter((id) => !best.alle.has(id)),
+    km: best.km,
+  };
+}
+
+// Unterwegs auf einer geplanten Route: Umwege addieren sich, Reihenfolge in Fahrtrichtung.
+export function einkaufsPlan(hoefe, liste, maxStopps = 3) {
+  const plan = besteAuswahl(hoefe, liste, (auswahl) => ({
+    km: auswahl.reduce((s, h) => s + h.detourKm, 0),
+    reihenfolge: [...auswahl].sort((a, b) => a.routeKm - b.routeKm),
+  }), { maxStopps });
+  return { stopps: plan.stopps, fehlt: plan.fehlt };
+}
+
+function* permutationen(arr) {
+  if (arr.length <= 1) {
+    yield arr;
+    return;
+  }
+  for (let i = 0; i < arr.length; i++) {
+    for (const rest of permutationen([...arr.slice(0, i), ...arr.slice(i + 1)])) yield [arr[i], ...rest];
+  }
+}
+
+// Kürzeste Rundfahrt ab `start` über alle Höfe der Auswahl und zurück (geschätzte Straßenkilometer).
+export function rundfahrt(start, auswahl) {
+  let best = null;
+  for (const folge of permutationen(auswahl)) {
+    let km = 0;
+    let pos = start;
+    for (const h of folge) {
+      km += luftKm(pos, [h.lng, h.lat]);
+      pos = [h.lng, h.lat];
+    }
+    km += luftKm(pos, start);
+    if (!best || km < best.km) best = { km, reihenfolge: folge };
+  }
+  return { km: best.km * ROAD_FACTOR, reihenfolge: best.reihenfolge };
+}
+
+// Einkaufstour ab zu Hause: die Höfe, die die Liste mit der kürzesten Rundfahrt abdecken.
+export function einkaufsTour(start, hoefe, liste, { maxStopps = 4, hofZuerst = true } = {}) {
+  return besteAuswahl(hoefe, liste, (auswahl) => rundfahrt(start, auswahl), { maxStopps, hofZuerst });
+}
+
+// Fahrtkosten in Euro.
+export function fahrtkosten(km, verbrauchL100, preis) {
+  return Math.round(km * (verbrauchL100 / 100) * preis * 100) / 100;
 }
 
 // Hofläden sortieren: mit Treffern aus der Liste zuerst (mehr Treffer, dann weniger Umweg), sonst Fahrtrichtung.

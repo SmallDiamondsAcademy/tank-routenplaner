@@ -32,7 +32,7 @@ export const PRODUKTE = [
     osm: ['wine', 'juice', 'apple_juice', 'cider', 'beer', 'spirits', 'saft', 'wein'], name: /weingut|mosterei|brennerei|\bsaft/i },
   { id: 'blumen', label: 'Blumen & Pflanzen', icon: '💐',
     osm: ['flowers', 'cut_flowers', 'plants', 'blumen'], name: /blumen|gärtnerei|gaertnerei/i },
-  { id: 'baum', label: 'Weihnachtsbaum', icon: '🎄',
+  { id: 'baum', label: 'Tannenbaum', icon: '🎄',
     osm: ['christmas_trees', 'christmas_tree'], name: /tannenbaum|weihnachtsbaum|christbaum/i },
 ];
 
@@ -54,3 +54,7 @@ export function produkteAus(tags = {}) {
   }
   return out;
 }
+
+// Was jeder Discounter (Aldi, Lidl, Netto, Penny, Norma) sicher führt: alles außer dem Weihnachtsbaum.
+export const GRUNDSORTIMENT = PRODUKTE.filter((p) => p.id !== 'baum').map((p) => p.id);
+export const DISCOUNTER = /aldi|lidl|netto|penny|norma/i;
