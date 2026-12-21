@@ -35,12 +35,36 @@ function init() {
   if (Notification.permission === 'denied') {
     hint('Mitteilungen sind für diese Seite blockiert. Bitte in den Browser- bzw. Handy-Einstellungen erlauben.');
   }
+  checkSetup();
   loadExisting();
+}
+
+// Ist der Alarm auf dem Server eingerichtet? Sonst gleich sagen, was fehlt, statt erst beim Einschalten.
+async function checkSetup() {
+  try {
+    const res = await fetch('/api/alarm/key', { cache: 'no-store' });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && body.publicKey) return;
+    hint(body.error || `Der Preis-Alarm ist gerade nicht erreichbar (Fehler ${res.status}).`);
+    form.querySelector('button[type=submit]').disabled = true;
+  } catch {
+    // Offline: beim Einschalten erneut versuchen.
+  }
+}
+
+// navigator.serviceWorker.ready hängt ewig, wenn der Service Worker nicht startet. Deshalb mit Zeitlimit.
+function swReady(ms = 10000) {
+  return Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise((_, reject) => setTimeout(() => reject(new Error(
+      'Die App-Hintergrunddienste starten nicht. Bitte die Seite neu laden (am iPhone die App einmal schließen und neu öffnen).',
+    )), ms)),
+  ]);
 }
 
 async function loadExisting() {
   try {
-    const reg = await navigator.serviceWorker.ready;
+    const reg = await swReady();
     const sub = await reg.pushManager.getSubscription();
     if (!sub) return;
     const res = await fetch(`/api/alarm?id=${await subId(sub.endpoint)}`);
@@ -51,15 +75,17 @@ async function loadExisting() {
 
 async function save() {
   const btn = form.querySelector('button[type=submit]');
+  // Die Erlaubnis sofort beim Tippen anfragen: Das iPhone zeigt die Abfrage nur direkt nach einem Tipp,
+  // nicht erst nach der Ortssuche.
+  const permission = Notification.permission === 'granted' ? Promise.resolve('granted') : Notification.requestPermission();
   btn.disabled = true;
   try {
     const data = Object.fromEntries(new FormData(form));
     if (!data.dailyHour && !data.maxPrice.trim()) throw new Error('Bitte eine Uhrzeit oder einen Wunschpreis wählen.');
     status('Suche den Ort …');
     const p = place && place.label === data.ort ? place : await findPlace(data.ort);
-    status('Frage die Erlaubnis für Mitteilungen an …');
-    const permission = await Notification.requestPermission();
-    if (permission !== 'granted') throw new Error('Ohne Erlaubnis für Mitteilungen kann der Alarm nichts schicken.');
+    status('Warte auf die Erlaubnis für Mitteilungen …');
+    if ((await permission) !== 'granted') throw new Error('Ohne Erlaubnis für Mitteilungen kann der Alarm nichts schicken.');
     const sub = await subscribe();
     status('Speichere den Alarm …');
     const res = await fetch('/api/alarm', {
@@ -88,7 +114,7 @@ async function save() {
 }
 
 async function subscribe() {
-  const reg = await navigator.serviceWorker.ready;
+  const reg = await swReady();
   const res = await fetch('/api/alarm/key');
   const body = await res.json();
   if (!res.ok) throw new Error(body.error || 'Push-Schlüssel nicht verfügbar.');
@@ -106,7 +132,7 @@ async function sendTest() {
   btn.disabled = true;
   try {
     status('Hole aktuelle Preise und schicke eine Probe …');
-    const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    const sub = await (await swReady()).pushManager.getSubscription();
     if (!sub) throw new Error('Auf diesem Gerät ist kein Alarm aktiv.');
     const res = await fetch('/api/alarm/probe', {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }),
@@ -123,7 +149,7 @@ async function sendTest() {
 
 async function turnOff() {
   try {
-    const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    const sub = await (await swReady()).pushManager.getSubscription();
     if (sub) {
       const res = await fetch('/api/alarm', {
         method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }),
