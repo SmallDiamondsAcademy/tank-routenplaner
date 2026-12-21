@@ -43,6 +43,7 @@ const IST_HIER = /^(hier|mein(em)? standort|meinem ort|aktuelle(r|n)? (standort|
  *  { typ: 'route', start?, ziel?, startHier?, reichweite?, planen } – Felder füllen, ggf. planen
  *  { typ: 'reichweite', km, getankt? } – nur Reichweite setzen (getankt: so angesagt)
  *  { typ: 'getankt', voll: true }   – voll getankt, Reichweite = voller Tank
+ *  { typ: 'tanken' }                – Live-Fahrt: günstige Tankstelle suchen und anfahren
  *  { typ: 'planen' }                – Route planen
  *  { typ: 'fahrt' }                 – Live-Fahrt starten (plant vorher, falls nötig)
  *  { typ: 'probe' }                 – Probefahrt
@@ -71,6 +72,9 @@ export function verstehe(text) {
     if (km != null) return { typ: 'reichweite', km, getankt: true };
     if (gt[2] == null) return { typ: 'getankt', voll: true };
   }
+
+  // Tanken wollen: in der Live-Fahrt neue Preissuche und günstigste erreichbare Tankstelle anfahren.
+  if (/^(jetzt\s+)?(tanken|nachtanken)$|^(ich\s+)?(will|möchte|muss|würde gern|würde gerne)\s+(jetzt\s+)?(nach)?tanken$|^(günstige\s+)?tankstelle\s+(suchen|finden)$|^wo kann ich (günstig\s+)?tanken$|^günstig tanken$/.test(t)) return { typ: 'tanken' };
 
   if (/^probefahrt( starten| zeigen| ansehen)?$/.test(t)) return { typ: 'probe' };
   if (/^((live[- ]?)?fahrt|navigation|navi|live)\s+(starten|beginnen|los)$|^(starte|beginne)\s+(die\s+)?((live[- ]?)?fahrt|navigation)$|^(los geht's|los gehts|losfahren|los|abfahrt)$/.test(t)) return { typ: 'fahrt' };
@@ -131,6 +135,7 @@ export function bestaetigung(b) {
     }
     case 'reichweite': return `${b.getankt ? 'Getankt. ' : ''}Restreichweite ${b.km} Kilometer.`;
     case 'getankt': return 'Voll getankt. Ich rechne mit vollem Tank.';
+    case 'tanken': return 'Ich suche eine günstige Tankstelle.';
     case 'planen': return 'Ich plane die Route.';
     case 'fahrt': return 'Live-Fahrt startet.';
     case 'probe': return 'Probefahrt startet.';

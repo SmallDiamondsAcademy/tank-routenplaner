@@ -93,3 +93,30 @@ test('Live-Fahrt: nach Tanken mit genug Reichweite kein Tankziel mehr', () => {
   assert.deepEqual(targetsFrom({ ...prices, getankt: true }), []);
 });
 
+
+import { freeLiters, stationsAhead, topUpOffer } from '../public/getankt.js';
+
+test('Nachtanken: freier Platz im Tank', () => {
+  assert.equal(freeLiters(500, { tankL: 50, consumption: 6 }), 20);
+  assert.equal(freeLiters(900, { tankL: 50, consumption: 6 }), 0);
+  assert.equal(freeLiters(null, { tankL: 50, consumption: 6 }), 0);
+});
+
+test('Nachtanken: nur wenn deutlich günstiger und genug Platz im Tank', () => {
+  const st = (id, km, price, extra = {}) => ({ id, routeKm: km, price, detourKm: 1, ...extra });
+  const list = [st('a', 30, 1.75), st('b', 50, 1.74), st('c', 70, 1.62), st('d', 90, 1.76), st('e', 400, 1.40)];
+  const opts = { progressKm: 10, rangeLeftKm: 300, tankL: 50, consumption: 6 };
+  const o = topUpOffer(list, opts);
+  assert.equal(o.station.id, 'c'); // e liegt außer Reichweite
+  assert.equal(o.liters, 32);
+  assert.ok(o.savingEur > 3);
+  // Tank fast voll: kein Angebot
+  assert.equal(topUpOffer(list, { ...opts, rangeLeftKm: 700 }), null);
+  // Alle etwa gleich teuer: kein Angebot
+  assert.equal(topUpOffer(list.map((x) => ({ ...x, price: 1.7 })), opts), null);
+  // Abgelehnte Tankstelle überspringen
+  assert.equal(topUpOffer(list, { ...opts, skip: new Set(['c']) }), null);
+  // Geschätzte Preise zählen nicht
+  assert.equal(topUpOffer(list.map((x) => (x.id === 'c' ? { ...x, estimated: true } : x)), opts), null);
+  assert.equal(stationsAhead(list, { progressKm: 10, rangeLeftKm: 300, liters: 30, consumption: 6 })[0].id, 'c');
+});
