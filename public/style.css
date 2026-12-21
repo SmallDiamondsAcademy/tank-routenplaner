@@ -1313,6 +1313,25 @@ main.anleitung .hint { margin-top: .75rem; }
   border: 2px solid #777;
   background: repeating-linear-gradient(135deg, #fff 0 9px, #8a8a8a 9px 11px);
 }
+/* Leiste unten in der Live-Fahrt: eigenes Tempo, Ankunftszeit, Restweg. Zwischen Mikrofon und Zentrier-Knopf. */
+.live-fahrt {
+  position: absolute; z-index: 1000; bottom: calc(6rem + env(safe-area-inset-bottom));
+  left: calc(max(.8rem, env(safe-area-inset-left)) + 66px + .5rem); right: calc(max(.8rem, env(safe-area-inset-right)) + 54px + .5rem);
+  max-width: 420px; margin: 0 auto; min-height: 58px;
+  display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: .2rem; padding: .35rem .5rem;
+  border: 0; border-radius: 18px; font: inherit; color: var(--text); cursor: pointer;
+  background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.live-fahrt[hidden] { display: none; }
+.live-fahrt > span { display: flex; flex-direction: column; align-items: center; line-height: 1.05; min-width: 0; }
+.live-fahrt b { font-size: 1.35rem; font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.live-fahrt small { font-size: .68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.live-fahrt .lf-kmh b { color: var(--accent); }
+.live-fahrt .lf-ankunft { border-inline: 1px solid var(--line); }
+.live-tempo.zu-schnell ~ .live-fahrt .lf-kmh b { color: #c8102e; }
+#live-info[hidden], #live-ziel[hidden] { display: none; }
+
 /* Wechselverkehrszeichen: dunkles Schild wie die LED-Anzeigen auf Schilderbrücken. Keine Warnung möglich. */
 .live-tempo.anzeige .tempo-schild {
   background: #141414; border: 3px solid #555; color: #f4f4f4; font-size: .95rem; letter-spacing: .04em;

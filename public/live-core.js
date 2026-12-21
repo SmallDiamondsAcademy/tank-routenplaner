@@ -127,6 +127,30 @@ export function etaMin(distKm, speedKmh, avgKmh) {
   return v > 0 ? Math.max(0, Math.round((distKm / v) * 60)) : null;
 }
 
+// Zoomstufe der Live-Karte: schneller = weiter heraus (nächste Ausfahrt früh sehen),
+// vor dem Abbiegen nah heran, damit man die Abzweigung genau erkennt.
+export function liveZoom(speedKmh, turnDistKm) {
+  if (turnDistKm != null && turnDistKm >= 0) {
+    if (turnDistKm < 0.35) return 17;
+    if (turnDistKm < 0.8 && speedKmh <= 90) return 16;
+    if (turnDistKm < 1.5 && speedKmh > 90) return 14;
+  }
+  return speedKmh > 90 ? 12 : speedKmh > 50 ? 13 : 15;
+}
+
+// „16:42“ für die Ankunft in `min` Minuten.
+export function ankunftUhr(min, now = new Date()) {
+  if (min == null) return null;
+  const t = new Date(now.getTime() + min * 60000);
+  return `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
+}
+
+// Infokarte oben in der schlanken Ansicht nur zeigen, wenn der Tankstopp nah ist (oder am Ziel).
+export const ZIEL_NAH_KM = 15;
+export function zielKarteZeigen({ details, arrived, targetDistKm }) {
+  return Boolean(details || arrived || (targetDistKm != null && targetDistKm <= ZIEL_NAH_KM));
+}
+
 // Fahrtrichtung in Grad (0 = Norden) zwischen zwei Punkten.
 export function bearing([lon1, lat1], [lon2, lat2]) {
   const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
