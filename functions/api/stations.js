@@ -1,6 +1,6 @@
-import { samplePoints } from '../../lib/geo.js';
 import { rankStations, compareWithNl, dedupeById } from '../../lib/cost.js';
-import { stationsNear, FUELS } from '../../lib/tankerkoenig.js';
+import { FUELS } from '../../lib/tankerkoenig.js';
+import { gebiet, mittelpunkte, naheRoute, preiseFuer } from '../../lib/tk-gebiet.js';
 import { nlAveragePrices } from '../../lib/nl-price.js';
 import { deAveragePrice } from '../../lib/de-price.js';
 import { json, error, requireEnv, handleError } from '../../lib/http.js';
@@ -56,20 +56,15 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const apiKey = requireEnv(env, 'TANKERKOENIG_API_KEY');
-    // Tankerkönig bittet darum, die kostenlose API sparsam zu nutzen. Daher höchstens 6 Abfragepunkte
-    // pro Suche, nacheinander und nur auf Knopfdruck. Damit viele Nutzer gleichzeitig suchen können,
-    // landen die Punkte auf einem Raster (ca. 2 km) und jede Antwort liegt 5 Minuten im gemeinsamen
-    // Zwischenspeicher. Wer kurz danach in derselben Gegend sucht, löst keine neue Anfrage aus.
-    const points = samplePoints(searchCoords, 20, 6).map(snapToGrid);
+    // Höchstens 3 Abfragen pro Suche, nur auf Knopfdruck und für alle Nutzer geteilt (siehe lib/tk-gebiet.js).
+    const points = mittelpunkte(searchCoords);
     const found = [];
     const times = [];
     let missing = 0;
     for (const p of points) {
       try {
-        const { value, cachedAt } = await cached(`tk:v1:${fuel}:${p[1]}:${p[0]}:${TK_RADIUS_KM}`, TK_CACHE_SECONDS, () =>
-          stationsNear(p, { fuel, radiusKm: TK_RADIUS_KM, apiKey }),
-        );
-        found.push(...value);
+        const { value, cachedAt } = await gebiet(p, apiKey);
+        found.push(...preiseFuer(naheRoute(value, searchCoords), fuel));
         times.push(cachedAt);
       } catch (err) {
         if (/apikey|api-key|key/i.test(err.message)) throw err;
@@ -105,15 +100,6 @@ export async function onRequestPost({ request, env }) {
   } catch (err) {
     return handleError(err);
   }
-}
-
-const TK_RADIUS_KM = 8;
-export const TK_CACHE_SECONDS = 300;
-const GRID = 0.02; // Grad, ca. 1,4 bis 2,2 km. Der Suchradius von 8 km deckt den Versatz locker ab.
-
-export function snapToGrid([lng, lat]) {
-  const snap = (n) => Math.round(Math.round(n / GRID) * GRID * 1000) / 1000;
-  return [snap(lng), snap(lat)];
 }
 
 // CBS meldet den NL-Durchschnitt einmal täglich. Eine Stunde Zwischenspeicher reicht völlig.

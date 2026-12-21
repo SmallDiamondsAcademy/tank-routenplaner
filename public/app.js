@@ -358,7 +358,7 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
           <span class="meta">Füllung (${prices.liters} l) inkl. Umweg: <strong>${eur(best.total)}</strong></span></div>
       </div>
       ${prices.fetchedAt ? `<p class="meta">Preise von ${formatTime(prices.fetchedAt)} Uhr. Quelle: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, Daten der MTS-K (CC BY 4.0).
-        Damit die App für alle schnell bleibt, gelten abgerufene Preise höchstens 5 Minuten.</p>` : ''}
+        Damit die App für alle schnell bleibt, gelten abgerufene Preise 5 Minuten, bei viel Andrang höchstens 15.</p>` : ''}
       ${prices.dePartial ? '<p class="meta">Für einen Teil der Strecke kamen gerade keine Preise. Viele Nutzer gleichzeitig? In ein paar Minuten noch einmal versuchen.</p>' : ''}`
       : prices.deUnavailable ? '<p>Die Live-Preise für Deutschland sind gerade nicht erreichbar (viele Anfragen gleichzeitig). Bitte in ein paar Minuten noch einmal versuchen.</p>'
       : '<p>Auf dieser Strecke wurden keine geöffneten Tankstellen in Deutschland gefunden.</p>'}`;
