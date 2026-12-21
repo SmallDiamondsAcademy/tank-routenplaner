@@ -2,7 +2,7 @@ import { test, afterEach } from 'node:test';
 import { OVERPASS_SERVER, overpass } from '../lib/overpass.js';
 import assert from 'node:assert/strict';
 import { produkteAus } from '../public/hof-produkte.js';
-import { routePoints, overpassQuery, parseHoflaeden, MAX_POINTS } from '../lib/hoflaeden.js';
+import { routePoints, routeBoxes, overpassQuery, parseHoflaeden, MAX_POINTS } from '../lib/hoflaeden.js';
 import { cumulativeKm } from '../lib/route-pos.js';
 import { einkaufsPlan, einkaufsTour, rundfahrt, fahrtkosten, sortiere, offenJetzt, oeffnungDeutsch } from '../public/hof-core.js';
 import { onRequestGet as umkreis } from '../functions/api/hof-umkreis.js';
@@ -27,7 +27,6 @@ test('routePoints: höchstens MAX_POINTS, Anfang und Ende dabei', () => {
   assert.ok(pts.length <= MAX_POINTS);
   assert.deepEqual(pts[0], [7, 51.5]);
   assert.deepEqual(pts.at(-1), [9.999, 51.5]);
-  assert.match(overpassQuery(pts.slice(0, 2)), /shop"="farm"\]\(around:3000,51.5,7,51.5,7\.\d+\)/);
 });
 
 const coords = [[7.0, 51.5], [7.1, 51.5], [7.2, 51.5]];
@@ -39,6 +38,21 @@ const els = [
   { type: 'node', id: 4, tags: { shop: 'farm' } },
 ];
 
+test('routeBoxes: wenige Rechtecke decken die Strecke mit 3 km Rand ab', () => {
+  // Bochum → Venlo, etwa 90 km, ein Punkt alle ~100 m
+  const route = Array.from({ length: 900 }, (_, i) => [7.22 - i * 0.00117, 51.48 - i * 0.000122]);
+  const boxes = routeBoxes(route);
+  assert.ok(boxes.length >= 3 && boxes.length <= 6, `${boxes.length} Rechtecke`);
+  for (const [lon, lat] of route) {
+    assert.ok(boxes.some(([s, w, n, e]) => lat - 0.027 >= s && lat + 0.027 <= n && lon - 0.043 >= w && lon + 0.043 <= e));
+  }
+  const lang = Array.from({ length: 4000 }, (_, i) => [6 + i * 0.002, 48 + i * 0.002]);
+  assert.ok(routeBoxes(lang).length <= 25);
+  const q = overpassQuery(boxes.slice(0, 1));
+  assert.match(q, /nwr\["shop"="farm"\]\(51\.\d+,6\.\d+,51\.\d+,7\.\d+\);/);
+  assert.doesNotMatch(q, /around/);
+});
+
 test('parseHoflaeden: Lage, Umweg, Art und Produkte', () => {
   const h = parseHoflaeden(els, coords, cum);
   assert.equal(h.length, 3);
@@ -46,7 +60,7 @@ test('parseHoflaeden: Lage, Umweg, Art und Produkte', () => {
   assert.equal(h[0].art, 'automat');
   assert.equal(h[2].bio, true);
   assert.equal(h[2].website, 'https://hof-a.de/');
-  assert.equal(h[2].routeKm, 15);
+  assert.equal(h[2].routeKm, 14); // genau auf der Linie, nicht am letzten Routenpunkt
   assert.ok(h[1].detourKm > h[0].detourKm);
 });
 
