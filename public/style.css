@@ -509,3 +509,14 @@ body.live-on .tabs { display: none; }
 .map-locate.waiting svg { animation: blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .map-locate.waiting svg { animation: none; } }
+
+/* Abbiegehinweis in der Live-Fahrt */
+.live-turn {
+  display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border-radius: var(--radius);
+  background: var(--brand-800); color: #fff; box-shadow: var(--shadow-lg);
+}
+.live-turn[hidden] { display: none; }
+.turn-icon { width: 46px; height: 46px; stroke-width: 2.6; flex: none; transition: transform .3s; }
+.turn-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.turn-text strong { font-size: 1.7rem; font-weight: 850; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.turn-text span { font-size: 1rem; font-weight: 600; opacity: .92; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }

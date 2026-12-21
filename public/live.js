@@ -5,6 +5,7 @@
 import {
   buildTrack, locate, targetsFrom, nextTarget, key, dueStage, rangeNow, rangeStatus,
   etaMin, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
+  turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenDistance,
 } from './live-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -19,6 +20,11 @@ const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfor
 const REFRESH_EVERY_MS = 10 * 60 * 1000;
 const REFRESH_WITHIN_KM = 20;
 const SOUND_KEY = 'tankplaner-live-ton';
+// Navigation: ab 100 m neben der Route (3 Mal hintereinander) neu berechnen, höchstens alle 30 s,
+// höchstens 20 Mal pro Fahrt (openrouteservice: ca. 2.000 Routen pro Tag für alle Nutzer).
+const REROUTE_OFF_KM = 0.1;
+const REROUTE_EVERY_MS = 30 * 1000;
+const REROUTE_MAX = 20;
 
 let trip = null; // { route, prices, start, end, fuel, settings }
 let s = null; // Zustand der laufenden Fahrt
@@ -31,8 +37,9 @@ export function setTrip(t) {
   card.hidden = false;
   card.querySelector('[data-live-ziel]').innerHTML = targets.length
     ? `Die Karte folgt dir, zeigt ${targets.length > 1 ? 'deine beiden Tankstopps' : `${flag(targets[0])} <strong>${esc(targets[0].brand || targets[0].name)}</strong>`}
-       und meldet sich 10 km, 3 km und kurz vor der Ausfahrt mit Ton, Vibration und Ansage.`
-    : 'Die Karte folgt dir entlang der Route. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
+       und lotst dich mit Abbiegehinweisen und Sprachansage hin und weiter zum Ziel.
+       Vor der Tankstelle meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt mit Ton und Vibration.`
+    : 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
 }
 
 export function setupLive() {
@@ -71,6 +78,13 @@ async function start(simulate) {
     lastRefresh: 0,
     idx: null,
     progressKm: 0,
+    baseKm: 0, // auf früheren Routen (vor einer Neuberechnung) gefahrene km
+    steps: route.steps || [],
+    viaLegs: 0,
+    turnFired: new Map(),
+    offCount: 0,
+    reroutes: 0,
+    lastReroute: 0,
     odometerKm: 0,
     lastFix: null,
     speedKmh: 0,
@@ -95,8 +109,10 @@ async function start(simulate) {
   history.pushState({ live: true }, '');
   window.addEventListener('popstate', onBack);
 
-  if (simulate) startSimulation();
-  else {
+  if (simulate) {
+    await navigate(s.track.coords[0], false);
+    if (s) startSimulation();
+  } else {
     s.watch = navigator.geolocation.watchPosition(onFix, onGeoError, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
     renderPanel();
   }
@@ -159,6 +175,7 @@ function onFix(pos) {
   s.lastFixAt = Date.now();
   s.speedKmh = typeof speed === 'number' && speed >= 0 ? speed * 3.6 : s.speedKmh;
   s.accuracy = accuracy;
+  if (!s.navStarted) { s.navStarted = true; navigate(p, false); }
   update(p);
 }
 
@@ -175,12 +192,14 @@ function startSimulation() {
   // Start kurz vor dem ersten Stopp, damit alle Alarmstufen in gut einer Minute zu sehen sind.
   const first = s.targets[0];
   let km = first ? Math.max(0, first.routeKm - 13) : 0;
-  const stepKm = 0.33; // alle 0,5 s, ca. 120 km/h im 20-fachen Zeitraffer
   s.odometerKm = km;
-  s.speedKmh = 120;
   s.simTimer = setInterval(() => {
     if (!s) return;
-    km += stepKm;
+    // Alle 0,5 s im 20-fachen Zeitraffer: 120 km/h auf freier Strecke, 50 km/h vor Abbiegungen.
+    const turn = nextStep(s.steps, km);
+    const slow = turn && turn.km - km < 1.2;
+    s.speedKmh = slow ? 50 : 120;
+    km += slow ? 0.14 : 0.33;
     const { point } = pointAt(s.track, km);
     const prev = s.lastFix;
     if (prev) s.heading = bearing(prev, point);
@@ -203,6 +222,12 @@ function update(point) {
   }
   s.offRouteKm = pos.offRouteKm;
   s.point = point;
+  s.offCount = pos.offRouteKm > REROUTE_OFF_KM ? s.offCount + 1 : 0;
+  if (!s.simulate && !s.navigating && (s.offCount >= 3 || s.needReroute) && s.reroutes < REROUTE_MAX
+    && Date.now() - s.lastReroute > REROUTE_EVERY_MS) {
+    s.needReroute = false;
+    navigate(point, true);
+  }
 
   // An der Tankstelle gewesen? (bis 250 m heran). In der Probefahrt tun wir so, als wäre getankt worden.
   for (const t of s.targets) {
@@ -221,7 +246,10 @@ function update(point) {
 
   s.target = target;
   s.distKm = target ? Math.max(0, target.routeKm - s.progressKm) : null;
-  s.rangeLeftKm = rangeNow(s.startRangeKm, s.progressKm, s.odometerKm);
+  s.rangeLeftKm = rangeNow(s.startRangeKm, s.baseKm + s.progressKm, s.odometerKm);
+  s.turn = nextStep(s.steps, s.progressKm);
+  s.turnDistKm = s.turn ? Math.max(0, s.turn.km - s.progressKm) : null;
+  if (s.turn && pos.offRouteKm <= REROUTE_OFF_KM * 1.5) checkTurn(s.turn);
 
   if (target && onRoute) checkStage(target);
   checkRange();
@@ -233,6 +261,78 @@ function update(point) {
   maybeRefresh();
   renderPanel();
   moveMarker();
+}
+
+// ---------- Navigation in der App ----------
+
+// Route vom Standort über die nächste Tankstelle zum Ziel holen (mit Abbiegehinweisen) und übernehmen.
+async function navigate(from, isReroute) {
+  if (!s || s.navigating) return;
+  s.navigating = true;
+  s.lastReroute = Date.now();
+  if (isReroute) {
+    s.reroutes++;
+    banner('Neue Route wird berechnet …', 'info', 4000);
+    say('Route wird neu berechnet.');
+  }
+  const end = s.track.coords[s.track.coords.length - 1];
+  const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
+  const via = next ? [[next.lng, next.lat]] : [];
+  try {
+    const res = await fetch('/api/route', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ start: from, via, end }),
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Route konnte nicht berechnet werden.');
+    if (!s) return;
+    useRoute(body, from, via.length);
+  } catch (err) {
+    if (s && isReroute) banner(`${err.message} Die bisherige Route bleibt.`, 'warn', 6000);
+    else if (s && !s.steps.length) banner('Abbiegehinweise sind gerade nicht verfügbar. Karte und Tank-Alarm laufen weiter.', 'warn', 6000);
+  } finally {
+    if (s) s.navigating = false;
+  }
+}
+
+function useRoute(route, from, viaLegs) {
+  // Bisher gefahrene km festhalten, damit die Restreichweite stimmt.
+  s.baseKm += s.progressKm;
+  s.track = buildTrack(route.coords, route.distanceKm);
+  s.steps = route.steps || [];
+  s.viaLegs = viaLegs;
+  s.turnFired = new Map();
+  s.offCount = 0;
+  const here = locate(from, s.track);
+  s.idx = here.idx;
+  s.progressKm = here.routeKm;
+  s.baseKm -= s.progressKm;
+  // Tankstellen auf der neuen Route einordnen (Straßen-km ab Start der neuen Route).
+  const place = (x) => ({ ...x, routeKm: locate([x.lng, x.lat], s.track).routeKm });
+  s.targets = s.targets.map(place);
+  s.allStations = s.allStations.map(place);
+  if (route.durationMin > 0) s.avgKmh = (route.distanceKm / route.durationMin) * 60;
+  drawRoute();
+  drawStations();
+  renderPanel();
+}
+
+function checkTurn(turn) {
+  if (turn.type === 10) return; // Ankunft an Tankstelle und Ziel melden Tank-Alarm bzw. update() selbst
+  if (!s.turnFired.has(turn.index)) s.turnFired.set(turn.index, new Set());
+  const fired = s.turnFired.get(turn.index);
+  const stage = dueTurnCall(s.turnDistKm, s.speedKmh, fired);
+  if (!stage) return;
+  for (const st of ['frueh', 'gleich', 'jetzt']) { fired.add(st); if (st === stage.id) break; }
+  const text = turnText(turn, s.viaLegs);
+  // Folgt das nächste Manöver dicht darauf, gleich mit ansagen.
+  const after = nextStep(s.steps, turn.km + 0.001);
+  const soon = stage.id !== 'frueh' && after && after.km - turn.km < 0.2 && after.type !== 10
+    ? `, danach ${turnText(after, s.viaLegs).replace(/^./, (ch) => ch.toLowerCase())}` : '';
+  if (s.sound) beep([[stage.id === 'jetzt' ? 1320 : 990, 0.12, 0]]);
+  say(stage.id === 'jetzt' ? `Jetzt ${text.replace(/^./, (ch) => ch.toLowerCase())}${soon}.`
+    : `${spokenDistance(s.turnDistKm)} ${text.replace(/^./, (ch) => ch.toLowerCase())}${soon}.`);
 }
 
 // Nach dem Tanken: Reichweite anpassen. Volltanken → Reichweite unbekannt, keine Warnungen mehr.
@@ -257,6 +357,7 @@ function replacementTarget(reason) {
   if (!next) return null;
   const t = { ...next, liters: trip.prices.liters, step: 1, steps: 1, replaced: reason };
   s.targets = [...s.targets.filter((x) => s.done.has(key(x))), t];
+  s.needReroute = true;
   if (reason === 'passiert') {
     banner(`Tankstelle passiert. Neues Ziel: ${t.brand || t.name}, ${price3(t.price)} €/l, bei km ${Math.round(t.routeKm)}.`, 'info', 8000);
     say(`Neues Tankziel: ${t.brand || t.name}.`);
@@ -347,6 +448,7 @@ async function refreshPrices(manual) {
     // Nur wechseln, wenn es sich wirklich lohnt (mehr als 1,50 € pro Füllung) und nicht kurz vor der Ausfahrt.
     if (better && key(better) !== key(current) && current.total - better.total > 1.5 && s.distKm > 3 && current.steps === 1) {
       s.targets = [...s.targets.filter((t) => s.done.has(key(t))), { ...better, liters: trip.prices.liters, step: 1, steps: 1 }];
+      s.needReroute = true;
       banner(`Preise geändert. Neues Ziel: ${better.brand || better.name}, ${price3(better.price)} €/l, spart etwa ${(current.total - better.total).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}.`, 'ok', 9000);
       say(`Preise geändert. Neues Tankziel: ${better.brand || better.name}.`);
     } else if (manual) {
@@ -435,8 +537,26 @@ function banner(text, kind = 'info', ms = 6000) {
 
 // ---------- Anzeige ----------
 
+function renderTurn() {
+  const el = $('#live-turn');
+  const t = s.turn;
+  if (!t || s.arrived) { el.hidden = true; return; }
+  const ring = t.type === 7 || t.type === 8;
+  const goal = t.type === 10;
+  const icon = goal
+    ? '<path d="M6 21V4h11l-2 4 2 4H6"/>'
+    : ring
+      ? '<path d="M10 22v-5.5a5 5 0 1 1 5-5h6M18.5 9l2.5 2.5-2.5 2.5"/>'
+      : '<path d="M12 21V6M6 11l6-6 6 6"/>';
+  el.innerHTML = `
+    <svg class="turn-icon" aria-hidden="true" viewBox="0 0 24 24" style="transform: rotate(${ring || goal ? 0 : turnAngle(t.type)}deg)">${icon}</svg>
+    <div class="turn-text"><strong>${formatDistance(s.turnDistKm)}</strong><span>${esc(turnText(t, s.viaLegs))}</span></div>`;
+  el.hidden = false;
+}
+
 function renderPanel() {
   if (!s) return;
+  renderTurn();
   const t = s.target;
   const el = $('#live-ziel');
   if (s.arrived) {
@@ -476,10 +596,20 @@ function renderPanel() {
   nav.href = isIos
     ? `https://maps.apple.com/?daddr=${lat},${lng}&dirflg=d`
     : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
-  nav.querySelector('span').textContent = t ? 'Zur Tankstelle' : 'Zum Ziel';
+  nav.querySelector('span').textContent = isIos ? 'Apple Karten' : 'Google Maps';
 }
 
-let liveMap; let posMarker; let drivenLine; let stationLayer;
+let liveMap; let posMarker; let drivenLine; let stationLayer; let routeLayer;
+
+function drawRoute() {
+  if (!routeLayer) return;
+  routeLayer.clearLayers();
+  const latlngs = s.track.coords.map(([lon, lat]) => [lat, lon]);
+  L.polyline(latlngs, { color: '#ffffff', weight: 11, opacity: 0.9 }).addTo(routeLayer);
+  L.polyline(latlngs, { color: '#0e9f6e', weight: 7 }).addTo(routeLayer);
+  drivenLine = L.polyline([], { color: '#94a3b8', weight: 7 }).addTo(routeLayer);
+  L.circleMarker(latlngs[latlngs.length - 1], { radius: 8, color: '#fff', weight: 3, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(routeLayer);
+}
 function setupMap() {
   if (!window.L) return;
   const latlngs = s.track.coords.map(([lon, lat]) => [lat, lon]);
@@ -489,10 +619,8 @@ function setupMap() {
     liveMap.on('dragstart', () => { if (s) { s.follow = false; toggleCenter(); } });
   }
   liveMap.eachLayer((l) => { if (!(l instanceof L.TileLayer)) l.remove(); });
-  L.polyline(latlngs, { color: '#ffffff', weight: 11, opacity: 0.9 }).addTo(liveMap);
-  L.polyline(latlngs, { color: '#0e9f6e', weight: 7 }).addTo(liveMap);
-  drivenLine = L.polyline([], { color: '#94a3b8', weight: 7 }).addTo(liveMap);
-  L.circleMarker(latlngs[latlngs.length - 1], { radius: 8, color: '#fff', weight: 3, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(liveMap);
+  routeLayer = L.layerGroup().addTo(liveMap);
+  drawRoute();
   posMarker = L.marker(latlngs[0], {
     icon: L.divIcon({ className: '', html: '<div class="live-pos"><div class="live-arrow"></div></div>', iconSize: [44, 44], iconAnchor: [22, 22] }),
     zIndexOffset: 2000, interactive: false,

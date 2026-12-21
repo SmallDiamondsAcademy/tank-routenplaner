@@ -16,9 +16,12 @@ export async function onRequestPost({ request, env }) {
   const round = ([lon, lat]) => [Math.round(lon * 1000) / 1000, Math.round(lat * 1000) / 1000];
   const start = round(body.start);
   const end = round(body.end);
+  // Zwischenziele, z. B. die Tankstelle für die Navigation in der App (höchstens 2).
+  const via = Array.isArray(body.via) ? body.via.filter(isCoord).slice(0, 2).map(round) : [];
   try {
     const apiKey = requireEnv(env, 'ORS_API_KEY');
-    const { value } = await cached(`ors-route:v1:${start}:${end}`, 86400, () => route(start, end, apiKey));
+    const key = `ors-route:v2:${start}:${via.join(';')}:${end}`;
+    const { value } = await cached(key, 86400, () => route(start, end, apiKey, fetch, { via }));
     return json(value);
   } catch (err) {
     return handleError(err);
