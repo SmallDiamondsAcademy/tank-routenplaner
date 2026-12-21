@@ -2,9 +2,9 @@
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
 // App-Version: wird unten auf der Seite angezeigt. Bei jeder Änderung in public/ um 1 hochzählen.
-const VERSION = 13;
+const VERSION = 14;
 const CACHE = `tankplaner-v${VERSION}`;
-const SHELL = ['/', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/standort.js', '/version.js', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
+const SHELL = ['/', '/style.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/ampel.js', '/live.js', '/live-core.js', '/standort.js', '/version.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
   '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css'];
 
 self.addEventListener('install', (e) => {
