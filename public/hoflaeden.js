@@ -5,6 +5,7 @@ import { PRODUKTE, produkt } from './hof-produkte.js';
 import { regionenDerRoute, jetztDort } from './regionen.js';
 import { treffer, einkaufsPlan, sortiere, oeffnungDeutsch, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
 import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
+import { hofPfad } from './hof-seite-core.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
 const SHOW_FIRST = 8;
@@ -204,6 +205,7 @@ function hofCard(h, liste) {
       ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}
       <div class="hof-links">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
+        ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}
         ${h.website ? `<a href="${esc(h.website)}" target="_blank" rel="noopener">Webseite</a>` : ''}
         ${h.telefon ? `<a href="tel:${esc(h.telefon.replace(/[^\d+]/g, ''))}">Anrufen</a>` : ''}
       </div>

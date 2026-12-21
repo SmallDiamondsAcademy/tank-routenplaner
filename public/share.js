@@ -1,6 +1,7 @@
 // Fahrt teilen: Link bauen und beim Öffnen wieder auslesen.
-// Im Link stehen nur Ortsnamen, Restreichweite und Kraftstoff, nie Koordinaten.
+// Im Link stehen nur Ortsnamen, Restreichweite und Kraftstoff, nie Koordinaten des Nutzers.
 // Ein Startort aus „Mein Standort“ kommt nur hinein, wenn der Nutzer das ausdrücklich will.
+// Ausnahme Ziel: Hof-Seiten schicken die öffentliche Lage des Hofs als ziel=lat,lng mit, damit genau dorthin geroutet wird.
 
 export const FUELS = ['diesel', 'e10', 'e5'];
 const MAX_TEXT = 120;
@@ -31,12 +32,24 @@ export function parseShareParams(search) {
   const r = p.get('reichweite');
   const rangeNum = r == null || r === '' ? NaN : Number(r);
   const fuel = p.get('sprit');
+  const zielCoord = zielAus(p.get('ziel'));
   return {
     start,
     end,
     rangeKm: Number.isFinite(rangeNum) && rangeNum >= 0 && rangeNum <= 2000 ? Math.round(rangeNum) : null,
     fuel: FUELS.includes(fuel) ? fuel : null,
+    ...(zielCoord ? { zielCoord } : {}),
   };
+}
+
+// „51.43,7.21“ → [lng, lat] (wie überall in der App), sonst null.
+export function zielAus(text) {
+  const m = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(String(text ?? ''));
+  if (!m) return null;
+  const lat = Number(m[1]);
+  const lng = Number(m[2]);
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return [Math.round(lng * 1e5) / 1e5, Math.round(lat * 1e5) / 1e5];
 }
 
 const price = (n) => `${n.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/l`;

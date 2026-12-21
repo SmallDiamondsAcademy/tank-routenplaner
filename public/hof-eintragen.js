@@ -4,6 +4,7 @@
 // Dieses Gerät merkt sich den Link zusätzlich, damit der Hof ohne Suchen zurückkommt.
 import { PRODUKTE } from './hof-produkte.js';
 import { sortimentAusCsv, vorlageCsv, KATEGORIE_HILFE } from './hof-tabelle.js';
+import { hofPfad, einbauCode } from './hof-seite-core.js';
 import { SPECIALS_MAX, TITEL_MAX, TEXT_MAX, EINHEIT_MAX, heute } from './hof-specials.js';
 
 const KEY = 'tankplaner-hof-schluessel';
@@ -254,12 +255,55 @@ function statusZeigen(hof) {
     ${hof.grund ? `<p class="meta"><strong>Hinweis vom Betreiber:</strong> ${esc(hof.grund)}</p>` : ''}
     ${hof.entwurf ? '<p class="meta">Deine letzte Änderung wartet auf Freigabe. Bis dahin sehen Nutzer die vorige Fassung. Saison-Specials sind davon ausgenommen und sofort sichtbar.</p>' : ''}
     ${hof.status === 'aktiv' && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
-    <p class="meta small">Zuletzt geändert: ${new Date(hof.updatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</p>`;
+    <p class="meta small">Zuletzt geändert: ${new Date(hof.updatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</p>
+    ${hofSeiteBox(hof)}`;
+  hofSeiteBinden(el);
   $('#hof-titel').textContent = 'Deinen Hof verwalten';
   $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preisliste, Saison-Specials, Öffnungszeiten und Kontakt. Speichern genügt.';
   document.querySelector('.hof-schritte').hidden = true;
   $('#hof-senden').textContent = 'Änderungen speichern';
   $('#hof-loeschen').hidden = false;
+}
+
+// Eigene Hof-Seite: Link, QR-Aushang und Einbau-Code für die eigene Webseite. Gibt es ab der Freischaltung.
+function hofSeiteBox(hof) {
+  if (hof.status !== 'aktiv') {
+    return '<p class="meta">🌐 Sobald dein Hof freigeschaltet ist, bekommst du hier deine <strong>eigene Hof-Seite</strong> mit QR-Code zum Ausdrucken, kostenlos.</p>';
+  }
+  const url = `${location.origin}${hofPfad({ id: hof.id, name: hof.daten.name })}`;
+  return `<div class="hof-seite-box">
+      <h4>🌐 Deine eigene Hof-Seite</h4>
+      <p class="meta">Deine Produkte, Preise, Specials, Öffnungszeiten und eine Karte mit Route, immer auf dem Stand deines Eintrags.
+        Zum Weitergeben, für Social Media, Visitenkarten oder als Aushang im Laden.</p>
+      <input class="hof-link" readonly value="${esc(url)}" aria-label="Adresse deiner Hof-Seite">
+      <div class="row">
+        <a class="primary compact button" href="${esc(url)}" target="_blank" rel="noopener">Seite ansehen</a>
+        <button type="button" class="ghost compact" data-seite-kopieren>Link kopieren</button>
+        <a class="ghost compact button" href="${esc(url)}/aushang" target="_blank" rel="noopener">🖨 QR-Aushang drucken</a>
+        <a class="ghost compact button" href="${esc(url)}/qr.svg" download>QR-Code laden</a>
+      </div>
+      <details class="hof-einbau">
+        <summary>Auf deiner eigenen Webseite einbauen</summary>
+        <p class="meta">Hast du schon eine Webseite? Kopier diesen Code dorthin, wo deine Produkte stehen sollen (bei WordPress, Jimdo, Wix & Co. als „HTML“- oder „Code“-Baustein).
+          Dann zeigt deine Webseite immer deine aktuelle Preisliste und deine Specials. Pflegen musst du nur noch hier.</p>
+        <textarea class="hof-einbau-code" readonly rows="5" aria-label="Einbau-Code">${esc(einbauCode(location.origin, { id: hof.id, name: hof.daten.name }))}</textarea>
+        <div class="row">
+          <button type="button" class="ghost compact" data-einbau-kopieren>Code kopieren</button>
+          <a class="ghost compact button" href="${esc(url)}/einbetten" target="_blank" rel="noopener">Vorschau</a>
+        </div>
+      </details>
+      ${hof.entwurf ? '<p class="meta small">Die Seite zeigt die freigegebene Fassung. Deine letzte Änderung erscheint dort nach der Freigabe.</p>' : ''}
+    </div>`;
+}
+
+function hofSeiteBinden(el) {
+  const kopieren = (knopf, text, feld) => knopf?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text); knopf.textContent = 'Kopiert ✓'; } catch { feld?.select(); }
+  });
+  const link = el.querySelector('.hof-seite-box .hof-link');
+  const code = el.querySelector('.hof-einbau-code');
+  if (link) kopieren(el.querySelector('[data-seite-kopieren]'), link.value, link);
+  if (code) kopieren(el.querySelector('[data-einbau-kopieren]'), code.value, code);
 }
 
 function fertigZeigen(s, neu) {

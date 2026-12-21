@@ -34,6 +34,8 @@ let map;
 let layer;
 let einkaufData;
 let lastStart;
+// Ziel mit fester Lage (z. B. von einer Hof-Seite), solange der Zieltext nicht geändert wird.
+let lastEnd = null;
 let lastTrip;
 let fromSharedLink = false;
 let planning = false;
@@ -87,6 +89,7 @@ $('#swap').addEventListener('click', () => {
 });
 $('#locate').addEventListener('click', useMyLocation);
 form.elements.start.addEventListener('input', () => { lastStart = null; });
+form.elements.end.addEventListener('input', () => { lastEnd = null; });
 $('#share-btn').addEventListener('click', shareTrip);
 $('#share-copy').addEventListener('click', copyTripLink);
 if ('serviceWorker' in navigator) {
@@ -111,7 +114,7 @@ form.addEventListener('submit', async (e) => {
     setStatus('Suche Start und Ziel …');
     const [start, end] = await Promise.all([
       lastStart && lastStart.label === data.start ? lastStart : findPlace(data.start),
-      findPlace(data.end),
+      lastEnd && lastEnd.label === data.end ? lastEnd : findPlace(data.end),
     ]);
 
     setStatus('Berechne Routen …');
@@ -614,6 +617,7 @@ function openSharedTrip() {
   end.value = trip.end;
   rangeKm.value = trip.rangeKm ?? '';
   if (trip.fuel) fuel.value = trip.fuel;
+  lastEnd = trip.zielCoord ? { label: trip.end, country: '', coord: trip.zielCoord } : null;
   updateAutoInfo();
   const hint = $('#shared-hint');
   hint.textContent = trip.start
