@@ -3,7 +3,7 @@
 // Danach rechnet openrouteservice die echte Strecke, und die Fahrtkosten kommen mit dem Verbrauch aus „Mein Auto“.
 import { meldenKnopf } from './hof-melden.js';
 import { produkt } from './hof-produkte.js';
-import { einkaufsTour, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
+import { bestaetigtSchild, einkaufsTour, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
 import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml } from './hoflaeden.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { loadAuto } from './auto.js';
@@ -120,7 +120,7 @@ function specialsNaheHtml(hoefe, tourIds, km) {
   return `<div class="hof-specials-route">
       <h3><span aria-hidden="true">🎁</span> Saison-Specials in deiner Nähe</h3>
       ${liste.map(({ hof: h }) => `<div class="hof-tipp-body">
-          <div class="hof-head"><strong>${esc(h.name)}</strong> <span class="meta">${esc(h.ort || '')}${h.entfernungKm != null ? ` · ca. ${String(h.entfernungKm).replace('.', ',')} km` : ''}</span></div>
+          <div class="hof-head"><strong>${esc(h.name)}</strong> ${bestaetigtSchild(h)} <span class="meta">${esc(h.ort || '')}${h.entfernungKm != null ? ` · ca. ${String(h.entfernungKm).replace('.', ',')} km` : ''}</span></div>
           ${specialBoxHtml(h)}
           <div class="hof-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a></div>
           ${kontaktHtml(h)}
@@ -147,7 +147,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
         return `<li>
           <div class="hof-head"><strong>${esc(hof.name)}</strong> <span class="badge good">${ART[hof.art]}</span>
             ${hof.bio ? '<span class="badge good">Bio</span>' : ''}
-            ${hof.eingetragen ? '<span class="badge gold">vom Hof eingetragen</span>' : ''}
+            ${bestaetigtSchild(hof)}
             ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
           ${[hof.adresse, hof.ort].filter(Boolean).length ? `<div class="meta">${esc([hof.adresse, hof.ort].filter(Boolean).join(', '))}</div>` : ''}
           ${specialBoxHtml(hof)}

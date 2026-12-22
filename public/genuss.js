@@ -3,7 +3,7 @@
 // Natur) zu einer Rundfahrt mit Uhrzeiten. Start per Live-Fahrt oder Probefahrt.
 // Gespeichert wird nur auf diesem Gerät: eingetippter Startort, Dauer, Tag und Interessen (nie der GPS-Standort).
 import { ARTEN, DAUER, planeGenussroute, regionenBei } from './genuss-core.js';
-import { fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile } from './hof-core.js';
+import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile } from './hof-core.js';
 import { hoefeMitFesten, festZeile } from './hof-feste.js';
 import { REGIONEN, TEILE } from './regionen.js';
 import { specialBoxHtml, festBoxHtml } from './hoflaeden.js';
@@ -175,7 +175,7 @@ function stoppHtml(s) {
       <div class="genuss-zeit">${esc(s.ankunft)}</div>
       <div>
         <div class="hof-head"><strong>🧺 ${it.eingetragen ? `<a href="${esc(hofPfad({ id: it.id.replace(/^hof-/, ''), name: it.name }))}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name)}</strong>
-          ${it.bio ? '<span class="badge good">Bio</span>' : ''} ${it.eingetragen ? '<span class="badge gold">vom Hof eingetragen</span>' : ''} ${offen}</div>
+          ${it.bio ? '<span class="badge good">Bio</span>' : ''} ${bestaetigtSchild(it)} ${offen}</div>
         ${s.gruende?.filter((g) => !/^[🎁🎪]/u.test(g)).length ? `<div class="meta">${esc(s.gruende.filter((g) => !/^[🎁🎪]/u.test(g)).slice(0, 3).join(' · '))}</div>` : ''}
         ${specialBoxHtml(it)}${festBoxHtml(it)}
         ${it.mehr ? `<div class="meta">Spezialitäten: ${esc(it.mehr)}</div>` : ''}
