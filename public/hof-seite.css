@@ -176,3 +176,8 @@ body.hs-druck { background: #e9e4d8; }
 .hs-status { display: inline-block; margin-left: .3rem; padding: .05rem .55rem; border-radius: 999px; font-size: .8em; font-weight: 700; white-space: nowrap; }
 .hs-status.offen { background: #e3f3e8; color: #15803d; }
 .hs-status.zu { background: #f7e8e2; color: #a6402e; }
+
+/* Häkchen „Bestätigter Hof“ unter dem Namen */
+.hs-bestaetigt, .hs-unbestaetigt { display: table; margin: .7rem 0 0; padding: .25rem .7rem; border-radius: 999px; font-size: .85rem; font-weight: 700; }
+.hs-bestaetigt { color: #1d1606; background: var(--gold); }
+.hs-unbestaetigt { color: inherit; border: 1px dashed currentColor; opacity: .8; }

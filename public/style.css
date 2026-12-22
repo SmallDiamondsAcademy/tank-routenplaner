@@ -1431,10 +1431,10 @@ main.anleitung .hint { margin-top: .75rem; }
 .pause-ort .meta { line-height: 1.3; display: inline-block; }
 
 /* Öffnungs-Schild hinter den Öffnungszeiten (Wochenplan) */
-.hof-status { display: inline-block; margin-left: .25rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78em; font-weight: 700; white-space: nowrap; }
-.hof-status.offen { background: color-mix(in srgb, #16a34a 14%, transparent); color: #15803d; }
-.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
-@media (prefers-color-scheme: dark) { .hof-status.offen { color: #6ee7a0; } }
+span.hof-status { display: inline-block; margin-left: .25rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78em; font-weight: 700; white-space: nowrap; }
+span.hof-status.offen { background: color-mix(in srgb, #16a34a 14%, transparent); color: #15803d; }
+span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
+@media (prefers-color-scheme: dark) { span.hof-status.offen { color: #6ee7a0; } }
 
 /* Hof eintragen: Öffnungszeiten als Wochenplan */
 .hof-zeiten-tage { display: grid; gap: .35rem; margin: .5rem 0; }
@@ -1550,3 +1550,6 @@ main.anleitung .hint { margin-top: .75rem; }
 .hof-treffer li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; padding: .6rem 0; border-top: 1px solid var(--line); }
 .hof-treffer li > div { display: grid; flex: 1 1 10rem; }
 .hof-treffer .meta { margin: 0; padding: 0; }
+
+/* Hof noch nicht bestätigt: bewusst zurückhaltend, es ist kein Vorwurf */
+.badge.unbestaetigt { border-style: dashed; }

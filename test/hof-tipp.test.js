@@ -10,7 +10,7 @@ test('besonderheit: selbst eingetragen mit Preisliste und offen ist ein starker 
   const h = hof('a', { eingetragen: true, sortiment: [{ produkt: 'Eier', preis: 0.4 }, { produkt: 'Käse' }, { produkt: 'Honig' }], oeffnungszeiten: 'Mo-Sa 08:00-18:00' });
   const b = besonderheit(h, mittag);
   assert.equal(b.punkte, 7);
-  assert.deepEqual(b.gruende, ['vom Hof selbst gepflegt', '3 Produkte mit Preisen', 'jetzt offen']);
+  assert.deepEqual(b.gruende, ['noch nicht bestätigt', '3 Produkte mit Preisen', 'jetzt offen']);
 });
 
 test('besondereHoefe: gewöhnliche Höfe, geschlossene und große Umwege fallen raus', () => {

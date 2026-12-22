@@ -2,6 +2,11 @@
 import { aktuelleSpecials, specialZeile } from './hof-specials.js';
 import { statusText } from './oeffnung-core.js';
 
+// Schild an selbst eingetragenen Höfen: Hat jemand geprüft, dass wirklich der Hof dahintersteht? (siehe lib/hof-bestaetigung.js)
+export const bestaetigtSchild = (h) => (!h?.eingetragen ? '' : h.bestaetigt
+  ? '<span class="badge gold" title="Wir haben geprüft, dass dieser Eintrag vom Hof selbst kommt">✓ Bestätigter Hof</span>'
+  : '<span class="badge unbestaetigt" title="Dieser Hof hat sich selbst eingetragen. Wir haben noch nicht geprüft, ob der Eintrag wirklich vom Hof kommt">noch nicht bestätigt</span>');
+
 // Welche Produkte der Einkaufsliste hat dieser Hof? Vermutete Produkte (aus dem Namen) zählen mit.
 export function treffer(hof, liste) {
   return hof.produkte.filter((p) => liste.has(p.id)).map((p) => p.id);
@@ -232,7 +237,7 @@ export function besonderheit(h, now = new Date()) {
   const mitPreis = (h.sortiment || []).filter((r) => typeof r.preis === 'number').length;
   let punkte = 0;
   const gruende = [];
-  if (h.eingetragen) { punkte += 3; gruende.push('vom Hof selbst gepflegt'); }
+  if (h.eingetragen) { punkte += 3; gruende.push(h.bestaetigt ? 'vom Hof selbst gepflegt' : 'noch nicht bestätigt'); }
   if (sortiment >= 3) { punkte += 2; gruende.push(`${sortiment} Produkte${mitPreis ? ' mit Preisen' : ''}`); }
   else if (sicher >= 4) { punkte += 2; gruende.push(`${sicher} Sorten`); }
   else if (sicher >= 2) punkte += 1;
