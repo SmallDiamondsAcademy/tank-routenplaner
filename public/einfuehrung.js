@@ -90,6 +90,13 @@ export const SEITEN = [
     tab: 'einkauf',
   },
   {
+    id: 'regional', icon: 'hof', eyebrow: 'Regionale Spezialitäten', braucht: '#spezial',
+    titel: 'Schinken, Käse, Spargel: such dir etwas aus',
+    text: 'Im Reiter „Regional“ steht, wofür welche Gegend bekannt ist, was gerade Saison hat und was Höfe selbst anbieten. Antippen zeigt passende Höfe, ein weiterer Tipp macht einen davon zum Ziel.',
+    punkte: ['Nach Sorte, Saison und Gegend auswählen', '„In meiner Nähe“ zeigt das Nächste zuerst'],
+    tab: 'regional',
+  },
+  {
     id: 'auto', icon: 'auto', eyebrow: 'Mein Auto & Fahrt teilen',
     titel: 'Einmal einstellen, immer passend',
     text: 'Unter „Mein Auto“ trägst du Kraftstoff, Tankgröße und Verbrauch ein. Danach rechnen Tankplan, Füllmenge und Ersparnis mit deinen Werten. Eine geplante Fahrt schickst du per Link an andere.',
