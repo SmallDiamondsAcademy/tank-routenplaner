@@ -25,6 +25,7 @@ let betrieb = null;
 let hoefe = [];
 let version = null;
 let suche = '';
+let nurUnbestaetigt = false;
 let push = null;
 const details = new Map(); // id → alle Daten eines Hofs, geladen beim Tippen auf „Details“
 
@@ -58,11 +59,14 @@ function abmelden(text = 'Abgemeldet. Der Reiter „Betrieb“ ist auf diesem Ge
 }
 
 const hofOffen = (h) => h.status === 'pruefung' || Boolean(h.entwurf);
+const hatFund = (h) => Boolean(h.webFund) && !h.bestaetigt;
+const unbestaetigt = (h) => h.status === 'aktiv' && !h.bestaetigt;
 const hatDruck = (h) => Boolean(h.druckanfrage?.offen);
 // Alles, wobei der Betreiber gefragt ist.
 const zuTun = () => ({
   gemeldet: hoefe.filter((h) => h.meldung).length,
   pruefen: hoefe.filter((h) => hofOffen(h) && !h.meldung).length,
+  webseite: hoefe.filter((h) => hatFund(h) && !hofOffen(h) && !h.meldung).length,
   druck: hoefe.filter(hatDruck).length,
   wuensche: liste.filter((w) => w.status === 'pruefung').length,
 });
@@ -105,6 +109,7 @@ function zeigen() {
   const teile = [
     offen.gemeldet && `${offen.gemeldet} ${offen.gemeldet === 1 ? 'gemeldeter Hof' : 'gemeldete Höfe'}`,
     offen.pruefen && `${offen.pruefen} ${offen.pruefen === 1 ? 'Hof' : 'Höfe'} zum Anschauen`,
+    offen.webseite && `${offen.webseite} ${offen.webseite === 1 ? 'Webseite' : 'Webseiten'} zum Vergleichen`,
     offen.druck && `${offen.druck} ${offen.druck === 1 ? 'Druck-Anfrage' : 'Druck-Anfragen'}`,
     offen.wuensche && `${offen.wuensche} ${offen.wuensche === 1 ? 'Wunsch' : 'Wünsche'} zum Freischalten`,
   ].filter(Boolean);
@@ -113,6 +118,7 @@ function zeigen() {
   const woche = new Date(Date.now() - 7 * 86400e3).toISOString();
   $('#admin-zahlen').innerHTML = [
     kachel(hoefe.filter((h) => h.status === 'aktiv').length, 'Höfe sichtbar'),
+    kachel(hoefe.filter(unbestaetigt).length, 'noch nicht bestätigt'),
     kachel(hoefe.filter((h) => h.createdAt >= woche).length, 'neue Höfe in 7 Tagen'),
     kachel(hoefe.reduce((n, h) => n + (h.scans?.monat || 0), 0), 'QR-Scans diesen Monat'),
     kachel(liste.length, 'Wünsche insgesamt'),
@@ -285,10 +291,12 @@ function zeigeHoefe() {
   }
   const gemeldet = hoefe.filter((h) => h.meldung);
   const offen = hoefe.filter((h) => hofOffen(h) && !h.meldung);
+  const fund = hoefe.filter((h) => hatFund(h) && !hofOffen(h) && !h.meldung);
   const druck = hoefe.filter(hatDruck);
   el.innerHTML = `
     ${gemeldetHtml(gemeldet)}
     ${offen.length ? `<h4>👀 Bitte kurz anschauen</h4><ol class="wunsch-liste">${offen.map(offenHtml).join('')}</ol>` : ''}
+    ${fund.length ? `<h4>🌐 Webseite vergleichen</h4><ol class="wunsch-liste">${fund.map(fundHtml).join('')}</ol>` : ''}
     ${druck.length ? `<h4>🖨 Druck-Anfragen</h4><ul class="admin-hoefe-rest">${druck.map((h) => `<li data-hof="${esc(h.id)}">
       <strong>${esc(h.daten?.name || h.name)}</strong> <span class="meta">${esc(h.daten?.ort || h.ort || '')}</span><br>
       ${esc(String(h.druckanfrage.anzahl))} × ${esc(DRUCK_WAS[h.druckanfrage.was] || h.druckanfrage.was)}${h.druckanfrage.hinweis ? ` · „${esc(h.druckanfrage.hinweis)}“` : ''}
@@ -297,10 +305,29 @@ function zeigeHoefe() {
       <button type="button" class="ghost small" data-hof-aktion="druck-erledigt">Erledigt</button></li>`).join('')}</ul>` : ''}
     <h4>Alle Höfe (${hoefe.length})</h4>
     ${hoefe.length > 8 ? `<input type="search" id="admin-hof-suche" value="${esc(suche)}" placeholder="Name oder Ort suchen" aria-label="Höfe durchsuchen">` : ''}
+    <label class="check"><input type="checkbox" id="admin-hof-unbestaetigt"${nurUnbestaetigt ? ' checked' : ''}> Nur Höfe, die noch nicht bestätigt sind (${hoefe.filter(unbestaetigt).length})</label>
+    <p class="meta" id="admin-hof-anruf"${nurUnbestaetigt ? '' : ' hidden'}>📞 Such die Telefonnummer selbst im Internet, nicht aus dem Eintrag: Die könnte von einem Betrüger stammen.
+      Frag kurz: „Haben Sie sich bei der Goldroute eingetragen?“ Passt es, tipp auf <strong>✓ Bestätigen</strong>. Sonst auf <strong>Ausblenden</strong>.</p>
     <ul class="admin-hoefe-alle" id="admin-hoefe-alle"></ul>`;
+  $('#admin-hof-unbestaetigt').addEventListener('change', (e) => { nurUnbestaetigt = e.target.checked; $('#admin-hof-anruf').hidden = !nurUnbestaetigt; zeigeAlle(); });
   $('#admin-hof-suche')?.addEventListener('input', (e) => { suche = e.target.value; zeigeAlle(); });
   zeigeAlle();
 }
+
+// Der Link steht auf einer Webseite, die der Hof selbst genannt hat. Ob sie zum Hof gehört, sieht nur ein Mensch.
+function fundHtml(h) {
+  return `<li class="wunsch admin-hof" data-hof="${esc(h.id)}"><div class="wunsch-body">
+      <p>Der Goldroute-Link steht auf <a href="${esc(h.webFund.url)}" target="_blank" rel="noopener noreferrer">${esc(h.webFund.url)}</a>.
+        <strong>Gehört diese Webseite wirklich zu diesem Hof?</strong> Vergleich Name und Adresse, am besten im Impressum. Im Zweifel ruf an.</p>
+      ${h.daten ? hofDaten(h.daten) : `<h3>${esc(h.name)}</h3>`}
+      <div class="row">
+        <button type="button" class="primary compact" data-hof-aktion="bestaetigen">✓ Passt, bestätigen</button>
+        <button type="button" class="ghost" data-hof-aktion="bestaetigung-weg">Passt nicht</button>
+        <button type="button" class="ghost" data-hof-aktion="sperren">Hof ausblenden</button>
+      </div></div></li>`;
+}
+
+const nummerSuche = (h) => `https://duckduckgo.com/?q=${encodeURIComponent(`${h.name} ${h.ort || ''} Telefon`)}`;
 
 // Sonderfall, bei dem der Betreiber entscheidet: neuer Hof mit schon vorhandenem Namen oder ein überarbeiteter, ausgeblendeter Hof.
 function offenHtml(h) {
@@ -335,7 +362,7 @@ const anzahl = (x) => (Array.isArray(x) ? x.length : x || 0);
 function zeigeAlle() {
   const el = $('#admin-hoefe-alle');
   const s = suche.trim().toLowerCase();
-  const treffer = hoefe.filter((h) => !s || `${h.name} ${h.ort}`.toLowerCase().includes(s));
+  const treffer = hoefe.filter((h) => (!nurUnbestaetigt || unbestaetigt(h)) && (!s || `${h.name} ${h.ort}`.toLowerCase().includes(s)));
   const woche = new Date(Date.now() - 7 * 86400e3).toISOString();
   el.innerHTML = treffer.map((h) => {
     const voll = details.get(h.id);
@@ -348,15 +375,18 @@ function zeigeAlle() {
     return `<li data-hof="${esc(h.id)}">
       <div class="admin-hof-kopf"><strong>${esc(h.name)}</strong> <span class="meta">${esc(h.ort || '')}</span>
         <span class="badge badge-${h.status === 'aktiv' ? 'umgesetzt' : esc(h.status)}">${esc(HOF_STATUS[h.status] || h.status)}</span>
+        ${h.bestaetigt ? '<span class="badge gold">✓ Bestätigt</span>' : '<span class="badge unbestaetigt">Noch nicht bestätigt</span>'}
         ${h.createdAt >= woche ? '<span class="badge badge-neu">Neu</span>' : ''}</div>
       <p class="meta small">Geändert ${zeitpunkt(h.updatedAt)} · ${zahlen}</p>
       <div class="admin-hof-knoepfe">
+        ${unbestaetigt(h) ? `<button type="button" class="primary small" data-hof-aktion="bestaetigen">✓ Bestätigen</button>
+        <a class="ghost small button" href="${esc(nummerSuche(h))}" target="_blank" rel="noopener noreferrer">Nummer suchen</a>` : ''}
         ${h.status === 'aktiv' ? `<a class="ghost small button" href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Seite öffnen</a>` : ''}
         <button type="button" class="ghost small" data-hof-details aria-expanded="${Boolean(voll)}">${voll ? 'Zuklappen' : 'Details'}</button>
         ${h.status === 'aktiv' ? '<button type="button" class="ghost small" data-hof-aktion="sperren">Ausblenden</button>' : '<button type="button" class="ghost small" data-hof-aktion="freischalten">Zeigen</button>'}
         <button type="button" class="ghost small danger-text" data-hof-aktion="loeschen">Löschen</button>
       </div>
-      ${voll ? `<div class="admin-hof">${voll.email ? `<p class="small">Kontakt: <a href="mailto:${esc(voll.email)}">${esc(voll.email)}</a></p>` : ''}${hofDaten(voll.daten)}${specialsHtml(voll)}${festeHtml(voll)}${sofortHtml(voll)}</div>` : ''}
+      ${voll ? `<div class="admin-hof">${voll.email ? `<p class="small">Kontakt: <a href="mailto:${esc(voll.email)}">${esc(voll.email)}</a></p>` : ''}${hofDaten(voll.daten)}${specialsHtml(voll)}${festeHtml(voll)}${sofortHtml(voll)}${bestaetigtHtml(voll)}</div>` : ''}
     </li>`;
   }).join('') || '<li class="meta">Kein Hof gefunden.</li>';
 }
@@ -371,7 +401,13 @@ async function detailsUmschalten(id) {
   }
 }
 
+const bestaetigtHtml = (h) => (h.bestaetigt
+  ? `<p class="small">✓ Bestätigt am ${new Date(h.bestaetigt.am).toLocaleDateString('de-DE')} ${h.bestaetigt.art === 'webseite' ? 'über die Webseite' : 'durch dich'}.
+      <button type="button" class="ghost small" data-hof-aktion="bestaetigung-weg">Bestätigung zurücknehmen</button></p>` : '');
+
 const HOF_MELDUNG = {
+  bestaetigen: 'Bestätigt. Der Hof hat jetzt das Häkchen.',
+  'bestaetigung-weg': 'Der Hof gilt als noch nicht bestätigt. Er bleibt sichtbar.',
   'druck-erledigt': 'Druck-Anfrage als erledigt markiert.',
   freischalten: 'Freigeschaltet. Der Hof ist jetzt in der App sichtbar.',
   ablehnen: 'Abgelehnt. Der Hof sieht deinen Hinweis auf seiner Bearbeitungsseite.',

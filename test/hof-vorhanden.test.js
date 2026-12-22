@@ -5,7 +5,7 @@ import { parseHof, istDoppelt, zusammenfuehren } from '../lib/hoefe.js';
 import { parseHoflaeden } from '../lib/hoflaeden.js';
 
 const OSM = { type: 'node', id: 77, lat: 51.43, lon: 7.15, tags: { shop: 'farm', name: 'Hof Müller', opening_hours: 'Mo-Fr 09:00-18:00', 'addr:street': 'Feldweg', 'addr:housenumber': '3', 'addr:city': 'Bochum', phone: '0234 123456', produce: 'eggs' } };
-const eigen = (x = {}) => ({ id: 'abc123', name: 'Müllers Hofladen', ort: 'Bochum', lat: 51.4345, lng: 7.15, ...x }); // rund 500 m weiter
+const eigen = (x = {}) => ({ id: 'abc123', name: 'Müllers Hofladen', ort: 'Bochum', lat: 51.4345, lng: 7.15, bestaetigt: true, ...x }); // rund 500 m weiter
 const osmNamen = (els) => els.filter((e) => e.type !== 'eigen').map((e) => e.tags.name);
 
 test('Übernehmen: bekannte Angaben landen im Formular und bestehen die Prüfung', () => {
@@ -30,6 +30,9 @@ test('Der alte Karteneintrag verschwindet durch Verknüpfung oder gleichen Namen
   assert.deepEqual(osmNamen(zusammenfuehren([OSM], [], [eigen({ osm: 'node-77' })])), [], 'auch wenn der Hof selbst außerhalb der Suche liegt');
   assert.deepEqual(osmNamen(zusammenfuehren([OSM], [eigen({ osm: 'node-77', lat: 52.5 })])), ['Hof Müller'], 'zu weit weg gilt die Verknüpfung nicht');
   assert.deepEqual(osmNamen(zusammenfuehren([OSM], [eigen({ name: 'HOF MÜLLER' })])), []);
+  for (const x of [{ osm: 'node-77' }, { name: 'Hof Müller' }, { lat: 51.43 }]) {
+    assert.deepEqual(osmNamen(zusammenfuehren([OSM], [eigen({ ...x, bestaetigt: false })])), ['Hof Müller'], 'unbestätigt ersetzt nichts');
+  }
   const laden = { ...OSM, tags: { shop: 'farm', name: 'Hofladen' } };
   assert.deepEqual(osmNamen(zusammenfuehren([laden], [eigen({ name: 'Hofladen' })])), ['Hofladen'], 'Allerweltsname genügt nicht');
 });

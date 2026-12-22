@@ -180,7 +180,7 @@ export function popupHtml(h, liste = loadList(), now = new Date()) {
   const zeiten = zeitenText(h);
   return `<div class="hof-pop">
       <strong>${esc(h.name)}</strong>
-      <div class="meta">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}${h.bio ? ' · Bio' : ''}${offen === true ? ' · <b class="ok">jetzt offen</b>' : offen === false ? ' · <b class="zu">jetzt zu</b>' : ''}</div>
+      <div class="meta">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}${h.bio ? ' · Bio' : ''}${h.eingetragen ? (h.bestaetigt ? ' · ✓ bestätigter Hof' : ' · noch nicht bestätigt') : ''}${offen === true ? ' · <b class="ok">jetzt offen</b>' : offen === false ? ' · <b class="zu">jetzt zu</b>' : ''}</div>
       ${specialBoxHtml(h, now)}${festBoxHtml(h, now)}
       <div class="chips">${produkte}</div>
       ${zeiten ? `<p class="meta">Geöffnet: ${esc(zeiten)}</p>` : '<p class="meta">Öffnungszeiten nicht eingetragen</p>'}

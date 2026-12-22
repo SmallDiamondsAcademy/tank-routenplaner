@@ -74,7 +74,7 @@ test('Produkt-Tabelle: Excel-CSV mit Semikolon, Anführungszeichen und Kommaprei
 });
 
 test('Eingetragene Höfe ersetzen den OSM-Hof an derselben Stelle und erscheinen an der Route', () => {
-  const eigen = { id: 'abc123', name: 'Sonnenhof', art: 'hofladen', lat: 51.43, lng: 7.15, produkte: ['eier'], sortiment: [], plz: '44879', ort: 'Bochum' };
+  const eigen = { id: 'abc123', name: 'Sonnenhof', art: 'hofladen', lat: 51.43, lng: 7.15, produkte: ['eier'], sortiment: [], plz: '44879', ort: 'Bochum', bestaetigt: true };
   assert.equal(hoefeNahe([eigen], [[7.2, 51.43]], 3).length, 0, '3,5 km weg');
   assert.equal(hoefeNahe([eigen], [[7.16, 51.43]], 3).length, 1);
   const osm = [
