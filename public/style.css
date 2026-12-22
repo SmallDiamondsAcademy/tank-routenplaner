@@ -1472,6 +1472,31 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .einkauf-stopps li > span { display: block; margin-top: .15rem; }
 .einkauf-stopps button { margin-top: .45rem; }
 
+/* ---------- Goldroute teilen ---------- */
+.empfehlen-zeile { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; margin-top: 1rem; padding-top: 1rem; border-top: var(--hair); }
+.empfehlen-zeile p { margin: 0; }
+.empfehlen-zeile button { display: inline-flex; align-items: center; gap: .5rem; }
+.empfehlen-zeile button[hidden] { display: none; }
+.empfehlen-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; min-height: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.empfehlen { width: min(25rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); box-shadow: var(--shadow-lg); }
+.empfehlen::backdrop { background: rgba(7, 9, 8, .62); }
+.empfehlen-inhalt { position: relative; padding: 1.4rem 1.3rem 1.2rem; text-align: center; }
+.empfehlen h2 { margin: 0 2.2rem .3rem; justify-content: center; }
+.empfehlen p { margin: 0; }
+.empfehlen-zu { position: absolute; top: .5rem; right: .5rem; width: 44px; height: 44px; min-height: 0; padding: 0; background: none; border: 0; color: var(--muted); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.empfehlen-qr { display: block; width: 200px; height: 200px; margin: 1rem auto .6rem; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.empfehlen .empfehlen-adresse { font-weight: 700; margin-bottom: 1rem; }
+.empfehlen .primary { width: 100%; }
+.empfehlen .primary[hidden] { display: none; }
+.empfehlen-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .6rem 0 .8rem; }
+.empfehlen-knoepfe > * { min-height: 48px; font-size: .95rem; }
+.empfehlen-knoepfe > :last-child { grid-column: 1 / -1; }
+.empfehlen #empfehlen-status:not(:empty) { margin-bottom: .5rem; color: var(--text); font-weight: 600; }
+/* Schmale Handys: „App installieren“ rutscht unter die beiden runden Knöpfe, sonst ragt es aus dem Bild. */
+@media (max-width: 520px) {
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; flex: 0 0 auto; max-width: 8rem; }
+  .top-actions #install { min-height: 34px; padding: .3rem .7rem; font-size: .75rem; white-space: nowrap; }
+}
 .admin-pause { margin: .5rem 0; padding: .5rem .7rem; border-radius: 10px; background: var(--amber-soft); }
 
 /* Preisliste direkt im Formular bearbeiten (hof-eintragen.html) */
