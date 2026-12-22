@@ -28,7 +28,7 @@ export async function onRequestPost({ request, env }) {
     const eigene = hoefeNahe(index, points, HOF_RADIUS_M / 1000);
     // OpenStreetMap ganz ausgefallen und kein selbst eingetragener Hof in der Nähe: dann ehrlich einen Fehler melden.
     if (fehler && !eigene.length) throw fehler;
-    return json({ hoflaeden: parseHoflaeden(zusammenfuehren(elements, eigene), coords, cum, { maxAbstandKm: HOF_RADIUS_M / 1000 }), quelle: 'OpenStreetMap', eingetragen: eigene.length, unvollstaendig: fehlend > 0 });
+    return json({ hoflaeden: parseHoflaeden(zusammenfuehren(elements, eigene, index), coords, cum, { maxAbstandKm: HOF_RADIUS_M / 1000 }), quelle: 'OpenStreetMap', eingetragen: eigene.length, unvollstaendig: fehlend > 0 });
   } catch (err) {
     return handleError(err);
   }

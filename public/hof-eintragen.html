@@ -20,11 +20,12 @@
       <h2 id="hof-titel">Dein Hof in der App</h2>
       <p id="hof-intro">Wer mit der Goldroute unterwegs ist, sieht Hofläden direkt an seiner Strecke und plant mit der „Hoftour“ seinen Einkauf.
         Trag deinen Hof <strong>kostenlos</strong> ein: Lage, Öffnungszeiten und deine Produkte, gern mit Preisliste.
-        Nach einer kurzen Prüfung ist dein Hof für alle sichtbar. Ändern kannst du alles jederzeit selbst über deinen persönlichen Bearbeitungslink.</p>
+        Dein Hof ist sofort für alle sichtbar. Ändern kannst du alles jederzeit selbst über deinen persönlichen Bearbeitungslink.</p>
+      <p><a href="/hof-anleitung.html">📖 Anleitung für Höfe: Schritt für Schritt</a></p>
       <ol class="hof-schritte">
         <li><strong>Eintragen</strong><span>Formular ausfüllen, ohne Konto und Passwort.</span></li>
-        <li><strong>Preisliste</strong><span>Vorlage herunterladen, in Excel ausfüllen, hochladen.</span></li>
-        <li><strong>Gefunden werden</strong><span>Nach der Freischaltung auf jeder passenden Route.</span></li>
+        <li><strong>Preisliste</strong><span>Preise direkt hier eintippen oder als Excel-Tabelle hochladen.</span></li>
+        <li><strong>Gefunden werden</strong><span>Sofort auf jeder passenden Route.</span></li>
         <li><strong>Eigene Hof-Seite</strong><span>Gratis dazu: deine Seite mit Preisen, QR-Aushang für den Laden und Einbau-Code für deine Webseite.</span></li>
       </ol>
     </div>
@@ -32,6 +33,23 @@
     <div id="hof-status" class="card hof-status" hidden></div>
 
     <form id="hof-form" class="card hof-form" novalidate>
+      <fieldset class="hof-vorhanden" id="hof-vorhanden">
+        <legend>Bist du schon auf der Karte?</legend>
+        <div id="hof-suche-box">
+          <p class="meta">Viele Höfe kennt die App schon. Such deinen und übernimm ihn, dann musst du weniger tippen und bist nicht doppelt zu sehen.</p>
+          <div class="hof-vorhanden-suche">
+            <input id="hof-ort-suche" maxlength="60" placeholder="Dein Ort oder PLZ" aria-label="Dein Ort oder deine Postleitzahl" autocomplete="postal-code">
+            <button type="button" class="ghost compact" id="hof-ort-knopf">Suchen</button>
+          </div>
+          <p id="hof-ort-status" class="meta small" role="status" aria-live="polite"></p>
+          <ul id="hof-treffer" class="hof-treffer"></ul>
+        </div>
+        <div id="hof-verknuepft" hidden>
+          <p><strong>✓ Mit deinem Karteneintrag verknüpft.</strong> Sobald du speicherst, ersetzt dein eigener Eintrag den alten.</p>
+          <button type="button" class="link-btn" id="hof-loesen">Das ist doch nicht mein Hof</button>
+        </div>
+      </fieldset>
+
       <h3>Dein Hof</h3>
       <div class="row">
         <label class="wide">Name des Hofs oder Ladens <input name="name" required maxlength="80" placeholder="z. B. Hofladen Sonnenhof"></label>
@@ -54,6 +72,10 @@
       <p class="meta small">Prüf die Nadel und zieh sie notfalls genau auf deinen Hof oder Automaten. Tippen auf die Karte setzt sie auch.</p>
       <div id="hof-karte" class="hof-karte" aria-label="Karte zur Lage des Hofs"></div>
       <p id="hof-lage" class="meta small"></p>
+      <div id="hof-nachbarn" class="hof-vorhanden-hinweis" hidden>
+        <p><strong>Hier in der Nähe gibt es schon einen Eintrag. Ist das dein Hof?</strong></p>
+        <ul id="hof-nachbarn-liste" class="hof-treffer"></ul>
+      </div>
 
       <h3>Was gibt es bei dir?</h3>
       <div class="hof-checks" id="hof-produkte"></div>
@@ -61,23 +83,34 @@
 
       <fieldset class="hof-tabelle">
         <legend>Produkt- und Preisliste <span class="meta">(optional)</span></legend>
+        <p class="meta">Trag deine Produkte mit Preis ein, auch direkt am Handy. Ändert sich ein Preis, tippst du ihn hier neu ein und speicherst.
+          Die Kategorie hilft Nutzern, dich über ihre Einkaufsliste zu finden.</p>
+        <div id="hof-preise" class="hof-preise"></div>
+        <p id="hof-preise-zahl" class="meta small" role="status" aria-live="polite"></p>
+        <p id="hof-tabelle-info" class="meta small" role="alert"></p>
+        <div class="hof-preise-knoepfe">
+          <button type="button" class="ghost compact" id="hof-preis-neu">＋ Produkt hinzufügen</button>
+          <button type="submit" class="primary compact" id="hof-preise-speichern" hidden>Preise speichern</button>
+        </div>
+        <details class="hof-einbau">
+        <summary>Viele Produkte? Mit Excel-Tabelle geht es schneller</summary>
         <p class="meta">Lade die Vorlage herunter, öffne sie in Excel, Numbers oder LibreOffice, trag deine Produkte mit Preis und Einheit ein
           und speichere sie wieder als <strong>CSV</strong>. Dann hier hochladen. Die Spalte „Kategorie“ ordnet ein Produkt der Einkaufsliste der App zu
-          (<span id="hof-kategorien"></span>), damit Nutzer dich finden.</p>
+          (<span id="hof-kategorien"></span>). Eine hochgeladene Tabelle ersetzt die Liste oben.
+          <a href="/hof-anleitung.html#tabelle" target="_blank">So geht es Schritt für Schritt</a></p>
         <div class="row">
           <button type="button" class="ghost compact" id="hof-vorlage">⬇ Vorlage herunterladen</button>
           <label class="ghost compact datei-knopf">⬆ Tabelle hochladen <input type="file" id="hof-datei" accept=".csv,.txt,text/csv"></label>
           <button type="button" class="ghost compact" id="hof-tabelle-leeren" hidden>Liste entfernen</button>
         </div>
-        <p id="hof-tabelle-info" class="meta small" role="status" aria-live="polite"></p>
-        <div id="hof-tabelle-vorschau"></div>
+        </details>
       </fieldset>
 
       <fieldset class="hof-specials" id="hof-specials-box">
         <legend>🎁 Saison-Specials <span class="meta">(optional, kostenlos)</span></legend>
         <p class="meta">Hast du gerade etwas Besonderes? Weihnachtsgänse, Osterlamm, Spargel, Erdbeeren, Kürbisse, Weihnachtsbäume …
           Trag es mit Zeitraum ein. Die App hebt es an deinem Hof hervor und zeigt es Fahrern, die vorbeikommen.
-          Nach dem Enddatum verschwindet es von selbst. Bei einem freigeschalteten Hof sind Specials <strong>sofort</strong> sichtbar.</p>
+          Nach dem Enddatum verschwindet es von selbst..</p>
         <div class="hof-special-vorschlaege" id="hof-special-vorschlaege" aria-label="Vorschläge"></div>
         <div id="hof-special-liste"></div>
         <button type="button" class="ghost compact" id="hof-special-neu">＋ Special hinzufügen</button>
@@ -87,7 +120,7 @@
         <legend>🎪 Hoffeste und Termine <span class="meta">(optional, kostenlos)</span></legend>
         <p class="meta">Hoffest, Tag des offenen Hofs, Kartoffelfest, Adventsmarkt auf dem Hof …
           Die App zeigt deinen Termin bis zu 45 Tage vorher Fahrern, deren Route an deinem Hof vorbeiführt („Hoffest am Samstag an deiner Route“),
-          und plant ihn in Genussrouten für Tagesausflüge ein. Nach dem Fest verschwindet er von selbst. Bei einem freigeschalteten Hof sofort sichtbar.</p>
+          und plant ihn in Genussrouten für Tagesausflüge ein. Nach dem Fest verschwindet er von selbst.</p>
         <div class="hof-special-vorschlaege" id="hof-fest-vorschlaege" aria-label="Vorschläge"></div>
         <div id="hof-fest-liste"></div>
         <button type="button" class="ghost compact" id="hof-fest-neu">＋ Termin hinzufügen</button>
@@ -130,7 +163,7 @@
 
     <div id="hof-fertig" class="card hof-fertig" hidden></div>
 
-    <p class="meta legal-links"><a href="/hof-bedingungen.html">Bedingungen für Höfe</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a> · <a href="/">Zum Planer</a></p>
+    <p class="meta legal-links"><a href="/hof-anleitung.html">Anleitung für Höfe</a> · <a href="/hof-bedingungen.html">Bedingungen für Höfe</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a> · <a href="/">Zum Planer</a></p>
   </main>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/hof-eintragen.js"></script>

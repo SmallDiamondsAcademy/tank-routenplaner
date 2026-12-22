@@ -1,23 +1,32 @@
-import { json, error } from '../../../lib/http.js';
+import { json, error, leseJson } from '../../../lib/http.js';
 import { kv } from '../../../lib/alarm-store.js';
-import { overLimit } from '../../../lib/wuensche.js';
+import { overLimit, unterGesamtlimit } from '../../../lib/wuensche.js';
 import { fail } from '../alarm/index.js';
-import { parseHof, neuerHof, saveHof, LIMIT_PRO_TAG } from '../../../lib/hoefe.js';
+import { melde } from '../../../lib/betreiber.js';
+import { parseHof, neuerHof, saveHof, loadIndex, istDoppelt, LIMIT_PRO_TAG, LIMIT_GESAMT } from '../../../lib/hoefe.js';
 
 // POST /api/hoefe → Hof eintragen (ohne Konto). Body: Formularfelder, siehe parseHof.
 // Antwort: { id, schluessel } – der Schlüssel steckt im Bearbeitungslink und wird nur dieses eine Mal gezeigt.
-// Der Eintrag ist erst öffentlich, wenn der Betreiber ihn im Reiter „Betrieb“ freischaltet.
-export async function onRequestPost({ request, env }) {
+// Der Eintrag ist sofort öffentlich (Ausnahme: gleicher Name am gleichen Ort). Der Betreiber bekommt eine Nachricht.
+export async function onRequestPost(context) {
+  const { request, env } = context;
   try {
-    const body = await request.json().catch(() => null);
+    const body = await leseJson(request);
     const parsed = parseHof(body);
     if (parsed.error) return error(parsed.error);
     const store = kv(env);
     if (await overLimit(store, request, 'hof', LIMIT_PRO_TAG)) {
       return error('Für heute sind von diesem Anschluss genug Höfe eingetragen. Morgen geht es weiter.', 429);
     }
-    const { hof, schluessel } = await neuerHof(parsed.value);
+    if (!(await unterGesamtlimit(store, 'hof', LIMIT_GESAMT))) {
+      return error('Heute haben sich schon sehr viele Höfe eingetragen. Bitte versuch es morgen noch einmal.', 429);
+    }
+    const { hof, schluessel } = await neuerHof(parsed.value, { doppelt: istDoppelt(await loadIndex(store), parsed.value.daten) });
     await saveHof(store, hof);
+    const wer = `${hof.daten.name}, ${hof.daten.ort}`;
+    await melde(context, hof.status === 'aktiv'
+      ? { title: '🌾 Neuer Hof in der Goldroute', body: `${wer}. Er ist schon sichtbar, du musst nichts tun.`, tag: `hof-${hof.id}` }
+      : { title: '🌾 Neuer Hof, bitte kurz anschauen', body: `${wer}. Er ist dort vielleicht schon eingetragen.`, tag: `hof-${hof.id}` });
     return json({ id: hof.id, status: hof.status, schluessel }, { status: 201 });
   } catch (err) {
     return fail(err);

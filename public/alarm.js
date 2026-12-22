@@ -1,4 +1,5 @@
 // Preis-Alarm: Push-Mitteilungen zur günstigsten Tankstelle in der Nähe.
+import { BETRIEB_PUSH_KEY, pushMoeglich, swReady, subscribe } from './push-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -10,7 +11,7 @@ const price3 = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 3, maxi
 let place = null; // { label, coord: [lon, lat] }
 let current = null; // gespeicherter Alarm
 
-const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const supported = pushMoeglich();
 const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
@@ -52,16 +53,6 @@ async function checkSetup() {
   } catch {
     // Offline: beim Einschalten erneut versuchen.
   }
-}
-
-// navigator.serviceWorker.ready hängt ewig, wenn der Service Worker nicht startet. Deshalb mit Zeitlimit.
-function swReady(ms = 10000) {
-  return Promise.race([
-    navigator.serviceWorker.ready,
-    new Promise((_, reject) => setTimeout(() => reject(new Error(
-      'Die App-Hintergrunddienste starten nicht. Bitte die Seite neu laden (am iPhone die App einmal schließen und neu öffnen).',
-    )), ms)),
-  ]);
 }
 
 async function loadExisting() {
@@ -115,20 +106,6 @@ async function save() {
   }
 }
 
-async function subscribe() {
-  const reg = await swReady();
-  const res = await fetch('/api/alarm/key');
-  const body = await res.json();
-  if (!res.ok) throw new Error(body.error || 'Push-Schlüssel nicht verfügbar.');
-  const key = fromB64url(body.publicKey);
-  let sub = await reg.pushManager.getSubscription();
-  if (sub && !sameKey(sub.options?.applicationServerKey, key)) {
-    await sub.unsubscribe();
-    sub = null;
-  }
-  return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-}
-
 async function sendTest() {
   const btn = $('#alarm-test');
   btn.disabled = true;
@@ -157,7 +134,8 @@ async function turnOff() {
         method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }),
       });
       if (!res.ok) throw new Error((await res.json()).error || 'Löschen fehlgeschlagen.');
-      await sub.unsubscribe();
+      // Bekommt dieses Gerät auch Betreiber-Nachrichten, bleibt das gemeinsame Abo bestehen.
+      if (localStorage.getItem(BETRIEB_PUSH_KEY) !== '1') await sub.unsubscribe();
     }
     current = null;
     $('#alarm-aktiv').hidden = true;
@@ -231,17 +209,6 @@ function hint(text) {
 function status(text, isError = false) {
   statusEl.textContent = text;
   statusEl.classList.toggle('error', isError);
-}
-
-function fromB64url(str) {
-  const s = str.replace(/-/g, '+').replace(/_/g, '/');
-  return Uint8Array.from(atob(s + '='.repeat((4 - (s.length % 4)) % 4)), (c) => c.charCodeAt(0));
-}
-
-function sameKey(buf, key) {
-  if (!buf) return false;
-  const a = new Uint8Array(buf);
-  return a.length === key.length && a.every((x, i) => x === key[i]);
 }
 
 async function subId(endpoint) {

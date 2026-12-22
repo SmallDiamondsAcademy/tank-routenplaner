@@ -1,6 +1,7 @@
 // Einkaufstour ab einem Startort (zu Hause, Arbeit …): Einkaufsliste ankreuzen, und die App sucht die
 // Hofläden und Hofautomaten (nur Erzeuger, keine Handelsketten), die zusammen die kürzeste Rundfahrt ergeben.
 // Danach rechnet openrouteservice die echte Strecke, und die Fahrtkosten kommen mit dem Verbrauch aus „Mein Auto“.
+import { meldenKnopf } from './hof-melden.js';
 import { produkt } from './hof-produkte.js';
 import { einkaufsTour, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
 import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml } from './hoflaeden.js';
@@ -155,6 +156,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           ${kontaktHtml(hof)}
           ${hof.sortiment?.length ? sortimentHtml(hof.sortiment) : ''}
           ${hof.produkte.some((p) => produkte.includes(p.id) && !p.sicher) ? '<div class="meta">Angebot nur aus dem Namen vermutet, vorher kurz prüfen.</div>' : ''}
+          ${meldenKnopf(hof)}
         </li>`;
       }).join('')}
     </ol>

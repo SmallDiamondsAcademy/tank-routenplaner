@@ -2,6 +2,7 @@ import { json, error } from '../../../lib/http.js';
 import { areaKey, berlinClock, cheapestFor, decide, buildMessage } from '../../../lib/alarm.js';
 import { sendPush } from '../../../lib/webpush.js';
 import { kv, listAlarmIds, loadAlarm, saveAlarm, deleteAlarm, vapidKeys, vapidSubject, areaStations } from '../../../lib/alarm-store.js';
+import { tagesbericht } from '../../../lib/betreiber.js';
 import { fail } from './index.js';
 
 // POST /api/alarm/pruefen → prüft alle Alarme und verschickt fällige Mitteilungen.
@@ -14,6 +15,7 @@ export const MAX_AREAS = 1; // Tankerkönig erlaubt höchstens eine Umkreissuche
 export async function onRequestPost({ request, env }) {
   try {
     const store = kv(env);
+    await tagesbericht(env, request).catch(() => false); // morgendliche Zusammenfassung an den Betreiber
     if (!env.TANKERKOENIG_API_KEY) return error('Ohne Tankerkönig-Schlüssel gibt es keine Live-Preise für den Alarm.', 503);
     const now = new Date();
     const lauf = (await store.get('meta:lauf', 'json')) || { count: 0 };

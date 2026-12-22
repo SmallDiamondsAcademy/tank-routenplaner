@@ -3,10 +3,11 @@
 // den Server und nicht in fremde Protokolle; die App schickt ihn nur im Header x-hof-schluessel mit.
 // Dieses Gerät merkt sich den Link zusätzlich, damit der Hof ohne Suchen zurückkommt.
 import { PRODUKTE } from './hof-produkte.js';
-import { sortimentAusCsv, vorlageCsv, KATEGORIE_HILFE } from './hof-tabelle.js';
+import { sortimentAusCsv, vorlageCsv, pruefeSortiment, KATEGORIE_HILFE, MAX_ZEILEN } from './hof-tabelle.js';
 import { hofPfad, einbauCode } from './hof-seite-core.js';
 import { SPECIALS_MAX, TITEL_MAX, TEXT_MAX, EINHEIT_MAX, heute } from './hof-specials.js';
 import { TAGE, TAG_NAMEN, planAus, wocheAus } from './oeffnung-core.js';
+import { alsFormular, osmAus, vorhandeneHoefe } from './hof-vorhanden.js';
 import { FESTE_MAX, FEST_TITEL_MAX, FEST_TEXT_MAX, FEST_ZEIT_MAX, plusTage } from './hof-feste.js';
 
 const KEY = 'tankplaner-hof-schluessel';
@@ -20,6 +21,7 @@ let sortiment = [];
 let lage = null; // [lat, lng]
 let map = null;
 let marker = null;
+let osm = ''; // verknüpfter Karteneintrag aus OpenStreetMap, z. B. „node-123“
 
 const meldung = (text, fehler = false) => { $('#hof-meldung').textContent = text; $('#hof-meldung').className = fehler ? 'meta error' : 'meta'; };
 
@@ -67,6 +69,7 @@ function setzeLage(ll, zoomen = true) {
   } else marker.setLatLng(lage);
   if (zoomen) map.setView(lage, 16);
   $('#hof-lage').textContent = `Lage gesetzt: ${lage[0].toFixed(5)}, ${lage[1].toFixed(5)}`;
+  nachbarnSuchen();
 }
 
 async function adresseSuchen() {
@@ -88,6 +91,97 @@ async function adresseSuchen() {
   }
 }
 
+// ---------- „Ist das dein Hof?“ ----------
+
+const SUCH_KM = 10;
+const NACHBAR_KM = 1;
+let gefunden = []; // Höfe aus beiden Listen, zum Übernehmen
+let nachbarTimer = null;
+
+function trefferHtml(h) {
+  const nr = gefunden.push(h) - 1;
+  const wo = [h.adresse, h.ort].filter(Boolean).join(', ');
+  const km = h.km.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+  return `<li><div><strong>${esc(h.name)}</strong><span class="meta small">${h.art === 'automat' ? 'Automat · ' : ''}${wo ? `${esc(wo)} · ` : ''}${km} km entfernt</span></div>
+    ${h.eingetragen ? '<span class="meta small">Schon selbst eingetragen. Nutze den Bearbeitungslink.</span>'
+    : `<button type="button" class="ghost compact" data-mein-hof="${nr}">Das ist mein Hof</button>`}</li>`;
+}
+
+function verknuepfungZeigen() {
+  $('#hof-suche-box').hidden = Boolean(osm);
+  $('#hof-verknuepft').hidden = !osm;
+  if (osm) $('#hof-nachbarn').hidden = true;
+}
+
+const eigenerEintrag = (h) => Boolean(schluessel) && h.id === `hof-${schluessel.split('.')[0]}`;
+
+async function ortSuchen() {
+  const ort = $('#hof-ort-suche').value.trim();
+  const status = $('#hof-ort-status');
+  if (ort.length < 2) { status.textContent = 'Bitte gib deinen Ort oder deine Postleitzahl ein.'; return; }
+  const knopf = $('#hof-ort-knopf');
+  knopf.disabled = true;
+  status.textContent = 'Suche Höfe …';
+  $('#hof-treffer').innerHTML = '';
+  try {
+    const res = await fetch(`/api/geocode?q=${encodeURIComponent(ort)}`);
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Ortssuche fehlgeschlagen.');
+    if (!body.results?.length) throw new Error('Den Ort haben wir nicht gefunden.');
+    const [lon, lat] = body.results[0].coord;
+    const hoefe = (await vorhandeneHoefe([lat, lon], SUCH_KM)).filter((h) => !eigenerEintrag(h));
+    status.textContent = hoefe.length ? `${hoefe.length} im Umkreis von ${SUCH_KM} km um ${body.results[0].label}. Nicht dabei? Dann füll einfach das Formular aus.`
+      : 'Hier kennt die App noch keinen Hof. Füll einfach das Formular aus.';
+    $('#hof-treffer').innerHTML = hoefe.map(trefferHtml).join('');
+  } catch (err) {
+    status.textContent = `${err.message} Du kannst das Formular trotzdem ausfüllen.`;
+  } finally {
+    knopf.disabled = false;
+  }
+}
+
+// Sobald die Nadel sitzt: Gibt es dort schon einen Karteneintrag? Fehler bleiben still, es ist nur eine Hilfe.
+function nachbarnSuchen() {
+  clearTimeout(nachbarTimer);
+  if (osm) return;
+  nachbarTimer = setTimeout(async () => {
+    const punkt = lage;
+    const hoefe = await vorhandeneHoefe(punkt, NACHBAR_KM).catch(() => []);
+    if (osm || punkt !== lage) return;
+    const liste = hoefe.filter((h) => !eigenerEintrag(h)).slice(0, 5);
+    $('#hof-nachbarn').hidden = !liste.length;
+    $('#hof-nachbarn-liste').innerHTML = liste.map(trefferHtml).join('');
+  }, 700);
+}
+
+// Karteneintrag übernehmen: verknüpfen und nur leere Felder füllen. Was der Hof schon eingetippt hat, bleibt.
+function uebernehmen(h) {
+  const d = alsFormular(h);
+  osm = d.osm;
+  verknuepfungZeigen();
+  const f = form.elements;
+  for (const k of ['name', 'strasse', 'ort', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail']) if (!f[k].value.trim()) f[k].value = d[k];
+  if (!schluessel) {
+    f.art.value = d.art;
+    if (d.bio) f.bio.checked = true;
+  }
+  for (const id of schluessel ? [] : d.produkte) kategorieAnkreuzen(id);
+  if (d.oeffnungsplan && !zeitenPlan()) zeitenZeigen(d.oeffnungsplan);
+  if (!lage) setzeLage([d.lat, d.lng]);
+  meldung(schluessel ? 'Verknüpft. Bitte noch speichern.' : 'Übernommen. Bitte prüf die Angaben und ergänze, was fehlt.');
+  $('#hof-vorhanden').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function vorhandenBinden() {
+  $('#hof-ort-knopf').addEventListener('click', ortSuchen);
+  $('#hof-ort-suche').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ortSuchen(); } });
+  form.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mein-hof]');
+    if (b) uebernehmen(gefunden[Number(b.dataset.meinHof)]);
+  });
+  $('#hof-loesen').addEventListener('click', () => { osm = ''; verknuepfungZeigen(); });
+}
+
 // ---------- Produkte und Tabelle ----------
 
 function produkteZeigen(gewaehlt = []) {
@@ -96,25 +190,68 @@ function produkteZeigen(gewaehlt = []) {
   $('#hof-kategorien').textContent = KATEGORIE_HILFE;
 }
 
+// Die Preisliste zum direkten Bearbeiten, auch am Handy. `sortiment` enthält beim Tippen Texte, geprüft wird beim Speichern.
 function tabelleZeigen(fehler = []) {
   $('#hof-tabelle-leeren').hidden = !sortiment.length;
   $('#hof-vorlage').textContent = sortiment.length ? '⬇ Meine Liste herunterladen' : '⬇ Vorlage herunterladen';
-  const info = sortiment.length ? `${sortiment.length} Produkte in deiner Liste.` : 'Noch keine Liste hochgeladen.';
-  $('#hof-tabelle-info').innerHTML = esc(info) + (fehler.length
-    ? `<span class="error"><br>Nicht übernommen:<br>${fehler.slice(0, 6).map(esc).join('<br>')}${fehler.length > 6 ? `<br>… und ${fehler.length - 6} weitere` : ''}</span>` : '');
-  const name = (id) => PRODUKTE.find((p) => p.id === id)?.label || '–';
-  $('#hof-tabelle-vorschau').innerHTML = sortiment.length ? `<table class="hof-vorschau">
-      <thead><tr><th>Produkt</th><th>Kategorie</th><th class="num">Preis</th><th>Einheit</th></tr></thead>
-      <tbody>${sortiment.map((r) => `<tr><td>${esc(r.produkt)}${r.hinweis ? `<br><span class="meta small">${esc(r.hinweis)}</span>` : ''}</td>
-        <td>${esc(name(r.kategorie))}</td><td class="num">${typeof r.preis === 'number' ? eur(r.preis) : ''}</td><td>${esc(r.einheit)}</td></tr>`).join('')}</tbody>
-    </table>` : '';
+  $('#hof-tabelle-info').innerHTML = fehler.length
+    ? `<span class="error">Nicht übernommen:<br>${fehler.slice(0, 6).map(esc).join('<br>')}${fehler.length > 6 ? `<br>… und ${fehler.length - 6} weitere` : ''}</span>` : '';
+  const preis = (p) => (typeof p === 'number' ? p.toFixed(2).replace('.', ',') : p ?? '');
+  $('#hof-preise').innerHTML = sortiment.map((r, i) => `<div class="hof-preis" data-i="${i}" role="group" aria-label="Produkt ${i + 1}">
+      <input class="p-name" data-feld="produkt" maxlength="60" value="${esc(r.produkt)}" placeholder="Produkt, z. B. Eier Freiland" aria-label="Produkt">
+      <input class="p-preis" data-feld="preis" inputmode="decimal" maxlength="12" value="${esc(preis(r.preis))}" placeholder="Preis €" aria-label="Preis in Euro">
+      <input class="p-einheit" data-feld="einheit" maxlength="20" value="${esc(r.einheit)}" placeholder="je, z. B. 10 Stück" aria-label="Einheit">
+      <select class="p-kat" data-feld="kategorie" aria-label="Kategorie"><option value="">Kategorie …</option>${PRODUKTE.map((p) => `<option value="${p.id}"${p.id === r.kategorie ? ' selected' : ''}>${p.icon} ${esc(p.label)}</option>`).join('')}</select>
+      <input class="p-hinweis" data-feld="hinweis" maxlength="80" value="${esc(r.hinweis)}" placeholder="Hinweis (optional)" aria-label="Hinweis">
+      <button type="button" class="ghost p-weg" data-preis-weg aria-label="Produkt entfernen" title="Produkt entfernen">✕</button>
+    </div>`).join('');
+  preiseZahl();
+}
+
+function preiseZahl() {
+  const n = sortiment.filter((r) => String(r.produkt).trim()).length;
+  $('#hof-preise-zahl').textContent = n ? `${n} ${n === 1 ? 'Produkt' : 'Produkte'} in deiner Liste.` : 'Noch keine Produkte in deiner Liste.';
+  $('#hof-preis-neu').hidden = sortiment.length >= MAX_ZEILEN;
+  $('#hof-preise-speichern').hidden = !schluessel;
+}
+
+function kategorieAnkreuzen(id) {
+  const cb = form.querySelector(`input[name="produkte"][value="${id}"]`);
+  if (cb) cb.checked = true;
+}
+
+function preiseBinden() {
+  const box = $('#hof-preise');
+  const aendern = (e) => {
+    const i = Number(e.target.closest('[data-i]')?.dataset.i);
+    const feld = e.target.dataset.feld;
+    if (!feld || !sortiment[i]) return;
+    sortiment[i][feld] = e.target.value;
+    if (feld === 'kategorie' && e.type === 'change') kategorieAnkreuzen(e.target.value);
+    if (feld === 'produkt') preiseZahl();
+  };
+  box.addEventListener('input', aendern);
+  box.addEventListener('change', aendern);
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-preis-weg]');
+    if (!b) return;
+    sortiment.splice(Number(b.closest('[data-i]').dataset.i), 1);
+    tabelleZeigen();
+  });
+  $('#hof-preis-neu').addEventListener('click', () => {
+    sortiment.push({ produkt: '', preis: '', einheit: '', kategorie: '', hinweis: '' });
+    tabelleZeigen();
+    box.lastElementChild.querySelector('.p-name').focus();
+  });
 }
 
 function vorlageLaden() {
-  const blob = new Blob([vorlageCsv(sortiment)], { type: 'text/csv;charset=utf-8' });
+  const { sortiment: liste, fehler } = pruefeSortiment(sortiment);
+  if (fehler.length) { tabelleZeigen(fehler); return; }
+  const blob = new Blob([vorlageCsv(liste)], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = sortiment.length ? 'meine-produktliste.csv' : 'produktliste-vorlage.csv';
+  a.download = liste.length ? 'meine-produktliste.csv' : 'produktliste-vorlage.csv';
   document.body.append(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -134,10 +271,7 @@ async function dateiLesen(file) {
   if (!neu.length) { tabelleZeigen(fehler.length ? fehler : ['In der Datei steht kein Produkt. Die erste Spalte ist der Produktname.']); return; }
   sortiment = neu;
   // Kategorien aus der Tabelle als Produkte ankreuzen.
-  for (const r of neu) {
-    const cb = form.querySelector(`input[name="produkte"][value="${r.kategorie}"]`);
-    if (cb) cb.checked = true;
-  }
+  for (const r of neu) if (r.kategorie) kategorieAnkreuzen(r.kategorie);
   tabelleZeigen(fehler);
 }
 
@@ -356,7 +490,7 @@ function formularDaten() {
   return {
     name: f.name.value, art: f.art.value, bio: f.bio.checked,
     strasse: f.strasse.value, plz: f.plz.value, ort: f.ort.value,
-    lat: lage?.[0], lng: lage?.[1],
+    lat: lage?.[0], lng: lage?.[1], osm,
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
     mehr: f.mehr.value, sortiment, specials, feste,
     oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, telefon: f.telefon.value, kontaktmail: f.kontaktmail.value,
@@ -368,11 +502,13 @@ function formularFuellen(d, email) {
   const f = form.elements;
   for (const k of ['name', 'art', 'strasse', 'plz', 'ort', 'mehr', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail', 'beschreibung']) f[k].value = d[k] || '';
   f.bio.checked = Boolean(d.bio);
+  osm = osmAus(d.osm);
+  verknuepfungZeigen();
   f.email.value = email || '';
   f.zustimmung.checked = true;
   produkteZeigen(d.produkte || []);
   zeitenZeigen(d.oeffnungsplan || '');
-  sortiment = d.sortiment || [];
+  sortiment = (d.sortiment || []).map((r) => ({ ...r }));
   tabelleZeigen();
   specialsZeigen();
   festeZeigen();
@@ -380,9 +516,9 @@ function formularFuellen(d, email) {
 }
 
 const STATUS = {
-  pruefung: ['In Prüfung', 'Dein Eintrag wird geprüft. Meist dauert das nicht länger als ein, zwei Tage. Du kannst ihn bis dahin noch ändern.'],
-  aktiv: ['Freigeschaltet', 'Dein Hof ist in der App für alle sichtbar.'],
-  abgelehnt: ['Nicht freigeschaltet', 'Dein Eintrag ist zurzeit nicht sichtbar.'],
+  pruefung: ['Wird angeschaut', 'Wir schauen uns deinen Eintrag kurz an, solange ist er nicht zu sehen. Ändern kannst du ihn trotzdem.'],
+  aktiv: ['Sichtbar', 'Dein Hof ist in der App für alle sichtbar. Änderungen erscheinen sofort nach dem Speichern.'],
+  abgelehnt: ['Ausgeblendet', 'Dein Eintrag ist zurzeit nicht sichtbar. Hast du ihn überarbeitet und gespeichert, schauen wir ihn uns noch einmal an.'],
 };
 
 let hofAktuell = null;
@@ -396,19 +532,20 @@ function statusZeigen(hof) {
     <h3><span class="badge badge-${hof.status === 'aktiv' ? 'umgesetzt' : hof.status}">${esc(titel)}</span> ${esc(hof.daten.name)}</h3>
     <p>${esc(text)}</p>
     ${hof.grund ? `<p class="meta"><strong>Hinweis vom Betreiber:</strong> ${esc(hof.grund)}</p>` : ''}
-    ${hof.entwurf ? '<p class="meta">Deine letzte Änderung wartet auf Freigabe. Bis dahin sehen Nutzer die vorige Fassung. Saison-Specials sind davon ausgenommen und sofort sichtbar.</p>' : ''}
-    ${hof.status === 'aktiv' && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
+    ${hof.entwurf ? '<p class="meta">Diesen Hof hat hier anscheinend schon jemand eingetragen. Wir schauen kurz nach, bis dahin sehen Nutzer die vorige Fassung.</p>' : ''}
+    ${hof.status === 'aktiv' && hof.sofortPause ? '<p class="meta"><strong>Deine Specials und Termine werden gerade geprüft</strong> und sind solange nicht zu sehen. Dein Hof selbst bleibt sichtbar.</p>' : ''}
+    ${hof.status === 'aktiv' && !hof.sofortPause && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
     <p class="meta small">Zuletzt geändert: ${new Date(hof.updatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</p>
     ${hofSeiteBox(hof)}`;
   hofSeiteBinden(el);
   $('#hof-titel').textContent = 'Deinen Hof verwalten';
-  $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preisliste, Saison-Specials, Öffnungszeiten und Kontakt. Speichern genügt.';
+  $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preise, Saison-Specials, Öffnungszeiten und Kontakt. Speichern genügt, dann sehen es alle.';
   document.querySelector('.hof-schritte').hidden = true;
   $('#hof-senden').textContent = 'Änderungen speichern';
   $('#hof-loeschen').hidden = false;
 }
 
-// Eigene Hof-Seite und Druckvorlagen. Die Druckvorlagen gibt es sofort nach dem Eintragen, die Seite ab der Freischaltung.
+// Eigene Hof-Seite und Druckvorlagen. Die Druckvorlagen gibt es immer, die Seite nur bei sichtbaren Höfen.
 const DRUCK_WAS = { aufsteller: 'Tischaufsteller', aufkleber: 'Aufkleber', schild: 'Wetterfestes Schild (A4)', paket: 'Starterpaket (Schild, Aufsteller, Aufkleber)' };
 let scans = null;
 
@@ -441,7 +578,7 @@ function hofSeiteBox(hof) {
   const url = `${location.origin}${hofPfad({ id: hof.id, name: hof.daten.name })}`;
   const druck = `<h4>🖨 Dein QR-Code zum Ausdrucken</h4>
       <p class="meta">Fertige Vorlagen mit deinem eigenen QR-Code. Kunden scannen ihn und sehen deine aktuellen Preise und Specials.
-        Öffnen, dann „Drucken“ oder „Als PDF sichern“.${hof.status === 'pruefung' ? ' Du kannst schon jetzt drucken: Bis zur Freischaltung zeigt der Code „Hier entsteht gerade eine Hof-Seite“.' : ''}</p>
+        Öffnen, dann „Drucken“ oder „Als PDF sichern“.${hof.status === 'pruefung' ? ' Du kannst schon jetzt drucken: Solange wir schauen, zeigt der Code „Hier entsteht gerade eine Hof-Seite“.' : ''}</p>
       <div class="row">
         <button type="button" class="ghost compact" data-druck="a4">Aushang A4</button>
         <button type="button" class="ghost compact" data-druck="aufsteller">Tischaufsteller</button>
@@ -451,7 +588,7 @@ function hofSeiteBox(hof) {
       ${druckAnfrageHtml(hof)}`;
   if (hof.status !== 'aktiv') {
     return `<div class="hof-seite-box">${druck}
-      <p class="meta">🌐 Sobald dein Hof freigeschaltet ist, bekommst du hier außerdem deine <strong>eigene Hof-Seite</strong> und einen Einbau-Code für deine Webseite, kostenlos.</p></div>`;
+      <p class="meta">🌐 Sobald dein Hof sichtbar ist, bekommst du hier außerdem deine <strong>eigene Hof-Seite</strong> und einen Einbau-Code für deine Webseite, kostenlos.</p></div>`;
   }
   return `<div class="hof-seite-box">
       <h4>🌐 Deine eigene Hof-Seite</h4>
@@ -473,12 +610,12 @@ function hofSeiteBox(hof) {
           <a class="ghost compact button" href="${esc(url)}/einbetten" target="_blank" rel="noopener">Vorschau</a>
         </div>
       </details>
-      ${hof.entwurf ? '<p class="meta small">Die Seite zeigt die freigegebene Fassung. Deine letzte Änderung erscheint dort nach der Freigabe.</p>' : ''}
+      ${hof.entwurf ? '<p class="meta small">Die Seite zeigt noch die vorige Fassung.</p>' : ''}
     </div>
     <div class="hof-seite-box">${druck}</div>`;
 }
 
-// Druckvorlage holen (mit dem Bearbeitungsschlüssel, geht also schon vor der Freischaltung) und in einem neuen Fenster zeigen.
+// Druckvorlage holen (mit dem Bearbeitungsschlüssel) und in einem neuen Fenster zeigen.
 async function druckOeffnen(format) {
   const w = window.open('', '_blank');
   try {
@@ -533,7 +670,7 @@ function hofSeiteBinden(el) {
   if (location.hash.includes('drucken-lassen')) el.querySelector('#drucken-lassen')?.scrollIntoView({ block: 'center' });
 }
 
-function fertigZeigen(s, neu) {
+function fertigZeigen(s, neu, hof) {
   const link = linkAusSchluessel(s);
   const email = form.elements.email.value.trim();
   const mail = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Mein Bearbeitungslink für die Goldroute')}&body=${encodeURIComponent(`Mit diesem Link kann ich meinen Hof-Eintrag ändern oder löschen. Nicht weitergeben!\n\n${link}`)}`;
@@ -541,9 +678,9 @@ function fertigZeigen(s, neu) {
   el.hidden = false;
   el.innerHTML = `<p class="eyebrow">${neu ? 'Geschafft' : 'Gespeichert'}</p>
     <h3>${neu ? 'Danke! Dein Hof ist eingetragen.' : 'Deine Änderung ist gespeichert.'}</h3>
-    <p>${neu ? 'Nach einer kurzen Prüfung ist er in der App für alle sichtbar.' : 'Bei einem freigeschalteten Hof sind Saison-Specials sofort sichtbar, andere Änderungen nach einer kurzen Prüfung.'}</p>
+    <p>${hof.status === 'aktiv' && !hof.entwurf ? (neu ? 'Er ist ab sofort in der App für alle sichtbar.' : 'Alle sehen sie jetzt, spätestens in etwa einer Minute.') : 'Wir schauen kurz darauf, dann ist alles sichtbar. Den Stand siehst du oben auf dieser Seite.'}</p>
     <p><strong>Dein persönlicher Bearbeitungslink.</strong> Damit änderst du später alles selbst. Bitte gut aufheben und nicht weitergeben.
-      Dieses Gerät merkt ihn sich, aber auf anderen Geräten brauchst du den Link.</p>
+      Dieses Gerät merkt ihn sich, aber auf anderen Geräten brauchst du den Link. Wie du Preise und Specials pflegst, steht in der <a href="/hof-anleitung.html" target="_blank">Anleitung für Höfe</a>.</p>
     <input class="hof-link" readonly value="${esc(link)}" aria-label="Bearbeitungslink">
     <div class="row">
       <button type="button" class="primary compact" data-kopieren>Link kopieren</button>
@@ -561,6 +698,8 @@ async function absenden(e) {
   e.preventDefault();
   const daten = formularDaten();
   if (!daten.zustimmung) { meldung('Bitte bestätige die Bedingungen für Höfe.', true); return; }
+  const { fehler } = pruefeSortiment(sortiment);
+  if (fehler.length) { tabelleZeigen(fehler); $('#hof-tabelle-info').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (!lage) { meldung('Bitte zeig uns auf der Karte, wo dein Hof liegt.', true); karte(); return; }
   const button = $('#hof-senden');
   button.disabled = true;
@@ -568,24 +707,27 @@ async function absenden(e) {
   try {
     if (schluessel) {
       const { hof } = await api('/api/hoefe/eintrag', daten);
+      sortiment = ((hof.entwurf || hof.daten).sortiment || []).map((r) => ({ ...r }));
+      tabelleZeigen();
       specials = (hof.specials || []).map((sp) => ({ ...sp }));
       specialsZeigen();
       feste = (hof.feste || []).map((f) => ({ ...f, bis: f.bis === f.datum ? '' : f.bis }));
       festeZeigen();
       statusZeigen(hof);
       meldung('');
-      fertigZeigen(schluessel, false);
+      fertigZeigen(schluessel, false, hof);
     } else {
       const res = await api('/api/hoefe', daten);
       schluessel = res.schluessel;
       merken(schluessel);
       history.replaceState(null, '', `#b=${schluessel}`);
       meldung('');
-      fertigZeigen(schluessel, true);
+      fertigZeigen(schluessel, true, res);
       await laden();
     }
   } catch (err) {
     meldung(err.message, true);
+    $('#hof-meldung').scrollIntoView({ behavior: 'smooth', block: 'center' });
   } finally {
     button.disabled = false;
   }
@@ -627,11 +769,13 @@ async function laden() {
 function init() {
   produkteZeigen();
   tabelleZeigen();
+  preiseBinden();
   specialsZeigen();
   specialsBinden();
   festeZeigen();
   festeBinden();
   zeitenBinden();
+  vorhandenBinden();
   karte();
   $('#hof-suchen').addEventListener('click', adresseSuchen);
   $('#hof-vorlage').addEventListener('click', vorlageLaden);
