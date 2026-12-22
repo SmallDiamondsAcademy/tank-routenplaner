@@ -19,6 +19,7 @@
   <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/hof-melden.css">
+  <link rel="stylesheet" href="/spezial.css">
 </head>
 <body>
   <header class="top">
@@ -49,6 +50,10 @@
     <button type="button" class="tab" data-tab="einkauf" aria-selected="false">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
       <span>Beutezug</span>
+    </button>
+    <button type="button" class="tab" data-tab="regional" aria-selected="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12.5L15.5 5a5.5 5.5 0 0 1 5.5 5.5v2zM3 12.5h18V19H3z"/><circle cx="8" cy="16" r="1"/><circle cx="14.5" cy="15.5" r="1.3"/></svg>
+      <span>Regional</span>
     </button>
     <button type="button" class="tab" data-tab="alarm" aria-selected="false">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>
@@ -260,6 +265,9 @@
       </a>
       <h2 class="section-title">Beutezug in den Niederlanden</h2>
       <div id="einkauf" class="card"><p class="meta">Lade Einkaufstipps …</p></div>
+    </section>
+    <section id="tab-regional" class="panel" hidden>
+      <div id="spezial"></div>
     </section>
     <section id="tab-alarm" class="panel" hidden>
       <div class="card">

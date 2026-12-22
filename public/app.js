@@ -3,6 +3,7 @@ import { showHoflaeden } from './hoflaeden.js';
 import { setupEinkaufFrage } from './einkauf-frage.js';
 import { setupEinkaufstour } from './einkaufstour.js';
 import { setupGenuss } from './genuss.js';
+import { setupSpezial } from './spezial.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive, liveActive, resumeLive, losfahren, unlockAudio } from './live.js';
@@ -55,6 +56,7 @@ updateAutoInfo();
 setupTabs();
 setupInstall();
 setupGenuss();
+setupSpezial();
 setupEinkaufstour();
 setupEinkaufFrage();
 setupLive();
@@ -625,6 +627,16 @@ async function copyTripLink() {
   }
 }
 
+// Ein Hof aus dem Reiter „Regional“ wird das Ziel. Den Start ergänzt der Nutzer.
+window.addEventListener('tankplaner:ziel', (e) => {
+  const { label, coord } = e.detail;
+  form.elements.end.value = label;
+  lastEnd = { label, country: '', coord };
+  showTab('route');
+  setStatus(form.elements.start.value ? 'Ziel übernommen. Tippe auf „Losfahren“ oder „Nur planen und ansehen“.' : 'Ziel übernommen. Trag noch deinen Start ein.');
+  if (!form.elements.start.value) form.elements.start.focus();
+});
+
 function openSharedTrip() {
   const trip = parseShareParams(location.search);
   if (!trip) return;
@@ -729,7 +741,7 @@ function setupTabs() {
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
   const tabAusHash = () => {
     const fromHash = location.hash.slice(1);
-    if (['einkauf', 'alarm', 'wuensche', 'betrieb'].includes(fromHash)) showTab(fromHash);
+    if (['einkauf', 'regional', 'alarm', 'wuensche', 'betrieb'].includes(fromHash)) showTab(fromHash);
     // Betreiber melden sich einmal über …/#admin an; danach zeigt die App den Reiter „Betrieb“.
     if (fromHash === 'admin') showTab('betrieb');
   };
@@ -741,11 +753,13 @@ function showTab(name) {
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
   $('#tab-route').hidden = name !== 'route';
   $('#tab-einkauf').hidden = name !== 'einkauf';
+  $('#tab-regional').hidden = name !== 'regional';
   $('#tab-alarm').hidden = name !== 'alarm';
   $('#tab-wuensche').hidden = name !== 'wuensche';
   $('#tab-betrieb').hidden = name !== 'betrieb';
   history.replaceState(null, '', name === 'route' ? location.pathname : `#${name}`);
   if (name === 'route' && map) setTimeout(() => map.invalidateSize(), 0);
+  window.dispatchEvent(new CustomEvent('tankplaner:tab', { detail: name }));
   window.scrollTo({ top: 0 });
   document.body.scrollTo({ top: 0 }); // am Handy scrollt der body
 }
