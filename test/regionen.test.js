@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { REGIONEN, TEILE, jetztDort, regionBei, regionenDerRoute, hoefeInRegion } from '../public/regionen.js';
+import { REGIONS } from '../public/ampel-regionen.js';
 
 const dez = new Date(2026, 11, 21);
 const mai = new Date(2027, 4, 10);
@@ -41,4 +42,23 @@ test('regionenDerRoute: Bochum → Venlo in Fahrtrichtung', () => {
 test('hoefeInRegion', () => {
   const r = REGIONEN.find((x) => x.id === 'niederrhein');
   assert.equal(hoefeInRegion(r, [{ lng: 6.4, lat: 51.6 }, { lng: 7.2, lat: 51.48 }]).length, 1);
+});
+
+test('Auswahllisten decken Deutschland ab: von überall ist eine Region in der Nähe', () => {
+  const orte = {
+    Jever: [53.57, 7.9], Westerland: [54.91, 8.3], Flensburg: [54.78, 9.44], Heringsdorf: [53.95, 14.17], Pasewalk: [53.5, 13.99],
+    Wittstock: [53.16, 12.48], Uelzen: [52.97, 10.56], Bremen: [53.08, 8.8], Hannover: [52.37, 9.73], Berlin: [52.52, 13.4],
+    'Frankfurt (Oder)': [52.34, 14.55], Borken: [51.84, 6.86], Bochum: [51.48, 7.22], Magdeburg: [52.13, 11.63], Görlitz: [51.15, 14.99],
+    Leipzig: [51.34, 12.37], Eisenach: [50.98, 10.32], Hersfeld: [50.87, 9.7], Monschau: [50.55, 6.24], Trier: [49.76, 6.64],
+    Saarbrücken: [49.23, 7.0], Aschaffenburg: [49.97, 9.15], Coburg: [50.26, 10.96], Hof: [50.31, 11.91], Cham: [49.22, 12.66],
+    Passau: [48.57, 13.43], Berchtesgaden: [47.63, 13.0], Garmisch: [47.49, 11.1], Oberstdorf: [47.41, 10.28], München: [48.14, 11.58],
+    Ulm: [48.4, 9.99], Sigmaringen: [48.09, 9.22], Waldshut: [47.62, 8.21], Freiburg: [48.0, 7.85],
+  };
+  for (const [liste, regionen] of [['Preis-Ampel', REGIONS], ['Genussrouten', REGIONEN]]) {
+    for (const [ort, [lat, lng]] of Object.entries(orte)) {
+      const km = Math.min(...regionen.map((r) => Math.hypot((r.lng - lng) * 111.3 * Math.cos((lat * Math.PI) / 180), (r.lat - lat) * 110.6)));
+      assert.ok(km <= 36, `${liste}: ${ort} ist ${Math.round(km)} km entfernt`);
+    }
+    assert.ok(regionen.some((r) => r.name.startsWith('Friesland')), liste);
+  }
 });
