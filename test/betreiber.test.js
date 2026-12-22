@@ -79,7 +79,7 @@ test('Zusammenfassung: nur bei Neuem, höchstens einmal am Tag', async () => {
     wuensche: [], meldungen: new Map([['x', { zuletzt: '2026-12-22' }]]),
   }, MITTAG);
   assert.equal(b.neues, true);
-  assert.equal(b.text, 'Seit gestern: 1 neuer Hof (Sonnenhof), 1 Hof hat etwas geändert.\nOffen: 1 gemeldeter Hof, 1 Druck-Anfrage.');
+  assert.equal(b.text, 'Seit gestern: 1 neuer Hof (Sonnenhof), 1 Hof hat etwas geändert.\nOffen: 1 gemeldeter Hof, 3 Höfe zum Anrufen und Bestätigen, 1 Druck-Anfrage.');
 
   const env = neueEnv();
   assert.equal(await tagesbericht(env, req(), MITTAG), false, 'ohne Gerät nichts');

@@ -78,7 +78,8 @@ export const NAH_KM = 60;
 // Typisches der Gegenden, das es jetzt gibt. `ort`: null (überall), { region } oder { lat, lng }.
 // Sortiert nach Entfernung, dann Saisonware zuerst, dann das, was es nur in wenigen Gegenden gibt.
 export function regionalListe(regionen, { ort = null, now = new Date() } = {}) {
-  const alle = regionen.flatMap((region) => jetztDort(region, now).map((d) => ({
+  // `still`: Gegenden mit nur allgemeinen Erzeugnissen (Honig, Kartoffeln) erscheinen nur, wenn man sie auswählt.
+  const alle = regionen.filter((r) => !r.still || r.id === ort?.region).flatMap((region) => jetztDort(region, now).map((d) => ({
     id: `${region.id}|${d.text}`, region, icon: d.icon, text: d.text, saison: d.saison, gruppe: gruppeVon(d.text),
     // 0 = man ist schon in der Gegend
     km: ort?.lat != null ? Math.max(0, Math.round(kmZwischen(ort, region) - region.km)) : null,
@@ -100,7 +101,7 @@ export function hofAngebote(hoefe, regionen, { ort = null, now = new Date() } = 
     if (km != null && km > NAH_KM) return null;
     if (region && kmZwischen(region, hof) > region.km) return null;
     // Typisches der Gegend dieses Hofs: Kartoffeln sind in der Heide etwas Besonderes, anderswo Alltag.
-    const typisch = new Set(regionen.filter((r) => kmZwischen(r, hof) <= r.km)
+    const typisch = new Set(regionen.filter((r) => !r.still && kmZwischen(r, hof) <= r.km)
       .flatMap((r) => jetztDort(r, now)).flatMap((d) => themen(d.text)));
     const spezial = (text) => themen(text).some((t) => t.besonders || typisch.has(t));
     const angebote = [

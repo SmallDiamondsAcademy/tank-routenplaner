@@ -35,9 +35,11 @@ test('regionalListe: nur was es jetzt gibt, nach Ort und Entfernung', () => {
   const ml = regionalListe(REGIONEN, { ort: { region: 'muensterland' }, now: DEZ });
   assert.ok(ml.length && ml.every((x) => x.region.id === 'muensterland'));
   assert.equal(ml[0].text, 'Grünkohl'); // Saison zuerst
+  const still = REGIONEN.find((r) => r.still && regionalListe(REGIONEN, { ort: { region: r.id }, now: DEZ }).length);
+  assert.ok(still && !dez.some((x) => x.region.id === still.id), 'stille Gegenden nur auf Auswahl');
   const nah = regionalListe(REGIONEN, { ort: BOCHUM, now: DEZ });
   assert.ok(nah.length && nah.every((x, i) => x.km <= NAH_KM && (!i || nah[i - 1].km <= x.km)));
-  assert.ok(filterRegional(dez, { gruppe: 'schinken' }).every((x) => /schinken|wurst|saumagen/i.test(x.text)));
+  assert.ok(filterRegional(dez, { gruppe: 'schinken' }).every((x) => /schinken|wurst|saumagen|grütze/i.test(x.text)));
   assert.ok(filterRegional(dez, { saison: true }).every((x) => x.saison));
 });
 

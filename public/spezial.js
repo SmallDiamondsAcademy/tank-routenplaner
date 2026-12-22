@@ -5,7 +5,7 @@
 // Weitere Abschnitte (z. B. Hoffeste) kommen in ABSCHNITTE dazu.
 import { REGIONEN, TEILE } from './regionen.js';
 import { GRUPPEN, NAH_KM, regionalListe, hofAngebote, filterRegional, filterAngebote, hoefeZu } from './spezial-core.js';
-import { zeitenText, statusZeile } from './hof-core.js';
+import { zeitenText, statusZeile, bestaetigtSchild } from './hof-core.js';
 import { preisText, zeitraumText } from './hof-specials.js';
 import { produkt } from './hof-produkte.js';
 import { kontaktHtml } from './hof-kontakt.js';
@@ -167,7 +167,7 @@ function regionalAbschnitt({ regional }) {
 
 function hofKopf(h, km) {
   return `<div class="hof-head"><strong>${esc(h.name)}</strong>
-      ${h.art === 'automat' ? '<span class="badge">Hofautomat</span>' : ''}${h.bio ? '<span class="badge good">Bio</span>' : ''}</div>
+      ${h.art === 'automat' ? '<span class="badge">Hofautomat</span>' : ''}${h.bio ? '<span class="badge good">Bio</span>' : ''}${bestaetigtSchild(h)}</div>
     <div class="meta">${esc([h.adresse, h.ort].filter(Boolean).join(', '))}${km != null ? `${h.adresse || h.ort ? ' · ' : ''}ca. ${km} km` : ''}</div>`;
 }
 

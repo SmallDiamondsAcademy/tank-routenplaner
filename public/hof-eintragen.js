@@ -168,7 +168,7 @@ function uebernehmen(h) {
   for (const id of schluessel ? [] : d.produkte) kategorieAnkreuzen(id);
   if (d.oeffnungsplan && !zeitenPlan()) zeitenZeigen(d.oeffnungsplan);
   if (!lage) setzeLage([d.lat, d.lng]);
-  meldung(schluessel ? 'Verknüpft. Bitte noch speichern.' : 'Übernommen. Bitte prüf die Angaben und ergänze, was fehlt.');
+  meldung(schluessel ? 'Verknüpft. Bitte noch speichern. Der alte Eintrag verschwindet, sobald dein Hof bestätigt ist.' : 'Übernommen. Bitte prüf die Angaben und ergänze, was fehlt.');
   $('#hof-vorhanden').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -536,13 +536,65 @@ function statusZeigen(hof) {
     ${hof.status === 'aktiv' && hof.sofortPause ? '<p class="meta"><strong>Deine Specials und Termine werden gerade geprüft</strong> und sind solange nicht zu sehen. Dein Hof selbst bleibt sichtbar.</p>' : ''}
     ${hof.status === 'aktiv' && !hof.sofortPause && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
     <p class="meta small">Zuletzt geändert: ${new Date(hof.updatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</p>
+    ${bestaetigungBox(hof)}
     ${hofSeiteBox(hof)}`;
   hofSeiteBinden(el);
+  bestaetigungBinden(el);
   $('#hof-titel').textContent = 'Deinen Hof verwalten';
   $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preise, Saison-Specials, Öffnungszeiten und Kontakt. Speichern genügt, dann sehen es alle.';
   document.querySelector('.hof-schritte').hidden = true;
   $('#hof-senden').textContent = 'Änderungen speichern';
   $('#hof-loeschen').hidden = false;
+}
+
+// „Bestätigter Hof“: Link auf die eigene Webseite setzen und prüfen lassen. Ohne Webseite ruft der Betreiber an.
+function bestaetigungBox(hof) {
+  if (hof.status === 'abgelehnt') return '';
+  if (hof.bestaetigt) {
+    return `<div class="hof-seite-box"><h4>✓ Bestätigter Hof</h4>
+      <p class="meta">Alle sehen das Häkchen an deinem Eintrag. Änderst du den Namen, den Ort, den Karteneintrag oder die Lage um mehr als einen Kilometer, musst du dich neu bestätigen.</p></div>`;
+  }
+  const code = `<a href="${location.origin}${hofPfad({ id: hof.id, name: hof.daten.name })}">Finde uns auf Goldroute</a>`;
+  return `<div class="hof-seite-box" id="bestaetigen">
+      <h4>Hol dir das Häkchen „Bestätigter Hof“</h4>
+      <p class="meta">Bis dahin steht an deinem Eintrag „noch nicht bestätigt“${hof.daten.osm ? ', und der alte Karteneintrag bleibt daneben stehen' : ''}. So kann sich niemand als dein Hof ausgeben.</p>
+      ${hof.webFund ? '<p class="meta"><strong>Wir haben den Link auf deiner Webseite gefunden</strong> und vergleichen sie noch kurz mit deinem Hof. Du musst nichts mehr tun.</p>' : `
+      <p class="meta"><strong>Mit eigener Webseite:</strong> Setz diesen Link auf deine Startseite, oder bitte den, der sie betreut. Dann tipp auf „Jetzt prüfen“.
+        Hast du die Preisliste mit dem Einbau-Code schon auf der Startseite, genügt das auch.</p>
+      <textarea class="hof-einbau-code" readonly rows="5" aria-label="Link für deine Webseite">${esc(code)}</textarea>
+      <div class="row">
+        <button type="button" class="ghost compact" data-bestaetigung-kopieren>Link kopieren</button>
+        <button type="button" class="primary compact" data-bestaetigung-pruefen>Jetzt prüfen</button>
+      </div>
+      <p class="meta small" data-bestaetigung-meldung role="status" aria-live="polite"></p>
+      <p class="meta"><strong>Ohne Webseite:</strong> Du musst nichts tun. Wir rufen dich an, sobald wir Zeit haben.</p>`}
+    </div>`;
+}
+
+function bestaetigungBinden(el) {
+  const box = el.querySelector('#bestaetigen');
+  const feld = box?.querySelector('textarea');
+  if (!feld) return;
+  box.querySelector('[data-bestaetigung-kopieren]').addEventListener('click', async (e) => {
+    const knopf = e.currentTarget;
+    try { await navigator.clipboard.writeText(feld.value); knopf.textContent = 'Kopiert ✓'; } catch { feld.select(); }
+  });
+  box.querySelector('[data-bestaetigung-pruefen]').addEventListener('click', async (e) => {
+    const knopf = e.currentTarget;
+    const ausgabe = box.querySelector('[data-bestaetigung-meldung]');
+    knopf.disabled = true;
+    ausgabe.className = 'meta small';
+    ausgabe.textContent = 'Wir sehen auf deiner Webseite nach …';
+    try {
+      const r = await api('/api/hoefe/eintrag', { webseitePruefen: true });
+      if (r.ergebnis !== 'nein') { statusZeigen(r.hof); meldung(r.text); return; }
+      ausgabe.textContent = r.text;
+    } catch (err) {
+      ausgabe.textContent = err.message;
+      ausgabe.classList.add('error');
+    }
+    knopf.disabled = false;
+  });
 }
 
 // Eigene Hof-Seite und Druckvorlagen. Die Druckvorlagen gibt es immer, die Seite nur bei sichtbaren Höfen.

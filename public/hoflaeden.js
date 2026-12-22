@@ -3,7 +3,7 @@
 // man alles bekommt. Die Liste bleibt nur auf dem Gerät.
 import { PRODUKTE, produkt } from './hof-produkte.js';
 import { regionenDerRoute, jetztDort } from './regionen.js';
-import { treffer, einkaufsPlan, einkaufUnterwegs, sortiere, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
+import { bestaetigtSchild, treffer, einkaufsPlan, einkaufUnterwegs, sortiere, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
 import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
 import { hoefeMitFesten, kommendeFeste, festZeile } from './hof-feste.js';
 import { kontaktHtml } from './hof-kontakt.js';
@@ -228,7 +228,7 @@ function hofCard(h, liste) {
       <div class="hof-head"><strong>${esc(h.name)}</strong>
         <span class="badge">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}</span>
         ${h.bio ? '<span class="badge good">Bio</span>' : ''}
-        ${h.eingetragen ? '<span class="badge gold" title="Der Hof pflegt diesen Eintrag selbst">vom Hof eingetragen</span>' : ''}
+        ${bestaetigtSchild(h)}
         ${aktuelleSpecials(h).length ? '<span class="badge special">🎁 Special</span>' : ''}
         ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
       ${where ? `<div class="meta">${where}</div>` : ''}
