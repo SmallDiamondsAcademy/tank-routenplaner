@@ -61,7 +61,7 @@ export function unerlaubtesWort(text) {
 export function pruefeTexte(texte) {
   for (const t of texte) {
     if (!t) continue;
-    if (LINK.test(t)) return 'Links bitte nur ins Feld „Webseite“.';
+    if (LINK.test(t)) return 'Links bitte nur in die Felder „Webseite“, „Facebook“ und „Instagram“.';
     const wort = unerlaubtesWort(t);
     if (wort) return `Das Wort „${wort}“ ist hier nicht erlaubt. Ist das ein Irrtum? Dann schreib uns über das Impressum.`;
   }

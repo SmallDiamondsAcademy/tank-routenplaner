@@ -600,14 +600,14 @@ function formularDaten() {
     lat: lage?.[0], lng: lage?.[1], osm,
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
     mehr: f.mehr.value, sortiment, specials, feste, maerkte: maerkteDaten(),
-    oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, telefon: f.telefon.value, kontaktmail: f.kontaktmail.value,
+    oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, facebook: f.facebook.value, instagram: f.instagram.value, telefon: f.telefon.value, kontaktmail: f.kontaktmail.value,
     beschreibung: f.beschreibung.value, email: f.email.value, zustimmung: f.zustimmung.checked, fax: f.fax.value,
   };
 }
 
 function formularFuellen(d, email) {
   const f = form.elements;
-  for (const k of ['name', 'art', 'strasse', 'plz', 'ort', 'mehr', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail', 'beschreibung']) f[k].value = d[k] || '';
+  for (const k of ['name', 'art', 'strasse', 'plz', 'ort', 'mehr', 'oeffnungszeiten', 'website', 'facebook', 'instagram', 'telefon', 'kontaktmail', 'beschreibung']) f[k].value = d[k] || '';
   f.bio.checked = Boolean(d.bio);
   osm = osmAus(d.osm);
   verknuepfungZeigen();

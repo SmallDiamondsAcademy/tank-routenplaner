@@ -219,6 +219,8 @@ function hofDaten(d, titel = '') {
     ['Geöffnet', [oeffnungDeutsch(d.oeffnungsplan || ''), d.oeffnungszeiten].filter(Boolean).join(' · ')],
     ['Wochenmärkte', (d.maerkte || []).map(marktZeile).join(' · ')],
     ['Webseite', d.website],
+    ['Facebook', d.facebook],
+    ['Instagram', d.instagram],
     ['Telefon', d.telefon],
     ['E-Mail (öffentlich)', d.kontaktmail],
     ['Beschreibung', d.beschreibung],
