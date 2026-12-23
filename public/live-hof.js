@@ -9,7 +9,7 @@ import { treffer, offenJetzt, oeffnungDeutsch, zeitenText, statusZeile, hofVorau
 import { hoefeDerRoute, maerkteDerRoute, marktHtml, aufMaerktenHtml, loadList, specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { preisText, zeitraumText, aktuelleSpecials } from './hof-specials.js';
 import { kontaktHtml, telHref } from './hof-kontakt.js';
-import { artName, artIcon, ortText } from './hof-arten.js';
+import { artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT } from './hof-arten.js';
 import { marktTermin, marktVoraus, terminText } from './hof-maerkte.js';
 import { locate } from './live-core.js';
 
@@ -219,6 +219,7 @@ export function popupHtml(h, liste = loadList(), now = new Date()) {
       ${zeiten ? `<p class="meta">Geöffnet: ${esc(zeiten)}</p>` : '<p class="meta">Öffnungszeiten nicht eingetragen</p>'}
       ${kontaktHtml(h)}
       ${aufMaerktenHtml(h)}
+      ${hatAlkohol(h) ? `<p class="meta">${ALKOHOL_TEXT}</p>` : ''}
       <p class="meta">Umweg ca. ${h.detourMin} Min · ${String(h.detourKm).replace('.', ',')} km</p>
       ${h.id === stopId
         ? '<p class="meta"><b>Ist als Zwischenstopp eingeplant.</b></p>'

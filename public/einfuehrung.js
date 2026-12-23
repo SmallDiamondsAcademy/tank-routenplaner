@@ -85,7 +85,7 @@ export const SEITEN = [
   {
     id: 'beutezug', icon: 'hof', eyebrow: 'Beutezug & Hoftour', braucht: '#hoflaeden',
     titel: 'Hofläden an der Strecke, Geld direkt beim Erzeuger',
-    text: 'Der Planer findet Hofläden, Imkereien, Manufakturen und Wochenmärkte nahe deiner Route. Hak auf deinem Einkaufszettel ab, was du brauchst, und die Hoftour berechnet die kürzeste Tour durch die passenden Läden.',
+    text: 'Der Planer findet Hofläden, Imkereien, Manufakturen, Winzer und Wochenmärkte nahe deiner Route. Hak auf deinem Einkaufszettel ab, was du brauchst, und die Hoftour berechnet die kürzeste Tour durch die passenden Läden.',
     punkte: ['Bis zu vier Läden in der besten Reihenfolge', 'Fahrtkosten mit deinem Verbrauch gerechnet', 'Hofläden auf Wunsch bevorzugt'],
     tab: 'einkauf',
   },

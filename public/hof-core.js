@@ -1,6 +1,7 @@
 // Rechenteil für die Hofläden an der Route (ohne DOM, damit testbar).
 import { aktuelleSpecials, specialZeile } from './hof-specials.js';
 import { statusText } from './oeffnung-core.js';
+import { hatAlkohol, istAlkohol } from './hof-arten.js';
 
 // Schild an selbst eingetragenen Höfen: Hat jemand geprüft, dass wirklich der Hof dahintersteht? (siehe lib/hof-bestaetigung.js)
 export const bestaetigtSchild = (h) => (!h?.eingetragen ? '' : h.bestaetigt
@@ -270,10 +271,12 @@ export function besondereHoefe(hoefe, { max = 3, now = new Date() } = {}) {
 }
 
 // Live-Fahrt: der nächste besondere Hof 0,5 bis `bisKm` Straßen-km voraus, der noch nicht gezeigt wurde.
+// Winzer, Brennereien und Brauereien schlägt die App am Steuer nicht von sich aus vor (nur wenn Getränke auf der Einkaufsliste stehen).
 export function besondererVoraus(hoefe, progressKm, { bisKm = 6, gezeigt = new Set(), now = new Date() } = {}) {
   const h = [...hoefe]
     .sort((a, b) => a.routeKm - b.routeKm)
-    .find((x) => !gezeigt.has(x.id) && x.routeKm >= progressKm + 0.5 && x.routeKm <= progressKm + bisKm && istTipp(x, now));
+    .find((x) => !gezeigt.has(x.id) && x.routeKm >= progressKm + 0.5 && x.routeKm <= progressKm + bisKm
+      && !(x.art === 'getraenke' && hatAlkohol(x)) && istTipp(x, now));
   return h ? { hof: h, ...istTipp(h, now) } : null;
 }
 
@@ -309,15 +312,16 @@ export function hoefeMitSpecials(hoefe, { max = 4, now = new Date() } = {}) {
 export const SPECIAL_MAX_UMWEG_MIN = 15;
 
 // Live-Fahrt: der nächste Hof mit laufendem Special 0,5 bis `bisKm` Straßen-km voraus, nicht gerade geschlossen,
-// Umweg höchstens SPECIAL_MAX_UMWEG_MIN. Liefert { hof, special } oder null.
+// Umweg höchstens SPECIAL_MAX_UMWEG_MIN. Alkohol wird am Steuer nicht angepriesen. Liefert { hof, special } oder null.
 export function specialVoraus(hoefe, progressKm, { bisKm = 8, gezeigt = new Set(), now = new Date() } = {}) {
+  const passt = (sp) => sp.laeuft && !istAlkohol(sp.titel) && !istAlkohol(sp.text);
   const h = [...hoefe]
     .sort((a, b) => a.routeKm - b.routeKm)
     .find((x) => !gezeigt.has(x.id) && x.routeKm >= progressKm + 0.5 && x.routeKm <= progressKm + bisKm
       && (x.detourMin ?? 0) <= SPECIAL_MAX_UMWEG_MIN
       && offenJetzt(x.oeffnungszeiten, now) !== false
-      && aktuelleSpecials(x, now).some((sp) => sp.laeuft));
-  return h ? { hof: h, special: aktuelleSpecials(h, now).find((sp) => sp.laeuft) } : null;
+      && aktuelleSpecials(x, now).some(passt));
+  return h ? { hof: h, special: aktuelleSpecials(h, now).find(passt) } : null;
 }
 
 // ---------- Öffnungszeiten-Text und Einkauf während der Navigation ----------
