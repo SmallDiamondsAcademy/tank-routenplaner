@@ -1,0 +1,11 @@
+[
+["node-11030124128",54.18236,7.88779,{"name":"Bunkerstollen Unterland","tourism":"museum","website":"https://www.museum-helgoland.de/home/bunkeranlagen/bunkerunterland.html","opening_hours":"09:00-19:00"}],
+["node-1782687445",54.18641,7.87495,{"name":"Pinneberg","natural":"peak","wikidata":"Q50734","wikipedia":"de:Pinneberg (Helgoland)"}],
+["node-2773541829",54.1852,7.88728,{"name":"Museum Helgoland","tourism":"museum","wikidata":"Q20850721","wikipedia":"de:Museum Helgoland","website":"https://www.museum-helgoland.de/","opening_hours":"Mar 15-Oct 31 Mo-Su 10:00-14:30;Nov 01-Mar 14 We,Sa 12:00-16:30;Dec 23-Jan 07 12:00-16:30;Dec 24,Dec 31 closed"}],
+["node-7612967443",54.18772,7.8725,{"name":"Piz Feli","tourism":"viewpoint"}],
+["node-9008213708",54.18287,7.88622,{"name":"Strandfundemuseum","tourism":"museum","opening_hours":"Tu-Su 10:00-14:00"}],
+["relation-4662368",54.19455,7.86885,{"name":"Helgoländer Felssockel","leisure":"nature_reserve","wikidata":"Q1602442","wikipedia":"de:Helgoländer Felssockel"}],
+["way-253261994",54.18502,7.88655,{"name":"Museumshof","tourism":"museum","opening_hours":"May-Oct: Mo-Su 11:00-16:00"}],
+["way-284156069",54.18652,7.87306,{"name":"Lummenfelsen der Insel Helgoland","leisure":"nature_reserve","wikidata":"Q50738","wikipedia":"de:Lummenfelsen","website":"https://www.jordsand.de/helgoland/lummenfelsen/"}],
+["way-379885411",54.18511,7.88624,{"name":"James Krüss Museum","tourism":"museum","website":"https://www.jameskruess.de/museum-helgoland.html","opening_hours":"May-Oct: Mo-Su 11:00-16:00"}]
+]

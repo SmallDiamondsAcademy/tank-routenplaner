@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pruefeFeste, kommendeFeste, festZeile, festeNichtVorbei, hoefeMitFesten, festeAnTagen } from '../public/hof-feste.js';
 import { planeTag, planeGenussroute, ausflugTage, amTagZu, einfuegen, stoppsEinordnen, regionenBei, DAUER } from '../public/genuss-core.js';
-import { parseZiele, ausflugQuery, umkreisBox } from '../lib/ausflug.js';
+import { parseZiele, ausflugQuery, umkreisBox, istZiel, zieleImUmkreis } from '../lib/ausflug.js';
 import { parseHof } from '../lib/hoefe.js';
 import { buildTrack, locate } from '../public/live-core.js';
 import { readFileSync } from 'node:fs';
@@ -109,4 +109,44 @@ test('Genussroute ist eingebunden: Seite, Cache, Anleitung, Datenschutz', () => 
   for (const f of ['/genuss.js', '/genuss-core.js', '/hof-feste.js']) assert.ok(sw.includes(`'${f}'`), f);
   assert.match(readFileSync(new URL('../public/anleitung.html', import.meta.url), 'utf8'), /id="genuss"/);
   assert.match(readFileSync(new URL('../public/datenschutz.html', import.meta.url), 'utf8'), /tankplaner-genuss/);
+});
+
+test('istZiel wählt dasselbe wie die Overpass-Abfrage', () => {
+  assert.equal(istZiel({ name: 'Burg X', historic: 'castle' }), true);
+  assert.equal(istZiel({ name: 'Ruine', historic: 'ruins' }), false);
+  assert.equal(istZiel({ name: 'Ruine', historic: 'ruins', ruins: 'castle' }), true);
+  assert.equal(istZiel({ historic: 'castle' }), false);
+  assert.equal(istZiel({ name: 'Privat', historic: 'castle', access: 'private' }), false);
+  assert.equal(istZiel({ name: 'See', natural: 'water', water: 'lake' }), false);
+  assert.equal(istZiel({ name: 'See', natural: 'water', water: 'lake', wikidata: 'Q1' }), true);
+  assert.equal(istZiel({ name: 'Gipfel', natural: 'peak', wikidata: 'Q1' }, true), true);
+  assert.equal(istZiel({ name: 'Laden', shop: 'farm' }, true), false);
+});
+
+test('Ausflugsziele kommen aus den eigenen Kartendaten, ohne fremden Server', async () => {
+  const dateien = {
+    '/ziele/index.json': { kacheln: { '7_51': 1, '7_51.5': 0 } },
+    '/ziele/7_51.json': [['way-5', 51.48, 7.2, { name: 'Burg X', historic: 'castle' }], ['node-6', 51.01, 7.4, { name: 'weit weg', tourism: 'museum' }]],
+  };
+  const env = { ASSETS: { fetch: async (u) => new Response(JSON.stringify(dateien[u.pathname]), { status: dateien[u.pathname] ? 200 : 404 }) } };
+  const ctx = { env, request: { url: 'https://x.test/api/genuss' } };
+  const nie = async () => { throw new Error('Overpass aus'); };
+  const r = await zieleImUmkreis([51.4, 7.1, 51.6, 7.3], ctx, { hole: nie });
+  assert.deepEqual(r.fehlt, []);
+  assert.deepEqual(r.elements.map((e) => `${e.type}-${e.id}`), ['way-5']);
+  const draussen = await zieleImUmkreis([45, 2, 45.2, 2.2], ctx, { hole: nie });
+  assert.deepEqual(draussen.fehlt, ['kultur', 'natur']);
+});
+
+test('Geschlossene Ziele werden nicht vorgeschlagen', () => {
+  const mit = (oh, i) => ({ type: 'node', id: i, lat: 51.48, lon: 7.22, tags: { name: `M${i}`, tourism: 'museum', opening_hours: oh } });
+  const zu = ['closed', 'off', 'closed "Umbau"', '24/7 closed', 'Mo-Su off', 'Temporär geschlossen; Temporarily closed', 'vorübergehen geschlossen'];
+  const auf = ['Tu-Su 10:00-17:00', 'Nov-Apr closed', 'Mo off; Tu-Su 10:00-17:00', 'off; Sa 10:00-12:00'];
+  assert.deepEqual(parseZiele([...zu, ...auf].map(mit), START, 10).map((z) => z.oeffnungszeiten), auf);
+  const text = (description, i) => ({ type: 'node', id: i, lat: 51.48, lon: 7.22, tags: { name: `T${i}`, tourism: 'museum', description } });
+  const bleibt = ['Montags geschlossen, außer an Feiertagen', 'Generalsanierung wurde 2016 abgeschlossen.'];
+  assert.deepEqual(parseZiele(['Dauerhaft geschlossen', 'Wegen Sanierung geschlossen', 'Bis auf weiteres geschlossen!', ...bleibt].map(text), START, 10).map((z) => z.beschreibung), bleibt);
+  const museum = { ...ziel(1, 'museum'), oeffnungszeiten: 'Tu-Fr 10:00-17:00' };
+  assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-02' }).leer, true); // Samstag
+  assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-05' }).stopps.length, 1); // Dienstag
 });

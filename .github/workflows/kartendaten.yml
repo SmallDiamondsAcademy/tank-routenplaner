@@ -1,5 +1,5 @@
 # Holt einmal im Monat Hofläden, Hofautomaten, Imkereien, Manufakturen und Wochenmärkte aus OpenStreetMap
-# und legt sie als kleine Dateien in public/orte/ ab. So braucht die App dafür keinen fremden Kartendienst,
+# und legt sie als kleine Dateien in public/orte/ ab, Ausflugsziele für die Genussrouten in public/ziele/. So braucht die App dafür keinen fremden Kartendienst,
 # der gerade überlastet sein kann. Auszüge: download.geofabrik.de, Daten © OpenStreetMap-Mitwirkende (ODbL).
 name: Kartendaten erneuern
 
@@ -28,17 +28,18 @@ jobs:
           mkdir -p /tmp/osm && cd /tmp/osm
           for land in germany netherlands belgium luxembourg austria switzerland denmark; do
             curl -fsSL --retry 3 -A 'goldroute-kartendaten' -o land.pbf "https://download.geofabrik.de/europe/$land-latest.osm.pbf"
-            osmium tags-filter --no-progress -O -o klein.pbf land.pbf nwr/shop nwr/craft nwr/man_made=works nwr/amenity=marketplace,vending_machine n/place=city,town,village,suburb
+            osmium tags-filter --no-progress -O -o klein.pbf land.pbf nwr/shop nwr/craft nwr/man_made=works nwr/amenity=marketplace,vending_machine n/place=city,town,village,suburb \
+              nwr/tourism=viewpoint,museum nwr/historic=castle,fort,monastery,city_gate,tower,ruins nwr/waterway=waterfall wr/water=lake,reservoir wr/leisure=nature_reserve n/natural=peak n/highway=trailhead
             rm land.pbf
             osmium export --no-progress -O -u type_id -f geojsonseq -o "$land.geojsonseq" klein.pbf
             rm klein.pbf
           done
-      - run: node scripts/orte-bauen.mjs public/orte /tmp/osm/*.geojsonseq
+      - run: node scripts/orte-bauen.mjs public/orte public/ziele /tmp/osm/*.geojsonseq
       - name: Speichern
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/orte
+          git add public/orte public/ziele
           git diff --cached --quiet && exit 0
           git commit -m 'Kartendaten aus OpenStreetMap erneuert'
           git push

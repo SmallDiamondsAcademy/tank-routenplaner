@@ -1,0 +1,23 @@
+[
+["node-1890413700",54.42457,11.28128,{"name":"Hinrichsberg","natural":"peak","wikidata":"Q30738714","description":"Höchste Erhebung Fehmarns"}],
+["node-283073931",54.23438,11.03601,{"name":"Dorf-Museum","tourism":"museum","wikidata":"Q76638746"}],
+["node-391285978",54.01318,11.18403,{"name":"Steilkueste","tourism":"viewpoint"}],
+["node-6435339788",54.01353,11.16928,{"name":"Ausblick","tourism":"viewpoint"}],
+["node-656473524",54.44965,11.09561,{"name":"Mühlenmuseum","tourism":"museum","wikidata":"Q18288529","wikipedia":"de:Mühlenmuseum Lemkenhafen","website":"https://www.museum-fehmarn.de/muehlenmuseum.html"}],
+["node-7823307545",54.24074,11.05629,{"name":"Vogelbeobachtung","tourism":"viewpoint"}],
+["node-7951767486",54.40473,11.15363,{"name":"Blick zur Fehmarnsundbrücke","tourism":"viewpoint"}],
+["relation-15583162",54.47352,11.02004,{"name":"Wallnau/Fehmarn","leisure":"nature_reserve","wikidata":"Q896492","wikipedia":"de:Wallnau/Fehmarn","website":"https://umweltanwendungen.schleswig-holstein.de/Naturschutzgebiete/89-wallnau/89_Gebiet.php"}],
+["relation-1572271",54.028,11.49286,{"name":"Insel Langenwerder","leisure":"nature_reserve","wikidata":"Q122129","wikipedia":"de:Langenwerder","website":"https://www.langenwerder.de/"}],
+["way-107381532",54.35446,11.01596,{"name":"Ostsee Erlebniswelt Fischerei- & Meeresmuseum, Aquarium","tourism":"museum"}],
+["way-1550108164",54.49384,11.22804,{"name":"Aussichtsterrasse BeltBox","tourism":"viewpoint","website":"https://femern.com/de/besuchen-sie-uns/fehmarn/"}],
+["way-218431689",54.37957,11.0048,{"name":"Beobachtungsturm Graswarder","tourism":"viewpoint","website":"https://www.graswarder.de/naturschutzgebiet/aussichtsturm/","opening_hours":"May-Oct Mo-Su 11:00-17:00"}],
+["way-218436546",54.37938,11.00801,{"name":"Graswarder/Heiligenhafen","leisure":"nature_reserve","wikidata":"Q28795814","website":"https://www.graswarder.de/"}],
+["way-231076515",54.43632,11.19653,{"name":"Peter Wiepert Heimatmuseum","tourism":"museum","wikidata":"Q58404934","opening_hours":"Tu-Sa 11:00-16:00"}],
+["way-288180813",54.41216,11.2084,{"name":"Burgruine Glambek","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q325366","wikipedia":"de:Burg Glambek"}],
+["way-288798583",54.44343,11.17474,{"name":"Galileo Wissenswelt Technik + Naturkunde","tourism":"museum","wikidata":"Q28124871","wikipedia":"de:Galileo Wissenswelt","website":"https://www.galileo-fehmarn.de/","opening_hours":"Nov-Mar Sa,Su 10:00-16:00; Apr-Sep 10:00-18:00; Oct 10:00-16:00; Dec 27-31,Jan 01 10:00-16:00"}],
+["way-288798625",54.41938,11.19242,{"name":"U-Boot-Museum","tourism":"museum","website":"https://www.ostsee-u-boot.de/","opening_hours":"10:00-18:00"}],
+["way-329418278",54.43837,11.03679,{"name":"Krummsteert-Sulsdorfer Wiek/Fehmarn","leisure":"nature_reserve","wikidata":"Q1790194","wikipedia":"de:Krummsteert-Sulsdorfer Wiek/Fehmarn","website":"https://schleswig-holstein.nabu.de/natur-und-landschaft/nabu-schutzgebiete/krummsteert-sulsdorfer-wieck/03053.html"}],
+["way-49963224",54.20178,11.09024,{"name":"Leuchtturm Dahmeshöved","tourism":"viewpoint","historic":"yes","wikidata":"Q1767868","wikipedia":"de:Leuchtturm Dahmeshöved"}],
+["way-51075505",54.44094,11.01766,{"name":"Leuchtturm Flügge","tourism":"viewpoint","historic":"yes","wikidata":"Q1821427","wikipedia":"de:Leuchtturm Flügge","description":"Leuchtturm Flügge auf Fehmarn","contact:website":"https://www.leuchtturm-fluegge.de/","opening_hours":"Apr 01-Oct 31 Tu-Su 10:00-17:00; Mo off || \"Wartezeiten bei großem Besucherandrang. Bei Sturm und Gewitter ist der Leuchtturm nicht zu besichtigen.\""}],
+["way-5849366",54.41529,11.2087,{"name":"Kohlhofinsel","natural":"coastline","leisure":"nature_reserve","wikidata":"Q56490467","wikipedia":"de:Kohlhof-Insel"}]
+]

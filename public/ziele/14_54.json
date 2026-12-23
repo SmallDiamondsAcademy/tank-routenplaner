@@ -1,0 +1,12 @@
+[
+["node-13260130029",54.01402,14.04256,{"name":"Die wunderbare Welt des Badens","tourism":"museum","website":"https://www.korbwerk.de/museum-die-wunderbare-welt-des-badens/","opening_hours":"Mo-Fr 09:00-16:00; Sa-Su,PH off"}],
+["node-13531568102",54.03521,14.02273,{"name":"Heimatstube Kölpinsee","tourism":"museum"}],
+["node-275429573",54.05309,14.01355,{"name":"Streckelsberg","natural":"peak","wikidata":"Q2355195"}],
+["node-4485991072",54.05306,14.01363,{"name":"Streckelsberg","tourism":"viewpoint"}],
+["node-506264899",54.01142,14.00422,{"name":"Loddiner Höft","tourism":"viewpoint"}],
+["node-8987778717",54.015,14.0438,{"name":"Museum der Illusionen","tourism":"museum","website":"https://www.museum-der-illusionen-usedom.de/"}],
+["node-9190692945",54.00036,14.05879,{"name":"Forstamt Neu Pudagla","tourism":"museum"}],
+["way-115853590",54.05198,14.01445,{"name":"Streckelsberg","leisure":"nature_reserve","wikidata":"Q59220560"}],
+["way-115880479",54.00928,14.06636,{"name":"Wocknin-See","leisure":"nature_reserve","wikidata":"Q1310224","wikipedia":"de:Wockninsee#Naturschutz"}],
+["way-7650686",54.01079,14.06637,{"name":"Wockninsee","natural":"water","water":"lake","wikidata":"Q1310224","wikipedia":"de:Wockninsee"}]
+]

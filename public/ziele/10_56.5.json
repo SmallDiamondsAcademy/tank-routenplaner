@@ -1,0 +1,19 @@
+[
+["node-316479214",56.90791,10.25894,{"name":"Mulbjerge","tourism":"viewpoint"}],
+["node-6285201951",56.98767,10.00255,{"name":"Alsbjerg","tourism":"viewpoint"}],
+["relation-12248221",56.87947,10.20186,{"name":"Birkesø","natural":"water","water":"lake","wikidata":"Q23750439","description":"Genskabt i 2017 efter at have været afvandet siden 1760'erne"}],
+["relation-13147410",56.86896,10.19168,{"name":"Toftesø","natural":"water","water":"lake","wikidata":"Q23734771","wikipedia":"da:Toftesø","description":"Genskabt efter at have været afvandet siden 1760'erne"}],
+["way-121181997",56.73245,10.14131,{"name":"Teglværkssøen","natural":"water","water":"lake","leisure":"fishing","wikidata":"Q16324679","wikipedia":"da:Teglværkssøen"}],
+["way-197540562",56.71377,10.16492,{"name":"Havnø Mølle","tourism":"museum","wikidata":"Q1591563","wikipedia":"da:Havnø Mølle","website":"https://nordmus.dk/havno-molle"}],
+["way-265361492",56.50213,10.20302,{"name":"Støvringgård","historic":"castle","wikidata":"Q12337637","wikipedia":"da:Støvringgård"}],
+["way-374737393",56.83533,10.10846,{"name":"Bælum Mølle","tourism":"museum","wikidata":"Q33424939","website":"https://www.baelum.dk/lokalt/historie/moellen/","opening_hours":"Jun-Aug Su 14:00-17:00"}],
+["way-388898871",56.9032,10.25311,{"name":"Remisen Dokkedal","tourism":"museum","website":"https://www.remisen-dokkedal.dk/","opening_hours":"Tu 09:00-12:00"}],
+["way-409314938",56.9932,10.30985,{"name":"Hals Museum","tourism":"museum","website":"https://nordmus.dk/hals-museum","opening_hours":"Mo-Sa 08:00-21:30"}],
+["way-431086794",56.72352,10.11479,{"name":"Hadsund Egns og Møllehistorisk Samling","tourism":"museum","website":"https://nordmus.dk/u/hadsund-egnssamling/","opening_hours":"Tu-Su 12:00-16:00"}],
+["way-479741966",56.88158,10.20793,{"name":"Lille Vildmose","leisure":"nature_reserve","wikidata":"Q12328382","wikipedia":"da:Natura 2000-område nr. 17 Lille Vildmose, Tofte Skov og Høstemark Skov","description":"Natura 2000-område nr. 17"}],
+["way-627171173",56.7236,10.11499,{"name":"Hadsund Egnssamling","tourism":"museum","wikidata":"Q12314977","wikipedia":"da:Hadsund Egnssamling"}],
+["way-627171174",56.7235,10.11462,{"name":"Møllehistorisk Samling","tourism":"museum","wikidata":"Q19721224","wikipedia":"da:Møllehistorisk Samling"}],
+["way-788287369",56.9027,10.25385,{"name":"Remisen","tourism":"museum"}],
+["way-95323047",56.74414,10.152,{"name":"Visborggård","historic":"castle","castle_type":"manor","wikidata":"Q12341168","wikipedia":"da:Visborggård","website":"https://www.visborggaardslot.dk/"}],
+["way-98791224",56.88769,10.22101,{"name":"Lille Vildmosecentret","tourism":"museum","wikidata":"Q12342515","wikipedia":"da:Lille Vildmosecentret","description":"OBS! Opening hours may differ year around. The nature reservation is though open all year around. Movement are only allowed on assigned paths.","website":"https://lillevildmose.dk/","opening_hours":"10:00-16:00"}]
+]

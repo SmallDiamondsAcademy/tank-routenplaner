@@ -1,0 +1,22 @@
+[
+["node-3264366175",48.57108,7.81988,{"name":"Hanauer Museum","tourism":"museum","website":"https://www.kehl.de/kultur/stadtgeschichte/museum/hanauer+museum"}],
+["node-414110042",48.56548,7.80968,{"name":"Weißtannenturm","tourism":"viewpoint"}],
+["node-9867016752",48.54087,7.89471,{"name":"Moscherosch-Ausstellung im Rathaus","tourism":"museum"}],
+["relation-10000832",48.69558,7.93634,{"name":"Steingrundsee (Peterhafen)","natural":"water","water":"lake","wikidata":"Q21041930","wikipedia":"de:Steingrundsee"}],
+["relation-10116799",48.73064,7.98296,{"name":"Lichtenauer Rheinniederung","leisure":"nature_reserve","wikidata":"Q62026878"}],
+["relation-1178112",48.73115,7.95934,{"name":"Réserve biologique dirigée de Rossmoerder","leisure":"nature_reserve","wikidata":"Q65953774"}],
+["relation-8251610",48.68843,7.96212,{"name":"Hinterwörth-Laast","leisure":"nature_reserve","wikidata":"Q21042012","wikipedia":"de:Hinterwörth-Laast"}],
+["way-126136596",48.6645,7.94016,{"name":"Museum für Rheinschifffahrt und Heimatkunde","tourism":"museum","wikidata":"Q76631862","website":"https://www.museum-rheinau.de","opening_hours":"Su 14:00-17:00"}],
+["way-179668565",48.68451,7.91584,{"name":"Musée de la Passe à Poisson de Gambsheim Rheinau","tourism":"museum","website":"https://www.passage309.eu/de/besucherzentrum/"}],
+["way-28453357",48.54725,7.84015,{"name":"Fort Kirchbach","historic":"fort","wikidata":"Q115300797"}],
+["way-28820178",48.53646,7.83128,{"name":"Fort Marlen","historic":"fort","ruins":"yes","description":"Erbaut 1911-1913"}],
+["way-28820189",48.57537,7.85738,{"name":"Fort Bose","historic":"fort","ruins":"yes","wikidata":"Q115300820","description":"Erbaut 1874-1878"}],
+["way-28820225",48.60583,7.84427,{"name":"Fort Blumenthal","historic":"fort","wikidata":"Q115300834"}],
+["way-298454931",48.56384,7.80693,{"name":"Ufo","tourism":"museum","description":"Hier finden ab und zu wechselnde Auststellungen statt"}],
+["way-35128576",48.55911,7.85125,{"name":"Fort Kinzig","historic":"fort","ruins":"yes","description":"Erbaut 1911-1913"}],
+["way-390463684",48.62811,7.84806,{"name":"Roßwört","leisure":"nature_reserve","wikidata":"Q62026961"}],
+["way-45570547",48.56529,7.87174,{"name":"Handwerksmuseum","tourism":"museum","website":"https://www.handwerksmuseum-kehl-kork.de/","opening_hours":"Su 14:00-17:00"}],
+["way-65045213",48.60508,7.91567,{"name":"Jagdschlössle","historic":"castle","castle_type":"manor"}],
+["way-713891974",48.50797,7.98422,{"name":"Trafo Hiesli","historic":"tower"}],
+["way-76025247",48.70317,7.95445,{"name":"Mittelgrund Helmlingen","leisure":"nature_reserve","wikidata":"Q18629233","wikipedia":"de:Mittelgrund Helmlingen"}]
+]

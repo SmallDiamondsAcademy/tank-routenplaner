@@ -16,6 +16,7 @@
 ["node-5543192262",48.13712,12.62641,{"operator":"Alztaler Hofmolkerei","amenity":"vending_machine","vending":"milk","nahe":"Hart an der Alz"}],
 ["node-5980701653",48.26766,12.64765,{"amenity":"vending_machine","vending":"milk","nahe":"Winhöring"}],
 ["node-6884893924",48.14407,12.85308,{"amenity":"vending_machine","vending":"eggs;drinks;fruits","nahe":"Ach"}],
+["node-7113053435",48.08128,12.64093,{"name":"Hans Baumann GmbH","craft":"mustard_mill","contact:website":"https://www.baumann-senf.de","contact:phone":"+49 8623 985518","contact:email":"info@baumann-senf.de","nahe":"Kirchweidach"}],
 ["node-7342713147",48.28409,12.56338,{"amenity":"vending_machine","vending":"milk","description":"Milch, Eier, Butter, Käse, Nudeln, Geräuchertes","nahe":"Erharting"}],
 ["node-7787450992",48.16175,12.58283,{"amenity":"vending_machine","vending":"eggs;noodles","nahe":"Unterneukirchen"}],
 ["node-8104638798",48.21725,12.98109,{"name":"Biohof Forster","shop":"farm","description":"Gemüse, Milcherzeugnisse","organic":"yes","addr:housenumber":"2","addr:city":"Braunau am Inn","addr:place":"Unterrothenbuch"}],

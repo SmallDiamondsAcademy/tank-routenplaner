@@ -1,0 +1,15 @@
+[
+["node-12791980709",55.02615,15.11909,{"name":"Mini-Museum","tourism":"museum"}],
+["node-1815238055",55.13961,15.144,{"name":"Svanskes skanser og batterier","historic":"fort"}],
+["node-4202926269",55.00188,15.0735,{"name":"Bornholmertårnet","tourism":"viewpoint"}],
+["way-107683844",55.31994,15.18454,{"name":"Statsfængslet 'Ballonen'","tourism":"museum"}],
+["way-171765024",55.00201,15.07303,{"name":"Bornholmertårnet","tourism":"museum","wikidata":"Q16324099","wikipedia":"da:Lytteposten ved Dueodde","website":"https://www.bornholmertaarnet.dk/","opening_hours":"Mo-Su 10:00-16:00"}],
+["way-174158933",55.0664,15.13555,{"name":"DBJ Museum","tourism":"museum","wikidata":"Q4946126","website":"https://www.dbj.dk/"}],
+["way-266379567",55.09537,15.10262,{"name":"Gamledam","natural":"water","water":"lake","wikidata":"Q64513681"}],
+["way-33525878",55.32065,15.18694,{"name":"Christiansø Museum","tourism":"museum","wikidata":"Q61650445"}],
+["way-435782102",55.08826,15.09768,{"name":"Grydesø","natural":"water","water":"lake","wikidata":"Q56240213"}],
+["way-456222216",55.09273,15.10288,{"name":"Oksemyr","natural":"water","water":"lake","wikidata":"Q64513772"}],
+["way-512511027",55.06322,15.13414,{"name":"Nexø Museum","tourism":"museum","wikidata":"Q12064034","wikipedia":"da:Nexø Museum","website":"https://www.nexoemuseum.dk/","opening_hours":"Mo-Fr 10:00-16:00"}],
+["way-686654734",55.0577,15.12762,{"name":"Andersen Nexøs Hus","tourism":"museum","wikidata":"Q69501316"}],
+["way-84053188",55.32208,15.18374,{"name":"Christiansø Museum","tourism":"museum","wikidata":"Q26257962","wikipedia":"da:Christiansø Museum"}]
+]

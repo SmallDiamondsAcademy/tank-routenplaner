@@ -43,6 +43,5 @@
 ["way-154519848",51.00486,12.77335,{"amenity":"marketplace","nahe":"Wechselburg"}],
 ["way-1562593798",51.4598,12.63341,{"amenity":"marketplace","nahe":"Eilenburg"}],
 ["way-27748367",51.45572,12.92988,{"name":"Markt","amenity":"marketplace","nahe":"Schildau"}],
-["way-32697264",51.02775,12.81108,{"name":"Imkereifachhandel Fischer","operator":"Bernd Fischer","craft":"beekeeper","organic":"yes","opening_hours":"Tu-Fr 13:00-18:00; Sa 08:00-12:00; Su,Mo off","website":"https://www.imkereifachhandel-fischer.de/","phone":"+49 3737 42221","email":"bernd.fischer@imkereifachhandel-fischer.de","nahe":"Gröblitz"}],
 ["way-96260635",51.05072,12.8234,{"name":"Obstgut Seelitz","operator":"Wolfgang Kuhn","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; Sa 08:30-11:30","website":"http://www.obstgut-seelitz.de/","contact:phone":"+49 3737 42213","contact:email":"info@obstgut-seelitz.de","addr:street":"Talstraße","addr:housenumber":"2","addr:city":"Seelitz"}]
 ]

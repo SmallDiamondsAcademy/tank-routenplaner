@@ -1,0 +1,10 @@
+[
+["node-1112029417",57.50466,10.29951,{"name":"Landskabs- og Landbrugsmuseet i Mosbjerg","tourism":"museum","website":"https://vhm.dk/museerne/landskabs-og-landbrugsmuseet/"}],
+["node-13909617506",57.62284,10.43086,{"name":"Hans Nielsen - Speedway Legend Exhibition","tourism":"museum","access":"yes","description":"Permanent udstilling om 22-dobbelt verdensmester Hans Nielsen. Viser bl.a. speedwaycykler, pokaler, veste og meget mere.","website":"https://hotelhvideklit.dk/galleri/hans-nielsen","opening_hours":"Mo-Su 10:30-17:00"}],
+["node-2418871924",57.53771,10.09415,{"name":"Victor Petersens J F Willumsen Samling","tourism":"museum","website":"https://jfwillumsenodden.dk/","opening_hours":"Mar-Oct 10:00-17:00"}],
+["node-897734751",57.60328,10.25505,{"name":"Ravklit Udsigten","tourism":"viewpoint"}],
+["node-9916741049",57.56342,10.00081,{"name":"Stendyssehøj","tourism":"viewpoint"}],
+["relation-6962275",57.60554,10.23512,{"name":"Tversted Søer","natural":"water","water":"lake","wikidata":"Q12339916","wikipedia":"da:Tversted-søerne"}],
+["way-363426747",57.53887,10.18683,{"name":"Bindslev Gamle Elværk","tourism":"museum","historic":"building","wikidata":"Q56243622","website":"http://bindslevglel.dk"}],
+["way-391150505",57.66144,10.38895,{"name":"Redningshuset","tourism":"museum"}]
+]

@@ -133,7 +133,6 @@
 ["node-9920861877",46.95267,7.0223,{"amenity":"vending_machine","vending":"fruits","nahe":"Cudrefin"}],
 ["node-9955380345",46.96982,7.31981,{"shop":"farm","website":"https://www.wohlensee-weihnachtsbäume.ch/","contact:phone":"+41 79 206 00 28","contact:email":"urs_saegesser@hotmail.com","addr:street":"Steinisweg","addr:housenumber":"29","addr:city":"Murzelen"}],
 ["relation-9364831",46.94779,7.4437,{"name":"Blumen und Gemüsemarkt","operator":"Verein Bärner Märit","amenity":"marketplace","opening_hours":"Apr-Dec: Mo-Fr 08:00-18:00; Apr-Oct: Sa 08:00-16:00; Nov-Mar: Tu 08:00-18:00; Nov-Mar: Sa 08:00-16:00","website":"https://www.bernerwochenmarkt.ch/baerenplatz/","nahe":"Bern"}],
-["relation-9364832",46.94679,7.45183,{"name":"Handwerkermärit","amenity":"marketplace","opening_hours":"Mar-Dec: Sa[1] 09:00-17:00; Dec: Su[1], Su[3] 10:00-17:00; Dec: Sa[3] 09:00-17:00","website":"https://www.handwerkermaerit.ch/","nahe":"Bern"}],
 ["way-1039107652",46.98754,7.47251,{"shop":"farm","nahe":"Ittigen"}],
 ["way-1151560052",46.87167,7.37686,{"shop":"farm","nahe":"Mittelhäusern"}],
 ["way-1247685915",46.87049,7.19364,{"name":"Self-Pick Schiffenen","shop":"farm","website":"http://www.selfpick.ch","addr:street":"Schiffenen","addr:housenumber":"4c","addr:city":"Düdingen"}],

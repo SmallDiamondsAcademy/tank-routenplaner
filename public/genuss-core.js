@@ -151,6 +151,8 @@ export function planeTag({ start, hoefe = [], ziele = [], datum, dauer = 'tag', 
   // Ausflugsziele dort einfügen, wo sie am wenigsten Umweg machen; möglichst verschiedene Arten.
   const zielKand = ziele
     .filter((z) => !ausschluss.has(z.id) && luftKm(start, pos(z)) <= d.km)
+    // Museum an dem Tag zu? Raus. Burgen kann man meist auch von außen ansehen.
+    .filter((z) => z.art !== 'museum' || amTagZu(z.oeffnungszeiten, datum) !== true)
     .map((z) => ({ z, wert: zielWert(z, interessen) }))
     .filter((x) => x.wert != null)
     .sort((a, b) => b.wert - a.wert)

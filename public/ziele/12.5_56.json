@@ -1,0 +1,16 @@
+[
+["node-2685679853",56.03776,12.61418,{"name":"Værftsmuseet","tourism":"museum","website":"http://helsingormuseer.dk/vaerftsmuseet/","opening_hours":"Su, Tu, Th-Fr 12:00-16:00; We 12:00-20:00; Sa 10:00-14:00"}],
+["node-3136804445",56.03642,12.61258,{"name":"Helsingør Bymuseum","tourism":"museum","wikidata":"Q12316167","wikipedia":"da:Helsingør Bymuseum","website":"https://helsingormuseer.dk/besoegssteder/bymuseet/","opening_hours":"Mo-Su 10:00-16:00"}],
+["node-6746976380",56.03482,12.61507,{"name":"Skibsklarerergaarden","tourism":"museum","wikidata":"Q23042142","wikipedia":"da:Skibsklarerergaarden"}],
+["node-9215919126",56.03929,12.62125,{"name":"Kronborg Slot","tourism":"museum","website":"https://kronborg.dk","opening_hours":"Nov-Mar: Tu-Su 10:00-16:00; Apr-May,Sep-Oct: Mo-Su 10:00-17:00; Jun-Aug: Mo-Su 10:00-18:00"}],
+["relation-14540140",56.10929,12.58626,{"name":"Grollegrunds naturreservat","leisure":"nature_reserve","wikidata":"Q29579930","website":"https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/helsingborg/grollegrund.html"}],
+["relation-1588209",56.03901,12.62172,{"name":"Kronborg","historic":"castle","castle_type":"defensive","wikidata":"Q189358","wikipedia":"da:Kronborg"}],
+["relation-1924353",56.06154,12.53267,{"name":"Bøgeholm Sø","natural":"water","water":"lake","wikidata":"Q23749517","wikipedia":"da:Bøgeholm Sø"}],
+["relation-1924354",56.0617,12.54934,{"name":"Bondedammen","natural":"water","water":"lake","wikidata":"Q42662557","wikipedia":"da:Bondedammen"}],
+["way-114688882",56.02212,12.56242,{"name":"Danmarks Tekniske Museum","tourism":"museum","wikidata":"Q10466595","wikipedia":"da:Danmarks Tekniske Museum","website":"https://tekniskmuseum.dk/","opening_hours":"Tu-Su 10:00-16:00"}],
+["way-115207176",56.00416,12.55483,{"name":"Flynderupgaardmuseet","tourism":"museum","wikidata":"Q16323547","wikipedia":"da:Flynderupgård Museet"}],
+["way-147341404",56.0652,12.55396,{"name":"Hammermøllen","tourism":"museum","wikidata":"Q5645718","wikipedia":"da:Hammermøllen"}],
+["way-192140803",56.03897,12.61625,{"name":"M/S Museet for Søfart","tourism":"museum","wikidata":"Q5219764","wikipedia":"da:M/S Museet for Søfart","website":"https://mfs.dk/","opening_hours":"Jan-Jun:Tu-Su 11:00-17:00; Jul-Aug 11:00-18:00; Sep-Dec:Tu-Su 11:00-17:00"}],
+["way-88119670",56.04201,12.60197,{"name":"Marienlyst Slot","historic":"castle","castle_type":"manor","wikidata":"Q359027","wikipedia":"da:Marienlyst Slot"}],
+["way-88425469",56.05876,12.55834,{"name":"Kobberdammen","natural":"water","water":"lake","wikidata":"Q88386287"}]
+]

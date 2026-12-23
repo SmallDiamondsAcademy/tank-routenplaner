@@ -1,6 +1,5 @@
 [
 ["node-10298398296",53.73637,10.60324,{"name":"Hof Dohrendorff Hofladen","shop":"farm","addr:street":"Dorfstraße","addr:housenumber":"2","addr:city":"Sierksrade"}],
-["node-10589878401",53.82203,10.72881,{"name":"Pasta Prima Nudelmanufaktur & Catering","craft":"caterer","nahe":"Sankt Hubertus"}],
 ["node-11236814280",53.91644,10.8248,{"name":"GreenPlantern","operator":"Lutz Hübner","shop":"farm","produce":"mushroom,recreational plants","organic":"only","opening_hours":"Mo-Sa 08:00-18:00","website":"https://greenplantern.de/","addr:street":"Stolpstraße","addr:housenumber":"15","addr:city":"Lübeck"}],
 ["node-11280348182",53.64232,10.58003,{"name":"Wochenmarkt Poggensee","amenity":"marketplace","opening_hours":"Fr 15:30-18:30","nahe":"Poggensee"}],
 ["node-12120746207",53.87884,10.79412,{"name":"Resi's kleiner Hofladen - Automat","operator":"Hof Ahrendt","amenity":"vending_machine","vending":"food;eggs","description":"Wild-, Rind-, Ziegen- und Geflügelleisch (z.T. auf Bestellung), Schinken und Wurstwaren, Eier, Kartoffeln, Nudeln, Käse, Sanddornprodukte","opening_hours":"24/7","nahe":"Schlutup"}],

@@ -33,7 +33,6 @@
 ["node-2984211359",48.09087,10.48003,{"name":"Klostergut Lohhof","shop":"farm","description":"Frisches Gemüse","opening_hours":"Mo,Th, Fr 10:00-13:00, Th 15:00-17:00","nahe":"Hausen"}],
 ["node-3596529753",48.24865,10.18057,{"name":"Dorfimker","operator":"Dorfimker","craft":"beekeeper","website":"https://dorfimker.de","nahe":"Dietershofen"}],
 ["node-3768011528",48.47273,10.08127,{"name":"Reinhard Klingler Mosterei","shop":"beverages","craft":"juice_bottler","phone":"+49 7345 21179","addr:street":"Schulgasse","addr:housenumber":"5","addr:city":"Langenau"}],
-["node-3793781964",48.09898,10.15118,{"name":"Mosterei Helmut Anus","craft":"winery","nahe":"Pleß"}],
 ["node-3955840537",48.42937,10.12645,{"name":"Biohof Mack","shop":"farm","organic":"yes","opening_hours":"Fr 11:00-18:00","contact:phone":"+49 7308 42653","contact:email":"majo.mack@t-online.de","nahe":"Nersingen"}],
 ["node-4079026055",48.43041,10.12493,{"name":"Gutmanns Hofladen","operator":"Marion und Manfred Gutmann","shop":"farm","organic":"yes","opening_hours":"Tu-Fr 07:30-10:00, 16:00-19:00; Sa 07:30-12:00","contact:phone":"+49 7308 7426","nahe":"Nersingen"}],
 ["node-4278578853",48.34157,10.03394,{"name":"Milchautomat","amenity":"vending_machine","vending":"milk","nahe":"Gerlenhofen"}],

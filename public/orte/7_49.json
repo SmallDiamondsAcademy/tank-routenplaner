@@ -13,7 +13,6 @@
 ["node-2337697501",49.46889,7.11854,{"name":"Harschberger Hofladen","shop":"farm","nahe":"Winterbach"}],
 ["node-2932971463",49.20107,7.17436,{"name":"Milich Heisje","operator":"Biolandhof Wack","amenity":"vending_machine","vending":"drinks;eggs;milk","contact:website":"http://www.biolandhof-wack.de/?page_id=83","nahe":"Erfweiler-Ehlingen"}],
 ["node-4222612909",49.30067,7.20743,{"name":"Leibrocks Hofladen","operator":"Karin Leibrock","shop":"farm","opening_hours":"Th-Fr 14:00-18:00","contact:website":"http://www.leibrocks-hofladen.de/","phone":"+49 6849 786","addr:street":"Im Eschweilerhof","addr:housenumber":"22","addr:city":"Neunkirchen"}],
-["node-4323261082",49.4473,7.05341,{"name":"Metallbau Honig","craft":"metal_construction","contact:website":"http://www.metallbau-honig.de/","nahe":"Marpingen"}],
 ["node-4401080906",49.28477,7.3462,{"name":"Berghof Einöd – Bliesgau-Ölshop","shop":"farm","opening_hours":"Th-Sa 09:00-12:00,13:00-16:00","website":"http://www.berghof-einoed.de/;http://www.bliesgauoelshop.de","nahe":"Schwarzenbach"}],
 ["node-457424564",49.46833,7.20421,{"name":"Wendelinushof","shop":"farm","organic":"yes","nahe":"Urweiler"}],
 ["node-4993658923",49.24992,7.36109,{"name":"Wochenmarkt Hallplatz","amenity":"marketplace","opening_hours":"Fr 10:00-18:00","nahe":"Zweibrücken"}],

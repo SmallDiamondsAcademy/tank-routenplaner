@@ -1,0 +1,20 @@
+[
+["node-12049193524",56.07469,12.34284,{"name":"Gillelejegruppen","tourism":"museum","website":"https://gillelejegruppen.dk/","opening_hours":"We 15:00-17:30"}],
+["node-14116155753",56.07674,12.10968,{"name":"View Point","tourism":"viewpoint"}],
+["node-1907930929",56.0391,12.04688,{"name":"Harehøje","tourism":"viewpoint"}],
+["node-4056775841",56.12374,12.31171,{"name":"Else Klugs Cafemuseum","tourism":"museum","website":"http://museumns.dk/udstillinger/udstillingsteder-gilleleje/cafe-klugs-cafe/"}],
+["node-8416470417",56.05021,12.08785,{"name":"Frøbakke","tourism":"viewpoint"}],
+["node-974012785",56.10675,12.3541,{"name":"Hesbjerg","tourism":"viewpoint","wikidata":"Q23754117"}],
+["relation-14540152",56.36016,12.34387,{"name":"Skånska Kattegatts naturreservat","leisure":"nature_reserve","wikidata":"Q97621220"}],
+["relation-4572652",56.03158,12.48234,{"name":"Gurre Sø","natural":"water","water":"lake","wikidata":"Q21286622","wikipedia":"da:Gurre Sø"}],
+["relation-6531614",56.00083,12.38445,{"name":"Esrum Sø","natural":"water","water":"lake","wikidata":"Q1368515","wikipedia":"da:Esrum Sø"}],
+["way-109085365",56.08647,12.45326,{"name":"Hornbæk Sø","natural":"water","water":"lake","wikidata":"Q26989421","wikipedia":"da:Hornbæk Sø"}],
+["way-1257939318",56.0433,12.04171,{"name":"Skanse","historic":"fort"}],
+["way-393355339",56.09067,12.30958,{"name":"Søborg Slotsruin","tourism":"attraction","historic":"castle","wikidata":"Q4994552","wikipedia":"da:Søborg Slot","website":"https://www.kulturarv.dk/fundogfortidsminder/Lokalitet/92076/"}],
+["way-64531363",56.02403,12.05277,{"name":"Asserbo Slotsruin","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q4808744","wikipedia":"da:Asserbo Slotsruin"}],
+["way-672694074",56.06666,12.28163,{"name":"Gribskov Arkiv","tourism":"museum","website":"https://gribskovarkiv.dk/"}],
+["way-84087110",56.10951,12.36551,{"name":"Munkeruphus","tourism":"museum","wikidata":"Q6936739","wikipedia":"en:Munkeruphus"}],
+["way-892936566",56.03872,12.18074,{"name":"Laugø Smedie","tourism":"museum","website":"https://xn--laug-jra.dk/laugoe-smedje"}],
+["way-93324271",56.08639,12.40077,{"name":"Rudolph Tegners Museum","tourism":"museum","wikidata":"Q7377462","website":"https://www.rudolphtegner.dk/","opening_hours":"Apr 15-Oct 15 12:00-17:00; week 42 12:00-17:00; Jun-Aug 11:00-18:00"}],
+["way-95450763",56.04758,12.37756,{"name":"Esrum Kloster","tourism":"museum","historic":"monastery","wikidata":"Q600582","wikipedia":"da:Esrum Kloster","website":"https://www.esrum.dk/","opening_hours":"Jun-Aug Tu-Su 11:00-17:00; Dec-Feb Sa-Su 11:00-17:00"}]
+]

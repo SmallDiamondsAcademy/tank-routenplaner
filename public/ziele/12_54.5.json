@@ -1,0 +1,11 @@
+[
+["node-10712853826",54.99883,12.29882,{"name":"Allice's Bakke","tourism":"viewpoint"}],
+["node-4898013853",54.8901,12.03822,{"name":"Stubbekøbing Museum","tourism":"museum","wikidata":"Q16324615","wikipedia":"da:Stubbekøbing Museum","website":"https://www.stubmuseum.dk/"}],
+["relation-7325494",54.96965,12.35076,{"name":"Hans Hansens Gård","tourism":"museum","access":"customers","opening_hours":"Jan-Aug: We-Fr 10:00-16:00"}],
+["way-181157855",54.98713,12.28906,{"name":"Møns Museum","tourism":"museum","wikidata":"Q16324179","wikipedia":"da:Møns Museum","website":"http://empiregaarden.dk/","opening_hours":"Tu-Sa 10:00-16:00"}],
+["way-276211141",54.89119,12.04141,{"name":"Danmarks Motorcykel Museum","tourism":"museum","wikidata":"Q16324614","wikipedia":"da:Stubbekøbing Motorcykel- og Radiomuseum","website":"https://www.danmarksmotorcykelmuseum.dk/"}],
+["way-295745191",54.96974,12.35052,{"name":"Museumsgården Keldbylille","tourism":"museum","leisure":"park","wikidata":"Q57409417","description":"Haven er altid åben, men det koster penge at komme ind i Gårdbygningen.","website":"https://www.museumsgaarden.dk/","opening_hours":"10:00-16:00"}],
+["way-440604858",54.80292,12.08374,{"name":"Egevængehus","tourism":"museum"}],
+["way-528639309",54.50194,12.25299,{"name":"Kadetrinne","leisure":"nature_reserve","wikidata":"Q41375452","wikipedia":"de:Kadetrinne (Naturschutzgebiet)"}],
+["way-634401087",54.97836,12.27291,{"name":"Thorsvang - Danmarks Samlermuseum","tourism":"museum","wikidata":"Q16901604","wikipedia":"da:Thorsvang - Danmarks Samlermuseum","website":"https://www.thorsvangsamlermuseum.dk/","opening_hours":"10:00-17:00; Jan 14-Mar 20 Mo-We off; Oct 28-Jan 13 off; week 07-08 10:00-17:00"}]
+]

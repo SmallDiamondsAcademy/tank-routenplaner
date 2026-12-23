@@ -1,0 +1,21 @@
+[
+["node-11086188740",53.59413,6.67454,{"name":"Wassermuseum Borkum","tourism":"museum","website":"https://watertoorn-borkum.de","opening_hours":"Th-Tu 10:00-17:00"}],
+["node-12914339276",53.6768,6.99484,{"name":"Gezeitensäule","tourism":"museum","opening_hours":"24/7"}],
+["node-14111154350",53.67588,6.96132,{"name":"Inselmuseum Juist","tourism":"museum","website":"https://inselmuseum-juist.de/","opening_hours":"Mar-Oct: Mo-We,Fr 09:30-13:00, Mar-Oct: Mo-We,Fr 14:30-17:30, Mar-Oct: Th 09:30-13:00, Mar-Oct: Su 14:30-17:00, Nov-Feb: Tu,Sa 14:30-17:00; Mar-Oct: Sa off"}],
+["node-279326567",53.67181,6.99774,{"name":"Seezeichen","tourism":"viewpoint","wikidata":"Q111377219"}],
+["node-3142012196",53.56904,6.74082,{"name":"Aussichtsplattform Nationalpark","tourism":"viewpoint"}],
+["node-429230137",53.60733,6.72184,{"name":"Aussichtsdüne Ostland","tourism":"viewpoint"}],
+["node-429230138",53.60276,6.76675,{"name":"Duala Aussichtsdüne","tourism":"viewpoint"}],
+["node-429230222",53.60685,6.80246,{"name":"Hooge Hörn","tourism":"viewpoint","description":"Ausflugs- und Aussichtspunkt. Von dort kann an die Nachbarinseln Memmert und Juist sehen. Vorsicht bei Flut. Der Weg dorthin kann schlammig oder überspült sein."}],
+["node-437462978",53.57688,6.68274,{"name":"Hermannshöhe","tourism":"viewpoint"}],
+["node-440836464",53.59738,6.66613,{"name":"Nordwestlichster Punkt Deutschlands","tourism":"viewpoint"}],
+["node-470614254",53.59749,6.67275,{"name":"Aussichtsdüne","tourism":"viewpoint"}],
+["node-5022798123",53.68056,6.99424,{"name":"Aussichtsplattform","tourism":"viewpoint"}],
+["node-6465464611",53.67669,6.99481,{"name":"Nationalpark-Haus","tourism":"museum","description":"Informationszentrum des Nationalpark Niedersächsisches Wattenmeer. Eintritt kostenlos. Ausstellung mit Aquarien und Kinderecke; Angebot von Vorträgen und Führun","opening_hours":"Sa,Su 15:00-18:00; Tu-Fr 10:00-18:00"}],
+["way-1395186650",53.67679,6.99468,{"name":"Walbehausung","tourism":"museum","description":"Verglaste Behausung mit Walskeletten und Audio-Stationen. Nachts beleuchtet. 24/7 zu besichtigen.","website":"https://www.nationalpark-wattenmeer.de/besuchen/infozentren/nationalpark-haus-juist/ausstellungen/","opening_hours":"24/7"}],
+["way-167449832",53.58773,6.67198,{"name":"Heimatmuseum Dykhus","tourism":"museum","wikidata":"Q76635796","opening_hours":"Tu-Su 10:00-17:00"}],
+["way-170786023",53.56212,6.74735,{"name":"Borkumriff IV","tourism":"museum","historic":"ship","wikidata":"Q1409667","wikipedia":"de:Feuerschiff Borkumriff","website":"https://www.feuerschiff-borkumriff.de/","opening_hours":"Tu-Su 09:45-17:15"}],
+["way-41078486",53.67715,6.96238,{"name":"Dree-Water-Utkiek","tourism":"viewpoint"}],
+["way-43366330",53.67039,6.91731,{"name":"Wärterhaus","tourism":"museum","description":"Im alten Wärterhaus befindet sich eine Ausstellung zu Otto Leege und der Vogelschutzinsel Memmert. Der Eintritt ist kostenlos, um eine Spende zum Erhalt und Ver","opening_hours":"Tu,Th 10:00-16:00"}],
+["way-48444940",53.67585,6.96143,{"name":"Inselmuseum Juist","tourism":"museum","wikidata":"Q15117941","wikipedia":"de:Küstenmuseum Juist","website":"https://inselmuseum-juist.de/","opening_hours":"Apr-Oct: Mo-We,Fr 09:30-13:00,14:30-17:30; Apr-Oct: Th 09:30-13:00; Apr-Oct: Su 14:30-17:00"}]
+]

@@ -5,7 +5,6 @@
 ["node-4685433926",52.42672,14.11354,{"operator":"Fürstenwalder Agrarprodukte GmbH Buchholz","amenity":"vending_machine","vending":"milk","nahe":"Buchholz"}],
 ["node-6579829185",52.23914,14.20178,{"name":"Hofladen Görzig","shop":"farm","nahe":"Görzig"}],
 ["node-8027579485",52.42615,14.11311,{"name":"Milchquelle","operator":"Fürstenwalder Agrarprodukte GmbH Buchholz","shop":"farm","amenity":"vending_machine","vending":"milk;food","opening_hours":"24/7","website":"https://www.milchquelle.de/standorte","addr:street":"Buchholzer Dorfstraße","addr:housenumber":"23","addr:city":"Steinhöfel"}],
-["node-9221884101",52.15545,14.15272,{"name":"Bienenwelt Imkerei & Fachhandel Maaß","operator":"Bernd Maaß","craft":"beekeeper","opening_hours":"Sa 09:00-13:00; Mo-Fr, Su,PH off","contact:website":"https://www.bienenwelt-los.de","contact:phone":"+49 33675 72199","contact:email":"maasstauche@freenet.de","addr:street":"Am Feldrain","addr:housenumber":"44","addr:city":"Tauche"}],
 ["way-224759690",52.38991,14.109,{"name":"Kräuterhof","shop":"farm","opening_hours":"Mo,Tu 08:00-14:00; We 12:00-14:00; Th 08:00-17:00; Fr 08:00-13:00","addr:street":"Kräuterweg","addr:housenumber":"3","addr:city":"Steinhöfel"}],
 ["way-27242132",52.10465,14.26284,{"name":"Marktplatz","amenity":"marketplace","nahe":"Friedland"}],
 ["way-293197992",52.20014,14.19265,{"name":"Gut Hirschaue","shop":"farm","organic":"only","website":"https://www.gut-hirschaue.de/","addr:street":"An der Hirschaue","addr:housenumber":"2","addr:city":"Rietz-Neuendorf"}],

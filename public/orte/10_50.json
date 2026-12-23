@@ -1,5 +1,4 @@
 [
-["node-10094883560",50.4925,10.43476,{"name":"Holger Senf Installationen","craft":"tinsmith","phone":"+49 3694 363091","addr:street":"Wölfershäuser Straße","addr:housenumber":"28","addr:city":"Grabfeld"}],
 ["node-10199301957",50.08271,10.14511,{"name":"Karg Naturland","shop":"farm","organic":"only","opening_hours":"Tu 09:00-11:00, We,Fr 16:00-18:00; Sa 09:00-13:00","website":"https://www.biohof-schweinfurt.de","mobile":"+49 176 22781726","email":"info@biohof-schweinfurt.de","addr:street":"von-Erthal-Straße","addr:housenumber":"4","addr:city":"Poppenhausen"}],
 ["node-10909165868",50.02403,10.34098,{"operator":"Biohof Familie Schuler","amenity":"vending_machine","vending":"milk","organic":"only","nahe":"Gädheim"}],
 ["node-11099103268",50.07075,10.2329,{"operator":"Imkerei Dr. Kriegebaum","shop":"honey","craft":"beekeeper","addr:street":"Veit-Stoß-Straße","addr:housenumber":"1","addr:city":"Schweinfurt"}],

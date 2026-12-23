@@ -12,7 +12,6 @@
 ["node-12516893045",50.75519,9.99339,{"name":"Hofladen Wachtelhof","operator":"Rainer Fischer","shop":"farm","contact:website":"https://www.rhoenpension.de/hofladen/","contact:phone":"+49 36967 71540","contact:email":"info@rhoenpension.de","addr:street":"St.-Katharina-Straße","addr:housenumber":"36","addr:city":"Buttlar"}],
 ["node-12519332885",50.73596,9.96713,{"name":"Hofladen Alpakawiese Rhön","shop":"farm","contact:website":"http://alpakawiese-rhoen.de/","contact:phone":"+49 36967 6688","addr:street":"Auf der Gröbe","addr:housenumber":"9","addr:city":"Geisa"}],
 ["node-12580052823",50.55368,9.76144,{"name":"Sauers Hofladen","operator":"M. Sauer","shop":"farm","opening_hours":"Mo-Sa 08:00-18:00; Su 10:00-18:00","phone":"+49 6616 790655","addr:street":"Gerhardsweg","addr:housenumber":"6","addr:city":"Petersberg-Böckels"}],
-["node-12825784869",50.8687,9.70944,{"name":"Tabakstube Senf","shop":"tobacco","opening_hours":"Mo-Fr 08:00-18:00; Sa 08:00-16:00","nahe":"Bad Hersfeld"}],
 ["node-12873764385",50.82985,9.55413,{"amenity":"vending_machine","vending":"milk","nahe":"Gershausen"}],
 ["node-12921942001",50.86815,9.77413,{"name":"Roth","shop":"farm","nahe":"Kathus"}],
 ["node-12922143318",50.52809,9.61884,{"amenity":"vending_machine","vending":"Marmelade;meat","opening_hours":"24/7","nahe":"Niederrode"}],

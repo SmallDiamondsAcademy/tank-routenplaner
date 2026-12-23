@@ -9,7 +9,6 @@
 ["node-12607850516",51.48914,3.8679,{"name":"ImkerShop","craft":"beekeeper","addr:street":"Carbonweg","addr:housenumber":"8","addr:city":"Goes"}],
 ["node-12638637639",51.33373,3.51325,{"name":"De Heerenhoeve","shop":"farm","product":"ice_cream;diary","website":"https://www.heerenhoevezuivelenijs.nl/","phone":"+31 6 22325291","nahe":"Oostburg"}],
 ["node-12656234448",51.066,3.72461,{"name":"Boerenmarkt Blaisantvest","amenity":"marketplace","opening_hours":"Th 13:00-17:00","nahe":"Gent"}],
-["node-12768992775",51.05316,3.72447,{"name":"Weyn's honing","shop":"deli","opening_hours":"Mo 12:00-18:00; Tu-Sa 10:00-18:00; Su 11:00-17:00 || 17:00+ unknown \"als er nog volk langskomt, blijft de winkel wat langer open\"","website":"https://weynshoning.be/","phone":"+32 9 255 76 72","addr:street":"Mageleinstraat","addr:housenumber":"30","nahe":"Gent"}],
 ["node-12850840714",51.04564,3.69639,{"name":"Boerenmarkt","amenity":"marketplace","opening_hours":"We 15:00-18:00","nahe":"Gent"}],
 ["node-13415820612",51.10005,3.99216,{"amenity":"vending_machine","vending":"eggs;potatoes","nahe":"Lokeren"}],
 ["node-13453729857",51.03137,3.75926,{"name":"Moscou Markt","amenity":"marketplace","opening_hours":"Fr 15:00-18:30","nahe":"Ledeberg"}],

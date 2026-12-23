@@ -1,0 +1,17 @@
+[
+["node-1188019023",54.866,10.33474,{"name":"Voderup Klint","tourism":"viewpoint"}],
+["node-12670379005",54.96618,10.49194,{"name":"Hjortø Museum","tourism":"museum","opening_hours":"24/7"}],
+["node-4951472638",54.91975,10.28269,{"name":"Søbygaard","tourism":"museum","website":"https://soebygaardsvenner.dk/index.php"}],
+["node-7264673662",54.88889,10.41228,{"name":"Ærø Museum","tourism":"museum"}],
+["node-8025903873",54.88967,10.41198,{"name":"FlaskePeters Samling","tourism":"museum","website":"http://www.flaskepeters-samling.dk/"}],
+["node-8521531632",54.88747,10.40903,{"name":"Lothar Tonemediesamling","tourism":"museum"}],
+["node-9337905493",54.69068,10.00727,{"name":"Hegeberg","tourism":"viewpoint"}],
+["relation-3750948",54.92217,10.26182,{"name":"Vitsø Nor","natural":"water","water":"lake","wikidata":"Q12341189","wikipedia":"da:Vitsø Nor"}],
+["relation-4634447",54.67796,10.03201,{"name":"Schleimündung","leisure":"nature_reserve","wikidata":"Q16219020","wikipedia":"de:Naturschutzgebiet Schleimündung","website":"https://www.jordsand.de/schutzgebiete/schleimündung/"}],
+["way-107109018",54.88866,10.41153,{"name":"Hammerichs Hus","tourism":"museum","wikidata":"Q97292556"}],
+["way-118620016",54.70708,10.00298,{"name":"Gut Oehe","historic":"castle","castle_type":"manor","wikidata":"Q113145387"}],
+["way-156291613",54.91918,10.28231,{"name":"Søbygård","historic":"castle","wikidata":"Q12004718","wikipedia":"da:Søbygård (Ærø Kommune)","website":"https://www.danskeherregaarde.dk/nutid/soebygaard-aeroe"}],
+["way-330597635",54.60886,10.02328,{"name":"Schwansener See","leisure":"nature_reserve","wikidata":"Q61650496","website":"https://schleswig-holstein.nabu.de/natur-und-landschaft/naturzentren-naturstationen-infos/schwansener-see/index.html"}],
+["way-5440281",54.60821,10.01977,{"name":"Schwansener See","natural":"water","water":"lake","wikidata":"Q825644","wikipedia":"de:Schwansener See"}],
+["way-93458800",54.97052,10.42123,{"name":"Gammel Elmegaard","tourism":"museum","website":"http://www.gammelelmegaard.dk"}]
+]

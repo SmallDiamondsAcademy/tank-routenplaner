@@ -1,16 +1,18 @@
 // Baut aus OpenStreetMap-Auszügen die Kartendaten der App (public/orte/): Hofläden, Hofautomaten, Imkereien,
-// Manufakturen und Wochenmärkte. Läuft einmal im Monat bei GitHub, siehe .github/workflows/kartendaten.yml.
-// Aufruf: node scripts/orte-bauen.mjs <ausgabe-ordner> <datei.geojsonseq> …
+// Manufakturen und Wochenmärkte, dazu die Ausflugsziele der Genussrouten (public/ziele/). Läuft einmal im Monat bei GitHub, siehe .github/workflows/kartendaten.yml.
+// Aufruf: node scripts/orte-bauen.mjs <ordner-orte> <ordner-ziele> <datei.geojsonseq> …
 // Daten © OpenStreetMap-Mitwirkende, ODbL.
 import { createReadStream, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { artAus, FELDER, kachel } from '../lib/orte.js';
+import { istZiel, ZIEL_FELDER } from '../lib/ausflug.js';
 
-const [ziel, ...dateien] = process.argv.slice(2);
+const [ordnerOrte, ordnerZiele, ...dateien] = process.argv.slice(2);
 // Wer nicht erscheinen möchte: Kennung hier eintragen, z. B. "node-123".
 const ausnahmen = new Set(existsSync('scripts/orte-ausnahmen.json') ? JSON.parse(readFileSync('scripts/orte-ausnahmen.json', 'utf8')) : []);
 
 const orte = new Map();
+const ziele = new Map();
 const siedlungen = [];
 
 // osmium: n123, w123, a246 (Fläche: gerade = Weg × 2, ungerade = Relation × 2 + 1)
@@ -40,6 +42,11 @@ for (const datei of dateien) {
     if (/^(city|town|village|suburb)$/.test(t.place || '') && f.geometry.type === 'Point' && t.name) siedlungen.push({ name: t.name, lat, lon });
     const art = artAus(t);
     const id = kennung(f.id);
+    if (istZiel(t, f.id[0] === 'n') && !ausnahmen.has(id)) {
+      const tags = {};
+      for (const k of ZIEL_FELDER) if (t[k]) tags[k] = String(t[k]).slice(0, k === 'description' ? 160 : 250);
+      ziele.set(id, [id, lat, lon, tags]);
+    }
     if (!art || ausnahmen.has(id) || t.access === 'private') continue;
     const tags = {};
     for (const k of FELDER) if (t[k]) tags[k] = String(t[k]).slice(0, k === 'description' ? 200 : 250);
@@ -47,6 +54,7 @@ for (const datei of dateien) {
   }
 }
 if (orte.size < 5000) throw new Error(`Nur ${orte.size} Orte gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
+if (ziele.size < 5000) throw new Error(`Nur ${ziele.size} Ausflugsziele gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
 
 // Ohne Ort im Eintrag: die nächste Ortschaft bis 6 km dazuschreiben, damit man weiß, wo das ist.
 const raster = new Map();
@@ -83,12 +91,24 @@ for (const [, { art, daten }] of [...orte].sort(([a], [b]) => (a < b ? -1 : 1)))
   if (tags.email || tags['contact:email']) m.email++;
   if (tags.website || tags['contact:website']) m.webseite++;
 }
-rmSync(ziel, { recursive: true, force: true });
-mkdirSync(ziel, { recursive: true });
-for (const [k, liste] of kacheln) if (liste.length) writeFileSync(`${ziel}/${k}.json`, `[\n${liste.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);
-const sortiert = [...kacheln].sort(([a], [b]) => (a < b ? -1 : 1));
-writeFileSync(`${ziel}/index.json`, `${JSON.stringify({
-  stand: new Date().toISOString().slice(0, 10), quelle: '© OpenStreetMap-Mitwirkende, ODbL', anzahl, mit,
-  kacheln: Object.fromEntries(sortiert.map(([k, l]) => [k, l.length])),
-}, null, 1)}\n`);
-console.log(anzahl, mit, `${kacheln.size} Kacheln`);
+
+function schreibe(ordner, kacheln, angaben) {
+  rmSync(ordner, { recursive: true, force: true });
+  mkdirSync(ordner, { recursive: true });
+  for (const [k, liste] of kacheln) if (liste.length) writeFileSync(`${ordner}/${k}.json`, `[\n${liste.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);
+  const sortiert = [...kacheln].sort(([a], [b]) => (a < b ? -1 : 1));
+  writeFileSync(`${ordner}/index.json`, `${JSON.stringify({
+    stand: new Date().toISOString().slice(0, 10), quelle: '© OpenStreetMap-Mitwirkende, ODbL', ...angaben,
+    kacheln: Object.fromEntries(sortiert.map(([k, l]) => [k, l.length])),
+  }, null, 1)}\n`);
+}
+
+const zielKacheln = new Map(siedlungen.map((p) => [kachel(p.lat, p.lon), []]));
+for (const [, daten] of [...ziele].sort(([a], [b]) => (a < b ? -1 : 1))) {
+  const k = kachel(daten[1], daten[2]);
+  if (!zielKacheln.has(k)) zielKacheln.set(k, []);
+  zielKacheln.get(k).push(daten);
+}
+schreibe(ordnerOrte, kacheln, { anzahl, mit });
+schreibe(ordnerZiele, zielKacheln, { anzahl: ziele.size });
+console.log(anzahl, mit, `${ziele.size} Ausflugsziele`, `${kacheln.size} Kacheln`);

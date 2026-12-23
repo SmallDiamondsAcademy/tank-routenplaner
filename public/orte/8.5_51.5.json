@@ -32,7 +32,6 @@
 ["node-13705629432",51.70941,8.744,{"amenity":"vending_machine","vending":"drinks;dairy_products;potatoes","nahe":"Paderborn"}],
 ["node-13706737954",51.73524,8.62905,{"amenity":"vending_machine","vending":"food;sweets;drinks;eggs;meat;honey","opening_hours":"24/7","nahe":"Bentfeld"}],
 ["node-13712151249",51.85431,8.65109,{"amenity":"vending_machine","vending":"drinks;eggs;ice_cream;honey;decorations","opening_hours":"24/7","nahe":"Hövelriege"}],
-["node-1372400241",51.71666,8.75504,{"name":"Juwelier Honig","shop":"jewelry","opening_hours":"Tu-Fr 10:00-18:00; Sa 10:00-15:00","website":"https://honigjuwelen.de","addr:street":"Kamp","addr:housenumber":"15","addr:city":"Paderborn"}],
 ["node-13906157042",51.95758,8.77213,{"name":"Lebensmittelautomat","amenity":"vending_machine","vending":"food;eggs","addr:street":"Hörster Str.","addr:housenumber":"90","addr:place":"Lage"}],
 ["node-13913037393",51.87297,8.63706,{"name":"Bohnensteffens Freilandeier","amenity":"vending_machine","vending":"eggs","nahe":"Hövelriege"}],
 ["node-14160374104",51.68685,8.78849,{"amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Schloss Hamborn"}],
