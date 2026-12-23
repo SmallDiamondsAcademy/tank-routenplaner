@@ -3,7 +3,8 @@
 // Der Server prüft den Schlüssel bei jeder Anfrage; ohne ihn bleibt der Reiter unsichtbar.
 import { artName } from './hof-arten.js';
 import { marktZeile } from './hof-maerkte.js';
-import { STATUS_TEXT, KATEGORIE_TEXT } from './wuensche.js';
+import { STATUS_TEXT } from './wuensche.js';
+import { KATEGORIE_TEXT } from './wuensche-core.js';
 import { PRODUKTE } from './hof-produkte.js';
 import { specialZeile } from './hof-specials.js';
 import { festZeile } from './hof-feste.js';
@@ -147,6 +148,7 @@ function zeigen() {
         </div>
         <h3>${esc(w.titel)}</h3>
         ${w.text ? `<p>${esc(w.text).replace(/\n/g, '<br>')}</p>` : ''}
+        ${w.kategorie === 'erzeuger' ? `<p><a href="https://duckduckgo.com/?q=${encodeURIComponent(w.titel)}" target="_blank" rel="noopener noreferrer">Betrieb im Internet suchen</a></p>` : ''}
         <form class="admin-form">
           ${w.status === 'pruefung' ? '<button type="button" class="primary compact" data-aktion="freischalten">Freischalten</button>' : ''}
           <label>Status

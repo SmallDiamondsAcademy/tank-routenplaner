@@ -1,0 +1,21 @@
+// „Schon umgesetzt“ im Reiter Wünsche: was in letzter Zeit neu dazugekommen ist, neueste zuerst.
+// Bei jeder Neuerung, die Nutzer bemerken, oben einen Eintrag ergänzen.
+// `worte` = weitere Suchwörter, damit die App beim Eintippen eines Wunsches sagen kann: „Das gibt es schon“.
+
+export const NEUHEITEN = [
+  { am: '2026-12-23', bereich: 'einkauf', titel: 'Wochenmärkte nach Ort und Tag suchen', text: 'Mit „Was gibt es hier?“ siehst und ergänzt du, was ein Markt anbietet.', link: '/#einkauf', worte: 'markt marktsuche bauernmarkt' },
+  { am: '2026-12-23', bereich: 'einkauf', titel: 'Winzer, Brennereien und Mostereien', text: 'Wein, Bier, Likör und Saft direkt vom Erzeuger.', link: '/#einkauf', worte: 'weingut brauerei getränke saft likör' },
+  { am: '2026-12-23', bereich: 'einkauf', titel: 'Imkereien und Manufakturen', text: 'Honig, Senf, Käse und mehr an deiner Route.', link: '/#einkauf', worte: 'imker honig handwerk' },
+  { am: '2026-12-22', bereich: 'einkauf', titel: 'Regionale Spezialitäten zum Aussuchen', text: 'Der Reiter „Regional“ zeigt, was es wo Besonderes gibt.', link: '/#regional', worte: 'region spezialität saison' },
+  { am: '2026-12-22', bereich: 'einkauf', titel: 'Telefon und Öffnungszeiten der Höfe', text: 'Auch Hofautomaten, die rund um die Uhr offen sind.', link: '/#einkauf', worte: 'geöffnet offen nummer automat kontakt hofladen' },
+  { am: '2026-12-22', bereich: 'sonstiges', titel: 'Goldroute teilen', text: 'Per QR-Code, WhatsApp, E-Mail oder Link.', link: '/anleitung.html#teilen', worte: 'weiterempfehlen freunde empfehlen' },
+  { am: '2026-12-21', bereich: 'live', titel: 'Karte dreht sich in Fahrtrichtung', text: 'Dein Auto fährt immer nach oben. Ein Tipp auf den Kompass stellt Norden nach oben.', link: '/anleitung.html#live', worte: 'kompass norden drehen' },
+  { am: '2026-12-21', bereich: 'live', titel: 'Pausen gegen Müdigkeit', text: 'Vorschläge für gute Pausenplätze, auch mit Lenkzeiten für Berufsfahrer.', link: '/anleitung.html#pause', worte: 'rastplatz raststätte lkw lenkzeit pause' },
+  { am: '2026-12-21', bereich: 'live', titel: 'Tempolimit und Warnung bei zu viel Tempo', text: 'Das Schild steht in der Live-Fahrt auf der Karte.', link: '/anleitung.html#live', worte: 'geschwindigkeit tempowarnung schnell' },
+  { am: '2026-12-21', bereich: 'live', titel: 'Bedienung mit der Stimme', text: 'Zum Beispiel „Von Bochum nach Venlo“ oder „Voll getankt“.', link: '/anleitung.html#sprachbefehle', worte: 'sprache sprachsteuerung mikrofon sprechen sprachbedienung' },
+  { am: '2026-12-21', bereich: 'route', titel: 'Günstigste, schnellste oder empfohlene Route', text: 'Du suchst dir aus, was dir wichtiger ist.', link: '/anleitung.html#routenwahl', worte: 'strecke routenwahl alternative' },
+  { am: '2026-12-21', bereich: 'route', titel: 'Stau und Sperrungen', text: 'Mit Ausweichroute, wenn sie sich lohnt.', link: '/anleitung.html#verkehr', worte: 'verkehr verkehrsmeldung umleitung baustelle' },
+  { am: '2026-12-21', bereich: 'route', titel: 'Genussrouten', text: 'Ausflüge mit Hofläden und schönen Zielen.', link: '/#einkauf', worte: 'ausflug ausflugsziel tour wandern' },
+  { am: '2026-12-21', bereich: 'tanken', titel: 'Preis-Ampel', text: 'Zeigt, ob der Sprit in deiner Gegend gerade günstig oder teuer ist.', link: '/anleitung.html#route', worte: 'preisverlauf verlauf spritpreis' },
+  { am: '2026-12-21', bereich: 'alarm', titel: 'Preis-Alarm aufs Handy', text: 'Eine Mitteilung, sobald dein Wunschpreis erreicht ist.', link: '/#alarm', worte: 'benachrichtigung mitteilung push erinnerung' },
+];

@@ -367,15 +367,26 @@
         <h2>Bau die Goldroute mit</h2>
         <p class="meta">Was fehlt dir, was nervt, was wäre genial? Schreib es hier rein. Nach einer kurzen Prüfung
           steht dein Wunsch für alle zum Abstimmen bereit. Was die meisten Stimmen hat, bauen wir zuerst. Du siehst hier,
-          wenn dein Wunsch geplant, in Arbeit oder umgesetzt ist. Ganz ohne Anmeldung.</p>
+          wenn dein Wunsch geplant, in Arbeit oder umgesetzt ist. Du kannst auch einen Hof oder Laden vorschlagen, der dir
+          auf der Karte fehlt. Ganz ohne Anmeldung.</p>
         <p id="wunsch-neuigkeit" class="hint" role="status" hidden></p>
         <form id="wunsch-form" class="wunsch-form">
-          <label>Dein Wunsch <input name="titel" required minlength="5" maxlength="80" placeholder="z. B. Tankstellen mit Waschanlage zeigen" autocomplete="off"></label>
-          <label>Bereich
+          <fieldset class="wunsch-art">
+            <legend>Worum geht es?</legend>
+            <label><input type="radio" name="art" value="idee" checked><span>💡 Idee</span></label>
+            <label><input type="radio" name="art" value="fehler"><span>🔧 Problem</span></label>
+            <label><input type="radio" name="art" value="erzeuger"><span>🌾 Erzeuger</span></label>
+          </fieldset>
+          <label data-fuer="idee fehler"><span id="wunsch-titel-text">Dein Wunsch</span> <input name="titel" required minlength="5" maxlength="80" placeholder="z. B. Tankstellen mit Waschanlage zeigen" autocomplete="off"></label>
+          <label data-fuer="erzeuger" hidden>Name des Betriebs <input name="betrieb" required minlength="3" maxlength="48" placeholder="z. B. Imkerei Sonnenhang" autocomplete="off" disabled></label>
+          <label data-fuer="erzeuger" hidden>Ort <input name="ort" required minlength="2" maxlength="30" placeholder="z. B. Haltern am See" autocomplete="off" disabled></label>
+          <div id="wunsch-aehnlich" class="wunsch-aehnlich" aria-live="polite" hidden></div>
+          <label data-fuer="idee">Bereich
             <select name="kategorie">
               <option value="tanken">Tanken &amp; Preise</option>
-              <option value="route">Route &amp; Navigation</option>
-              <option value="einkauf">Einkaufen in NL</option>
+              <option value="route">Route &amp; Karte</option>
+              <option value="live">Live-Fahrt &amp; Sprache</option>
+              <option value="einkauf">Höfe, Märkte &amp; Einkaufen</option>
               <option value="alarm">Preis-Alarm</option>
               <option value="design">Aussehen &amp; Bedienung</option>
               <option value="sonstiges" selected>Sonstiges</option>
@@ -386,10 +397,12 @@
           </label>
           <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
           <label id="wunsch-mitname" class="check" hidden><input type="checkbox" name="mitname"> <span id="wunsch-mitname-text"></span></label>
-          <p class="meta small">Bitte keine echten Namen, Telefonnummern oder Adressen in den Text. Wünsche sind nach der Freigabe für alle sichtbar, ein mitgeschickter Spitzname auch.</p>
+          <p class="meta small" data-fuer="erzeuger" hidden>Bitte nur Betriebe, bei denen jeder direkt einkaufen kann. Nach der Prüfung ist der Vorschlag mit Name und Ort für alle sichtbar.
+            Ist es dein eigener Betrieb? Dann <a href="/hof-eintragen.html">trag ihn kostenlos selbst ein</a>, das geht schneller.</p>
+          <p class="meta small">Bitte keine Namen von Privatpersonen, Telefonnummern oder Adressen in den Text. Wünsche sind nach der Freigabe für alle sichtbar, ein mitgeschickter Spitzname auch.</p>
           <button type="submit" class="primary">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            Wunsch abschicken
+            <span id="wunsch-senden">Wunsch abschicken</span>
           </button>
         </form>
         <p id="wunsch-status" class="meta" role="status" aria-live="polite"></p>
@@ -400,11 +413,16 @@
         <div class="wunsch-filter" role="group" aria-label="Wünsche sortieren">
           <button type="button" data-filter="beliebt" aria-pressed="true">Beliebt</button>
           <button type="button" data-filter="neu" aria-pressed="false">Neu</button>
-          <button type="button" data-filter="umgesetzt" aria-pressed="false">Umgesetzt</button>
+          <button type="button" data-filter="umgesetzt" aria-pressed="false">Schon umgesetzt</button>
           <button type="button" data-filter="meine" id="wunsch-filter-meine" aria-pressed="false" hidden>Meine</button>
         </div>
+        <label class="wunsch-bereich">Bereich <select id="wunsch-bereich"><option value="">Alle Bereiche</option></select></label>
       </div>
       <ol id="wunsch-liste" class="wunsch-liste"></ol>
+      <div id="wunsch-neuheiten" hidden>
+        <h3 class="neuheiten-titel">Das ist zuletzt dazugekommen</h3>
+        <ol id="neuheiten-liste" class="neuheiten"></ol>
+      </div>
     </section>
     <section id="tab-betrieb" class="panel" hidden>
       <form id="admin-login" class="card" hidden>

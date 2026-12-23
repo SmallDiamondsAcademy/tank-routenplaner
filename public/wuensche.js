@@ -5,6 +5,8 @@ const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 import { leseName } from './spitzname.js';
+import { KATEGORIE_TEXT, aehnliche, erzeugerTitel, ohneBetriebsart } from './wuensche-core.js';
+import { NEUHEITEN } from './neuheiten.js';
 const VOTER_KEY = 'tankplaner-voter';
 const VOTED_KEY = 'tankplaner-stimmen';
 const MINE_KEY = 'tankplaner-meine-wuensche'; // { id: zuletzt gesehener Status }
@@ -18,10 +20,6 @@ export const STATUS_TEXT = {
   'in-arbeit': 'In Arbeit',
   umgesetzt: 'Umgesetzt',
   abgelehnt: 'Nicht geplant',
-};
-export const KATEGORIE_TEXT = {
-  tanken: 'Tanken & Preise', route: 'Route & Navigation', einkauf: 'Einkaufen in NL',
-  alarm: 'Preis-Alarm', design: 'Aussehen & Bedienung', sonstiges: 'Sonstiges',
 };
 
 const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
@@ -38,6 +36,7 @@ function voterId() {
 
 let wuensche = [];
 let filter = 'beliebt';
+let bereich = ''; // leer = alle Bereiche
 const voted = new Set(read(VOTED_KEY, []));
 const mine = read(MINE_KEY, {});
 
@@ -88,16 +87,20 @@ function zeigen() {
   const sichtbar = wuensche.filter((w) => w.status !== 'pruefung');
   const umgesetzt = sichtbar.filter((w) => w.status === 'umgesetzt').length;
   const stimmen = sichtbar.reduce((n, w) => n + (w.stimmen || 0), 0);
+  const fertig = umgesetzt + NEUHEITEN.length;
   $('#wunsch-zahlen').innerHTML = sichtbar.length
-    ? `<span><strong>${sichtbar.length}</strong> Wünsche</span><span><strong>${stimmen}</strong> Stimmen</span><span><strong>${umgesetzt}</strong> umgesetzt</span>`
-    : '';
+    ? `<span><strong>${sichtbar.length}</strong> Wünsche</span><span><strong>${stimmen}</strong> Stimmen</span><span><strong>${fertig}</strong> umgesetzt</span>`
+    : `<span><strong>${fertig}</strong> umgesetzt</span>`;
   document.querySelectorAll('.wunsch-filter button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
   $('#wunsch-filter-meine').hidden = !Object.keys(mine).length;
-  const list = filtern(wuensche, filter);
+  const list = filtern(wuensche, filter).filter((w) => !bereich || w.kategorie === bereich);
+  const neuheiten = filter === 'umgesetzt' ? NEUHEITEN.filter((n) => !bereich || n.bereich === bereich) : [];
+  zeigeNeuheiten(neuheiten);
   if (!list.length) {
-    $('#wunsch-liste').innerHTML = `<li class="wunsch-leer">${filter === 'umgesetzt'
-      ? 'Noch nichts umgesetzt. Die ersten Wünsche sind schon in Arbeit.'
-      : 'Noch keine Wünsche. Sei die erste Stimme und schreib oben, was dir fehlt.'}</li>`;
+    const leer = filter === 'umgesetzt' ? 'In diesem Bereich ist noch nichts umgesetzt.'
+      : bereich ? 'In diesem Bereich gibt es noch keine Wünsche.'
+        : 'Noch keine Wünsche. Sei die erste Stimme und schreib oben, was dir fehlt.';
+    $('#wunsch-liste').innerHTML = neuheiten.length ? '' : `<li class="wunsch-leer">${leer}</li>`;
     return;
   }
   $('#wunsch-liste').innerHTML = list.map((w) => `
@@ -119,6 +122,64 @@ function zeigen() {
         ${w.antwort ? `<p class="antwort"><span>Antwort von der Goldroute</span>${esc(w.antwort).replace(/\n/g, '<br>')}</p>` : ''}
       </div>
     </li>`).join('');
+}
+
+function zeigeNeuheiten(list) {
+  $('#wunsch-neuheiten').hidden = !list.length;
+  $('#neuheiten-liste').innerHTML = list.map((n) => `<li>
+      <time datetime="${esc(n.am)}">${new Date(`${n.am}T12:00:00`).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}</time>
+      <strong>${esc(n.titel)}</strong>
+      <p>${esc(n.text)} <a href="${esc(n.link)}">Ansehen</a></p></li>`).join('');
+}
+
+// ---------- Formular: Art des Wunsches und ähnliche Einträge ----------
+
+const ART = {
+  idee: { titel: 'Dein Wunsch', beispiel: 'z. B. Tankstellen mit Waschanlage zeigen', text: 'Wofür brauchst du das? Wie stellst du es dir vor?', senden: 'Wunsch abschicken' },
+  fehler: { titel: 'Was klappt nicht?', beispiel: 'z. B. Karte bleibt nach dem Start leer', text: 'Was hast du getippt? Welches Handy, welcher Browser?', senden: 'Problem melden' },
+  erzeuger: { text: 'Was gibt es dort zu kaufen?', senden: 'Erzeuger vorschlagen' },
+};
+
+function artWechseln() {
+  const form = $('#wunsch-form');
+  const art = form.art.value;
+  form.querySelectorAll('[data-fuer]').forEach((el) => {
+    el.hidden = !el.dataset.fuer.split(' ').includes(art);
+    // Verborgene Pflichtfelder würden das Absenden blockieren.
+    el.querySelectorAll('input, select').forEach((feld) => { feld.disabled = el.hidden; });
+  });
+  if (ART[art].titel) {
+    $('#wunsch-titel-text').textContent = ART[art].titel;
+    form.titel.placeholder = ART[art].beispiel;
+  }
+  form.text.placeholder = ART[art].text;
+  $('#wunsch-senden').textContent = ART[art].senden;
+  zeigeAehnliche();
+}
+
+const titelAus = (form) => (form.art.value === 'erzeuger' ? erzeugerTitel(form.betrieb.value, form.ort.value) : form.titel.value);
+
+// Beim Tippen: Gibt es das schon in der App, oder hat es schon jemand vorgeschlagen? Dann lieber mitstimmen.
+function zeigeAehnliche() {
+  const form = $('#wunsch-form');
+  const box = $('#wunsch-aehnlich');
+  const erzeuger = form.art.value === 'erzeuger';
+  // Beim Erzeuger zählt nur der Name, sonst passt jeder Vorschlag aus demselben Ort.
+  const eingabe = erzeuger ? ohneBetriebsart(form.betrieb.value) : form.titel.value;
+  const offen = wuensche.filter((w) => !['pruefung', 'umgesetzt', 'abgelehnt'].includes(w.status) && (w.kategorie === 'erzeuger') === erzeuger);
+  const fertig = form.art.value === 'idee' ? aehnliche(eingabe, NEUHEITEN, (n) => `${n.titel} ${n.worte}`, 2) : [];
+  const gleiche = aehnliche(eingabe, offen, (w) => (erzeuger ? w.titel : `${w.titel} ${w.text}`), 3);
+  const html = [
+    fertig.length ? `<p>Das gibt es schon:</p><ul>${fertig.map((n) => `<li><span>${esc(n.titel)}<small>${esc(n.text)}</small></span>
+      <a class="ghost small button" href="${esc(n.link)}">Ansehen</a></li>`).join('')}</ul>` : '',
+    gleiche.length ? `<p>Das hat schon jemand vorgeschlagen:</p><ul>${gleiche.map((w) => `<li><span>${esc(w.titel)}<small>${w.stimmen === 1 ? '1 Stimme' : `${Number(w.stimmen) || 0} Stimmen`}</small></span>
+      <button type="button" class="ghost small" data-mitstimmen="${esc(w.id)}"${voted.has(w.id) ? ' disabled' : ''}>${voted.has(w.id) ? '✓ Du bist dabei' : 'Will ich auch'}</button></li>`).join('')}</ul>` : '',
+  ].join('');
+  // Nur bei echter Änderung neu schreiben, sonst liest ein Screenreader bei jedem Buchstaben alles vor.
+  if (box.dataset.stand === html) return;
+  box.dataset.stand = html;
+  box.innerHTML = html;
+  box.hidden = !html;
 }
 
 function hinweisAufNeues() {
@@ -151,7 +212,7 @@ async function einreichen(e) {
   status.textContent = 'Wird gesendet …';
   try {
     const { wunsch } = await api('/api/wuensche', {
-      titel: form.titel.value, text: form.text.value, kategorie: form.kategorie.value,
+      titel: titelAus(form), text: form.text.value, kategorie: form.art.value === 'idee' ? form.kategorie.value : form.art.value,
       website: form.website.value, voter: voterId(),
       ...(form.mitname?.checked && leseName() ? { name: leseName() } : {}),
     });
@@ -162,8 +223,11 @@ async function einreichen(e) {
     write(WARTEND_KEY, [...read(WARTEND_KEY, []), wunsch]);
     wuensche = [wunsch, ...wuensche.filter((w) => w.id !== wunsch.id)];
     form.reset();
+    artWechseln();
     zaehlen();
     filter = 'neu';
+    bereich = '';
+    $('#wunsch-bereich').value = '';
     zeigen();
     status.textContent = 'Danke! Dein Wunsch ist angekommen. Nach einer kurzen Prüfung erscheint er für alle zum Abstimmen.';
   } catch (err) {
@@ -174,8 +238,7 @@ async function einreichen(e) {
   }
 }
 
-async function abstimmen(btn) {
-  const id = btn.dataset.id;
+async function abstimmen(id) {
   const w = wuensche.find((x) => x.id === id);
   if (!w) return;
   // Sofort anzeigen, dann mit dem Server abgleichen.
@@ -194,6 +257,7 @@ async function abstimmen(btn) {
   }
   write(VOTED_KEY, [...voted]);
   zeigen();
+  zeigeAehnliche();
 }
 
 function zaehlen() {
@@ -201,11 +265,33 @@ function zaehlen() {
   $('#wunsch-zeichen').textContent = `${form.text.value.length}/400`;
 }
 
+function tabLinks(el) {
+  el.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="/#"]');
+    const tab = link && document.querySelector(`.tab[data-tab="${link.getAttribute('href').slice(2)}"]`);
+    if (!tab) return;
+    e.preventDefault();
+    tab.click();
+    window.scrollTo({ top: 0 });
+  });
+}
+
 export function init() {
   const form = $('#wunsch-form');
   if (!form) return;
   form.addEventListener('submit', einreichen);
   form.text.addEventListener('input', zaehlen);
+  form.querySelectorAll('[name="art"]').forEach((r) => r.addEventListener('change', artWechseln));
+  for (const feld of [form.titel, form.betrieb]) feld.addEventListener('input', zeigeAehnliche);
+  artWechseln();
+  $('#wunsch-aehnlich').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-mitstimmen]');
+    if (btn && !btn.disabled) { btn.disabled = true; abstimmen(btn.dataset.mitstimmen); }
+  });
+  // Links auf einen Reiter gehen auch dann, wenn die Adresse schon darauf zeigt.
+  tabLinks($('#tab-wuensche'));
+  $('#wunsch-bereich').insertAdjacentHTML('beforeend', Object.entries(KATEGORIE_TEXT).map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join(''));
+  $('#wunsch-bereich').addEventListener('change', (e) => { bereich = e.target.value; zeigen(); });
   const namensZeile = () => {
     const name = leseName();
     $('#wunsch-mitname').hidden = !name;
@@ -216,7 +302,7 @@ export function init() {
   namensZeile();
   $('#wunsch-liste').addEventListener('click', (e) => {
     const btn = e.target.closest('.vote');
-    if (btn && !btn.disabled) abstimmen(btn);
+    if (btn && !btn.disabled) abstimmen(btn.dataset.id);
   });
   document.querySelectorAll('.wunsch-filter button').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; zeigen(); }));
   let geladen = false;

@@ -1,6 +1,7 @@
 import { json, error } from '../../../lib/http.js';
 import { kv } from '../../../lib/alarm-store.js';
 import { cached } from '../../../lib/cache.js';
+import { melde } from '../../../lib/betreiber.js';
 import { fail } from '../alarm/index.js';
 import {
   parseWunsch, listWuensche, oeffentlich, saveWunsch, newId, sha, overLimit, LIMIT_WUENSCHE_PRO_TAG,
@@ -20,7 +21,10 @@ export async function onRequestGet({ env }) {
   }
 }
 
-export async function onRequestPost({ request, env }) {
+const MELDUNG = { erzeuger: '🌾 Erzeuger vorgeschlagen', fehler: '🔧 Problem gemeldet' };
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
   try {
     const body = await request.json().catch(() => null);
     const parsed = parseWunsch(body);
@@ -43,6 +47,7 @@ export async function onRequestPost({ request, env }) {
       issue: null,
     };
     await saveWunsch(store, w);
+    await melde(context, { title: MELDUNG[w.kategorie] || '💡 Neuer Wunsch', body: `${w.titel}. Im „Betrieb“ kannst du ihn freischalten.`, tag: `wunsch-${w.id}` });
     return json({ wunsch: publicWunsch(w) }, { status: 201 });
   } catch (err) {
     return fail(err);

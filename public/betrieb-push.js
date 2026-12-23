@@ -20,8 +20,8 @@ export function pushKarte(el, api) {
     }
     el.classList.toggle('push-an', an());
     text.textContent = an()
-      ? 'Nachrichten sind an. Du hörst sofort von neuen Höfen, Meldungen und Druck-Anfragen und bekommst morgens um 8 Uhr einen Überblick, wenn es Neues gibt. Nachts ist Ruhe.'
-      : 'Lass dir Bescheid geben, wenn sich ein Hof einträgt, ein Eintrag gemeldet wird oder jemand etwas drucken lassen möchte. Dazu morgens ein kurzer Überblick.';
+      ? 'Nachrichten sind an. Du hörst sofort von neuen Höfen, Wünschen, Meldungen und Druck-Anfragen und bekommst morgens um 8 Uhr einen Überblick, wenn es Neues gibt. Nachts ist Ruhe.'
+      : 'Lass dir Bescheid geben, wenn sich ein Hof einträgt, ein neuer Wunsch kommt, ein Eintrag gemeldet wird oder jemand etwas drucken lassen möchte. Dazu morgens ein kurzer Überblick.';
     knopf.textContent = an() ? 'Ausschalten' : '🔔 Nachrichten einschalten';
     knopf.className = an() ? 'ghost compact' : 'primary compact';
     probe.hidden = !an();

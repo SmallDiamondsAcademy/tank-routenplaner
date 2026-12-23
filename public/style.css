@@ -742,7 +742,7 @@ textarea:focus { outline: none; border-color: var(--amber); background: var(--ca
 .wunsch-kopf .section-title { margin-bottom: .2rem; flex-basis: 100%; }
 .wunsch-zahlen { display: flex; gap: 1rem; margin: 0 .2rem; font-size: .85rem; color: var(--muted); }
 .wunsch-zahlen strong { color: var(--text); font-family: var(--serif); font-size: 1.1rem; font-weight: 600; }
-.wunsch-filter { display: flex; gap: .35rem; margin: .6rem 0 0 auto; }
+.wunsch-filter { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0 0 auto; }
 .wunsch-filter button {
   font: inherit; font-size: .78rem; font-weight: 650; padding: .45rem .85rem; min-height: 36px; border-radius: 999px; cursor: pointer;
   background: transparent; color: var(--muted); border: 1px solid var(--line);
@@ -779,6 +779,33 @@ textarea:focus { outline: none; border-color: var(--amber); background: var(--ca
 .antwort { margin-top: .7rem !important; padding: .65rem .8rem; border-radius: var(--radius-sm); background: var(--card-2); border-left: 3px solid var(--gold); font-size: .92rem !important; }
 .antwort span { display: block; font-size: .66rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-text); margin-bottom: .2rem; }
 .wunsch-leer { color: var(--muted); padding: 1rem .2rem; }
+.wunsch-form [hidden] { display: none; }
+.wunsch-art { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.wunsch-art legend { padding: 0; margin-bottom: .4rem; font-size: .85rem; font-weight: 650; color: var(--muted); }
+.wunsch-art label { display: block; position: relative; }
+.wunsch-art input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.wunsch-art span {
+  display: grid; place-items: center; min-height: 48px; padding: .4rem; text-align: center; font-size: .92rem; font-weight: 650;
+  letter-spacing: 0; text-transform: none; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.wunsch-art input:checked + span { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+.wunsch-art input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
+.wunsch-aehnlich { background: var(--amber-soft); border-radius: var(--radius-sm); padding: .8rem .95rem; }
+.wunsch-aehnlich p { margin: 0; font-size: .92rem; font-weight: 650; }
+.wunsch-aehnlich ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.wunsch-aehnlich li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; font-size: .95rem; }
+.wunsch-aehnlich li small { display: block; color: var(--muted); font-size: .82rem; }
+.wunsch-aehnlich .ghost { flex: none; }
+.wunsch-bereich { flex-basis: 100%; }
+.wunsch-liste:empty { display: none; }
+.wunsch-kopf + .wunsch-liste:empty + #wunsch-neuheiten { margin-top: 1.4rem; }
+.neuheiten-titel { margin: 0 .2rem .6rem; font-family: var(--serif); font-size: 1.12rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text); }
+.neuheiten { list-style: none; margin: 0 0 2rem; padding: .3rem 1.1rem; background: var(--card); border: var(--hair); border-radius: var(--radius); box-shadow: var(--shadow); }
+.neuheiten li { padding: .85rem 0; border-top: 1px solid var(--line); }
+.neuheiten li:first-child { border-top: 0; }
+.neuheiten strong { display: block; font-weight: 650; }
+.neuheiten p { margin: .15rem 0 0; font-size: .92rem; line-height: 1.45; }
+.neuheiten time { font-size: .8rem; color: var(--muted); }
 .tab.has-news span::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 4px; vertical-align: top; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--ink); }
 .admin-form { margin-top: .9rem; gap: .7rem; }
 .admin-form .row { margin-top: 0; }
