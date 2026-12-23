@@ -1,0 +1,19 @@
+[
+["node-10725628692",56.93464,9.37476,{"name":"Nørregaarden","shop":"farm","website":"https://www.norregaardens.dk/","nahe":"Vindblæs"}],
+["node-12951376925",56.77902,9.24302,{"name":"Tonnys Grønsager Salgsbod","shop":"farm","nahe":"Strandby"}],
+["node-13019357444",56.56427,9.30773,{"name":"Thomas Gettermann","shop":"farm","nahe":"Knudby"}],
+["node-13084347961",56.78949,9.19812,{"name":"Fjordkvæg Naturpleje","shop":"farm","product":"meat","nahe":"Strandby"}],
+["node-13514422341",56.7149,9.16166,{"name":"Liv på landet","shop":"farm","product":"meat","nahe":"Hvalpsund"}],
+["node-13995955785",56.72272,9.15183,{"name":"Øster Hegnet","shop":"farm","description":"kartofler,  jordbær, honning og saft","website":"https://oesterhegnet.dk/","nahe":"Hvalpsund"}],
+["node-4307532792",56.71592,9.3808,{"name":"Drivhuset","shop":"farm","amenity":"cafe","opening_hours":"\"some weekends\"","website":"http://www.drivhuset-eva.dk/","phone":"+45 98645655","nahe":"Gedsted"}],
+["node-8707608152",56.55853,9.48484,{"name":"Hønseriet Åstrup Bakkes gårdbutik","shop":"farm","product":"egg","nahe":"Bjerregrav"}],
+["node-9296667319",56.56564,9.17021,{"name":"Lisbeth Hansen","shop":"farm","nahe":"Højslev"}],
+["node-9301553573",56.63217,9.05071,{"name":"Frugtplantagen Lyby Strand","shop":"farm","product":"fruit","website":"https://www.lybyfrugt.dk/","phone":"+45 40274178","nahe":"Resen"}],
+["node-9315328807",56.81864,9.01048,{"name":"Fur Gårdbutik","shop":"farm","nahe":"Nederby"}],
+["node-9315368864",56.76577,9.09948,{"name":"Sort Muld","shop":"farm","description":"leverer høstposer til lokalområdet på et abonnement hver uge mellem juni og november","opening_hours":"Jun-Nov 13:00-17:00; Sa-Th off","website":"https://sortmuld.dk/","phone":"+45 50220799","nahe":"Selde"}],
+["node-9316576339",56.8136,9.27969,{"name":"Rønhøjgaard","shop":"farm","product":"ducks","nahe":"Strandby"}],
+["node-9319505030",56.84325,9.01911,{"name":"Langstedgård","shop":"farm","product":"apples","nahe":"Nederby"}],
+["node-9322417810",56.98063,9.42314,{"name":"Gårdejer Ronald Rokkedal","operator":"Småskala - Bollerupvej 17 - Nibe","shop":"farm","product":"chicken_meat","nahe":"Farstrup"}],
+["node-9322417813",56.55628,9.11005,{"name":"Hanne og Allan Jørgensen Melbjerggård Grønt","operator":"Småskala - Ny Viborgvej 5 - Højslev","shop":"farm","nahe":"Højslev Stationsby"}],
+["way-499634502",56.70028,9.49187,{"amenity":"marketplace","nahe":"Aalestrup"}]
+]

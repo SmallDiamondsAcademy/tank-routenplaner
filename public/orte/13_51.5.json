@@ -1,0 +1,15 @@
+[
+["node-11928728959",51.87048,13.42836,{"name":"Wochenmarkt","operator":"Stadt Dahme/Mark","amenity":"marketplace","opening_hours":"We 08:00-13:00; Th-Tu, PH off","addr:street":"Töpfermarkt","addr:city":"Dahme/Mark"}],
+["node-13243221835",51.56043,13.00829,{"name":"Klanginsel & kleiner HOFLADEN","shop":"farm","addr:street":"Elbstraße","addr:housenumber":"9","nahe":"Torgau"}],
+["node-14162134288",51.99734,13.19225,{"name":"prototopia Hofladen","operator":"Falk Gärtner","shop":"farm","website":"https://prototopia.de/hofladen/","email":"impressum@prototopia.de","addr:street":"Markendorfer Waldsiedlung","addr:housenumber":"22","addr:city":"Jüterbog"}],
+["node-14248160141",51.8147,13.44777,{"name":"Dahmequell-Landprodukte","operator":"Anke Kottke","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; PH off","website":"https://www.dahmequelllandprodukte.de/","phone":"+49 35364 72039","email":"info@dahmequelllandprodukte.de","addr:street":"Schöna","addr:housenumber":"13","addr:city":"Dahme/Mark"}],
+["node-4540243325",51.57784,13.36502,{"shop":"farm","nahe":"Beutersitz"}],
+["node-6064052705",51.99138,13.08023,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"Tu,Th 08:00-16:00","nahe":"Jüterbog"}],
+["node-6516075856",51.78398,13.27507,{"name":"Straußenfarm am Bolzenteich","operator":"Ninette Klatt","shop":"farm","opening_hours":"Sa,Su,PH 10:00-18:00","website":"https://www.straussenfarm-bolzenteich.de/","phone":"+49 35362 745251","email":"info@straussenfarm-bolzenteich.de","addr:street":"Alte Dorfstraße","addr:housenumber":"20","addr:city":"Schönewalde"}],
+["node-9194853009",51.52746,13.12391,{"name":"Imkerei","operator":"Jörg & Iris Grabein","craft":"beekeeper","website":"https://imkerei-grabein.de","contact:website":"https://imkerei-grabein.de/","contact:phone":"+49 34222 40562","contact:mobile":"+49 157 75340252","contact:email":"info@imkerei-grabein.de","addr:street":"Hauptstraße","addr:housenumber":"20","addr:city":"Arzberg"}],
+["node-9402582892",51.50795,13.01755,{"name":"Hofmolkerei Bennewitz","shop":"farm","opening_hours":"Mo-Fr 07:30-18:00; Sa 07:30-11:00; Su,PH off","contact:website":"http://hofmolkerei-bennewitz.de/","contact:phone":"+49 3421 717242","contact:email":"info@hofmolkerei-bennewitz.de","nahe":"Bennewitz"}],
+["way-144068178",51.52748,13.12389,{"name":"Imkerei","operator":"Iris & Jörg Grabein","craft":"beekeeper","website":"https://www.imkerei-grabein.de/","phone":"+49 34222 40562","addr:street":"Hauptstraße","addr:housenumber":"20","addr:city":"Arzberg"}],
+["way-322897826",51.53004,13.3031,{"shop":"farm","website":"https://www.reegional.de/direktvermarkter-hof/roederland-gmbh-boenitz","addr:city":"Uebigau-Wahrenbrück"}],
+["way-760029970",51.51819,13.38754,{"name":"Bieligkhof","shop":"farm","website":"https://www.landhotel-biberburg.de","nahe":"Bad Liebenwerda"}],
+["way-793276227",51.52403,13.40131,{"name":"Gallone Gewürzmanufaktur","shop":"food","opening_hours":"We 10:00-11:30,13:00-14:00","website":"https://gallone-shop.de/","addr:street":"Goethestraße","addr:housenumber":"17","addr:city":"Bad Liebenwerda"}]
+]

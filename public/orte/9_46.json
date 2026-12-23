@@ -1,0 +1,6 @@
+[
+["node-10093572597",46.47782,9.48564,{"name":"Hofladen Loi","shop":"farm","description":"meat, cheese, eggs, Sweets, liquor","phone":"+41786057277","nahe":"Cresta"}],
+["node-14166795473",46.42467,9.22401,{"name":"Caseificio Dulcis in Fundo","craft":"cheese","addr:street":"Strada del Pian","addr:housenumber":"5","addr:city":"Pian San Giacomo"}],
+["node-7966991015",46.42482,9.224,{"name":"Dulcis in Fundo","shop":"farm","opening_hours":"24/7","addr:street":"Strada del Pian","addr:housenumber":"5","addr:city":"Pian San Giacomo"}],
+["node-9997935503",46.25913,9.16573,{"name":"Azienda Agricola Gianella","shop":"farm","amenity":"restaurant","opening_hours":"Mo off; Tu off; We-Su 09:30-24:00","contact:website":"https://www.aziendaagricolagianella.ch","contact:phone":"+41 764899989","contact:email":"giada.gianella@gmail.com","addr:street":"Via Campagna","addr:housenumber":"10","addr:city":"Leggia"}]
+]

@@ -1,0 +1,17 @@
+[
+["node-11951784407",53.648,8.49747,{"shop":"farm","nahe":"Wremen"}],
+["node-12900474162",53.59265,8.27862,{"amenity":"vending_machine","vending":"eggs","nahe":"Ruhwarden"}],
+["node-13290190184",53.55991,8.04821,{"name":"Eierhütte Fedderwarden","amenity":"vending_machine","vending":"eggs;drinks","nahe":"Fedderwarden"}],
+["node-1853492709",53.60745,8.321,{"name":"Deichschäferei Feldhausen","shop":"farm","description":"Alles vom Schaf, Fell, Fleisch,etc. Deichschäferei FeldhausenFamilie PlümerFeldhauser Straße 226969 Butjadingen - Langwarden","opening_hours":"Tu 17:00-18:00;Th 16:00-17:00;Sa-Su 15:00-17:00;\"und nach telefonischer Vereinbarung\"","website":"https://www.deichschaeferei-feldhausen.de/","phone":"+49 4733 1455","email":"anke-pluemer@t-online.de","addr:street":"Feldhauser Straße","addr:housenumber":"2","addr:city":"Butjadingen"}],
+["node-4654608016",53.52297,8.33089,{"name":"Äpfel im Seewind","operator":"Umweltstation Iffens","shop":"farm","craft":"juicery","product":"juice;cider;vinegar","phone":"+49 4735 9200201","nahe":"Iffens"}],
+["node-5669546816",53.55971,8.04882,{"name":"Bioeier","shop":"farm","organic":"yes","nahe":"Fedderwarden"}],
+["node-7875684903",53.69841,8.01795,{"shop":"farm","product":"asparagus;strawberry","nahe":"Schillig"}],
+["node-9856633036",53.56191,8.11822,{"name":"Rüstersieler Glückshonig","craft":"beekeeper","addr:street":"Butjadinger Straße","addr:housenumber":"1a","addr:city":"Wilhelmshaven"}],
+["way-1202563970",53.63017,8.02615,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"Fr 14:00-17:00","addr:street":"Nee Straat","addr:city":"Wangerland"}],
+["way-1207875624",53.6071,8.32088,{"name":"Melkhus Feldhausen","shop":"farm","product":"milk;icecream;cheese","opening_hours":"May-Oct 10:00-22:00","nahe":"Langwarden"}],
+["way-24376032",53.52075,8.11288,{"name":"Börsenplatz","amenity":"marketplace","opening_hours":"Tu 07:00-13:00; Fr 07:00-13:00","nahe":"Innenstadt"}],
+["way-28006044",53.52758,8.10983,{"name":"Rathausplatz","amenity":"marketplace","opening_hours":"We 07:00-12:00; Sa 07:00-12:00","nahe":"Wilhelmshaven"}],
+["way-32239259",53.57576,8.09259,{"name":"Kirchplatz","amenity":"marketplace","opening_hours":"We 07:00-12:00; Sa 07:00-12:00","nahe":"Fedderwardergroden"}],
+["way-83080347",53.55612,8.09557,{"name":"Altengroden","amenity":"marketplace","opening_hours":"We 05:00-15:00; Sa 05:00-15:00","nahe":"Altengroden"}],
+["way-83080348",53.58712,8.10313,{"name":"Voslapp","amenity":"marketplace","opening_hours":"Fr 07:00-13:00","nahe":"Voslapp"}]
+]

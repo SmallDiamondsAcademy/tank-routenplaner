@@ -1,0 +1,11 @@
+[
+["node-13065110236",48.50289,16.67141,{"name":"Boyerei - René Boyer","shop":"farm","description":"- frische Hühnereier - sonstige Ei-Produkte - Nudeln","phone":"+43 664 9139662","email":"metzger81@gmx.at","addr:street":"Hintaus","addr:housenumber":"5","addr:city":"Sulz im Weinviertel"}],
+["node-13100286143",48.74242,16.70559,{"name":"František Hromek","craft":"beekeeper","phone":"+420 774 928 825","nahe":"Úvaly"}],
+["node-14139620332",48.67285,16.5037,{"shop":"farm","opening_hours":"Mo-Su 00:00-24:00","nahe":"Enzersdorf bei Staatz"}],
+["node-2562938229",48.64688,16.63208,{"name":"Winzerhof Otto Kletzer","shop":"farm","website":"www.kletzerwein.com","phone":"+43 2552 2538","addr:street":"Parkstraße","addr:housenumber":"90","addr:city":"Wetzelsdorf"}],
+["node-4846442255",48.50252,16.52163,{"name":"Landspeis","shop":"farm","organic":"yes","opening_hours":"24/7","website":"https://www.landspeis.com/","email":"essen@landspeis.com","nahe":"Neubau"}],
+["node-9264003588",48.72134,16.58896,{"shop":"farm","nahe":"Falkenstein"}],
+["node-9264003589",48.72228,16.58833,{"shop":"farm","nahe":"Falkenstein"}],
+["way-322685807",48.5241,16.75657,{"name":"Falmbigl","shop":"farm","opening_hours":"Tu,Th 08:00-12:00","website":"https://www.falmbigl.at/","phone":"+43 2532 2529","email":"office@falmbigl.at","addr:housenumber":"148","addr:city":"Zistersdorf","addr:place":"Großinzersdorf"}],
+["way-327281075",48.58,16.64339,{"name":"AbHof Verkauf Weinbau Weindl","shop":"farm","opening_hours":"24/7","website":"https://www.weinbau-weindl.at/abhof-verkauf","addr:street":"Wienerstraße","addr:housenumber":"37","addr:city":"Hobersdorf"}]
+]

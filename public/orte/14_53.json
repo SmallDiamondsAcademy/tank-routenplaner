@@ -1,0 +1,8 @@
+[
+["node-11763391627",53.0195,14.00978,{"name":"Hofladen Seenfischerei","operator":"Thomas Löwe","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; Sa,Su,PH off","contact:website":"https://www.fischerei-angermuende.de/hofladen/","addr:street":"Bleiche","addr:housenumber":"1","addr:city":"Angermünde"}],
+["node-12262840758",53.39891,14.12683,{"name":"Alrich Likörmanufaktur","craft":"distillery","opening_hours":"We 10:00-12:00","nahe":"Brüssow"}],
+["node-1766460376",53.06047,14.28437,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"Tu-We 09:00-17:00; Fr 09:00-17:00","nahe":"Schwedt"}],
+["way-1500986443",53.03438,14.32639,{"amenity":"marketplace","nahe":"Krajnik Dolny"}],
+["way-178320252",53.20766,14.39211,{"amenity":"marketplace","nahe":"Gartz (Oder)"}],
+["way-54186334",53.09713,14.29653,{"amenity":"marketplace","nahe":"Vierraden"}]
+]

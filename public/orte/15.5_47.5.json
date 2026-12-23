@@ -1,0 +1,21 @@
+[
+["node-11056926988",47.60677,15.67151,{"operator":"Speiskammerl","amenity":"vending_machine","vending":"food;eggs","nahe":"Mürzzuschlag"}],
+["node-11521903851",47.84834,15.98608,{"amenity":"vending_machine","vending":"milk","nahe":"Miesenbach"}],
+["node-11540720850",47.69583,15.84477,{"amenity":"vending_machine","vending":"milk","nahe":"Reichenau an der Rax"}],
+["node-12133960727",47.94149,15.96689,{"name":"Hofladen Familie Krenn","shop":"farm","opening_hours":"Mo-Su,PH 08:00-20:00","nahe":"Furth an der Triesting"}],
+["node-12133987510",47.9721,15.97225,{"name":"Lechner Kirchenkrenn","shop":"farm","nahe":"Furth an der Triesting"}],
+["node-1252690347",47.68835,15.93068,{"name":"Bio Zwickl","shop":"farm","organic":"yes","opening_hours":"Fr-Sa 09:00-17:00","website":"https://www.biozwickl.at/","addr:street":"Silbersberg","addr:housenumber":"13","addr:city":"Prigglitz"}],
+["node-13887147703",47.88808,15.95981,{"name":"Hofladen Weißenberger","shop":"farm","organic":"yes","opening_hours":"Mo-Su 07:00-20:00","nahe":"Neusiedl"}],
+["node-14083652877",47.66442,15.57566,{"name":"Speiskammerl","shop":"farm","opening_hours":"24/7","website":"https://www.speiskammerl.at/","addr:street":"Hauptstraße","addr:housenumber":"14","addr:city":"Neuberg an der Mürz"}],
+["node-14085838669",47.60671,15.67283,{"name":"Speiskammerl","shop":"farm","opening_hours":"24/7","website":"https://www.speiskammerl.at/","addr:street":"Stadtplatz","addr:housenumber":"3","addr:city":"Mürzzuschlag"}],
+["node-14270487763",47.5622,15.60767,{"name":"Erhard Hofbauer","craft":"beekeeper","nahe":"Langenwang"}],
+["node-4701857291",47.59633,15.68557,{"amenity":"vending_machine","vending":"milk;eggs","nahe":"Mürzzuschlag"}],
+["node-4839696609",47.67421,15.94249,{"name":"Käserei Gloggnitz","shop":"cheese","website":"http://kaeserei-gloggnitz.at","phone":"+43 676 6366663","email":"office@kaeserei-gloggnitz.at","addr:street":"Wiener Straße","addr:housenumber":"18","addr:city":"Gloggnitz"}],
+["node-5529091345",47.58868,15.68941,{"amenity":"vending_machine","vending":"milk","nahe":"Mürzzuschlag"}],
+["node-7651468523",47.83719,15.98049,{"name":"Imkerei Zwinz","craft":"beekeeper","opening_hours":"Mo 09:00-13:00; Fr 09:00-17:00","website":"https://imkerei.zwinz.co.at","nahe":"Scheuchenstein"}],
+["node-9289891579",47.85356,15.56291,{"name":"Bauernladen","shop":"farm","opening_hours":"Fr 08:00-16:00; Sa 08:00-12:00","nahe":"St. Aegyd am Neuwalde"}],
+["way-223614752",47.87614,15.90067,{"operator":"Imkerei Strasser","craft":"beekeeper","website":"http://www.imkerhonig.at/","addr:street":"Hauptstraße","addr:housenumber":"71","addr:city":"Gutenstein"}],
+["way-228857074",47.68262,15.79354,{"name":"Raxbauer","shop":"farm","organic":"only","website":"www.raxbauer.at","addr:housenumber":"2","addr:city":"Reichenau an der Rax","addr:place":"Grünsting"}],
+["way-576332834",47.7902,15.91337,{"name":"Sabine´s Eierlikör-Manufaktur","shop":"alcohol","opening_hours":"Fr-Su 14:00-19:00","addr:street":"Wiener Neustädter Straße","addr:housenumber":"22a","addr:city":"Puchberg am Schneeberg"}],
+["way-88291128",47.67584,15.93617,{"name":"Hauptplatz","operator":"Wochenmarkt","amenity":"marketplace","opening_hours":"Fr 14:00-18:00","nahe":"Gloggnitz"}]
+]

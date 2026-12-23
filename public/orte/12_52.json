@@ -1,0 +1,22 @@
+[
+["node-11089271183",52.31549,12.02117,{"name":"Heidelbeeren zum Selbstpflücken","shop":"farm","opening_hours":"Mo-Sa 08:00-18:00","nahe":"Hohenseeden"}],
+["node-11196354081",52.3802,12.26835,{"name":"Hofladen K D Treff","shop":"farm","nahe":"Kade"}],
+["node-11985327249",52.24555,12.31146,{"name":"Bienen-Krüger Imkerei am Fläming","craft":"beekeeper","nahe":"Köpernitz"}],
+["node-11991752699",52.13992,12.48263,{"name":"Gut Schmerwitz - Hofladen","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-17:00; Sa 09:00-16:00","website":"https://www.gut-schmerwitz.de/hofladen/","phone":"+49 33849 9080","addr:street":"Schmerwitz","addr:housenumber":"8","addr:city":"Wiesenburg/Mark"}],
+["node-12285755157",52.16888,12.12399,{"name":"Mandy's Hofladen","shop":"farm","opening_hours":"Mo,We 07:00-11:30; Tu,Th,Fr 14:30-17:00; Sa 06:30-10:30; Su,PH off","nahe":"Lübars"}],
+["node-13301967999",52.4442,12.42876,{"amenity":"vending_machine","vending":"Venison meat; venison sausages; snacks; softdrinks","opening_hours":"24/7","nahe":"Briest"}],
+["node-13353757291",52.3802,12.26228,{"name":"Wildererhütte Kade","operator":"Michael Reiß","shop":"farm","organic":"yes","opening_hours":"Fr 14:00-18:00; Sa 08:30-10:30","website":"https://www.xn--wildererhtte-llb.de/","phone":"+49 172 391 99 30","contact:email":"michareiss21@gmail.com","addr:street":"Unter den Linden","addr:housenumber":"40","addr:city":"Kade"}],
+["node-13472506952",52.36394,12.4107,{"amenity":"vending_machine","vending":"eggs","nahe":"Kirchmöser"}],
+["node-14066043067",52.03829,12.08945,{"name":"Imkerei Matthias Willno","craft":"beekeeper","nahe":"Lindau"}],
+["node-14323179242",52.11458,12.07274,{"name":"Karls Bonbon-Manufaktur","shop":"confectionery","contact:website":"https://karls.de/karls-manufakturen/bonbon-manufaktur/","addr:street":"Münchentor","addr:housenumber":"5","addr:city":"Möckern"}],
+["node-2709242159",52.17227,12.36603,{"name":"Hofladen","shop":"farm","nahe":"Görzke"}],
+["node-3519572593",52.4018,12.33221,{"name":"Gut Herrenhölzer","operator":"Mönich & Streit GbR","shop":"farm","opening_hours":"Mo-Sa 08:00-19:00; Su 08:00-16:00","website":"https://herrenhoelzer.de/","phone":"+49 33839 61686","addr:street":"Gutsstraße","addr:housenumber":"1","addr:city":"Bensdorf"}],
+["node-4265237855",52.47099,12.02262,{"name":"Agrarhof Heringa, Milchtankstelle","operator":"Agrarhof Heringa","amenity":"vending_machine","vending":"milk;food","opening_hours":"24/7","website":"https://agrarhof-heringa.de/","phone":"+49 39343 52624","addr:street":"An den Bergstücken","addr:housenumber":"1","addr:city":"Jerichow"}],
+["node-5417380726",52.40847,12.16041,{"name":"Milchtankstelle","operator":"Agrarhof Heringa","amenity":"vending_machine","vending":"milk","addr:street":"Geschwister-Scholl-Straße","addr:housenumber":"30","addr:city":"Genthin"}],
+["node-7112228920",52.31432,12.00542,{"name":"Bauernscheune","operator":"Agrargenossenschaft Hohenseeden/Parchen eG","shop":"farm","nahe":"Hohenseeden"}],
+["way-1132006416",52.07565,12.01506,{"name":"Göbelpark","amenity":"marketplace","contact:website":"http://goebelpark.de/","contact:phone":"+49 39245 68076","addr:street":"August-Bebel-Straße","addr:housenumber":"29A","addr:city":"Möckern"}],
+["way-328878881",52.49897,12.02553,{"name":"Topfmarkt","amenity":"marketplace","nahe":"Jerichow"}],
+["way-396502245",52.40169,12.14225,{"name":"Hofladen Spargelhof Hoffheinz","shop":"farm","contact:website":"https://www.spargelhof-hoffheinz.de/","contact:phone":"+49 3933 9446231","contact:email":"info@spargelhof-hoffheinz.de","addr:street":"Straße der Freundschaft","addr:housenumber":"56","addr:city":"Genthin"}],
+["way-407426707",52.28878,12.19889,{"name":"Familienimkerei Preuß","craft":"beekeeper","contact:website":"https://preusz.wixsite.com/imkerei","contact:mobile":"+49 152 22004580","contact:email":"imkerei@preusz.net","addr:street":"Gartenstraße","addr:housenumber":"10","addr:city":"Genthin"}],
+["way-413533282",52.35029,12.07477,{"name":"Leinölmühle Parchen","shop":"farm","opening_hours":"Th,Fr 10:00-17:00; Sa 10:00-12:00","contact:website":"https://www.leinoelmuehle-parchen.de/","contact:mobile":"+49 172 3478519","contact:email":"ernst-adolf.kampe@gmx.de","addr:street":"Burger Straße","addr:housenumber":"18","addr:city":"Genthin"}]
+]

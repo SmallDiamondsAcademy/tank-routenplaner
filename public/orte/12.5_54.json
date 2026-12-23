@@ -1,0 +1,21 @@
+[
+["node-10065849048",54.43147,12.67966,{"operator":"Imkerei Schröder","craft":"beekeeper","nahe":"Zingst"}],
+["node-12041279947",54.44715,12.56164,{"name":"Regional- und Kunstmarkt","amenity":"marketplace","opening_hours":"Mo 09:00-13:00","nahe":"Prerow"}],
+["node-13951902118",54.11169,12.52819,{"name":"Der Laden","operator":"Stefan Schmidt","shop":"farm","website":"https://koelzower-hirschgarten.de/","contact:phone":"+49 38228 618870","addr:street":"Rostocker Straße","addr:housenumber":"9","addr:city":"Dettmannsdorf-Kölzow"}],
+["node-411315533",54.19713,12.91987,{"name":"Hof-Laden Zandershagen","shop":"farm","organic":"yes","contact:website":"https://www.hofzandershagen.de","contact:phone":"+49 38322 445","addr:street":"Dorfstraße","addr:housenumber":"20","addr:city":"Richtenberg"}],
+["node-5115555169",54.38541,12.52021,{"name":"Hofladen Gut Darß","shop":"farm","opening_hours":"Sa 09:00-14:00; Mo-Fr 09:00-17:00","website":"https://www.gut-darss.de/","nahe":"Born auf dem Darß"}],
+["node-5868240210",54.43131,12.67984,{"name":"Honigladen","shop":"honey","opening_hours":"Tu, Th 17:00-19:00","addr:street":"Wiesenstraße","addr:housenumber":"4","addr:city":"Zingst"}],
+["node-7204084493",54.44617,12.56827,{"amenity":"vending_machine","vending":"honey","nahe":"Prerow"}],
+["node-7972441457",54.43157,12.67969,{"operator":"Imkerei Schröder","amenity":"vending_machine","vending":"honey","nahe":"Zingst"}],
+["node-8779457109",54.27806,12.65179,{"name":"Ostseemühle","shop":"farm","amenity":"cafe","opening_hours":"Mo-Sa 09:00-17:00","website":"https://www.ostseemühle.de/","nahe":"Heidberg"}],
+["node-9106146891",54.2961,12.52615,{"name":"Hof Walden","shop":"farm","contact:website":"http://hof-walden.de","nahe":"Hessenburg"}],
+["node-9106151113",54.24507,12.62112,{"name":"Salzmanufaktur MV","shop":"spices","opening_hours":"Mo-Sa 10:00-16:00","contact:website":"https://salzmanufaktur-mv.de","phone":"+493822551789","addr:street":"Feldstraße","addr:housenumber":"10","addr:city":"Trinwillershagen"}],
+["node-9106174379",54.22433,12.67878,{"name":"Senfmühle Schlemmin","shop":"farm","contact:website":"https://www.steinmühlensenf.de","addr:street":"Hauptstraße","addr:housenumber":"12","addr:city":"Schlemmin"}],
+["node-937496785",54.32347,12.58169,{"shop":"farm","nahe":"Hermannshof"}],
+["node-9794621846",54.27788,12.65202,{"name":"Ostseemühle","craft":"oil_mill","website":"https://www.ostseemühle.de/","nahe":"Heidberg"}],
+["way-1109624465",54.38778,12.94907,{"name":"Der Cowboy - Hofladen","shop":"farm","addr:street":"Wiesenweg","addr:housenumber":"1","addr:city":"Groß Mohrdorf"}],
+["way-1305193148",54.40959,12.58184,{"name":"Bio- und Regionalmarkt","amenity":"marketplace","opening_hours":"May-Oct We,Fr 09:00-13:00","website":"https://www.erholungsort-wieck-darss.de/kunst-kultur-und-genuss/kulinarisches-und-markt/bio-und-regionalmarkt","addr:street":"Bliesenrader Weg","addr:housenumber":"2","addr:city":"Wieck a. Darß"}],
+["way-1448303206",54.33223,12.93298,{"name":"SoLaWi-Hofladen","shop":"farm","website":"https://mitmachbauernhof.de/hofladen-2","nahe":"Duvendiek"}],
+["way-38482698",54.09469,12.75701,{"amenity":"marketplace","nahe":"Tribsees"}],
+["way-98041719",54.0797,12.71734,{"name":"Imkerei","operator":"Kolschewski","craft":"beekeeper","phone":"+49 173 2073158","addr:street":"Hauptstraße","addr:housenumber":"3","addr:city":"Lindholz"}]
+]

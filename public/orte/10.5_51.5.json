@@ -1,0 +1,23 @@
+[
+["node-10033321625",51.50312,10.79362,{"amenity":"vending_machine","vending":"eggs","website":"https://www.ziegenalm.de","nahe":"Zentrum"}],
+["node-10287668021",51.50592,10.70931,{"name":"Landhandel Mund´s Mühle","operator":"Familie Mund","shop":"farm","organic":"yes","website":"https://www.munds-muehle.de/","addr:street":"Neue Mühle","addr:city":"Werther"}],
+["node-10292256082",51.78263,10.99299,{"name":"Kühlmann's","shop":"farm","opening_hours":"Sep-Oct","nahe":"Timmenrode"}],
+["node-11752636036",51.87027,10.9006,{"name":"Eselwerk","shop":"farm","opening_hours":"\"Nach Absprache\"","contact:website":"https://www.eselwerk.de/","nahe":"Derenburg"}],
+["node-12708176810",51.96494,10.99479,{"name":"Borschtalhof","shop":"farm","addr:street":"Unterdorf Nord","addr:housenumber":"1a","addr:city":"Huy"}],
+["node-12829821969",51.57074,10.95629,{"shop":"farm","addr:street":"Niedergasse","addr:housenumber":"50","nahe":"Stadt Stolberg (Harz)"}],
+["node-13260256182",51.90125,10.56076,{"shop":"farm","product":"potatoes","nahe":"Westerode"}],
+["node-13260256183",51.90426,10.55886,{"shop":"farm","product":"potatoes","nahe":"Westerode"}],
+["node-13260256186",51.90071,10.56125,{"operator":"Bianka Beuleke","shop":"farm","product":"honey","contact:mobile":"+49 176 56 90 66 67","nahe":"Westerode"}],
+["node-13260256190",51.90375,10.56359,{"shop":"farm","product":"eggs","opening_hours":"Fr 07:00+","nahe":"Westerode"}],
+["node-14116311001",51.79689,10.80586,{"shop":"farm","product":"eggs","nahe":"Stadt Elbingerode (Harz)"}],
+["node-2132546211",51.95388,10.56176,{"name":"Marktplatz","amenity":"marketplace","nahe":"Vienenburg"}],
+["node-4187520641",51.63289,10.79109,{"name":"Hofladen Ziegenalm","shop":"farm","opening_hours":"Apr-Oct: We-Su 10:00-17:00; Nov-Mar: Th,Sa,Su 10:00-17:00; Apr-Oct: Mo,Tu off","nahe":"Sophienhof"}],
+["node-443328913",51.6328,10.79115,{"name":"Zur Ziegenalm","shop":"farm","amenity":"restaurant","opening_hours":"Apr-Oct: We,Th,Sa,Su,PH 11:00-17:00; Apr-Oct: Mo,Tu,Fr off; Nov-Mar: Mo-Su,PH off","website":"https://www.ziegenalm.de/","phone":"+49 36331 48235","nahe":"Sophienhof"}],
+["node-6543245359",51.69913,10.71663,{"name":"Brockenbauer - Hofladen","shop":"farm","opening_hours":"Mo-Th 11:00-18:00; Fr,Sa 11:00-21:00; Su 11:00-17:00","contact:website":"https://www.brockenbauer.de/hofladen/","contact:phone":"+49 39457 3312","contact:email":"info@brockenbauer.de","addr:street":"Schierker Weg","addr:housenumber":"13","addr:city":"Oberharz am Brocken"}],
+["node-8218802082",51.56777,10.6432,{"name":"Schuberts Hofladen","shop":"farm","opening_hours":"Mo 09:00-12:00; Tu-Fr 09:00-12:00,15:00-17:00; Sa 09:00-12:00; PH off","website":"https://schuberts-hofladen.de","phone":"+49 5525 535","email":"kontakt@schuberts-hofladen.de","addr:street":"Wiedigshof","addr:housenumber":"5","addr:city":"Walkenried"}],
+["node-9161390070",51.68985,10.78667,{"name":"Hobbyimkerei Scharun","operator":"Stephanie & Holger Scharun","craft":"beekeeper","contact:phone":"+49 39459 70482","addr:street":"Sägemühlenstraße","addr:housenumber":"21","addr:city":"Oberharz am Brocken"}],
+["node-919525757",51.90544,10.8426,{"name":"Mosterei Nehrkorn","shop":"beverages","nahe":"Heudeber"}],
+["node-9364003936",51.90613,10.51206,{"name":"Imkerei Zepezauer","operator":"Christian Zepezauer","craft":"beekeeper","phone":"+49 5322 8930","email":"info@zepezauer-kfz.de","nahe":"Harlingerode"}],
+["way-129537040",51.50911,10.6896,{"name":"Land-Waren-Haus Flarichsmühle","operator":"Flarichsmühle Handel Lücke KG","shop":"farm","organic":"yes","website":"https://www.flarichsmuehle.de","phone":"+4936335 40797","addr:street":"Flarichsmühle","addr:housenumber":"1","addr:city":"Werther"}],
+["way-515285104",51.70196,10.8289,{"name":"Dr. phil W. Greiner","craft":"beekeeper","opening_hours":"We 09:00-15:00","nahe":"Stadt Hasselfelde"}]
+]

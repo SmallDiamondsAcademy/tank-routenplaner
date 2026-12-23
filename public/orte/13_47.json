@@ -1,0 +1,10 @@
+[
+["node-10149925696",47.1384,13.13848,{"name":"fridas bar","shop":"farm","nahe":"Vorderschneeberg"}],
+["node-12177037079",47.27764,13.31038,{"name":"Bio aus dem Tal","shop":"farm","organic":"yes","opening_hours":"Fr 14:00-16:00; Sa-Th,PH off","nahe":"Kleinarl"}],
+["node-2676871582",47.34924,13.20204,{"name":"Bauernladen","shop":"farm","addr:street":"Ing. Ludwig Pech-Straße","addr:housenumber":"1","addr:city":"Sankt Johann im Pongau"}],
+["node-3649482142",47.23666,13.20092,{"name":"Großarler Troadkasten","shop":"farm","addr:street":"Dorfstraße","addr:housenumber":"2","addr:city":"Großarl"}],
+["node-9986760830",47.27763,13.31025,{"name":"SB-Kühlschrank","shop":"farm","opening_hours":"24/7","nahe":"Kleinarl"}],
+["way-1366615291",47.14795,13.28731,{"name":"Talwirt's SB-Shop","shop":"farm","opening_hours":"Mo-Su 07:00-20:00","nahe":"Hüttschlag"}],
+["way-221356739",47.46288,13.25782,{"name":"Bauernladen","shop":"farm","amenity":"restaurant","opening_hours":"Mo-We, Fr-Sa 09:00-17:00","addr:housenumber":"151","addr:city":"Werfenweng","addr:place":"Weng"}],
+["way-401794710",47.36615,13.35757,{"name":"PieberBiene","craft":"beekeeper","nahe":"Reitdorf"}]
+]

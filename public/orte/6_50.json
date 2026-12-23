@@ -1,0 +1,13 @@
+[
+["node-11264497263",50.44974,6.17263,{"name":"Jerseyhof Weywertz","operator":"Harry & Anouk","shop":"farm","organic":"only","opening_hours":"24/7","contact:website":"https://jerseyhofweywertz.be","addr:street":"An der Janskaul","addr:housenumber":"1","addr:city":"Weywertz"}],
+["node-13833188052",50.34745,6.16893,{"operator":"Tömmelhof","amenity":"vending_machine","vending":"meat","opening_hours":"24/7","nahe":"Amel"}],
+["node-13878290997",50.42599,6.20438,{"amenity":"vending_machine","vending":"meat","opening_hours":"24/7","nahe":"Bütgenbach"}],
+["node-13878624669",50.28237,6.12416,{"operator":"Fonk","amenity":"vending_machine","vending":"bread;drinks;eggs;sweets","opening_hours":"24/7","nahe":"Sankt Vith"}],
+["node-13928632832",50.29412,6.48578,{"shop":"farm","nahe":"Reuth"}],
+["node-14499402208",50.33859,6.05261,{"operator":"Rechter Backstube","amenity":"vending_machine","vending":"bread;drinks;eggs;food","opening_hours":"24/7","nahe":"Recht"}],
+["node-6132805131",50.42543,6.02771,{"name":"Unis Verts Paysans","shop":"farm","nahe":"Malmedy"}],
+["node-6331284386",50.04329,6.43809,{"name":"Wanderimkerei Schönecker","operator":"Mario Schönecker","craft":"beekeeper","website":"https://www.wanderimkerei-schoenecker.de/","phone":"+49 6569 3098795","email":"mail@wanderimkerei-schoenecker.de","addr:street":"Hauptstraße","addr:housenumber":"28","addr:city":"Oberweiler"}],
+["way-1372041930",50.32943,6.42313,{"name":"Bio Hof Schneifel","shop":"farm","organic":"only","opening_hours":"24/7","phone":"+49 1708114202","addr:street":"Siedlung","addr:housenumber":"4","addr:city":"Ormont"}],
+["way-167037222",50.25646,6.41253,{"name":"Hof Steinrausch","shop":"farm","addr:street":"Hauptstraße","addr:housenumber":"63","addr:city":"Gondenbrett"}],
+["way-306013971",50.42456,6.03335,{"name":"épicerie des champs","shop":"farm","opening_hours":"Fr 15:00-18:00, Sa 09:30-12:30","website":"https://www.lepiceriedeschamps.be/","addr:street":"Rue Neuve","addr:housenumber":"29","nahe":"Malmedy"}]
+]

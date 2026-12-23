@@ -1,0 +1,15 @@
+[
+["node-10929443961",55.57027,8.75782,{"name":"Rolighed Friland Gårdbutik","shop":"farm","nahe":"Fåborg"}],
+["node-12909399547",55.79915,8.54581,{"name":"KrogHuset Gårdbutik","shop":"farm","product":"egg; oil;honey","website":"https://kroghuset.dk/gaardbutik/","nahe":"Lyne"}],
+["node-12923659353",55.97363,8.60044,{"name":"Lodals Geder","shop":"farm","product":"goat_meat","nahe":"Borris"}],
+["node-12923659355",55.89799,8.80464,{"name":"Håbets Haver","shop":"farm","nahe":"Stakroge"}],
+["node-13021776270",55.51395,8.91017,{"name":"Engholm","shop":"farm","product":"duck","nahe":"Holsted"}],
+["node-13153304210",55.93964,8.87223,{"name":"Holdgaardens Highland","shop":"farm","produce":"beef","nahe":"Karstoft"}],
+["node-4090531749",55.79794,8.57682,{"name":"Hedeagergaard","shop":"farm","product":"meat","website":"https://hedeager.info/","contact:phone":"+45 21784168","email":"info@hedeager.info","nahe":"Ølgod"}],
+["node-8699670797",55.74754,8.68431,{"name":"Lærkeholtgård","shop":"farm","website":"https://www.laerkeholtgaard.dk/","phone":"+45 27829950","nahe":"Skovlund"}],
+["node-8814836351",55.88676,8.57717,{"name":"Ådum Kalkunfarm","shop":"farm","product":"turkey","website":"https://aadumkalkunfarm.dk/","phone":"+45 97376076","nahe":"Tarm"}],
+["node-8815756978",55.98329,8.70589,{"name":"St. Gåsdal Gårdbutik","operator":"Småskala - Gåsdalvej 36 - 6900 Skjern","shop":"farm","product":"meat","website":"https://oekogaardene.dk/","nahe":"Troldhede"}],
+["node-9070798009",55.81338,8.66964,{"name":"Dansk Kvalitetskød","shop":"farm","product":"meat","nahe":"Ølgod"}],
+["node-9326957963",55.57772,8.57705,{"name":"Jesper Svennesen","shop":"farm","nahe":"Vester Nebel"}],
+["way-335203515",55.52631,8.58242,{"name":"Korskro Hestemarked","amenity":"marketplace","nahe":"Skads"}]
+]

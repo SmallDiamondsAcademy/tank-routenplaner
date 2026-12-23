@@ -1,0 +1,16 @@
+[
+["node-10748234688",47.40561,12.89895,{"operator":"Ebengut","amenity":"vending_machine","vending":"food;eggs","nahe":"Maria Alm am Steinernen Meer"}],
+["node-11014434311",47.44711,12.80868,{"name":"Gemüsehütte Stechaubauer","shop":"farm","organic":"only","website":"https://www.stechaubauer.at/","nahe":"Wiesersberg"}],
+["node-12192723219",47.4269,12.84917,{"name":"Bauernladen","shop":"farm","website":"https://www.saalachtaler-bauernladen.at","phone":"+43 6582 74295","addr:street":"Lofererstraße","addr:housenumber":"26","addr:city":"Saalfelden am Steinernen Meer"}],
+["node-14144394036",47.01649,12.52656,{"name":"Hofladen Fröserhof","operator":"Fröserhof","shop":"farm","opening_hours":"Mo-Fr 00:00-24:00","addr:housenumber":"4","addr:city":"Matrei in Osttirol","addr:place":"Proßegg"}],
+["node-3507588233",47.32626,12.78303,{"name":"Hofladen Augut","shop":"farm","opening_hours":"Mo-Fr 08:00-11:30,13:00-17:00; Sa 08:00-11:30","website":"https://www.augut.at/","phone":"+436644810803","addr:street":"Sonnbergweg","addr:housenumber":"4","addr:city":"Zell am See"}],
+["node-4938711918",47.22755,12.99837,{"name":"Heustadlhof","shop":"farm","opening_hours":"Tu,Fr 09:00-18:00; Sa 09:00-12:00","phone":"+43 6544 63032","email":"heustadlhof@rauris.net","addr:street":"Rainbergstraße","addr:housenumber":"20","addr:city":"Rauris"}],
+["node-6783525997",47.37675,12.58473,{"operator":"Feiersinger","amenity":"vending_machine","vending":"meat","nahe":"Hinterglemm"}],
+["node-7741438225",47.19412,12.95675,{"amenity":"vending_machine","vending":"eggs;milk","nahe":"Wörth"}],
+["node-8903551911",47.49741,12.55239,{"name":"Bodnerhof","shop":"farm","nahe":"St. Jakob in Haus"}],
+["node-8972567802",47.41703,12.85085,{"shop":"farm","nahe":"Thor"}],
+["way-1294762038",47.36866,12.80515,{"amenity":"marketplace","nahe":"Mitterhofen"}],
+["way-130544028",47.41815,12.91105,{"name":"Käseverkauf","operator":"Hofkäserei Onemoos","shop":"farm","description":"Käseverkauf in Selbstbedienung","nahe":"Krallerwinkl"}],
+["way-230647908",47.45097,12.81849,{"name":"Imkerei Höttl","craft":"beekeeper","website":"http://www.bienenwelt-saalfelden.at/","addr:housenumber":"17","addr:city":"Saalfelden am Steinernen Meer","addr:place":"Euring"}],
+["way-688744748",47.41758,12.85136,{"shop":"farm","nahe":"Thor"}]
+]

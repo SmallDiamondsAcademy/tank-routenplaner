@@ -1,0 +1,21 @@
+[
+["node-12050770518",53.57523,7.14021,{"name":"Hofladen Hasseler","operator":"Familie Hasseler","shop":"farm","opening_hours":"We-Fr 13:00-18:00","website":"https://www.bauernhof-hasseler.de/hofladen-hasseler.de","phone":"+49 4931168091","addr:street":"Westermarscher Straße","addr:housenumber":"10","addr:city":"Norden"}],
+["node-12395532408",53.59549,7.20592,{"name":"Torfmarkt Norden","amenity":"marketplace","opening_hours":"Mo-Su,PH 00:00-24:00","website":"https://www.norddeich.de/poi/torfmarkt-norden","nahe":"Norden"}],
+["node-12758692915",53.62916,7.30152,{"amenity":"vending_machine","vending":"potatoes","nahe":"Hagermarsch"}],
+["node-13256780567",53.64925,7.25142,{"shop":"farm","nahe":"Ostermarsch"}],
+["node-14032162992",53.53376,7.39356,{"name":"Münkeboer Eier Nest","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","contact:phone":"+49 1511 6557632","addr:street":"Nordmeerer Weg","addr:housenumber":"24","nahe":"Münkeboe"}],
+["node-1863105087",53.59422,7.20987,{"name":"die TEEmanufaktur","shop":"tea","opening_hours":"Mo-Fr 10:00-18:00; Sa 10:00-16:00","contact:website":"https://www.die-teemanufaktur.de/","addr:street":"Neuer Weg","addr:housenumber":"100","addr:city":"Norden"}],
+["node-5783910537",53.62441,7.15859,{"amenity":"vending_machine","vending":"coffee;milk","nahe":"Norddeich"}],
+["node-6172539645",53.54839,7.29546,{"name":"Imker Heiko Schittenhelm","craft":"beekeeper","nahe":"Leezdorf"}],
+["node-7906685484",53.66278,7.29853,{"name":"Hofverkauf. Milchautomat","shop":"farm","organic":"no","nahe":"Hilgenriedersiel"}],
+["node-850797642",53.5152,7.18597,{"name":"Biolandhof Agena-Dreyer","shop":"farm","organic":"only","opening_hours":"Th-Fr 09:00-18:00","website":"https://www.biolandhof-agena.de","phone":"+49 4920 318","email":"info@biolandhof-agena.de","addr:street":"Hagenpolder","addr:housenumber":"1","addr:city":"Krummhörn"}],
+["node-850797931",53.54523,7.19204,{"name":"Freilandgeflügel Tuitjer","shop":"farm","organic":"yes","addr:street":"Groß-Schulenburger-Polder-Weg","addr:housenumber":"1","addr:city":"Norden"}],
+["node-9796823422",53.64589,7.40974,{"name":"Look's frische Landmilch","shop":"farm","description":"Milchtankstelle, Eier, Honig, Kartoffeln","opening_hours":"24/7","phone":"+49 4933 990345","addr:street":"Westerstraße","addr:housenumber":"13","addr:city":"Dornum"}],
+["node-9866313464",53.61645,7.15239,{"name":"Wochenmarkt Norddeich","amenity":"marketplace","opening_hours":"Apr-Oct: Fr 08:00-13:00; PH off","contact:website":"https://www.norddeich.de/tagestour/norden-entdecken/wochenmarkt","nahe":"Norddeich"}],
+["relation-20083043",53.59524,7.20513,{"name":"Marktplatz Norden","amenity":"marketplace","nahe":"Norden"}],
+["way-1466868805",53.59524,7.20513,{"name":"Marktplatz Norden","amenity":"marketplace","opening_hours":"24/7","nahe":"Norden"}],
+["way-1509522392",53.60962,7.39736,{"name":"Hofladen Ostarle","shop":"farm","opening_hours":"09:00-sunset","website":"https://www.ferienhof-ostarle.de/unser-hofladen/","phone":"+49 172 4385191","email":"hesa@ewe.net","addr:street":"Dornumer Weg","nahe":"Arle"}],
+["way-171587612",53.58635,7.34653,{"name":"Wochenmarkt","amenity":"marketplace","nahe":"Großheide"}],
+["way-200330292",53.53353,7.26344,{"amenity":"marketplace","nahe":"Osteel"}],
+["way-98608648",53.64941,7.43562,{"name":"Poppinga Obsthof","operator":"Onno Poppinga","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; Sa 09:00-13:00; Su off","contact:website":"https://www.poppinga-obsthof.de/","contact:phone":"+49 4933 2466","contact:email":"info@poppinga-obsthof.de","addr:street":"Accumer Riege","addr:housenumber":"19","addr:city":"Dornum"}]
+]

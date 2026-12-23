@@ -1,0 +1,15 @@
+[
+["node-10771163743",53.57064,13.69384,{"name":"Milchschafhof am Fuchsberg","operator":"Oliver Barf","shop":"farm","product":"cheese;meat;sausage;pelt;wool","description":"Nur Produkte vom Schaf. Bietet auch Hofführungen, Verkostung und Grillen an.","organic":"yes","opening_hours":"Fr 14:00-18:00; \"nach Vereinbarung\"","contact:website":"https://milchschafhof-am-fuchsberg.de/hofladen/","contact:mobile":"+49 15758843863","contact:email":"milchschafhof@posteo.de","addr:street":"Dorfstraße Schönhausen","addr:housenumber":"45","addr:city":"Schönhausen"}],
+["node-11247816526",53.85601,13.68821,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Anklam"}],
+["node-12997936994",53.99708,13.59271,{"shop":"farm","nahe":"Wrangelsburg"}],
+["node-6687616248",53.92391,13.95001,{"name":"Ferienwohnungen Ramona's , Hofladen & Imbiss geschlossen","shop":"farm","amenity":"fast_food","website":"https://hofladen-schiemann-krienke.jimdofree.com/","addr:street":"Dorfstraße-Krienke","addr:housenumber":"3","addr:city":"Rankwitz"}],
+["node-814803643",53.9042,13.76839,{"name":"Hoefeladen Esslust","operator":"Kristin Wegner","shop":"farm","organic":"yes","opening_hours":"Mo-Fr 09:00-18:00; Sa 10:00-16:00; PH off","website":"https://hoefeladen-esslust.de/","phone":"+49 3971 258964","email":"info@hoefeladen-esslust.de","addr:street":"Libnow","addr:housenumber":"7a","addr:city":"Murchin"}],
+["node-8570208738",53.51909,13.57123,{"operator":"Bienenwirtschaft Meißen GmbH","craft":"beekeeper","description":"Produktionsstandort der Bienenwirtschaft Meißen GmbH","contact:website":"https://www.bienenwirtschaft.de/","addr:street":"Oertzenhof","addr:housenumber":"9","addr:city":"Woldegk"}],
+["node-9396916445",53.82879,13.568,{"name":"Lohnmosterei Konrad","shop":"farm","contact:phone":"+49 39728 52484","addr:street":"Ausbau","addr:housenumber":"1","addr:city":"Postlow"}],
+["node-9655818710",53.51179,13.7846,{"name":"Gut Ravensmühle","shop":"farm","organic":"only","website":"https://www.gut-ravensmuehle.com/","nahe":"Ziegelhausen"}],
+["node-9774563910",53.66681,13.88459,{"name":"Straußenfarm","shop":"farm","opening_hours":"Fr 16:00-18:00; Sa 10:00-18:00","nahe":"Ferdinandshof"}],
+["node-9774827102",53.65356,13.87747,{"name":"Bauerngarten","shop":"farm","nahe":"Ferdinandshof"}],
+["way-199094830",53.94353,13.86143,{"name":"Mosterei Nowack","shop":"greengrocer","nahe":"Lassan"}],
+["way-233692786",53.85223,13.96318,{"name":"Inselkäserei Usedom","operator":"Steffen Schultze","shop":"farm","opening_hours":"Mo-Sa 10:00-17:00; Su 13:00-17:00","contact:website":"https://www.inselkaese.de/","contact:phone":"+49 38372 76139","contact:email":"info@inselkaese.de","addr:street":"Welzin","addr:housenumber":"30","addr:city":"Welzin"}],
+["way-369527875",53.97901,13.55421,{"name":"Ostseeländer Bio-Hofladen","shop":"farm","organic":"yes","opening_hours":"Tu-Sa 10:00-17:00; PH off","contact:website":"http://www.ostseeländer-biowelt.de","contact:phone":"+49 38355 689 82 8","addr:street":"Gustav-Jahn-Straße","addr:housenumber":"17","addr:city":"Züssow"}]
+]

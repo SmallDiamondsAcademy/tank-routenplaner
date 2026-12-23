@@ -1,0 +1,20 @@
+[
+["node-11868314993",55.66157,9.62611,{"name":"Får på Bjerget","shop":"farm","product":"lamb_meat","website":"http://faarpaabjerget.dk/","nahe":"Andkær"}],
+["node-12386331885",55.63324,9.68418,{"name":"Din Bilauktion.dk","operator":"Dinbilauktion.dk ApS","amenity":"marketplace","product":"cars","website":"http://www.dinbilauktion.dk/","nahe":"Elbæk"}],
+["node-13065643009",55.64237,9.70826,{"name":"Kæragergård Grisen","shop":"farm","product":"pork","phone":"+45 30241468","nahe":"Gårslev"}],
+["node-13074291525",55.80306,9.78163,{"name":"Det lille Økori","shop":"farm","produce":"vegetables","website":"https://detlilleoekori.dk/","nahe":"Ølsted"}],
+["node-13075659787",55.77295,9.89577,{"name":"Gyldenlund","shop":"farm","produce":"flour","website":"https://www.gyldenlund.info/","phone":"+45 22247776","email":"info@gyldenlund.info","nahe":"Rårup"}],
+["node-13514796501",55.98741,9.72989,{"name":"Højmark Gårdbutik","shop":"farm","nahe":"Vestbirk"}],
+["node-14167306979",55.56543,9.75628,{"amenity":"marketplace","opening_hours":"We,Sa 07:00-14:00","nahe":"Fredericia"}],
+["node-4354864407",55.62805,9.50272,{"name":"Rødmose","shop":"farm","organic":"yes","website":"https://www.roedmose.dk/","phone":"+45 51242207","nahe":"Ny Højen"}],
+["node-9005212970",55.50628,9.85395,{"name":"Hovkrogvej 35","shop":"farm","product":"eggs","nahe":"Vejlby Fed"}],
+["node-9020718517",55.53292,9.58969,{"name":"Hos Fru Nielsen","shop":"farm","product":"meat;vegetables","phone":"+45 26733940","nahe":"Taulov"}],
+["node-9020977202",55.56965,9.7289,{"name":"Arne Christensen","shop":"farm","product":"vegetables","nahe":"Vasedal"}],
+["node-9025392353",55.60904,9.50926,{"name":"Rydskovgård","shop":"farm","product":"meat","website":"http://rydskovgaard.dk/index.php/gardbutik/salg-fra-gardbutik","phone":"+45 20276987","nahe":"Viuf"}],
+["node-9043670501",55.6432,9.61584,{"name":"Ravnsminde","shop":"farm","product":"poultry;honey","website":"https://ravnsminde.com/gaardudsalg/","phone":"+45 20912606","nahe":"Skærup"}],
+["node-9043734825",55.61863,9.76142,{"name":"Bøgeskovgård","shop":"farm","product":"vegetables","nahe":"Bøgeskov"}],
+["node-9066920309",55.67772,9.63224,{"name":"Munkebjerg Øko frugtplantage","shop":"farm","product":"fruit;vegetables","nahe":"Andkær"}],
+["node-9070797996",55.70117,9.8832,{"name":"Lærkehaven","shop":"farm","product":"vegetables","website":"https://xn--lrkehaven-g3a.dk/","phone":"+45 50274604","nahe":"Barrit"}],
+["node-9207395177",55.99269,9.95037,{"name":"Båstrup Skovgård","shop":"farm","product":"meat","website":"https://baastrupskovgaard.dk/","phone":"+45 53544290","nahe":"Hylke"}],
+["node-9223913247",55.92013,9.87971,{"name":"Tolstrup Æbler","shop":"farm","product":"apples","nahe":"Gedved"}]
+]

@@ -1,0 +1,9 @@
+[
+["node-14300568021",52.34422,14.55362,{"amenity":"marketplace","nahe":"Frankfurt (Oder)"}],
+["node-3534500271",52.09232,14.6325,{"name":"Neuzeller Bauernmarkt","operator":"Agrargenossenschaft Neuzelle e.G.","amenity":"marketplace","addr:street":"Lindenpark","addr:housenumber":"1","addr:city":"Neuzelle"}],
+["node-3534526887",52.09103,14.63149,{"name":"Früchtequelle Neuzelle Großhandels-Import GmbH","operator":"Agrargenossenschaft Neuzelle","amenity":"marketplace","addr:street":"Lindenpark","addr:housenumber":"11","addr:city":"Neuzelle"}],
+["node-5552851209",52.38014,14.52094,{"name":"Milchtankstelle","operator":"Erzeugergemeinschaft Kliestow GbR","shop":"farm","amenity":"vending_machine","vending":"milk","organic":"yes","opening_hours":"24/7","addr:street":"Lebuser Chaussee","addr:housenumber":"16","addr:city":"Frankfurt (Oder)"}],
+["node-8593288703",52.37009,14.52703,{"name":"Imkerei Theis","craft":"beekeeper","nahe":"Kliestow"}],
+["node-8593428111",52.3701,14.52729,{"name":"Honigautomat","amenity":"vending_machine","vending":"honey","description":"Automat für Honig","opening_hours":"24/7","nahe":"Kliestow"}],
+["way-44849252",52.14928,14.62977,{"name":"Bauernmarkt","amenity":"marketplace","opening_hours":"Mo-Su 00:00-24:00","nahe":"Eisenhüttenstadt"}]
+]

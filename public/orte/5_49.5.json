@@ -1,0 +1,15 @@
+[
+["node-11212695851",49.94284,5.11996,{"name":"Les Abys","craft":"beekeeper","nahe":"Opont"}],
+["node-11217316204",49.80056,5.48984,{"name":"Bernard Pyckhout","shop":"farm","nahe":"Bernimont"}],
+["node-11233195331",49.77857,5.47478,{"name":"Élevage de Les Fossés","shop":"farm","phone":"+32 63 60 07 93","email":"lambert.francis.eleveur1@gmail.com","nahe":"Les Fossés"}],
+["node-12344715633",49.70021,5.25928,{"shop":"farm","nahe":"Chassepierre"}],
+["node-5044921381",49.59722,5.45115,{"shop":"farm","nahe":"Sommethonne"}],
+["node-5181650494",49.78256,5.48034,{"name":"Ferme De Pâques","operator":"Raphaël Paquet","shop":"farm","organic":"yes","phone":"+32 496 89 14 88","email":"raphaelpaquet@yahoo.fr","addr:street":"Rue des Combattants","addr:housenumber":"19","addr:city":"Les Fossés"}],
+["node-5325508066",49.70797,5.42143,{"name":"Les Pâturages de la Semois","shop":"farm","produce":"meat","opening_hours":"Fr-Sa 09:30-12:30, 14:00-19:00; Su 10:00-12:30","phone":"+32 61 32 99 34","addr:street":"Rue de Suxy","addr:housenumber":"51","addr:city":"Les Bulles"}],
+["node-7099821977",49.83414,5.31263,{"name":"Marché d'Orgeo","shop":"farm","opening_hours":"Sa 15:00-18:30","addr:street":"Rue Notre-Dame","addr:housenumber":"18","addr:city":"Orgeo"}],
+["node-7900456794",49.80252,5.48781,{"name":"La Ferme de Habaru","shop":"farm","opening_hours":"Tu 10:00-12:00, 14:30-18:00, Th 14:30-18:00; Fr 14:30-18:00; Sa 09:30-13:00","website":"https://lafermedehabaru.be","phone":"+32 495 50 30 74","email":"belche.leyder@skynet.be","nahe":"Bernimont"}],
+["node-7925089361",49.85496,5.37919,{"name":"Ferme du Grand Enclos","shop":"farm","organic":"only","website":"https://www.cooperativedugrandenclos.be","phone":"+32 474 65 71 79","nahe":"Grandvoir"}],
+["node-8026112126",49.67861,5.43423,{"name":"Ferme de l'Espérance","shop":"farm","opening_hours":"Mar-Oct We 14:00-17:00; Fr 16:00-19:00; Sa 11:00-12:00, 14:00-17:00","phone":"+32 498 22 20 48","nahe":"Prouvy"}],
+["node-8026120933",49.57606,5.4958,{"name":"La ferme de Rosière","shop":"farm","product":"meat","opening_hours":"Tu, Th 13:00-19:00; We, Fr 09:00-13:00, 16:00-19:00; Sa 09:00-18:00","phone":"+32 471 88 13 91;+32 63 21 85 04","email":"fermederosiere@gmail.com","addr:street":"Rue de la Source","addr:housenumber":"119","addr:city":"Houdrigny"}],
+["node-8375338128",49.90695,5.36716,{"name":"Réseau Paysan","shop":"farm","opening_hours":"Tu-Th 14:00-18:00; Fr-Sa 09:30-18:00","website":"https://www.reseau-paysan.be","phone":"+32 498 69 31 38","email":"info@reseau-paysan.be","addr:street":"Rue de Grandvoir","addr:housenumber":"1A","addr:city":"Libramont-Chevigny"}]
+]

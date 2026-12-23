@@ -1,0 +1,6 @@
+[
+["node-11711216287",49.49947,6.44078,{"amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Borg"}],
+["node-1308008950",49.49332,6.43104,{"name":"Bauer Ehl","shop":"farm","description":"Erdbeeren zum selber pflücken","nahe":"Borg"}],
+["node-9297341815",49.47604,6.44432,{"name":"Imkerei Timmer","operator":"Maria Timmer","craft":"beekeeper","description":"Alles rund im Honig\nMitglied der Viezstraße / Route du Cidre","phone":"+49 6868 253","email":"remy.timmer@t-online.de","addr:street":"Leukstraße","addr:housenumber":"6","addr:city":"Perl"}],
+["way-131409189",49.47874,6.08479,{"name":"Place de l'Hôtel de Ville","amenity":"marketplace","opening_hours":"Th 08:00-12:30","nahe":"Dudelange"}]
+]

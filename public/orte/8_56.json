@@ -1,0 +1,15 @@
+[
+["node-11876741278",56.26347,8.15685,{"name":"Vedersø Vildt Gårdbutik","shop":"farm","nahe":"Sønder Nissum"}],
+["node-12672740562",56.14796,8.15789,{"name":"Butik","shop":"farm","website":"https://www.jettesstrudsefarm.dk","nahe":"Kloster"}],
+["node-13098225764",56.35541,8.44248,{"name":"Vester Burlund","shop":"farm","produce":"blueberry","nahe":"Bur"}],
+["node-7504666708",56.1479,8.15814,{"name":"Jettes Strudsefarm","shop":"farm","amenity":"cafe","opening_hours":"Feb-Nov: 10:00-16:30; Fr-Sa off","website":"https://www.jettesstrudsefarm.dk/","nahe":"Kloster"}],
+["node-8618637735",56.42356,8.34324,{"name":"Klosterhedens Vildt","shop":"farm","website":"https://klosterhedensvildt.dk/","phone":"+45 97471346","nahe":"Bækmarksbro"}],
+["node-8660789531",56.10576,8.41706,{"name":"Lervanggård","shop":"farm","product":"fruit","website":"https://lervanggaard.dk/","phone":"+45 29268962","nahe":"Ølstrup"}],
+["node-8814836352",56.11064,8.38946,{"name":"Gårdbutikken på Flytkær","shop":"farm","product":"chicken","nahe":"Ølstrup"}],
+["node-9171956952",56.09525,8.29524,{"name":"Havebasen","shop":"farm","nahe":"Østerby"}],
+["node-9223556645",56.31843,8.14645,{"name":"Fjand Gårdbutik","shop":"farm","website":"https://fjand-gaardbutik.dk/","phone":"+45 97496460","email":"info@fjand-gaardbutik.dk","nahe":"Sønder Nissum"}],
+["node-9233656675",56.36597,8.43379,{"name":"Burtikken","shop":"farm","product":"vegetables","phone":"+45 23493518","nahe":"Bur"}],
+["node-9233656676",56.38198,8.2093,{"name":"Natur og Anlæg","shop":"farm","nahe":"Thorsminde"}],
+["node-9283167392",56.40305,8.32994,{"name":"Kræmmergaard","shop":"farm","product":"vegetables","website":"https://www.xn--krmmergrd-c3af.dk/","nahe":"Bækmarksbro"}],
+["node-9283167395",56.4067,8.46807,{"name":"DK Kød","shop":"farm","craft":"caterer","product":"meat","website":"https://xn--grillkd-v1a.dk/","nahe":"Asp"}]
+]

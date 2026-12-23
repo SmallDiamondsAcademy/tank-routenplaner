@@ -1,0 +1,14 @@
+[
+["node-10239547651",53.32456,11.49841,{"name":"Ludwigsluster Wochenmarkt","operator":"Stadt Ludwigslust","amenity":"marketplace","website":"https://ludwigslust.de/lebensqualitaet-und-familie/wochenmarkt/","nahe":"Ludwigslust"}],
+["node-10877132404",53.09891,11.09629,{"name":"Wochenmarkt Dannenberg","amenity":"marketplace","opening_hours":"Th 08:00-13:00","nahe":"Dannenberg (Elbe)"}],
+["node-12368508900",53.21287,11.33193,{"name":"Dani's Saft-Laden","shop":"farm","nahe":"Malliß"}],
+["node-12381022958",53.41961,11.29909,{"name":"Glücks-Ei","shop":"farm","website":"https://www.glücks-ei.de/","nahe":"Moraas"}],
+["node-13740146660",53.02478,11.4657,{"name":"Hofladen Schloss Gartow","operator":"Gräflich Bernstorff‘sche Betriebe","shop":"farm","opening_hours":"Fr 11:30-16:30; Sa 11:00-12:00","website":"https://bernstorff.de/","addr:street":"Hauptstraße","addr:housenumber":"6","nahe":"Gartow"}],
+["node-13740152728",53.05568,11.42825,{"name":"Hofkiste Fam. Brünicke","shop":"farm","nahe":"Brünkendorf"}],
+["node-14052390209",53.44052,11.25071,{"shop":"farm","nahe":"Sudenhof"}],
+["node-1471164600",53.43754,11.18163,{"name":"Froh","craft":"beekeeper","nahe":"Kietz"}],
+["node-3421746797",53.39491,11.49838,{"name":"Hof Denissen","shop":"farm","contact:website":"https://hof-denissen.de","contact:phone":"+49 38753 889231","addr:street":"Ludwigsluster Straße","addr:housenumber":"21","addr:city":"Wöbbelin"}],
+["node-6183561167",53.29744,11.08538,{"name":"Imkerei Rohde","operator":"Christian Rohde","craft":"beekeeper","website":"http://www.honig-domaene.de/","contact:website":"http://honig-domaene.de/","phone":"+49 1525 6146968","email":"drohnerohde@web.de","contact:email":"drohnerohde@web.de","addr:street":"Marienstraße","addr:housenumber":"15","addr:city":"Lübtheen"}],
+["way-114447922",53.43578,11.18673,{"name":"Rathausplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Kietz"}],
+["way-502391944",53.08249,11.19487,{"name":"Biohof Linde","operator":"Jürgen Linde","shop":"farm","description":"Bioland zertifizierter Rindermast- und Legehennenbetrieb mit eigenem Biofutteranbau","organic":"only","opening_hours":"\"nach Vereinbarung\"","phone":"+49 5865 1087","email":"linde.juergen@t-online.de","addr:street":"Alte Dorfstraße","addr:housenumber":"27","addr:city":"Gusborn"}]
+]

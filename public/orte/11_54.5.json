@@ -1,0 +1,13 @@
+[
+["node-10724209215",54.72616,11.45883,{"name":"Bakkemosegård","shop":"farm","nahe":"Holeby"}],
+["node-11809501067",54.78334,11.41178,{"name":"Østofte Hedegaard Hereford","shop":"farm","product":"meat","nahe":"Nørreballe"}],
+["node-12830076209",54.79867,11.19096,{"name":"Solbjerggaard","shop":"farm","product":"meat","opening_hours":"\"by appointment\"","website":"https://www.solbjerggaard.com/g%C3%A5rdbutik","phone":"+45 24875897","nahe":"Lienlund"}],
+["node-3740133179",54.8307,11.44792,{"name":"Bandholm Frugtplantage Gårdbutik","shop":"farm","produce":"apples","nahe":"Bandholm"}],
+["node-4364641458",54.50138,11.21637,{"name":"Honigmanufaktur Fehmarn","craft":"beekeeper","description":"www.honigmanufaktur-fehmarn.de","nahe":"Puttgarden"}],
+["node-8893385876",54.89278,11.35285,{"name":"Bakkemosegaard","shop":"farm","product":"beef","phone":"+45 40595185","nahe":"Birket"}],
+["node-8907088886",54.91059,11.48413,{"name":"Lilleø Gårdbutik","shop":"farm","craft":"winery"}],
+["node-8907088897",54.94723,11.46752,{"name":"Fejø Frilandskvæg","shop":"farm","product":"beef","website":"https://fejoefrilandskvaeg.wordpress.com/","nahe":"Sønderby"}],
+["node-8907088905",54.94942,11.42481,{"name":"Inges frugt","shop":"farm","product":"fruit;jam;vegetables"}],
+["node-9159414863",54.86771,11.42938,{"name":"Susie Ris Jakobsen Kødformidling","operator":"Småskala - Blanshovedvej 13 - Bandholm","shop":"farm","product":"meat","nahe":"Bandholm"}],
+["node-9167761255",54.85597,11.07307,{"name":"Hans Jesper Christensen","shop":"farm","product":"apple_juice","nahe":"Sandby"}]
+]
