@@ -41,3 +41,9 @@ test('Hof-Seite unter pages.dev verweist auf die Hauptadresse', () => {
   assert.ok(html.includes(`<link rel="canonical" href="${HAUPTADRESSE}/hof/hof-soehne-mkx3a9b2c">`));
   assert.ok(!html.includes('tank-routenplaner.pages.dev'));
 });
+
+test('Erzeuger eintragen: neue Adresse führt zum Formular, die alte bleibt', () => {
+  assert.match(lies('_redirects'), /^\/erzeuger-eintragen \/hof-eintragen 200$/m);
+  assert.ok(existsSync(new URL('../public/hof-eintragen.html', import.meta.url)));
+  assert.match(lies('hof-eintragen.html'), /<h2 id="hof-titel">Erzeuger eintragen<\/h2>/);
+});

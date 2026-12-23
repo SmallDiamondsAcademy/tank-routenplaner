@@ -1,4 +1,4 @@
-// Seite „Dein Hof in der App“: Hofläden tragen sich selbst ein und pflegen ihren Eintrag.
+// Seite „Erzeuger eintragen“: Erzeuger tragen sich selbst ein und pflegen ihren Eintrag.
 // Bearbeitet wird über einen geheimen Link (…/hof-eintragen.html#b=<id>.<geheim>). Der Teil nach # geht nie an
 // den Server und nicht in fremde Protokolle; die App schickt ihn nur im Header x-hof-schluessel mit.
 // Dieses Gerät merkt sich den Link zusätzlich, damit der Hof ohne Suchen zurückkommt.
@@ -67,7 +67,7 @@ function setzeLage(ll, zoomen = true) {
   karte();
   if (!map) return;
   if (!marker) {
-    marker = L.marker(lage, { draggable: true, title: 'Dein Hof' }).addTo(map);
+    marker = L.marker(lage, { draggable: true, title: 'Dein Betrieb' }).addTo(map);
     marker.on('dragend', () => { const p = marker.getLatLng(); setzeLage([p.lat, p.lng], false); });
   } else marker.setLatLng(lage);
   if (zoomen) map.setView(lage, 16);
@@ -84,7 +84,7 @@ async function adresseSuchen() {
     const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`);
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Adresssuche fehlgeschlagen');
-    if (!body.results?.length) throw new Error('Adresse nicht gefunden. Tipp einfach auf der Karte auf deinen Hof.');
+    if (!body.results?.length) throw new Error('Adresse nicht gefunden. Tipp einfach auf der Karte auf deinen Betrieb.');
     const [lon, lat] = body.results[0].coord;
     setzeLage([lat, lon]);
     meldung('Gefunden. Stimmt die Nadel? Sonst zieh sie an die richtige Stelle.');
@@ -98,7 +98,7 @@ async function adresseSuchen() {
 
 const SUCH_KM = 10;
 const NACHBAR_KM = 1;
-let gefunden = []; // Höfe aus beiden Listen, zum Übernehmen
+let gefunden = []; // Erzeuger aus beiden Listen, zum Übernehmen
 let nachbarTimer = null;
 
 function trefferHtml(h) {
@@ -107,7 +107,7 @@ function trefferHtml(h) {
   const km = h.km.toLocaleString('de-DE', { maximumFractionDigits: 1 });
   return `<li><div><strong>${esc(h.name)}</strong><span class="meta small">${h.art !== 'hofladen' ? `${artName(h)} · ` : ''}${wo ? `${esc(wo)} · ` : ''}${km} km entfernt</span></div>
     ${h.eingetragen ? '<span class="meta small">Schon selbst eingetragen. Nutze den Bearbeitungslink.</span>'
-    : `<button type="button" class="ghost compact" data-mein-hof="${nr}">Das ist mein Hof</button>`}</li>`;
+    : `<button type="button" class="ghost compact" data-mein-hof="${nr}">Das ist mein Betrieb</button>`}</li>`;
 }
 
 function verknuepfungZeigen() {
@@ -124,7 +124,7 @@ async function ortSuchen() {
   if (ort.length < 2) { status.textContent = 'Bitte gib deinen Ort oder deine Postleitzahl ein.'; return; }
   const knopf = $('#hof-ort-knopf');
   knopf.disabled = true;
-  status.textContent = 'Suche Höfe …';
+  status.textContent = 'Suche Betriebe …';
   $('#hof-treffer').innerHTML = '';
   try {
     const res = await fetch(`/api/geocode?q=${encodeURIComponent(ort)}`);
@@ -134,7 +134,7 @@ async function ortSuchen() {
     const [lon, lat] = body.results[0].coord;
     const hoefe = (await vorhandeneHoefe([lat, lon], SUCH_KM)).filter((h) => !eigenerEintrag(h));
     status.textContent = hoefe.length ? `${hoefe.length} im Umkreis von ${SUCH_KM} km um ${body.results[0].label}. Nicht dabei? Dann füll einfach das Formular aus.`
-      : 'Hier kennt die App noch keinen Hof. Füll einfach das Formular aus.';
+      : 'Hier kennt die App noch keinen Betrieb. Füll einfach das Formular aus.';
     $('#hof-treffer').innerHTML = hoefe.map(trefferHtml).join('');
   } catch (err) {
     status.textContent = `${err.message} Du kannst das Formular trotzdem ausfüllen.`;
@@ -172,7 +172,7 @@ function uebernehmen(h) {
   for (const id of schluessel ? [] : d.produkte) kategorieAnkreuzen(id);
   if (d.oeffnungsplan && !zeitenPlan()) zeitenZeigen(d.oeffnungsplan);
   if (!lage) setzeLage([d.lat, d.lng]);
-  meldung(schluessel ? 'Verknüpft. Bitte noch speichern. Der alte Eintrag verschwindet, sobald dein Hof bestätigt ist.' : 'Übernommen. Bitte prüf die Angaben und ergänze, was fehlt.');
+  meldung(schluessel ? 'Verknüpft. Bitte noch speichern. Der alte Eintrag verschwindet, sobald dein Betrieb bestätigt ist.' : 'Übernommen. Bitte prüf die Angaben und ergänze, was fehlt.');
   $('#hof-vorhanden').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -459,7 +459,7 @@ function maerkteZeigen() {
 
 async function maerkteSuchen() {
   const status = $('#hof-maerkte-status');
-  if (!lage) { status.textContent = 'Setz bitte zuerst oben die Nadel auf deinen Hof, dann suchen wir drumherum.'; return; }
+  if (!lage) { status.textContent = 'Setz bitte zuerst oben die Nadel auf deinen Betrieb, dann suchen wir drumherum.'; return; }
   const knopf = $('#hof-maerkte-suchen');
   knopf.disabled = true;
   status.textContent = 'Suche Wochenmärkte …';
@@ -627,7 +627,7 @@ function formularFuellen(d, email) {
 
 const STATUS = {
   pruefung: ['Wird angeschaut', 'Wir schauen uns deinen Eintrag kurz an, solange ist er nicht zu sehen. Ändern kannst du ihn trotzdem.'],
-  aktiv: ['Sichtbar', 'Dein Hof ist in der App für alle sichtbar. Änderungen erscheinen sofort nach dem Speichern.'],
+  aktiv: ['Sichtbar', 'Dein Betrieb ist in der App für alle sichtbar. Änderungen erscheinen sofort nach dem Speichern.'],
   abgelehnt: ['Ausgeblendet', 'Dein Eintrag ist zurzeit nicht sichtbar. Hast du ihn überarbeitet und gespeichert, schauen wir ihn uns noch einmal an.'],
 };
 
@@ -642,33 +642,33 @@ function statusZeigen(hof) {
     <h3><span class="badge badge-${hof.status === 'aktiv' ? 'umgesetzt' : hof.status}">${esc(titel)}</span> ${esc(hof.daten.name)}</h3>
     <p>${esc(text)}</p>
     ${hof.grund ? `<p class="meta"><strong>Hinweis vom Betreiber:</strong> ${esc(hof.grund)}</p>` : ''}
-    ${hof.entwurf ? '<p class="meta">Diesen Hof hat hier anscheinend schon jemand eingetragen. Wir schauen kurz nach, bis dahin sehen Nutzer die vorige Fassung.</p>' : ''}
-    ${hof.status === 'aktiv' && hof.sofortPause ? '<p class="meta"><strong>Deine Specials und Termine werden gerade geprüft</strong> und sind solange nicht zu sehen. Dein Hof selbst bleibt sichtbar.</p>' : ''}
+    ${hof.entwurf ? '<p class="meta">Diesen Betrieb hat hier anscheinend schon jemand eingetragen. Wir schauen kurz nach, bis dahin sehen Nutzer die vorige Fassung.</p>' : ''}
+    ${hof.status === 'aktiv' && hof.sofortPause ? '<p class="meta"><strong>Deine Specials und Termine werden gerade geprüft</strong> und sind solange nicht zu sehen. Dein Betrieb selbst bleibt sichtbar.</p>' : ''}
     ${hof.status === 'aktiv' && !hof.sofortPause && hof.specials?.length ? `<p class="meta">🎁 ${hof.specials.length} ${hof.specials.length === 1 ? 'Special ist' : 'Specials sind'} eingetragen.</p>` : ''}
     <p class="meta small">Zuletzt geändert: ${new Date(hof.updatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}</p>
     ${bestaetigungBox(hof)}
     ${hofSeiteBox(hof)}`;
   hofSeiteBinden(el);
   bestaetigungBinden(el);
-  $('#hof-titel').textContent = 'Deinen Hof verwalten';
+  $('#hof-titel').textContent = 'Deinen Eintrag verwalten';
   $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preise, Saison-Specials, Öffnungszeiten und Kontakt. Speichern genügt, dann sehen es alle.';
   document.querySelector('.hof-schritte').hidden = true;
   $('#hof-senden').textContent = 'Änderungen speichern';
   $('#hof-loeschen').hidden = false;
 }
 
-// „Bestätigter Hof“: Link auf die eigene Webseite setzen und prüfen lassen. Ohne Webseite ruft der Betreiber an.
+// „Bestätigter Erzeuger“: Link auf die eigene Webseite setzen und prüfen lassen. Ohne Webseite ruft der Betreiber an.
 function bestaetigungBox(hof) {
   if (hof.status === 'abgelehnt') return '';
   if (hof.bestaetigt) {
-    return `<div class="hof-seite-box"><h4>✓ Bestätigter Hof</h4>
+    return `<div class="hof-seite-box"><h4>✓ Bestätigter Erzeuger</h4>
       <p class="meta">Alle sehen das Häkchen an deinem Eintrag. Änderst du den Namen, den Ort, den Karteneintrag oder die Lage um mehr als einen Kilometer, musst du dich neu bestätigen.</p></div>`;
   }
   const code = `<a href="${location.origin}${hofPfad({ id: hof.id, name: hof.daten.name })}">Finde uns auf Goldroute</a>`;
   return `<div class="hof-seite-box" id="bestaetigen">
-      <h4>Hol dir das Häkchen „Bestätigter Hof“</h4>
-      <p class="meta">Bis dahin steht an deinem Eintrag „noch nicht bestätigt“${hof.daten.osm ? ', und der alte Karteneintrag bleibt daneben stehen' : ''}. So kann sich niemand als dein Hof ausgeben.</p>
-      ${hof.webFund ? '<p class="meta"><strong>Wir haben den Link auf deiner Webseite gefunden</strong> und vergleichen sie noch kurz mit deinem Hof. Du musst nichts mehr tun.</p>' : `
+      <h4>Hol dir das Häkchen „Bestätigter Erzeuger“</h4>
+      <p class="meta">Bis dahin steht an deinem Eintrag „noch nicht bestätigt“${hof.daten.osm ? ', und der alte Karteneintrag bleibt daneben stehen' : ''}. So kann sich niemand als dein Betrieb ausgeben.</p>
+      ${hof.webFund ? '<p class="meta"><strong>Wir haben den Link auf deiner Webseite gefunden</strong> und vergleichen sie noch kurz mit deinem Betrieb. Du musst nichts mehr tun.</p>' : `
       <p class="meta"><strong>Mit eigener Webseite:</strong> Setz diesen Link auf deine Startseite, oder bitte den, der sie betreut. Dann tipp auf „Jetzt prüfen“.
         Hast du die Preisliste mit dem Einbau-Code schon auf der Startseite, genügt das auch.</p>
       <textarea class="hof-einbau-code" readonly rows="5" aria-label="Link für deine Webseite">${esc(code)}</textarea>
@@ -740,7 +740,7 @@ function hofSeiteBox(hof) {
   const url = `${location.origin}${hofPfad({ id: hof.id, name: hof.daten.name })}`;
   const druck = `<h4>🖨 Dein QR-Code zum Ausdrucken</h4>
       <p class="meta">Fertige Vorlagen mit deinem eigenen QR-Code. Kunden scannen ihn und sehen deine aktuellen Preise und Specials.
-        Öffnen, dann „Drucken“ oder „Als PDF sichern“.${hof.status === 'pruefung' ? ' Du kannst schon jetzt drucken: Solange wir schauen, zeigt der Code „Hier entsteht gerade eine Hof-Seite“.' : ''}</p>
+        Öffnen, dann „Drucken“ oder „Als PDF sichern“.${hof.status === 'pruefung' ? ' Du kannst schon jetzt drucken: Solange wir schauen, zeigt der Code „Hier entsteht gerade eine Erzeuger-Seite“.' : ''}</p>
       <div class="row">
         <button type="button" class="ghost compact" data-druck="a4">Aushang A4</button>
         <button type="button" class="ghost compact" data-druck="aufsteller">Tischaufsteller</button>
@@ -750,13 +750,13 @@ function hofSeiteBox(hof) {
       ${druckAnfrageHtml(hof)}`;
   if (hof.status !== 'aktiv') {
     return `<div class="hof-seite-box">${druck}
-      <p class="meta">🌐 Sobald dein Hof sichtbar ist, bekommst du hier außerdem deine <strong>eigene Hof-Seite</strong> und einen Einbau-Code für deine Webseite, kostenlos.</p></div>`;
+      <p class="meta">🌐 Sobald dein Betrieb sichtbar ist, bekommst du hier außerdem deine <strong>eigene Erzeuger-Seite</strong> und einen Einbau-Code für deine Webseite, kostenlos.</p></div>`;
   }
   return `<div class="hof-seite-box">
-      <h4>🌐 Deine eigene Hof-Seite</h4>
+      <h4>🌐 Deine eigene Erzeuger-Seite</h4>
       <p class="meta">Deine Produkte, Preise, Specials, Öffnungszeiten und eine Karte mit Route, immer auf dem Stand deines Eintrags.
         Zum Weitergeben, für Social Media oder Visitenkarten.</p>
-      <input class="hof-link" readonly value="${esc(url)}" aria-label="Adresse deiner Hof-Seite">
+      <input class="hof-link" readonly value="${esc(url)}" aria-label="Adresse deiner Erzeuger-Seite">
       <div class="row">
         <a class="primary compact button" href="${esc(url)}" target="_blank" rel="noopener">Seite ansehen</a>
         <button type="button" class="ghost compact" data-seite-kopieren>Link kopieren</button>
@@ -835,14 +835,14 @@ function hofSeiteBinden(el) {
 function fertigZeigen(s, neu, hof) {
   const link = linkAusSchluessel(s);
   const email = form.elements.email.value.trim();
-  const mail = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Mein Bearbeitungslink für die Goldroute')}&body=${encodeURIComponent(`Mit diesem Link kann ich meinen Hof-Eintrag ändern oder löschen. Nicht weitergeben!\n\n${link}`)}`;
+  const mail = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Mein Bearbeitungslink für die Goldroute')}&body=${encodeURIComponent(`Mit diesem Link kann ich meinen Eintrag ändern oder löschen. Nicht weitergeben!\n\n${link}`)}`;
   const el = $('#hof-fertig');
   el.hidden = false;
   el.innerHTML = `<p class="eyebrow">${neu ? 'Geschafft' : 'Gespeichert'}</p>
-    <h3>${neu ? 'Danke! Dein Hof ist eingetragen.' : 'Deine Änderung ist gespeichert.'}</h3>
+    <h3>${neu ? 'Danke! Dein Betrieb ist eingetragen.' : 'Deine Änderung ist gespeichert.'}</h3>
     <p>${hof.status === 'aktiv' && !hof.entwurf ? (neu ? 'Er ist ab sofort in der App für alle sichtbar.' : 'Alle sehen sie jetzt, spätestens in etwa einer Minute.') : 'Wir schauen kurz darauf, dann ist alles sichtbar. Den Stand siehst du oben auf dieser Seite.'}</p>
     <p><strong>Dein persönlicher Bearbeitungslink.</strong> Damit änderst du später alles selbst. Bitte gut aufheben und nicht weitergeben.
-      Dieses Gerät merkt ihn sich, aber auf anderen Geräten brauchst du den Link. Wie du Preise und Specials pflegst, steht in der <a href="/hof-anleitung.html" target="_blank">Anleitung für Höfe</a>.</p>
+      Dieses Gerät merkt ihn sich, aber auf anderen Geräten brauchst du den Link. Wie du Preise und Specials pflegst, steht in der <a href="/hof-anleitung.html" target="_blank">Anleitung für Erzeuger</a>.</p>
     <input class="hof-link" readonly value="${esc(link)}" aria-label="Bearbeitungslink">
     <div class="row">
       <button type="button" class="primary compact" data-kopieren>Link kopieren</button>
@@ -852,17 +852,17 @@ function fertigZeigen(s, neu, hof) {
   el.querySelector('[data-kopieren]').addEventListener('click', async (e) => {
     try { await navigator.clipboard.writeText(link); e.target.textContent = 'Kopiert ✓'; } catch { el.querySelector('.hof-link').select(); }
   });
-  el.querySelector('[data-teilen]')?.addEventListener('click', () => navigator.share({ title: 'Mein Hof in der Goldroute', url: link }).catch(() => {}));
+  el.querySelector('[data-teilen]')?.addEventListener('click', () => navigator.share({ title: 'Mein Betrieb in der Goldroute', url: link }).catch(() => {}));
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function absenden(e) {
   e.preventDefault();
   const daten = formularDaten();
-  if (!daten.zustimmung) { meldung('Bitte bestätige die Bedingungen für Höfe.', true); return; }
+  if (!daten.zustimmung) { meldung('Bitte bestätige die Bedingungen für Erzeuger.', true); return; }
   const { fehler } = pruefeSortiment(sortiment);
   if (fehler.length) { tabelleZeigen(fehler); $('#hof-tabelle-info').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  if (!lage) { meldung('Bitte zeig uns auf der Karte, wo dein Hof liegt.', true); karte(); return; }
+  if (!lage) { meldung('Bitte zeig uns auf der Karte, wo dein Betrieb liegt.', true); karte(); return; }
   const button = $('#hof-senden');
   button.disabled = true;
   meldung('Speichere …');
@@ -896,7 +896,7 @@ async function absenden(e) {
 }
 
 async function loeschen() {
-  if (!confirm('Deinen Hof wirklich aus der App löschen? Das lässt sich nicht rückgängig machen.')) return;
+  if (!confirm('Deinen Eintrag wirklich aus der App löschen? Das lässt sich nicht rückgängig machen.')) return;
   try {
     await api('/api/hoefe/eintrag', { loeschen: true });
     merken(null);
@@ -904,7 +904,7 @@ async function loeschen() {
     history.replaceState(null, '', location.pathname);
     form.hidden = true;
     $('#hof-status').hidden = false;
-    $('#hof-status').innerHTML = '<h3>Gelöscht</h3><p>Dein Hof ist aus der App entfernt. Du kannst dich jederzeit neu eintragen.</p><p><a href="/hof-eintragen.html">Neu eintragen</a></p>';
+    $('#hof-status').innerHTML = '<h3>Gelöscht</h3><p>Dein Betrieb ist aus der App entfernt. Du kannst dich jederzeit neu eintragen.</p><p><a href="/hof-eintragen.html">Neu eintragen</a></p>';
   } catch (err) {
     meldung(err.message, true);
   }
@@ -923,7 +923,7 @@ async function laden() {
     if (err.status === 404 || err.status === 401) {
       merken(null);
       schluessel = null;
-      meldung('Dieser Bearbeitungslink gilt nicht (mehr). Du kannst deinen Hof neu eintragen.', true);
+      meldung('Dieser Bearbeitungslink gilt nicht (mehr). Du kannst deinen Betrieb neu eintragen.', true);
     } else meldung(err.message, true);
   }
 }

@@ -156,9 +156,9 @@ test('Prüfungen sind je Hof und Tag begrenzt', async () => {
 
 test('Schild in App und Hof-Seite', () => {
   assert.equal(bestaetigtSchild({ eingetragen: false }), '');
-  assert.match(bestaetigtSchild({ eingetragen: true, bestaetigt: true }), /✓ Bestätigter Hof/);
+  assert.match(bestaetigtSchild({ eingetragen: true, bestaetigt: true }), /✓ Bestätigter Erzeuger/);
   assert.match(bestaetigtSchild({ eingetragen: true }), /noch nicht bestätigt/);
   const h = { id: 'abc123', name: 'Hof Müller', ort: 'Bochum', lat: 51, lng: 7, produkte: [] };
   assert.match(hofSeiteHtml(h, { origin: 'https://x' }), /Noch nicht bestätigt/);
-  assert.match(hofSeiteHtml({ ...h, bestaetigt: true }, { origin: 'https://x' }), /✓ Bestätigter Hof/);
+  assert.match(hofSeiteHtml({ ...h, bestaetigt: true }, { origin: 'https://x' }), /✓ Bestätigter Erzeuger/);
 });

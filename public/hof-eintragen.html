@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hofladen kostenlos eintragen · Goldroute</title>
+  <title>Erzeuger kostenlos eintragen · Goldroute</title>
   <meta name="description" content="Hofläden, Imkereien, Manufakturen, Winzer, Likör-Erzeuger und Hofautomaten tragen sich kostenlos ein, laden ihre Produkt- und Preisliste hoch und werden auf den Routen der Nutzer gefunden.">
   <link rel="canonical" href="https://goldroute.smalldiamonds.de/hof-eintragen">
   <!-- Vorschau, wenn der Link in WhatsApp, Facebook & Co. geteilt wird -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Goldroute">
   <meta property="og:url" content="https://goldroute.smalldiamonds.de/hof-eintragen">
-  <meta property="og:title" content="Trag deinen Hofladen kostenlos ein">
-  <meta property="og:description" content="Eigene Hof-Seite mit Angebot, Öffnungszeiten und QR-Code. Ohne Konto, in ein paar Minuten fertig.">
+  <meta property="og:title" content="Erzeuger kostenlos eintragen">
+  <meta property="og:description" content="Für Hofläden, Imkereien, Manufakturen, Getränke-Erzeuger und Hofautomaten: eigene Seite mit Angebot, Öffnungszeiten und QR-Code. Ohne Konto, in ein paar Minuten fertig.">
   <meta property="og:image" content="https://goldroute.smalldiamonds.de/icons/vorschau.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,17 +30,17 @@
   <main class="legal hof-seite">
     <div class="card">
       <p class="eyebrow">Für Hofläden, Imkereien, Manufakturen, Getränke-Erzeuger und Hofautomaten</p>
-      <h2 id="hof-titel">Dein Hof in der App</h2>
-      <p id="hof-intro">Wer mit der Goldroute unterwegs ist, sieht Hofläden direkt an seiner Strecke und plant mit der „Hoftour“ seinen Einkauf.
+      <h2 id="hof-titel">Erzeuger eintragen</h2>
+      <p id="hof-intro">Wer mit der Goldroute unterwegs ist, sieht Erzeuger direkt an seiner Strecke und plant mit der „Hoftour“ seinen Einkauf.
         Du brauchst keinen Bauernhof: Auch wer Likör, Wein, Bier, Saft oder Senf selbst herstellt, ist hier richtig.
         Trag dich <strong>kostenlos</strong> ein: Lage, Öffnungszeiten und deine Produkte, gern mit Preisliste.
-        Dein Hof ist sofort für alle sichtbar. Ändern kannst du alles jederzeit selbst über deinen persönlichen Bearbeitungslink.</p>
-      <p><a href="/hof-anleitung.html">📖 Anleitung für Höfe: Schritt für Schritt</a></p>
+        Dein Betrieb ist sofort für alle sichtbar. Ändern kannst du alles jederzeit selbst über deinen persönlichen Bearbeitungslink.</p>
+      <p><a href="/hof-anleitung.html">📖 Anleitung für Erzeuger: Schritt für Schritt</a></p>
       <ol class="hof-schritte">
         <li><strong>Eintragen</strong><span>Formular ausfüllen, ohne Konto und Passwort.</span></li>
         <li><strong>Preisliste</strong><span>Preise direkt hier eintippen oder als Excel-Tabelle hochladen.</span></li>
         <li><strong>Gefunden werden</strong><span>Sofort auf jeder passenden Route.</span></li>
-        <li><strong>Eigene Hof-Seite</strong><span>Gratis dazu: deine Seite mit Preisen, QR-Aushang für den Laden und Einbau-Code für deine Webseite.</span></li>
+        <li><strong>Eigene Erzeuger-Seite</strong><span>Gratis dazu: deine Seite mit Preisen, QR-Aushang für den Laden und Einbau-Code für deine Webseite.</span></li>
       </ol>
     </div>
 
@@ -50,7 +50,7 @@
       <fieldset class="hof-vorhanden" id="hof-vorhanden">
         <legend>Bist du schon auf der Karte?</legend>
         <div id="hof-suche-box">
-          <p class="meta">Viele Höfe kennt die App schon. Such deinen und übernimm ihn, dann musst du weniger tippen und bist nach der Bestätigung nicht doppelt zu sehen.</p>
+          <p class="meta">Viele Betriebe kennt die App schon. Such deinen und übernimm ihn, dann musst du weniger tippen und bist nach der Bestätigung nicht doppelt zu sehen.</p>
           <div class="hof-vorhanden-suche">
             <input id="hof-ort-suche" maxlength="60" placeholder="Dein Ort oder PLZ" aria-label="Dein Ort oder deine Postleitzahl" autocomplete="postal-code">
             <button type="button" class="ghost compact" id="hof-ort-knopf">Suchen</button>
@@ -59,14 +59,14 @@
           <ul id="hof-treffer" class="hof-treffer"></ul>
         </div>
         <div id="hof-verknuepft" hidden>
-          <p><strong>✓ Mit deinem Karteneintrag verknüpft.</strong> Sobald dein Hof bestätigt ist, ersetzt dein eigener Eintrag den alten. Wie das geht, steht nach dem Speichern oben auf der Seite.</p>
-          <button type="button" class="link-btn" id="hof-loesen">Das ist doch nicht mein Hof</button>
+          <p><strong>✓ Mit deinem Karteneintrag verknüpft.</strong> Sobald dein Betrieb bestätigt ist, ersetzt dein eigener Eintrag den alten. Wie das geht, steht nach dem Speichern oben auf der Seite.</p>
+          <button type="button" class="link-btn" id="hof-loesen">Das ist doch nicht mein Betrieb</button>
         </div>
       </fieldset>
 
-      <h3>Dein Hof</h3>
+      <h3>Dein Betrieb</h3>
       <div class="row">
-        <label class="wide">Name des Hofs, Ladens oder Betriebs <input name="name" required maxlength="80" placeholder="z. B. Hofladen Sonnenhof"></label>
+        <label class="wide">Name deines Betriebs <input name="name" required maxlength="80" placeholder="z. B. Hofladen Sonnenhof, Imkerei Schulte"></label>
         <label>Art
           <select name="art">
             <option value="hofladen">Hofladen</option>
@@ -88,13 +88,13 @@
         <label class="wide">Ort <input name="ort" required maxlength="60" autocomplete="address-level2"></label>
       </div>
       <button type="button" class="ghost compact" id="hof-suchen">📍 Adresse auf der Karte zeigen</button>
-      <p class="meta small">Prüf die Nadel und zieh sie notfalls genau auf deinen Hof oder Automaten. Tippen auf die Karte setzt sie auch.</p>
+      <p class="meta small">Prüf die Nadel und zieh sie notfalls genau auf deinen Betrieb oder Automaten. Tippen auf die Karte setzt sie auch.</p>
       <p class="meta small"><strong>Kein eigener Laden?</strong> Setz die Nadel dorthin, wo Kunden bei dir abholen können, und schreib unten bei den Öffnungszeiten zum Beispiel „Abholung nach Absprache“.
         Der Punkt und die Adresse sind öffentlich. Straße und Hausnummer darfst du weglassen. Märkte, auf denen du stehst, trägst du unter „Auf dem Wochenmarkt“ ein.</p>
-      <div id="hof-karte" class="hof-karte" aria-label="Karte zur Lage des Hofs"></div>
+      <div id="hof-karte" class="hof-karte" aria-label="Karte zur Lage des Betriebs"></div>
       <p id="hof-lage" class="meta small"></p>
       <div id="hof-nachbarn" class="hof-vorhanden-hinweis" hidden>
-        <p><strong>Hier in der Nähe gibt es schon einen Eintrag. Ist das dein Hof?</strong></p>
+        <p><strong>Hier in der Nähe gibt es schon einen Eintrag. Ist das dein Betrieb?</strong></p>
         <ul id="hof-nachbarn-liste" class="hof-treffer"></ul>
       </div>
 
@@ -130,8 +130,8 @@
       <fieldset class="hof-specials" id="hof-specials-box">
         <legend>🎁 Saison-Specials <span class="meta">(optional, kostenlos)</span></legend>
         <p class="meta">Hast du gerade etwas Besonderes? Weihnachtsgänse, Osterlamm, Spargel, Erdbeeren, Kürbisse, Weihnachtsbäume …
-          Trag es mit Zeitraum ein. Die App hebt es an deinem Hof hervor und zeigt es Fahrern, die vorbeikommen.
-          Nach dem Enddatum verschwindet es von selbst..</p>
+          Trag es mit Zeitraum ein. Die App hebt es an deinem Betrieb hervor und zeigt es Fahrern, die vorbeikommen.
+          Nach dem Enddatum verschwindet es von selbst.</p>
         <div class="hof-special-vorschlaege" id="hof-special-vorschlaege" aria-label="Vorschläge"></div>
         <div id="hof-special-liste"></div>
         <button type="button" class="ghost compact" id="hof-special-neu">＋ Special hinzufügen</button>
@@ -140,7 +140,7 @@
       <fieldset class="hof-specials hof-feste" id="hof-feste-box">
         <legend>🎪 Hoffeste und Termine <span class="meta">(optional, kostenlos)</span></legend>
         <p class="meta">Hoffest, Tag des offenen Hofs, Kartoffelfest, Adventsmarkt auf dem Hof …
-          Die App zeigt deinen Termin bis zu 45 Tage vorher Fahrern, deren Route an deinem Hof vorbeiführt („Hoffest am Samstag an deiner Route“),
+          Die App zeigt deinen Termin bis zu 45 Tage vorher Fahrern, deren Route an deinem Betrieb vorbeiführt („Hoffest am Samstag an deiner Route“),
           und plant ihn in Genussrouten für Tagesausflüge ein. Nach dem Fest verschwindet er von selbst.</p>
         <div class="hof-special-vorschlaege" id="hof-fest-vorschlaege" aria-label="Vorschläge"></div>
         <div id="hof-fest-liste"></div>
@@ -173,29 +173,29 @@
       <label>Hinweis zu den Öffnungszeiten (optional) <input name="oeffnungszeiten" maxlength="120" placeholder="z. B. Im Winter nur samstags · Automat rund um die Uhr"></label>
       <div class="row">
         <label class="wide">Telefon (optional) <input name="telefon" maxlength="30" inputmode="tel" autocomplete="tel"></label>
-        <label class="wide">E-Mail für Kunden (optional, wird angezeigt) <input name="kontaktmail" type="email" maxlength="120" placeholder="info@dein-hof.de"></label>
+        <label class="wide">E-Mail für Kunden (optional, wird angezeigt) <input name="kontaktmail" type="email" maxlength="120" placeholder="info@dein-betrieb.de"></label>
       </div>
       <fieldset class="hof-specials">
         <legend>🌐 Deine Seiten im Internet <span class="meta">(optional, kostenlos)</span></legend>
         <p class="meta">Kunden kommen mit einem Tipp von deinem Eintrag auf deine Seiten. Bei Facebook und Instagram reicht der Name oder der kopierte Link.</p>
         <div class="row">
-          <label class="wide">Webseite <input name="website" maxlength="200" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="www.dein-hof.de"></label>
-          <label class="wide">Facebook <input name="facebook" maxlength="300" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="facebook.com/dein-hof"></label>
-          <label class="wide">Instagram <input name="instagram" maxlength="300" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@dein_hof"></label>
+          <label class="wide">Webseite <input name="website" maxlength="200" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="www.dein-betrieb.de"></label>
+          <label class="wide">Facebook <input name="facebook" maxlength="300" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="facebook.com/dein-betrieb"></label>
+          <label class="wide">Instagram <input name="instagram" maxlength="300" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@dein_betrieb"></label>
         </div>
       </fieldset>
-      <label>Kurze Beschreibung (optional) <textarea name="beschreibung" rows="3" maxlength="300" placeholder="Was macht deinen Hof besonders?"></textarea></label>
+      <label>Kurze Beschreibung (optional) <textarea name="beschreibung" rows="3" maxlength="300" placeholder="Was macht dich besonders?"></textarea></label>
       <label class="hp" aria-hidden="true">Fax <input name="fax" tabindex="-1" autocomplete="off"></label>
 
       <h3>Für Rückfragen</h3>
       <label>E-Mail-Adresse <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
       <p class="meta small">Diese Adresse wird nie angezeigt. Nur der Betreiber der App sieht sie, für Rückfragen zu deinem Eintrag.</p>
       <label class="check"><input type="checkbox" name="zustimmung" required>
-        <span>Ich darf diesen Hof eintragen und akzeptiere die <a href="/hof-bedingungen.html" target="_blank">Bedingungen für Höfe</a>.
+        <span>Ich darf diesen Betrieb eintragen und akzeptiere die <a href="/hof-bedingungen.html" target="_blank">Bedingungen für Erzeuger</a>.
           Die <a href="/datenschutz.html#hoefe" target="_blank">Datenschutzerklärung</a> habe ich gelesen.</span></label>
 
       <div class="row hof-knoepfe">
-        <button type="submit" class="primary" id="hof-senden">Hof kostenlos eintragen</button>
+        <button type="submit" class="primary" id="hof-senden">Kostenlos eintragen</button>
         <button type="button" class="ghost danger-text" id="hof-loeschen" hidden>Eintrag löschen</button>
       </div>
       <p id="hof-meldung" class="meta" role="status" aria-live="polite"></p>
@@ -203,7 +203,7 @@
 
     <div id="hof-fertig" class="card hof-fertig" hidden></div>
 
-    <p class="meta legal-links"><a href="/hof-anleitung.html">Anleitung für Höfe</a> · <a href="/hof-bedingungen.html">Bedingungen für Höfe</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a> · <a href="/">Zum Planer</a></p>
+    <p class="meta legal-links"><a href="/hof-anleitung.html">Anleitung für Erzeuger</a> · <a href="/hof-bedingungen.html">Bedingungen für Erzeuger</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a> · <a href="/">Zum Planer</a></p>
   </main>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/hof-eintragen.js"></script>

@@ -13,7 +13,7 @@ import { druckHtml, DRUCK_FORMATE } from '../../../lib/hof-seite.js';
 // GET  /api/hoefe/eintrag?druck=a4|aufsteller|aufkleber → fertige Druckvorlage (HTML)
 // POST /api/hoefe/eintrag  Body: Formularfelder → Änderung speichern; { loeschen: true } → Eintrag löschen
 //   { druckanfrage: { was, anzahl, hinweis } } → Anfrage „drucken lassen“ an den Betreiber
-//   { webseitePruefen: true } → „Bestätigter Hof“: sucht den Link zur Hof-Seite auf der Webseite des Hofs
+//   { webseitePruefen: true } → „Bestätigter Erzeuger“: sucht den Link zur Hof-Seite auf der Webseite des Hofs
 //   Änderungen sind sofort sichtbar (Ausnahmen: siehe datenUebernehmen in lib/hoefe.js).
 
 async function eigenerHof(request, env) {
@@ -49,7 +49,7 @@ export async function onRequestGet({ request, env }) {
 // Antwort: { hof, ergebnis: 'bestaetigt' | 'vormerken' | 'nein', text }
 async function pruefeWebseite(context, store, alt) {
   if (alt.status === 'abgelehnt') return error('Dein Eintrag ist zurzeit ausgeblendet und kann nicht bestätigt werden.', 409);
-  if (alt.bestaetigt) return json({ hof: fuerBesitzer(alt), ergebnis: 'bestaetigt', text: 'Dein Hof ist schon bestätigt.' });
+  if (alt.bestaetigt) return json({ hof: fuerBesitzer(alt), ergebnis: 'bestaetigt', text: 'Dein Betrieb ist schon bestätigt.' });
   const pruefungen = naechstePruefung(alt);
   if (!pruefungen) return error('Für heute haben wir oft genug nachgesehen. Morgen geht es weiter.', 429);
   const r = await webseitePruefen(alt, { eigenerHost: new URL(context.request.url).hostname });
@@ -68,11 +68,11 @@ async function pruefeWebseite(context, store, alt) {
       neu = bestaetigen(neu, 'webseite');
       // Wartete der Hof nur, weil ihn schon jemand eingetragen hatte, ist das jetzt geklärt.
       if (hof.status === 'pruefung' && hof.grund === GRUND_DOPPELT) Object.assign(neu, { status: 'aktiv', grund: '' });
-      text = 'Geschafft! Dein Hof hat jetzt das Häkchen „Bestätigter Hof“.';
+      text = 'Geschafft! Dein Betrieb hat jetzt das Häkchen „Bestätigter Erzeuger“.';
       await melde(context, { title: '✅ Hof hat sich bestätigt', body: `${wer}, über ${r.url}. ${doppelt ? 'Dort gibt es noch einen zweiten, unbestätigten Eintrag, schau bitte kurz.' : 'Du musst nichts tun.'}`, tag: `bestaetigt-${hof.id}` });
     } else {
       neu.webFund = { url: r.url, am: new Date().toISOString() };
-      text = 'Wir haben den Link gefunden. Wir vergleichen die Webseite noch kurz mit deinem Hof, dann bekommst du das Häkchen.';
+      text = 'Wir haben den Link gefunden. Wir vergleichen die Webseite noch kurz mit deinem Betrieb, dann bekommst du das Häkchen.';
       if (!hof.webFund) await melde(context, { title: '🌐 Hof möchte bestätigt werden', body: `${wer}: Der Link steht auf ${r.url}. Passt die Webseite zum Hof?`, tag: `bestaetigt-${hof.id}` });
     }
   }

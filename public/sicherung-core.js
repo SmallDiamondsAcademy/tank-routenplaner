@@ -9,7 +9,7 @@ export const ZULETZT_KEY = 'tankplaner-sicherung-am';
 // Betreiber-Schlüssel: nur auf ausdrücklichen Wunsch mitsichern.
 export const ADMIN_KEY = 'tankplaner-admin-key';
 // Persönliche Schlüssel, vor denen die Oberfläche warnt (Datei nicht weitergeben).
-export const GEHEIM = { 'tankplaner-hof-schluessel': 'Bearbeitungslink deines Hofladens', [ADMIN_KEY]: 'Betreiber-Schlüssel' };
+export const GEHEIM = { 'tankplaner-hof-schluessel': 'Bearbeitungslink deines Erzeuger-Eintrags', [ADMIN_KEY]: 'Betreiber-Schlüssel' };
 const KEY_OK = /^tankplaner-[a-z0-9-]{1,40}$/;
 const MAX_WERT = 300_000; // Zeichen pro Eintrag
 const MAX_GESAMT = 1_000_000;
@@ -134,7 +134,7 @@ export function inhalt(sicherung) {
   if (n) teile.push(`${n} Tankvorgang${n === 1 ? '' : 'e'} mit Ersparnis`);
   if (d['tankplaner-name']) teile.push(`Spitzname „${d['tankplaner-name']}“`);
   if (jsonArr(d['tankplaner-einkaufsliste']).length || jsonArr(d['tankplaner-hofliste']).length) teile.push('Einkaufslisten');
-  if (d['tankplaner-hof-schluessel']) teile.push('Bearbeitungslink deines Hofladens');
+  if (d['tankplaner-hof-schluessel']) teile.push('Bearbeitungslink deines Erzeuger-Eintrags');
   if (d[ADMIN_KEY]) teile.push('Betreiber-Schlüssel');
   teile.push(`insgesamt ${Object.keys(d).length} gespeicherte Einträge samt Einstellungen`);
   return teile;
