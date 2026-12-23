@@ -3,6 +3,7 @@ import { showHoflaeden } from './hoflaeden.js';
 import { setupEinkaufFrage } from './einkauf-frage.js';
 import { setupEinkaufstour } from './einkaufstour.js';
 import { setupGenuss } from './genuss.js';
+import { setupMarktsuche } from './marktsuche.js';
 import { setupSpezial } from './spezial.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
@@ -56,6 +57,7 @@ updateAutoInfo();
 setupTabs();
 setupInstall();
 setupGenuss();
+setupMarktsuche();
 setupSpezial();
 setupEinkaufstour();
 setupEinkaufFrage();
@@ -629,9 +631,10 @@ async function copyTripLink() {
 
 // Ein Hof aus dem Reiter „Regional“ wird das Ziel. Den Start ergänzt der Nutzer.
 window.addEventListener('tankplaner:ziel', (e) => {
-  const { label, coord } = e.detail;
+  const { label, coord, start } = e.detail;
   form.elements.end.value = label;
   lastEnd = { label, country: '', coord };
+  if (start && !form.elements.start.value) { form.elements.start.value = start.label; lastStart = start; }
   showTab('route');
   setStatus(form.elements.start.value ? 'Ziel übernommen. Tippe auf „Losfahren“ oder „Nur planen und ansehen“.' : 'Ziel übernommen. Trag noch deinen Start ein.');
   if (!form.elements.start.value) form.elements.start.focus();
