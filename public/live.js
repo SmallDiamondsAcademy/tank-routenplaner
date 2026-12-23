@@ -19,6 +19,7 @@ import {
 } from './getankt.js';
 import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
+import { artName, artAm, artIcon } from './hof-arten.js';
 import { loadList, einkaufAn, setEinkaufAn, einkaufPlan, hoefeFehler } from './hoflaeden.js';
 import { produkt } from './hof-produkte.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
@@ -306,7 +307,7 @@ async function start(simulate, restore = null, hofVorab = null) {
       ? `🧺 Einkauf unterwegs: ${trip.genuss.length === 1 ? '1 Hofladen' : `${trip.genuss.length} Hofläden`} eingeplant. Erster: ${trip.genuss[0]?.name || ''}, danach weiter zum Ziel.`
       : `🧺 Genussroute: ${trip.genuss.length} Stopps. Erster: ${trip.genuss[0]?.name || ''}. Viel Spaß!`, 'ok', 7000);
   }
-  if (hofVorab) banner(`🧺 Los geht's zu ${hofVorab.name}, danach weiter zum Ziel.`, 'ok', 6000);
+  if (hofVorab) banner(`${artIcon(hofVorab)} Los geht's zu ${hofVorab.name}, danach weiter zum Ziel.`, 'ok', 6000);
   pauseStart({ map: liveMap, track: s.track, stop: hofAlsStopp, say, simulate, restore: restore?.st?.pause });
   await keepAwake();
   if (restore && s) {
@@ -796,7 +797,7 @@ function routeWahl(durch) {
 const PAUSE_ARTEN = { cafe: 'Café', hofcafe: 'Hofcafé', baeckerei: 'Bäckerei', rastplatz: 'Rastplatz' };
 const istPause = (h) => Boolean(PAUSE_ARTEN[h?.art]);
 function stoppName(h) {
-  return PAUSE_ARTEN[h.art] || (h.art === 'automat' ? 'Hofautomat' : 'Hofladen');
+  return PAUSE_ARTEN[h.art] || artName(h);
 }
 
 // Hof oder Pausenort aus der Navi-Karte oder dem Hinweis als Zwischenstopp einbauen, danach weiter zum Ziel.
@@ -808,7 +809,7 @@ function hofAlsStopp(h) {
   s.hofStop = { id: h.id, name: h.name, art: h.art, lng: h.lng, lat: h.lat, routeKm: locate([h.lng, h.lat], s.track).routeKm };
   // Nur ein Zwischenstopp zur Zeit: ein neuer ersetzt den alten.
   if (istPause(h)) hofStopErledigt(); else pauseStopErledigt();
-  banner(`${istPause(h) ? '☕' : '🧺'} ${h.name} ist als ${istPause(h) ? 'Pause' : 'Zwischenstopp'} eingeplant. Danach geht es weiter zum Ziel.`, 'ok', 6000);
+  banner(`${istPause(h) ? '☕' : artIcon(h)} ${h.name} ist als ${istPause(h) ? 'Pause' : 'Zwischenstopp'} eingeplant. Danach geht es weiter zum Ziel.`, 'ok', 6000);
   const go = () => {
     if (!s?.hofStop) return;
     if (s.navigating) { setTimeout(go, 1000); return; }
@@ -831,7 +832,7 @@ function checkHofStop(point) {
     return;
   }
   hofStopErledigt();
-  if (there) banner(`🧺 Du bist am ${h.art === 'automat' ? 'Hofautomaten' : 'Hofladen'} ${h.name}. Danach geht es weiter zum Ziel.`, 'ok', 8000);
+  if (there) banner(`${artIcon(h)} Du bist ${artAm(h)} ${h.name}. Danach geht es weiter zum Ziel.`, 'ok', 8000);
 }
 
 // Genussroute: am Stopp angekommen (bis 200 m) oder daran vorbeigefahren → abhaken, nächsten ansagen.

@@ -1,11 +1,12 @@
-import { routePoints, routeBoxes, fetchRouteHoefe, parseHoflaeden, HOF_RADIUS_M } from '../../lib/hoflaeden.js';
+import { routePoints, routeBoxes, orteAnRoute, parseHoflaeden, parseMaerkte, HOF_RADIUS_M } from '../../lib/hoflaeden.js';
 import { eingetrageneHoefe, hoefeNahe, zusammenfuehren } from '../../lib/hoefe.js';
 import { cumulativeKm } from '../../lib/route-pos.js';
 import { json, error, handleError } from '../../lib/http.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 
 // POST /api/hoflaeden  Body: { coords: [[lon,lat],...], distanceKm }
-// → { hoflaeden: [...] } Hofläden und Hofautomaten bis 3 km neben der Strecke, mit Produkten.
+// → { hoflaeden: [...], maerkte: [...] } Hofläden, Hofautomaten, Imkereien und Manufakturen bis 3 km neben der Strecke,
+//   mit Produkten, dazu die Wochenmärkte mit Markttagen.
 // Welche Produkte auf der Einkaufsliste stehen, weiß nur das Gerät; die Zuordnung macht die App selbst.
 export async function onRequestPost({ request, env }) {
   let body;
@@ -22,13 +23,14 @@ export async function onRequestPost({ request, env }) {
   try {
     // Selbst eingetragene Höfe kommen frisch dazu (nicht im Wochen-Zwischenspeicher), damit Freischaltungen gleich wirken.
     const [{ elements, fehlend, fehler }, index] = await Promise.all([
-      fetchRouteHoefe(boxes).catch((fehler) => ({ elements: [], fehlend: boxes.length, fehler })),
+      orteAnRoute(boxes, { env, request }),
       eingetrageneHoefe(env),
     ]);
     const eigene = hoefeNahe(index, points, HOF_RADIUS_M / 1000);
     // OpenStreetMap ganz ausgefallen und kein selbst eingetragener Hof in der Nähe: dann ehrlich einen Fehler melden.
     if (fehler && !eigene.length) throw fehler;
-    return json({ hoflaeden: parseHoflaeden(zusammenfuehren(elements, eigene, index), coords, cum, { maxAbstandKm: HOF_RADIUS_M / 1000 }), quelle: 'OpenStreetMap', eingetragen: eigene.length, unvollstaendig: fehlend > 0 });
+    const maxAbstandKm = HOF_RADIUS_M / 1000;
+    return json({ maerkte: parseMaerkte(elements, coords, cum, { maxAbstandKm, index }), hoflaeden: parseHoflaeden(zusammenfuehren(elements, eigene, index), coords, cum, { maxAbstandKm }), quelle: 'OpenStreetMap', eingetragen: eigene.length, unvollstaendig: fehlend > 0 });
   } catch (err) {
     return handleError(err);
   }

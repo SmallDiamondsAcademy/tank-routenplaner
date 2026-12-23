@@ -1553,3 +1553,8 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 
 /* Hof noch nicht bestätigt: bewusst zurückhaltend, es ist kein Vorwurf */
 .badge.unbestaetigt { border-style: dashed; }
+
+/* Wochenmärkte und Art-Filter (Imkerei, Manufaktur …) */
+.hof-art-filter { margin: 0 0 .75rem; }
+.hof-art-filter button { cursor: pointer; font: inherit; font-size: .85rem; min-height: 40px; }
+.maerkte-titel { margin-top: 1.5rem; }

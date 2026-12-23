@@ -23,7 +23,10 @@ export const PRODUKTE = [
   { id: 'spargel', label: 'Spargel', icon: '🌱',
     osm: ['asparagus', 'spargel'], name: /spargel/i },
   { id: 'honig', label: 'Honig & Marmelade', icon: '🍯',
-    osm: ['honey', 'jam', 'preserves', 'honig'], name: /honig|imker/i },
+    osm: ['honey', 'jam', 'preserves', 'honig'], name: /honig|imker|bienenhof/i },
+  { id: 'senf', label: 'Senf, Öl & Essig', icon: '🫒',
+    osm: ['mustard', 'oil', 'olive_oil', 'vinegar', 'spices', 'chutney', 'pickles', 'senf', 'öl', 'essig'],
+    name: /\bsenf|senf(mühle|manufaktur)|mosterd|ölmühle|oelmuehle|essigmanufaktur|ölmanufaktur|gewürzmanufaktur/i },
   { id: 'brot', label: 'Brot & Kuchen', icon: '🍞',
     osm: ['bread', 'baked_goods', 'cake', 'pastry', 'brot'], name: /bäckerei|baeckerei|backhaus|hofbrot/i },
   { id: 'mehl', label: 'Mehl & Nudeln', icon: '🌾',
@@ -41,7 +44,7 @@ export const produkt = (id) => BY_ID.get(id);
 
 // Erkennt Produkte aus den OSM-Feldern eines Hofladens.
 // Ergebnis: [{ id, sicher }]. sicher = im Eintrag aufgeführt, sonst nur aus dem Namen vermutet.
-export function produkteAus(tags = {}) {
+export function produkteAus(tags = {}, art = '') {
   const werte = ['produce', 'product', 'vending']
     .flatMap((k) => String(tags[k] || '').split(/[;,]/))
     .map((v) => v.trim().toLowerCase().replace(/\s+/g, '_'))
@@ -49,7 +52,10 @@ export function produkteAus(tags = {}) {
   const text = [tags.name, tags.description].filter(Boolean).join(' ');
   const out = [];
   for (const p of PRODUKTE) {
-    if (werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: true });
+    if (p.id === 'honig' && (tags.craft === 'beekeeper' || tags.shop === 'honey')) out.push({ id: p.id, sicher: true });
+    else if (p.id === 'honig' && art === 'imkerei' && !werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: false });
+    else if (werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: true });
+    else if (p.id === 'mehl' && /(senf|öl|oel)m(ü|ue)hle/i.test(text)) continue; // keine Getreidemühle
     else if (text && p.name.test(text)) out.push({ id: p.id, sicher: false });
   }
   return out;

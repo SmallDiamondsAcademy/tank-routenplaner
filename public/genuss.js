@@ -2,6 +2,7 @@
 // (Saison-Specials, Hoffeste, eigene Preisliste) mit Unternehmungen in der Nähe (Aussicht, Burg, Museum, See,
 // Natur) zu einer Rundfahrt mit Uhrzeiten. Start per Live-Fahrt oder Probefahrt.
 // Gespeichert wird nur auf diesem Gerät: eingetippter Startort, Dauer, Tag und Interessen (nie der GPS-Standort).
+import { artIcon } from './hof-arten.js';
 import { ARTEN, DAUER, planeGenussroute, regionenBei } from './genuss-core.js';
 import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile } from './hof-core.js';
 import { hoefeMitFesten, festZeile } from './hof-feste.js';
@@ -174,7 +175,7 @@ function stoppHtml(s) {
     return `<li class="genuss-stopp genuss-hof">
       <div class="genuss-zeit">${esc(s.ankunft)}</div>
       <div>
-        <div class="hof-head"><strong>🧺 ${it.eingetragen ? `<a href="${esc(hofPfad({ id: it.id.replace(/^hof-/, ''), name: it.name }))}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name)}</strong>
+        <div class="hof-head"><strong>${artIcon(it)} ${it.eingetragen ? `<a href="${esc(hofPfad({ id: it.id.replace(/^hof-/, ''), name: it.name }))}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name)}</strong>
           ${it.bio ? '<span class="badge good">Bio</span>' : ''} ${bestaetigtSchild(it)} ${offen}</div>
         ${s.gruende?.filter((g) => !/^[🎁🎪]/u.test(g)).length ? `<div class="meta">${esc(s.gruende.filter((g) => !/^[🎁🎪]/u.test(g)).slice(0, 3).join(' · '))}</div>` : ''}
         ${specialBoxHtml(it)}${festBoxHtml(it)}
@@ -283,7 +284,7 @@ function drawMaps() {
     }
     t.stopps.forEach((s, n) => items.push(L.marker([s.item.lat, s.item.lng], {
       title: s.item.name,
-      icon: L.divIcon({ className: '', html: `<span class="pin hof-pin plan">${n + 1} ${s.typ === 'hof' ? '🧺' : ARTEN[s.item.art]?.icon || '📍'} ${esc(s.item.name)}</span>`, iconSize: null, iconAnchor: [0, 0] }),
+      icon: L.divIcon({ className: '', html: `<span class="pin hof-pin plan">${n + 1} ${s.typ === 'hof' ? artIcon(s.item) : ARTEN[s.item.art]?.icon || '📍'} ${esc(s.item.name)}</span>`, iconSize: null, iconAnchor: [0, 0] }),
     })));
     const layer = L.featureGroup(items).addTo(map);
     map.fitBounds(layer.getBounds(), { padding: [30, 30] });

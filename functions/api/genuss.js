@@ -1,4 +1,4 @@
-import { umkreisQuery, pointsKey, fetchHofElements, parseHoflaeden } from '../../lib/hoflaeden.js';
+import { orteImUmkreis, parseHoflaeden } from '../../lib/hoflaeden.js';
 import { eingetrageneHoefe, hoefeNahe, zusammenfuehren } from '../../lib/hoefe.js';
 import { umkreisBox, fetchZiele, parseZiele } from '../../lib/ausflug.js';
 import { deAveragePrice } from '../../lib/de-price.js';
@@ -19,8 +19,7 @@ export async function onRequestGet({ env, request }) {
   const sprit = deAveragePrice(fuel) || deAveragePrice('e5');
   const box = umkreisBox(point, km);
   const [hofErg, kulturErg, naturErg, index] = await Promise.allSettled([
-    cached(`osm-hof-umkreis:v3:${pointsKey([point])}:${km}`, 7 * 86400,
-      () => fetchHofElements([point], { query: umkreisQuery(point, km * 1000) })),
+    orteImUmkreis(point, km, { env, request }),
     cached(`osm-ausflug-kultur:v1:${box.join(',')}`, 14 * 86400, () => fetchZiele(box, { teil: 'kultur' })),
     cached(`osm-ausflug-natur:v1:${box.join(',')}`, 14 * 86400, () => fetchZiele(box, { teil: 'natur' })),
     eingetrageneHoefe(env),
@@ -30,11 +29,11 @@ export async function onRequestGet({ env, request }) {
     ? { status: 'fulfilled', value: { value: zielTeile.flatMap((r) => (r.status === 'fulfilled' ? r.value.value : [])) } }
     : { status: 'rejected' };
   const eigene = hoefeNahe(index.status === 'fulfilled' ? index.value : [], [point], km);
-  const osm = hofErg.status === 'fulfilled' ? hofErg.value.value : [];
+  const osm = hofErg.status === 'fulfilled' ? hofErg.value : [];
   if (hofErg.status === 'rejected' && zielErg.status === 'rejected' && !eigene.length) {
     return error('OpenStreetMap-Daten sind gerade nicht erreichbar. Bitte später noch einmal versuchen.', 503);
   }
-  const hoflaeden = parseHoflaeden(zusammenfuehren(osm, eigene, index), [point], [0], { max: 80 })
+  const hoflaeden = parseHoflaeden(zusammenfuehren(osm, eigene, index.status === 'fulfilled' ? index.value : []), [point], [0], { max: 100, maxAbstandKm: km })
     .sort((a, b) => a.entfernungKm - b.entfernungKm);
   const ziele = zielErg.status === 'fulfilled' ? parseZiele(zielErg.value.value, point, km) : [];
   return json({

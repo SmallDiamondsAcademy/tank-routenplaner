@@ -3,9 +3,11 @@
 // Danach rechnet openrouteservice die echte Strecke, und die Fahrtkosten kommen mit dem Verbrauch aus „Mein Auto“.
 import { meldenKnopf } from './hof-melden.js';
 import { produkt } from './hof-produkte.js';
-import { bestaetigtSchild, einkaufsTour, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
-import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml } from './hoflaeden.js';
+import { bestaetigtSchild, einkaufsTour, rundfahrt, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
+import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml, marktHtml, marktZeiten, haendlerHtml, aufMaerktenHtml } from './hoflaeden.js';
 import { kontaktHtml } from './hof-kontakt.js';
+import { artName, artIcon, ortText } from './hof-arten.js';
+import { maerkteOrdnen, terminText } from './hof-maerkte.js';
 import { loadAuto } from './auto.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 
@@ -13,10 +15,11 @@ const START_KEY = 'tankplaner-tour';
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-const ART = { hofladen: 'Hofladen', automat: 'Hofautomat' };
+const MAERKTE_ZEIGEN = 5;
 
 let map = null;
 let layer = null;
+let mitMarkt = new Set(); // Wochenmärkte, die in die Tour sollen
 let gpsStart = null; // { label, coord } aus „Mein Standort“
 
 export function setupEinkaufstour() {
@@ -26,7 +29,7 @@ export function setupEinkaufstour() {
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">✨</span> Hoftour</h2>
     <p class="meta">Deine günstigste Einkaufstour. Kreuze an, was du brauchst. Die App sucht die Läden, die zusammen alles haben, mit möglichst wenig Fahrt.
-      Nur Hofläden und Erzeuger, das Geld geht direkt an sie. Klappt auch mitten in der Stadt.</p>
+      Nur Hofläden, Imkereien, Manufakturen und andere Erzeuger, das Geld geht direkt an sie. Wochenmärkte in der Nähe kannst du dazunehmen. Klappt auch mitten in der Stadt.</p>
     <div data-tour-liste>${listeHtml()}</div>
     <form id="tour-form" class="tour-form">
       <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse" autocomplete="street-address" value="${esc(saved.start || '')}" required></label>
@@ -49,6 +52,7 @@ export function setupEinkaufstour() {
   el.querySelector('[data-tour-gps]').addEventListener('click', () => useGps(form));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    mitMarkt = new Set();
     plan(form);
   });
 }
@@ -81,13 +85,16 @@ async function plan(form) {
     status('Suche den Startort …');
     const start = gpsStart || await findPlace(text);
     const auto = loadAuto();
-    status('Suche Hofläden in der Nähe …');
+    status('Suche Erzeuger und Wochenmärkte in der Nähe …');
     const near = await getJson(`/api/hof-umkreis?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${km}&fuel=${auto.fuel}`);
-    const tour = einkaufsTour(start.coord, near.hoflaeden, liste);
+    const maerkte = maerkteOrdnen(near.maerkte);
+    const tour = mitMaerkten(start.coord, einkaufsTour(start.coord, near.hoflaeden, liste), maerkte.filter((m) => mitMarkt.has(m.id)));
     if (!tour.stopps.length) {
       status('');
       out.innerHTML = `<p>Im Umkreis von ${km} km ist für deine Liste kein passender Laden eingetragen. Versuch einen größeren Umkreis.</p>
-        ${specialsNaheHtml(near.hoflaeden, [], km)}`;
+        ${specialsNaheHtml(near.hoflaeden, [], km)}
+        ${maerkteNaheHtml(maerkte)}`;
+      marktKnoepfe(out, form);
       out.hidden = false;
       return;
     }
@@ -104,13 +111,37 @@ async function plan(form) {
     const preis = near.sprit?.price;
     const kosten = preis ? fahrtkosten(strecke, auto.consumption, preis) : null;
     status('');
-    render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt: !route, km, alle: near.hoflaeden });
+    render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt: !route, km, alle: near.hoflaeden, maerkte });
+    marktKnoepfe(out, form);
     drawMap(start, tour, route);
   } catch (err) {
     status(err.message, true);
   } finally {
     button.disabled = false;
   }
+}
+
+// Gewählte Wochenmärkte als weitere Halte, die Reihenfolge neu nach der kürzesten Rundfahrt.
+function mitMaerkten(start, tour, maerkte) {
+  if (!maerkte.length) return tour;
+  const halte = [...tour.stopps, ...maerkte.map((hof) => ({ hof, produkte: [] }))];
+  const r = rundfahrt(start, halte.map((s) => s.hof));
+  return { ...tour, km: r.km, stopps: r.reihenfolge.map((hof) => halte.find((s) => s.hof === hof)) };
+}
+
+function maerkteNaheHtml(maerkte) {
+  const liste = maerkte.filter((m) => (m.termin || m.haendler.length) && !mitMarkt.has(m.id)).slice(0, MAERKTE_ZEIGEN);
+  if (!liste.length) return '';
+  return `<div class="tour-maerkte"><h3><span aria-hidden="true">🥕</span> Nächste Wochenmärkte in deiner Nähe</h3>
+      <ul class="hof-list">${liste.map((m) => `<li>${marktHtml(m, {
+        lage: `<p class="meta">ca. ${m.entfernungKm.toLocaleString('de-DE')} km entfernt</p>`,
+        knoepfe: mitMarkt.size < 2 ? `<div class="hof-tipp-btns"><button type="button" class="ghost compact" data-markt-dazu="${esc(m.id)}">In die Hoftour aufnehmen</button></div>` : '' })}</li>`).join('')}</ul>
+      <p class="meta small">Markttage aus OpenStreetMap. An Feiertagen fallen Märkte oft aus oder werden verlegt.</p></div>`;
+}
+
+function marktKnoepfe(out, form) {
+  out.querySelectorAll('[data-markt-dazu]').forEach((b) => b.addEventListener('click', () => { mitMarkt.add(b.dataset.marktDazu); plan(form); }));
+  out.querySelectorAll('[data-markt-weg]').forEach((b) => b.addEventListener('click', () => { mitMarkt.delete(b.dataset.marktWeg); plan(form); }));
 }
 
 // Saison-Specials der Höfe im Umkreis, die nicht schon in der Hoftour sind (Gänse, Erdbeeren …).
@@ -129,7 +160,7 @@ function specialsNaheHtml(hoefe, tourIds, km) {
     </div>`;
 }
 
-function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt, km, alle = [] }) {
+function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt, km, alle = [], maerkte = [] }) {
   const out = $('#tour-result');
   const name = (id) => `${produkt(id)?.icon || ''} ${esc(produkt(id)?.label || id)}`;
   const gmaps = `https://www.google.com/maps/dir/?api=1&origin=${start.coord[1]},${start.coord[0]}&destination=${start.coord[1]},${start.coord[0]}`
@@ -143,17 +174,25 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
     <p class="tour-home">Start: ${esc(start.label)}</p>
     <ol class="tour-stops">
       ${tour.stopps.map(({ hof, produkte }) => {
+        if (hof.art === 'markt') {
+          return `<li><div class="hof-head"><strong>🥕 ${esc(hof.name)}</strong> <span class="badge${hof.termin?.jetzt ? ' good' : ''}">${esc(terminText(hof.termin) || 'Wochenmarkt')}</span></div>
+          ${ortText(hof) ? `<div class="meta">${esc(ortText(hof))}</div>` : ''}
+          ${hof.oeffnungszeiten ? `<div class="meta">Markttage: ${esc(marktZeiten(hof))}</div>` : ''}
+          ${haendlerHtml(hof)}
+          <button type="button" class="link-btn" data-markt-weg="${esc(hof.id)}">Aus der Tour nehmen</button></li>`;
+        }
         const offen = offenJetzt(hof.oeffnungszeiten);
         return `<li>
-          <div class="hof-head"><strong>${esc(hof.name)}</strong> <span class="badge good">${ART[hof.art]}</span>
+          <div class="hof-head"><strong>${esc(hof.name)}</strong> <span class="badge good">${artIcon(hof)} ${artName(hof)}</span>
             ${hof.bio ? '<span class="badge good">Bio</span>' : ''}
             ${bestaetigtSchild(hof)}
             ${offen === true ? '<span class="badge good">jetzt offen</span>' : offen === false ? '<span class="badge">jetzt zu</span>' : ''}</div>
-          ${[hof.adresse, hof.ort].filter(Boolean).length ? `<div class="meta">${esc([hof.adresse, hof.ort].filter(Boolean).join(', '))}</div>` : ''}
+          ${[hof.adresse, ortText(hof)].filter(Boolean).length ? `<div class="meta">${esc([hof.adresse, ortText(hof)].filter(Boolean).join(', '))}</div>` : ''}
           ${specialBoxHtml(hof)}
           <div>Hier kaufen: ${produkte.map(name).join(', ')}</div>
           ${zeitenText(hof) ? `<div class="meta">Geöffnet: ${esc(zeitenText(hof))}${statusZeile(hof)}</div>` : ''}
           ${kontaktHtml(hof)}
+          ${aufMaerktenHtml(hof)}
           ${hof.sortiment?.length ? sortimentHtml(hof.sortiment) : ''}
           ${hof.produkte.some((p) => produkte.includes(p.id) && !p.sicher) ? '<div class="meta">Angebot nur aus dem Namen vermutet, vorher kurz prüfen.</div>' : ''}
           ${meldenKnopf(hof)}
@@ -163,6 +202,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
     <p class="tour-home">Zurück: ${esc(start.label)}</p>
     ${tour.fehlt.length ? `<p class="meta">Im Umkreis von ${km} km nicht direkt beim Erzeuger erhältlich: ${tour.fehlt.map(name).join(', ')}. Versuch einen größeren Umkreis.</p>` : ''}
     ${specialsNaheHtml(alle, tour.stopps.map((s) => s.hof.id), km)}
+    ${maerkteNaheHtml(maerkte)}
     <div id="tour-map"></div>
     <div class="row"><a class="primary compact button-link" href="${gmaps}" target="_blank" rel="noopener">Hoftour in Google Maps öffnen</a></div>
     <p class="meta">Die App wählt die Läden nach der kürzesten Fahrt, die deine ganze Liste abdeckt${geschaetzt ? '' : ', Strecke von openrouteservice'}.

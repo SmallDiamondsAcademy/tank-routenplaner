@@ -3,6 +3,7 @@
 // Gespeichert werden nur Gegend und Filter auf diesem Gerät. Der eigene Standort bleibt im Browser: Er sortiert
 // nur die Liste und wird weder gespeichert noch verschickt.
 // Weitere Abschnitte (z. B. Hoffeste) kommen in ABSCHNITTE dazu.
+import { artIcon, artName } from './hof-arten.js';
 import { REGIONEN, TEILE } from './regionen.js';
 import { GRUPPEN, NAH_KM, regionalListe, hofAngebote, filterRegional, filterAngebote, hoefeZu } from './spezial-core.js';
 import { zeitenText, statusZeile, bestaetigtSchild } from './hof-core.js';
@@ -167,7 +168,7 @@ function regionalAbschnitt({ regional }) {
 
 function hofKopf(h, km) {
   return `<div class="hof-head"><strong>${esc(h.name)}</strong>
-      ${h.art === 'automat' ? '<span class="badge">Hofautomat</span>' : ''}${h.bio ? '<span class="badge good">Bio</span>' : ''}${bestaetigtSchild(h)}</div>
+      ${h.art !== 'hofladen' ? `<span class="badge">${artIcon(h)} ${artName(h)}</span>` : ''}${h.bio ? '<span class="badge good">Bio</span>' : ''}${bestaetigtSchild(h)}</div>
     <div class="meta">${esc([h.adresse, h.ort].filter(Boolean).join(', '))}${km != null ? `${h.adresse || h.ort ? ' · ' : ''}ca. ${km} km` : ''}</div>`;
 }
 

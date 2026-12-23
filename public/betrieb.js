@@ -1,6 +1,8 @@
 // Reiter „Betrieb“: nur für den Betreiber. Erkannt wird er am Admin-Schlüssel (Cloudflare-Secret
 // WUENSCHE_ADMIN_KEY), den er einmal über …/#admin eingibt und den nur sein Gerät speichert.
 // Der Server prüft den Schlüssel bei jeder Anfrage; ohne ihn bleibt der Reiter unsichtbar.
+import { artName } from './hof-arten.js';
+import { marktZeile } from './hof-maerkte.js';
 import { STATUS_TEXT, KATEGORIE_TEXT } from './wuensche.js';
 import { PRODUKTE } from './hof-produkte.js';
 import { specialZeile } from './hof-specials.js';
@@ -210,11 +212,12 @@ const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR
 function hofDaten(d, titel = '') {
   const adresse = [d.strasse, [d.plz, d.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   const zeilen = [
-    ['Art', d.art === 'automat' ? 'Hofautomat' : 'Hofladen'],
+    ['Art', artName(d)],
     ['Adresse', adresse],
     ['Produkte', (d.produkte || []).map(produktName).join(', ')],
     ['Außerdem', d.mehr],
     ['Geöffnet', [oeffnungDeutsch(d.oeffnungsplan || ''), d.oeffnungszeiten].filter(Boolean).join(' · ')],
+    ['Wochenmärkte', (d.maerkte || []).map(marktZeile).join(' · ')],
     ['Webseite', d.website],
     ['Telefon', d.telefon],
     ['E-Mail (öffentlich)', d.kontaktmail],
