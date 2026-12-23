@@ -16,17 +16,17 @@ export async function onRequestPost(context) {
     if (parsed.error) return error(parsed.error);
     const store = kv(env);
     if (await overLimit(store, request, 'hof', LIMIT_PRO_TAG)) {
-      return error('Für heute sind von diesem Anschluss genug Höfe eingetragen. Morgen geht es weiter.', 429);
+      return error('Für heute sind von diesem Anschluss genug Erzeuger eingetragen. Morgen geht es weiter.', 429);
     }
     if (!(await unterGesamtlimit(store, 'hof', LIMIT_GESAMT))) {
-      return error('Heute haben sich schon sehr viele Höfe eingetragen. Bitte versuch es morgen noch einmal.', 429);
+      return error('Heute haben sich schon sehr viele Erzeuger eingetragen. Bitte versuch es morgen noch einmal.', 429);
     }
     const { hof, schluessel } = await neuerHof(parsed.value, { doppelt: istDoppelt(await loadIndex(store), parsed.value.daten) });
     await saveHof(store, hof);
     const wer = `${hof.daten.name}, ${hof.daten.ort}`;
     await melde(context, hof.status === 'aktiv'
-      ? { title: '🌾 Neuer Hof in der Goldroute', body: `${wer}. Er ist schon sichtbar. Wenn du Zeit hast: anrufen und im „Betrieb“ bestätigen.`, tag: `hof-${hof.id}` }
-      : { title: '🌾 Neuer Hof, bitte kurz anschauen', body: `${wer}. Er ist dort vielleicht schon eingetragen.`, tag: `hof-${hof.id}` });
+      ? { title: '🌾 Neuer Erzeuger in der Goldroute', body: `${wer}. Er ist schon sichtbar. Wenn du Zeit hast: anrufen und im „Betrieb“ bestätigen.`, tag: `hof-${hof.id}` }
+      : { title: '🌾 Neuer Erzeuger, bitte kurz anschauen', body: `${wer}. Er ist dort vielleicht schon eingetragen.`, tag: `hof-${hof.id}` });
     return json({ id: hof.id, status: hof.status, schluessel }, { status: 201 });
   } catch (err) {
     return fail(err);

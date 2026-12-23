@@ -101,7 +101,7 @@ function render() {
     <p class="meta">Hofläden aus OpenStreetMap und von Höfen, die sich selbst eingetragen haben. Produkte mit „?“ sind nur aus dem Namen vermutet, bei Höfen ohne Angabe lohnt ein Blick
       auf die Webseite. Viele Höfe haben saisonal oder nur an bestimmten Tagen offen, Automaten meist rund um die Uhr.
       Fehlt dein Lieblingshof? Jeder kann ihn auf <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">openstreetmap.org</a> eintragen.</p>
-    <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hofladen, eine Imkerei, eine Manufaktur, einen Hofautomaten oder machst Likör, Wein oder Saft? Trag dich kostenlos ein →</a></p>`;
+    <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hofladen, eine Imkerei, eine Manufaktur, einen Hofautomaten oder machst Likör, Wein oder Saft? Erzeuger kostenlos eintragen →</a></p>`;
 
   bindListe(el);
   el.querySelector('[data-hof-alle]')?.addEventListener('click', () => {
@@ -327,7 +327,7 @@ function hofCard(h, liste) {
       <div class="hof-links">
         <button type="button" class="ghost compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
-        ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}
+        ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Erzeuger-Seite</a>` : ''}
         ${meldenKnopf(h)}
       </div>
     </div>`;

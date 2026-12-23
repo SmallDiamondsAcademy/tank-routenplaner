@@ -65,7 +65,7 @@ test('Hof in Prüfung: Platzhalter ohne Hofdaten; abgelehnt, unbekannt oder ohne
   const pruef = await call(PFAD, { ALARME: fakeKv({ [`hof:${HOF.id}`]: { ...HOF, status: 'pruefung' } }) });
   assert.equal(pruef.status, 200);
   const text = await pruef.text();
-  assert.ok(text.includes('Hier entsteht gerade eine Hof-Seite') && !text.includes('Sönnenhof'));
+  assert.ok(text.includes('Hier entsteht gerade eine Erzeuger-Seite') && !text.includes('Sönnenhof'));
   assert.equal((await call(`${PFAD}/aushang`, { ALARME: fakeKv({ [`hof:${HOF.id}`]: { ...HOF, status: 'pruefung' } }) })).status, 404);
   assert.equal((await call(PFAD, { ALARME: fakeKv({ [`hof:${HOF.id}`]: { ...HOF, status: 'abgelehnt' } }) })).status, 404);
   assert.equal((await call('/hof/gibts-nicht-abcdef12', { ALARME: fakeKv() })).status, 404);

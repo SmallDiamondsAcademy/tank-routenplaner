@@ -129,13 +129,13 @@ function hofAbschnitt({ hoefe }) {
   const liste = filterAngebote(hoefe, s);
   if (!liste.length) {
     return `<p class="meta">Dazu hat hier noch kein Hof etwas eingetragen.</p>
-      <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hof mit Spezialitäten? Trag ihn kostenlos ein →</a></p>`;
+      <p class="hof-werben"><a href="/hof-eintragen.html">Du stellst Spezialitäten her? Erzeuger kostenlos eintragen →</a></p>`;
   }
   const n = grenze('hoefe');
   return `<ul class="spezial-hoefe">${liste.slice(0, n).map(({ hof, km, angebote }) => `<li class="hof">
       ${hofKopf(hof, km)}
       <ul class="spezial-angebote">${angebote.slice(0, 8).map(angebotHtml).join('')}</ul>
-      ${angebote.length > 8 ? `<p class="meta">und ${angebote.length - 8} weitere auf der Hof-Seite</p>` : ''}
+      ${angebote.length > 8 ? `<p class="meta">und ${angebote.length - 8} weitere auf der Erzeuger-Seite</p>` : ''}
       ${hofFuss(hof)}</li>`).join('')}</ul>${mehrKnopf('hoefe', liste.length, n)}
     <p class="meta small">Angaben und Preise von den Höfen selbst, ohne Gewähr.</p>`;
 }
@@ -177,7 +177,7 @@ function hofFuss(h) {
   return `${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
     ${kontaktHtml(h)}
     <div class="hof-links"><button type="button" class="primary compact" data-ziel="${esc(h.id)}">Als Ziel nehmen</button>
-      ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}${meldenKnopf(h)}</div>`;
+      ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Erzeuger-Seite</a>` : ''}${meldenKnopf(h)}</div>`;
 }
 
 // Höfe der Gegend, einmal je Gegend geladen. Es geht nur der Mittelpunkt der Gegend an den Server.

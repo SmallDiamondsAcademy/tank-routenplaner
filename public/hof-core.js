@@ -5,8 +5,8 @@ import { hatAlkohol, istAlkohol } from './hof-arten.js';
 
 // Schild an selbst eingetragenen Höfen: Hat jemand geprüft, dass wirklich der Hof dahintersteht? (siehe lib/hof-bestaetigung.js)
 export const bestaetigtSchild = (h) => (!h?.eingetragen ? '' : h.bestaetigt
-  ? '<span class="badge gold" title="Wir haben geprüft, dass dieser Eintrag vom Hof selbst kommt">✓ Bestätigter Hof</span>'
-  : '<span class="badge unbestaetigt" title="Dieser Hof hat sich selbst eingetragen. Wir haben noch nicht geprüft, ob der Eintrag wirklich vom Hof kommt">noch nicht bestätigt</span>');
+  ? '<span class="badge gold" title="Wir haben geprüft, dass dieser Eintrag vom Erzeuger selbst kommt">✓ Bestätigter Erzeuger</span>'
+  : '<span class="badge unbestaetigt" title="Dieser Erzeuger hat sich selbst eingetragen. Wir haben noch nicht geprüft, ob der Eintrag wirklich von ihm kommt">noch nicht bestätigt</span>');
 
 // Welche Produkte der Einkaufsliste hat dieser Hof? Vermutete Produkte (aus dem Namen) zählen mit.
 export function treffer(hof, liste) {
