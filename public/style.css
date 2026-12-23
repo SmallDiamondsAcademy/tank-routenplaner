@@ -1563,6 +1563,7 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .markt-start button { justify-self: start; }
 #markt .hof-check { min-height: 2.75rem; }
 #markt-map { height: 260px; border-radius: 16px; overflow: hidden; margin: .8rem 0; border: 1px solid var(--line); }
+[data-markt-datum][hidden] { display: none; }
 .pin.hof-pin.markt { padding: 0; }
 #markt-result h3 { margin-top: 1.2rem; }
 .markt-feiertag { background: var(--amber-soft); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem; margin: .8rem 0; }
