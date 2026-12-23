@@ -1,0 +1,12 @@
+[
+["node-10265764397",47.00776,6.68814,{"name":"Le Fromager des Chaux","amenity":"vending_machine","vending":"cheese","nahe":"La Chaux-du-Milieu"}],
+["node-13203557036",47.24666,6.97822,{"name":"Produits du terroir","shop":"farm","nahe":"Muriaux"}],
+["node-1350475302",47.05763,6.74821,{"name":"Place du Marché","amenity":"marketplace","nahe":"Le Locle"}],
+["node-14335680251",47.02317,6.88685,{"name":"La Ferme du Breuil","shop":"farm","nahe":"Boudevilliers"}],
+["node-6544563686",47.01608,6.78547,{"name":"Glace de la ferme","shop":"farm","amenity":"cafe","vending":"food","website":"https://glace-ducommun.ch","nahe":"La Sagne NE"}],
+["node-8120433884",47.11395,6.82684,{"amenity":"vending_machine","vending":"eggs;milk","nahe":"La Chaux-de-Fonds"}],
+["node-8286437495",47.20811,6.93308,{"shop":"farm","nahe":"Le Noirmont"}],
+["node-8808412874",47.10404,6.83186,{"amenity":"vending_machine","vending":"milk","nahe":"La Chaux-de-Fonds"}],
+["node-9372980943",47.10318,6.8289,{"name":"Hall'titude","amenity":"marketplace","opening_hours":"Tu-Fr 08:00-18:30; Sa 07:00-16:00","website":"https://www.halltitude.market/","addr:street":"rue de la serre","addr:housenumber":"19","nahe":"La Chaux-de-Fonds"}],
+["way-36131342",47.11919,6.78517,{"name":"Eco-Domaine Au Pain de Coucou","operator":"Jacot","shop":"farm","organic":"yes","email":"pain-de-coucou@bluwwin.ch","addr:housenumber":"47","addr:city":"Les Planchettes","addr:place":"Le Dazenet"}]
+]

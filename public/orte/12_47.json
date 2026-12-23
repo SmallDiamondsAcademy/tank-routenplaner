@@ -1,0 +1,21 @@
+[
+["node-10226644807",47.01851,12.37656,{"name":"Moser's Hof-Laden","shop":"farm","organic":"only","opening_hours":"24/7","phone":"+43 664 5408 374","addr:city":"Prägraten am Großvenediger"}],
+["node-10779446940",47.43191,12.31076,{"name":"Krumma's Hofschätze","shop":"farm","organic":"no","opening_hours":"24/7","nahe":"Kirchberg in Tirol"}],
+["node-12703695703",47.43499,12.19371,{"shop":"farm","nahe":"Westendorf"}],
+["node-13007430076",47.44074,12.41459,{"name":"Lackenbauer","shop":"farm","opening_hours":"Mo-Sa 09:00-17:00","website":"https://www.lackenhof-kitz.at/","phone":"+43 5356 63416","addr:street":"Ried Zephirau","addr:housenumber":"38","addr:city":"Kitzbühel"}],
+["node-14136664054",47.4844,12.12658,{"amenity":"vending_machine","vending":"drinks;eggs","nahe":"Luech"}],
+["node-14357989760",47.4901,12.06198,{"name":"Wörgler Bauernmarkt","amenity":"marketplace","opening_hours":"Mar-Nov Sa 08:30-12:30; PH off","website":"https://www.bauernmarkt-woergl.at/","nahe":"Wörgl"}],
+["node-1517993752",47.01787,12.37295,{"name":"Milchautomat","operator":"Weifer Bio-Bauernhof","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","nahe":"Prägraten"}],
+["node-4352686195",47.44651,12.39035,{"name":"Tiroler Bauernstandl","amenity":"marketplace","website":"https://www.tiroler.eu","phone":"+43 664 2037120","nahe":"Kitzbühel"}],
+["node-4583066048",47.29582,12.40902,{"name":"Hofladen Scharlern","shop":"farm","organic":"only","website":"https://www.hofladen-scharlern.at/","nahe":"Hollersbach im Pinzgau"}],
+["node-6323054538",47.44853,12.3129,{"name":"Bauernladen Kirchberg","shop":"farm","opening_hours":"Fr 09:30-12:00,14:30-18:00","nahe":"Kirchberg in Tirol"}],
+["node-8149521181",47.43381,12.13097,{"name":"Milchbuben Stube","shop":"farm","description":"Hofladen mit regionalen Produkten und Spezialitäten aus Österreich","opening_hours":"Sa 08:00-12:00","website":"https://www.milchbuben.at/","nahe":"Hopfgarten im Brixental"}],
+["node-8424761611",47.47094,12.0235,{"name":"Gerti´s Hofladen","shop":"farm","nahe":"Kundl"}],
+["node-8668068434",47.44525,12.23487,{"name":"Naturtalent","operator":"Lebenshilfe Tirol","shop":"farm","nahe":"Brixen im Thale"}],
+["node-8856559129",47.49733,12.3936,{"name":"Schneiderbauer","shop":"farm","nahe":"Oberndorf in Tirol"}],
+["node-8856559154",47.49483,12.36058,{"name":"Adlerhof","shop":"farm","nahe":"Oberndorf in Tirol"}],
+["node-9587344975",47.4484,12.31418,{"name":"Neuwirtshof","shop":"farm","opening_hours":"Mo-Th 08:00-12:00,15:00-18:00; Fr 08:00-18:00; Sa 08:00-12:00","nahe":"Kirchberg in Tirol"}],
+["node-9923921158",47.00027,12.44207,{"name":"Beerig Guat - Alois und Petra Berger","shop":"farm","description":"Beeren und Beerenprodukte","website":"https://beerig-guat.at/","phone":"+43 664 6459284","email":"office@beerig-guat.at","addr:housenumber":"45","addr:city":"Virgen","addr:place":"Niedermauern"}],
+["node-9989460122",47.47579,12.1239,{"shop":"farm","nahe":"Luech"}],
+["way-1433128713",47.00149,12.41761,{"shop":"farm","nahe":"Niedermauern"}]
+]

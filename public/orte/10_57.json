@@ -1,0 +1,21 @@
+[
+["node-12849714258",57.15482,10.12167,{"name":"Gårdbutikken Ny Hellested","shop":"farm","nahe":"Hjallerup"}],
+["node-12914236028",57.3235,10.08724,{"name":"Egebak","shop":"farm","product":"meat","phone":"+45 20753450","nahe":"Jerslev"}],
+["node-12914372832",57.41894,10.23949,{"name":"Rosendals Højlandskvæg","shop":"farm","product":"beef","nahe":"Lendum"}],
+["node-12914892520",57.15691,10.39344,{"name":"Økogården Baksminde","shop":"farm","produce":"fruit","website":"https://baksminde.dk/","phone":"+45 71673716","email":"info@baksminde.dk","nahe":"Aså"}],
+["node-13011893402",57.07784,10.13449,{"name":"Brodamgaard Gårdbutik","shop":"farm","product":"vegetables;egg","phone":"+45 22838054","nahe":"Vester Hassing"}],
+["node-13019792675",57.36322,10.43117,{"name":"C.S.J. Mink/Landbrug/Jensen Jordbær","shop":"farm","produce":"strawberry","phone":"+45 21219222","nahe":"Gærum"}],
+["node-13123446461",57.13217,10.32859,{"shop":"farm","produce":"vegetables;flowers","nahe":"Dronninglund"}],
+["node-13278424112",57.15574,10.26202,{"name":"Omfaun Landbrug","shop":"farm","product":"eggs","nahe":"Dronninglund"}],
+["node-13512839180",57.4357,10.01072,{"name":"Anne Marie Skovsgård Vejbod","shop":"farm","product":"vegetables","nahe":"Bagterp"}],
+["node-9333026104",57.0834,10.37955,{"name":"Landhygge Gårdbutik","operator":"Småskala - Hou Engvej 35 - Hals","shop":"farm","nahe":"Hou"}],
+["node-9335181414",57.32002,10.47536,{"name":"Sæby Gårdslagteri","shop":"farm","product":"meat","opening_hours":"16:00-17:00; Fr 13:00-17:00; Sa 10:00-12:00; Su-We off; PH off","website":"https://saebygaardslagteri.dk/","phone":"+45 26782838","nahe":"Syvsten"}],
+["node-9335185025",57.45026,10.39416,{"name":"Eskebæk grønt","shop":"farm","product":"frozen","phone":"+45 61301485","nahe":"Ravnshøj"}],
+["node-9335185030",57.47844,10.23092,{"name":"Den Gode Gård","operator":"Småskala - Kirkemosevej 153 - Sindal","shop":"farm","website":"https://dengodegaard.dk/","phone":"+45 23967934","nahe":"Sindal"}],
+["node-9336004988",57.27703,10.03217,{"name":"Lille Østergårds Økologi","operator":"Småskala - Amborgvej 56 - Brønderslev","shop":"farm","nahe":"Jerslev"}],
+["node-9339143766",57.28966,10.29207,{"name":"Zenas Pedersholt","shop":"farm","product":"meat; mustard","website":"https://zenas.dk/","nahe":"Dybvad"}],
+["node-9339208732",57.42004,10.13028,{"name":"Gårdbutikken Over Ugilt","shop":"farm","product":"meat","nahe":"Lørslev"}],
+["node-9339992158",57.47281,10.05186,{"name":"Lykkesholm Æbler","shop":"farm","product":"apples","website":"https://www.xn--lykkesholmbler-9ib.dk/","phone":"+45 24411535","nahe":"Astrup"}],
+["way-1466970379",57.4857,10.21378,{"name":"Sindal Markedsplads","amenity":"marketplace","nahe":"Sindal"}],
+["way-97360924",57.48398,10.21292,{"name":"Sindal Markedsplads","amenity":"marketplace","nahe":"Sindal"}]
+]

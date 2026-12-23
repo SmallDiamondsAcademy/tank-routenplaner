@@ -1,0 +1,16 @@
+[
+["node-10781103844",46.39456,8.88068,{"name":"Fattoria Lucchini","shop":"farm","contact:email":"giorgio.lucchini@bluewin.ch","nahe":"Giornico"}],
+["node-10982819151",46.00709,8.96403,{"name":"TicinoTour Market","amenity":"marketplace","nahe":"Cassarate"}],
+["node-11883178651",46.3507,8.78867,{"amenity":"vending_machine","vending":"drinks;sweets;honey;mustard","nahe":"Sonogno"}],
+["node-12826016028",46.47211,8.77414,{"shop":"farm","nahe":"Dalpe"}],
+["node-13026961108",46.27098,8.81189,{"shop":"farm","nahe":"Lavertezzo"}],
+["node-13026979209",46.32287,8.80365,{"shop":"farm","produce":"honey","nahe":"Gerra"}],
+["node-13722539054",46.16204,8.99455,{"name":"Orticoltura Regusci","shop":"farm","addr:street":"I Casasc","addr:housenumber":"5","addr:city":"Camorino"}],
+["node-14197394929",46.08728,8.9201,{"name":"Emporio La Stala","shop":"farm","opening_hours":"24/7","website":"https://www.lastala.ch","addr:street":"Via Cantonale","addr:housenumber":"2","addr:city":"Mezzovico"}],
+["node-4257873256",46.10704,8.97681,{"name":"Agriturismo Alpe Zalto","operator":"Patriziato di Campestro","shop":"farm","amenity":"restaurant","description":"Ristorazione, vendita diretta (formaggi, formaggini), alloggio (in dormitorio o sulla paglia).","opening_hours":"\"Periodo di apertura: Da metà maggio a fine agosto. Settembre e ottobre su riservazione.\"","website":"https://www.agriturismo.ch/agriturismo/alpe_zalto","phone":"+41 76 5634809","addr:place":"Alpe Zalto"}],
+["node-6638362604",46.01261,8.99863,{"name":"ALVEARE di L. Testori","shop":"honey","opening_hours":"Mo-Su 09:00-21:00","nahe":"Brè sopra Lugano"}],
+["node-8173316150",46.17824,8.84472,{"name":"Orto mio","shop":"farm","opening_hours":"Mo-Su 00:00-00:00","nahe":"Tenero"}],
+["way-1444631714",46.33633,8.60623,{"shop":"farm","nahe":"Bignasco"}],
+["way-345286121",46.09174,8.9966,{"name":"Agriturismo Alpe Rompiago","shop":"farm","amenity":"restaurant","phone":"+41 91 943 48 49","addr:city":"Bidogno","addr:place":"Alpe di Rompiago"}],
+["way-988674600",46.08009,8.95553,{"name":"Azienda agricola monti di Condra","shop":"farm","opening_hours":"Mo-Su 08:00-12:00, 13:00-18:00","website":"https://www.luganoregion.com/en/commons/details/Azienda-agricola-monti-di-Condra/150678.html","phone":"+41 79 779 93 11","email":"stefano.mercoli@hotmail.com","nahe":"Sala Capriasca"}]
+]

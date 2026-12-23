@@ -1,0 +1,15 @@
+[
+["node-12175248463",55.59813,10.62543,{"shop":"farm","nahe":"Korshavn"}],
+["node-12921710595",55.50589,10.70324,{"name":"Bøgebjerggaard","shop":"farm","nahe":"Dalby"}],
+["node-13086797029",55.87929,10.6077,{"name":"Samsø Øko Æbler","shop":"farm","produce":"apples","website":"https://www.samsoeaebler.dk/","phone":"+45 81953898","nahe":"Onsbjerg"}],
+["node-5874298561",55.73249,10.98023,{"name":"Dyrehøj Vinbar & butik","shop":"farm","opening_hours":"Tu-Su 10:00-17:00","website":"https://dyrehoj-vingaard.dk/","phone":"+45 26 57 17 66","nahe":"Ulstrup"}],
+["node-5933997985",55.81419,10.60141,{"amenity":"marketplace","nahe":"Ørby"}],
+["node-8646922554",55.85855,10.60031,{"name":"Samsø Torv Niels Vinther","shop":"farm","product":"vegetables","website":"https://www.samsoetorv.dk/","nahe":"Onsbjerg"}],
+["node-8646922563",55.961,10.55349,{"name":"Møllegård","shop":"farm","nahe":"Nordby"}],
+["node-8646922566",55.80272,10.53445,{"name":"Søkjærgård Samsø","shop":"farm","product":"duck","website":"https://soekjaergaard.dk/","nahe":"Kolby"}],
+["node-8806214046",55.85078,10.62891,{"name":"Gårdbutikken Langemarksgaard","shop":"farm","nahe":"Tranebjerg"}],
+["node-9341857554",55.94694,10.56426,{"name":"Franaturen Naturplejekoed.dk","shop":"farm","product":"meat","nahe":"Nordby"}],
+["node-9342026857",55.87787,10.6199,{"name":"Yduns Have bod & detailsalg","operator":"Småskala - Alstrup 2 - Samsø","shop":"farm","product":"vegetables","website":"https://xn--ydunshavesams-nnb.dk/","phone":"+45 27430039","nahe":"Onsbjerg"}],
+["node-9347673455",55.85234,10.57582,{"name":"Liholms grønt","shop":"farm","nahe":"Onsbjerg"}],
+["node-9347673458",55.84464,10.60837,{"name":"Urtekurven Gårdbutik","shop":"farm","description":"brød, eddike og strik","website":"https://urtekurven.dk/","phone":"+45 23271816","nahe":"Tranebjerg"}]
+]

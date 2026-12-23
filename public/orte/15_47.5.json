@@ -1,0 +1,6 @@
+[
+["node-13617770449",47.77384,15.31822,{"name":"Likörmanufaktur Cajetan Arzberger","craft":"distillery","contact:website":"https://arzberger.co.at/","nahe":"Mariazell"}],
+["node-7756999811",47.83215,15.30705,{"name":"Biohof Fraiß","operator":"Thomas Fraiss","shop":"farm","description":"Hühner, Eier","organic":"only","opening_hours":"Mo-Su 07:00-19:00","website":"https://www.regiohof-fraiss.at/","phone":"+43 660 2670100","email":"regionalhof.fraiss@gmail.com","addr:street":"Bergstraße","addr:housenumber":"11","addr:city":"Josefsrotte"}],
+["node-9038029502",47.95546,15.04919,{"name":"Anita's Genusswabe","shop":"agrarian","craft":"beekeeper","opening_hours":"Mo,Th,Sa 08:00-12:00; Fr 13:00-18:00","website":"http://www.imkerkeipreibisch.at/","phone":"+43 676 3476319","addr:housenumber":"20","addr:city":"Gaming","addr:place":"Brettl"}],
+["way-74771702",47.81385,15.29505,{"name":"Hofladen Sepplbauer","shop":"farm","opening_hours":"Mo-Sa 07:00-19:00; Su,PH 08:00-19:00","addr:street":"Hauptstraße","addr:housenumber":"11","addr:city":"Mitterbach am Erlaufsee"}]
+]

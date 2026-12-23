@@ -1,0 +1,9 @@
+[
+["node-1838266065",51.8673,14.6295,{"name":"Aldags Erdbeeren","operator":"Wilhelm Aldag","shop":"farm","phone":"+49 35692 6924","nahe":"Albertinenaue - Albertininy Ług"}],
+["node-1887628404",51.93374,14.62294,{"name":"Selbstbedienungsladen Bauernhof Schulz","operator":"Familie Schulz","shop":"farm","opening_hours":"Th 15:00-18:00; Fr 08:00-17:00; Sa-We,PH off","nahe":"Atterwasch"}],
+["node-2908772477",51.77391,14.624,{"name":"Hofladen & Bistro","shop":"farm","opening_hours":"08:00-18:00","nahe":"Neu Sacro - Nowy Zakrjow"}],
+["node-8592061418",51.52687,14.56813,{"name":"Hofladen Starik","operator":"Landwirtschaftsbetrieb Siegfried Starik","shop":"farm","opening_hours":"Fr 09:00-18:00; Sa 08:00-12:00; Mo-Th,Su,PH off","contact:phone":"+49 35773 70748","addr:street":"Alte Dorfstraße","addr:housenumber":"45","addr:city":"Trebendorf"}],
+["node-8787319139",51.89963,14.51238,{"name":"Insektenzentrum und Imkerei Lasszinswiesen","operator":"R. Schultke","craft":"beekeeper","phone":"+49 356 0773300","nahe":"Drewitz - Drjejce"}],
+["node-9963658084",51.54117,14.73052,{"name":"Polenmarkt","amenity":"marketplace","organic":"yes","nahe":"Bad Muskau - Mužakow"}],
+["way-252979971",51.63432,14.51786,{"name":"Hof Dörry","shop":"farm","website":"http://www.kleinerhof-doerry.de","addr:street":"Schulstraße","addr:housenumber":"1a","addr:city":"Spremberg"}]
+]

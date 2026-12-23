@@ -1,0 +1,16 @@
+[
+["node-12548958302",52.86138,14.04283,{"name":"Hobbyimkerei Ludwig","operator":"Wolfgang Ludwig","craft":"beekeeper","phone":"+49 155 66032907","email":"imkerei@wolfgangludwig.de","addr:street":"Hermann-Seidel-Straße","addr:housenumber":"26","addr:city":"Oderberg"}],
+["node-13723632800",52.94519,14.10093,{"operator":"Landwirtschaftsbetrieb Janusz Hradetzky","shop":"farm","organic":"only","opening_hours":"24/7","addr:street":"Weinbergstraße","addr:city":"Lunow-Stolzenhagen"}],
+["node-1406144511",52.50356,14.14031,{"amenity":"marketplace","nahe":"Müncheberg"}],
+["node-1878161089",52.53325,14.38115,{"amenity":"marketplace","nahe":"Seelow"}],
+["node-4369657937",52.7618,14.23938,{"name":"Imkerei Borkenhagen","craft":"beekeeper","addr:street":"Neulietzegöricke","addr:housenumber":"66","addr:city":"Neulewin"}],
+["node-5755400875",52.9454,14.10094,{"name":"Stolze Kuh","operator":"Landwirtschaftsbetrieb Janusz Hradetzky","shop":"farm","organic":"only","opening_hours":"Sa 10:00-12:00","website":"https://stolzekuh.de/","phone":"+49 33365 71987","addr:street":"Weinbergstraße","addr:housenumber":"6a","addr:city":"Lunow-Stolzenhagen"}],
+["node-8731838649",52.52669,14.30556,{"name":"Bioland-Hof Zielke","shop":"farm","organic":"only","opening_hours":"Mo 13:00+; We 13:00+; Th-Fr 13:00+","website":"https://www.biolandhof-zielke.de/","phone":"+49334774405","email":"biolandhof-zielke@gmx.de","addr:street":"Am Fließ","addr:housenumber":"8","addr:city":"Vierlinden"}],
+["node-8811323908",52.58605,14.12253,{"name":"ÖkoJule","shop":"farm","organic":"only","website":"http://www.oeko-jule.de/","addr:street":"Julianenhof","addr:housenumber":"20","addr:city":"Märkische Höhe"}],
+["node-9979579586",52.86521,14.04264,{"name":"Oderberger Honig","operator":"Michael & Sarah Tiede","craft":"beekeeper","phone":"+49 33369 539534","addr:street":"Berliner Straße","addr:housenumber":"17","addr:city":"Oderberg"}],
+["way-1390676898",52.78767,14.03022,{"name":"Marktplatz Bad Freienwalde","amenity":"marketplace","nahe":"Bad Freienwalde (Oder)"}],
+["way-1593797323",52.81673,14.07636,{"shop":"farm","nahe":"Gabow"}],
+["way-203835039",52.84505,14.1313,{"name":"Targowisko \"Polenmarkt Hohenwutzen\"","operator":"Polenmarkt Sp. z o.o.","amenity":"marketplace","opening_hours":"Mo-Su 09:00-17:00","website":"https://www.hohenwutzen.de","nahe":"Hohenwutzen"}],
+["way-466667690",52.54021,14.05656,{"name":"Hofladen Bergschäferei","shop":"farm","opening_hours":"We-Fr 12:00-18:00","addr:street":"Eberswalder Chaussee","addr:housenumber":"3","addr:city":"Waldsieversdorf"}],
+["way-972624194",52.80409,14.13065,{"name":"Bauernhof Oderaue","operator":"Ulrich und Jennifer Vössing","shop":"farm","organic":"yes","website":"https://www.bauernhof-oderaue.de","phone":"+49 33457 469849","addr:street":"Neuranft","addr:housenumber":"15","addr:city":"Oderaue"}]
+]

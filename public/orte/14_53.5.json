@@ -1,0 +1,7 @@
+[
+["node-12828966170",53.73742,14.04604,{"name":"weeloo - dein Hofladen","shop":"farm","description":"\"Mehr als ein Hofladen - dein Ort für Genuss & Regionalität\"","organic":"yes","addr:street":"Markt","addr:housenumber":"5","addr:city":"Ueckermünde"}],
+["node-6708540898",53.65821,14.05135,{"amenity":"vending_machine","vending":"milk","nahe":"Spechtberg"}],
+["node-6863615798",53.9574,14.09501,{"name":"Selliner Höh‘","shop":"farm","addr:street":"Sellin","addr:housenumber":"26","addr:city":"Sellin"}],
+["way-693369359",53.73501,14.03297,{"name":"Gärtnerei Ueckermünde","shop":"farm","description":"GWW Hofladen","opening_hours":"Tu-Th 08:00-09:00,09:30-11:30,12:30-15:30; Fr 08:00-09:00,09:30-11:30,12:30-13:00","contact:website":"https://www.gww-pasewalk.de/","addr:street":"Reeperbahn","addr:housenumber":"1","addr:city":"Ueckermünde"}],
+["way-767805986",53.52026,14.20581,{"name":"Hofladen - Höfe Gemeinschaft Pommern","shop":"farm","organic":"only","opening_hours":"Th 14:00-18:00; Fr 13:00-18:00; Sa 10:00-16:00","website":"https://hoefegemeinschaft-pommern.de/startseite/","phone":"+49 39744 559000","email":"info@hoefegemeinschaft-pommern.de","addr:street":"Dorfstraße","addr:housenumber":"56","addr:city":"Rothenklempenow"}]
+]

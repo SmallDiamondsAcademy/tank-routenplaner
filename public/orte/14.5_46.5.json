@@ -1,0 +1,17 @@
+[
+["node-11151338059",46.65269,14.80307,{"name":"Biohof Buchbauer","shop":"farm","addr:housenumber":"6","addr:city":"Ruden","addr:place":"Sankt Nikolai"}],
+["node-11270407536",46.88789,14.50639,{"name":"Imkerei Ramprecht","craft":"beekeeper","website":"https://imkerei.at/","phone":"+4342628229","email":"info@imkerei.at","addr:street":"Rupertiweg","addr:housenumber":"8","addr:city":"Guttaring"}],
+["node-11270417278",46.83586,14.78534,{"name":"Kärntner Bienenhof","operator":"Gebrüder Sturm","craft":"beekeeper","website":"https://www.gutesvombauernhof.at/oesterreich/suchergebnis.html?p=11&hid=1057668#content_top","phone":"+43 4352 62028","mobile":"+43 664 1442318","email":"bienenhof-p.sturm@aon.at","addr:housenumber":"13","addr:place":"Pollheim"}],
+["node-11270417279",46.72142,14.54694,{"name":"Imkerei Czerniak","craft":"beekeeper","website":"https://www.kaerntnerhonig.at/","phone":"+43 664 46 58 176","email":"info@kaerntnerhonig.at","addr:housenumber":"64","addr:city":"Völkermarkt","addr:place":"Kl.St.Veit"}],
+["node-13731641804",46.62795,14.63434,{"name":"SB - Bauernladen Kühnsdorf","operator":"Bauernhof Jäger","shop":"farm","opening_hours":"05:00-23:00","website":"https://www.bauernhof-jaeger.com/sb-bauernladen","nahe":"Kühnsdorf"}],
+["node-13800970542",46.57247,14.55579,{"name":"Bauernhof Jäger - Ab Hof","operator":"Bauernhof Jäger","shop":"farm","opening_hours":"Mo-Sa 08:00-14:00","website":"https://www.bauernhof-jaeger.com/sb-bauernladen","nahe":"Sankt Veit im Jauntal/Šentvid v Podjuni"}],
+["node-1721667122",46.56914,14.70744,{"shop":"farm","nahe":"St. Stefan/Šteben"}],
+["node-5035742617",46.60771,14.58051,{"name":"Bauernmarkt","amenity":"marketplace","opening_hours":"Tu, Fr 16:00-22:00","nahe":"Klopein"}],
+["node-5624492891",46.72531,14.51836,{"name":"Krall vlg. Staudacher","operator":"Johann Krall","shop":"farm","opening_hours":"24/7","nahe":"Hausdorf"}],
+["node-8849224520",46.92483,14.74036,{"amenity":"vending_machine","vending":"eggs","nahe":"Kliening"}],
+["node-8911050019",46.99893,14.78258,{"name":"Wurmfarm","shop":"farm","organic":"only","website":"https://www.diewurmfarm.at/","email":"office@diewurmfarm.at","addr:street":"Wartkogel","addr:housenumber":"14","addr:city":"Bad St. Leonhard im Lavanttal"}],
+["way-1509746903",46.56514,14.55432,{"name":"SB - Bauernladen Pogerschitzen","operator":"Bauernhof Jäger","shop":"farm","opening_hours":"Mo-Sa 08:00-14:00","website":"https://www.bauernhof-jaeger.com/sb-bauernladen","nahe":"Müllnern/Mlinče"}],
+["way-159423878",46.82391,14.83991,{"name":"Bauernmarkt","operator":"Lavanttaler Vermarktungsgemeinschaft","shop":"farm","opening_hours":"Fr 08:00-18:00","contact:website":"http://www.bauernmarkt-wolfsberg.at/","addr:street":"Klagenfurter Straße","addr:housenumber":"37","addr:city":"Wolfsberg"}],
+["way-222189464",46.78569,14.90548,{"operator":"Peter Petschenig","craft":"beekeeper","nahe":"Hartelsberg"}],
+["way-294864266",46.69048,14.54251,{"name":"Käserei Fam. Skoffitsch","shop":"farm","organic":"only","website":"biohof-skofitsch.at","nahe":"Salchendorf"}]
+]

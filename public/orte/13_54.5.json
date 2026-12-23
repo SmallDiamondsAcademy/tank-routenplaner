@@ -1,0 +1,10 @@
+[
+["node-12230080392",54.66982,13.35231,{"shop":"farm","addr:street":"Dorfstraße","addr:housenumber":"21","addr:city":"Altenkirchen"}],
+["node-12230080393",54.66973,13.35011,{"shop":"farm","addr:street":"Dorfstraße","addr:housenumber":"24","addr:city":"Altenkirchen"}],
+["node-13923703501",54.6224,13.2899,{"name":"Honigdorf Wiek","craft":"beekeeper","addr:street":"Karl-Schumacher-Straße","addr:housenumber":"7","nahe":"Wiek"}],
+["node-269574863",54.56804,13.10585,{"name":"Tante Hedwig","shop":"farm","amenity":"cafe","description":"opening hours as of July 2025","opening_hours":"Mo-Su 08:00-18:00","website":"https://insel-oehe.de/hersteller/tante-hedwig/","contact:website":"https://insel-oehe.de/hersteller/tante-hedwig/","phone":"+49 38309 228960","contact:email":"tante@tante-hedwigs-hofladen.de","addr:street":"Wiesenweg","addr:housenumber":"8","nahe":"Vitte"}],
+["node-5077063170",54.51299,13.1656,{"name":"Schillings Hofladen","shop":"farm","opening_hours":"Mo-Su 08:00-18:00","contact:website":"https://www.schillings-gasthof.de/de_hofladen.php","addr:street":"Hafenweg","addr:housenumber":"45","addr:city":"Schaprode"}],
+["node-5991402330",54.63541,13.34193,{"name":"Imker Klaus Krüger","craft":"beekeeper","contact:phone":"+49 38391 129 82","addr:street":"Karl-Marx-Platz","addr:housenumber":"7","addr:city":"Altenkirchen"}],
+["way-73872723",54.59653,13.11325,{"name":"Linienbelegstelle (Bienenzucht)","craft":"beekeeper","nahe":"Grieben"}],
+["way-761773337",54.56957,13.46827,{"name":"Boddenmarkt Glowe","amenity":"marketplace","opening_hours":"May-Oct: Fr 11:00-16:00","contact:website":"https://abacus-gruppe.de/hp633/Glowe-Ruegen-Ortsmitte.htm","nahe":"Glowe"}]
+]

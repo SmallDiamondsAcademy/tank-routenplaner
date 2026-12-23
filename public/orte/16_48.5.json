@@ -1,0 +1,16 @@
+[
+["node-10914653769",48.60224,16.0611,{"name":"Biobauernhof Leeb","shop":"farm","website":"www.bauernhof-leeb.at","addr:housenumber":"119","addr:city":"Grabern","addr:place":"Schöngrabern"}],
+["node-1399507432",48.56223,16.07883,{"name":"WochenMarkt","amenity":"marketplace","opening_hours":"Fr 14:00-18:00","nahe":"Hollabrunn"}],
+["node-1400124810",48.50925,16.33248,{"name":"Bauernmarkt Simonsfeld","amenity":"marketplace","addr:city":"Ernstbrunn","addr:place":"Simonsfeld"}],
+["node-14110837426",48.67486,16.49112,{"shop":"farm","opening_hours":"24/7","nahe":"Staatz-Kautendorf"}],
+["node-14175779059",48.57964,16.19465,{"operator":"Biohof Krapf","shop":"farm","product":"potatoes;vegetables;eggs","description":"Selbstbedienungsstand mit Landwirtschaftsprodukten","organic":"only","nahe":"Altenmarkt im Thale"}],
+["node-14175783575",48.50433,16.25865,{"shop":"farm","product":"potatoes;vegetables","description":"Selbstbedienungsstand mit Landwirtschaftsprodukten","opening_hours":"24/7","nahe":"Ottendorf"}],
+["node-3697130368",48.52449,16.19884,{"name":"Rindfleisch Ab Hof Verkauf","shop":"farm","website":"http://www.der-bauernhof.at/","addr:housenumber":"22","addr:city":"Großmugl","addr:place":"Füllersdorf"}],
+["node-7541781860",48.67473,16.38911,{"name":"Weingut Wildgatsch Hofladen","shop":"farm","website":"http://www.wildgatsch.at/","contact:phone":"+43 660 480 47 90","addr:housenumber":"5","addr:city":"Gaubitsch","addr:place":"Altenmarkt"}],
+["node-926130959",48.62816,16.06285,{"name":"Bauernhof Rohringer","shop":"farm","description":"Einkaufen am Bauernhof","nahe":"Grund"}],
+["way-1330149508",48.50954,16.30913,{"name":"Schatzkammer Weinviertel","operator":"Familie Sandra Pricken","shop":"farm","product":"ham;jam;juice;sirup","description":"Selbstbedienungsstand mit Speck, Marmelade, Sirup etc.","phone":"+43 664 566 90 92","addr:housenumber":"104","addr:city":"Ernstbrunn","addr:place":"Maisbirbaum"}],
+["way-1579475931",48.51089,16.30454,{"name":"Breitseher Bauern Box","operator":"Fam. Breitseher","shop":"farm","phone":"+43 664 4999 424","email":"breitseher@gmx.at","nahe":"Maisbirbaum"}],
+["way-1579481248",48.50874,16.33303,{"name":"Dagmars Hütte","shop":"farm","produce":"vegetables","nahe":"Simonsfeld"}],
+["way-1579481249",48.50939,16.33281,{"name":"Bauernmarkt Simonsfeld","shop":"farm","produce":"vegetables;honey;noodles;milk;juice;pickles;sausage","description":"Auch Barzahlungen immer über das Kassensytem scannen, ,Geld erst nach dem Abschließen einwerfen","phone":"+43 680 305 3790;+43 664 3293827","nahe":"Simonsfeld"}],
+["way-338965307",48.58401,16.0705,{"name":"Aigner","shop":"farm","addr:street":"Bundesstraße","addr:housenumber":"44","addr:city":"Suttenbrunn"}]
+]

@@ -1,0 +1,8 @@
+[
+["node-13108690206",46.40286,8.15069,{"name":"Verkauf von Käse & Eiern","operator":"Rosi Schinner","shop":"farm","description":"Käse (Aletsch Grand Cru fruchtig, Gommer Bergkäse mild, 30.8.2025)","opening_hours":"24/7","nahe":"Ernen"}],
+["node-13567248385",46.48603,8.26452,{"name":"Hofladen Fam. Imoberdorf","shop":"farm","produce":"eggs;cheese","organic":"no","opening_hours":"24/7","nahe":"Münster VS"}],
+["node-3938035090",46.33899,8.02196,{"name":"Käserei Aletsch Goms","shop":"dairy","nahe":"Ebnet"}],
+["node-9677787378",46.3179,8.49761,{"name":"Azienda Agricola","operator":"Michele Arcioni","shop":"farm","product":"dairy","phone":"+41 91 754 10 48","nahe":"Bosco/Gurin"}],
+["way-1322059951",46.37739,8.09352,{"name":"Sennerei Grengiols","craft":"cheese","nahe":"Grengiols"}],
+["way-372636993",46.46649,8.23567,{"name":"Bio-Bergkäserei Goms","shop":"cheese","opening_hours":"Mo-Th 09:00-18:00; Fr 09:00-19:00; Sa 09:00-17:00; Su 13:00-18:00","website":"https://www.biogomser.ch","phone":"+41 27 973 20 80","addr:street":"Furkastrasse","addr:housenumber":"402","addr:city":"Gluringen"}]
+]

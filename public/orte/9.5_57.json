@@ -1,0 +1,19 @@
+[
+["node-10742453449",57.40143,9.75996,{"name":"Vendsyssel Fjerkræslagteri","shop":"farm","opening_hours":"Sa 10:00-15:00","website":"https://raunsmed.dk/","nahe":"Nørre Lyngby"}],
+["node-11807081002",57.44652,9.90688,{"name":"Stensgård Jordbær","shop":"farm","product":"strawberries","description":"Jordbær selvpluk","website":"https://www.stensgårdjordbær.dk/","nahe":"Odbjerg"}],
+["node-11807402803",57.48251,9.90393,{"name":"Boel s Suppehøner","shop":"farm","product":"chicken","nahe":"Vidstrup"}],
+["node-12133736549",57.04499,9.9243,{"name":"Grønttorvet","amenity":"marketplace","opening_hours":"We 08:00-14:00; Sa 08:00-14:00","nahe":"Aalborg"}],
+["node-12913547973",57.40487,9.77683,{"name":"Maarager Gårdbutik","shop":"farm","website":"https://danskegaarde.dk/maarager-gardbutik","nahe":"Vittrup"}],
+["node-12914236004",57.40176,9.97921,{"name":"Den Gamle Danske Gaard","shop":"farm","product":"sausages","opening_hours":"Th-Fr 12:00-16:00;Sa 11:00-14:00","website":"https://www.dengamledanskegaard.dk/","phone":"+45 22890600","nahe":"Harken"}],
+["node-12914951662",57.47674,9.99125,{"name":"Linda Mørk Jensen","shop":"farm","nahe":"Bjergparken"}],
+["node-14077156582",57.49102,9.89861,{"shop":"farm","produce":"honey;onion;potatoes","nahe":"Vidstrup"}],
+["node-4207840844",57.4564,9.81583,{"name":"Lophave Hereford","shop":"farm","produce":"beef","website":"https://lophave.dk/","phone":"+45 50950641","nahe":"Vester Vidstrup"}],
+["node-9328572415",57.03407,9.80314,{"name":"Søgaards Gårdbutik","shop":"farm","nahe":"Frejlev"}],
+["node-9334552564",57.28057,9.89078,{"name":"Birgitte Busk Yssing/Busk Økologi","shop":"farm","product":"marmelade","website":"https://buskokologi.com/","nahe":"Brønderslev"}],
+["node-9334552565",57.28058,9.89083,{"name":"Den Tibetanske Hvidløgskur","shop":"farm","product":"garlic","nahe":"Brønderslev"}],
+["node-9334740578",57.24962,9.76125,{"name":"Den Glade Bondemand Gårdbutik","shop":"farm","product":"meat","nahe":"Vester Hjermitslev"}],
+["node-9335858146",57.21912,9.64687,{"name":"Vester Hedegaard","shop":"farm","product":"flour","opening_hours":"Fr 16:00-18:00","website":"https://vhkornogmel.dk/","phone":"+45 52371616","nahe":"Pandrup"}],
+["node-9335899344",57.46528,9.92396,{"name":"Gårdbutikken i Gjurup","shop":"farm","product":"vegetables","nahe":"Aldershøj"}],
+["node-9337223100",57.43349,9.77353,{"name":"Gårdbutik Nøest","shop":"farm","nahe":"Nørre Lyngby"}],
+["node-9339982698",57.27596,9.67408,{"name":"Kirkbakgaard","shop":"farm","nahe":"Saltum"}]
+]

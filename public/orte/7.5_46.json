@@ -1,0 +1,8 @@
+[
+["node-13306443580",46.00567,7.74034,{"shop":"farm","nahe":"Zermatt"}],
+["node-13682272601",46.31203,7.97995,{"name":"Schaukäserei Rhone AG","shop":"deli","opening_hours":"Mo-Fr 08:00-12:00, 13:30-18:00","website":"https://www.schaukaeserei-rhone.ch/","email":"info@schaukaeserei-rhone.ch","addr:street":"Gliserallee","addr:housenumber":"166","nahe":"Glis"}],
+["node-7774088667",46.40229,7.77958,{"name":"Zentral Käserei Lötschen","shop":"cheese","opening_hours":"Mo-Su 09:00-18:00","addr:street":"Dorfstrasse","addr:housenumber":"77","addr:city":"Wiler (Lötschen)"}],
+["node-9883206350",46.48947,7.66336,{"amenity":"vending_machine","vending":"cheese;soft_drinks","nahe":"Kandersteg"}],
+["way-313074390",46.30889,7.86476,{"amenity":"marketplace","nahe":"Baltschieder"}],
+["way-363679714",46.3666,7.96617,{"name":"Sennerei Alpe Bel","shop":"farm","opening_hours":"15:00-19:00 \"Summer\"","website":"https://www.belalp.ch/de/poi/sennerei","addr:street":"Bäll","addr:housenumber":"49","nahe":"Belalp"}]
+]

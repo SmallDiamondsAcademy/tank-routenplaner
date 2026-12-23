@@ -1,0 +1,15 @@
+[
+["node-1769830885",54.7347,8.42076,{"name":"Hinrichsen's Farm Hofladen","operator":"Marret und Jan Robert Hinrichsen","shop":"farm","opening_hours":"Mo-Fr 11:00-18:00","contact:website":"https://www.hinrichsens-farm.de/","contact:phone":"+49 4683 9634979","contact:email":"info@hinrichsens-farm.de","addr:city":"Dunsum","addr:place":"Groß-Dunsum"}],
+["node-1794814177",54.71656,8.42227,{"name":"Bio-Milch","shop":"farm","organic":"only","opening_hours":"17:30-19:30","nahe":"Utersum"}],
+["node-1988137648",54.90879,8.30363,{"name":"Sylter Schokoladenmanufaktur","operator":"Sylter Schokoladenmanufaktur","shop":"deli","opening_hours":"Mo-Su 09:00-19:00","website":"https://cafe-wien-sylt.de/","phone":"+49 4651 944122","addr:street":"Strandstraße","addr:housenumber":"13","addr:city":"Sylt"}],
+["node-3607817107",54.90903,8.30707,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"We,Sa \"vormittags\"","addr:street":"Andreas-Nielsen-Straße","addr:housenumber":"1","addr:city":"Sylt"}],
+["node-3614815405",54.6485,8.35351,{"name":"Föhrer Gemüse","operator":"Jan Arfsten","shop":"farm","opening_hours":"May-Sep Tu 10:00-14:00","nahe":"Nebel"}],
+["node-3637922103",54.87083,8.4431,{"name":"Lobach","craft":"beekeeper","nahe":"Morsum"}],
+["node-371252920",54.90537,8.32697,{"name":"Sylter Schokoladenmanufaktur","operator":"Café Wien - Sylter Schokoladenmanufaktur","shop":"pastry","opening_hours":"Mo-Su 10:00-18:00","website":"https://cafe-wien-sylt.de/","addr:street":"Zum Fliegerhorst","addr:housenumber":"15","addr:city":"Sylt"}],
+["node-4750898997",54.93221,8.33793,{"name":"Erdbeerparadies","shop":"farm","organic":"only","opening_hours":"Tu,Fr 10:00-17:00; PH off","website":"https://erdbeerparadies-sylt.de/","addr:street":"Terp Wai","addr:housenumber":"17","addr:city":"Wenningstedt-Braderup (Sylt)"}],
+["node-5066943422",54.89172,8.35667,{"name":"Käseklub","shop":"farm","opening_hours":"Tu-Sa 09:30-18:30","addr:street":"Siidik","addr:housenumber":"6","addr:city":"Sylt"}],
+["node-5654721345",54.69697,8.46285,{"name":"Bauernhof Nielsen","shop":"farm","produce":"strawberries;jam","opening_hours":"Mo-Sa 08:00-12:00,14:00-18:00","website":"http://www.bauernhof-nielsen.de","contact:phone":"+49 4683 96120","addr:street":"Taarepswoi","addr:housenumber":"5","addr:city":"Borgsum"}],
+["node-7152678556",54.90883,8.30344,{"name":"Sylter Schokoladenmanufaktur","shop":"confectionery","addr:street":"Strandstraße","addr:housenumber":"13","addr:city":"Sylt"}],
+["node-8825252757",54.90778,8.30569,{"name":"Sylter Lädchen Hansenhof","shop":"farm","opening_hours":"Mo-Sa 10:00-18:00; Su 11:00-17:00","nahe":"Westerland"}],
+["way-1016584633",54.6415,8.35698,{"name":"Hofladen Martinen","shop":"farm","opening_hours":"Mo-Fr 08:00-11:00, 17:00-19:00; Sa 08:00-12:00; Su 08:00-10:00","website":"https://www.hof-martinen.de/","addr:street":"Hark-Olufs-Wai","addr:housenumber":"6","addr:city":"Nebel"}]
+]

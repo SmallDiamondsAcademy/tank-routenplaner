@@ -1,0 +1,17 @@
+[
+["node-11057310274",53.07599,12.39923,{"shop":"farm","vending":"honey","opening_hours":"24/7","nahe":"Grabow"}],
+["node-13096937297",53.41967,12.01307,{"shop":"farm","nahe":"Kreien"}],
+["node-13256789122",53.40133,12.01381,{"shop":"farm","nahe":"Kreien"}],
+["node-13432933637",53.48108,12.42274,{"name":"Reichelt","operator":"Bauernhof Familie Reichelt","shop":"farm","description":"https://www.facebook.com/Bauernhof.Reichelt/posts/-es-ist-spargelzeitunsere-spargelst%C3%A4nde-in-malchow-und-l%C3%BCbz-sind-f%C3%BCr-euch-ge%C3%B6ffn/1077838821031553/","opening_hours":"Th,Fr 08:00-18:00; Sa 08:00-13:00; Mo-We,Su off","nahe":"Malchow"}],
+["node-13589060275",53.48765,12.4313,{"name":"Imkerei Berenice","shop":"honey","craft":"beekeeper","website":"https://berenice-nickel.de/","email":"imkerei@berenice-nickel.de","addr:street":"Trostfeld","addr:housenumber":"55","addr:city":"Malchow"}],
+["node-2155991879",53.4589,12.26493,{"name":"Wochenmarkt","amenity":"marketplace","nahe":"Plau am See"}],
+["node-2314027803",53.49308,12.03976,{"name":"Obstbau Strahlendorf","operator":"Walter Strube","shop":"farm","contact:website":"https://obstbaustralendorf.jimdofree.com/","contact:phone":"+49 3869 7429","contact:email":"obstbaustralendorf@t-online.de","nahe":"Passow"}],
+["node-2996891982",53.31706,12.00713,{"name":"Siebengiebelhof","shop":"farm","opening_hours":"Fr-Su 10:00-18:00","website":"https://www.siebengiebelhof.de","phone":"+49 38729 22535","email":"info@siebengiebelhof.de","nahe":"Suckow"}],
+["node-5973522091",53.17097,12.49753,{"name":"Milchtankstelle","operator":"Van der Ham & Co. KG","amenity":"vending_machine","vending":"milk","description":"Frischmilchautomat, im Rewe Volker Weiß","opening_hours":"Mo-Sa 07:00-22:00","website":"https://vanderham.de","nahe":"Wittstock/Dosse"}],
+["node-6552018743",53.102,12.46769,{"name":"homemade","operator":"Jo Thießen & Eva Paulus GbR","shop":"farm","website":"https://www.homemade4us.de/","email":"jo.thiessen@homemade4us.de","addr:street":"Karstedtshofer Straße","addr:housenumber":"21","addr:city":"Wittstock/Dosse"}],
+["node-7886738167",53.46164,12.48573,{"operator":"Regiomat","amenity":"vending_machine","vending":"eggs","nahe":"Penkow"}],
+["way-1302240647",53.4616,12.02912,{"name":"Am Markt","amenity":"marketplace","opening_hours":"Tu,Fr 08:00-12:00; Mo,We,Th,Sa,Su off","nahe":"Lübz"}],
+["way-263340389",53.16315,12.48498,{"amenity":"marketplace","opening_hours":"Tu, Th 08:00-18:00","nahe":"Wittstock/Dosse"}],
+["way-380293839",53.1495,12.17678,{"name":"Marktplatz","amenity":"marketplace","nahe":"Pritzwalk"}],
+["way-94999103",53.45576,12.38331,{"operator":"Karten Kriesel","craft":"beekeeper","phone":"+49 39932 19389","contact:email":"www.kathrin210@web.de","addr:street":"Waldstraße","addr:housenumber":"3","addr:city":"Fünfseen"}]
+]

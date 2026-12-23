@@ -1,0 +1,15 @@
+[
+["node-11178356846",52.47094,14.18577,{"name":"Landschlachthof Lehmann","shop":"farm","website":"https://www.landschlachthof-lehmann.de/","addr:street":"Tempelberger Weg","addr:housenumber":"1a","addr:city":"Steinhöfel"}],
+["node-3911513815",52.17179,14.24741,{"name":"Zu Bauer Klaus","shop":"farm","organic":"only","contact:phone":"+49 3366 5206953","addr:street":"Markt","addr:housenumber":"9","addr:city":"Beeskow"}],
+["node-4532513779",52.33748,14.2755,{"name":"Imkerei Janthur","operator":"Bernd Janthur & Martin Müller GbR","craft":"beekeeper","contact:website":"http://www.imkerei-janthur.de/","nahe":"Briesen (Mark)"}],
+["node-4685433926",52.42672,14.11354,{"operator":"Fürstenwalder Agrarprodukte GmbH Buchholz","amenity":"vending_machine","vending":"milk","nahe":"Buchholz"}],
+["node-6579829185",52.23914,14.20178,{"name":"Hofladen Görzig","shop":"farm","nahe":"Görzig"}],
+["node-8027579485",52.42615,14.11311,{"name":"Milchquelle","operator":"Fürstenwalder Agrarprodukte GmbH Buchholz","shop":"farm","amenity":"vending_machine","vending":"milk;food","opening_hours":"24/7","website":"https://www.milchquelle.de/standorte","addr:street":"Buchholzer Dorfstraße","addr:housenumber":"23","addr:city":"Steinhöfel"}],
+["node-9221884101",52.15545,14.15272,{"name":"Bienenwelt Imkerei & Fachhandel Maaß","operator":"Bernd Maaß","craft":"beekeeper","opening_hours":"Sa 09:00-13:00; Mo-Fr, Su,PH off","contact:website":"https://www.bienenwelt-los.de","contact:phone":"+49 33675 72199","contact:email":"maasstauche@freenet.de","addr:street":"Am Feldrain","addr:housenumber":"44","addr:city":"Tauche"}],
+["way-224759690",52.38991,14.109,{"name":"Kräuterhof","shop":"farm","opening_hours":"Mo,Tu 08:00-14:00; We 12:00-14:00; Th 08:00-17:00; Fr 08:00-13:00","addr:street":"Kräuterweg","addr:housenumber":"3","addr:city":"Steinhöfel"}],
+["way-27242132",52.10465,14.26284,{"name":"Marktplatz","amenity":"marketplace","nahe":"Friedland"}],
+["way-293197992",52.20014,14.19265,{"name":"Gut Hirschaue","shop":"farm","organic":"only","website":"https://www.gut-hirschaue.de/","addr:street":"An der Hirschaue","addr:housenumber":"2","addr:city":"Rietz-Neuendorf"}],
+["way-429681322",52.23802,14.41174,{"name":"Honigverkauf","shop":"farm","addr:street":"Mixdorfer Straße","addr:housenumber":"16","addr:city":"Müllrose"}],
+["way-503321852",52.29087,14.02278,{"name":"Hof Marienhöhe - Der Hofladen","shop":"farm","organic":"yes","opening_hours":"Tu 15:00-18:00; Fr 10:00-18:00; Sa 09:00-12:00","website":"https://www.hofmarienhoehe.de/","phone":"+49 33631 2605","addr:street":"Marienhöhe","addr:housenumber":"3","addr:city":"Bad Saarow"}],
+["way-97676990",52.17206,14.24709,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"Tu,Th 07:00-17:00; Fr 07:00-14:00; Sa 07:00-12:00","nahe":"Beeskow"}]
+]

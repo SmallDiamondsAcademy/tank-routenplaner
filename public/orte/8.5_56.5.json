@@ -1,0 +1,16 @@
+[
+["node-10944140984",56.55116,8.61663,{"name":"Venø Urtehave","shop":"farm","website":"https://venoe.dk/turist-paa-venoe/venoe-urtehave/","nahe":"Venø By"}],
+["node-12956753494",56.83165,8.96346,{"name":"Fur Bryghus Gårdbutik","shop":"farm","craft":"brewery","website":"https://www.furbryghus.dk/gaardbutik-og-oelbar/","nahe":"Nederby"}],
+["node-12961101251",56.97365,8.55259,{"name":"Kraghøjgård Gårdbutik","shop":"farm","phone":"+45 40301054","nahe":"Sjørring"}],
+["node-12961101268",56.99382,8.6141,{"name":"Tavs & Lam","shop":"farm","product":"lamb_meat;lamb;wool","website":"https://tavs-lam.dk/","phone":"+45 42428211","email":"mads@tavs-lam.dk","nahe":"Sjørring"}],
+["node-13075059420",56.98707,8.69771,{"name":"Lertoftegård","shop":"farm","craft":"winery","phone":"+45 27245000","email":"Hansjeppesen1965@gmail.com","nahe":"Hillerslev"}],
+["node-13075171130",56.99869,8.79777,{"name":"Nørgaard Charolais","shop":"farm","product":"meat","nahe":"Sennels"}],
+["node-13507842593",56.60862,8.75711,{"name":"Dalsgaard Agro","shop":"farm","nahe":"Lihme"}],
+["node-4283906613",56.62633,8.82194,{"name":"Vejby Kræmmermarked","operator":"Vejby Produkt","amenity":"marketplace","website":"http://www.vejbyprodukt.dk/","nahe":"Rødding"}],
+["node-9251452549",56.5714,8.63843,{"name":"Nørskov","operator":"Småskala - Nørskovvej 15 - Struer","shop":"farm","website":"http://venoe-kartofler.dk/","nahe":"Venø By"}],
+["node-9291533512",56.60934,8.80368,{"name":"Vejby Grønsagsgartneri","shop":"farm","product":"vegetables","nahe":"Lem"}],
+["node-9294864902",56.5769,8.85056,{"name":"Landevejs Boden","shop":"farm","nahe":"Ramsing"}],
+["node-9311470275",56.8761,8.57992,{"name":"Thy gårdbutik","shop":"farm","opening_hours":"10:00-17:00","website":"https://thygaardbutik.dk/","nahe":"Sundby Thy"}],
+["node-9312307390",56.89756,8.60095,{"name":"Thy Lam","operator":"Småskala - Oddesundvej 105 - Snedsted","shop":"farm","product":"lamb_meat","website":"http://www.thylam.dk/","nahe":"Sundby Thy"}],
+["node-9546083642",56.64075,8.79143,{"name":"Æblegrisen","shop":"farm","website":"https://aeblegrisen.dk/","nahe":"Rødding"}]
+]

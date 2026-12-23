@@ -1,0 +1,13 @@
+[
+["node-12141103808",55.38334,11.32432,{"shop":"farm","nahe":"Slots Bjergby"}],
+["node-12840033165",55.29211,11.26505,{"name":"Skjelledgaard Gårdbutik","shop":"farm","product":"vegetables","nahe":"Boeslunde"}],
+["node-2064984370",55.21251,11.18829,{"name":"Agersø Farm","shop":"farm","website":"http://www.agersoe-farm.dk/"}],
+["node-4421274571",55.38178,11.47875,{"name":"Birkemosehus","shop":"farm","opening_hours":"10:00-19:00","website":"https://birkemosehus.dk/","phone":"+45 51326016","nahe":"Sørbymagle"}],
+["node-4717336084",55.03526,11.37405,{"name":"Vejrø Gårdbutik","shop":"farm"}],
+["node-5873101673",55.46652,11.22202,{"name":"Æblegården Søbo Gårdbutik & Cafee","shop":"farm","product":"apples","description":"selvpluk","nahe":"Stillinge Strand"}],
+["node-8640486704",55.28799,11.34877,{"name":"Søborggaards butik","shop":"farm","nahe":"Flakkebjerg"}],
+["node-8807316947",55.3767,11.25783,{"name":"Ådalens Kødkvæg","shop":"farm","product":"beef","website":"https://xn--dalenskdkvg-w8ax2w.dk/","nahe":"Forlev"}],
+["node-8807316949",55.40996,11.2174,{"name":"Gårdbutikken Hyldemarken","shop":"farm","product":"vegetables","phone":"+45 71959889","nahe":"Frølunde Fed"}],
+["node-8809522098",55.38284,11.3248,{"name":"Gårdagergård","shop":"farm","product":"applejuice","website":"https://www.gaardagergaard.dk/","phone":"+45 40538090","nahe":"Slots Bjergby"}],
+["node-8898583949",55.19424,11.43637,{"name":"Gårdsbutik","shop":"farm","nahe":"Bisserup"}]
+]

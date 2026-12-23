@@ -1,0 +1,22 @@
+[
+["node-10676137681",47.96772,14.67824,{"name":"Franz Aiger (Imker)","operator":"Franz Aiger","shop":"honey","craft":"beekeeper","contact:phone":"+43 7442 58334","addr:city":"Waidhofen an der Ybbs"}],
+["node-10676205841",47.95579,14.79084,{"name":"Bio-Hofladen Grabnerhof","operator":"Familie Moser","shop":"farm","opening_hours":"Mo-Su 07:00-19:00","addr:city":"Waidhofen an der Ybbs"}],
+["node-11185041624",47.95341,14.75174,{"name":"Biohof Mitterholz","operator":"Fam. Sonnleitner","shop":"farm","opening_hours":"Mo-Sa 08:00-12:00, 13:00-17:00","website":"https://www.mitterholz.at/ss.site/","contact:phone":"+43 7442 56409","contact:mobile":"+43 660 6380886","addr:city":"Waidhofen an der Ybbs"}],
+["node-11745027466",47.97445,14.7023,{"name":"Imkerei Hintsteiner","operator":"Lukas Hintsteiner","shop":"honey","craft":"beekeeper","website":"https://www.imkerei-hintsteiner.at/impressum/","contact:mobile":"+43 676 7760 957","contact:email":"lukas@imkerei-hintsteiner.at","nahe":"Sankt Georgen in der Klaus"}],
+["node-11933606981",47.89767,14.79005,{"name":"Fisch von Hirst","operator":"Christian Hirst","shop":"farm","contact:phone":"+43 650 673 7796","nahe":"Opponitz"}],
+["node-12182674468",47.99506,14.51803,{"name":"Kürnberger Ziege","shop":"farm","website":"https://www.kuernbergerziege.at/impressum/","contact:mobile":"+43 664 7319 1584","nahe":"Kürnberg"}],
+["node-12291757746",47.9909,14.83709,{"name":"Schmitzis Bioprodukte","shop":"farm","description":"Bioprodukte wie Essig, Fleisch, Most- und Wildhuhn, Kartoffeln","contact:mobile":"+43 664 2610 250","nahe":"Sankt Aegidi"}],
+["node-12401969576",47.96961,14.67854,{"name":"Biohof Steinbichler","shop":"farm","description":"Produkte: Eier, Teigwaren","website":"https://www.koorb.at/hersteller/8-Biohof-Kathrin-und-Reinhard-Steinbichler","contact:mobile":"+43 664 535 8045","contact:email":"biohof.steinbichler@gmail.com","nahe":"Sankt Georgen in der Klaus"}],
+["node-13808919764",47.60526,14.74568,{"amenity":"vending_machine","vending":"eggs","nahe":"Hieflau"}],
+["node-4443390495",47.93889,14.85061,{"name":"Reisinger Getreidemühlen","shop":"farm","opening_hours":"Mo-Fr 08:00-18:00; Sa 08:00-13:00","website":"https://www.getreidemuehlen.at","phone":"+43 7443 86474","email":"reisinger@getreidemuehlen.at","addr:housenumber":"28","addr:city":"Ybbsitz","addr:place":"Maisberg"}],
+["node-6250402191",47.96123,14.7746,{"name":"Bauernmarkt Waidhofen/Ybbs","amenity":"marketplace","opening_hours":"Tu,Fr 07:00-12:00","website":"https://waidhofen.at/maerkte","nahe":"Waidhofen an der Ybbs"}],
+["node-6536816218",47.95983,14.77462,{"name":"Genussmarkt Waidhofen/Ybbs","amenity":"marketplace","opening_hours":"Sa 08:30-12:00","website":"https://waidhofen.at/maerkte","nahe":"Waidhofen an der Ybbs"}],
+["node-7087273511",47.65003,14.75655,{"name":"Millwisch","shop":"farm","description":"Bio Spezialitäten von der Ziege","organic":"yes","website":"https://ennstal-ziegen.com/","phone":"+43 676 4555894","addr:housenumber":"15","addr:city":"Landl","addr:place":"Mooslandl"}],
+["node-7540695293",47.98811,14.70244,{"name":"Bauernladen St. Georgen in der Klaus","shop":"farm","opening_hours":"24/7","nahe":"Sankt Georgen in der Klaus"}],
+["node-8362926978",47.97435,14.77748,{"name":"Biohof Zillach","shop":"farm","organic":"only","website":"https://www.zillach.at/","contact:mobile":"+43 664 866 8699","nahe":"Kronhobl"}],
+["node-9317739203",47.97691,14.70897,{"name":"Regionalhütte Wegerkapelle","shop":"farm","opening_hours":"Mo-Su 04:30-22:00","website":"https://www.regionalhuette.at/","contact:phone":"+43 664 139 29 54","contact:email":"info@regionalhuette.at","addr:city":"Waidhofen an der Ybbs"}],
+["node-9403773802",47.88685,14.54917,{"name":"D'Speis","shop":"farm","opening_hours":"Mo-Fr 07:15-19:30; Sa 08:00-18:00; Su 08:00-12:00","addr:street":"Kirchengasse","addr:housenumber":"1a","addr:city":"Großraming"}],
+["node-9975110426",47.94463,14.89231,{"name":"BioSchafBerg","operator":"Familie Oismüller","shop":"farm","contact:phone":"+43 664 1788 468","nahe":"Ybbsitz"}],
+["way-1568339168",47.69211,14.61716,{"name":"Markt St. Gallen","amenity":"marketplace","nahe":"Sankt Gallen"}],
+["way-889191956",47.97443,14.76502,{"name":"Ab-Hof-Hütte","shop":"farm","opening_hours":"Mo-Su 06:00-20:00","website":"https://www.biohof-stieblehen.at/kontakt/","nahe":"Kronhobl"}]
+]

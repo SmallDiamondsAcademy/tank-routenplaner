@@ -1,0 +1,20 @@
+[
+["node-10707472004",55.10545,14.99497,{"name":"Mønstergård gårdbutik","operator":"Småskala - Havrehøjvej 9 - 3751 Østermarie","shop":"farm","website":"https://undercanvasbornholm.dk/moenstergaard/","nahe":"Østermarie"}],
+["node-1308048194",55.10254,14.69938,{"name":"Store Torv","amenity":"marketplace","opening_hours":"24/7","nahe":"Rønne"}],
+["node-14318661670",55.21044,14.74621,{"name":"Hammersly","shop":"farm","produce":"vegetables","description":"Community Supported Agriculture with vegetable subscribtion service","organic":"only","website":"https://www.hammersly.dk","phone":"+45 93 94 52 68","email":"info@hammersly.dk","nahe":"Hasle"}],
+["node-5056762017",55.06075,14.95331,{"name":"Grøn Oase","shop":"farm","opening_hours":"Mo-Su 11:00-17:00","nahe":"Aakirkeby"}],
+["node-5581362394",55.11192,14.8138,{"name":"Montage & Grønt","shop":"farm","nahe":"Vestermarie"}],
+["node-846358980",55.02911,14.96817,{"name":"Vingården Lille Gadegård","shop":"farm","website":"http://www.a7.dk/","nahe":"Pedersker"}],
+["node-8647596378",55.07408,14.78493,{"name":"Henriks Æg Gårdbutik","shop":"farm","product":"egg","nahe":"Nylars"}],
+["node-8647596379",55.20086,14.85856,{"name":"Nordisk Honning","shop":"farm","product":"honey","nahe":"Rø"}],
+["node-8647596381",55.20403,14.93007,{"name":"Kødformidler Bøgeskovens Highland Cattle Kødformidler","shop":"farm","nahe":"Rø"}],
+["node-8647596401",55.15228,14.95998,{"name":"Honninghuset","shop":"farm","product":"honey","opening_hours":"\"winter\"","website":"https://honninghuset.dk/","nahe":"Østerlars"}],
+["node-9343868288",55.10548,14.99496,{"name":"Mønstergård Kødformidler","operator":"Småskala - Havrehøjvej 9 - Østermarie","shop":"farm","product":"meat","website":"https://gaarden.nu/da/gourmet-bornholm/moenstergaard/","nahe":"Østermarie"}],
+["node-9343868292",55.16855,14.89132,{"name":"Krogsholm Frugt og Grønt","shop":"farm","product":"fruit","website":"https://krogsholmfrugt.dk/","phone":"+45 27979289","nahe":"Rø"}],
+["node-9343868293",55.10255,14.76595,{"name":"Bornholms Bikompagni","shop":"farm","product":"honey","website":"https://bornholmsbikompagni.dk/","phone":"+45 61655611","nahe":"Vestermarie"}],
+["node-9343868302",55.13137,14.76516,{"name":"Søndregård Nyker","operator":"Småskala - Buldregårdsvej 7 - Rønne","shop":"farm","product":"pork","nahe":"Nyker"}],
+["node-9344935742",55.23385,14.77288,{"name":"Mostballaden","brand":"Mold;","shop":"farm","produce":"apple","opening_hours":"We-Su 11:00-16:00","website":"https://mostballaden.dk","phone":"+45 71 62 74 60","email":"info@mostballaden.dk","nahe":"Tejn"}],
+["node-9989883683",55.15803,14.93951,{"name":"Honning Huset","shop":"honey","website":"https://honninghuset.dk/","nahe":"Østerlars"}],
+["node-9992360049",55.1327,14.77353,{"name":"Hauges Honning","shop":"honey","nahe":"Nyker"}],
+["way-532785235",55.17378,14.94403,{"name":"Lykkelund Gedemejeri","shop":"farm","opening_hours":"Th-Su 14:00-17:00","nahe":"Østerlars"}]
+]

@@ -1,0 +1,9 @@
+[
+["node-10760187822",53.40048,5.35623,{"name":"Groenhof","shop":"farm","description":"In ons tuinwinkeltje op de pluktuin kunt u terecht voor alle ambachtelijk gemaakte biologische en duurzame kleinfruitproducten!","website":"https://www.zelfpluktuingroenhof.nl","email":"info@zelfpluktuingroenhof.nl","addr:street":"Dorpsstraat","addr:housenumber":"111","addr:city":"Oosterend"}],
+["node-11298392298",53.40337,5.37019,{"name":"Cranberrybedrijf Groenhof","shop":"farm","nahe":"Oosterend"}],
+["node-1351363979",53.37263,5.24632,{"name":"Schapenboerderij Halfweg","shop":"farm","addr:street":"Kooipad","addr:housenumber":"7","addr:city":"West-Terschelling"}],
+["node-2757806722",53.38268,5.29295,{"name":"Bijenpark Terschelling","craft":"beekeeper","website":"https://bijenparkterschelling.nl/","addr:street":"Hornsjildeweg","addr:housenumber":"1","addr:city":"Midsland"}],
+["node-3875102779",53.35741,5.21351,{"name":"De Groene Landen","craft":"beekeeper","nahe":"West-Terschelling"}],
+["node-6715665585",53.40344,5.37748,{"name":"Kaasmakerij De Terschellinger","shop":"cheese","opening_hours":"Mo,Th,Fr 14:00-17:00","nahe":"Oosterend"}],
+["node-920618522",53.40398,5.37555,{"name":"Schapenboerderij de Zeekraal","shop":"farm","website":"http://www.dezeekraal.nl/","phone":"+31 562 449 278","email":"info@dezeekraal.nl","addr:street":"Oosterend","addr:housenumber":"17","addr:city":"Oosterend"}]
+]
