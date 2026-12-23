@@ -137,3 +137,16 @@ test('Ausflugsziele kommen aus den eigenen Kartendaten, ohne fremden Server', as
   const draussen = await zieleImUmkreis([45, 2, 45.2, 2.2], ctx, { hole: nie });
   assert.deepEqual(draussen.fehlt, ['kultur', 'natur']);
 });
+
+test('Geschlossene Ziele werden nicht vorgeschlagen', () => {
+  const mit = (oh, i) => ({ type: 'node', id: i, lat: 51.48, lon: 7.22, tags: { name: `M${i}`, tourism: 'museum', opening_hours: oh } });
+  const zu = ['closed', 'off', 'closed "Umbau"', '24/7 closed', 'Mo-Su off', 'Temporär geschlossen; Temporarily closed', 'vorübergehen geschlossen'];
+  const auf = ['Tu-Su 10:00-17:00', 'Nov-Apr closed', 'Mo off; Tu-Su 10:00-17:00', 'off; Sa 10:00-12:00'];
+  assert.deepEqual(parseZiele([...zu, ...auf].map(mit), START, 10).map((z) => z.oeffnungszeiten), auf);
+  const text = (description, i) => ({ type: 'node', id: i, lat: 51.48, lon: 7.22, tags: { name: `T${i}`, tourism: 'museum', description } });
+  const bleibt = ['Montags geschlossen, außer an Feiertagen', 'Generalsanierung wurde 2016 abgeschlossen.'];
+  assert.deepEqual(parseZiele(['Dauerhaft geschlossen', 'Wegen Sanierung geschlossen', 'Bis auf weiteres geschlossen!', ...bleibt].map(text), START, 10).map((z) => z.beschreibung), bleibt);
+  const museum = { ...ziel(1, 'museum'), oeffnungszeiten: 'Tu-Fr 10:00-17:00' };
+  assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-02' }).leer, true); // Samstag
+  assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-05' }).stopps.length, 1); // Dienstag
+});
