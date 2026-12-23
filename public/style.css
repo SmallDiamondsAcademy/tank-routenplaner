@@ -1136,6 +1136,7 @@ form[hidden] { display: none; }
 .hof-form .check { margin-top: .8rem; text-transform: none; letter-spacing: normal; font-size: .95rem; align-items: flex-start; }
 .hof-form .check span { line-height: 1.45; }
 .hof-form > .ghost { margin-top: .9rem; }
+.hof-lage-knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .7rem; }
 .hof-karte { height: 280px; border-radius: var(--radius-sm); border: var(--hair); margin-top: .6rem; }
 .hof-tabelle { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .9rem 1rem 1rem; }
 .hof-tabelle legend { font-weight: 700; padding: 0 .3rem; }

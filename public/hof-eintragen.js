@@ -10,6 +10,7 @@ import { TAGE, TAG_NAMEN, planAus, wocheAus } from './oeffnung-core.js';
 import { alsFormular, osmAus, vorhandeneHoefe } from './hof-vorhanden.js';
 import { FESTE_MAX, FEST_TITEL_MAX, FEST_TEXT_MAX, FEST_ZEIT_MAX, plusTage } from './hof-feste.js';
 
+import { holeStandortGenau, standortFehlerText } from './geo-hilfe.js';
 import { MAERKTE_MAX, MARKT_NAME_MAX, marktPlan, tageText } from './hof-maerkte.js';
 import { EINTRAG_ARTEN, artName, ortText } from './hof-arten.js';
 
@@ -22,11 +23,20 @@ const form = $('#hof-form');
 let schluessel = null;
 let sortiment = [];
 let lage = null; // [lat, lng]
+let lageSuche = 0; // zählt hoch, sobald die Nadel neu gesetzt oder gesucht wird; ältere Antworten gelten dann nicht mehr
 let map = null;
 let marker = null;
 let osm = ''; // verknüpfter Karteneintrag aus OpenStreetMap, z. B. „node-123“
 
 const meldung = (text, fehler = false) => { $('#hof-meldung').textContent = text; $('#hof-meldung').className = fehler ? 'meta error' : 'meta'; };
+
+// Meldungen zur Nadel stehen direkt über der Karte, nicht unten am Speichern-Knopf.
+// Am Handy liegt die Karte unterhalb der Knöpfe, darum holt jede Meldung sie ins Bild.
+const lageMeldung = (text, fehler = false) => {
+  $('#hof-lage-status').textContent = text;
+  $('#hof-lage-status').className = fehler ? 'meta error' : 'meta';
+  if (text) $('#hof-karte').scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
 
 function linkAusSchluessel(s) {
   return `${location.origin}/hof-eintragen.html#b=${s}`;
@@ -59,16 +69,17 @@ function karte() {
   if (map || !window.L) return;
   map = L.map('hof-karte', { scrollWheelZoom: false }).setView([51.3, 9.5], 5);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-  map.on('click', (e) => setzeLage([e.latlng.lat, e.latlng.lng], false));
+  map.on('click', (e) => { setzeLage([e.latlng.lat, e.latlng.lng], false); lageMeldung(''); });
 }
 
 function setzeLage(ll, zoomen = true) {
+  lageSuche += 1;
   lage = [Math.round(ll[0] * 1e5) / 1e5, Math.round(ll[1] * 1e5) / 1e5];
   karte();
   if (!map) return;
   if (!marker) {
     marker = L.marker(lage, { draggable: true, title: 'Dein Betrieb' }).addTo(map);
-    marker.on('dragend', () => { const p = marker.getLatLng(); setzeLage([p.lat, p.lng], false); });
+    marker.on('dragend', () => { const p = marker.getLatLng(); setzeLage([p.lat, p.lng], false); lageMeldung(''); });
   } else marker.setLatLng(lage);
   if (zoomen) map.setView(lage, 16);
   $('#hof-lage').textContent = `Lage gesetzt: ${lage[0].toFixed(5)}, ${lage[1].toFixed(5)}`;
@@ -78,19 +89,54 @@ function setzeLage(ll, zoomen = true) {
 async function adresseSuchen() {
   const f = form.elements;
   const q = [f.strasse.value, [f.plz.value, f.ort.value].filter(Boolean).join(' ')].filter((s) => s.trim()).join(', ');
-  if (!f.ort.value.trim()) { meldung('Bitte zuerst den Ort eintragen.', true); return; }
-  meldung('Suche die Adresse …');
+  if (!f.ort.value.trim()) { lageMeldung('Bitte zuerst den Ort eintragen.', true); return; }
+  const lauf = ++lageSuche;
+  lageMeldung('Suche die Adresse …');
   try {
     const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`);
     const body = await res.json();
+    if (lauf !== lageSuche) return;
     if (!res.ok) throw new Error(body.error || 'Adresssuche fehlgeschlagen');
     if (!body.results?.length) throw new Error('Adresse nicht gefunden. Tipp einfach auf der Karte auf deinen Betrieb.');
     const [lon, lat] = body.results[0].coord;
     setzeLage([lat, lon]);
-    meldung('Gefunden. Stimmt die Nadel? Sonst zieh sie an die richtige Stelle.');
+    lageMeldung('Gefunden. Stimmt die Nadel? Sonst zieh sie an die richtige Stelle.');
   } catch (err) {
+    if (lauf !== lageSuche) return;
     karte();
-    meldung(err.message, true);
+    lageMeldung(err.message, true);
+  }
+}
+
+const UNGENAU_M = 50; // ab hier deutlich zum Nachschieben auffordern
+const ZU_UNGENAU_M = 1000; // ab hier (z. B. PC ohne GPS) nur den Kartenausschnitt zeigen, keine Nadel setzen
+
+// Nadel auf den aktuellen Standort. Der Punkt wird öffentlich, darum immer zum Prüfen auffordern.
+// Die Koordinaten bleiben im Formular, es gibt keine Umkehrsuche; Adresse und Ort trägt der Erzeuger selbst ein.
+async function standortNehmen() {
+  const knopf = $('#hof-standort');
+  const lauf = ++lageSuche;
+  knopf.disabled = true;
+  lageMeldung('Bestimme deinen Standort …');
+  try {
+    const { coords } = await holeStandortGenau();
+    if (lauf !== lageSuche) return;
+    const punkt = [coords.latitude, coords.longitude];
+    if (coords.accuracy > ZU_UNGENAU_M) {
+      karte();
+      map?.setView(punkt, 12);
+      lageMeldung('Dein Gerät kennt den Standort nur ungefähr. Tipp auf der Karte genau auf deinen Betrieb oder nutz die Adresse.', true);
+      return;
+    }
+    setzeLage(punkt);
+    const ungenau = coords.accuracy > UNGENAU_M ? ` Der Standort ist nur auf etwa ${Math.round(coords.accuracy / 10) * 10} m genau.` : '';
+    lageMeldung(`Nadel gesetzt.${ungenau} Bitte prüf sie und zieh sie genau auf deinen Betrieb: Dieser Punkt ist öffentlich zu sehen.`);
+  } catch (err) {
+    if (lauf !== lageSuche) return;
+    karte();
+    lageMeldung(standortFehlerText(err), true);
+  } finally {
+    knopf.disabled = false;
   }
 }
 
@@ -942,6 +988,7 @@ function init() {
   vorhandenBinden();
   karte();
   $('#hof-suchen').addEventListener('click', adresseSuchen);
+  $('#hof-standort').addEventListener('click', standortNehmen);
   $('#hof-vorlage').addEventListener('click', vorlageLaden);
   $('#hof-datei').addEventListener('change', (e) => { dateiLesen(e.target.files[0]); e.target.value = ''; });
   $('#hof-tabelle-leeren').addEventListener('click', () => { sortiment = []; tabelleZeigen(); });
