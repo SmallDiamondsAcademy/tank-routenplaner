@@ -87,10 +87,15 @@
         <label>PLZ <input name="plz" maxlength="10" inputmode="numeric" autocomplete="postal-code"></label>
         <label class="wide">Ort <input name="ort" required maxlength="60" autocomplete="address-level2"></label>
       </div>
-      <button type="button" class="ghost compact" id="hof-suchen">📍 Adresse auf der Karte zeigen</button>
+      <div class="hof-lage-knoepfe">
+        <button type="button" class="ghost compact" id="hof-suchen">🔎 Adresse auf der Karte zeigen</button>
+        <button type="button" class="ghost compact" id="hof-standort">📍 Ich bin gerade dort</button>
+      </div>
+      <p class="meta small">„Ich bin gerade dort“ setzt die Nadel auf deinen aktuellen Standort. Nutz das nur, wenn du gerade am Laden, Automaten oder Abholort stehst.</p>
       <p class="meta small">Prüf die Nadel und zieh sie notfalls genau auf deinen Betrieb oder Automaten. Tippen auf die Karte setzt sie auch.</p>
       <p class="meta small"><strong>Kein eigener Laden?</strong> Setz die Nadel dorthin, wo Kunden bei dir abholen können, und schreib unten bei den Öffnungszeiten zum Beispiel „Abholung nach Absprache“.
         Der Punkt und die Adresse sind öffentlich. Straße und Hausnummer darfst du weglassen. Märkte, auf denen du stehst, trägst du unter „Auf dem Wochenmarkt“ ein.</p>
+      <p id="hof-lage-status" class="meta" role="status" aria-live="polite"></p>
       <div id="hof-karte" class="hof-karte" aria-label="Karte zur Lage des Betriebs"></div>
       <p id="hof-lage" class="meta small"></p>
       <div id="hof-nachbarn" class="hof-vorhanden-hinweis" hidden>

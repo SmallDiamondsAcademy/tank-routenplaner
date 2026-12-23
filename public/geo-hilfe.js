@@ -35,3 +35,17 @@ export function holeStandort(geo = navigator.geolocation) {
     }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
   });
 }
+
+/**
+ * Standort möglichst genau holen, etwa um eine Nadel zu setzen: zuerst frisch per GPS. Klappt das nicht,
+ * die ungefähre Ortung; wie genau das Ergebnis ist, steht in coords.accuracy.
+ */
+export function holeStandortGenau(geo = navigator.geolocation) {
+  return new Promise((resolve, reject) => {
+    if (!geo) { reject({ code: 2, message: 'keine Standortfunktion' }); return; }
+    geo.getCurrentPosition(resolve, (err) => {
+      if (err?.code === 1) { reject(err); return; }
+      geo.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
+}
