@@ -1,11 +1,14 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseWunsch, toMeta, fromMeta, toggleStimme, isAdmin } from '../lib/wuensche.js';
+import { readFileSync } from 'node:fs';
+import { KATEGORIEN, parseWunsch, toMeta, fromMeta, toggleStimme, isAdmin } from '../lib/wuensche.js';
 import { onRequestGet as liste, onRequestPost as einreichen } from '../functions/api/wuensche/index.js';
 import { onRequestPost as stimme } from '../functions/api/wuensche/stimme.js';
 import { onRequestGet as adminListe, onRequestPost as admin } from '../functions/api/wuensche/admin.js';
 import { neuigkeiten, filtern, mitWartenden } from '../public/wuensche.js';
 import { clearMemoryCache } from '../lib/cache.js';
+import { KATEGORIE_TEXT, aehnliche, erzeugerTitel, ohneBetriebsart } from '../public/wuensche-core.js';
+import { NEUHEITEN } from '../public/neuheiten.js';
 
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; clearMemoryCache(); });
@@ -139,4 +142,57 @@ test('Oberfläche: Neuigkeiten, Filter und wartende eigene Wünsche', () => {
   const now = Date.parse('2026-12-21');
   const wartend = [{ id: 'x', status: 'pruefung', createdAt: '2026-12-20' }, { id: 'alt', status: 'pruefung', createdAt: '2026-10-01' }, { id: 'b', createdAt: '2026-12-02' }];
   assert.deepEqual(mitWartenden(list, wartend, now).map((w) => w.id), ['x', 'a', 'b', 'c', 'd']);
+});
+
+test('Bereiche: Server, Beschriftung und Neuheiten passen zusammen', () => {
+  assert.deepEqual([...KATEGORIEN].sort(), Object.keys(KATEGORIE_TEXT).sort());
+  for (const n of NEUHEITEN) {
+    assert.ok(KATEGORIEN.includes(n.bereich), n.titel);
+    assert.match(n.am, /^\d{4}-\d{2}-\d{2}$/);
+  }
+  assert.deepEqual(NEUHEITEN.map((n) => n.am), NEUHEITEN.map((n) => n.am).sort().reverse(), 'neueste zuerst');
+});
+
+test('Neuheiten verlinken nur auf vorhandene Reiter und Abschnitte', () => {
+  const lies = (datei) => readFileSync(new URL(`../public/${datei}`, import.meta.url), 'utf8');
+  const app = lies('index.html');
+  const anleitung = lies('anleitung.html');
+  for (const { link, titel } of NEUHEITEN) {
+    const [seite, anker] = link.split('#');
+    assert.ok(seite === '/' ? app.includes(`data-tab="${anker}"`) : anleitung.includes(`id="${anker}"`), titel);
+  }
+});
+
+test('aehnliche: findet Vorhandenes, aber nichts Unpassendes', () => {
+  const list = ['Autowaschanlage an der Tankstelle', 'Ladesäulen für E-Autos', 'Dunkles Design'].map((titel) => ({ titel }));
+  const suche = (s) => aehnliche(s, list, (w) => w.titel).map((w) => w.titel);
+  assert.deepEqual(suche('Tankstellen mit Waschanlagen zeigen'), ['Autowaschanlage an der Tankstelle']);
+  assert.deepEqual(suche('Tankstellen mit Waschanlage zeigen'), ['Autowaschanlage an der Tankstelle']);
+  assert.deepEqual(suche('Ladesaeule'), ['Ladesäulen für E-Autos']);
+  assert.deepEqual(suche('Tankstelle anzeigen bitte'), [], 'nur Füllwörter');
+  assert.deepEqual(suche(''), []);
+  const neu = (s) => aehnliche(s, NEUHEITEN, (n) => `${n.titel} ${n.worte}`, 2).map((n) => n.titel);
+  assert.ok(neu('Honig vom Imker').includes('Imkereien und Manufakturen'));
+  assert.ok(neu('Staus anzeigen').includes('Stau und Sperrungen'));
+  assert.deepEqual(neu('Tankstellen mit Waschanlage zeigen'), []);
+});
+
+test('ohneBetriebsart: „Imkerei A“ gilt nicht als „Imkerei B“', () => {
+  const list = [{ titel: 'Imkerei Sonnenhang, Haltern am See' }];
+  const suche = (s) => aehnliche(ohneBetriebsart(s), list, (w) => w.titel).length;
+  assert.equal(suche('Imkerei Birkenhof'), 0);
+  assert.equal(suche('Imkerei'), 0);
+  assert.equal(suche('Hofladen Sonnenhang'), 1);
+});
+
+test('Erzeuger-Vorschlag: wird gespeichert, aber nie an GitHub übertragen', async () => {
+  const env = { ALARME: fakeKv(), WUENSCHE_ADMIN_KEY: 'k', GITHUB_TOKEN: 't', GITHUB_REPO: 'o/r' };
+  globalThis.fetch = async () => { throw new Error('kein Aufruf erwartet'); };
+  const titel = erzeugerTitel(' Imkerei Sonnenhang ', 'Haltern am See');
+  assert.equal(titel, 'Imkerei Sonnenhang, Haltern am See');
+  const { wunsch } = await (await einreichen({ request: req('/api/wuensche', { titel, kategorie: 'erzeuger', voter: VOTER }), env })).json();
+  assert.equal(wunsch.kategorie, 'erzeuger');
+  const frei = await (await admin({ request: req('/api/wuensche/admin', { id: wunsch.id, freischalten: true }, { 'x-admin-key': 'k' }), env })).json();
+  assert.equal(frei.wunsch.status, 'neu');
+  assert.equal(frei.wunsch.issue, null);
 });
