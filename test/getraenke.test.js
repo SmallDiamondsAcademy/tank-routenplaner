@@ -41,16 +41,18 @@ test('istAlkohol: Getränke ja, Schwein und Weintrauben nein', () => {
   for (const t of ['Eierlikör', 'Riesling trocken', 'Glühwein', 'Apfelwein', 'Weingut Schmitz', 'Obstbrand', 'Edelbrände', 'Craft-Bier', 'Gin', 'Kirschwasser', 'Whisky']) assert.ok(istAlkohol(t), t);
   for (const t of ['Apfelsaft', 'Schweinefleisch', 'Weintrauben', 'Weinessig', 'Bierschinken', 'Weinbergpfirsich', 'Brandenburger Gurken', 'Glühwein alkoholfrei', 'Ingwer', 'Original', 'Rumpsteak', 'Metzgerei', 'Eierlikörkuchen', '']) assert.equal(istAlkohol(t), false, t);
   assert.equal(hatAlkohol({ art: 'getraenke', name: 'Mosterei Apfelglück', sortiment: [{ produkt: 'Apfelsaft' }] }), false);
+  assert.equal(hatAlkohol({ id: 'osm-node-1', art: 'getraenke', name: 'Hohenfelser Hof' }), true);
+  assert.equal(hatAlkohol({ id: 'osm-node-1', art: 'getraenke', name: 'Mosterei Mack' }), false);
   assert.equal(hatAlkohol({ art: 'hofladen', name: 'Hof Weinhold' }), false); // Familienname
 });
 
 test('artAus: Erzeuger ja, Weinhandel, Gasthausbrauerei und Ketten nein', () => {
   for (const t of [
-    { craft: 'winery', name: 'Weingut Schmitz' }, { craft: 'distillery', name: 'Brennerei Alt' }, { shop: 'alcohol', name: 'Hausbrennerei Kemper' },
+    { craft: 'winery', name: 'Weingut Schmitz' }, { craft: 'distillery', name: 'Brennerei Alt' }, { craft: 'juice_bottler', name: 'Obstkelter Klein' }, { shop: 'alcohol', name: 'Hausbrennerei Kemper' },
     { shop: 'wine', name: 'Winzerhof Kiefer' }, { shop: 'beverages', name: 'Mosterei Apfelglück' }, { craft: 'brewery', shop: 'beverages', name: 'Hofbräu Klein' },
     { shop: 'food', name: 'Likörmanufaktur Ruhr' }]) assert.equal(artAus(t), 'getraenke', t.name);
   for (const t of [
-    { craft: 'winery' }, { shop: 'wine', name: 'Weinhandlung Rot' }, { craft: 'brewery', name: 'Großbrauerei' }, { shop: 'beverages', name: 'Getränke Hoffmann' },
+    { craft: 'winery' }, { craft: 'winery', name: 'Insieme Weinbar' }, { craft: 'winery', name: 'Weinkontor' }, { shop: 'wine', name: 'Weinhandlung Rot' }, { craft: 'brewery', name: 'Großbrauerei' }, { shop: 'beverages', name: 'Getränke Hoffmann' },
     { shop: 'wine', name: 'Weingut-Depot', brand: 'Jacques’ Wein-Depot' }, { shop: 'clothes', name: 'Brennerei Mode' }]) assert.equal(artAus(t), null, t.name);
   assert.equal(artAus({ shop: 'farm', name: 'Weingut und Hofladen' }), 'hofladen');
   assert.deepEqual(produkteAus({ craft: 'winery', name: 'Schmitz' }, 'getraenke'), [{ id: 'getraenke', sicher: true }]);
