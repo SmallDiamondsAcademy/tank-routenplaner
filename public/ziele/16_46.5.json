@@ -1,0 +1,17 @@
+[
+["node-11055771982",46.98034,16.11083,{"name":"Begehbare Weinflasche mit Weinglas","tourism":"viewpoint"}],
+["node-2378322137",46.91017,16.01369,{"name":"Steinbruch","tourism":"viewpoint"}],
+["node-3710174411",46.96738,16.00324,{"name":"Grillberg","natural":"peak","wikidata":"Q21861483"}],
+["node-3710199099",46.91209,16.03712,{"name":"Sandriegel","natural":"peak","wikidata":"Q21861454"}],
+["node-3712399511",46.96402,16.06666,{"name":"Nesselbachberg","natural":"peak","wikidata":"Q21861486"}],
+["node-3759285025",46.90434,16.16876,{"name":"Jakobsberg","natural":"peak","wikidata":"Q106637212"}],
+["node-3759285026",46.9092,16.17897,{"name":"Schneiderberg","natural":"peak","wikidata":"Q106637250"}],
+["node-4045616047",46.83609,16.03061,{"name":"Sotinski breg (Kugla)","natural":"peak","wikidata":"Q55220992"}],
+["node-474882790",46.86906,16.11385,{"name":"Dreiländerecke / Hármashatárkő / Tromejnik","tourism":"attraction","historic":"boundary_stone","natural":"peak","wikidata":"Q465430","wikipedia":"de:Dreiländereck (bei Sankt Martin an der Raab)"}],
+["node-5116687277",46.9982,16.28131,{"name":"Steinergipfel","natural":"peak","wikidata":"Q106641210"}],
+["relation-11050072",46.9495,16.06477,{"name":"Schloss Hohenbrugg","historic":"castle","castle_type":"stately","wikidata":"Q1442276","wikipedia":"de:Schloss Hohenbrugg"}],
+["way-1078149872",46.98265,16.06479,{"name":"Aussichtswarte Unterlamm","tourism":"viewpoint"}],
+["way-108822655",46.88259,16.02937,{"name":"Schloss Tabor","historic":"castle","castle_type":"stately","wikidata":"Q21863402","wikipedia":"de:Schloss Tabor"}],
+["way-108822656",46.92135,16.15509,{"name":"Schloss Batthyány","historic":"castle","castle_type":"stately","wikidata":"Q37773728"}],
+["way-938130636",46.94574,16.16105,{"name":"Ausstellungsraum Hügelgräberfeld Birich","tourism":"museum"}]
+]

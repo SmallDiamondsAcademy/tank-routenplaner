@@ -6,7 +6,6 @@
 ["node-11444879614",50.92267,13.37701,{"amenity":"vending_machine","vending":"honey","nahe":"Halsbach"}],
 ["node-11444879615",50.90145,13.4086,{"amenity":"vending_machine","vending":"honey","nahe":"Hilbersdorf"}],
 ["node-1248539583",50.79874,13.22681,{"name":"Wochenmarkt Eppendorf","amenity":"marketplace","opening_hours":"Fr 09:00-13:00","nahe":"Eppendorf"}],
-["node-12586089122",50.78105,13.11883,{"name":"Wurstmanufaktur Blutwurstritter","operator":"Creativ Caterer und Wurstmanufaktur Grüner Wald UG","craft":"caterer","opening_hours":"Fr 12:00-17:00; Mo-Th,Sa,Su,PH off","contact:website":"https://www.gruenerwald.eu/","contact:phone":"+49 37291 179181","contact:email":"kontakt@gruenerwald.eu","addr:street":"Grüner Wald","addr:housenumber":"1","addr:city":"Leubsdorf"}],
 ["node-12656690469",50.84342,13.16369,{"name":"Agrozuchtfarm Breitenau","shop":"farm","contact:website":"http://www.agrozuchtfarm.de/hofladen.htm","contact:phone":"+49 37292 2910","contact:email":"info@agrozuchtfarm.de","nahe":"Breitenau"}],
 ["node-12688929970",50.7522,13.13612,{"name":"Mobile Mosterei Auerbach","operator":"Steffen Auerbach","shop":"beverages","contact:phone":"+49 37294 7269","addr:street":"Turnhallenweg","addr:housenumber":"2","addr:city":"Börnichen"}],
 ["node-1275868867",50.81007,13.37131,{"shop":"farm","addr:street":"Helbigsdorf","addr:housenumber":"35","addr:city":"Mulda/Sa."}],

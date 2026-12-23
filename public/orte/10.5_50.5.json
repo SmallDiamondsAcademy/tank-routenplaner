@@ -29,7 +29,6 @@
 ["way-24593352",50.6718,10.97433,{"amenity":"marketplace","nahe":"Langewiesen"}],
 ["way-25264205",50.68721,10.91428,{"name":"Wochenmarkt Ilmenau","operator":"Stadt Ilmenau","amenity":"marketplace","opening_hours":"Jan-Mar,Dec Fr 09:00-15:00; Apr-Nov Tu,Fr 09:00-15:00","nahe":"Ilmenau"}],
 ["way-387890176",50.99897,10.68323,{"name":"Kartoffelsack","shop":"farm","opening_hours":"Mo-Fr 08:30-18:00; 08:30-12:30","website":"https://www.kartoffelsack-warza.de/","phone":"+49 36255 80305","addr:street":"Oberer Goldbacher Weg","addr:housenumber":"2","addr:city":"Nessetal"}],
-["way-410937762",50.8728,10.94705,{"name":"Born Senf und Feinkost","man_made":"works","nahe":"Thörey"}],
 ["way-55178937",50.50984,10.75279,{"name":"Markt","amenity":"marketplace","nahe":"Schleusingen"}],
 ["way-588380910",50.62269,10.99606,{"name":"Mühle Umbreit Werkverkauf","shop":"farm","opening_hours":"Mo-Fr 07:00-16:00","website":"https://www.muehleumbreit.de/","phone":"+49 36783 80218","addr:street":"Porzelstraße","nahe":"Möhrenbach"}],
 ["way-934454432",50.85698,10.56678,{"name":"Honigstube","operator":"A. & B. Herklotz GbR","shop":"farm","opening_hours":"Mo-We 09:00-18:00; Th,Fr 09:00-16:30; Sa 08:30-12:00","addr:street":"Marktstraße","addr:housenumber":"5","addr:city":"Friedrichroda"}]

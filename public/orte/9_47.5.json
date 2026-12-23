@@ -148,7 +148,6 @@
 ["node-5999042342",47.68249,9.46595,{"amenity":"vending_machine","vending":"food;eggs;juice;vegetables","nahe":"Berg"}],
 ["node-6207875520",47.69536,9.07404,{"shop":"farm","organic":"only","opening_hours":"Sa 10:00-12:00","nahe":"Reichenau"}],
 ["node-6207959339",47.69744,9.06532,{"shop":"farm","nahe":"Reichenau"}],
-["node-6284572156",47.50679,9.41067,{"name":"Mosterei Möhl AG","craft":"brewery","product":"cider;juice","website":"https://www.moehl.ch","addr:street":"St. Gallerstrasse","addr:housenumber":"213","addr:city":"Arbon"}],
 ["node-6326826112",47.66593,9.16114,{"name":"Gemüsemarkt im Paradies","shop":"farm","opening_hours":"Tu 08:00-12:30; Fr 08:00-12:30,15:00-18:00; Sa 08:30-13:00","website":"http://www.gemuesemarkt-paradies.de/","phone":"+49 7531 8027190","addr:street":"Fischenzstraße","addr:housenumber":"18","addr:city":"Konstanz"}],
 ["node-6432751046",47.73512,9.11682,{"amenity":"vending_machine","vending":"meat","nahe":"Dettingen"}],
 ["node-663913845",47.86435,9.17477,{"name":"Donnerstagsmarkt","amenity":"marketplace","opening_hours":"Th 08:30-12:30","nahe":"Herdwangen"}],

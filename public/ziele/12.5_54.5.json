@@ -1,0 +1,17 @@
+[
+["node-1842422004",54.9605,12.5511,{"name":"Tragten","tourism":"viewpoint"}],
+["node-2902635598",54.9633,12.51024,{"name":"Høvblege","tourism":"viewpoint","natural":"hill"}],
+["node-414953800",54.97218,12.54893,{"name":"Vitmundts Nakke","tourism":"viewpoint"}],
+["node-4691886631",54.96526,12.50778,{"name":"Kongsbjerg","natural":"peak","wikidata":"Q55726181"}],
+["node-5753288042",54.96347,12.55057,{"name":"Græderen","tourism":"viewpoint"}],
+["node-5753288044",54.95987,12.55049,{"name":"Nellerendefald","tourism":"viewpoint"}],
+["node-5753288047",54.95908,12.54984,{"name":"Gråyg Fald","tourism":"viewpoint"}],
+["node-5793792855",54.96873,12.55028,{"name":"Forchhammers Pynt","tourism":"viewpoint"}],
+["node-5986039976",54.9652,12.50772,{"name":"Kongsbjerg","tourism":"viewpoint"}],
+["node-6440454897",54.95589,12.54967,{"name":"Hvidskud Fruestuefald","tourism":"viewpoint"}],
+["node-895341107",54.9814,12.52976,{"name":"Aborrebjerg","tourism":"viewpoint","natural":"hill","wikidata":"Q12300395","wikipedia":"da:Aborrebjerg"}],
+["node-9091269822",54.96471,12.55085,{"name":"Holgers kig","tourism":"viewpoint"}],
+["way-274258639",54.96606,12.54828,{"name":"GeoCenter Møns Klint","tourism":"museum","wikidata":"Q5533895","wikipedia":"da:GeoCenter Møns Klint","website":"https://moensklint.dk/"}],
+["way-286595711",54.99906,12.52447,{"name":"Liselund Gammel Slot","historic":"castle","wikidata":"Q94700722"}],
+["way-61163286",54.98386,12.52139,{"name":"Hunesø","natural":"water","water":"lake","wikidata":"Q12317460","wikipedia":"da:Hunesø"}]
+]

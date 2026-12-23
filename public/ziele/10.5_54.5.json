@@ -1,0 +1,15 @@
+[
+["node-1470585373",54.9358,10.71367,{"name":"Langelands Museum","tourism":"museum","website":"https://langelandsmuseum.dk/"}],
+["node-1583966120",54.85412,10.52114,{"name":"Marstal Søfartsmuseum","tourism":"museum","wikidata":"Q12326214","wikipedia":"da:Marstal Søfartsmuseum","website":"https://www.marstal-maritime-museum.dk/","opening_hours":"2026 Apr 10-2026 May 31 Mo-Su,PH 10:00-16:00; 2026 Jun 1-2026 Aug 31: Mo-Su,PH 09:00-17:00; 2026 Sep 1-2026 Oct 31: Mo-Su,PH 10:00-16:00; 2026 Nov 1-2027 Apr 16: Tu-Su,PH 11:00-15:00; 2026 Dec 24-2026 Dec 26 off; 2026 Dec 31-2027 Jan 14 off"}],
+["node-2935357016",54.72748,10.69683,{"name":"Bruns Banke","tourism":"viewpoint"}],
+["node-5161086658",54.75034,10.67235,{"name":"Fiskeriets hus","tourism":"museum","opening_hours":"Apr-Oct: Mo-Su 10:00-17:00"}],
+["node-6048938827",54.9385,10.70868,{"name":"Rudkøbing Byhistorisk Arkiv","tourism":"museum"}],
+["relation-8483169",54.9955,10.53953,{"name":"Vejlen Mose","natural":"water","water":"lake","wikidata":"Q57409954"}],
+["way-122497789",54.90314,10.62328,{"name":"Øhavets Smakke- og Naturcenter","tourism":"museum","website":"https://www.smakkecenter.dk/"}],
+["way-174710965",54.85314,10.52187,{"name":"Motorfabrikken Marstal","tourism":"museum","historic":"industrial"}],
+["way-225879362",54.75286,10.71586,{"name":"Koldkrigsmuseum Langelandsfort","tourism":"museum","website":"https://www.langelandsfortet.dk/","opening_hours":"Apr-Oct 10:00-16:00; May-Aug 10:00-17:00"}],
+["way-235204982",54.97398,10.84087,{"name":"Tobaksladen","tourism":"museum","website":"https://udinaturen.dk/facilitet/information/?id=c0f7229c-505d-11ed-a594-0672519e6b99","opening_hours":"Apr-Oct: Mo-Su 10:00-17:00"}],
+["way-250806880",54.84505,10.75098,{"name":"Skovsgård","tourism":"museum","historic":"castle","wikidata":"Q12335823","wikipedia":"da:Skovsgård (Humble Sogn)","website":"https://skovsgaard.dn.dk/"}],
+["way-524120428",54.75,10.71435,{"name":"Langelandsfortet","historic":"fort","wikidata":"Q12323723","wikipedia":"da:Langelandsfortet"}],
+["way-608730832",54.93418,10.7177,{"name":"Langelands museum","tourism":"museum","website":"https://www.langelandsmuseum.com/"}]
+]

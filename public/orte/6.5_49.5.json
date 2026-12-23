@@ -36,7 +36,6 @@
 ["node-8632971706",49.63385,6.50982,{"amenity":"vending_machine","vending":"eggs","nahe":"Mannebach"}],
 ["node-8912116971",49.50178,6.69276,{"name":"Jacobs","operator":"Bauernhof Jacobs","shop":"farm","opening_hours":"Sa 09:00-15:00","nahe":"Hausbach"}],
 ["node-9000362338",49.75432,6.69196,{"name":"Gut Avelsbach","shop":"farm","nahe":"Kürenz"}],
-["node-9286516373",49.74699,6.74234,{"name":"Viezmosterei Scherf (Scherfsmühle)","operator":"Andreas Scherf","craft":"winery","product":"viez","website":"https://www.scherfsmuehle.de/","phone":"+49 6500 7259","addr:street":"Ruwergasse","addr:housenumber":"29","addr:city":"Waldrach"}],
 ["node-9380039923",49.50986,6.73851,{"name":"Süßmosterei Väth ek","shop":"beverages","product":"viez","website":"https://www.vaeth-fruchtsaefte.de/","phone":"+49 6872 2366","email":"info@vaeth-fruchtsaefte.de","addr:street":"Weinstraße","addr:housenumber":"2","addr:city":"Losheim am See"}],
 ["way-108795213",49.53664,6.97536,{"name":"Festplatz","amenity":"marketplace","nahe":"Primstal"}],
 ["way-1120604130",49.97144,6.5227,{"name":"Bauernmarkthalle","amenity":"marketplace","addr:street":"Trierer Straße","addr:housenumber":"48A","addr:city":"Bitburg"}],

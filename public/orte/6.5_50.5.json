@@ -87,7 +87,6 @@
 ["node-6430665287",50.93064,6.99648,{"name":"Wochenmarkt Humboldt-Gremberg","amenity":"marketplace","opening_hours":"Th 07:00-13:00","nahe":"Humboldt"}],
 ["node-6434631073",50.57885,6.94605,{"name":"Apollonia Hof Der Hofladen","shop":"farm","opening_hours":"24/7","nahe":"Todenfeld"}],
 ["node-6539940549",50.91893,6.91885,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"Tu,Fr 07:00-13:00,09:00-14:00","nahe":"Sülz"}],
-["node-661055194",50.93783,6.96191,{"name":"Bonbonmanufaktur","shop":"books","website":"http://english-books-and-tea.de/","addr:street":"Auf dem Rothenberg","addr:housenumber":"9a","nahe":"Köln"}],
 ["node-6764777850",50.66442,6.73881,{"name":"Hofverkauf Berta Roevenich","operator":"Berta Roevenich","shop":"farm","description":"Eier und weitere Produkte","contact:phone":"+49 2251 71753","addr:street":"Elsiger Straße","addr:housenumber":"76","addr:city":"Euskirchen"}],
 ["node-6777684562",50.90873,6.67371,{"name":"Hofladen Familie Riesen","shop":"farm","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-14:00","website":"https://www.foodbevg.com/DE/Kerpen/1673943039576456/Hofladen-Familie-Riesen","nahe":"Sindorf"}],
 ["node-7141833095",50.91414,6.99346,{"name":"Poller Hofladen","shop":"farm","opening_hours":"Fr 17:00-18:30, Sa 08:30-12:30; PH off","addr:street":"Auf dem Sandberg","addr:housenumber":"66","addr:city":"Köln"}],

@@ -1,0 +1,18 @@
+[
+["node-13767193217",57.71983,10.59045,{"name":"Oplevelsescenter Maskinrummet","tourism":"museum","website":"https://maskinrummet-skagen.dk/","opening_hours":"Mo-Su 10:00-17:00; Jan 01 closed; Dec 24 closed; Dec 25 closed; Dec 31 closed"}],
+["node-14503685237",57.7522,10.61998,{"name":"Det nordligste punkt i Danmark","tourism":"viewpoint"}],
+["node-2328246574",57.71882,10.54533,{"name":"Flagbakken","tourism":"viewpoint"}],
+["node-3051297925",57.74624,10.65017,{"name":"Grenen","tourism":"viewpoint","natural":"cape","wikidata":"Q1537592","wikipedia":"da:Grenen"}],
+["node-9903880986",57.7356,10.63044,{"name":"Det Grå Fyr","tourism":"museum","website":"https://www.detgraafyr.dk/","opening_hours":"Mo-Su 10:00-17:00"}],
+["node-9975052701",57.70569,10.55282,{"name":"Stokmile","tourism":"viewpoint"}],
+["relation-5858071",57.74001,10.59552,{"name":"Skagen Odde Naturcenter","tourism":"museum","wikidata":"Q7533722","wikipedia":"da:Skagen Odde Naturcenter","website":"https://www.skagen-natur.dk/","opening_hours":"Mo-Fr 10:00-16:00; Sa,Su 11:00-16:00"}],
+["way-211634787",57.73974,10.63404,{"name":"Grenen Kunstmuseum","tourism":"museum","wikidata":"Q12314288","wikipedia":"da:Grenen Kunstmuseum","website":"https://galleri-grenen.dk/"}],
+["way-211716002",57.72612,10.59691,{"name":"Anchers Hus","tourism":"museum","wikidata":"Q12327020","wikipedia":"da:Anchers Hus"}],
+["way-211716332",57.72576,10.59785,{"name":"Skagen Bamsemuseum","tourism":"museum","wikidata":"Q18647447","wikipedia":"da:Skagen Bamsemuseum"}],
+["way-211746247",57.72551,10.59687,{"name":"Skagen Vandtårn","tourism":"viewpoint","wikidata":"Q12343709","wikipedia":"da:Vandtårnet i Skagen","opening_hours":"week 22-35 11:00-17:00"}],
+["way-211746277",57.72452,10.59709,{"name":"Skagens Museum","tourism":"museum","wikidata":"Q3555520","wikipedia":"da:Skagens Museum","website":"https://skagenskunstmuseer.dk/","opening_hours":"10:00-17:00; Mo off"}],
+["way-263135853",57.71989,10.53783,{"name":"Skagen Naturhistoriske Museum","tourism":"museum","wikidata":"Q12335496","wikipedia":"da:Skagen Naturhistoriske Museum"}],
+["way-605080681",57.71642,10.57453,{"name":"Kystmuseet Skagen","tourism":"museum","wikidata":"Q15140335","website":"https://www.kystmuseet.dk/besoeg-os/kystmuseet-skagen","opening_hours":"Tu-Fr 10:00-16:00; PH,Sa 11:00-16:00; Su,Mo off"}],
+["way-671794713",57.73891,10.63182,{"name":"Skagen Bunkermuseum","tourism":"museum","historic":"yes","wikidata":"Q15627719","wikipedia":"da:Skagen Bunkermuseum","website":"https://skagen-bunkermuseum.dk/"}],
+["way-919121118",57.71878,10.57784,{"name":"Villa Pax","tourism":"museum","wikidata":"Q15215016","wikipedia":"da:Drachmanns Hus"}]
+]

@@ -1,0 +1,16 @@
+[
+["node-11786446499",57.14689,9.30111,{"name":"Stenbjerg","tourism":"viewpoint","natural":"peak"}],
+["node-1373773231",57.11807,9.28499,{"name":"Toppen","tourism":"viewpoint"}],
+["node-1389779375",57.11286,9.32108,{"name":"Nordbjerg","tourism":"viewpoint"}],
+["node-14414118104",57.1409,9.02759,{"name":"Lars Moelkar","tourism":"viewpoint","natural":"stone"}],
+["node-1762335099",57.14734,9.29651,{"name":"Svinklovene","tourism":"viewpoint"}],
+["node-3465732742",57.03309,9.10156,{"name":"Publikumscenter Vejlerne","tourism":"museum","website":"https://www.avjf.dk/avjnf/naturomraader/vejlerne/"}],
+["node-4888919917",57.0883,9.26597,{"name":"Bryggeri- & egns-museum","tourism":"museum","website":"https://www.fjerritslevmuseum.dk/"}],
+["node-4932442877",57.13154,9.46308,{"name":"Øster Han Herred Egnssamling","tourism":"museum","website":"https://www.kultunaut.dk/perl/sted/type-nynaut/nr-2070327;https://www.egnssamlingen-tranum.dk/","opening_hours":"Tu,Sa 10:00-15:00"}],
+["node-8652228558",57.14641,9.02798,{"name":"Harkens Bakke","tourism":"viewpoint","wikidata":"Q12315723","wikipedia":"da:Harkens Bakke og Troldsting"}],
+["node-9261242934",57.04198,9.01071,{"name":"Skårup Høje","tourism":"viewpoint"}],
+["relation-12244412",57.10899,9.03983,{"name":"Lund Fjord","natural":"water","water":"lake","wikidata":"Q23744993","wikipedia":"da:Lund Fjord"}],
+["way-166565154",57.02587,9.00635,{"name":"Johan Skjoldborgs hus","tourism":"museum"}],
+["way-212786593",57.06428,9.47997,{"name":"Kokkedal Slot","tourism":"hotel","historic":"castle","wikidata":"Q10547029","wikipedia":"da:Kokkedal Slot (Nordjylland)","website":"https://www.slotshotel.dk/"}],
+["way-212849165",57.10379,9.17046,{"name":"Klim Kalkovn","tourism":"museum","website":"https://hanherred.dk/havogfjord/klimkalkovn/","opening_hours":"May 1-Oct 1"}]
+]

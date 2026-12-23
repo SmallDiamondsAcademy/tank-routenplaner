@@ -14,7 +14,6 @@
 ["node-12922200738",48.83883,11.82154,{"name":"Hofladen Röll","operator":"Veronika Röll","shop":"farm","craft":"caterer","amenity":"cafe","website":"https://www.hofladen-roell.de","phone":"+49 9443 2023","email":"veronikaroell@t-online.de","addr:street":"Waldstraße","addr:housenumber":"1","addr:city":"Sandharlanden"}],
 ["node-12949167401",48.76772,11.619,{"name":"Hofladen Seemeier","shop":"farm","addr:street":"Bahnhofstraße","addr:housenumber":"7","addr:city":"Vohburg an der Donau"}],
 ["node-13048647101",48.81357,11.8609,{"name":"Annegret Seidl","craft":"beekeeper","addr:street":"Seeweg","addr:housenumber":"39","addr:city":"Abensberg"}],
-["node-13087097201",48.92516,11.80414,{"name":"Honig vom Imker, Selbstbedienung","shop":"agrarian","opening_hours":"24/7","nahe":"Altessing"}],
 ["node-13266012330",48.59445,11.64151,{"name":"Biohof Amberger","operator":"Familie Amberger","shop":"farm","description":"Hauptsortiment: Kartoffeln, Eier, Mehl, Nudeln, Honig\nSaisonal: Gemüse, Suppenhühner","organic":"only","opening_hours":"Mo-Su 06:00-20:00","website":"https://biohof-amberger.de","addr:street":"Auerbergstraße","addr:housenumber":"19","addr:city":"Wolnzach"}],
 ["node-13571386289",48.7979,11.54173,{"name":"Eierhütt'n","operator":"Hofladen Schmutz","shop":"farm","opening_hours":"24/7","nahe":"Demling"}],
 ["node-14416239402",48.69235,11.70753,{"amenity":"vending_machine","vending":"eggs","nahe":"Aiglsbach"}],

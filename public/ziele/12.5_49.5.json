@@ -1,0 +1,23 @@
+[
+["node-11436629562",49.90894,12.52795,{"name":"Gelebtes Museum Mähring","tourism":"museum","wikidata":"Q123929773","wikipedia":"de:Gelebtes Museum Mähring"}],
+["node-1654256686",49.54081,12.52585,{"name":"Stückberg","natural":"peak","wikidata":"Q2802212"}],
+["node-2387753317",49.50708,12.61717,{"name":"Hochfels","natural":"peak","wikidata":"Q57585905"}],
+["node-348027982",49.51459,12.62075,{"name":"Reichenstein","natural":"peak","wikidata":"Q2797881"}],
+["node-349135925",49.5243,12.63288,{"name":"Ebene","natural":"peak","wikidata":"Q31548895"}],
+["node-352976294",49.52416,12.63261,{"name":"Böhmerwaldturm","tourism":"viewpoint","access":"yes"}],
+["node-4377122050",49.50671,12.57461,{"name":"Drechselberg","natural":"peak","wikidata":"Q2677521"}],
+["node-459457513",49.54215,12.59066,{"name":"Eulenberg","natural":"peak","wikidata":"Q15992106"}],
+["node-567380873",49.51473,12.62084,{"name":"Reichenstein","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q1015474"}],
+["node-5745315822",49.52062,12.63113,{"name":"Blick auf den Bayerischen Wald","tourism":"viewpoint"}],
+["node-6468408781",49.65579,12.52581,{"name":"Muzeum železné opony","tourism":"museum","website":"http://muzeumrozvadov.eu/"}],
+["node-7722269779",49.5253,12.60107,{"name":"Schillerberg","natural":"peak","wikidata":"Q31523051"}],
+["node-7722309558",49.53383,12.57603,{"name":"Gradelhöhe","natural":"peak","wikidata":"Q31545002"}],
+["relation-2331988",49.53367,12.60304,{"name":"přírodní památka Veský mlýn","leisure":"nature_reserve","wikidata":"Q11884013","wikipedia":"cs:Veský mlýn"}],
+["relation-2332295",49.62153,12.5428,{"name":"přírodní rezervace Jezírka u Rozvadova","leisure":"nature_reserve","wikidata":"Q12024662","wikipedia":"cs:Jezírka u Rozvadova"}],
+["way-230786289",49.54072,12.52607,{"name":"Stückbergturm","tourism":"viewpoint","opening_hours":"24/7"}],
+["way-303014620",49.6136,12.55126,{"name":"Torflohe und Pfrentschwiese","leisure":"nature_reserve","wikidata":"Q28945299","wikipedia":"de:Naturschutzgebiet Torflohe und Pfrentschwiese","website":"https://www.regierung.oberpfalz.bayern.de/regierungsbezirk/natur_landschaft/schutzgebiete/naturschutzgebiete/torflohe/index.html"}],
+["way-385018133",49.91154,12.53715,{"name":"Aussichtsturm Pfaffenbühl","tourism":"viewpoint"}],
+["way-440456288",49.90963,12.53173,{"name":"Mineralienmuseum","tourism":"museum","website":"https://www.online-mineralien.de/"}],
+["way-784947577",49.65024,12.50411,{"name":"Gut Frankenreuth","historic":"castle","castle_type":"stately"}],
+["way-993857036",49.57846,12.52029,{"name":"Biererlebnis Kommunbrauhaus","tourism":"museum","website":"https://www.oberpfaelzerwald.de/biererlebnis-kommunbrauhaus-eslarn"}]
+]

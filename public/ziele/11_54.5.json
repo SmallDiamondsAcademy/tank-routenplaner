@@ -1,0 +1,23 @@
+[
+["node-12046186660",54.83386,11.13391,{"name":"DKW Museum Nakskov","tourism":"museum"}],
+["node-12046199321",54.93882,11.38128,{"name":"Fejø Tekniske Museum","tourism":"museum","website":"https://www.fejoe-tekniske-museum.dk/"}],
+["node-13138071401",54.75596,11.22286,{"name":"Stormflodsmuseet","tourism":"museum","website":"https://1872stormflod.dk/"}],
+["node-13972255311",54.83257,11.1393,{"name":"Historiens Hus Nakskov","tourism":"museum","website":"https://www.historienshusnakskov.dk/"}],
+["node-14182548016",54.83297,11.14986,{"name":"Danmarks Sukkermuseum","tourism":"museum","wikidata":"Q16323349","website":"http://www.sukkermuseet.dk/","opening_hours":"Mar 1-May 31: Sa 13:00-16:00; Jun 1-Sep 30: Tu-Su 13:00-16:00; Oct 1-Dec 15: Sa 13:00-16:00"}],
+["node-3976391418",54.77404,11.03623,{"name":"Kappel Stubmølle","tourism":"museum","wikidata":"Q16323832","wikipedia":"da:Kappel Mølle","website":"http://www.kappelstubml.dk/"}],
+["relation-19523624",54.64722,11.36143,{"name":"Pilen","tourism":"viewpoint","access":"yes","website":"https://femern.com/da/besoeg-os/pilen/","opening_hours":"24/7"}],
+["relation-6252573",54.78195,11.49013,{"name":"Nørresø","natural":"water","water":"lake","wikidata":"Q12329735","wikipedia":"da:Nørresø (Maribosøerne)"}],
+["relation-8351877",54.51772,11.06847,{"name":"Nördliche Seeniederung Fehmarn","leisure":"nature_reserve","wikidata":"Q23701757","wikipedia":"de:Nördliche Seeniederung Fehmarn"}],
+["way-169830202",54.89695,11.49175,{"name":"Askø Museum","tourism":"museum","wikidata":"Q18199264","wikipedia":"da:Askø Ø-Museum","website":"https://askoe-museum.dk/"}],
+["way-231794366",54.76994,11.48954,{"name":"Maribo Frilandsmuseum – De gamle Huse","tourism":"museum","wikidata":"Q12312985","wikipedia":"da:Frilandsmuseet i Maribo","website":"https://aabne-samlinger.dk/frilandsmuseet/frilandsmuseet/","opening_hours":"May 1-Sep 30 10:00-16:00; May 1-Jun 25, Aug 21-Sep 30 Mo off"}],
+["way-262310767",54.6719,11.45985,{"name":"Lungholm","historic":"castle","wikidata":"Q12325157","wikipedia":"da:Lungholm"}],
+["way-262312408",54.70931,11.4739,{"name":"Historisk arbejdende værksted","tourism":"museum","website":"https://www.historiskvaerksted.dk/"}],
+["way-269964707",54.89593,11.26551,{"name":"Reventlow-Museet Pederstrup","tourism":"museum","historic":"manor","wikidata":"Q12333332","wikipedia":"da:Reventlow-Museet Pederstrup","website":"https://museumlollandfalster.dk/pederstrup/","opening_hours":"Jun 1-Sep 10 12:00-17:00; Mo off"}],
+["way-309886818",54.83391,11.13376,{"name":"Sprøjtemuseet Nakskov, Brandmuseum","tourism":"museum","website":"http://www.sprojtehuset.dk/","opening_hours":"Th 19:00-21:00"}],
+["way-329418276",54.51664,11.17733,{"name":"Grüner Brink","leisure":"nature_reserve","wikidata":"Q1552075","wikipedia":"de:Grüner Brink","website":"https://schleswig-holstein.nabu.de/natur-und-landschaft/nabu-schutzgebiete/gruener-brink/02992.html"}],
+["way-393514390",54.92048,11.14102,{"name":"Vindeby Mølle","tourism":"museum","wikidata":"Q16325013","wikipedia":"da:Vindeby Mølle","website":"http://www.vindebymolle.dk/"}],
+["way-5849386",54.51229,11.03462,{"name":"Fastensee","natural":"water","water":"lake","wikidata":"Q32001817"}],
+["way-607762533",54.67702,11.45383,{"name":"Museum Polakkasernen","tourism":"museum","wikidata":"Q76360790","website":"https://polakkasernen.dk/","opening_hours":"Jul 1-Aug 31 week 42: 14:00-16:00"}],
+["way-613335883",54.83223,11.13506,{"name":"Nakskov Skibs- og Søfartsmuseum","tourism":"museum","wikidata":"Q16324182","wikipedia":"da:Nakskov Skibs- og Søfartsmuseum","description":"Flyttet fra Havnegade 2 i 2024","website":"https://skibsmuseum-nakskov.dk/","opening_hours":"Mo-Fr 13:00-16:00"}],
+["way-770999846",54.67156,11.49626,{"name":"Errindlev Mejeri","tourism":"museum"}]
+]

@@ -1,0 +1,19 @@
+[
+["node-1124536963",57.19496,10.29215,{"name":"Knøsen","natural":"peak","wikidata":"Q11981391"}],
+["node-1818898265",57.48206,10.17388,{"name":"Vagthøj","tourism":"viewpoint","natural":"hill"}],
+["node-2355164391",57.41519,10.44572,{"name":"Kig-Ud","tourism":"viewpoint","natural":"hill"}],
+["node-4097142440",57.14452,10.42439,{"name":"Asaa Havnemuseum","tourism":"museum","contact:website":"http://www.asaahavn.dk/index.php/havnens-brugere/asaa-havnemuseum"}],
+["node-567358826",57.3896,10.48537,{"name":"Øksnebjerg","natural":"peak","wikidata":"Q12344333"}],
+["node-939277807",57.3341,10.47875,{"name":"Herregårdsmuseet Sæbygård","tourism":"museum","website":"https://www.kystmuseet.dk/besoeg-os/kystmuseet-saeby/herregaardsmuseet-saebygaard/"}],
+["relation-13906598",57.21395,10.16185,{"name":"Klokkerholm Møllesø","natural":"water","water":"lake","wikidata":"Q63124011"}],
+["way-112448209",57.42116,10.46646,{"name":"Cloostårnet","tourism":"viewpoint","wikidata":"Q1102312","wikipedia":"da:Cloostårnet","website":"https://frederikshavn.dk/borger/fritid-og-foreninger/cloostaarnet/","opening_hours":"May 11 - Aug 30: Mo-Su 11:00-16:00; Jul 01 - Jul 31: Mo-Su 11:00-17:00"}],
+["way-252820335",57.15989,10.15516,{"name":"Hjallerup Mekaniske Museum","tourism":"museum","website":"https://www.hjallerupmekaniskemuseum.dk/"}],
+["way-395195891",57.22125,10.28399,{"name":"Museum for Forsyning og Bæredygtighed","tourism":"museum","website":"https://www.museummoss.dk/"}],
+["way-583287427",57.47532,10.1832,{"name":"Martinus' Barndomshjem","tourism":"museum","wikidata":"Q56332659","website":"http://www.martinussindal.dk/"}],
+["way-672810639",57.12023,10.37762,{"name":"Sorensminde","tourism":"museum"}],
+["way-673508567",57.14209,10.22222,{"name":"Egnssamlingen for Østvendsyssel","tourism":"museum","wikidata":"Q16324821","wikipedia":"da:Egnssamlingen for Østvendsyssel","website":"https://egnssamlingen-oestvendsyssel.dk/"}],
+["way-80475002",57.33395,10.47873,{"name":"Sæbygaard slot","historic":"castle","castle_type":"stately","wikidata":"Q12338220","wikipedia":"da:Sæbygård (Volstrup Sogn)"}],
+["way-967041573",57.16763,10.25786,{"name":"Dronninglund Kunstcenter","tourism":"museum","website":"https://dronninglund-kunstcenter.dk/"}],
+["way-99312093",57.15522,10.26149,{"name":"Dronninglund Slot","historic":"castle","castle_type":"stately","wikidata":"Q1454175","wikipedia":"da:Dronninglund Slot"}],
+["way-99346939",57.24252,10.33518,{"name":"Voergaard Slot","tourism":"museum","historic":"castle","castle_type":"stately","wikidata":"Q1164968","wikipedia":"da:Voergaard Slot","website":"https://www.voergaardslot.dk/"}]
+]

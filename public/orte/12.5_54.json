@@ -1,6 +1,5 @@
 [
 ["node-10065849048",54.43147,12.67966,{"operator":"Imkerei Schröder","craft":"beekeeper","nahe":"Zingst"}],
-["node-12041279947",54.44715,12.56164,{"name":"Regional- und Kunstmarkt","amenity":"marketplace","opening_hours":"Mo 09:00-13:00","nahe":"Prerow"}],
 ["node-13951902118",54.11169,12.52819,{"name":"Der Laden","operator":"Stefan Schmidt","shop":"farm","website":"https://koelzower-hirschgarten.de/","contact:phone":"+49 38228 618870","addr:street":"Rostocker Straße","addr:housenumber":"9","addr:city":"Dettmannsdorf-Kölzow"}],
 ["node-411315533",54.19713,12.91987,{"name":"Hof-Laden Zandershagen","shop":"farm","organic":"yes","contact:website":"https://www.hofzandershagen.de","contact:phone":"+49 38322 445","addr:street":"Dorfstraße","addr:housenumber":"20","addr:city":"Richtenberg"}],
 ["node-5115555169",54.38541,12.52021,{"name":"Hofladen Gut Darß","shop":"farm","opening_hours":"Sa 09:00-14:00; Mo-Fr 09:00-17:00","website":"https://www.gut-darss.de/","nahe":"Born auf dem Darß"}],

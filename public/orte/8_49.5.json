@@ -113,7 +113,6 @@
 ["way-316757852",49.88679,8.22567,{"name":"Jakobshof Kneib, Biolandobst","shop":"farm","nahe":"Zornheim"}],
 ["way-316757854",49.88665,8.22722,{"name":"Kastanienhof, Wein- und Obstgut","shop":"farm","nahe":"Zornheim"}],
 ["way-322427030",49.56612,8.16353,{"name":"Carrieres-sur-Seine-Platz","amenity":"marketplace","opening_hours":"Sa 07:00-13:00","nahe":"Grünstadt"}],
-["way-38746108",49.75014,8.4018,{"name":"Streuber Senf und Essig","man_made":"works","nahe":"Eich"}],
 ["way-40078474",49.9772,8.23436,{"name":"Spargel- und Erdbeerhof Stauder","operator":"Thomas Stauder","shop":"farm","opening_hours":"Mar-Jun Mo-Fr 09:00-18:30; Mar-Jun Sa 09:00-16:00; Mar-Jun Su,PH 09:00-12:00","website":"https://www.hofladen-stauder.de/","phone":"+49 6131 34746","email":"info@hofladen-stauder.de","addr:street":"Am Heckerpfad","addr:housenumber":"26","addr:city":"Mainz"}],
 ["way-53378250",49.95906,8.21448,{"name":"Appel Happel","shop":"farm","website":"https://www.appel-happel.de/","nahe":"Marienborn"}],
 ["way-53724740",49.65114,8.10045,{"name":"Obsthof Enders","shop":"farm","description":"Zugang mit App und SB","opening_hours":"Mo-Fr 08:00-13:00,16:00-18:00; Sa 08:00-13:00","phone":"+49 6355 1500","addr:street":"Hauptstraße","addr:housenumber":"1","addr:city":"Albisheim"}],

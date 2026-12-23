@@ -35,7 +35,6 @@
 ["node-9007644190",49.92967,6.49899,{"name":"Geflügelhof Lausberg","shop":"farm","opening_hours":"Mo,We,Sa 08:00-13:00, Tu off, Th 08:00-12:00, 13:00-18:00, Fr 15:00-18:00","contact:website":"https://gefluegelhof-lausberg.com","contact:phone":"+49 6568 7415","contact:email":"info@gefluegelhof-lausberg.com","nahe":"Niederstedem"}],
 ["node-9141609942",49.69832,6.13042,{"name":"Stand Sonnebierg","operator":"Haff Um Sonnebierg","shop":"farm","produce":"vegetables;fruits;jam;meat","website":"https://www.sonnebierg.lu/","nahe":"Hunsdorf"}],
 ["node-9169436049",49.52486,6.04123,{"name":"Haff Fries","amenity":"vending_machine","vending":"eggs;potatoes","nahe":"Bergem"}],
-["node-9287678256",49.5639,6.3765,{"name":"Otmar Gries Apfelanbau & Viezmosterei","operator":"Otmar Gries","craft":"winery","product":"viez","website":"http://www.palzemer-viez.de/","phone":"+49 6583 589","email":"info@palzemer-viez.de","addr:street":"Obermoselstraße","addr:housenumber":"10","addr:city":"Palzem"}],
 ["node-9343927633",49.83772,6.35867,{"name":"Hammhaff","shop":"farm","phone":"+352 691473109","addr:street":"Um Hammhaff","addr:housenumber":"1","addr:city":"Berdorf"}],
 ["node-9939993304",49.50079,6.27968,{"name":"Ruches","craft":"beekeeper","nahe":"Mondorf-les-Bains"}],
 ["node-9939993305",49.50086,6.27973,{"name":"Ruches","craft":"beekeeper","nahe":"Mondorf-les-Bains"}],

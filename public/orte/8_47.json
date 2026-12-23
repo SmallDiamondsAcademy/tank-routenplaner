@@ -33,7 +33,6 @@
 ["node-10575996183",47.05396,8.31038,{"name":"Christbaummarkt Schweizerhofquai","operator":"Stadt Luzern","amenity":"marketplace","addr:street":"Schweizerhofquai","addr:city":"Luzern"}],
 ["node-10575999635",47.04574,8.3068,{"name":"Christbaummarkt Helvetiaplatz","operator":"Stadt Luzern","amenity":"marketplace","addr:street":"Moosstrasse","addr:city":"Luzern"}],
 ["node-10576050212",47.05176,8.30583,{"name":"Fischmarkt \"Unter der Egg\"","operator":"Stadt Luzern","amenity":"marketplace","opening_hours":"Tu,Fr,Sa 07:00-12:00","addr:street":"Unter der Egg","addr:city":"Luzern"}],
-["node-10576072360",47.05205,8.3049,{"name":"Luzerner Handwerksmarkt","operator":"Stadt Luzern","amenity":"marketplace","addr:city":"Luzern","addr:place":"Weinmarkt"}],
 ["node-10576084093",47.04985,8.31418,{"name":"Herbstmesse Luzern","operator":"Stadt Luzern","amenity":"marketplace","addr:street":"Inseliquai","addr:city":"Luzern"}],
 ["node-10576158785",47.05088,8.3069,{"name":"Monats-Warenmarkt","operator":"Stadt Luzern","amenity":"marketplace","addr:street":"Bahnhofstrasse","addr:city":"Luzern"}],
 ["node-10576194605",47.05078,8.30515,{"name":"Wochenmarkt Jesuitenplatz","operator":"Stadt Luzern","amenity":"marketplace","addr:street":"Bahnhofstrasse","addr:city":"Luzern"}],

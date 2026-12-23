@@ -38,7 +38,6 @@
 ["node-3647868591",51.72951,5.34478,{"name":"Boerderijwinkeltje Zus & Zo","shop":"farm","organic":"yes","opening_hours":"We-Su 10:00-17:00","website":"https://www.stadsboerderijeyghentijds.nl/boerderij-winkel","nahe":"Empel"}],
 ["node-3647868592",51.73061,5.34284,{"name":"Imkerij Stad en Streek","shop":"honey","craft":"beekeeper","organic":"only","opening_hours":"Tu-Fr 13:00-18:00; Sa 10:00-16:00","website":"https://imkerijstadenstreek.nl/","contact:phone":"+31 6 12967588","nahe":"Empel"}],
 ["node-3667496467",51.66836,5.33823,{"name":"Stadsboerderij","shop":"farm","amenity":"cafe","nahe":"Den Dungen"}],
-["node-4716035426",51.68783,5.30231,{"name":"Het Honinghuis / Meneer de Bakker","shop":"deli","addr:street":"Schapenmarkt","addr:housenumber":"28","addr:city":"'s-Hertogenbosch"}],
 ["node-6058541658",51.75342,5.24843,{"name":"Wim Quik","shop":"farm","nahe":"Hedel"}],
 ["node-6279831989",51.61996,5.35758,{"amenity":"marketplace","nahe":"Gemonde"}],
 ["node-7346080013",51.95728,5.22535,{"name":"Markt","amenity":"marketplace","opening_hours":"Tu 08:30-12:30","nahe":"Culemborg"}],

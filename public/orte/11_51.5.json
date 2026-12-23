@@ -1,6 +1,5 @@
 [
 ["node-10165841007",51.65811,11.34934,{"name":"Hofladen","shop":"farm","opening_hours":"Mo-Fr 09:30-16:00; Sa,Su 09:00-18:00","nahe":"Stangerode"}],
-["node-10279807102",51.98483,11.04705,{"name":"Saftmanufaktur Boye","operator":"Saftmanufaktur Boye UG","craft":"winery","contact:website":"https://mostundmehr.de/","contact:phone":"+49 39425 977016","contact:mobile":"+49 162 6550658","contact:email":"obstsaft@mostundmehr.de","addr:street":"Neustadt","addr:housenumber":"8","addr:city":"Eilenstedt"}],
 ["node-13568100276",51.6879,11.03569,{"name":"Imkerei Böhms Bien","operator":"Sonja Böhm","craft":"beekeeper","contact:website":"https://boehmsbien.de/","contact:phone":"+49 39487 748918","contact:email":"info@tonerdachs.de","addr:street":"Hauptstraße","addr:housenumber":"42","addr:city":"Thale"}],
 ["node-14211966249",51.7963,11.1309,{"amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Quedlinburg"}],
 ["node-14221082197",51.79653,11.1303,{"amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Quedlinburg"}],
