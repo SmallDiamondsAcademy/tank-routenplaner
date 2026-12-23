@@ -150,3 +150,12 @@ test('Geschlossene Ziele werden nicht vorgeschlagen', () => {
   assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-02' }).leer, true); // Samstag
   assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-05' }).stopps.length, 1); // Dienstag
 });
+
+test('Fehlt eine Kartendatei nur kurz, fasst die App einmal nach', async () => {
+  let n = 0;
+  const env = { ASSETS: { fetch: async (u) => (n++ === 1 ? new Response('', { status: 500 })
+    : new Response(JSON.stringify(u.pathname.endsWith('index.json') ? { kacheln: { '7_51': 1 } } : [['way-5', 51.4, 7.2, { name: 'Burg X', historic: 'castle' }]]))) } };
+  const r = await zieleImUmkreis([51.3, 7.1, 51.45, 7.3], { env, request: { url: 'https://x.test/' } }, { hole: async () => { throw new Error('Overpass aus'); } });
+  assert.equal(r.elements.length, 1);
+  assert.equal(n, 3);
+});
