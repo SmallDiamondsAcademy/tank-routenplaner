@@ -19,7 +19,9 @@ export function marktPlan(oh, now = new Date()) {
   if (!oh) return '';
   const monat = now.getMonth();
   const regeln = [];
-  for (const roh of String(oh).split(';')) {
+  // „Tu 08:00-13:00, Fr 08:30-17:30“ meint zwei Regeln, „12:00+“ ein offenes Ende.
+  const text = String(oh).replace(/(\d\d)\+/g, '$1').replace(/,PH\b/g, '').replace(/(:\d\d),\s*(?=(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b)/g, '$1;');
+  for (const roh of text.split(';')) {
     let r = roh.trim().replace(/,\s+/g, ',').replace(/\s*-\s*/g, '-').replace(/(^|[^\d:])(\d):(\d\d)/g, '$10$2:$3');
     if (!r || /^(PH|SH)(,(PH|SH))* (off|closed)$/i.test(r)) continue;
     const m = /^((?:[A-Z][a-z]{2})(?:-[A-Z][a-z]{2})?):?\s+(.+)$/.exec(r);

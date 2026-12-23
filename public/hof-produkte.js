@@ -52,7 +52,7 @@ export function produkteAus(tags = {}, art = '') {
   const text = [tags.name, tags.description].filter(Boolean).join(' ');
   const out = [];
   for (const p of PRODUKTE) {
-    if (p.id === 'honig' && (tags.craft === 'beekeeper' || tags.shop === 'honey')) out.push({ id: p.id, sicher: true });
+    if (p.id === 'honig' && (/\bbeekeeper\b/.test(tags.craft || '') || tags.shop === 'honey')) out.push({ id: p.id, sicher: true });
     else if (p.id === 'honig' && art === 'imkerei' && !werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: false });
     else if (werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: true });
     else if (p.id === 'mehl' && /(senf|öl|oel)m(ü|ue)hle/i.test(text)) continue; // keine Getreidemühle

@@ -324,7 +324,7 @@ function hofCard(h, liste) {
       ${aufMaerktenHtml(h)}
       ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}
       <div class="hof-links">
-        <button type="button" class="link-btn" data-tipp-hin="${esc(h.id)}">Als Zwischenstopp hinfahren</button>
+        <button type="button" class="ghost compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
         ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Hof-Seite</a>` : ''}
         ${meldenKnopf(h)}

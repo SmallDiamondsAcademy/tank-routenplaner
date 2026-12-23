@@ -7,9 +7,6 @@ on:
   schedule:
     - cron: '23 3 2 * *'
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['scripts/orte-bauen.mjs', 'lib/orte.js', '.github/workflows/kartendaten.yml']
 
 permissions:
   contents: write

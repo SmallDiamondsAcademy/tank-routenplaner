@@ -179,7 +179,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           ${ortText(hof) ? `<div class="meta">${esc(ortText(hof))}</div>` : ''}
           ${hof.oeffnungszeiten ? `<div class="meta">Markttage: ${esc(marktZeiten(hof))}</div>` : ''}
           ${haendlerHtml(hof)}
-          <button type="button" class="link-btn" data-markt-weg="${esc(hof.id)}">Aus der Tour nehmen</button></li>`;
+          <button type="button" class="ghost compact" data-markt-weg="${esc(hof.id)}">Aus der Tour nehmen</button></li>`;
         }
         const offen = offenJetzt(hof.oeffnungszeiten);
         return `<li>

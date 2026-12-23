@@ -24,6 +24,7 @@ test('marktPlan: Karten-Angaben mit Feiertagsregel, Leerzeichen und Jahreszeiten
   assert.equal(marktPlan('Apr-Oct: Sa 07:00-13:00; Nov-Mar: Sa 08:00-13:00', juli), 'Sa 07:00-13:00');
   assert.equal(marktPlan('Apr-Oct Sa 07:00-13:00; Nov-Mar Sa 08:00-13:00', januar), 'Sa 08:00-13:00');
   assert.equal(marktPlan('Sa[1] 08:00-13:00', juli), ''); // „jeden ersten Samstag“ lieber nur als Text zeigen
+  assert.equal(marktPlan('Tu 08:00-13:00, Fr 08:30-17:30+; PH off', juli), 'Tu 08:00-13:00; Fr 08:30-17:30');
   assert.equal(marktPlan('24/7', juli), ''); // Platz, kein Markttag
   assert.equal(marktPlan('', juli), '');
 });
@@ -71,6 +72,10 @@ test('artAus: Imkereien, Manufakturen und Märkte, ohne Ketten, Bedarf und Tröd
   assert.equal(artAus({ craft: 'beekeeper', name: 'Imkerverein Bochum' }), null);
   assert.equal(artAus({ shop: 'deli', name: 'Schwerter Senfmühle' }), 'manufaktur');
   assert.equal(artAus({ craft: 'oil_mill', name: 'Mühle Meyer' }), 'manufaktur');
+  assert.equal(artAus({ craft: 'beekeeper;distillery', name: 'Geiger' }), 'imkerei');
+  assert.equal(artAus({ shop: 'bicycle', name: 'Honig Fahrräder' }), null);
+  assert.equal(artAus({ shop: 'bakery', name: 'Konditorei Senf' }), null);
+  assert.equal(artAus({ shop: 'deli', name: 'Zum Senf' }), 'manufaktur');
   assert.equal(artAus({ shop: 'jewelry', name: 'Schmuckmanufaktur' }), null);
   assert.equal(artAus({ highway: 'residential', name: 'An der Senfmühle' }), null);
   assert.equal(artAus({ shop: 'vacant', name: 'Senfmühle' }), null);
