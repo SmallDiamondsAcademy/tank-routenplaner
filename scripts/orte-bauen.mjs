@@ -11,6 +11,9 @@ const [ordnerOrte, ordnerZiele, ...dateien] = process.argv.slice(2);
 // Wer nicht erscheinen möchte: Kennung hier eintragen, z. B. "node-123".
 const ausnahmen = new Set(existsSync('scripts/orte-ausnahmen.json') ? JSON.parse(readFileSync('scripts/orte-ausnahmen.json', 'utf8')) : []);
 
+// Erzeuger, die in OpenStreetMap fehlen, von Hand ergänzt (Angaben von der Webseite des Betriebs). Kennung „zusatz-<nummer>“.
+const zusatz = JSON.parse(readFileSync(new URL('./orte-zusatz.json', import.meta.url), 'utf8'));
+
 const orte = new Map();
 const ziele = new Map();
 const siedlungen = [];
@@ -55,6 +58,16 @@ for (const datei of dateien) {
 }
 if (orte.size < 5000) throw new Error(`Nur ${orte.size} Orte gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
 if (ziele.size < 5000) throw new Error(`Nur ${ziele.size} Ausflugsziele gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
+
+// Kommt ein ergänzter Betrieb später auch in OpenStreetMap vor (gleiche Hausnummer, höchstens rund 100 m entfernt), bleibt nur unser Eintrag.
+for (const daten of zusatz) {
+  const [id, lat, lon, tags] = daten;
+  for (const [k, { art, daten: [, la, lo, t] }] of orte) {
+    if (art !== 'markt' && Math.abs(la - lat) < 0.001 && Math.abs(lo - lon) < 0.0015
+      && t['addr:street'] === tags['addr:street'] && t['addr:housenumber'] === tags['addr:housenumber']) orte.delete(k);
+  }
+  if (!ausnahmen.has(id)) orte.set(id, { art: artAus(tags), daten });
+}
 
 // Ohne Ort im Eintrag: die nächste Ortschaft bis 6 km dazuschreiben, damit man weiß, wo das ist.
 const raster = new Map();
