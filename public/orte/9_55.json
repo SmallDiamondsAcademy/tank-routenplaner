@@ -21,6 +21,8 @@
 ["node-8840242832",55.10275,9.4415,{"name":"Fallesgaard Blonde DAquitaine","shop":"farm","product":"meat","opening_hours":"\"by appointment\"","website":"http://fallesgaard.dk/Gaardbutik.html","nahe":"Genner"}],
 ["node-8840379541",55.06359,9.45071,{"name":"Stollig gartneri","shop":"farm","website":"http://stollig.com/","nahe":"Løjt Kirkeby"}],
 ["node-8840523036",55.3189,9.46473,{"name":"Kokærgård","shop":"farm","product":"pork","website":"https://www.kokaergaard.dk/","phone":"+45 27624632","nahe":"Christiansfeld"}],
+["node-8840523050",55.41743,9.33111,{"name":"Grippingslund","craft":"winery","website":"https://grippingslund.dk/","nahe":"Vamdrup"}],
+["node-8846458033",55.44293,9.31836,{"name":"Frøkær Vingaard","craft":"winery","website":"https://froekaervingaard.dk/","nahe":"Vamdrup"}],
 ["node-8847060382",55.39113,9.47206,{"name":"Solskin","shop":"farm","website":"https://solskin.biz/","nahe":"Taps"}],
 ["node-8855379618",55.48331,9.00542,{"name":"Brørup Stadehaller Hal 2","amenity":"marketplace","nahe":"Brørup"}],
 ["node-8855379633",55.4838,9.00636,{"name":"Brørup Stadehaller Hal 1","operator":"Brørup Marked","amenity":"marketplace","nahe":"Brørup"}],

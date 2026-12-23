@@ -1,13 +1,19 @@
 [
 ["node-10724209215",54.72616,11.45883,{"name":"Bakkemosegård","shop":"farm","nahe":"Holeby"}],
 ["node-11809501067",54.78334,11.41178,{"name":"Østofte Hedegaard Hereford","shop":"farm","product":"meat","nahe":"Nørreballe"}],
+["node-11809529179",54.94843,11.42486,{"name":"Fejø Vingård","craft":"winery","website":"https://loevensteinvin.dk/"}],
+["node-12571634457",54.50129,11.17906,{"name":"Fehmarn Destillerie GmbH","man_made":"works","product":"Spirituosen","website":"https://www.fehmarn-destillerie.de/","phone":"+49 1578 4630011","email":"info@fehmarn-destillerie.de","addr:street":"Johannisberg","addr:housenumber":"4","addr:city":"Fehmarn"}],
 ["node-12830076209",54.79867,11.19096,{"name":"Solbjerggaard","shop":"farm","product":"meat","opening_hours":"\"by appointment\"","website":"https://www.solbjerggaard.com/g%C3%A5rdbutik","phone":"+45 24875897","nahe":"Lienlund"}],
+["node-12834756696",54.77722,11.20611,{"name":"Holmegaard Vin og Glamping","craft":"winery","website":"https://www.holmegaardwine.dk/","phone":"+45 26177332","nahe":"Dannemare"}],
+["node-13456335084",54.50061,11.17894,{"name":"Fehmarn Destillerie","operator":"Fehmarn Destillerie GmbH","shop":"alcohol","craft":"distillery","amenity":"bar","website":"https://www.fehmarn-destillerie.de/","phone":"+4915784630011","addr:street":"Johannisberg","addr:housenumber":"4","addr:city":"Fehmarn"}],
 ["node-3740133179",54.8307,11.44792,{"name":"Bandholm Frugtplantage Gårdbutik","shop":"farm","produce":"apples","nahe":"Bandholm"}],
 ["node-4364641458",54.50138,11.21637,{"name":"Honigmanufaktur Fehmarn","craft":"beekeeper","description":"www.honigmanufaktur-fehmarn.de","nahe":"Puttgarden"}],
+["node-7734967284",54.94032,11.38919,{"name":"Hideaway Traktørsted","craft":"winery","amenity":"cafe","website":"https://hideawayvingaard.dk/","nahe":"Birket"}],
 ["node-8893385876",54.89278,11.35285,{"name":"Bakkemosegaard","shop":"farm","product":"beef","phone":"+45 40595185","nahe":"Birket"}],
 ["node-8907088886",54.91059,11.48413,{"name":"Lilleø Gårdbutik","shop":"farm","craft":"winery"}],
 ["node-8907088897",54.94723,11.46752,{"name":"Fejø Frilandskvæg","shop":"farm","product":"beef","website":"https://fejoefrilandskvaeg.wordpress.com/","nahe":"Sønderby"}],
 ["node-8907088905",54.94942,11.42481,{"name":"Inges frugt","shop":"farm","product":"fruit;jam;vegetables"}],
 ["node-9159414863",54.86771,11.42938,{"name":"Susie Ris Jakobsen Kødformidling","operator":"Småskala - Blanshovedvej 13 - Bandholm","shop":"farm","product":"meat","nahe":"Bandholm"}],
-["node-9167761255",54.85597,11.07307,{"name":"Hans Jesper Christensen","shop":"farm","product":"apple_juice","nahe":"Sandby"}]
+["node-9167761255",54.85597,11.07307,{"name":"Hans Jesper Christensen","shop":"farm","product":"apple_juice","nahe":"Sandby"}],
+["way-174421382",54.90297,11.03816,{"name":"Frederiksdal Vineri","craft":"winery","website":"https://frederiksdal.com/dk","nahe":"Sandby"}]
 ]

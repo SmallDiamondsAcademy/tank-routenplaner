@@ -39,5 +39,6 @@
 ["way-134416651",47.32633,10.15713,{"name":"Spezialitäten Abler","shop":"farm","opening_hours":"Tu,Th,Fr 14:30-17:00; Sa 09:30-11:30; Su,PH off","contact:website":"http://www.abler-mittelberg.de/","nahe":"Mittelberg"}],
 ["way-246634870",47.03136,10.31538,{"name":"Imkerei Serafin Siegele","operator":"Serafin Siegele","craft":"beekeeper","nahe":"Ischgl"}],
 ["way-246634970",47.02981,10.31376,{"name":"Imkerei Marlene","operator":"Marlene","craft":"beekeeper","nahe":"Ischgl"}],
-["way-366127501",47.35489,10.18241,{"name":"XOND","shop":"farm","opening_hours":"Mo-Fr 15:00-17:00; Sa 09:00-12:00","addr:street":"Zwerwaldstraße","addr:city":"Riezlern"}]
+["way-366127501",47.35489,10.18241,{"name":"XOND","shop":"farm","opening_hours":"Mo-Fr 15:00-17:00; Sa 09:00-12:00","addr:street":"Zwerwaldstraße","addr:city":"Riezlern"}],
+["way-67408069",47.49127,10.00552,{"name":"Michels Kräuteralp","craft":"distillery","organic":"yes","website":"https://www.kraeuteralp.de","addr:city":"Oberstaufen","addr:place":"Hörmoos"}]
 ]

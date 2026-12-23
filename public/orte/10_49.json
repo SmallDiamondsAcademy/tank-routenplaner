@@ -25,6 +25,7 @@
 ["node-7179130230",49.20896,10.06004,{"name":"Heck's Bauernbrot","shop":"farm","opening_hours":"Th-Fr 09:00-19:00","website":"http://www.hecksbauernbrot.de/hofladen/","nahe":"Wallhausen"}],
 ["node-7223053984",49.23157,10.0837,{"name":"Hofladen Beerenbau Blumenstock","shop":"farm","website":"https://www.beerenbau-blumenstock.de/hofladen/","nahe":"Hengstfeld"}],
 ["node-7580623935",49.23944,10.02209,{"name":"Meinikheims Hofmilch","operator":"ALMA Meinikheim GbR","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","addr:street":"Oberwinden","addr:housenumber":"1","addr:city":"Rot am See"}],
+["node-7858591288",49.48072,10.25848,{"name":"Hofbrennerei Markert","craft":"distillery","contact:website":"https://www.hofbrennerei-markert.de/","contact:phone":"+49 9843 688","addr:street":"Kirchplatz","addr:housenumber":"5","addr:city":"Gallmersgarten"}],
 ["node-9571470538",49.35342,10.20083,{"name":"Rosi Summ","amenity":"vending_machine","vending":"honey","nahe":"Gebsattel"}],
 ["node-9674829326",49.2284,10.02774,{"name":"Eierhäusle Niederwinden","shop":"farm","opening_hours":"24/7","addr:housenumber":"1","addr:place":"Niederwinden"}],
 ["way-1081390331",49.11557,10.07775,{"name":"Gronbach's Hofhäusle","shop":"farm","opening_hours":"PH,Mo-Su 12:00+","nahe":"Ingersheim"}],
@@ -34,6 +35,9 @@
 ["way-1545094369",49.44692,10.11524,{"shop":"farm","nahe":"Tauberzell"}],
 ["way-1547199686",49.39159,10.18645,{"shop":"farm","organic":"only","nahe":"Detwang"}],
 ["way-225527568",49.25863,10.15673,{"name":"Marktplatz","amenity":"marketplace","nahe":"Wettringen"}],
+["way-243004243",49.41489,10.4922,{"name":"Edelbrennerei Henninger","shop":"alcohol","nahe":"Wippenau"}],
 ["way-481833830",49.16025,10.48342,{"name":"Bioland - Hof","operator":"Familie Krömmüller","shop":"farm","organic":"only","website":"http://www.dein-bauernladen.de/2603_Bioland__Hof_Familie_Kr%C3%B6mm%C3%BCller_in_Wieseth","phone":"+49 9822 5356","nahe":"Wieseth"}],
+["way-570697091",49.06327,10.02889,{"name":"Erhardt Fruchtsäfte und Brennerei","craft":"distillery","website":"https://erhardt-fruchtsäfte.de/","addr:street":"Sandhof","addr:housenumber":"15","addr:city":"Frankenhardt"}],
+["way-668406265",49.28676,10.25958,{"name":"Die Post","craft":"distillery","phone":"+49 9868 9500","addr:street":"Rothenburger Straße","addr:housenumber":"1","addr:city":"Schillingsfürst"}],
 ["way-790676423",49.42873,10.11426,{"shop":"farm","nahe":"Finsterlohr"}]
 ]

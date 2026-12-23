@@ -2,6 +2,7 @@
 ["node-10186587940",51.21165,8.69389,{"operator":"Schreiber Bio Hof","amenity":"vending_machine","vending":"food;milk","nahe":"Medebach"}],
 ["node-10768454916",51.2029,8.80856,{"operator":"Hof Kutz","amenity":"vending_machine","vending":"eggs;food","opening_hours":"24/7","nahe":"Goddelsheim"}],
 ["node-10835616608",51.18587,8.50445,{"amenity":"vending_machine","vending":"meat;sausages;steaks","nahe":"Winterberg"}],
+["node-11240628019",51.23114,8.92951,{"name":"Hof Lauterbach","operator":"Karl Wittmer-Eigenbrodt","craft":"distillery","description":"Saatbaubetrieb und Kornbrennerei","opening_hours":"Mo,We,Fr,Sa 08:30-12:00; Fr 15:00-18:00","contact:website":"https://hof-lauterbach.de/","contact:phone":"+49 5635 9237","contact:email":"info@hof-lauterbach.de","addr:street":"Hof Lauterbach","addr:housenumber":"1","addr:city":"Vöhl"}],
 ["node-12091930194",51.20571,8.97708,{"name":"Früchtegarten am Edersee","shop":"farm","opening_hours":"We,Fr 15:00-18:00; Sa 10:00-13:00; PH off","website":"https://www.fruechtegarten.de","phone":"+49 5635 1860","addr:street":"Vöhler Straße","addr:housenumber":"3","addr:city":"Vöhl"}],
 ["node-12985656426",51.47206,8.92634,{"amenity":"vending_machine","vending":"eggs;food","nahe":"Helmighausen"}],
 ["node-13037725889",51.40104,8.55863,{"name":"Hoflädchen","shop":"farm","nahe":"Brilon"}],

@@ -32,6 +32,7 @@
 ["node-6422034725",54.37528,10.52217,{"shop":"farm","opening_hours":"Mar - Oct  10:00 - 18:00; Nov - Dec Fr-Su,PH 10:00 - 16:00","website":"https://www.straussenfarm-ostseeblick.de/","addr:street":"Ostseering","addr:housenumber":"11","addr:city":"Hohenfelde"}],
 ["node-7109107095",54.33362,10.99589,{"amenity":"vending_machine","vending":"eggs","nahe":"Neukirchen"}],
 ["node-7110266125",54.20306,10.90573,{"name":"Hof Schütt","craft":"beekeeper","addr:street":"Manhagener Weg","addr:city":"Manhagen"}],
+["node-750667276",54.27184,10.52205,{"name":"Destillerie Gottesgabe","craft":"distillery","website":"https://www.destillerie-gottesgabe.de/","addr:street":"Vörstenmoor","addr:housenumber":"1","addr:city":"Giekau"}],
 ["node-7839943408",54.29189,10.97022,{"name":"Hof Schritt","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-12:30,15:00-18:00; Sa 09:00-13:00","contact:website":"http://www.hof-schritt.de","contact:phone":"+49 4365 382","contact:email":"info@hof-schritt.de","addr:street":"Rellin","addr:housenumber":"13","addr:city":"Heringsdorf"}],
 ["node-7939463789",54.02744,10.59469,{"name":"Hans Peter's Hofladen","shop":"farm","nahe":"Holstendorf"}],
 ["node-8120842230",54.23218,10.80953,{"name":"Kayhof","craft":"beekeeper","contact:website":"http://www.kayhof.de","nahe":"Harmsdorf"}],

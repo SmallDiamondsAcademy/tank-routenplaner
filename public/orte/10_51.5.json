@@ -32,6 +32,7 @@
 ["node-9902344321",51.51878,10.27326,{"name":"Borchardts Bauernladen","shop":"farm","website":"https://www.borchardtsbauernladen.de/index-Dateien/Page315.htm","phone":"+49 5527 3894","addr:street":"Klingenburgweg","addr:housenumber":"15","addr:city":"Duderstadt"}],
 ["node-9923320020",51.5071,10.26638,{"shop":"farm","addr:street":"Ohmbergstraße","addr:housenumber":"3","addr:city":"Duderstadt"}],
 ["way-1209089205",51.57342,10.21525,{"name":"Hofladen Kreis","shop":"farm","addr:street":"Hauptstraße","addr:housenumber":"32","addr:city":"Rollshausen"}],
+["way-1455389405",51.62407,10.45482,{"name":"The HARZ DISTILLERY","craft":"distillery","addr:street":"Zollweg","addr:housenumber":"11","addr:city":"Bad Lauterberg im Harz"}],
 ["way-198402837",51.99907,10.44258,{"name":"Hofladen Bormann","operator":"Bauer Bormann","shop":"farm","organic":"yes","opening_hours":"Fr 07:00-12:00,15:00-18:00; Sa 07:00-12:00","website":"https://www.bauer-bormann.de/","phone":"+49 160 6116661","addr:street":"Spilleworth","addr:housenumber":"1","addr:city":"Liebenburg"}],
 ["way-24828699",51.90598,10.42922,{"name":"Marktplatz Goslar","amenity":"marketplace","opening_hours":"24/7","addr:city":"Goslar"}],
 ["way-451966084",51.65652,10.34282,{"operator":"Herzberg am Harz","amenity":"marketplace","nahe":"Herzberg am Harz"}]

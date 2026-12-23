@@ -55,6 +55,7 @@
 ["node-9080918104",47.74508,10.23127,{"name":"Wochenmarkt Wiggensbach","amenity":"marketplace","opening_hours":"We 15:00-18:30","nahe":"Wiggensbach"}],
 ["node-9575387909",47.57573,10.00183,{"amenity":"vending_machine","vending":"meat","nahe":"Genhofen"}],
 ["node-971047373",47.7279,10.3119,{"name":"Kemptener Wochenmarkt","amenity":"marketplace","opening_hours":"Apr 01-Nov 15: We,Sa 07:00-13:30; Su-Tu,Th,Fr,PH off","nahe":"Kempten (Allgäu)"}],
+["node-9713436350",47.68008,10.32701,{"name":"Allgäu-Brennerei Günther GmbH","craft":"distillery","man_made":"works","opening_hours":"Mo, Tu, Th 09:00-17:00; We, Fr 09:00-18:00; Sa 09:00-14:00","website":"https://www.allgaeu-brennerei.de/","contact:phone":"+49 8376 92 99 20","nahe":"Graben"}],
 ["node-9764138395",47.66423,10.38207,{"name":"Hörmann's Hoflädele","operator":"Hörmann","amenity":"vending_machine","vending":"food;sweets;drinks;milk;honey;ice_cream;cheese","nahe":"Sulzberg"}],
 ["node-9856946480",47.5554,10.01913,{"name":"Allgäuer Honigladen","shop":"honey","opening_hours":"Mo,Tu 10:00-15:00; Th,Fr 10:00-13:00,13:30-17:00; Sa 10:00-12:30","website":"https://www.allgaeuer-honigladen.de/","phone":"+49 8386 980345","addr:street":"Rothenfelsstraße","addr:housenumber":"7","addr:city":"Oberstaufen"}],
 ["node-9925032180",47.63002,10.22186,{"amenity":"vending_machine","vending":"food;eggs","opening_hours":"24/7","nahe":"Niedersonthofen"}],

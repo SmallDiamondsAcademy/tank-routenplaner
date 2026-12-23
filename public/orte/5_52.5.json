@@ -1,6 +1,7 @@
 [
 ["node-10980070032",52.70077,5.0564,{"name":"Vriend-aardbeien","shop":"farm","website":"https://www.vriend-aardbeien.nl/","nahe":"Nibbixwoud"}],
 ["node-11697426043",52.51035,5.47639,{"name":"Zaterdag markt","amenity":"marketplace","opening_hours":"Sa 08:30-16:00","addr:street":"Agorahof","nahe":"Lelystad"}],
+["node-12133927524",52.54227,5.49165,{"name":"MinZeven","craft":"winery","nahe":"Lelystad"}],
 ["node-13275845650",52.97779,5.44586,{"name":"Versmarkt De 3 Ambachten","amenity":"marketplace","website":"https://de3ambachten.nl","phone":"+31 515 54 1534","addr:street":"Begine","addr:housenumber":"52","addr:city":"Workum"}],
 ["node-13329869050",52.80542,5.02007,{"name":"Rustpunt Camperplaatst bij Sijm","brand":"Rustpunt.nu","shop":"farm","amenity":"cafe","website":"https://www.dewieringer.nl","nahe":"Middenmeer"}],
 ["node-13514312778",52.67567,5.21376,{"name":"Zorgboerderij 't Radje","operator":"Willem Koopman","shop":"farm","nahe":"Venhuizen"}],
@@ -8,6 +9,7 @@
 ["node-2797341541",52.65505,5.15361,{"name":"Zuiderzeeboerderijwinkel","shop":"farm","opening_hours":"Fr-Sa 10:00-16:00","website":"https://zuiderzeeboerderijwinkel.nl","phone":"+31 6 41187848","addr:street":"Hemweg","addr:housenumber":"8A","addr:city":"Wijdenes"}],
 ["node-2813063502",52.71645,5.11205,{"name":"Age's Groenten en Fruit Stalletje","shop":"farm","addr:street":"Notweg","addr:housenumber":"5","addr:city":"Hauwert"}],
 ["node-2875613141",52.50888,5.00545,{"name":"Veemarkt Purmerend","amenity":"marketplace","addr:street":"Volume","addr:housenumber":"132A","addr:city":"Purmerend"}],
+["node-2907378027",52.87942,5.47631,{"name":"Hâlt Moed Cidery","craft":"winery","website":"https://cider.frl","addr:street":"Mientwei","addr:housenumber":"8","addr:city":"Hemelum"}],
 ["node-4358016606",52.51354,5.04757,{"name":"Kaasmarkten Edam","amenity":"marketplace","nahe":"Edam"}],
 ["node-6603383063",52.65243,5.08565,{"name":"Weekmarkt Kersenboogerd","operator":"Gemeente Hoorn","amenity":"marketplace","opening_hours":"Tu 09:00-16:00","nahe":"Hoorn"}],
 ["way-1392291486",52.65724,5.05613,{"name":"Markt","amenity":"marketplace","opening_hours":"We 09:00-17:00","nahe":"Hoorn"}]

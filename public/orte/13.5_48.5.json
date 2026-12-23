@@ -1,6 +1,8 @@
 [
+["node-11008345867",48.5906,13.50066,{"name":"Weinbau Weizenberger","operator":"Hubert Weizenberger","craft":"winery","description":"Hier nur Produktion, kein Verkauf","contact:website":"https://weinbau-weizenberger.de/","contact:mobile":"+49 172 2831 774","contact:email":"info@weinbau-weizenberger.de","addr:street":"Am Högl","addr:housenumber":"2","addr:city":"Passau"}],
 ["node-13152101786",48.80737,13.54696,{"amenity":"vending_machine","vending":"food;eggs","nahe":"Freyung"}],
 ["node-1500445261",48.80751,13.54766,{"name":"Projekt Genussmanufaktur","man_made":"works","addr:street":"Stadtplatz","addr:housenumber":"21","addr:city":"Freyung"}],
+["node-4571465090",48.62809,13.63655,{"name":"Alte Hausbrennerei Penninger","shop":"wine","opening_hours":"Mo-Fr 09:00-17:00; Sa 10:00-13:00","website":"https://www.penninger.de/","phone":"+49 8586 96110","addr:street":"Industriestraße","addr:housenumber":"18","addr:city":"Hauzenberg"}],
 ["node-5844735044",48.64467,13.83902,{"name":"Bienenplatzerl Zöchbauer","operator":"Johann Zöchbauer","craft":"beekeeper","website":"https://www.bienenplatzerl.at","addr:housenumber":"31","addr:city":"Nebelberg","addr:place":"Heinrichsberg"}],
 ["node-5874003996",48.58991,13.77738,{"name":"Milchtankstelle Niederwegscheid","operator":"Familie Stemplinger","amenity":"vending_machine","vending":"milk","opening_hours":"09:00-20:00","website":"http://www.milchtankstelle-niederwegscheid.de","nahe":"Hartmannsreut"}],
 ["node-8296457482",48.79868,13.77127,{"name":"Biohof Kranabith","shop":"farm","description":"Eierkiste","organic":"only","opening_hours":"\"Nach Vereinbarung\"","addr:street":"Frauenberg","addr:housenumber":"2","addr:city":"Haidmühle"}],

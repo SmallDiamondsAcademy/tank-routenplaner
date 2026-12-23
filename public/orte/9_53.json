@@ -49,6 +49,8 @@
 ["node-9990026170",53.25087,9.15104,{"name":"Margrets Gemüse","amenity":"vending_machine","vending":"vegetables","description":"Manchmal gibt es hier Gemüse (Tomaten, Paprika, Gurken)","nahe":"Kirchtimke"}],
 ["node-9991058617",53.07424,9.2314,{"name":"Bohlenshof Hofladen","shop":"farm","nahe":"Hellwege"}],
 ["way-1363350295",53.49727,9.43408,{"shop":"farm","organic":"yes","nahe":"Wedel"}],
+["way-1499866519",53.07537,9.34352,{"name":"WeinGut Wümme","operator":"WeinGut Wümme GbR","craft":"winery","website":"https://weingutwuemme.jimdofree.com/","phone":"+494269105510","nahe":"Unterstedt"}],
+["way-207185169",53.32963,9.18119,{"name":"Brennerei Rockstedt","craft":"distillery","nahe":"Rockstedt"}],
 ["way-209449032",53.29129,9.27828,{"amenity":"marketplace","opening_hours":"Fr 08:00-12:00","nahe":"Zeven"}],
 ["way-549978668",53.14711,9.16724,{"shop":"farm","nahe":"Narthauen"}],
 ["way-640019883",53.0791,9.35104,{"name":"Kettenburgs Hof","shop":"farm","opening_hours":"08:00-18:00","website":"https://www.kettenburgs-hof.de/","phone":"+4942695181","addr:street":"Alte Dorfstraße","addr:housenumber":"18","addr:city":"Rotenburg (Wümme)"}],

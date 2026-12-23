@@ -20,6 +20,7 @@
 ["way-1128200534",46.55763,13.79711,{"name":"Gams 24/7","shop":"farm","opening_hours":"24/7","website":"https://dergams.at/","phone":"+43 676 8355 5632","nahe":"Hart/Ločilo"}],
 ["way-124431607",46.80088,13.70463,{"name":"Stadtmarkt Radenthein","operator":"Stadtgemeinde Radenthein","amenity":"marketplace","opening_hours":"Fr 14:30-18:00","addr:street":"Hauptstraße","addr:housenumber":"31","addr:city":"Radenthein"}],
 ["way-221311555",46.61595,13.84459,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"We, Sa 07:00-13:00","website":"https://villach.at/wochenmarkt","nahe":"Innere Stadt"}],
+["way-263309936",46.55053,13.75007,{"name":"Weingut B&Z","craft":"winery","addr:city":"Arnoldstein"}],
 ["way-285102389",46.55199,13.76944,{"name":"Hofladen Kröpfl","operator":"Familie Kröpfl","shop":"farm","website":"http://www.hofladen-kroepfl.at/","phone":"+43 4257 2666","addr:street":"Neuhaus an der Gail","addr:housenumber":"88","addr:city":"Arnoldstein","addr:place":"Neuhaus"}],
 ["way-445971831",46.55782,13.79619,{"name":"der Gams","shop":"farm","organic":"yes","opening_hours":"Tu-Th 08:00-14:00; Fr 08:00-18:00; Sa 08:00-14:00","website":"https://dergams.at/","mobile":"+43 676 8355 5797","email":"office@dergams.at","addr:housenumber":"4","addr:city":"Arnoldstein","addr:place":"Hart"}],
 ["way-449115148",46.82107,13.57401,{"name":"Margret's Bioeier","shop":"farm","produce":"egg","organic":"yes","opening_hours":"24/7","nahe":"Laubendorf"}],

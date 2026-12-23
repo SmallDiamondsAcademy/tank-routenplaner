@@ -1,4 +1,5 @@
 [
+["node-11090135974",49.03324,12.06161,{"name":"Weinberg Melzl","craft":"winery","website":"https://www.weinberg-regensburg.de/","nahe":"Niederwinzer"}],
 ["node-11970663665",49.40502,12.04006,{"name":"Baumann Erdbeeren","amenity":"marketplace","website":"https://www.erdbeeren-baumann.de/","nahe":"Wolfring"}],
 ["node-12290573824",49.27813,12.14041,{"name":"Teichgut Mulzer","shop":"farm","contact:website":"https://www.mulzer.bayern/","nahe":"Steinberg am See"}],
 ["node-1274424361",49.03962,12.08077,{"name":"Die grüne Ecke - Koller","shop":"farm","organic":"only","opening_hours":"Fr 13:00-18:00","website":"https://www.die-gruene-ecke.de","phone":"+49 9409 869698","email":"info@die-gruene-ecke.de","addr:street":"Keltenstraße","addr:housenumber":"5","addr:city":"Lappersdorf"}],
@@ -11,6 +12,7 @@
 ["node-4278523442",49.03179,12.04831,{"name":"Köstlmeier - Der Gemüsehof","operator":"Familie Köstlmeier","shop":"farm","opening_hours":"Mo-Fr 08:00-18:00, Sa 08:00-15:00","addr:street":"Nürnberger Straße","addr:housenumber":"342","addr:city":"Regensburg"}],
 ["node-4278523489",49.03108,12.0478,{"name":"Graf - Der Hofladen","operator":"Christian Graf","shop":"farm","opening_hours":"Mo-Fr 08:00-18:00; Sa 08:00-14:00","nahe":"Oberwinzer"}],
 ["node-4552605714",49.0075,12.08677,{"name":"Kumpfmühler Wochenmarkt","amenity":"marketplace","opening_hours":"We,Sa 06:00-12:00","nahe":"Kumpfmühl"}],
+["node-5106294949",49.01564,12.33504,{"name":"Weinstube zum Vogelherd","shop":"alcohol","craft":"winery","opening_hours":"18:00-20:00; Su,PH off","addr:street":"Kruckenberg","addr:housenumber":"56","addr:city":"Wiesent"}],
 ["node-6182150243",49.0187,12.10013,{"name":"Donaumarkt am Alten Kornmarkt","amenity":"marketplace","opening_hours":"Sa 07:00-13:00","nahe":"Regensburg"}],
 ["node-9864339053",49.02034,12.10287,{"name":"Bio-Donaumarkt","amenity":"marketplace","organic":"only","opening_hours":"Fr 14:00-20:00","website":"https://bio-donaumarkt.de/","nahe":"Regensburg"}],
 ["way-142701829",49.00675,12.37945,{"name":"Regionalstube","shop":"farm","nahe":"Wiesent"}],
@@ -23,5 +25,6 @@
 ["way-844148670",49.19457,12.1315,{"name":"Irinas Tomaten","shop":"farm","nahe":"Eichelberg"}],
 ["way-91106184",49.0172,12.02794,{"name":"Gemüsehof Listl","shop":"farm","addr:street":"Naabstraße","addr:housenumber":"30","addr:city":"Mariaort"}],
 ["way-91106242",49.01711,12.02755,{"name":"Gemüsehof Bauer","shop":"farm","opening_hours":"\"Kein Schild, Verkauf bei Anwesenheit\"","addr:street":"Naabstraße","addr:housenumber":"32","addr:city":"Pettendorf - Mariaort"}],
-["way-945054379",49.37831,12.11084,{"shop":"farm","nahe":"Irrenlohe"}]
+["way-945054379",49.37831,12.11084,{"shop":"farm","nahe":"Irrenlohe"}],
+["way-98523379",49.00761,12.10173,{"name":"Kelterei Nagler","shop":"beverages","opening_hours":"Mo-Fr 08:00-18:00; Sa 09:00-13:00","website":"https://www.kelterei-nagler.de/","phone":"+49 941 783810","addr:street":"Galgenbergstraße","addr:housenumber":"17","nahe":"Kasernenviertel"}]
 ]

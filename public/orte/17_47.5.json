@@ -1,0 +1,11 @@
+[
+["node-4268803247",47.77849,17.03713,{"name":"Klein Wein","operator":"Jacqueline Klein","craft":"winery","website":"https://www.klein-wein.at/","phone":"+43 650 5105110","addr:street":"Baumhöhäcker","addr:housenumber":"10","addr:city":"Andau"}],
+["node-5614566419",47.771,17.0302,{"name":"Zantho","craft":"winery","opening_hours":"Mo-Fr 09:00-12:00,13:00-16:00; Apr-Oct: Sa 10:00-15:00","website":"https://www.zantho.com/","phone":"+43 2176 27077","contact:email":"office@zantho.com","addr:street":"Dammweg","addr:housenumber":"1a","addr:city":"Andau"}],
+["node-5628080527",47.77975,17.03252,{"name":"Weingut Scheiblhofer","shop":"wine","craft":"winery","website":"https://www.scheiblhofer.at/","contact:phone":"+43 2176 2610","addr:street":"Halbturnerstraße","addr:housenumber":"1","addr:city":"Andau"}],
+["way-107361526",47.77044,17.03026,{"name":"Winzerkeller Andau u Umgebung regGenmbH","craft":"winery","website":"www.winzerkeller-andau.at","phone":"+43 2176 2181","addr:street":"Dammweg","addr:housenumber":"1","addr:city":"Andau"}],
+["way-161284821",47.77499,17.03386,{"name":"Winzer Johann Schwarz","shop":"beverages","website":"http://thebutcher.at","addr:street":"Hauptgasse","addr:housenumber":"21","nahe":"Andau"}],
+["way-223284653",47.77056,17.03031,{"name":"Winzerkeller Andau","craft":"winery","nahe":"Andau"}],
+["way-302537452",47.88284,17.02244,{"name":"Weingut Schloss Halbthurn","craft":"winery","nahe":"Halbturn"}],
+["way-645047858",47.77388,17.04281,{"name":"Weingut Hannes Reeh","craft":"winery","addr:street":"Augasse","addr:housenumber":"11","addr:city":"Andau"}],
+["way-779601554",47.94519,17.00516,{"name":"A-Nobis","craft":"winery","addr:street":"Am Eichenwald","addr:housenumber":"3","addr:city":"Zurndorf"}]
+]

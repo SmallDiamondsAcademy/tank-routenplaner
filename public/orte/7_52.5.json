@@ -14,6 +14,8 @@
 ["node-8514355000",52.65753,7.42709,{"name":"Hofladen Kulinarisches Hasetal","shop":"farm","amenity":"vending_machine","vending":"sausages;meat","opening_hours":"Fr 09:00-18:00; Sa 09:00-13:00","website":"https://hof-moellering.de/","phone":"+49 5961 6836","addr:street":"Tönjesstraße","addr:housenumber":"15","addr:city":"Haselünne"}],
 ["node-8514355001",52.65764,7.4272,{"amenity":"vending_machine","vending":"potatoes","nahe":"Bückelte"}],
 ["node-8514485290",52.65684,7.45666,{"amenity":"vending_machine","vending":"eggs","organic":"only","nahe":"Hamm"}],
+["node-9582927313",52.67492,7.48966,{"name":"Private Kornbrennerei Heydt","craft":"distillery","description":"Private Kornbrennerei Heydt","website":"https://www.heydt.de/","addr:street":"Neustadtstraße","addr:housenumber":"11","addr:city":"Haselünne"}],
+["way-1007788682",52.67404,7.48872,{"name":"Edelkorn-Brennerei Jos. Rosche GmbH & Co. KG","craft":"distillery","website":"https://www.rosche.de/","addr:street":"Neustadtstraße","addr:housenumber":"35-37","addr:city":"Haselünne"}],
 ["way-1189938073",52.86171,7.31656,{"amenity":"marketplace","nahe":"Lathen"}],
 ["way-1558797405",52.69793,7.40575,{"shop":"farm","organic":"only","opening_hours":"Mo-Su 00:00-24:00","addr:city":"Haselünne","addr:place":"Klein Dörgen"}],
 ["way-630782811",52.97743,7.30789,{"name":"Hofladen Ahlers","shop":"farm","nahe":"Kleines Feld"}],

@@ -9,6 +9,7 @@
 ["node-12873220553",51.36845,5.43644,{"shop":"farm","produce":"meat;cheese","nahe":"Dommelen"}],
 ["node-13457475894",51.48013,5.13023,{"amenity":"vending_machine","vending":"eggs;milk;potatoes","nahe":"Hilvarenbeek"}],
 ["node-13464840055",51.2458,5.33545,{"amenity":"vending_machine","vending":"bread;drinks;eggs;food;water","opening_hours":"24/7","nahe":"Lommel"}],
+["node-2711198026",51.42021,5.4326,{"name":"Che Dona Luce","craft":"distillery","product":"limoncello","website":"https://chedonaluce.nl","addr:street":"Croy","addr:housenumber":"14","addr:city":"Eindhoven"}],
 ["node-2821195547",51.48786,5.1192,{"name":"Grutje","shop":"farm","opening_hours":"Fr-Sa 10:00-17:00","website":"https://grutje.nl/","addr:street":"Groot Loo","addr:housenumber":"9","addr:city":"Hilvarenbeek"}],
 ["node-2827193699",51.38076,5.27977,{"name":"Ruurhoeve","shop":"farm","amenity":"cafe","website":"https://ruurhoeve.nl","addr:street":"Dominépad","addr:housenumber":"7","addr:city":"Hoogeloon"}],
 ["node-2828819097",51.2763,5.31588,{"name":"Groente en Fruit Kwekerij Hospel","shop":"farm","addr:street":"Lommelsedijk","addr:housenumber":"20","addr:city":"Luyksgestel"}],
@@ -34,6 +35,7 @@
 ["node-9685416762",51.08381,5.24128,{"name":"Hoevewinkel Machiels","shop":"farm","website":"https://www.limburgsmaaktnaarmeer.be/producent/hoevewinkel-machiels","phone":"+32 498 31 36 55","addr:street":"Genemeerstraat","addr:housenumber":"128","addr:city":"Beverlo"}],
 ["node-9737227017",51.16738,5.38974,{"name":"Winnerhoeve","shop":"farm","website":"https://www.winnerhoeve.be/","addr:street":"Winnerstraat","addr:housenumber":"58","addr:city":"Hechtel-Eksel"}],
 ["node-9804274040",51.34541,5.37417,{"name":"Aspergerboerderij Boshoven","shop":"farm","opening_hours":"Mo-Fr 10:00-18:00; Sa 09:00-17:00; Su,PH 10:00-16:00","website":"https://www.aspergeboerderijboshoven.nl/","phone":"+31 40 204 2842","addr:street":"Boshovensestraat","addr:housenumber":"19","addr:city":"Riethoven"}],
+["node-9925471546",51.16414,5.1345,{"name":"Verlooy Winery","operator":"Verlooy Winery","craft":"winery","website":"https://www.chappel.be/","phone":"+32 14 71 53 54","addr:street":"Jorishoevenweg","addr:housenumber":"1","nahe":"Balen"}],
 ["way-1083239489",51.36365,5.07696,{"name":"Talander Plukweide","shop":"farm","vending":"flowers;berries","opening_hours":"sunrise-sunset","website":"https://www.talander.be/plukweide","addr:street":"De Lusthoven","addr:housenumber":"58","nahe":"De Vrij"}],
 ["way-1134062607",51.43799,5.47144,{"name":"Duurzame Weekmarkt Wilhelminaplein","amenity":"marketplace","organic":"only","opening_hours":"Sa 10:00-14:30","nahe":"Eindhoven"}],
 ["way-1275178196",51.42067,5.48867,{"name":"Gerardusplein","amenity":"marketplace","opening_hours":"Fr 12:00-17:00","nahe":"Stratum"}],
@@ -41,6 +43,7 @@
 ["way-136231970",51.14984,5.00313,{"name":"Hoevewinkel Raf Patat","shop":"farm","opening_hours":"08:00-20:00","website":"https://www.rafpatat.com","addr:street":"Hondstraat","addr:housenumber":"5","addr:city":"Geel"}],
 ["way-226802604",51.03914,5.32842,{"name":"Marktplein","amenity":"marketplace","nahe":"Zolder"}],
 ["way-253156778",51.45109,5.47184,{"name":"Woenselse Markt","amenity":"marketplace","opening_hours":"Sa 10:00-17:00","nahe":"Woensel-Zuid"}],
+["way-261656476",51.12586,5.36711,{"name":"Distilleerderij De Korhaan","craft":"distillery","website":"https://www.korhaan.be","addr:street":"Lommelsebaan","addr:housenumber":"11","addr:city":"Hechtel-Eksel"}],
 ["way-277522384",51.45469,5.12915,{"name":"Boerderij de Kraanvogel","shop":"farm","organic":"only","website":"https://boerderijdekraanvogel.nl","nahe":"Esbeek"}],
 ["way-449702381",51.16329,5.04641,{"name":"Blom en Beez","operator":"Blom en Beez","shop":"farm","product":"wildflowers;berries","organic":"only","opening_hours":"Jun-Aug We,Fr 09:00-20:00; Jun-Aug,Sep-May Sa 09:00-16:00; Jun-Aug,Sep-May Su 10:00-13:00; Sep-May We,Fr 09:00-18:00","addr:street":"Belsehei","nahe":"Bel"}],
 ["way-472683924",51.32163,5.35853,{"name":"Hof","amenity":"marketplace","nahe":"Bergeijk"}]

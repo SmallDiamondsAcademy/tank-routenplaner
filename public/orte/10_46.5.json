@@ -4,6 +4,8 @@
 ["node-14308912701",46.98895,10.01953,{"name":"Bio Wollmilch Montafon","shop":"farm","email":"info@bio-wollmilch-montafon.at","addr:street":"Bergerstraße","addr:housenumber":"123","nahe":"Gaschurn"}],
 ["node-1435893232",46.64153,10.26357,{"amenity":"vending_machine","vending":"milk","nahe":"Tschierv"}],
 ["node-1952901901",46.9846,10.02584,{"amenity":"vending_machine","vending":"milk;cheese;eggs","description":"Milchautomat, nebendran mit Wechselgeld Kühlschrank mit Käse und Eiern","opening_hours":"24/7","nahe":"Gaschurn"}],
+["node-4423499310",46.60092,10.42213,{"name":"HighGlen Whisky Distillery","craft":"distillery","website":"http://highglenwhisky.com/","nahe":"Sta. Maria Val Müstair"}],
+["node-5868760975",46.95511,10.43662,{"name":"Acla da Fans","craft":"distillery","nahe":"Spiss"}],
 ["node-9008787572",46.97233,10.0221,{"name":"Alpe Garnera","amenity":"vending_machine","vending":"cheese","opening_hours":"24/7","nahe":"Gaschurn"}],
 ["way-207639737",46.80718,10.14256,{"name":"Alp Suot","shop":"farm","nahe":"Guarda"}]
 ]

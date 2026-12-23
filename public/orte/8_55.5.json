@@ -1,6 +1,7 @@
 [
 ["node-12909399554",55.77411,8.29978,{"name":"Toftegaard Økologi Gårdbutik","shop":"farm","organic":"yes","website":"https://www.toftegaardokologi.dk/","phone":"+45 20916213","email":"toftegaardokologi@gmail.com","nahe":"Nørre Nebel"}],
 ["node-12961418217",55.78996,8.24041,{"name":"Vejbod","shop":"farm","nahe":"Nørre Nebel"}],
+["node-13073311709",55.81721,8.19465,{"name":"Danish West Coast Gin","craft":"distillery","website":"https://www.facebook.com/p/Danish-west-coast-gin-100064130769440/","nahe":"Nymindegab"}],
 ["node-14019641451",55.72633,8.2486,{"shop":"farm","nahe":"Henne"}],
 ["node-3402668680",55.59849,8.42555,{"name":"Varde Ådal Lam","shop":"farm","produce":"vegetable;meat;egg","organic":"yes","opening_hours":"Th-Fr 14:00-17:00; Sa 10:00-12:00","website":"https://www.vardeaadallam.dk/","contact:phone":"+45 23 45 40 28","nahe":"Alslev"}],
 ["node-4641259198",55.80523,8.34469,{"name":"Nygaards Gårdbutik","operator":"Nygaards Afrika","shop":"farm","product":"meat;","website":"https://nygaardsafrika.dk/gaardbutik-salg-af-vildt/","phone":"+45 40191311","nahe":"Sønder Bork"}],
@@ -9,6 +10,7 @@
 ["node-8196156721",55.56293,8.35839,{"name":"Jordbær Pluk Selv Esbjerg","shop":"farm","nahe":"Alslev"}],
 ["node-834101162",55.59328,8.3193,{"name":"Enghavegård Ost","operator":"Lone og Martin Hansen","shop":"farm","opening_hours":"Th,Fr 14:00-17:00; Jun 15 - Sep 15: Sa 10:00-13:00","website":"https://www.enghavegaard-hobugt.dk","phone":"+45 21 44 12 45","nahe":"Billum"}],
 ["node-8643615688",55.72828,8.22993,{"name":"Hennegaard","shop":"farm","amenity":"events_venue","product":"meat","website":"https://www.henne-gaard.dk/","phone":"+45 21698355","nahe":"Henne"}],
+["node-8814836350",55.95279,8.40333,{"name":"Stauning Whisky","shop":"alcohol","craft":"distillery","product":"whisky","opening_hours":"Mo-Sa 10:00-16:00","website":"https://stauningwhisky.com/","nahe":"Stauning"}],
 ["node-8888309001",55.53737,8.45651,{"name":"Ejgil Loklindt","shop":"farm","product":"vegetables","nahe":"Guldager Stationsby"}],
 ["node-8888352992",55.56068,8.4729,{"name":"Mel Fra Forum","shop":"farm","produce":"flour","description":"️Økologisk mølleri og bageri","organic":"only","nahe":"Bryndum"}],
 ["node-8888798271",55.52925,8.42086,{"name":"Højgaard","shop":"farm","nahe":"Guldager"}],
@@ -16,5 +18,7 @@
 ["node-9155293483",55.5287,8.45415,{"name":"Guldager Highland Cattle","shop":"farm","product":"meat","nahe":"Tarp"}],
 ["node-9171956948",55.95622,8.39861,{"name":"Juhl & Agger","shop":"farm","website":"https://juhl-agger.dk/","nahe":"Stauning"}],
 ["node-9274491681",55.67554,8.44079,{"name":"Brian Johannesen","shop":"farm","nahe":"Tinghøj"}],
+["way-363465862",55.59348,8.30376,{"name":"Fjordgård Vin & Vadehav","shop":"alcohol","craft":"winery","opening_hours":"\"by appointment\"","website":"https://www.fjordgaard.dk/","phone":"+45 40174306","nahe":"Billum"}],
+["way-696344919",55.95314,8.40358,{"name":"Stauning Whisky A/S","craft":"distillery","website":"https://www.stauningwhisky.dk/","nahe":"Stauning"}],
 ["way-956268885",55.64176,8.36315,{"name":"Virkelyst Alpacafarm","shop":"farm","website":"https://www.virkelystalpacafarm.dk/","nahe":"Janderup"}]
 ]

@@ -7,5 +7,6 @@
 ["node-8704713846",56.94067,10.20625,{"name":"Limousine kød fra høstemark","shop":"farm","nahe":"Mou"}],
 ["node-8704713870",56.90489,10.03482,{"name":"Lindenborg Avlsgaard Vildthåndtering","shop":"farm","product":"game","opening_hours":"Th 15:00-18:00","website":"https://www.lindenborg.dk/gaardbutik/gaardbutik","nahe":"Fjellerad"}],
 ["node-8704713881",56.63313,10.06103,{"name":"Grøntbod","shop":"farm","nahe":"Assens"}],
-["node-9312167496",56.54362,10.27409,{"name":"Rydalsgaard Angus","shop":"farm","product":"beef","website":"https://rydalsgaard.dk/om-rydalsgaard/","nahe":"Holbæk"}]
+["node-9312167496",56.54362,10.27409,{"name":"Rydalsgaard Angus","shop":"farm","product":"beef","website":"https://rydalsgaard.dk/om-rydalsgaard/","nahe":"Holbæk"}],
+["node-9318413005",56.74623,10.27141,{"name":"OddeKystVineri","craft":"winery","website":"https://oddekystvineri.dk/","phone":"+45 40377593","nahe":"Als"}]
 ]

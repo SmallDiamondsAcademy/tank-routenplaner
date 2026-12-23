@@ -1,6 +1,20 @@
 [
 ["node-11711216287",49.49947,6.44078,{"amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Borg"}],
 ["node-1308008950",49.49332,6.43104,{"name":"Bauer Ehl","shop":"farm","description":"Erdbeeren zum selber pflücken","nahe":"Borg"}],
+["node-2469979185",49.47191,6.39117,{"name":"Weingut Schmitt-Weber","craft":"winery","website":"http://www.schmitt-weber.de/","phone":"+49 6867 366","email":"schmitt-weber@t-online.de","nahe":"Perl"}],
+["node-2469989287",49.47094,6.38396,{"name":"Weingut Herber","shop":"wine","craft":"winery","opening_hours":"Mo-Fr 08:00-12:00,13:00-18:00; Sa 09:00-12:00; Su,PH off","website":"http://www.weingut-herber.de/","phone":"+49 6867 854","email":"wgtherber@aol.com","nahe":"Perl"}],
+["node-2469989460",49.48093,6.3903,{"name":"Sekthaus Gerd Petgen","craft":"winery","amenity":"bar","website":"http://www.petgen.de/","phone":"+49 6867 1404","email":"petgen@petgen.de","nahe":"Sehndorf"}],
+["node-2469989461",49.47404,6.38636,{"name":"Weingut Willy Hartmann","operator":"Markus Hartmann","shop":"wine","craft":"winery","amenity":"bar","website":"http://www.weingut-hartmann.de/","phone":"+49 6867 5307","email":"info@weingut-hartmann.de","addr:street":"Adlereck","addr:housenumber":"8","addr:city":"Perl"}],
+["node-2469991201",49.48236,6.39042,{"name":"Weingut Foetz","craft":"winery","amenity":"bar","phone":"+49 6867 286","addr:street":"Marienstraße","addr:housenumber":"33","addr:city":"Perl"}],
+["node-2469991202",49.48127,6.38962,{"name":"Weingut Ökonomierat Petgen-Dahm","operator":"Ralf Petgen","craft":"winery","amenity":"bar","website":"http://www.petgen-dahm.de/","phone":"+49 6867 309","email":"info@petgen-dahm.de","nahe":"Sehndorf"}],
+["node-2469994503",49.48137,6.39036,{"name":"Bioweingut Ollinger-Gelz","craft":"winery","amenity":"bar","website":"http://www.ollinger-gelz.de/","phone":"+49 6867 461","email":"weingut@ollinger-gelz.de","nahe":"Sehndorf"}],
+["node-7638075185",49.47391,6.36596,{"name":"Legill","shop":"wine","craft":"winery","nahe":"Schengen"}],
 ["node-9297341815",49.47604,6.44432,{"name":"Imkerei Timmer","operator":"Maria Timmer","craft":"beekeeper","description":"Alles rund im Honig\nMitglied der Viezstraße / Route du Cidre","phone":"+49 6868 253","email":"remy.timmer@t-online.de","addr:street":"Leukstraße","addr:housenumber":"6","addr:city":"Perl"}],
-["way-131409189",49.47874,6.08479,{"name":"Place de l'Hôtel de Ville","amenity":"marketplace","opening_hours":"Th 08:00-12:30","nahe":"Dudelange"}]
+["node-9297359448",49.47122,6.47635,{"name":"Brennerei Hoffmann","operator":"Peter Hoffmann","craft":"distillery","description":"Edelobstbrände, Likör\nMitglied der Viezstraße / Route du Cidre","phone":"+49 6868 1578","email":"brennerei-peter-hoffmann@t-online.de","addr:street":"Im Brühl","addr:housenumber":"12","addr:city":"Perl"}],
+["node-9297359650",49.47268,6.4964,{"name":"Obstbau & Baumschule Jacoby","operator":"Josef Jacoby","craft":"winery","product":"viez","description":"Obst, Apfelsaft, Viez, Sekt, Secco, Cider, Obstgehölze Mitglied der Viezstraße / Route du Cidre","website":"https://www.obst-jacoby.de/","phone":"+49 6868 1343","email":"eko-vita.jacoby@t-online.de","addr:street":"Franz-Altmeyer-Straße","addr:housenumber":"27","addr:city":"Mettlach"}],
+["node-9337696298",49.49761,6.43949,{"name":"Brennerei Holbach","operator":"Peter Holbach","craft":"distillery","description":"Mitglied der Viezstraße / Route du Cidre","website":"https://holbach-borg.de","phone":"+49 6867 521","addr:street":"Lothringer Straße","addr:housenumber":"5","addr:city":"Perl"}],
+["way-131409189",49.47874,6.08479,{"name":"Place de l'Hôtel de Ville","amenity":"marketplace","opening_hours":"Th 08:00-12:30","nahe":"Dudelange"}],
+["way-152176685",49.47498,6.36467,{"name":"Domaine Henri Ruppert","craft":"winery","nahe":"Schengen"}],
+["way-331825294",49.46957,6.38028,{"name":"Weingut Willy Hartmann","craft":"winery","contact:website":"http://www.weingut-hartmann.de/","addr:street":"Apacher Straße","addr:housenumber":"34","addr:city":"Perl"}],
+["way-331928023",49.47528,6.39303,{"name":"Weingut Bertel","craft":"winery","amenity":"bar","opening_hours":"off","website":"http://www.weingut-bertel.de/","phone":"+49 6867 5343","email":"Anfrage@weingut-bertel.de","addr:street":"Haus-Biringer-Straße","addr:housenumber":"6","addr:city":"Perl"}]
 ]

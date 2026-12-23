@@ -18,6 +18,7 @@
 ["node-14135014677",52.3863,5.74122,{"name":"Melktap Nunspeet","shop":"farm","opening_hours":"Mo-Sa 08:00-20:00","addr:street":"Vreeweg","addr:housenumber":"120","addr:city":"Nunspeet"}],
 ["node-1976479427",52.37638,5.78415,{"amenity":"marketplace","nahe":"Nunspeet"}],
 ["node-2709638805",52.11493,5.51236,{"name":"De Landouw","shop":"farm","website":"https://www.tuinderijdelandouw.com","phone":"+31 6 3949 4476","email":"delandouw@gmail.com","addr:street":"Ringlaan","addr:housenumber":"11A","addr:city":"De Glind"}],
+["node-2719454461",52.18902,5.54572,{"name":"Wijnhoeve Middeldorp","craft":"winery","website":"https://wijnhoevemiddeldorp.nl","addr:street":"Appelsestraat","addr:housenumber":"38","addr:city":"Nijkerk"}],
 ["node-2731227067",52.05822,5.50142,{"name":"Landwinkel De Kleine Hope","shop":"farm","website":"https://www.dekleinehope.nl","addr:street":"Hopeseweg","addr:housenumber":"25","addr:city":"Renswoude"}],
 ["node-2737379187",52.17032,5.96641,{"name":"De Boerderij van Bertus en Riek","shop":"farm","website":"https://deboerderijvanbertusenriek.com","phone":"+31 55 301 5197","addr:street":"Kruisweg","addr:housenumber":"28","addr:city":"Beekbergen"}],
 ["node-2764441924",52.0321,5.65388,{"operator":"Imkerij De Vallei","shop":"honey","craft":"beekeeper","opening_hours":"Mo-Fr 09:00-17:00; Sa 10:00-16:00","website":"https://www.honingvandeimker.nl/","phone":"+31 6 16120599","email":"info@imkerij-devallei.nl","addr:street":"Hakselseweg","addr:housenumber":"5","addr:city":"Ede"}],

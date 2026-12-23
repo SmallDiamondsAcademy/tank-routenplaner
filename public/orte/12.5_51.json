@@ -34,6 +34,7 @@
 ["node-9332868381",51.33424,12.96624,{"name":"Imkerei Großmann","operator":"Horst Großmann","craft":"beekeeper","contact:phone":"+49 34361 52438","contact:mobile":"+49 171 6205520","addr:street":"Dresdener Straße","addr:housenumber":"42","addr:city":"Wermsdorf"}],
 ["node-9332924080",51.33666,12.95453,{"name":"Hofladen Biohof Paulsen","operator":"Jana Paulsen","shop":"farm","organic":"only","opening_hours":"We-Fr 10:00-18:00; Sa 09:00-12:00; Mo,Tu,Su,PH off","contact:website":"http://www.biohof-paulsen.de/hofladen.html","contact:phone":"+49 34361 53711","email":"J.Paulsen@biohof-paulsen.de","addr:street":"Oberdorf","addr:housenumber":"14","addr:city":"Wermsdorf"}],
 ["node-9794482759",51.45388,12.93113,{"name":"Erdenreich - Imkerei","operator":"Garten Erdenreich","craft":"beekeeper","nahe":"Schildau"}],
+["node-986620734",51.14581,12.64181,{"name":"Winzer Natursteine & Grabmale","operator":"Uwe Winzer & Silke Heisig","craft":"stonemason","opening_hours":"Mo-Fr 09:00-16:00; PH off","phone":"+49 34345 22453","addr:street":"Badstraße","addr:housenumber":"5a","nahe":"Bad Lausick"}],
 ["relation-1129773",51.36979,12.73554,{"name":"Markt Wurzen","amenity":"marketplace","description":"der Markt wurde um 1200 durch die Meißener Bischöfe als Mittelpunkt angelegt.","opening_hours":"We;Sa","nahe":"Altstadt"}],
 ["way-1027043112",51.07791,12.51615,{"shop":"farm","nahe":"Wyhra"}],
 ["way-109706515",51.16062,12.55941,{"name":"Hofladen-Automat","shop":"farm","opening_hours":"24/7","addr:street":"Steinbacher Straße","addr:housenumber":"43","addr:city":"Kitzscher"}],
@@ -43,5 +44,6 @@
 ["way-154519848",51.00486,12.77335,{"amenity":"marketplace","nahe":"Wechselburg"}],
 ["way-1562593798",51.4598,12.63341,{"amenity":"marketplace","nahe":"Eilenburg"}],
 ["way-27748367",51.45572,12.92988,{"name":"Markt","amenity":"marketplace","nahe":"Schildau"}],
+["way-88268499",51.14614,12.63461,{"name":"Winzer Natursteine GmbH","operator":"Michael Winzer","craft":"stonemason","addr:street":"An den Angerwiesen","addr:housenumber":"5","addr:city":"Bad Lausick"}],
 ["way-96260635",51.05072,12.8234,{"name":"Obstgut Seelitz","operator":"Wolfgang Kuhn","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; Sa 08:30-11:30","website":"http://www.obstgut-seelitz.de/","contact:phone":"+49 3737 42213","contact:email":"info@obstgut-seelitz.de","addr:street":"Talstraße","addr:housenumber":"2","addr:city":"Seelitz"}]
 ]

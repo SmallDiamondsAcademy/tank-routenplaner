@@ -1,7 +1,10 @@
 [
 ["node-10802275229",54.86978,10.35674,{"name":"Krokildegård Mosteri","shop":"farm","product":"apple_juice","nahe":"Tranderup"}],
+["node-12902531764",54.92609,10.27096,{"name":"Ærø Vin","craft":"winery","website":"https://da.aeroe-vin.com/","phone":"+45 30476061","email":"hej@aeroe-vin.com","nahe":"Søby"}],
+["node-12902531768",54.93885,10.25417,{"name":"Vinproduktion","craft":"winery","nahe":"Søby"}],
 ["node-13119916396",54.57749,10.01297,{"shop":"farm","nahe":"Damp"}],
 ["node-4394714265",54.88634,10.41093,{"name":"Blåbær Gårdbutik & café","shop":"farm","amenity":"cafe","website":"https://blaabaer.dk/content/14-om-blaabaer","nahe":"Ærøskøbing"}],
+["node-4685887724",54.88817,10.4111,{"name":"Ærø Whisky","craft":"distillery","website":"https://aeroewhisky.com/","nahe":"Ærøskøbing"}],
 ["node-8871922175",54.91039,10.32257,{"name":"Casa Ghiorsi","shop":"farm","website":"https://casaghiorsi.dk/","phone":"+45 28180858","nahe":"Øster Bregninge"}],
 ["node-8871922189",54.90025,10.28269,{"name":"Honninghuset","shop":"farm","product":"honey","nahe":"Øster Bregninge"}],
 ["node-8871922194",54.83293,10.39759,{"name":"Bakkegårdens Hereford","shop":"farm","product":"beef","phone":"+45 20986923","nahe":"Store Rise"}],

@@ -21,6 +21,7 @@
 ["node-3706474827",48.53568,11.51645,{"name":"Bettys Markt","operator":"Bettina Brandstetter","shop":"farm","opening_hours":"Mo-Th 08:00-16:00, Fr 08:00-18:00, Sa 08:00-12:00; PH off","website":"https://bettysmarkt.de/","phone":"+49 8441 2339","addr:street":"Raiffeisenstraße","addr:housenumber":"8","addr:city":"Pfaffenhofen a.d. Ilm"}],
 ["node-4381130942",48.7976,11.54173,{"name":"Schmutz","shop":"farm","addr:street":"Hauptstraße","addr:housenumber":"2","addr:city":"Großmehring"}],
 ["node-442706006",48.77555,11.63107,{"name":"Bienenzucht","craft":"beekeeper","nahe":"Dünzing"}],
+["node-4430279781",48.96198,11.69045,{"name":"Riedenburger Brauhaus","operator":"Michael Krieger","shop":"beverages","craft":"brewery","organic":"only","opening_hours":"Mo-Fr 08:00-17:00, Sa 09:00-13:00; PH off","contact:website":"https://www.riedenburger.de","contact:phone":"+49 9442 99160","contact:email":"info@riedenburger.de","addr:street":"Hammerweg","addr:housenumber":"5","addr:city":"Riedenburg"}],
 ["node-4953642285",48.58376,11.97601,{"amenity":"vending_machine","vending":"milk","nahe":"Niedermünchen"}],
 ["node-5012372242",48.64747,11.90535,{"name":"Bio-Hofladen Meier","shop":"farm","description":"Getreide, Geflügel","organic":"only","addr:housenumber":"9","addr:city":"Pfeffenhausen","addr:place":"Koppenwall"}],
 ["node-529546837",48.77783,11.58719,{"name":"Bienenzucht","craft":"beekeeper","nahe":"Menning"}],

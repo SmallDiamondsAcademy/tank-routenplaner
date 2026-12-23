@@ -11,6 +11,7 @@
 ["node-13512671407",55.64525,9.32526,{"name":"Fuglhøjgaard Kødformidler","shop":"farm","product":"meat","nahe":"Egtved"}],
 ["node-13514730299",55.6997,9.39173,{"name":"Skotsgaard Gårdbutik","shop":"farm","product":"meat;gifts","opening_hours":"We-Th 11:00-17:30;Fr 11:00-18:00;Sa 09:00-14:00","website":"https://skotsgaard.dk/","phone":"+45 61310264","nahe":"Bredsten"}],
 ["node-13514730300",55.63697,9.49675,{"name":"Den lille Bondegård","shop":"farm","product":"meat","website":"https://lillebondegaard.dk/","phone":"+45 20650628","nahe":"Ny Højen"}],
+["node-13788233891",55.80165,9.25363,{"name":"Fary Lochan","craft":"distillery","website":"https://farylochan.dk/","nahe":"Farre"}],
 ["node-3734127538",55.62708,9.07453,{"name":"Vorbasse Marked","amenity":"marketplace","website":"https://www.vorbasse-marked.dk/","nahe":"Vorbasse"}],
 ["node-4043996389",55.75333,9.44428,{"name":"Haughus Gods Kræmmermarked","shop":"antiques","amenity":"marketplace","website":"https://www.haughus.dk/","nahe":"Jelling"}],
 ["node-4421287782",55.71049,9.09353,{"name":"Økologisk Gårdbutik","shop":"farm","phone":"+45 75338139","nahe":"Billund"}],
@@ -21,7 +22,9 @@
 ["node-8816049573",55.94226,9.17824,{"name":"Gårdbutikken Månsson","shop":"farm","product":"vegetables","opening_hours":"07:00-20:00","website":"https://www.maanssons.dk/gaardbutikken/","nahe":"Brande"}],
 ["node-8898202954",55.56656,9.45475,{"name":"Gårdbutikken Lystlunden","shop":"farm","product":"egg;potato","website":"https://www.lystlunden.dk/","phone":"+45 40895803","nahe":"Almind"}],
 ["node-9158475717",55.73662,9.28681,{"name":"Solhøjgård Økologi","shop":"farm","nahe":"Ny Nørup"}],
+["node-9203374254",55.95293,9.10854,{"name":"Branderiet","craft":"distillery","website":"https://branderiet.dk/","phone":"+45 25513737","nahe":"Brande"}],
 ["node-9207580184",55.74195,9.46996,{"name":"Hopballe Mølle Gårdbutik","shop":"farm","opening_hours":"10:00-17:00; Mo-We off","website":"https://www.hopballe.dk/gaardbutik/","nahe":"Uhre"}],
+["node-9207580196",55.56227,9.43553,{"name":"Skærsøgaard Vin","shop":"alcohol","craft":"winery","opening_hours":"Mo,We 09:00-16:00","website":"https://dansk-vin.dk/","phone":"+45 75554473","nahe":"Vester Nebel"}],
 ["node-9210157059",55.80403,9.3635,{"name":"HC Øko Æg","operator":"Småskala - Vejlevej 27 - Give","shop":"farm","nahe":"Givskud"}],
 ["way-272077968",55.62625,9.0739,{"name":"Hesteplads Vorbasse Marked","amenity":"marketplace","nahe":"Vorbasse"}],
 ["way-286534841",55.62704,9.0732,{"name":"Markedshallen Vorbasse Marked","amenity":"marketplace","nahe":"Vorbasse"}]

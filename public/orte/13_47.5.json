@@ -7,7 +7,9 @@
 ["node-12806790926",47.98671,13.01696,{"name":"Enthammer Gut","shop":"farm","addr:housenumber":"16","addr:city":"Nußdorf am Haunsberg","addr:place":"Eisping"}],
 ["node-13439360691",47.94228,13.09114,{"name":"Buchbergers Mili","shop":"farm","opening_hours":"Mo-Su 08:00-19:00","nahe":"Obertrum am See"}],
 ["node-13572981326",47.65041,13.06657,{"name":"Gebirgsimkerei Kastner","craft":"beekeeper","addr:street":"Weißensteiner Weg","addr:housenumber":"16","addr:city":"Berchtesgaden"}],
+["node-13630780444",47.61821,13.06746,{"name":"Enzianhütte","operator":"Brennerei Grassl","craft":"distillery","website":"https://www.enzian-grassl.com/","phone":"+49 8652 95360","addr:street":"Purtschellerstraße","addr:housenumber":"4","addr:city":"Berchtesgaden"}],
 ["node-13637523293",47.81948,13.08396,{"shop":"farm","opening_hours":"24/7","website":"https://www.eigenherr.at/","phone":"+43 664 642 42 06","nahe":"Langwied"}],
+["node-13791413917",47.73857,13.44739,{"name":"See Destillerie","shop":"alcohol","nahe":"St. Wolfgang"}],
 ["node-13972644901",47.71721,13.04392,{"name":"Imkerei Linemayr","shop":"farm","nahe":"Sankt Leonhard"}],
 ["node-14094914077",47.84411,13.22828,{"name":"Biohofladen Wofalbauer","shop":"farm","opening_hours":"Mo-Su 06:00-20:00","website":"https://www.biohof-wofalbauer.at/produkte","nahe":"Thalgau"}],
 ["node-14160230515",47.78259,13.09043,{"shop":"farm","nahe":"Glas"}],
@@ -32,6 +34,7 @@
 ["node-5518356352",47.76091,13.22162,{"name":"Wimmer´s Bienenladen","craft":"beekeeper","website":"https://www.faistenau.gv.at/Wimmer_s_Bienenladen","phone":"+43 6228 7004","addr:street":"Weißenbergstraße","addr:housenumber":"5","addr:city":"Faistenau"}],
 ["node-5569343644",47.82316,13.00907,{"amenity":"vending_machine","vending":"milk","nahe":"Liefering"}],
 ["node-5569350990",47.82332,13.00899,{"shop":"farm","nahe":"Liefering"}],
+["node-5591144336",47.72689,13.43449,{"name":"Primushäusl Edelbrände","craft":"distillery","website":"https://primushaeusl.at/","phone":"+436644627057","nahe":"Abersee"}],
 ["node-5666509378",47.58363,13.14853,{"amenity":"vending_machine","vending":"honey","nahe":"Torren"}],
 ["node-5817895423",47.60728,13.37336,{"name":"Leierhof Alpenkräuter","shop":"farm","organic":"yes","website":"https://www.leierhof.at","email":"office@leierhof.at","addr:housenumber":"3","addr:city":"Abtenau","addr:place":"Seydegg"}],
 ["node-5843835271",47.7394,13.44666,{"name":"Mieze Schindler","amenity":"marketplace","nahe":"St. Wolfgang"}],
@@ -58,6 +61,9 @@
 ["way-1580171275",47.79669,13.05198,{"name":"Bio-Bauernmarkt am Kajetanerplatz","amenity":"marketplace","opening_hours":"Fr 06:00-14:00","website":"https://www.salzburgschmeckt.at/marktplatz/maerkte/bio-bauernmarkt-kajetanerplatz","nahe":"Salzburg"}],
 ["way-228097880",47.77348,13.08428,{"name":"Beerenstadl Salzburg","shop":"farm","website":"https://lehners-beeren.at/beerenstadl-salzburg/","addr:street":"Aigner Straße","addr:housenumber":"134","addr:city":"Salzburg"}],
 ["way-245154471",47.61128,13.16149,{"name":"Hofkäserei Fürstenhof","craft":"cheese_dairy","contact:website":"http://www.fuerstenhof.co.at/","nahe":"Torren"}],
+["way-275924491",47.98729,13.46721,{"name":"Haitzinger & Resch Whisky- und Schnapsbrennerei","craft":"distillery","contact:phone":"+43 7682 6085","addr:housenumber":"30","addr:city":"Vöcklamarkt","addr:place":"Mösendorf"}],
 ["way-317833859",47.98288,13.0681,{"name":"Privatkäserei Walkner","shop":"farm","organic":"yes","website":"https://kaeserei-walkner.at/","addr:housenumber":"8","addr:city":"Seeham","addr:place":"Asperting"}],
-["way-806290199",47.59655,13.31348,{"name":"Biohof Rieger","operator":"Christina und Josef Russegger","shop":"farm","description":"Biomasthendl ab Hofverkauf","website":"https://www.biohof-rieger.at/","phone":"+43 664 7936609","email":"info@biohof-rieger.at","nahe":"Pichl"}]
+["way-52151369",47.65671,13.04072,{"name":"Enzianbrennerei Grassl","operator":"Enzianbrennerei Grassl GmbH & Co. KG","craft":"distillery","website":"https://www.enzian-grassl.com/","phone":"+49 8652 95360","email":"info@grassl.com","addr:street":"Salzburger Straße","addr:housenumber":"105","addr:city":"Berchtesgaden"}],
+["way-806290199",47.59655,13.31348,{"name":"Biohof Rieger","operator":"Christina und Josef Russegger","shop":"farm","description":"Biomasthendl ab Hofverkauf","website":"https://www.biohof-rieger.at/","phone":"+43 664 7936609","email":"info@biohof-rieger.at","nahe":"Pichl"}],
+["way-94729144",47.67968,13.10048,{"name":"Brennerei Guglhof","craft":"distillery","website":"https://www.guglhof.at/","contact:phone":"+43 6245 80621","addr:street":"Davisstraße","addr:housenumber":"13","addr:city":"Hallein"}]
 ]

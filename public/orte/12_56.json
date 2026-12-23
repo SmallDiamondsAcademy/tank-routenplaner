@@ -1,5 +1,6 @@
 [
 ["node-10712326919",56.04851,12.45546,{"name":"Erling Hansen","operator":"Småskala - Gørlundevej 1 - 3140 Ålsgårde","shop":"farm","nahe":"Langesø"}],
+["node-10824017603",56.01067,12.22749,{"name":"Høbjerggård","craft":"winery","website":"https://hoebjerggaard.dk/","nahe":"Helsinge"}],
 ["node-11873735313",56.00152,12.12943,{"name":"Bakkegårdens Hereford","shop":"farm","product":"beef","nahe":"Ramløse"}],
 ["node-12806914705",56.10228,12.24346,{"name":"Leopoldsminde","shop":"farm","craft":"winery","nahe":"Smidstrup"}],
 ["node-12836761674",56.0455,12.29203,{"name":"Lille Jord","shop":"farm","product":"meat","website":"https://lillejord.dk/","phone":"+45 60883906","nahe":"Græsted"}],
@@ -25,6 +26,8 @@
 ["node-9173442232",56.11255,12.28587,{"name":"Ann Nielsen","operator":"Småskala - Ll Fjellenstrupvej 25 - Gilleleje","shop":"farm","nahe":"Gilleleje"}],
 ["node-9205430431",56.00503,12.24339,{"name":"Gårdbutik Mobrogaard","operator":"Småskala - Kildevej 1 - Helsinge","shop":"farm","product":"vegetables; eggs","website":"https://www.mobrogaard.dk/page_1251625823357.html","nahe":"Kagerup"}],
 ["node-9208643280",56.0021,12.03848,{"name":"Grønnehavegård","operator":"Småskala - Helsingevej 98 - Frederiksværk","shop":"farm","description":"Besøgsgård","website":"https://groennehavegaard.dk/","phone":"+45 24482613","nahe":"Karsemose"}],
+["node-9216513788",56.0481,12.15615,{"name":"Ørbyvingaard Vineri","craft":"winery","website":"https://oerbyvingaard.dk/","nahe":"Ørby"}],
 ["node-9216513807",56.03947,12.17872,{"name":"Tranegården ismejeri","shop":"farm","amenity":"ice_cream","product":"dairy","nahe":"Helsinge"}],
-["node-9218625198",56.05534,12.49597,{"name":"Nordvildt","shop":"farm","product":"game_meat","website":"https://nordvildt.dk/","nahe":"Saunte"}]
+["node-9218625198",56.05534,12.49597,{"name":"Nordvildt","shop":"farm","product":"game_meat","website":"https://nordvildt.dk/","nahe":"Saunte"}],
+["node-9556248802",56.10205,12.26683,{"name":"Gilleleje Wine","craft":"winery","website":"https://gillelejevin.dk/","nahe":"Smidstrup"}]
 ]

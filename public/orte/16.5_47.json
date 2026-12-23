@@ -1,3 +1,5 @@
 [
-["node-12447015479",47.46471,16.57481,{"name":"Imkerei Melissai","operator":"Mag. Christoph Zahlingen","craft":"beekeeper","website":"https://www.imkerei-melissai.at/","phone":"+43 2615 813 94","email":"imkerei-melissai@aon.at","nahe":"Kleinmutschen/Pervane"}]
+["node-12447015479",47.46471,16.57481,{"name":"Imkerei Melissai","operator":"Mag. Christoph Zahlingen","craft":"beekeeper","website":"https://www.imkerei-melissai.at/","phone":"+43 2615 813 94","email":"imkerei-melissai@aon.at","nahe":"Kleinmutschen/Pervane"}],
+["node-9537303317",47.4627,16.63105,{"name":"Rotweingut Prickler","shop":"wine","website":"https://www.prickler.at/","phone":"+43 2615 877 42","email":"rotweingut@prickler.at","addr:street":"Birkenhain","addr:housenumber":"1","nahe":"Lutzmannsburg"}],
+["node-9537303318",47.46244,16.63161,{"name":"Rotweingut Prickler","shop":"wine","website":"https://www.prickler.at/","phone":"+43 2615 877 42","email":"rotweingut@prickler.at","nahe":"Lutzmannsburg"}]
 ]

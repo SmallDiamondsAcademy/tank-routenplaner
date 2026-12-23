@@ -1,6 +1,7 @@
 [
 ["node-12141103808",55.38334,11.32432,{"shop":"farm","nahe":"Slots Bjergby"}],
 ["node-12840033165",55.29211,11.26505,{"name":"Skjelledgaard Gårdbutik","shop":"farm","product":"vegetables","nahe":"Boeslunde"}],
+["node-13508896423",55.45083,11.30264,{"name":"Havrebjerg Vingård","craft":"winery","website":"https://havrebjergvin.dk/","nahe":"Havrebjerg"}],
 ["node-2064984370",55.21251,11.18829,{"name":"Agersø Farm","shop":"farm","website":"http://www.agersoe-farm.dk/"}],
 ["node-4421274571",55.38178,11.47875,{"name":"Birkemosehus","shop":"farm","opening_hours":"10:00-19:00","website":"https://birkemosehus.dk/","phone":"+45 51326016","nahe":"Sørbymagle"}],
 ["node-4717336084",55.03526,11.37405,{"name":"Vejrø Gårdbutik","shop":"farm"}],

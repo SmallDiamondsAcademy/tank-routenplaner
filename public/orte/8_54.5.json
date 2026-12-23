@@ -1,4 +1,5 @@
 [
+["node-10947379793",54.73475,8.42101,{"name":"Hinrichsen's Whisky","craft":"distillery","product":"whisky","contact:website":"https://www.hinrichsens-whisky.de/","addr:city":"Dunsum","addr:place":"Groß-Dunsum"}],
 ["node-1769830885",54.7347,8.42076,{"name":"Hinrichsen's Farm Hofladen","operator":"Marret und Jan Robert Hinrichsen","shop":"farm","opening_hours":"Mo-Fr 11:00-18:00","contact:website":"https://www.hinrichsens-farm.de/","contact:phone":"+49 4683 9634979","contact:email":"info@hinrichsens-farm.de","addr:city":"Dunsum","addr:place":"Groß-Dunsum"}],
 ["node-1794814177",54.71656,8.42227,{"name":"Bio-Milch","shop":"farm","organic":"only","opening_hours":"17:30-19:30","nahe":"Utersum"}],
 ["node-1988137648",54.90879,8.30363,{"name":"Sylter Schokoladenmanufaktur","operator":"Sylter Schokoladenmanufaktur","shop":"deli","opening_hours":"Mo-Su 09:00-19:00","website":"https://cafe-wien-sylt.de/","phone":"+49 4651 944122","addr:street":"Strandstraße","addr:housenumber":"13","addr:city":"Sylt"}],

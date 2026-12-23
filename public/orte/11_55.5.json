@@ -1,8 +1,11 @@
 [
 ["node-10721818810",55.77097,11.39088,{"name":"Dragsholm Slot - Herskabsstalden","shop":"farm","amenity":"cafe","website":"https://www.dragsholm-slot.dk/dragsholm-slot/en/dragsholm-slot-food-house/","nahe":"Vallekilde"}],
 ["node-10723233335",55.7299,11.13017,{"name":"Vibesand Grønsager","shop":"farm","product":"vegetables","phone":"+45 24942422","nahe":"Spangsbro"}],
+["node-10723233339",55.70542,11.02083,{"name":"STUB Vintårn","shop":"alcohol","craft":"winery","amenity":"bar","opening_hours":"\"by appointment\"","website":"https://www.stubwines.com/","phone":"+45 20 12 66 92","nahe":"Ulstrup"}],
+["node-10723233343",55.70647,11.0197,{"name":"STUB Vingaard","craft":"winery","website":"https://www.stubwines.com/","phone":"+45 42 96 31 91","nahe":"Ulstrup"}],
 ["node-10801530749",55.6985,11.07374,{"name":"Bigården i Raklev","shop":"farm","craft":"beekeeper","product":"honey","nahe":"Kalundborg"}],
 ["node-11895954026",55.83998,11.46037,{"name":"Munkebjerggaard","shop":"farm","product":"vegetables","nahe":"Asnæs"}],
+["node-12802897044",55.6333,11.09353,{"name":"Sønderstrand Vin","shop":"alcohol","craft":"winery","website":"https://www.soenderstrandvin.dk/","phone":"+45 50 44 47 92","nahe":"Årby"}],
 ["node-12802897046",55.56943,11.39629,{"name":"Blueberry Farm Cafe","shop":"farm","amenity":"cafe","opening_hours":"Sa-Su 11:00-17:00","website":"https://www.blueberryfarmcafe.dk/","phone":"+45 41234913","email":"blueberryfarmcafe@gmail.com","nahe":"Ruds Vedby"}],
 ["node-12840053529",55.6354,11.16217,{"name":"Ugerløse Gårdbutik","shop":"farm","website":"https://www.facebook.com/people/Ugerl%C3%B8se-G%C3%A5rdbutik/100064619834819/","nahe":"Ugerløse"}],
 ["node-12871058940",55.83296,11.48723,{"name":"Rismosegård","shop":"farm","amenity":"events_venue","website":"https://www.rismosegaard.dk/","nahe":"Asnæs"}],
@@ -20,14 +23,18 @@
 ["node-8710151407",55.706,11.28234,{"name":"Gårdbutik Lunden","shop":"farm","website":"http://torpelund.dk/","nahe":"Kaldred"}],
 ["node-8772500891",55.75038,11.33889,{"name":"Strandgårdens Gårdbutik","shop":"farm","nahe":"Havnsø"}],
 ["node-8772500910",55.84176,11.49499,{"name":"Sandgaarden","shop":"farm","product":"chicken;vegetables","nahe":"Asnæs"}],
+["node-8786158407",55.75699,11.35842,{"name":"Agerbo Vingaard","craft":"winery","website":"https://www.agerbogaard.dk/","phone":"+45 23807427","nahe":"Havnsø"}],
 ["node-8787320593",55.53716,11.28222,{"name":"Steffenskilde","shop":"farm","product":"flour","website":"https://steffenskilde.dk/","phone":"+45 29784717","nahe":"Sæby"}],
 ["node-8787320594",55.51903,11.19469,{"name":"Helsingehus Frugtplantage","shop":"farm","product":"fruit","nahe":"Kirke Helsinge"}],
 ["node-8796768255",55.53993,11.20591,{"name":"Søgaard","shop":"farm","nahe":"Gørlev"}],
+["node-8809600517",55.64086,11.26251,{"name":"Lerbjerg skov & vingård","craft":"winery","website":"https://www.lerbjergskov.dk/","nahe":"Svebølle"}],
 ["node-8996518629",55.65959,11.17278,{"name":"Kærby Gårdbutik","shop":"farm","product":"vegetables","phone":"+45 23431756","nahe":"Rørby"}],
 ["node-9206219651",55.90017,11.10526,{"name":"Gårdbutik","shop":"farm","nahe":"Sejerby"}],
 ["node-9209778158",55.89504,11.1337,{"name":"Sejerø-gæs","shop":"farm","opening_hours":"\"by appointment for pickup\"","website":"https://juleand.dk/","phone":"+45 40155301","nahe":"Sejerby"}],
 ["node-9249361202",55.72388,11.45752,{"name":"Kiddo & Ko","shop":"farm","phone":"+45 51327446","nahe":"Svinninge"}],
 ["node-9392533484",55.65181,11.35576,{"name":"Astrup Gods Gårdbutik","shop":"farm","product":"game_meat","nahe":"Bjergsted"}],
 ["node-9549613380",55.51318,11.18267,{"name":"Gårdbutikken Mindegård","shop":"farm","nahe":"Kirke Helsinge"}],
-["way-442026098",55.7755,11.41667,{"name":"Oddersbjerg Grøntsager","shop":"farm","nahe":"Hørve"}]
+["node-9660412391",55.95592,11.42218,{"name":"Ørnberg vin","shop":"alcohol","craft":"winery","opening_hours":"\"when wines available and not sold out\"","website":"https://www.oernbergvin.dk/","phone":"+45 28777796","nahe":"Havnebyen"}],
+["way-442026098",55.7755,11.41667,{"name":"Oddersbjerg Grøntsager","shop":"farm","nahe":"Hørve"}],
+["way-485329104",55.78401,11.40187,{"name":"Vejrhøj Vingård","shop":"craft","craft":"winery","website":"https://vejrhoj.dk/","nahe":"Fårevejle Kirkeby"}]
 ]

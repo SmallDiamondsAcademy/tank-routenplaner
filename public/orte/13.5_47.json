@@ -8,6 +8,7 @@
 ["node-3763312688",47.077,13.73028,{"name":"Schaukäserei Fötschlalm","operator":"Erwin Bauer","shop":"farm","produce":"cheese","contact:phone":"+43 664 5481823","nahe":"Thomatal"}],
 ["node-3765543457",47.12617,13.81218,{"name":"Bauernmarkt","shop":"farm","opening_hours":"Fr 09:00-12:00","addr:street":"Amtsgasse","addr:housenumber":"9","nahe":"Tamsweg"}],
 ["node-5837627872",47.09148,13.62892,{"name":"Imkerhof Glashütte","operator":"Philipp Kremser","craft":"beekeeper","contact:phone":"+43 650 431 1001","addr:street":"Prodingergasse","addr:housenumber":"198","addr:city":"Sankt Michael im Lungau"}],
+["node-5839462868",47.15177,13.50824,{"name":"Edelbrände Moser","operator":"Edelbrände Moser","craft":"distillery","opening_hours":"Mo-Fr 08:00-17:00","website":"https://shop.edelbraende-moser.at/","phone":"+436478547","email":"info@edelbraende-moser.at","addr:street":"Zederhauser Landesstraße","addr:housenumber":"49","addr:city":"Zederhaus","addr:place":"Zederhaus"}],
 ["node-8963996614",47.07718,13.73003,{"operator":"Schaukäserei Fötschlalm","amenity":"vending_machine","vending":"cheese;butter","nahe":"Thomatal"}],
 ["way-104023927",47.38972,13.82735,{"name":"Zauneralm","shop":"farm","addr:street":"Seewigtal","addr:housenumber":"1","addr:city":"Aich"}],
 ["way-222370582",47.39733,13.63577,{"name":"Fürsterhof","shop":"farm","website":"https://fuersterhof.com/","addr:street":"Vorberg","addr:housenumber":"21","addr:city":"Ramsau am Dachstein","addr:place":"Vorberg"}],

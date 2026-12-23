@@ -44,6 +44,7 @@
 ["node-2872749893",52.24067,5.01236,{"name":"Landwinkel Drogenbroek","shop":"farm","website":"https://www.boererik.nl/","addr:street":"Oostkanaaldijk","addr:housenumber":"11","addr:city":"Loenen aan de Vecht"}],
 ["node-2876359981",52.08297,5.418,{"name":"Imkerij Henzen Honing Woudenberg","craft":"beekeeper","website":"https://henzenhoning.nl/","addr:street":"Koningin Emmastraat","addr:housenumber":"17","addr:city":"Woudenberg"}],
 ["node-2877307682",52.05368,5.28733,{"name":"Ararat Groente & Fruit","shop":"farm","addr:street":"Traaij","addr:housenumber":"68","addr:city":"Driebergen-Rijsenburg"}],
+["node-2879131807",52.21549,5.16632,{"name":"The Skiff Liquor Store","shop":"alcohol","craft":"brewery","website":"https://www.theskiff.nl","phone":"+31 35 737 0106","email":"liquorstore@theskiff.nl","addr:street":"Gijsbrecht van Amstelstraat","addr:housenumber":"216","addr:city":"Hilversum"}],
 ["node-2885741846",52.17279,5.00726,{"name":"Hof van Gunterstein","shop":"farm","produce":"meat;vegetables;dairy;bread;honey","organic":"yes","opening_hours":"Fr-Sa 10:00-17:00","website":"https://hofvangunterstein.nl","addr:street":"Laan van Gunterstein","addr:housenumber":"2","addr:city":"Breukelen"}],
 ["node-2887636502",52.11732,5.00498,{"shop":"farm","website":"https://geertjeshoeve.nl/","addr:street":"Thematerweg","addr:housenumber":"5","addr:city":"Haarzuilens"}],
 ["node-2887637761",52.11838,5.00152,{"name":"Boer Peter","shop":"farm","produce":"cheese;eggs;meat","organic":"only","website":"https://www.boerpeter.com/","phone":"+31 6 41539804","email":"info@boerpeter.com","addr:street":"Thematerweg","addr:housenumber":"6","addr:city":"Haarzuilens"}],
@@ -93,6 +94,7 @@
 ["way-315475909",52.22715,5.15343,{"name":"Bijenschans Corversbos","craft":"beekeeper","man_made":"apiary","website":"https://www.imkervereniginghilversumenwijdemeren.nl/bijenschansen#Bijenschanscorversbos","nahe":"Hilversum"}],
 ["way-316784330",52.09534,5.12,{"name":"Lapjesmarkt","amenity":"marketplace","opening_hours":"Sa 08:00-13:00","nahe":"Utrecht"}],
 ["way-316787214",52.07259,5.12496,{"name":"Smaragdplein","amenity":"marketplace","opening_hours":"Tu 09:00-14:00","nahe":"Binnenstad"}],
+["way-439386134",52.19898,5.14714,{"name":"Wijngaard Zonnestraal","craft":"winery","website":"https://www.wijngaard-zonnestraal.nl/","email":"info@wijngaard-zonnestraal.nl","nahe":"Nieuw-Loosdrecht"}],
 ["way-729798320",52.12038,5.18387,{"name":"Weekmarkt","amenity":"marketplace","opening_hours":"Fr 09:00-15:00","nahe":"De Bilt"}],
 ["way-911528759",52.25302,5.37782,{"name":"Weekmarkt","amenity":"marketplace","opening_hours":"Sa 10:00-17:00","nahe":"Spakenburg"}]
 ]
