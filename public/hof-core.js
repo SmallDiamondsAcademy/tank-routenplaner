@@ -2,21 +2,29 @@
 import { aktuelleSpecials, specialZeile } from './hof-specials.js';
 import { statusText } from './oeffnung-core.js';
 import { hatAlkohol, istAlkohol } from './hof-arten.js';
+import { ART_WAHL } from './hof-produkte.js';
+import { marktOffenUm } from './hof-maerkte.js';
 
 // Schild an selbst eingetragenen Höfen: Hat jemand geprüft, dass wirklich der Hof dahintersteht? (siehe lib/hof-bestaetigung.js)
 export const bestaetigtSchild = (h) => (!h?.eingetragen ? '' : h.bestaetigt
   ? '<span class="badge gold" title="Wir haben geprüft, dass dieser Eintrag vom Erzeuger selbst kommt">✓ Bestätigter Erzeuger</span>'
   : '<span class="badge unbestaetigt" title="Dieser Erzeuger hat sich selbst eingetragen. Wir haben noch nicht geprüft, ob der Eintrag wirklich von ihm kommt">noch nicht bestätigt</span>');
 
-// Welche Produkte der Einkaufsliste hat dieser Hof? Vermutete Produkte (aus dem Namen) zählen mit.
+// Was dieser Erzeuger von der Einkaufsliste erfüllen kann: seine Produkte und seine Art (z. B. „Imkereien“).
+const erfuellt = (h) => {
+  const wahl = ART_WAHL.find((a) => a.art === h.art);
+  return wahl ? [...h.produkte, { id: wahl.id, sicher: true }] : h.produkte;
+};
+
+// Was von der Einkaufsliste gibt es bei diesem Hof? Vermutete Produkte (aus dem Namen) zählen mit.
 export function treffer(hof, liste) {
-  return hof.produkte.filter((p) => liste.has(p.id)).map((p) => p.id);
+  return erfuellt(hof).filter((p) => liste.has(p.id)).map((p) => p.id);
 }
 
 // Welche Kategorien gibt es an der Strecke, und an wie vielen Höfen? → Map(id → Anzahl)
 export function angebotAnRoute(hoefe) {
   const n = new Map();
-  for (const h of hoefe || []) for (const p of h.produkte) n.set(p.id, (n.get(p.id) || 0) + 1);
+  for (const h of hoefe || []) for (const p of erfuellt(h)) n.set(p.id, (n.get(p.id) || 0) + 1);
   return n;
 }
 
@@ -30,8 +38,8 @@ function luftKm([lon1, lat1], [lon2, lat2]) {
 }
 
 const istHof = (h) => h.art !== 'discounter';
-const hat = (h, id) => h.produkte.some((p) => p.id === id);
-const sicherFuer = (h, id) => (h.produkte.find((p) => p.id === id)?.sicher ? 1 : 0);
+const hat = (h, id) => erfuellt(h).some((p) => p.id === id);
+const sicherFuer = (h, id) => (erfuellt(h).find((p) => p.id === id)?.sicher ? 1 : 0);
 
 // Kandidaten begrenzen, damit die Suche schnell bleibt: je Produkt der Liste die 5 Höfe und die 2 Discounter
 // mit dem kleinsten Umweg (eingetragene Produkte vor vermuteten).
@@ -55,7 +63,7 @@ function* teilmengen(arr, k, startAt = 0, prefix = []) {
   for (let i = startAt; i < arr.length; i++) yield* teilmengen(arr, k, i + 1, [...prefix, arr[i]]);
 }
 
-const abgedeckt = (laeden, liste) => new Set(laeden.flatMap((h) => h.produkte.filter((p) => liste.has(p.id)).map((p) => p.id)));
+const abgedeckt = (laeden, liste) => new Set(laeden.flatMap((h) => treffer(h, liste)));
 
 // Jeder Halt muss etwas beitragen. Höfe zählen gegeneinander, ein Discounter nur für das, was die Höfe
 // der Auswahl nicht haben (wer Höfe bevorzugt, kauft dort und nimmt den Rest beim Discounter).
@@ -63,7 +71,7 @@ function jederHaltNoetig(auswahl, liste, hofZuerst) {
   return auswahl.every((h) => {
     const andere = auswahl.filter((o) => o !== h && (!hofZuerst || !istHof(h) || istHof(o)));
     const rest = abgedeckt(andere, liste);
-    return h.produkte.some((p) => liste.has(p.id) && !rest.has(p.id));
+    return treffer(h, liste).some((id) => !rest.has(id));
   });
 }
 
@@ -76,7 +84,7 @@ export function besteAuswahl(hoefe, liste, kosten, { maxStopps = 3, hofZuerst = 
     if (!jederHaltNoetig(auswahl, liste, hofZuerst)) continue;
     const alle = abgedeckt(auswahl, liste);
     const vomHof = abgedeckt(auswahl.filter(istHof), liste);
-    const sicher = new Set(auswahl.flatMap((h) => h.produkte.filter((p) => p.sicher && liste.has(p.id)).map((p) => p.id)));
+    const sicher = new Set(auswahl.flatMap((h) => erfuellt(h).filter((p) => p.sicher && liste.has(p.id)).map((p) => p.id)));
     const score = alle.size * 10000 + (hofZuerst ? vomHof.size * 100 : 0) + sicher.size;
     if (best && score < best.score) continue;
     const k = kosten(auswahl);
@@ -338,16 +346,20 @@ export function zeitenText(h) {
 
 // „Unterwegs einkaufen“ beim Start der Live-Fahrt: die Höfe an der Route, die die Einkaufsliste abdecken
 // und bei der geschätzten Ankunft nicht geschlossen sind. Ankunft = jetzt + Straßen-km / Schnitt (+ Umweg).
-// Höfe ohne Öffnungszeiten (Automaten, unbekannt) bleiben drin. Höchstens `maxStopps` Halte.
-export function einkaufUnterwegs(hoefe, liste, { now = new Date(), kmh = 70, maxStopps = 3, aufenthaltMin = 10 } = {}) {
-  if (!liste?.size || !hoefe?.length) return { stopps: [], fehlt: [...(liste || [])], zu: [] };
+// Höfe ohne Öffnungszeiten (Automaten, unbekannt) bleiben drin. Wochenmärkte zählen nur, wenn dann sicher Markt ist.
+// Höchstens drei Halte, vier nur bei einer kurzen Liste mit allen vier Arten (sonst dauert die Suche zu lang).
+// `zuviel` = gäbe es an der Strecke, passt aber nicht mehr in die Halte.
+const alleArten = (liste) => ART_WAHL.every((a) => liste.has(a.id));
+const marktOffen = (m, wann) => [m.oeffnungszeiten, ...(m.haendler || []).map((h) => h.plan)].some((p) => p && marktOffenUm(p, wann));
+export function einkaufUnterwegs(hoefe, liste, { now = new Date(), kmh = 70, maxStopps = liste?.size <= 6 && alleArten(liste) ? 4 : 3, aufenthaltMin = 10 } = {}) {
+  if (!liste?.size || !hoefe?.length) return { stopps: [], fehlt: [...(liste || [])], zuviel: [], zu: [] };
   const ankunft = (h) => new Date(now.getTime() + ((h.routeKm || 0) / Math.max(20, kmh)) * 3600e3);
   const zu = [];
   const offen = hoefe.filter((h) => {
     if (!treffer(h, liste).length) return false;
     const a = ankunft(h);
     // Erst ankommen, dann einkaufen: bis 10 Minuten nach Ankunft muss noch offen sein.
-    const ok = offenJetzt(h.oeffnungszeiten, a) !== false
+    const ok = h.art === 'markt' ? marktOffen(h, a) : offenJetzt(h.oeffnungszeiten, a) !== false
       && offenJetzt(h.oeffnungszeiten, new Date(a.getTime() + aufenthaltMin * 60000)) !== false;
     if (!ok) zu.push(h);
     return ok;
@@ -355,7 +367,8 @@ export function einkaufUnterwegs(hoefe, liste, { now = new Date(), kmh = 70, max
   const plan = einkaufsPlan(offen, liste, maxStopps);
   return {
     stopps: plan.stopps.map((x) => ({ ...x, ankunft: ankunft(x.hof) })),
-    fehlt: plan.fehlt,
+    fehlt: plan.fehlt.filter((id) => !offen.some((h) => hat(h, id))),
+    zuviel: plan.fehlt.filter((id) => offen.some((h) => hat(h, id))),
     zu,
   };
 }

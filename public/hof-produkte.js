@@ -1,3 +1,5 @@
+import { ARTEN } from './hof-arten.js';
+
 // Grundprodukte, die man direkt beim Erzeuger kaufen kann. Wird im Browser (Einkaufsliste zum Ankreuzen)
 // und auf dem Server (Produkte aus OpenStreetMap erkennen) gleich genutzt.
 //  - osm: Werte aus den OSM-Feldern produce, product und vending (englisch, gelegentlich deutsch)
@@ -40,7 +42,14 @@ export const PRODUKTE = [
     osm: ['christmas_trees', 'christmas_tree'], name: /tannenbaum|weihnachtsbaum|christbaum/i },
 ];
 
-const BY_ID = new Map(PRODUKTE.map((p) => [p.id, p]));
+// Auch die Art des Erzeugers lässt sich auf der Einkaufsliste auswählen („Imkereien“, „Wochenmärkte“). Diese Einträge
+// stehen in derselben Liste wie die Produkte, mit eigener Kennung (art-…), damit „Getränke“ nicht doppelt vorkommt.
+// Höfe tragen sie nicht als Produkt ein, deshalb gehören sie nicht in PRODUKTE.
+export const MARKT_WAHL = 'art-markt';
+export const ART_WAHL = ['markt', 'imkerei', 'manufaktur', 'getraenke'].map((art) => ({ id: `art-${art}`, art, label: ARTEN[art].mehrere, icon: ARTEN[art].icon }));
+export const istArtWahl = (id) => String(id).startsWith('art-');
+
+const BY_ID = new Map([...PRODUKTE, ...ART_WAHL].map((p) => [p.id, p]));
 export const produkt = (id) => BY_ID.get(id);
 
 // Erkennt Produkte aus den OSM-Feldern eines Hofladens.

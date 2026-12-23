@@ -689,6 +689,7 @@ body.live-on .tabs { display: none; }
 .hof-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem; }
 .hof-head strong { margin-right: .2rem; }
 .hof-check span { line-height: 1.2; }
+.hof-liste-arten { margin: .9rem 0 .45rem; font-size: .9rem; font-weight: 700; }
 
 /* ---------- Hoftour (Einkaufstour) ---------- */
 .tour-form { display: grid; gap: .8rem; margin-top: 1rem; }

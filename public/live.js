@@ -21,7 +21,7 @@ import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
 import { artName, artAm, artIcon } from './hof-arten.js';
 import { loadList, einkaufAn, setEinkaufAn, einkaufPlan, hoefeFehler } from './hoflaeden.js';
-import { produkt } from './hof-produkte.js';
+import { produkt, istArtWahl } from './hof-produkte.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
 import { stoppsEinordnen } from './genuss-core.js';
 import {
@@ -94,11 +94,11 @@ function renderEinkauf() {
   $('#live-einkauf-an').checked = an;
   const plan = einkaufPlan();
   box.querySelector('[data-einkauf-info]').textContent = !an
-    ? 'Plant Hofläden an deiner Strecke als Zwischenstopps ein, passend zu deiner Einkaufsliste und nur, wenn sie bei deiner Ankunft nicht geschlossen sind.'
+    ? 'Plant Hofläden, Imkereien, Manufakturen, Getränke-Erzeuger oder Wochenmärkte an deiner Strecke als Zwischenstopps ein, passend zu deiner Einkaufsliste und nur, wenn sie bei deiner Ankunft nicht geschlossen sind.'
     : hoefeFehler() ? 'Die Hofläden konnten gerade nicht geladen werden. Die Navigation fährt direkt.'
     : !plan ? 'Hofläden an der Strecke werden noch gesucht …'
     : !loadList().size ? 'Tippe oben unter „Dein Einkauf unterwegs“ an, was du brauchst.'
-    : !plan.stopps.length ? 'Kein passender Hof hat bei deiner Ankunft offen. Die Navigation fährt direkt.'
+    : !plan.stopps.length ? 'Nichts Passendes hat bei deiner Ankunft offen. Die Navigation fährt direkt.'
     : `Zwischenstopps: ${plan.stopps.map((x) => x.hof.name).join(', ')}.`;
 }
 
@@ -110,7 +110,7 @@ function einkaufVorbereiten() {
   const plan = einkaufPlan();
   if (!plan?.stopps.length) return;
   trip.genuss = plan.stopps.map(({ hof, produkte }) => ({
-    id: hof.id, name: hof.name, typ: 'hof', lat: hof.lat, lng: hof.lng, kaufen: produktNamen(produkte), produkte,
+    id: hof.id, name: hof.name, typ: 'hof', art: hof.art, lat: hof.lat, lng: hof.lng, kaufen: produktNamen(produkte.filter((id) => !istArtWahl(id))), produkte,
   }));
   trip.genussArt = 'einkauf';
 }
@@ -848,7 +848,7 @@ function checkGenuss(point) {
     const einkauf = trip?.genussArt === 'einkauf';
     const weiter = next ? ` Danach geht es weiter zu ${next.name}.` : einkauf ? ' Danach geht es weiter zum Ziel.' : ' Danach geht es zurück zum Start.';
     const kaufen = g.kaufen?.length ? ` Hier gibt es: ${g.kaufen.join(', ')}.` : ' Viel Spaß!';
-    banner(`${g.typ === 'hof' ? '🧺' : '📍'} Du bist da: ${g.name}.${kaufen}${weiter}`, 'ok', 10000);
+    banner(`${g.typ === 'hof' ? artIcon(g) : '📍'} Du bist da: ${g.name}.${kaufen}${weiter}`, 'ok', 10000);
     say(`Du bist da: ${g.name}.`, 'ankunft');
   }
 }
@@ -1565,7 +1565,7 @@ function renderPanel() {
     const dist = Math.max(0, (g.routeKm ?? s.progressKm) - s.progressKm);
     el.innerHTML = `<div class="live-text">
         <span class="eyebrow">${trip?.genussArt === 'einkauf' ? 'Einkauf unterwegs' : 'Genussroute'} · Stopp ${nr} von ${s.genuss.length}</span>
-        <strong>${g.typ === 'hof' ? '🧺' : '📍'} ${esc(g.name)}</strong>
+        <strong>${g.typ === 'hof' ? artIcon(g) : '📍'} ${esc(g.name)}</strong>
         ${g.kaufen?.length ? `<span class="meta">${esc(g.kaufen.join(', '))}</span>` : ''}
       </div>
       <div class="live-dist"><strong>${km1(dist)}</strong><span>km</span></div>`;
