@@ -71,6 +71,48 @@ export function marktTermin(oh, now = new Date()) {
   return null;
 }
 
+// Markt an einem bestimmten Tag: { jetzt, von, bis, vorbei, feiertag } oder null (an dem Tag regulär kein Markt).
+// Feiertage bleiben drin und sind gekennzeichnet: Manche Märkte fallen aus, andere werden verlegt.
+export function marktAm(oh, tag, now = new Date()) {
+  const start = new Date(tag.getFullYear(), tag.getMonth(), tag.getDate());
+  const w = wocheAus(marktPlan(oh, start));
+  const fenster = (w?.woche[TAGE[(start.getDay() + 6) % 7]] || []).map(([a, b]) => {
+    const um = (zeit, plus = 0) => { const [h, m] = zeit.split(':').map(Number); return new Date(start.getFullYear(), start.getMonth(), start.getDate() + plus, h, m); };
+    return { von: um(a), bis: um(b, b <= a ? 1 : 0) }; // „18:00-00:00“ endet am nächsten Tag
+  }).sort((a, b) => a.von - b.von);
+  if (!fenster.length) return null;
+  const f = fenster.find((x) => x.bis > now) || fenster[fenster.length - 1];
+  const feiertag = istFeiertag(start);
+  return { ...f, jetzt: !feiertag && f.von <= now && now < f.bis, vorbei: f.bis <= now, feiertag };
+}
+
+// Marktsuche: alle Märkte eines Tages, die nächsten zuerst. Fehlen die Markttage in der Karte, zählen die Tage,
+// die ein Erzeuger für seinen Stand eingetragen hat. → { offen, vorbei, unklar } ; unklar = Markttage nicht sicher lesbar.
+export function maerkteAm(maerkte, tag, now = new Date()) {
+  const out = { offen: [], vorbei: [], unklar: [] };
+  for (const m of maerkte || []) {
+    const plaene = [m.oeffnungszeiten, ...(m.haendler || []).map((h) => h.plan)].filter((p) => marktPlan(p, tag));
+    const quelle = marktPlan(m.oeffnungszeiten, tag) ? [m.oeffnungszeiten] : plaene;
+    if (!quelle.length) { out.unklar.push(m); continue; }
+    const termin = quelle.map((p) => marktAm(p, tag, now)).filter(Boolean).sort((a, b) => a.vorbei - b.vorbei || a.von - b.von)[0];
+    if (termin) (termin.vorbei ? out.vorbei : out.offen).push({ ...m, termin });
+  }
+  for (const l of Object.values(out)) l.sort((a, b) => (a.entfernungKm ?? 0) - (b.entfernungKm ?? 0));
+  return out;
+}
+
+// Auswahl „heute“, „morgen“, „samstag“ oder ein Datum „2026-12-30“ → Tag (0 Uhr) oder null.
+export function suchTag(wann, datum = '', now = new Date()) {
+  const in_ = (n) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+  if (wann === 'heute') return in_(0);
+  if (wann === 'morgen') return in_(1);
+  if (wann === 'samstag') return in_((6 - now.getDay() + 7) % 7);
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(datum);
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return d.getMonth() === Number(m[2]) - 1 && d >= in_(0) ? d : null;
+}
+
 const uhr = (d) => `${d.getHours()}${d.getMinutes() ? `:${String(d.getMinutes()).padStart(2, '0')}` : ''}`;
 
 // „Jetzt Markt · bis 13 Uhr“, „Heute 14–18 Uhr“, „Morgen 8–13 Uhr“, „Sa, 2.1., 8–13 Uhr“
