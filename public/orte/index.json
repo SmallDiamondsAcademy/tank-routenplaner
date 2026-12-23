@@ -2,19 +2,19 @@
  "stand": "2026-12-23",
  "quelle": "© OpenStreetMap-Mitwirkende, ODbL",
  "anzahl": {
-  "hofladen": 11984,
+  "hofladen": 11985,
   "imkerei": 1355,
   "automat": 3440,
-  "getraenke": 5553,
+  "getraenke": 5559,
   "markt": 3055,
-  "manufaktur": 392
+  "manufaktur": 399
  },
  "mit": {
   "hofladen": {
-   "zeiten": 6169,
-   "telefon": 4659,
+   "zeiten": 6170,
+   "telefon": 4660,
    "email": 2377,
-   "webseite": 5553
+   "webseite": 5554
   },
   "imkerei": {
    "zeiten": 246,
@@ -29,10 +29,10 @@
    "webseite": 450
   },
   "getraenke": {
-   "zeiten": 1156,
-   "telefon": 3245,
-   "email": 1943,
-   "webseite": 3799
+   "zeiten": 1162,
+   "telefon": 3251,
+   "email": 1948,
+   "webseite": 3806
   },
   "markt": {
    "zeiten": 2378,
@@ -41,10 +41,10 @@
    "webseite": 802
   },
   "manufaktur": {
-   "zeiten": 188,
-   "telefon": 171,
-   "email": 97,
-   "webseite": 251
+   "zeiten": 194,
+   "telefon": 177,
+   "email": 102,
+   "webseite": 258
   }
  },
  "kacheln": {
@@ -58,8 +58,8 @@
   "10.5_50": 32,
   "10.5_50.5": 34,
   "10.5_51": 24,
-  "10.5_51.5": 26,
-  "10.5_52": 83,
+  "10.5_51.5": 33,
+  "10.5_52": 84,
   "10.5_52.5": 43,
   "10.5_53": 44,
   "10.5_53.5": 127,
@@ -82,7 +82,7 @@
   "10_50": 63,
   "10_50.5": 24,
   "10_51": 39,
-  "10_51.5": 37,
+  "10_51.5": 41,
   "10_52": 80,
   "10_52.5": 38,
   "10_53": 119,
@@ -125,7 +125,7 @@
   "11_50": 29,
   "11_50.5": 48,
   "11_51": 28,
-  "11_51.5": 26,
+  "11_51.5": 28,
   "11_52": 15,
   "11_52.5": 12,
   "11_53": 14,

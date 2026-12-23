@@ -81,5 +81,6 @@
 ["way-20889496",52.16269,10.53488,{"name":"Stadtmarkt","amenity":"marketplace","opening_hours":"We,Sa 07:00-14:00","nahe":"Wolfenbüttel"}],
 ["way-313592916",52.26268,10.51753,{"name":"Wochenmarkt am Altstadtmarkt","amenity":"marketplace","organic":"yes","opening_hours":"We 08:00-13:00; Sa 08:00-13:00","phone":"+49 531 470 57 52","email":"marktwesen@braunschweig.de","nahe":"Innenstadt"}],
 ["way-495730968",52.19734,10.72106,{"name":"Obsthof Molks","shop":"farm","opening_hours":"09:00-18:00","nahe":"Erkerode"}],
-["way-725809092",52.41382,10.53148,{"name":"Verkaufsstand Kaufmann","operator":"Spargel- & Erdbeerhof Kaufmann","shop":"farm","opening_hours":"Mo-Su 08:30-18:00","website":"https://www.spargelhof-kaufmann.de","nahe":"Rötgesbüttel"}]
+["way-725809092",52.41382,10.53148,{"name":"Verkaufsstand Kaufmann","operator":"Spargel- & Erdbeerhof Kaufmann","shop":"farm","opening_hours":"Mo-Su 08:30-18:00","website":"https://www.spargelhof-kaufmann.de","nahe":"Rötgesbüttel"}],
+["zusatz-11",52.01961,10.8357,{"name":"Fallstein Destillerie & Manufaktur","shop":"alcohol","craft":"distillery","product":"spirits;whisky;gin;oil;jam","description":"Brände, Whisky und Gin, dazu kaltgepresste Öle und Fruchtaufstriche. Verkaufszeiten bitte vorher erfragen.","website":"https://www.fallstein-destillerie.com","phone":"+49 39422 958938","email":"info@fallstein-destillerie.com","addr:street":"Oesternstraße","addr:housenumber":"1","addr:city":"Osterwieck-Rohrsheim"}]
 ]
