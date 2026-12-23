@@ -13,5 +13,6 @@
 ["way-28006044",53.52758,8.10983,{"name":"Rathausplatz","amenity":"marketplace","opening_hours":"We 07:00-12:00; Sa 07:00-12:00","nahe":"Wilhelmshaven"}],
 ["way-32239259",53.57576,8.09259,{"name":"Kirchplatz","amenity":"marketplace","opening_hours":"We 07:00-12:00; Sa 07:00-12:00","nahe":"Fedderwardergroden"}],
 ["way-83080347",53.55612,8.09557,{"name":"Altengroden","amenity":"marketplace","opening_hours":"We 05:00-15:00; Sa 05:00-15:00","nahe":"Altengroden"}],
-["way-83080348",53.58712,8.10313,{"name":"Voslapp","amenity":"marketplace","opening_hours":"Fr 07:00-13:00","nahe":"Voslapp"}]
+["way-83080348",53.58712,8.10313,{"name":"Voslapp","amenity":"marketplace","opening_hours":"Fr 07:00-13:00","nahe":"Voslapp"}],
+["zusatz-1",53.51638,8.13246,{"name":"Küstensenf – Wilhelmshavener Senfmanufaktur","shop":"food","product":"mustard;chutney;vinegar;oil;spices","description":"Über 20 Senfsorten aus eigener Herstellung, dazu Chutneys, Essig, Öle und Gewürze. Laden in der Südstadt nahe der Kaiser-Wilhelm-Brücke.","opening_hours":"Tu-Fr 10:00-13:00,13:30-18:00; Sa 10:00-14:00","website":"https://kuestensenf.de","phone":"+49 4421 9836550","email":"info@kuestensenf.de","addr:street":"Rheinstraße","addr:housenumber":"31","addr:city":"Wilhelmshaven"}]
 ]
