@@ -7,7 +7,7 @@
   "automat": 3440,
   "getraenke": 5553,
   "markt": 3055,
-  "manufaktur": 391
+  "manufaktur": 392
  },
  "mit": {
   "hofladen": {
@@ -41,10 +41,10 @@
    "webseite": 802
   },
   "manufaktur": {
-   "zeiten": 187,
-   "telefon": 170,
-   "email": 96,
-   "webseite": 250
+   "zeiten": 188,
+   "telefon": 171,
+   "email": 97,
+   "webseite": 251
   }
  },
  "kacheln": {
@@ -388,7 +388,7 @@
   "8_52": 65,
   "8_52.5": 51,
   "8_53": 87,
-  "8_53.5": 15,
+  "8_53.5": 16,
   "8_54.5": 14,
   "8_55": 3,
   "8_55.5": 22,
