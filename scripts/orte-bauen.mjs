@@ -1,0 +1,94 @@
+// Baut aus OpenStreetMap-Auszügen die Kartendaten der App (public/orte/): Hofläden, Hofautomaten, Imkereien,
+// Manufakturen und Wochenmärkte. Läuft einmal im Monat bei GitHub, siehe .github/workflows/kartendaten.yml.
+// Aufruf: node scripts/orte-bauen.mjs <ausgabe-ordner> <datei.geojsonseq> …
+// Daten © OpenStreetMap-Mitwirkende, ODbL.
+import { createReadStream, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { createInterface } from 'node:readline';
+import { artAus, FELDER, kachel } from '../lib/orte.js';
+
+const [ziel, ...dateien] = process.argv.slice(2);
+// Wer nicht erscheinen möchte: Kennung hier eintragen, z. B. "node-123".
+const ausnahmen = new Set(existsSync('scripts/orte-ausnahmen.json') ? JSON.parse(readFileSync('scripts/orte-ausnahmen.json', 'utf8')) : []);
+
+const orte = new Map();
+const siedlungen = [];
+
+// osmium: n123, w123, a246 (Fläche: gerade = Weg × 2, ungerade = Relation × 2 + 1)
+function kennung(id) {
+  const n = Number(id.slice(1));
+  if (id[0] === 'n') return `node-${n}`;
+  if (id[0] === 'w') return `way-${n}`;
+  return n % 2 ? `relation-${(n - 1) / 2}` : `way-${n / 2}`;
+}
+
+function mitte(geometry) {
+  let [w, s, e, n] = [180, 90, -180, -90];
+  const lauf = (c) => {
+    if (typeof c[0] === 'number') { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); n = Math.max(n, c[1]); } else c.forEach(lauf);
+  };
+  lauf(geometry.coordinates);
+  return [(w + e) / 2, (s + n) / 2].map((x) => Math.round(x * 1e5) / 1e5);
+}
+
+for (const datei of dateien) {
+  for await (const roh of createInterface({ input: createReadStream(datei) })) {
+    const zeile = roh.replace(/^\x1e/, '').trim();
+    if (!zeile) continue;
+    const f = JSON.parse(zeile);
+    const t = f.properties;
+    const [lon, lat] = mitte(f.geometry);
+    if (/^(city|town|village|suburb)$/.test(t.place || '') && f.geometry.type === 'Point' && t.name) siedlungen.push({ name: t.name, lat, lon });
+    const art = artAus(t);
+    const id = kennung(f.id);
+    if (!art || ausnahmen.has(id) || t.access === 'private') continue;
+    const tags = {};
+    for (const k of FELDER) if (t[k]) tags[k] = String(t[k]).slice(0, k === 'description' ? 200 : 250);
+    orte.set(id, { art, daten: [id, lat, lon, tags] });
+  }
+}
+if (orte.size < 5000) throw new Error(`Nur ${orte.size} Orte gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
+
+// Ohne Ort im Eintrag: die nächste Ortschaft bis 6 km dazuschreiben, damit man weiß, wo das ist.
+const raster = new Map();
+for (const p of siedlungen) {
+  const k = `${Math.floor(p.lon * 10)}_${Math.floor(p.lat * 10)}`;
+  if (!raster.has(k)) raster.set(k, []);
+  raster.get(k).push(p);
+}
+function naechsteOrtschaft(lat, lon) {
+  let best = null;
+  const kx = 111 * Math.cos((lat * Math.PI) / 180);
+  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) {
+    for (const p of raster.get(`${Math.floor(lon * 10) + x}_${Math.floor(lat * 10) + y}`) || []) {
+      const d = Math.hypot((p.lon - lon) * kx, (p.lat - lat) * 111);
+      if (d < 6 && (!best || d < best.d)) best = { d, name: p.name };
+    }
+  }
+  return best?.name;
+}
+
+const kacheln = new Map(siedlungen.map((p) => [kachel(p.lat, p.lon), []])); // auch leere Kacheln gelten als abgedeckt
+const anzahl = {};
+const mit = {};
+for (const [, { art, daten }] of [...orte].sort(([a], [b]) => (a < b ? -1 : 1))) {
+  const [, lat, lon, tags] = daten;
+  if (!tags['addr:city'] && !tags['addr:place']) { const n = naechsteOrtschaft(lat, lon); if (n) tags.nahe = n; }
+  const k = kachel(lat, lon);
+  if (!kacheln.has(k)) kacheln.set(k, []);
+  kacheln.get(k).push(daten);
+  anzahl[art] = (anzahl[art] || 0) + 1;
+  const m = (mit[art] ||= { zeiten: 0, telefon: 0, email: 0, webseite: 0 });
+  if (tags.opening_hours) m.zeiten++;
+  if (tags.phone || tags['contact:phone'] || tags.mobile || tags['contact:mobile']) m.telefon++;
+  if (tags.email || tags['contact:email']) m.email++;
+  if (tags.website || tags['contact:website']) m.webseite++;
+}
+rmSync(ziel, { recursive: true, force: true });
+mkdirSync(ziel, { recursive: true });
+for (const [k, liste] of kacheln) if (liste.length) writeFileSync(`${ziel}/${k}.json`, `[\n${liste.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);
+const sortiert = [...kacheln].sort(([a], [b]) => (a < b ? -1 : 1));
+writeFileSync(`${ziel}/index.json`, `${JSON.stringify({
+  stand: new Date().toISOString().slice(0, 10), quelle: '© OpenStreetMap-Mitwirkende, ODbL', anzahl, mit,
+  kacheln: Object.fromEntries(sortiert.map(([k, l]) => [k, l.length])),
+}, null, 1)}\n`);
+console.log(anzahl, mit, `${kacheln.size} Kacheln`);
