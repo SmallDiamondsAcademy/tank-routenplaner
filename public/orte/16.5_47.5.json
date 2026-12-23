@@ -1,0 +1,17 @@
+[
+["node-10794660678",47.95194,16.75233,{"name":"Bärenhof Hoffmann","shop":"farm","phone":"+43 699 11511076","addr:street":"Hauptstraße","addr:housenumber":"2","addr:city":"Winden am See"}],
+["node-11491638922",47.84981,16.82415,{"name":"Naturnest Bio-Greisslerei","shop":"farm","nahe":"Podersdorf am See"}],
+["node-12738782048",47.84211,16.9216,{"name":"MANUFABA - Seewinkler BIO-TOFU","shop":"farm","organic":"only","opening_hours":"Fr 14:00-18:00","website":"http://www.manufaba.at/","phone":"+43 660 6780383","addr:street":"Josefistraße","addr:housenumber":"83","addr:city":"Frauenkirchen"}],
+["node-14096724672",47.91415,16.69265,{"name":"Hofladen Purbach","operator":"Biene Burgenlanf GmbH","shop":"farm","organic":"yes","opening_hours":"Mo-Su 06:00-22:00","addr:street":"Eisenstädter Straße","addr:housenumber":"2","addr:city":"Purbach am Neusiedler See"}],
+["node-4319775204",47.92655,16.86278,{"name":"Unger","craft":"beekeeper","addr:street":"Sportplatzgasse","addr:housenumber":"12","addr:city":"Weiden am See"}],
+["node-5909360838",47.80874,16.61137,{"name":"Biohof Bannholzhof","operator":"Fam. Freismuth","shop":"farm","website":"https://www.bio-austria.at/biobauer/biohof-bannholzhof/","contact:phone":"+43 2680 2165","addr:street":"Professor-Dobrowsky-Gasse","addr:housenumber":"4a","addr:city":"Sankt Margarethen im Burgenland"}],
+["node-7002863848",47.96221,16.79896,{"name":"Simon Tötschinger","craft":"beekeeper","addr:street":"Obere Hauptstraße","addr:housenumber":"27","addr:city":"Jois"}],
+["node-7784559048",47.78639,16.94016,{"shop":"farm","nahe":"Sankt Andrä am Zicksee"}],
+["node-7865187178",47.72117,16.93139,{"shop":"farm","addr:street":"Pamhagener Straße","addr:housenumber":"35","addr:city":"Wallern im Burgenland"}],
+["node-8957998173",47.69701,16.90569,{"name":"Seewinkler Eierteigwaren","operator":"Barbara Gelbmann","shop":"farm","website":"https://www.seewinkler-eierteigwaren.at/","phone":"+43 2174 2146","addr:street":"Hauptstraße","addr:housenumber":"53","addr:city":"Pamhagen"}],
+["node-9020383702",47.82953,16.61835,{"name":"Rundum G'sund Osliper Regionalladen","shop":"farm","nahe":"Oslip/Uzlop"}],
+["node-9901442200",47.87763,16.84713,{"name":"Weingut Pittnauer Gols","operator":"Weingut Pittnauer Gols","shop":"farm","website":"https://www.pittnauer.at/","contact:phone":"+43 699 11512159","nahe":"Podersdorf am See"}],
+["node-9905405539",47.70619,16.90972,{"name":"Herbert Lentsch","craft":"beekeeper","phone":"+4369912601707","email":"herbert.lentsch53@gmx.at","addr:street":"Quergasse","addr:housenumber":"11","addr:city":"Pamhagen"}],
+["way-360390855",47.90514,16.90045,{"name":"Vogel & Nitzky Pannonische Imkergemeinschaft","craft":"beekeeper","website":"http://www.pannonische-imker.at/","phone":"+43 664 4126816","addr:street":"Eisgrübl","addr:housenumber":"2","addr:city":"Gols"}],
+["way-5098465",47.50265,16.5049,{"name":"Hauptplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Oberpullendorf/Felsőpulya"}]
+]

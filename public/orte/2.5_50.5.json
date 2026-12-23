@@ -1,0 +1,10 @@
+[
+["node-10197805564",50.99772,2.90779,{"name":"Groenten en Fruit Edward en Delfien","shop":"farm","opening_hours":"Mo-Fr 07:30-19:00; Th off; Sa 08:00-18:00; Su 09:00-12:30","contact:mobile":"+32 478 68 67 50","email":"groentenenfruitedwardendelfien@hotmail.com","addr:street":"Predikboomstraat","addr:housenumber":"3","addr:city":"Houthulst"}],
+["node-11232254059",50.9826,2.9463,{"amenity":"vending_machine","vending":"potatoes","nahe":"Houthulst"}],
+["node-13028306762",50.78462,2.78983,{"name":"Bijen- en vlindertuin/Imkerij Zoetemoendje","craft":"beekeeper","website":"https://www.zoetemoendje.be/","mobile":"+32 475 86 56 86","email":"info@zoetemoendje.be","addr:street":"Kemmelbergweg","addr:housenumber":"24","nahe":"Loker"}],
+["node-13105428978",50.8231,2.81558,{"name":"Le monde des mille couleurs","shop":"farm","description":"wildfarming, permacultuur, voedselbos, regeneratieve landbouw","organic":"only","opening_hours":"Sa 10:00-13:00","website":"https://wildfarming.be/","addr:street":"Zweerdstraat","addr:housenumber":"6","nahe":"Hallebast"}],
+["node-13123855259",50.86145,2.73919,{"name":"De Westerbie","craft":"beekeeper","website":"https://www.dewesterbie.be/","nahe":"Poperinge"}],
+["node-3539923793",50.80501,2.94876,{"name":"'t Dievehof","shop":"farm","nahe":"Hollebeke"}],
+["way-1119256264",50.9808,2.8873,{"name":"De Boterhoeve","shop":"farm","amenity":"ice_cream","opening_hours":"Mo 14:00-17:30; Tu-Th 10:00-17:30; Fr-Su off","website":"https://deboterhoeve.jouwweb.be/","contact:phone":"+32 474 81 26 74","contact:email":"jolien.boedt@hotmail.com","addr:street":"Woumenstraat","addr:housenumber":"5","addr:city":"Houthulst"}],
+["way-709203659",50.81281,2.98061,{"name":"Santforde (Gemeentehuis)","amenity":"marketplace","addr:street":"Zandvoordeplaats","addr:housenumber":"36","addr:city":"Zandvoorde-Zonnebeke"}]
+]

@@ -1,5 +1,6 @@
 // „Ist das dein Hof?“: findet Höfe, die schon aus OpenStreetMap auf der Karte sind. Übernimmt ein Hof seinen
 // Karteneintrag, bleibt er fest damit verknüpft (`osm`), und der alte Eintrag verschwindet, egal wo die Nadel sitzt.
+import { EINTRAG_ARTEN } from './hof-arten.js';
 import { haversineKm } from './live-core.js';
 import { oeffnungDeutsch } from './hof-core.js';
 import { wocheAus, planAus } from './oeffnung-core.js';
@@ -14,7 +15,7 @@ export function alsFormular(h) {
   return {
     osm: osmAus(h.id),
     name: h.name || '',
-    art: h.art === 'automat' ? 'automat' : 'hofladen',
+    art: EINTRAG_ARTEN.includes(h.art) ? h.art : 'hofladen',
     bio: Boolean(h.bio),
     strasse: h.adresse || '',
     ort: h.ort || '',

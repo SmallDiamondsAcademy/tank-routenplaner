@@ -5,7 +5,7 @@ import { LINK } from './wortfilter.js';
 
 export const MAX_ZEILEN = 80;
 export const SPALTEN = ['Produkt', 'Kategorie', 'Preis in Euro', 'Einheit', 'Hinweis'];
-const BY_LABEL = new Map(PRODUKTE.flatMap((p) => [[p.id, p.id], [p.label.toLowerCase(), p.id], [p.label.split(' ')[0].toLowerCase(), p.id]]));
+const BY_LABEL = new Map(PRODUKTE.flatMap((p) => [[p.id, p.id], [p.label.toLowerCase(), p.id], [p.label.split(/[ ,]/)[0].toLowerCase(), p.id]]));
 
 export const kategorieId = (text) => BY_LABEL.get(String(text ?? '').trim().toLowerCase()) || '';
 

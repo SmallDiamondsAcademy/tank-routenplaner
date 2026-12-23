@@ -1,0 +1,15 @@
+[
+["node-13513460969",55.83998,12.56287,{"name":"Frydenlund Frugtplantage","shop":"farm","website":"https://www.frydenlundslot.dk/","nahe":"Vedbæk"}],
+["node-1914274676",55.66599,12.51394,{"name":"Valby Tingsted","amenity":"marketplace","opening_hours":"Tu 14:00-17:00; Sa 10:00-13:00","nahe":"Valby"}],
+["node-4578363667",55.5784,12.5777,{"name":"Kongelundgaard","shop":"farm","produce":"cheese","opening_hours":"Sa,Su,PH 10:00-16:00","website":"https://kongelundgaard.dk/","phone":"+45 51596669","nahe":"Nøragersminde"}],
+["node-5632388880",55.69317,12.60978,{"name":"Reffen","amenity":"marketplace","website":"https://reffen.dk/","phone":"+4533930760","email":"info@reffen.dk","nahe":"Indre By"}],
+["node-6970875485",55.69866,12.57681,{"name":"Loppemarked i Remisen","amenity":"marketplace","opening_hours":"Sa-Su 10:00-16:00","nahe":"Østerbro"}],
+["node-7117379086",55.68533,12.55726,{"name":"Københavns Fødevarefællesskab","shop":"farm","opening_hours":"We 16:00-18:30","website":"Https://Kbhff.dk","email":"norrebro@kbhff.dk","nahe":"København"}],
+["node-8124949022",55.6784,12.57989,{"name":"Højbro Plads Julemarked","amenity":"marketplace","nahe":"Indre By"}],
+["node-8790053318",55.71121,12.56434,{"name":"FællesGro","shop":"farm","nahe":"Østerbro"}],
+["node-9208235201",55.98285,12.53526,{"name":"Grønnegård","operator":"Småskala - Gl Tibberupvej 31 - Espergærde","shop":"farm","nahe":"Tibberup"}],
+["way-1530100879",55.95261,12.51123,{"shop":"farm","produce":"apple","nahe":"Sletten"}],
+["way-263256147",55.97268,12.53423,{"name":"Gårdbutikken Aarstiderne","operator":"Aarstiderne","shop":"farm","produce":"vegetables","description":"Gårdbutik","opening_hours":"Mo-Fr 10:00-18:00; Sa,Su,PH 10:00-16:00","website":"https://www.aarstiderne.com/","nahe":"Tibberup"}],
+["way-400607284",55.72303,12.54041,{"name":"Københavnstrup","amenity":"marketplace","website":"https://www.kobenhavnstrup.dk/","nahe":"Bispebjerg"}],
+["way-77037963",55.68388,12.56957,{"name":"Torvehallerne","amenity":"marketplace","opening_hours":"Mo-Th 10:00-19:00; Fr 10:00-20:00; Sa 10:00-18:00; Su 11:00-17:00","website":"https://torvehallernekbh.dk/","nahe":"København"}]
+]

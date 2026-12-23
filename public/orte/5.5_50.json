@@ -1,0 +1,20 @@
+[
+["node-10742941278",50.08859,5.84004,{"operator":"Saveurs des deux Ourthes","amenity":"vending_machine","vending":"eggs;drinks;food","nahe":"Boeur"}],
+["node-11206170208",50.05105,5.51296,{"operator":"Delhaize","amenity":"vending_machine","vending":"drinks;milk;sweets;water","opening_hours":"24/7","nahe":"Lavacherie"}],
+["node-12010079214",50.36792,5.61811,{"operator":"Ferme Bodson","amenity":"vending_machine","vending":"eggs","nahe":"Fays"}],
+["node-12951644492",50.48698,5.76983,{"name":"Les Délices de la Ferme de Belva","shop":"farm","amenity":"ice_cream","produce":"dairy;ice_cream;butter;milk","phone":"+32 87 37 67 77;+32 499 13 51 41","addr:street":"Route de Hautregard","addr:city":"Theux"}],
+["node-14481450957",50.24108,5.50022,{"name":"Gossiau","shop":"farm","nahe":"Rendeux-Bas"}],
+["node-3398902276",50.26224,5.8358,{"shop":"farm","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","nahe":"Ottré"}],
+["node-3929497018",50.26227,5.83585,{"shop":"farm","amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Ottré"}],
+["node-7046405642",50.46969,5.62789,{"name":"Les Prés d'Hurlevent","shop":"farm","organic":"yes","opening_hours":"Sa 12:00-18:00","contact:phone":"+32 499 25 31 28","contact:email":"lespresdhurlevent@hotmail.com","addr:street":"Hurlevent","addr:housenumber":"1","nahe":"Septroux"}],
+["node-7088120596",50.42505,5.57127,{"name":"Les Jardins de Fredisa","shop":"farm","opening_hours":"May-Oct: Sa 09:00-15:00","contact:phone":"+32 479 51 93 59","contact:email":"mathieu-isabelle@hotmail.com","addr:street":"Chemin d'Insegotte","addr:housenumber":"10","nahe":"Filot"}],
+["node-7110448026",50.48737,5.50333,{"name":"Jardin d’Antan","shop":"farm","organic":"yes","website":"https://www.jardindantan.be/","contact:email":"info@jardindantan.be","addr:street":"Grand Route de Liège","addr:housenumber":"6","addr:city":"Anthisnes"}],
+["node-7112415842",50.11672,5.63191,{"name":"XtraMiel","operator":"Pâquet Francis","shop":"farm","craft":"beekeeper;apiculteur","product":"honey;Queen;bees;miel;reines;buckfast;honing","opening_hours":"Mo-Fr 09:00-17:00","contact:phone":"+32 84 46 70 11","contact:mobile":"+32 477 75 80 43","contact:email":"xtramiel@skynet.be","addr:street":"Floumont","addr:housenumber":"115","addr:city":"Ortho"}],
+["node-7717009782",50.11658,5.63091,{"name":"Ferme de la Bèrwète","shop":"farm","organic":"only","addr:street":"Floumont","addr:housenumber":"114","nahe":"Warempage"}],
+["node-7905077463",50.35221,5.86977,{"operator":"La Ferme Dugailliez","amenity":"vending_machine","vending":"milk","nahe":"Bergeval"}],
+["node-9242931816",50.3991,5.60324,{"shop":"farm","nahe":"Ferrières"}],
+["way-1296442886",50.27497,5.65874,{"amenity":"marketplace","vending":"vegetables;cheese;bread","opening_hours":"Apr-Nov We 15:00-18:00; Dec-Mar off","nahe":"Oster"}],
+["way-307288001",50.42901,5.9885,{"shop":"farm","product":"meat","organic":"yes","website":"https://www.fermegrodent.eu/","addr:street":"Route de Spa","addr:housenumber":"52","nahe":"Burnenville"}],
+["way-435884124",50.13532,5.54152,{"name":"La chèvrerie","shop":"farm","organic":"yes","phone":"+32 474 84 98 56","addr:street":"Moulin du Wez","addr:housenumber":"2","addr:city":"La Roche en Ardenne"}],
+["way-591192548",50.193,5.8322,{"name":"Alpagas du Maquis","shop":"farm","website":"https://alpagasdumaquis.be/","nahe":"Montleban"}]
+]

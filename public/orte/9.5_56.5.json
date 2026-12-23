@@ -1,0 +1,19 @@
+[
+["node-10935337655",56.87486,9.79287,{"name":"Jens Bonderup Kjeldsen","operator":"Småskala - Hjortholmvej 78 - 9530 Støvring","shop":"farm","nahe":"Sørup"}],
+["node-12818575506",56.81494,9.6601,{"name":"Løvegårdens glutenfri webshop","shop":"farm","organic":"yes","website":"https://www.loevegaarden.dk/","phone":"+45 61 67 87 50","nahe":"Sønderup"}],
+["node-12870419391",56.53183,9.57124,{"name":"Pøtgaard Fåreost Gårdmejeri","shop":"farm","product":"cheese","website":"https://www.poetgaard.dk/","nahe":"Vammen"}],
+["node-12922175142",56.73437,9.81614,{"name":"Bregnedalsgaard","shop":"farm","nahe":"Vebbestrup"}],
+["node-13078872196",56.77109,9.5683,{"name":"Thomas Ladegaard","shop":"farm","website":"https://ladegaardmikro.dk/","nahe":"Aars"}],
+["node-13084347949",56.90854,9.60152,{"name":"Holmgårds Grønt","shop":"farm","produce":"vegetables","opening_hours":"Th 13:00-20:00","website":"https://www.holmgaardsgroent.dk/","nahe":"Vegger"}],
+["node-5084570939",56.93743,9.81386,{"name":"Café Guldbæk Vingård","shop":"farm","website":"https://guldbaekvingaard.dk/","nahe":"Godthåb"}],
+["node-8202446406",56.65291,9.60605,{"name":"Søndergårdensrapsodi","shop":"farm","product":"colza","website":"https://goforlocal.dk/gaardbutikker/soendergaardens-rapsodi/","phone":"+45 42155157","nahe":"Hvilsom"}],
+["node-8217908132",56.6529,9.60608,{"name":"Søndergårdensrapsodi","shop":"farm","product":"colza","website":"https://goforlocal.dk/gaardbutikker/soendergaardens-rapsodi/","phone":"+45 42155157","nahe":"Hvilsom"}],
+["node-8662227436",56.51277,9.80383,{"name":"Frilandsgartneriet Bod i Dytmærsken i Randers","shop":"farm","nahe":"Sønderbæk"}],
+["node-8707635364",56.91836,9.54753,{"name":"Søgaard Lam","shop":"farm","product":"meat","nahe":"Vegger"}],
+["node-8710167089",56.50373,9.64121,{"name":"Radissen","shop":"farm","phone":"+45 60922709","nahe":"Ørum"}],
+["node-8813095387",56.7452,9.59323,{"name":"Jensens Frilandsgrise","shop":"farm","produce":"pork","product":"meat","website":"https://www.jensensfrilandsgrise.dk/","nahe":"Nørager"}],
+["node-9312307409",56.65259,9.59291,{"name":"Damgaardens kød & grønt","shop":"farm","product":"beef","nahe":"Hvilsom"}],
+["node-9320849447",56.76658,9.86606,{"name":"Madgården","shop":"farm","nahe":"Arden"}],
+["node-9330398964",56.96865,9.67397,{"name":"Gårdejer Karsten Nygaard Jensen","shop":"farm","nahe":"Nibe"}],
+["node-9650514115",56.65207,9.74519,{"name":"Hannes æg","shop":"farm","product":"eggs","nahe":"Hørby"}]
+]

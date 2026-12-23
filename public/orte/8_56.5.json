@@ -1,0 +1,13 @@
+[
+["node-12091924077",56.52531,8.49515,{"shop":"farm","nahe":"Gudum"}],
+["node-12901990956",56.69854,8.21308,{"name":"Bagekassen","shop":"farm","product":"bread","nahe":"Thyborøn"}],
+["node-12962276579",56.78102,8.23213,{"name":"Vester Krogsgaard","shop":"farm","nahe":"Agger"}],
+["node-13788930013",56.50391,8.1462,{"operator":"Rikke og Franks Svineri","shop":"farm","nahe":"Ferring"}],
+["node-366678227",56.54671,8.17126,{"name":"Brænde-Holz","shop":"farm","nahe":"Klinkby"}],
+["node-4294642384",56.642,8.49651,{"name":"Floulev kræmmermarked","amenity":"marketplace","nahe":"Hvidbjerg"}],
+["node-5450912941",56.55663,8.38503,{"name":"Nr. Nissum Håndbryg Gårdbutik","shop":"farm","craft":"brewery","website":"https://nrnissumhaandbryg.dk/","nahe":"Nørre Nissum"}],
+["node-8811298758",56.89742,8.45898,{"name":"Vester Krogsgaard","shop":"farm","product":"meat","website":"https://www.vesterkrogsgaard.dk/","nahe":"Snedsted"}],
+["node-9311471647",56.87313,8.43717,{"name":"THY ØKOBÆR Salgsbod","shop":"farm","product":"berries","phone":"+45 21762920","nahe":"Snedsted"}],
+["node-9311471663",56.81195,8.45088,{"name":"Galgebakkens Hjortefarm","shop":"farm","product":"deer_meat","website":"https://galgebakkens-smedie.dk/hjortekoed/","nahe":"Bedsted Thy"}],
+["node-9311568471",56.88691,8.48933,{"name":"Holmegårdsvejen Dexter","shop":"farm","nahe":"Snedsted"}]
+]

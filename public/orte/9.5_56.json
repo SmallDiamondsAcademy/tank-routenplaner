@@ -1,0 +1,23 @@
+[
+["node-10080203128",56.23521,9.54544,{"shop":"farm","nahe":"Lemming"}],
+["node-10780522102",56.39353,9.5985,{"name":"Moesgaard bær og grønt","shop":"farm","product":"strawberries","description":"pluk-selv","website":"http://xn--plukselvjordbr-djb.dk/","phone":"+45 24250141","nahe":"Bjerring"}],
+["node-12843767704",56.09191,9.75317,{"name":"Rye Nørskov Gods Gårdbutik","shop":"farm","produce":"meat","opening_hours":"Mo-Su 08:00-20:00","website":"https://rye-noerskov.dk/gardbutikken/","nahe":"Ry"}],
+["node-13509418970",56.26462,9.69685,{"name":"Tvilum Cafe og Gårdbutik","shop":"farm","amenity":"cafe","website":"https://tvilumcafebutik.dk/","phone":"+45 22309265","email":"info@tvilumcafebutik.dk","nahe":"Horn"}],
+["node-13944199555",56.2964,9.67017,{"shop":"farm","nahe":"Grønbæk"}],
+["node-3402667497",56.08101,9.56541,{"name":"Salten Marked","amenity":"marketplace","nahe":"Salten"}],
+["node-4076927187",56.1009,9.53886,{"name":"Gothenborg Landkøkken","shop":"farm","amenity":"events_venue","website":"https://gothenborg.dk/landkoekken","phone":"+45 20438014","nahe":"Them"}],
+["node-5633455629",56.07276,9.5119,{"name":"Silkeborg Rovfugleshow og Bisonfarm","shop":"farm","produce":"bison","website":"https://silkeborg-rovfugleshow.dk/da/bisonfarmen/","phone":"+45 20657620","nahe":"Them"}],
+["node-7934532553",56.04956,9.88866,{"name":"Møllebrogaard","shop":"farm","website":"http://moellebrogaard.dk/","nahe":"Vrold"}],
+["node-8662220216",56.45572,9.89119,{"name":"Rixgaarden","shop":"farm","product":"meat","website":"http://rixgaarden.dk/","nahe":"Tånum"}],
+["node-8662227421",56.40977,9.80372,{"name":"Hovgården","shop":"farm","website":"http://hovgaarden.weebly.com/","nahe":"Ulstrup"}],
+["node-8665305340",56.10089,9.539,{"name":"Gothenborg Gårdbutik","operator":"Gothenborg","shop":"farm","product":"chicken","organic":"only","opening_hours":"Mo-Tu,Su off; We-Fr 11:00-17:00; Sa 09:00-13:00","website":"https://gothenborg.dk/gaardbutik/","phone":"+4520438014","nahe":"Them"}],
+["node-8689073920",56.34121,9.52625,{"name":"Højvang Økologi","shop":"farm","organic":"yes","website":"https://hojvang-okologi.dk/","phone":"+45 20778347","nahe":"Høbjerg"}],
+["node-8689073932",56.47406,9.55633,{"name":"Stalddørssalg af æg","shop":"farm","product":"egg","nahe":"Vejrumbro"}],
+["node-9167377199",56.25447,9.70935,{"name":"Horn Skovgård","shop":"farm","opening_hours":"\"by appointment\"","website":"https://www.bricksite.com/horn-skovgaard","nahe":"Horn"}],
+["node-9238134566",56.31331,9.92593,{"name":"Landmand Lars Rasmussen","operator":"Småskala - Kirkeskovvej 85 B - Hammel","shop":"farm","product":"chicken_meat","nahe":"Lyngå"}],
+["node-9238481069",56.24283,9.55042,{"name":"Kastanjegården","shop":"farm","website":"https://www.kastanjegaard.dk/","phone":"+45 29444303","nahe":"Lemming"}],
+["node-9241890775",56.20668,9.63802,{"name":"PølseMageriet","shop":"farm","product":"meat","website":"https://polsemageriet.dk/","nahe":"Grauballe"}],
+["node-9284260547",56.37111,9.97868,{"name":"John Engsig","operator":"Småskala - Lindkjærvej 52 - Hadsten","shop":"farm","product":"meat","phone":"+45 40872017","nahe":"Lerbjerg"}],
+["node-9554704848",56.26039,9.545,{"name":"Holms Bøffer","shop":"farm","product":"beef","phone":"+45 23431207","nahe":"Lemming"}],
+["way-1527622321",56.30219,9.64674,{"name":"Kongensbro Marked","operator":"Motor og Traktorklubben Jylland","amenity":"marketplace","description":"Agricultural marketplace and event venue for vintage tractors.","website":"https://www.mtkj.dk/","nahe":"Grønbæk"}]
+]

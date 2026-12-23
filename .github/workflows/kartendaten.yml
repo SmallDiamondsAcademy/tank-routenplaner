@@ -1,0 +1,44 @@
+# Holt einmal im Monat Hofläden, Hofautomaten, Imkereien, Manufakturen und Wochenmärkte aus OpenStreetMap
+# und legt sie als kleine Dateien in public/orte/ ab. So braucht die App dafür keinen fremden Kartendienst,
+# der gerade überlastet sein kann. Auszüge: download.geofabrik.de, Daten © OpenStreetMap-Mitwirkende (ODbL).
+name: Kartendaten erneuern
+
+on:
+  schedule:
+    - cron: '23 3 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: kartendaten-${{ github.ref }}
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Auszüge laden und filtern
+        run: |
+          mkdir -p /tmp/osm && cd /tmp/osm
+          for land in germany netherlands belgium luxembourg austria switzerland denmark; do
+            curl -fsSL --retry 3 -A 'goldroute-kartendaten' -o land.pbf "https://download.geofabrik.de/europe/$land-latest.osm.pbf"
+            osmium tags-filter --no-progress -O -o klein.pbf land.pbf nwr/shop nwr/craft nwr/man_made=works nwr/amenity=marketplace,vending_machine n/place=city,town,village,suburb
+            rm land.pbf
+            osmium export --no-progress -O -u type_id -f geojsonseq -o "$land.geojsonseq" klein.pbf
+            rm klein.pbf
+          done
+      - run: node scripts/orte-bauen.mjs public/orte /tmp/osm/*.geojsonseq
+      - name: Speichern
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/orte
+          git diff --cached --quiet && exit 0
+          git commit -m 'Kartendaten aus OpenStreetMap erneuert'
+          git push

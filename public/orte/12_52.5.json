@@ -1,0 +1,6 @@
+[
+["node-10198635796",52.61965,12.34367,{"name":"Wild and Taste","operator":"Ralf Oehme","shop":"farm","product":"meat","description":"Hofladen, Café & Imbiss","website":"https://wildandtaste.de/","phone":"+49 152 09681954","email":"info@wildandtaste.de","addr:street":"Semliner Straße","addr:housenumber":"42","addr:city":"Rathenow"}],
+["node-3151301273",52.7414,12.41922,{"name":"Hofgut Neuwerder","operator":"SaBeKo GmbH & Co. KG","shop":"farm","organic":"only","contact:website":"https://www.hofgut-neuwerder.de","contact:phone":"+49 33875 903535","addr:street":"Kastanienweg","addr:housenumber":"10","addr:city":"Gollenberg"}],
+["node-6698237062",52.67279,12.31999,{"shop":"farm","produce":"vegetable;milk","opening_hours":"Th 13:00-16:00","nahe":"Hohennauen"}],
+["way-128177174",52.6142,12.00116,{"name":"Bioladen","shop":"farm","addr:street":"Storkauer Dorfstraße","addr:housenumber":"1","addr:city":"Tangermünde"}]
+]

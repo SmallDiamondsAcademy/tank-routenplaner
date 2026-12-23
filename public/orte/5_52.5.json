@@ -1,0 +1,15 @@
+[
+["node-10980070032",52.70077,5.0564,{"name":"Vriend-aardbeien","shop":"farm","website":"https://www.vriend-aardbeien.nl/","nahe":"Nibbixwoud"}],
+["node-11697426043",52.51035,5.47639,{"name":"Zaterdag markt","amenity":"marketplace","opening_hours":"Sa 08:30-16:00","addr:street":"Agorahof","nahe":"Lelystad"}],
+["node-13275845650",52.97779,5.44586,{"name":"Versmarkt De 3 Ambachten","amenity":"marketplace","website":"https://de3ambachten.nl","phone":"+31 515 54 1534","addr:street":"Begine","addr:housenumber":"52","addr:city":"Workum"}],
+["node-13329869050",52.80542,5.02007,{"name":"Rustpunt Camperplaatst bij Sijm","brand":"Rustpunt.nu","shop":"farm","amenity":"cafe","website":"https://www.dewieringer.nl","nahe":"Middenmeer"}],
+["node-13514312778",52.67567,5.21376,{"name":"Zorgboerderij 't Radje","operator":"Willem Koopman","shop":"farm","nahe":"Venhuizen"}],
+["node-14014472755",52.67497,5.20004,{"name":"Van der Aarde boerderijautomaat","shop":"farm","opening_hours":"24/7","website":"https://vanderaarde.nl","phone":"+31 6 24801559","addr:street":"De Hout","addr:housenumber":"13","addr:city":"Hem"}],
+["node-2797341541",52.65505,5.15361,{"name":"Zuiderzeeboerderijwinkel","shop":"farm","opening_hours":"Fr-Sa 10:00-16:00","website":"https://zuiderzeeboerderijwinkel.nl","phone":"+31 6 41187848","addr:street":"Hemweg","addr:housenumber":"8A","addr:city":"Wijdenes"}],
+["node-2810883899",52.70122,5.14911,{"name":"Honing Metaal","craft":"metal_construction","addr:street":"Korenmarkt","addr:housenumber":"1","addr:city":"Zwaagdijk-Oost"}],
+["node-2813063502",52.71645,5.11205,{"name":"Age's Groenten en Fruit Stalletje","shop":"farm","addr:street":"Notweg","addr:housenumber":"5","addr:city":"Hauwert"}],
+["node-2875613141",52.50888,5.00545,{"name":"Veemarkt Purmerend","amenity":"marketplace","addr:street":"Volume","addr:housenumber":"132A","addr:city":"Purmerend"}],
+["node-4358016606",52.51354,5.04757,{"name":"Kaasmarkten Edam","amenity":"marketplace","nahe":"Edam"}],
+["node-6603383063",52.65243,5.08565,{"name":"Weekmarkt Kersenboogerd","operator":"Gemeente Hoorn","amenity":"marketplace","opening_hours":"Tu 09:00-16:00","nahe":"Hoorn"}],
+["way-1392291486",52.65724,5.05613,{"name":"Markt","amenity":"marketplace","opening_hours":"We 09:00-17:00","nahe":"Hoorn"}]
+]

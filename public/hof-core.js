@@ -164,6 +164,7 @@ export function oeffnungDeutsch(oh) {
       .replace(/\b(Mar|May|Oct|Dec)\b/g, (m) => MONATE_DE[m])
       .replace(/\b(off|closed)\b/gi, 'zu')
       .replace(/\bopen\b/gi, 'offen')
+      .replace(/\bsunrise\b/gi, 'Sonnenaufgang').replace(/\bsunset\b/gi, 'Sonnenuntergang')
       .replace(/"/g, '') // Bemerkungen wie "nach Vereinbarung"
       .replace(/(\d)-(\d)/g, '$1–$2')
       .replace(/([A-Za-zä])-([A-Za-zä])/g, '$1–$2'))

@@ -10,6 +10,9 @@ import { TAGE, TAG_NAMEN, planAus, wocheAus } from './oeffnung-core.js';
 import { alsFormular, osmAus, vorhandeneHoefe } from './hof-vorhanden.js';
 import { FESTE_MAX, FEST_TITEL_MAX, FEST_TEXT_MAX, FEST_ZEIT_MAX, plusTage } from './hof-feste.js';
 
+import { MAERKTE_MAX, MARKT_NAME_MAX, marktPlan, tageText } from './hof-maerkte.js';
+import { artName, ortText } from './hof-arten.js';
+
 const KEY = 'tankplaner-hof-schluessel';
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -102,7 +105,7 @@ function trefferHtml(h) {
   const nr = gefunden.push(h) - 1;
   const wo = [h.adresse, h.ort].filter(Boolean).join(', ');
   const km = h.km.toLocaleString('de-DE', { maximumFractionDigits: 1 });
-  return `<li><div><strong>${esc(h.name)}</strong><span class="meta small">${h.art === 'automat' ? 'Automat · ' : ''}${wo ? `${esc(wo)} · ` : ''}${km} km entfernt</span></div>
+  return `<li><div><strong>${esc(h.name)}</strong><span class="meta small">${h.art !== 'hofladen' ? `${artName(h)} · ` : ''}${wo ? `${esc(wo)} · ` : ''}${km} km entfernt</span></div>
     ${h.eingetragen ? '<span class="meta small">Schon selbst eingetragen. Nutze den Bearbeitungslink.</span>'
     : `<button type="button" class="ghost compact" data-mein-hof="${nr}">Das ist mein Hof</button>`}</li>`;
 }
@@ -411,6 +414,102 @@ function festeBinden() {
   });
 }
 
+// ---------- Wochenmärkte ----------
+// Je Markt: Name, Ort, Markttage und eine Uhrzeit für alle Tage. Aus der Karte gewählte Märkte bringen Tage und Zeit mit;
+// haben sie je Tag andere Zeiten, bleibt der ganze Plan erhalten, solange niemand etwas ändert.
+
+const MARKT_KM = 30;
+let maerkte = [];
+let marktTreffer = [];
+
+function marktZumBearbeiten(m) {
+  const w = wocheAus(m.plan || '')?.woche || {};
+  const tage = TAGE.filter((t) => w[t]?.length);
+  const [von, bis] = tage.length ? w[tage[0]][0] : ['08:00', '13:00'];
+  return { name: m.name || '', ort: m.ort || '', osm: m.osm || '', plan: m.plan || '', tage, von, bis };
+}
+const planVon = (m) => m.plan || planAus(Object.fromEntries(TAGE.map((t) => [t, m.tage.includes(t) ? [[m.von, m.bis]] : []])));
+const maerkteDaten = () => maerkte.map((m) => ({ name: m.name, ort: m.ort, osm: m.osm, plan: planVon(m) }));
+
+function maerkteZeigen() {
+  $('#hof-markt-liste').innerHTML = maerkte.map((m, i) => `<div class="hof-special" data-i="${i}">
+      ${m.osm ? '<p class="meta small">✓ Mit dem Markt auf der Karte verknüpft</p>' : ''}
+      <div class="row">
+        <label class="wide">Name des Markts <input data-feld="name" maxlength="${MARKT_NAME_MAX}" value="${esc(m.name)}" placeholder="z. B. Wochenmarkt Rathausplatz"></label>
+        <label class="wide">Ort <input data-feld="ort" maxlength="60" value="${esc(m.ort)}"></label>
+      </div>
+      <div class="hof-checks" role="group" aria-label="Markttage">${TAGE.map((t) => `<label class="hof-check"><input type="checkbox" data-tag="${t}" ${m.tage.includes(t) ? 'checked' : ''}> <span>${TAG_NAMEN[t]}</span></label>`).join('')}</div>
+      <div class="row">
+        <label>Von <input type="time" data-feld="von" value="${esc(m.von)}"></label>
+        <label>Bis <input type="time" data-feld="bis" value="${esc(m.bis)}"></label>
+      </div>
+      <p class="meta small" data-markt-plan>${esc(tageText(planVon(m)))}</p>
+      <button type="button" class="ghost compact danger-text" data-markt-weg="${i}">Markt entfernen</button>
+    </div>`).join('');
+  $('#hof-markt-neu').hidden = maerkte.length >= MAERKTE_MAX;
+}
+
+async function maerkteSuchen() {
+  const status = $('#hof-maerkte-status');
+  if (!lage) { status.textContent = 'Setz bitte zuerst oben die Nadel auf deinen Hof, dann suchen wir drumherum.'; return; }
+  const knopf = $('#hof-maerkte-suchen');
+  knopf.disabled = true;
+  status.textContent = 'Suche Wochenmärkte …';
+  try {
+    const res = await fetch(`/api/hof-umkreis?lat=${lage[0]}&lon=${lage[1]}&km=${MARKT_KM}`);
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Die Karte antwortet gerade nicht.');
+    marktTreffer = body.maerkte || [];
+    status.textContent = marktTreffer.length ? `${marktTreffer.length} Märkte im Umkreis von ${MARKT_KM} km. Tipp an, wo du stehst.` : 'Hier kennt die Karte noch keinen Wochenmarkt. Trag ihn unten selbst ein.';
+    marktTrefferZeigen();
+  } catch (err) {
+    status.textContent = err.message;
+  } finally {
+    knopf.disabled = false;
+  }
+}
+
+function marktTrefferZeigen() {
+  const drin = new Set(maerkte.map((m) => m.osm));
+  $('#hof-maerkte-treffer').innerHTML = marktTreffer.map((m, i) => (drin.has(osmAus(m.id)) ? '' : `<li><div><strong>${esc(m.name)}</strong><span class="meta small">${[ortText(m), tageText(marktPlan(m.oeffnungszeiten)), `${m.entfernungKm.toLocaleString('de-DE')} km`].filter(Boolean).map(esc).join(' · ')}</span></div>
+    ${maerkte.length < MAERKTE_MAX ? `<button type="button" class="ghost compact" data-markt-dazu="${i}">Hier stehe ich</button>` : ''}</li>`)).join('');
+}
+
+function maerkteBinden() {
+  $('#hof-maerkte-suchen').addEventListener('click', maerkteSuchen);
+  $('#hof-markt-neu').addEventListener('click', () => {
+    maerkte.push(marktZumBearbeiten({}));
+    maerkteZeigen();
+    $('#hof-markt-liste').lastElementChild.querySelector('[data-feld="name"]').focus();
+  });
+  $('#hof-maerkte-treffer').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-markt-dazu]');
+    if (!b) return;
+    const m = marktTreffer[Number(b.dataset.marktDazu)];
+    maerkte.push(marktZumBearbeiten({ name: m.name, ort: m.ort || m.nahe || '', osm: osmAus(m.id), plan: marktPlan(m.oeffnungszeiten) }));
+    maerkteZeigen();
+    marktTrefferZeigen();
+  });
+  const box = $('#hof-markt-liste');
+  box.addEventListener('input', (e) => {
+    const zeile = e.target.closest('[data-i]');
+    const m = maerkte[Number(zeile?.dataset.i)];
+    if (!m) return;
+    const { feld, tag } = e.target.dataset;
+    if (feld) m[feld] = e.target.value;
+    if (tag) m.tage = TAGE.filter((t) => (t === tag ? e.target.checked : m.tage.includes(t)));
+    if (tag || feld === 'von' || feld === 'bis') m.plan = '';
+    zeile.querySelector('[data-markt-plan]').textContent = tageText(planVon(m));
+  });
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-markt-weg]');
+    if (!b) return;
+    maerkte.splice(Number(b.dataset.marktWeg), 1);
+    maerkteZeigen();
+    marktTrefferZeigen();
+  });
+}
+
 // ---------- Öffnungszeiten als Wochenplan ----------
 // Pro Tag: Haken „offen“, ein Zeitfenster und auf Wunsch ein zweites (Mittagspause).
 
@@ -492,7 +591,7 @@ function formularDaten() {
     strasse: f.strasse.value, plz: f.plz.value, ort: f.ort.value,
     lat: lage?.[0], lng: lage?.[1], osm,
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
-    mehr: f.mehr.value, sortiment, specials, feste,
+    mehr: f.mehr.value, sortiment, specials, feste, maerkte: maerkteDaten(),
     oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, telefon: f.telefon.value, kontaktmail: f.kontaktmail.value,
     beschreibung: f.beschreibung.value, email: f.email.value, zustimmung: f.zustimmung.checked, fax: f.fax.value,
   };
@@ -512,6 +611,8 @@ function formularFuellen(d, email) {
   tabelleZeigen();
   specialsZeigen();
   festeZeigen();
+  maerkte = (d.maerkte || []).map(marktZumBearbeiten);
+  maerkteZeigen();
   if (typeof d.lat === 'number') setzeLage([d.lat, d.lng]);
 }
 
@@ -826,6 +927,8 @@ function init() {
   specialsBinden();
   festeZeigen();
   festeBinden();
+  maerkteZeigen();
+  maerkteBinden();
   zeitenBinden();
   vorhandenBinden();
   karte();

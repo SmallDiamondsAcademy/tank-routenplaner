@@ -1,0 +1,13 @@
+[
+["node-10873855452",52.98143,11.10256,{"name":"Hof Kuhnle - Spargel und Heidelbeeren","shop":"farm","opening_hours":"May-Jun 09:00-13:00","website":"https://www.service-vom-hof.de/?m=b&b=106&o=47","nahe":"Lübeln"}],
+["node-10877142321",52.85287,11.13122,{"name":"Salzwedeler Wochenmarkt","amenity":"marketplace","opening_hours":"Th 08:00-14:00","website":"https://bauernmarkt-salzwedel.de/","nahe":"Böddenstedt"}],
+["node-10877155121",52.96744,11.15553,{"name":"Wochenmarkt in Lüchow","amenity":"marketplace","opening_hours":"We,Sa 07:00-13:00","website":"https://www.elbtalaue.de/home/aktuelles/pressearchiv/-1326.aspx","nahe":"Lüchow"}],
+["node-11225246805",52.62101,11.3616,{"name":"Ökohof Grüner Bulle","operator":"Ökohof Grüner Bulle GbR","shop":"farm","website":"https://gruenerbulle.de/","phone":"+49 39080 3482","mobile":"+49 15751947036","email":"info@gruenerbulle.de","nahe":"Klein Engersen"}],
+["node-13808155808",52.97674,11.09512,{"name":"Hofladen","shop":"farm","nahe":"Lübeln"}],
+["node-1500643146",52.60553,11.29491,{"name":"Imkerei Mühe","operator":"Dr.med.vet. Hanno Mühe","craft":"beekeeper","contact:phone":"+49 39085 380","addr:street":"Hauptstraße","addr:housenumber":"4","addr:city":"Gardelegen"}],
+["node-3606569195",52.99882,11.01656,{"name":"Solawi Marlin","operator":"Hofgemeinschaft Marlin GbR","shop":"farm","organic":"only","website":"https://solawi-marlin.de","phone":"+49 5849 6139847","email":"solawi-marlin@posteo.de","addr:street":"Marlin","addr:housenumber":"9","addr:city":"Waddeweitz"}],
+["node-5810288253",52.85651,11.15039,{"operator":"Güldenpfening & Wollert GbR","amenity":"vending_machine","vending":"milk","nahe":"Neustadt"}],
+["node-7844583210",52.96374,11.16544,{"name":"Eierautomat","amenity":"vending_machine","vending":"eggs;meat","nahe":"Lüchow"}],
+["node-8587263540",52.94529,11.01539,{"operator":"Biohof Zeetze  - Henning Schulz","amenity":"vending_machine","vending":"potatoes","organic":"only","opening_hours":"24/7","nahe":"Zeetze"}],
+["node-8991429181",52.97647,11.16472,{"operator":"Hof Altrogge","amenity":"vending_machine","vending":"eggs","nahe":"Tarmitz"}]
+]

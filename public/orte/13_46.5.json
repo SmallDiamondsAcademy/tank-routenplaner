@@ -1,0 +1,14 @@
+[
+["node-10580995974",46.79833,13.49703,{"name":"Spittaler Wochenmarkt","amenity":"marketplace","opening_hours":"Th 07:00-12:00; PH off || We 07:00-12:00 \"wenn Do Feiertag\"","website":"https://www.millstaettersee.com/de/spittal-an-der-drau/events/spittaler-wochenmarkt.html","nahe":"Spittal an der Drau"}],
+["node-11209616438",46.63215,13.35707,{"name":"Schatzkammer","operator":"Hotel Lerchenhof","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","addr:street":"Untermöschach","addr:housenumber":"8","addr:city":"Hermagor"}],
+["node-12137513990",46.84434,13.45111,{"shop":"farm","website":"https://www.bauernhof-stauder.at/","addr:housenumber":"21","addr:place":"Hühnersberg"}],
+["node-12709468853",46.67776,13.00404,{"amenity":"vending_machine","vending":"food;eggs;joghurt","nahe":"Kötschach"}],
+["node-13072369002",46.73338,13.11764,{"name":"Binterhof Fam. Mosser","shop":"farm","addr:street":"Feistritz","addr:housenumber":"4","nahe":"Feistritz"}],
+["node-1307947612",46.93829,13.18928,{"name":"Bauernladen Walter","shop":"farm","nahe":"Räuflach"}],
+["node-5905808036",46.88645,13.03704,{"name":"Hofladen Steirerstadl","shop":"farm","opening_hours":"Fr 13:00 - 18:00;\nSa 09:00 - 13:00;\nSu 09:00 - 12:00","nahe":"Stall"}],
+["node-7657020404",46.82002,13.45396,{"name":"Hofladen","shop":"farm","addr:city":"Lendorf"}],
+["node-8986500546",46.73307,13.11811,{"name":"Hofladen Binter-Hof","shop":"farm","opening_hours":"24/7","website":"https://www.binterhof.at/","addr:street":"Feistritz","addr:housenumber":"34","addr:city":"Berg im Drautal"}],
+["way-136912396",46.59546,13.1345,{"name":"Käsestube","shop":"farm","opening_hours":"24/7","website":"http://www.straniger-alm.at","phone":"+43 680 2220262","nahe":"Goderschach"}],
+["way-241943498",46.62332,13.37258,{"name":"Imkerei Segner","shop":"yes","website":"https://segner.at/","phone":"+43 4282 2196","nahe":"Hermagor"}],
+["way-370826077",46.83123,13.44762,{"name":"Neuwirt","shop":"farm","addr:housenumber":"3","addr:city":"Lendorf","addr:place":"Feicht"}]
+]

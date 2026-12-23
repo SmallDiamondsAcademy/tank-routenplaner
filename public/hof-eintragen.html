@@ -29,7 +29,7 @@
   </header>
   <main class="legal hof-seite">
     <div class="card">
-      <p class="eyebrow">Für Hofläden, Erzeuger und Hofautomaten</p>
+      <p class="eyebrow">Für Hofläden, Imkereien, Manufakturen und Hofautomaten</p>
       <h2 id="hof-titel">Dein Hof in der App</h2>
       <p id="hof-intro">Wer mit der Goldroute unterwegs ist, sieht Hofläden direkt an seiner Strecke und plant mit der „Hoftour“ seinen Einkauf.
         Trag deinen Hof <strong>kostenlos</strong> ein: Lage, Öffnungszeiten und deine Produkte, gern mit Preisliste.
@@ -70,6 +70,8 @@
           <select name="art">
             <option value="hofladen">Hofladen</option>
             <option value="automat">Hofautomat</option>
+            <option value="imkerei">Imkerei</option>
+            <option value="manufaktur">Manufaktur (Senf, Öl, Käse …)</option>
           </select>
         </label>
       </div>
@@ -137,6 +139,17 @@
         <div class="hof-special-vorschlaege" id="hof-fest-vorschlaege" aria-label="Vorschläge"></div>
         <div id="hof-fest-liste"></div>
         <button type="button" class="ghost compact" id="hof-fest-neu">＋ Termin hinzufügen</button>
+      </fieldset>
+
+      <fieldset class="hof-specials" id="hof-maerkte-box">
+        <legend>🥕 Auf dem Wochenmarkt <span class="meta">(optional, kostenlos)</span></legend>
+        <p class="meta">Stehst du auch auf Wochenmärkten? Trag sie ein, dann sehen Nutzer dich auch dort als Anbieter.
+          Wähl den Markt am besten aus der Liste, nur dann erscheinst du direkt beim Markt auf der Karte.</p>
+        <button type="button" class="ghost compact" id="hof-maerkte-suchen">Märkte in der Nähe suchen</button>
+        <p id="hof-maerkte-status" class="meta small" role="status" aria-live="polite"></p>
+        <ul id="hof-maerkte-treffer" class="hof-treffer"></ul>
+        <div id="hof-markt-liste"></div>
+        <button type="button" class="ghost compact" id="hof-markt-neu">＋ Markt selbst eintragen</button>
       </fieldset>
 
       <h3>Wann und wie erreichbar?</h3>

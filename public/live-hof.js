@@ -6,9 +6,11 @@
 // die man antippt, um zu sehen, was es dort gibt. Höchstens TIPP_MAX pro Fahrt und mit TIPP_ABSTAND_MS Pause.
 import { produkt } from './hof-produkte.js';
 import { treffer, offenJetzt, oeffnungDeutsch, zeitenText, statusZeile, hofVoraus, besondererVoraus, tippAngebot, specialVoraus } from './hof-core.js';
-import { hoefeDerRoute, loadList, specialBoxHtml, festBoxHtml } from './hoflaeden.js';
+import { hoefeDerRoute, maerkteDerRoute, marktHtml, aufMaerktenHtml, loadList, specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { preisText, zeitraumText, aktuelleSpecials } from './hof-specials.js';
-import { kontaktHtml } from './hof-kontakt.js';
+import { kontaktHtml, telHref } from './hof-kontakt.js';
+import { artName, artIcon, ortText } from './hof-arten.js';
+import { marktTermin, marktVoraus, terminText } from './hof-maerkte.js';
 import { locate } from './live-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -17,9 +19,12 @@ const HINT_MS = 25000;
 const TIPP_MS = 40000; // zugeklappt verschwindet der Tipp nach 40 s, aufgeklappt bleibt er bis „Weiter“
 const TIPP_MAX = 3;
 const TIPP_ABSTAND_MS = 10 * 60 * 1000;
+const MARKT_MAX = 2; // laufende Wochenmärkte pro Fahrt
 const SPECIAL_MAX = 3; // Saison-Specials: eigene Grenze, damit sie nicht hinter den Tipps verschwinden
 const SPECIAL_ABSTAND_MS = 5 * 60 * 1000;
 
+let maerkte = []; // Wochenmärkte, ebenfalls mit routeKm
+let maerkteGezeigt = 0;
 let hoefe = []; // mit routeKm auf der aktuellen Route
 let layer = null;
 let map = null;
@@ -38,6 +43,8 @@ export async function hofStart({ map: m, route, track: t, stop, stopId: vorab = 
   map = m;
   const my = ++run;
   hoefe = [];
+  maerkte = [];
+  maerkteGezeigt = 0;
   // Schon eingeplante Einkaufs-Stopps nicht noch einmal vorschlagen, und nichts, was es dort ohnehin gibt.
   gezeigt = new Set([...(vorab ? [vorab] : []), ...eingeplant.map((g) => g.id)]);
   abgedeckt = new Set(eingeplant.flatMap((g) => g.produkte || []));
@@ -49,6 +56,7 @@ export async function hofStart({ map: m, route, track: t, stop, stopId: vorab = 
   hideHint();
   layer = window.L && map ? L.layerGroup().addTo(map) : null;
   let list = hoefeDerRoute();
+  let maerkteListe = maerkteDerRoute();
   if (!list) {
     try {
       const res = await fetch('/api/hoflaeden', {
@@ -56,13 +64,16 @@ export async function hofStart({ map: m, route, track: t, stop, stopId: vorab = 
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ coords: route.coords, distanceKm: route.distanceKm }),
       });
-      list = res.ok ? (await res.json()).hoflaeden : [];
+      const body = res.ok ? await res.json() : {};
+      list = body.hoflaeden || [];
+      maerkteListe = body.maerkte || [];
     } catch {
       list = []; // ohne Hofläden fährt die Navigation ganz normal
     }
   }
   if (my !== run) return;
   hoefe = (list || []).map((h) => ({ ...h }));
+  maerkte = maerkteListe.map((m) => ({ ...m }));
   place();
 }
 
@@ -78,12 +89,13 @@ export function hofEnde() {
   layer?.remove();
   layer = null;
   hoefe = [];
+  maerkte = [];
 }
 
 // Bei jeder Position: stillen Hinweis zeigen, wenn ein passender Hof näher kommt; sonst ab und zu einen
 // besonderen Hof als Tipp. Ein sichtbarer Hinweis wird nicht überschrieben.
 export function hofUpdate(progressKm, now = new Date()) {
-  if (!hoefe.length) return;
+  if (!hoefe.length && !maerkte.length) return;
   const el = $('#live-hof');
   if (el && !el.hidden) return;
   const liste = new Set([...loadList()].filter((id) => !abgedeckt.has(id)));
@@ -93,6 +105,16 @@ export function hofUpdate(progressKm, now = new Date()) {
     gezeigt.add(h.id);
     showHint(h, liste, Math.max(0, h.routeKm - progressKm));
     return;
+  }
+  // Wochenmarkt voraus, der gerade läuft: nur, wenn man etwas einkaufen will.
+  if (liste.size && maerkteGezeigt < MARKT_MAX) {
+    const m = marktVoraus(maerkte.filter((x) => x.id !== stopId), progressKm, { gezeigt, now });
+    if (m) {
+      gezeigt.add(m.id);
+      maerkteGezeigt++;
+      showMarkt(m, Math.max(0, m.routeKm - progressKm), now);
+      return;
+    }
   }
   // Saison-Special eines Hofs voraus (Weihnachtsgänse, Erdbeeren …): kleine Karte, still, auch ohne Einkaufsliste.
   if (specials.anzahl < SPECIAL_MAX && Date.now() - specials.zuletzt >= SPECIAL_ABSTAND_MS) {
@@ -130,7 +152,7 @@ export function hofStopErledigt() {
 
 function place() {
   if (!track) return;
-  for (const h of hoefe) h.routeKm = locate([h.lng, h.lat], track).routeKm;
+  for (const h of [...hoefe, ...maerkte]) h.routeKm = locate([h.lng, h.lat], track).routeKm;
   draw();
 }
 
@@ -138,13 +160,19 @@ function draw() {
   if (!layer) return;
   layer.clearLayers();
   const liste = loadList();
-  for (const h of hoefe) {
+  const now = new Date();
+  // Märkte nur, wenn heute noch Markt ist (oder er schon als Stopp gewählt ist): sonst wäre die Karte voll.
+  const heute = maerkte.filter((m) => {
+    const t = marktTermin(m.oeffnungszeiten, now);
+    return m.id === stopId || (t && t.von.toDateString() === now.toDateString());
+  });
+  for (const h of [...hoefe, ...heute]) {
     const match = treffer(h, liste).length > 0;
     const sp = aktuelleSpecials(h).some((x) => x.laeuft);
     const marker = L.marker([h.lat, h.lng], {
       icon: L.divIcon({
         className: '',
-        html: `<span class="hof-pin${match ? ' match' : ''}${h.id === stopId ? ' stopp' : ''}${sp ? ' special' : ''}" title="${esc(h.name)}">${sp ? '🎁' : '🧺'}</span>`,
+        html: `<span class="hof-pin${match ? ' match' : ''}${h.id === stopId ? ' stopp' : ''}${sp ? ' special' : ''}${h.art === 'markt' ? ' markt' : ''}" title="${esc(h.name)}">${sp ? '🎁' : artIcon(h)}</span>`,
         iconSize: [32, 32], iconAnchor: [16, 16],
       }),
       zIndexOffset: h.id === stopId ? 1200 : match ? 600 : 300,
@@ -172,6 +200,11 @@ function draw() {
 }
 
 export function popupHtml(h, liste = loadList(), now = new Date()) {
+  if (h.art === 'markt') {
+    return `<div class="hof-pop">${marktHtml({ ...h, termin: marktTermin(h.oeffnungszeiten, now) }, { now,
+      lage: `<p class="meta">Umweg ca. ${h.detourMin} Min · ${String(h.detourKm).replace('.', ',')} km</p>`,
+      knoepfe: h.id === stopId ? '<p class="meta"><b>Ist als Zwischenstopp eingeplant.</b></p>' : '<button type="button" class="primary compact" data-hof-stopp>Hinfahren</button>' })}</div>`;
+  }
   const hits = new Set(treffer(h, liste));
   const offen = offenJetzt(h.oeffnungszeiten, now);
   const produkte = h.produkte.length
@@ -180,11 +213,12 @@ export function popupHtml(h, liste = loadList(), now = new Date()) {
   const zeiten = zeitenText(h);
   return `<div class="hof-pop">
       <strong>${esc(h.name)}</strong>
-      <div class="meta">${h.art === 'automat' ? 'Hofautomat' : 'Hofladen'}${h.bio ? ' · Bio' : ''}${h.eingetragen ? (h.bestaetigt ? ' · ✓ bestätigter Hof' : ' · noch nicht bestätigt') : ''}${offen === true ? ' · <b class="ok">jetzt offen</b>' : offen === false ? ' · <b class="zu">jetzt zu</b>' : ''}</div>
+      <div class="meta">${artName(h)}${ortText(h) ? ` · ${esc(ortText(h))}` : ''}${h.bio ? ' · Bio' : ''}${h.eingetragen ? (h.bestaetigt ? ' · ✓ bestätigter Hof' : ' · noch nicht bestätigt') : ''}${offen === true ? ' · <b class="ok">jetzt offen</b>' : offen === false ? ' · <b class="zu">jetzt zu</b>' : ''}</div>
       ${specialBoxHtml(h, now)}${festBoxHtml(h, now)}
       <div class="chips">${produkte}</div>
       ${zeiten ? `<p class="meta">Geöffnet: ${esc(zeiten)}</p>` : '<p class="meta">Öffnungszeiten nicht eingetragen</p>'}
       ${kontaktHtml(h)}
+      ${aufMaerktenHtml(h)}
       <p class="meta">Umweg ca. ${h.detourMin} Min · ${String(h.detourKm).replace('.', ',')} km</p>
       ${h.id === stopId
         ? '<p class="meta"><b>Ist als Zwischenstopp eingeplant.</b></p>'
@@ -203,13 +237,33 @@ function showHint(h, liste, distKm) {
   const el = $('#live-hof');
   if (!el) return;
   const was = treffer(h, liste).map((id) => produkt(id)).filter(Boolean).map((p) => `${p.icon} ${p.label}`).join(', ');
-  el.innerHTML = `<p><span aria-hidden="true">🧺</span> In ${distKm < 1 ? `${Math.round(distKm * 10) * 100} m` : `${Math.round(distKm)} km`}: <strong>${esc(h.name)}</strong><br>
-      <span class="meta">hat ${esc(was)} · Umweg ca. ${h.detourMin} Min</span></p>
+  // Viele Imker verkaufen zu Hause ohne feste Zeiten: dann das dazusagen und, wenn bekannt, das Anrufen anbieten.
+  const offen = offenJetzt(h.oeffnungszeiten);
+  const zeit = offen === true ? 'jetzt offen' : h.oeffnungszeiten || h.rundAngenommen ? '' : 'Öffnungszeiten nicht eingetragen';
+  el.innerHTML = `<p><span aria-hidden="true">${artIcon(h)}</span> In ${entfernung(distKm)}: <strong>${esc(h.name)}</strong><br>
+      <span class="meta">${artName(h)} · hat ${esc(was)} · Umweg ca. ${h.detourMin} Min${zeit ? ` · ${zeit}` : ''}</span>
+      ${offen !== true && h.telefon ? `<br><a href="${esc(telHref(h.telefon))}">📞 Vorher anrufen</a>` : ''}</p>
     <div class="live-stau-btns">
       <button type="button" class="primary compact" data-hof="ja">Hinfahren</button>
       <button type="button" class="ghost compact" data-hof="nein">Weiter</button>
     </div>`;
   el.querySelector('[data-hof="ja"]').addEventListener('click', () => goTo(h));
+  el.querySelector('[data-hof="nein"]').addEventListener('click', hideHint);
+  el.hidden = false;
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(hideHint, HINT_MS);
+}
+
+function showMarkt(m, distKm, now) {
+  const el = $('#live-hof');
+  if (!el) return;
+  el.innerHTML = `<p><span aria-hidden="true">🥕</span> In ${entfernung(distKm)}: <strong>${esc(m.name)}</strong>${ortText(m) ? ` ${esc(ortText(m))}` : ''}<br>
+      <span class="meta">${esc(terminText(marktTermin(m.oeffnungszeiten, now), now))} · Umweg ca. ${m.detourMin} Min${m.haendler.length ? ` · mit ${esc(m.haendler.slice(0, 2).map((h) => h.name).join(', '))}` : ''}</span></p>
+    <div class="live-stau-btns">
+      <button type="button" class="primary compact" data-hof="ja">Hinfahren</button>
+      <button type="button" class="ghost compact" data-hof="nein">Weiter</button>
+    </div>`;
+  el.querySelector('[data-hof="ja"]').addEventListener('click', () => goTo(m));
   el.querySelector('[data-hof="nein"]').addEventListener('click', hideHint);
   el.hidden = false;
   clearTimeout(hintTimer);

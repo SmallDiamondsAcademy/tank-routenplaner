@@ -1,0 +1,9 @@
+[
+["node-2408012236",53.47827,11.65431,{"shop":"farm","organic":"Milchtankstelle","nahe":"Raduhn"}],
+["node-2470863375",53.27914,11.56351,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"Tu 06:00-13:00","nahe":"Grabow"}],
+["node-4902702875",53.18998,11.97671,{"name":"Casa Calina","operator":"Achim Oppermann","shop":"farm","opening_hours":"\"Nach Vereinbarung\"","website":"http://www.casacalina.de","phone":"+49 38789 90396","email":"info@casacalina.de","nahe":"Gülitz"}],
+["node-5295794683",53.42691,11.84656,{"name":"Wochenmarkt Blutstraße","amenity":"marketplace","opening_hours":"\"mittwochs und samstags\"","nahe":"Parchim"}],
+["node-7506410693",53.04044,11.54816,{"name":"Hof Salomo","amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Schnackenburg"}],
+["way-306080005",53.00273,11.75533,{"name":"Elbland Mosterei","shop":"beverages","website":"https://apfel-saft.de/","phone":"+49 3877 5676430","email":"info@elbland-mosterei.de","addr:street":"Perleberger Straße","addr:housenumber":"34","addr:city":"Wittenberge"}],
+["way-865354507",53.10521,11.83482,{"shop":"farm","addr:street":"Buchholzer Chaussee","addr:housenumber":"16","addr:city":"Perleberg"}]
+]

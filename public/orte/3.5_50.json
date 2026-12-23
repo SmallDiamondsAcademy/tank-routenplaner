@@ -1,0 +1,23 @@
+[
+["node-10130983497",50.47528,3.90265,{"name":"Marché de Ghlin","amenity":"marketplace","opening_hours":"Sa 08:00-13:00","nahe":"Ghlin"}],
+["node-11096721682",50.42644,3.94743,{"name":"Le Miel de Clément","operator":"Clément Joly","shop":"honey","craft":"beekeeper","contact:phone":"+32 496 70 98 61","addr:street":"Rue de Monte-En-Peine","addr:housenumber":"19","nahe":"Ciply"}],
+["node-11096803530",50.45137,3.88237,{"name":"Chèvrerie de Jéricho","operator":"Marie Thérèse Claus","shop":"farm","craft":"beekeeper","contact:phone":"+32 65 82 32 25","addr:street":"Rue de Jéricho","addr:housenumber":"12","nahe":"Jemappes"}],
+["node-11098026667",50.44863,3.97125,{"name":"Olivier des Abeilles","operator":"Olivier Saulx","shop":"honey","craft":"beekeeper","contact:phone":"+32 65 33 45 10","addr:street":"Rue Léon Save","addr:housenumber":"20","nahe":"Faubourg de la porte d'Havré"}],
+["node-11101219584",50.46365,3.9926,{"name":"Le Rucher des Lisières d'Havré","operator":"Julien Duwez","craft":"beekeeper","contact:website":"https://www.rucher-des-lisieres-d-havre.be/","contact:phone":"+32 478 31 34 12","contact:email":"info@rucher-des-lisieres-d-havre.be","addr:street":"Vieux Chemin de Binche","addr:housenumber":"404 A","nahe":"Obourg"}],
+["node-1145115363",50.43683,3.92489,{"amenity":"marketplace","opening_hours":"Tu 08:00-14:00","nahe":"Cuesmes"}],
+["node-13040311098",50.43984,3.99397,{"name":"Jacmain","shop":"farm","contact:phone":"+32 65 33 67 58; +32 476 72 24 02","addr:street":"Chemin Saint-Pierre","addr:housenumber":"38","nahe":"Saint-Symphorien"}],
+["node-1719237405",50.48788,3.83216,{"name":"Le jardin des saveurs","amenity":"marketplace","nahe":"Baudour"}],
+["node-1753878684",50.4486,3.94593,{"name":"Vieux-Marché","amenity":"marketplace","opening_hours":"Su 08:00-14:00","nahe":"Mons"}],
+["node-1793026007",50.45465,3.95249,{"name":"Marché aux fleurs","amenity":"marketplace","opening_hours":"Fr 08:00-14:00","nahe":"Mons"}],
+["node-1870642209",50.44976,3.94475,{"name":"Vieux-Marché","amenity":"marketplace","opening_hours":"Su 08:00-14:00","nahe":"Mons"}],
+["node-3214172707",50.357,3.82494,{"name":"Melliflor","craft":"beekeeper","addr:street":"Rue Ruinsette","addr:housenumber":"10","addr:city":"Erquennes"}],
+["node-5324631568",50.40801,3.87752,{"amenity":"marketplace","opening_hours":"We 08:00-12:00","nahe":"La Bouverie"}],
+["node-7905598867",50.38329,3.77739,{"operator":"Ferme Brunin","amenity":"vending_machine","vending":"potatoes","nahe":"Dour"}],
+["node-7906604117",50.42036,3.74582,{"operator":"ferme Bériot","amenity":"vending_machine","vending":"bread;butter;cheese","nahe":"Thulin"}],
+["node-8378708709",50.45668,3.95759,{"name":"Les Halles du Manège","amenity":"marketplace","organic":"only","opening_hours":"Mo 10:00-18:30; We-Sa 10:00-18:30; Su 10:00-13:00","contact:website":"http://leshallescooperatives.be","contact:phone":"+32 65 70 05 70","contact:email":"leshalles@farmstore.be","addr:street":"Rue des Droits de l'Homme","addr:housenumber":"2","nahe":"Mons"}],
+["node-9916468679",50.43652,3.92303,{"name":"La Ruche Qui Dit Oui","amenity":"marketplace","opening_hours":"Sa 10:00-11:30","contact:website":"https://laruchequiditoui.be","contact:phone":"+32 499 18 78 07","nahe":"Cuesmes"}],
+["way-1016618026",50.32738,3.71678,{"name":"Ruchers du Haut-Pays","craft":"beekeeper","nahe":"La Flamengrie"}],
+["way-107310631",50.4737,3.88677,{"name":"La Romana & Fils","amenity":"marketplace","addr:street":"Rue de Douvrain","addr:housenumber":"24A","addr:city":"Ghlin"}],
+["way-1208895957",50.40569,3.79968,{"name":"Ferme de Champré","operator":"Ferme de Champré","shop":"farm","organic":"yes","addr:street":"Rue du Champré","addr:housenumber":"415","addr:city":"Boussu"}],
+["way-239806374",50.45043,3.95381,{"name":"Marché aux Poissons","amenity":"marketplace","opening_hours":"Fr 08:00-13:00","nahe":"Mons"}]
+]

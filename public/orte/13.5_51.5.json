@@ -1,0 +1,18 @@
+[
+["node-10697394489",51.86663,13.95897,{"name":"Spreewald Müller","operator":"Müller GmbH & CoKG","shop":"farm","opening_hours":"Mo-Fr 07:00-12:00","contact:website":"https://www.spreewaldmueller.de/","contact:phone":"+49 3542 22 68","contact:email":"info@spreewaldmueller.de","addr:street":"Stottoff","addr:housenumber":"12/13","addr:city":"Lübbenau/Spreewald"}],
+["node-12875048714",51.85227,13.71017,{"name":"Imkerei Neiße","craft":"beekeeper","website":"www.imkereineiße.de","phone":"+49 172 3618447","email":"imkereineiße@web.de","addr:street":"Hauptstraße","addr:housenumber":"26","addr:city":"Luckau"}],
+["node-1396044922",51.87181,13.97528,{"name":"Imker","craft":"beekeeper","nahe":"Lübbenau/Spreewald - Lubnjow/Błota"}],
+["node-1988333970",51.85269,13.71537,{"name":"Wochenmarkt (dienstags und donnerstags)","amenity":"marketplace","opening_hours":"Tu 08:00-13:00, Th 08:00-13:00","addr:street":"Am Markt","addr:city":"Luckau"}],
+["node-2843358635",51.97106,13.60444,{"name":"Markt","amenity":"marketplace","opening_hours":"24/7","nahe":"Golßen"}],
+["node-4512260103",51.75614,13.98805,{"amenity":"vending_machine","vending":"milk","organic":"yes","opening_hours":"Mo-Su 07:00-20:00","nahe":"Saßleben - Zasłomjeń"}],
+["node-4512260109",51.85751,13.72158,{"operator":"Agrargenossenschaft Goßmar","amenity":"vending_machine","vending":"milk","organic":"yes","opening_hours":"Mo-Fr 09:00-18:00; Sa 08:00-12:00","nahe":"Luckau"}],
+["node-4663650618",51.95048,13.92084,{"shop":"farm","nahe":"Vogelsiedlung"}],
+["node-5107788843",51.95199,13.721,{"name":"Zur Milchkanne","operator":"Landwirtschaftlicher Zuchtbetrieb Hermann Lühmann","amenity":"vending_machine","vending":"milk","opening_hours":"Mo-Sa 05:00-21:00","nahe":"Reichwalde"}],
+["node-660654654",51.75217,13.95215,{"name":"Bäuerliche Produktionsgemeinschaft Sassleben","operator":"Bäuerliche Produktionsgemeinschaft Sassleben GmbH & Co. KG","shop":"farm","organic":"yes","website":"http://www.hoflaeden.com/hoflaeden/calau/1.html","addr:street":"Mloder Straße","addr:housenumber":"22 a","addr:city":"Calau"}],
+["node-871816175",51.84424,13.97304,{"name":"Zur Kräuterhexe","operator":"Rabe Spreewälder Konserven GmbH & Co. KG","shop":"farm","amenity":"fast_food","description":"Werksverkauf Rabe","organic":"yes","opening_hours":"Mo-Fr 08:00-16:00; Sa,Su,PH off","contact:website":"http://rabe-werksverkauf.de","contact:email":"info@rabe-werksverkauf.de","addr:street":"Boblitzer Chausseestraße","addr:housenumber":"16","addr:city":"Lübbenau/Spreewald"}],
+["way-179182992",51.94184,13.89638,{"name":"Marktplatz","amenity":"marketplace","nahe":"Lübben (Spreewald) - Lubin (Błota)"}],
+["way-222961611",51.9576,13.54425,{"name":"Brennerei Sellendorf","shop":"farm","opening_hours":"Mo-Fr 08:00-15:30; PH,Sa,Su off","website":"https://www.brennerei-sellendorf.de/","phone":"+49 35452 647","email":"info@brennerei-sellendorf.de","addr:street":"Dorfstraße","addr:housenumber":"29","addr:city":"Steinreich"}],
+["way-32504509",51.51694,13.89891,{"name":"Marktplatz","amenity":"marketplace","nahe":"Schipkau"}],
+["way-544508002",51.72424,13.6284,{"name":"Obsthof Hentschel","operator":"Joachim Hentschel","shop":"farm","website":"http://www.obsthof-hentschel.de/","phone":"+49 35323 60828","addr:street":"Großkrausniker Straße","addr:housenumber":"2B","addr:city":"Sonnewalde"}],
+["way-992003374",51.79755,13.97196,{"name":"Angerhof Bischdorf","shop":"farm","organic":"yes","addr:street":"Bischdorfer Dorfstraße","addr:housenumber":"14a","addr:city":"Lübbenau/Spreewald"}]
+]

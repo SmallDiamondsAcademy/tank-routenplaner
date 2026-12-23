@@ -1,0 +1,21 @@
+[
+["node-10211449580",51.50032,3.67369,{"amenity":"marketplace","nahe":"Arnemuiden"}],
+["node-11115917052",51.57606,3.58255,{"name":"Melktap","amenity":"vending_machine","vending":"milk","nahe":"Vrouwenpolder"}],
+["node-11339556802",51.80931,3.93348,{"name":"Weekmarkt Ouddorp","amenity":"marketplace","opening_hours":"Tu 08:00-15:00","nahe":"Ouddorp"}],
+["node-14490410712",51.54956,3.50036,{"shop":"farm","organic":"yes","opening_hours":"Mo,Tu,Th,Fr 08:00-17:30; Sa 08:00-17:00; May-Sep We 08:00-12:30","website":"http://www.zuivelhoeveaagtekerke.nl/","nahe":"Aagtekerke"}],
+["node-151018236",51.64968,3.92116,{"amenity":"marketplace","nahe":"Zierikzee"}],
+["node-2754142155",51.81014,3.93489,{"name":"Jouw Marktkraam","amenity":"marketplace","opening_hours":"Mo-Sa 10:00-17:00","addr:street":"Molenblok","addr:housenumber":"6","addr:city":"Ouddorp"}],
+["node-2806297059",51.70014,3.75254,{"name":"Landwinkel De Fruitgaard","shop":"farm","addr:street":"Bouwmansweg","addr:housenumber":"1","addr:city":"Burgh-Haamstede"}],
+["node-2806859835",51.7139,3.77768,{"name":"De Zoete Kers","shop":"farm","opening_hours":"Mo-Sa 09:00-17:30","website":"https://www.dezoetekers.nl/index.php/35","phone":"+31 6 83247410","addr:street":"Wellandweg","addr:housenumber":"1","addr:city":"Noordwelle"}],
+["node-2825099691",51.52085,3.55726,{"name":"Imkerij Poppendamme","craft":"beekeeper","amenity":"cafe","website":"http://imkerijpoppendamme.nl","phone":"+31 118 616 966","contact:email":"imkerijpoppendamme@gmail.com","addr:street":"Poppendamseweg","addr:housenumber":"3","addr:city":"Grijpskerke"}],
+["node-2825100000",51.50742,3.56435,{"name":"Hoogelandse Boerenzuivel","shop":"farm","organic":"no","opening_hours":"Mo,Tu 09:00-12:00,12:45-17:00; Th-Sa 09:00-12:00,13:00-17:00","website":"https://www.hoogelandseboerenzuivel.nl/","addr:street":"Hogelandseweg","addr:housenumber":"4","addr:city":"Grijpskerke"}],
+["node-2906442583",51.50235,3.69829,{"name":"Landwinkel Elenbaas","shop":"farm","website":"https://landwinkelelenbaas.nl/","phone":"+31 118 603 337","addr:street":"Langeweg","addr:housenumber":"34","addr:city":"Arnemuiden"}],
+["node-2921109745",51.51025,3.60126,{"name":"Landwinkel Weststrate","shop":"farm","organic":"no","opening_hours":"Tu-Fr 09:00-17:30; Sa 09:00-16:00","website":"https://landwinkelweststrate.nl/","addr:street":"Sandberglaan","addr:housenumber":"12A","addr:city":"Middelburg"}],
+["node-3487177785",51.64987,3.92126,{"amenity":"marketplace","description":"Beurs. In 1651 tegen de Gasthuiskerk aangebouwde overdekte markthal met aan de straatzijde een boogstelling met hardstenen Toscaanse kolommen. Boven de door acht houten tongewelven gedekte vrije ruimt","nahe":"Zierikzee"}],
+["node-376314394",51.58574,3.60658,{"name":"Fruitteeltbedrijf Schorre","shop":"farm","organic":"only","website":"https://www.schorre.nl/nl/landwinkel","nahe":"Vrouwenpolder"}],
+["node-6882668385",51.80861,3.88824,{"shop":"farm","description":"verkoop vanuit boerderij: seizoensgroenten, aardappelen, eieren en pompoenen","nahe":"Ouddorp"}],
+["node-8918719541",51.57625,3.5822,{"name":"Loverendale Boerderijwinkel","shop":"farm","organic":"only","nahe":"Vrouwenpolder"}],
+["node-8945922207",51.58534,3.67315,{"amenity":"vending_machine","vending":"milk","nahe":"Kamperland"}],
+["way-278084048",51.52097,3.55764,{"name":"Imkerij Poppendamme","shop":"candles","craft":"beekeeper","opening_hours":"Tu-Sa 10:00-17:00; Su 13:00-17:00","nahe":"Grijpskerke"}],
+["way-530744969",51.50435,3.89033,{"name":"Grote Markt","amenity":"marketplace","opening_hours":"Tu,Sa 07:30-16:00; PH off","nahe":"Goes"}]
+]

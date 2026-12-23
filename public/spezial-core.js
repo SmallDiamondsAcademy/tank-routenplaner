@@ -61,7 +61,7 @@ const THEMEN = [
 
 const themen = (text) => THEMEN.filter((t) => t.re.test(text || ''));
 const KATEGORIE_GRUPPE = { fleisch: 'fleisch', kaese: 'kaese', milch: 'kaese', gemuese: 'gemuese', kartoffeln: 'gemuese',
-  spargel: 'gemuese', obst: 'obst', honig: 'honig', getraenke: 'trinken', brot: 'brot', mehl: 'brot' };
+  spargel: 'gemuese', obst: 'obst', honig: 'honig', getraenke: 'trinken', senf: 'sonst', brot: 'brot', mehl: 'brot' };
 
 export const gruppeVon = (text, kategorie) => themen(text)[0]?.gruppe || KATEGORIE_GRUPPE[kategorie] || 'sonst';
 

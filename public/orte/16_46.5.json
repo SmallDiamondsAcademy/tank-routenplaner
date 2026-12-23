@@ -1,0 +1,8 @@
+[
+["node-10694329849",46.981,16.00526,{"name":"Selbstbedienungskühlschrank","shop":"farm","opening_hours":"24/7","nahe":"Hatzendorf"}],
+["node-4812890119",46.98008,16.00497,{"name":"Hofladen LFS Hatzendorf","operator":"LFS Hatzendorf","shop":"farm","addr:housenumber":"110","addr:city":"Fehring","addr:place":"Hatzendorf"}],
+["node-5799463880",46.93969,16.00894,{"name":"die Greisslerei","operator":"Sabine Brändle","shop":"farm","phone":"+43 699 81315522","addr:street":"Fürstenfelderstraße","addr:housenumber":"6","addr:city":"Fehring"}],
+["node-5884564776",46.94858,16.07033,{"name":"Hofladen Heuberger","operator":"Famliie Heuberger","shop":"farm","addr:housenumber":"130","addr:city":"Fehring","addr:place":"Hohenbrugg an der Raab"}],
+["node-6436480652",46.99958,16.084,{"name":"Edith Hartinger","craft":"beekeeper","contact:phone":"+43 3382 8640","addr:housenumber":"20","addr:city":"Bad Loipersdorf","addr:place":"Stein"}],
+["way-279165219",46.96086,16.03441,{"name":"Kürbishof Koller","operator":"Johann Koller","shop":"farm","opening_hours":"Apr 01-Dec 23: We-Fr 10:00-18:00, Sa 10:00-13:00","website":"https://kuerbisatelier.at/","phone":"+43 3155 3414","email":"info@kuerbishof-koller.at","addr:housenumber":"78","addr:city":"Fehring","addr:place":"Weinberg an der Raab"}]
+]

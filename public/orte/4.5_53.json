@@ -1,0 +1,7 @@
+[
+["node-2778091604",53.03783,4.80327,{"name":"Mosterdmakerij Texel","shop":"farm","opening_hours":"Mo 11:00-15:00; Tu-Th, PH off; Fr, Sa 11:00-17:00","website":"https://www.mosterdmakerijtexel.nl/","phone":"+31 6 49716394","email":"info@mosterdmakerijtexel.nl","addr:street":"Zuid Haffel","addr:housenumber":"31","addr:city":"Den Burg"}],
+["node-2778093196",53.04502,4.83294,{"operator":"Voedselbos Texel","shop":"farm","opening_hours":"Mo-Sa 09:30-17:30","website":"https://zelfpluktuin.nl/","phone":"+31 222 315 080","addr:street":"Middellandseweg","addr:housenumber":"4","addr:city":"Oudeschild"}],
+["node-9074778982",53.04152,4.74848,{"name":"De Texelse boerderijwinkel","shop":"farm","nahe":"Den Hoorn"}],
+["way-273022538",53.04153,4.79534,{"name":"Schapenboerderij Texel","shop":"farm","opening_hours":"Mo-Su 10:00-16:00","phone":"+31 6 44926046","addr:street":"Pontweg","addr:housenumber":"77","nahe":"Den Burg"}],
+["way-532579582",53.0312,4.73956,{"name":"De Bonte Belevenis","shop":"farm","nahe":"Den Hoorn"}]
+]

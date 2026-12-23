@@ -1,0 +1,20 @@
+[
+["node-10917490963",53.61453,12.2529,{"name":"Café und Hofladen","shop":"farm","opening_hours":"Mo-Su,PH 10:00-19:00","nahe":"Wooster-Teerofen"}],
+["node-11097507605",53.92558,12.41387,{"name":"Hofladen Harlof","shop":"farm","opening_hours":"24/7","nahe":"Wardow"}],
+["node-11240890071",53.79388,12.17924,{"shop":"farm","nahe":"Güstrow"}],
+["node-11278801932",53.89989,12.27542,{"name":"Gut Weitendorf","shop":"cheese","craft":"cheese","nahe":"Kritzkow"}],
+["node-13389516655",53.92871,12.34529,{"amenity":"vending_machine","vending":"eggs","nahe":"Laage"}],
+["node-13389516656",53.92874,12.34525,{"operator":"Landfleischerei Wiechmann","amenity":"vending_machine","vending":"meat","nahe":"Laage"}],
+["node-13626753108",53.75607,12.47454,{"name":"Wagyu Hofladen","shop":"farm","opening_hours":"Mo-Th 10:00-15:00; Fr 10:00-17:00; Sa 10:00-13:00","contact:website":"https://mecklenburger-wagyu.de/unser-hof/#Hofladen","contact:mobile":"+49 170 242 81 88","addr:street":"Klein Wokern","addr:housenumber":"17","addr:city":"Groß Wokern"}],
+["node-13887669801",53.85872,12.23162,{"name":"Tuppen un Mus","shop":"farm","opening_hours":"Mo 13:00-18:30; Tu-Fr 10:00-18:30","website":"https://tuppenmus.de","phone":"+49 38454 159997","addr:street":"Rostocker Chaussee","addr:housenumber":"20","nahe":"Kuhs"}],
+["node-5777711643",53.61997,12.06339,{"name":"Die Dobbertiner","shop":"farm","opening_hours":"Mo-Th 09:00-12:00,13:00-16:00; Tu,Fr 09:00-12:00,13:00-16:30","website":"https://diedobbertiner.de/hofladen-0","nahe":"Dobbertin"}],
+["node-5901291533",53.76125,12.41023,{"name":"Geflügelhof Raden","shop":"farm","nahe":"Lalendorf"}],
+["node-6543290900",53.97454,12.09974,{"name":"Milchtankstelle","operator":"GGAB Agrarbetrieb Groß Grenz GmbH","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","nahe":"Benitz"}],
+["node-6992419724",53.93389,12.15024,{"name":"Pastamanufaktur","operator":"Real Food GmbH","shop":"food","opening_hours":"Mo - Fr 09:00-17:00; \"oder nach Vereinbarung\"","contact:website":"https://www.my-realfood.com/","contact:phone":"+49 38 44 80 99 444","nahe":"Niendorf"}],
+["node-9397068403",53.92894,12.41275,{"name":"Gut Wardow","shop":"farm","contact:website":"https://gutwardow.de","contact:mobile":"+49 171 3109402","contact:email":"info@gut-wardow.de","nahe":"Wardow"}],
+["node-9552304455",53.71744,12.27703,{"name":"MeckBio","shop":"farm","organic":"yes","addr:street":"Kölln","addr:housenumber":"4","addr:city":"Hoppenrade"}],
+["way-108264130",53.782,12.32538,{"name":"Ausspanne","shop":"farm","amenity":"cafe","organic":"yes","opening_hours":"Sa,Su 12:30-18:30","website":"https://www.ausspanne-ev.de/","addr:street":"Kirchstraße","addr:housenumber":"21","addr:city":"Lalendorf"}],
+["way-514886804",53.50621,12.26236,{"name":"Hofladen & Café Bauernhof Reichelt","shop":"farm","amenity":"cafe","website":"https://bauernhof-reichelt-plauamsee.de/hofladen/","phone":"+49 38735 45604","email":"info@bauernhof-reichelt-plauamsee.de","nahe":"Plauerhagen"}],
+["way-520026666",53.81057,12.17134,{"shop":"farm","addr:street":"Schwaaner Chaussee","addr:housenumber":"1","addr:city":"Güstrow"}],
+["way-835756622",53.5048,12.26539,{"name":"Imkerei Bode","craft":"beekeeper","website":"https://www.bienen-bode.de/","phone":"+49 38735 452 25","addr:street":"Rostocker Chaussee","addr:housenumber":"61","addr:city":"Plau am See"}]
+]

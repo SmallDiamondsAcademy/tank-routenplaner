@@ -1,0 +1,12 @@
+[
+["node-10802275229",54.86978,10.35674,{"name":"Krokildegård Mosteri","shop":"farm","product":"apple_juice","nahe":"Tranderup"}],
+["node-13119916396",54.57749,10.01297,{"shop":"farm","nahe":"Damp"}],
+["node-4394714265",54.88634,10.41093,{"name":"Blåbær Gårdbutik & café","shop":"farm","amenity":"cafe","website":"https://blaabaer.dk/content/14-om-blaabaer","nahe":"Ærøskøbing"}],
+["node-8871922175",54.91039,10.32257,{"name":"Casa Ghiorsi","shop":"farm","website":"https://casaghiorsi.dk/","phone":"+45 28180858","nahe":"Øster Bregninge"}],
+["node-8871922189",54.90025,10.28269,{"name":"Honninghuset","shop":"farm","product":"honey","nahe":"Øster Bregninge"}],
+["node-8871922194",54.83293,10.39759,{"name":"Bakkegårdens Hereford","shop":"farm","product":"beef","phone":"+45 20986923","nahe":"Store Rise"}],
+["node-8873725033",54.89127,10.40815,{"name":"Ærø Kartofler Bod 5","shop":"farm","product":"potato","nahe":"Ærøskøbing"}],
+["node-8873725038",54.89151,10.40575,{"name":"Ærø Kartofler Bod 6","shop":"farm","product":"potato","nahe":"Ærøskøbing"}],
+["node-8873725063",54.85097,10.43167,{"name":"Ærø Kartofler Bod 2","shop":"farm","product":"potato","nahe":"Store Rise"}],
+["node-8878254485",54.97303,10.4293,{"name":"Gårdbutikken Nørresø","shop":"farm","product":"meat","website":"https://noerresoe.dk/","phone":"+45 22441833"}]
+]

@@ -1,0 +1,13 @@
+[
+["node-10743232407",56.38531,10.6207,{"name":"Bøgebakkegård","shop":"farm","product":"meat","phone":"+45 29674489","nahe":"Kolind"}],
+["node-10814138277",56.36118,10.58656,{"name":"Trines Grønt","operator":"Trines Grønt","shop":"farm","product":"greengrocer","nahe":"Kolind"}],
+["node-12880678757",56.1942,10.67318,{"name":"Bondelauget","shop":"farm","website":"https://www.bondelauget.dk/","nahe":"Ebeltoft"}],
+["node-12915626411",56.24457,10.77782,{"shop":"farm","nahe":"Dråby"}],
+["node-13060984462",56.43284,10.79304,{"name":"KJ Thorup","shop":"farm","nahe":"Voldby"}],
+["node-4537739768",56.37344,10.87251,{"name":"Høbjerg Cafe & Gårdbutik","shop":"farm","amenity":"cafe","opening_hours":"Mo-Su 10:00-17:00","phone":"+45 60241686","email":"vaeverslund@gmail.com","nahe":"Grenaa"}],
+["node-6235767361",56.37385,10.87203,{"name":"Høbjerg Gartneri","shop":"farm","website":"https://hoebjerggartneri.dk","nahe":"Grenaa"}],
+["node-9288697097",56.19316,10.53731,{"name":"Mols Bjerge Hereford","shop":"farm","nahe":"Knebel"}],
+["node-9301553546",56.28427,10.55477,{"name":"Møllerup Gods","shop":"farm","amenity":"events_venue","website":"https://moellerupgods.dk/","nahe":"Tåstrup"}],
+["node-9643937899",56.43601,10.63633,{"name":"Det Lille Gartneri","operator":"Småskala - Baslandvej 6 - 8586 Ørum Djurs","shop":"farm","nahe":"Ramten"}],
+["way-584270025",56.27675,10.5076,{"name":"Kalø Økologi Gårdbutik","operator":"Kalø Økologisk Landbrugsskole","shop":"farm","organic":"only","opening_hours":"08:00-18:00","website":"https://www.facebook.com/Kal%C3%B8-%C3%98kologisk-G%C3%A5rdbutik-190599228123625/","nahe":"Rønde"}]
+]

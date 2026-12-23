@@ -1,0 +1,11 @@
+[
+["node-10726683155",56.82775,10.14793,{"name":"Bundgaardens stalddørssalg","operator":"Småskala - Lille Brøndum Byveje 12 - 9574 Bælum","shop":"farm","nahe":"Bælum"}],
+["node-1072721240",56.83339,10.02701,{"name":"Frugthaven","shop":"farm","contact:website":"http://www.frugtogmost.dk/","nahe":"Store Brøndum"}],
+["node-12922199943",56.67534,10.08554,{"name":"Bølgegården","operator":"Blå Kors","shop":"farm","amenity":"social_facility","website":"https://blaakors.dk/vores-arbejde/misbrugsbehandling-og-botilbud/boelgebryderne/boelgegaarden/info-til-unge","nahe":"Assens"}],
+["node-4422934635",56.5275,10.13832,{"name":"Lindbjerggård Gårdbutik","operator":"Småskala - Hulen 16 - Randers NØ","shop":"farm","website":"https://lindbjerggaard.dk/","phone":"+45 86442282","nahe":"Tvede"}],
+["node-8704675614",56.86223,10.04374,{"name":"Krastrupsøgaard Gårdbutik","shop":"farm","product":"meat","opening_hours":"09:00-18:00; Sa 08:00-15:00; Su 11:00-14:00; Mo off","website":"https://krastrupsoegaard.dk/","phone":"+45 98339121","nahe":"Skibsted"}],
+["node-8704713846",56.94067,10.20625,{"name":"Limousine kød fra høstemark","shop":"farm","nahe":"Mou"}],
+["node-8704713870",56.90489,10.03482,{"name":"Lindenborg Avlsgaard Vildthåndtering","shop":"farm","product":"game","opening_hours":"Th 15:00-18:00","website":"https://www.lindenborg.dk/gaardbutik/gaardbutik","nahe":"Fjellerad"}],
+["node-8704713881",56.63313,10.06103,{"name":"Grøntbod","shop":"farm","nahe":"Assens"}],
+["node-9312167496",56.54362,10.27409,{"name":"Rydalsgaard Angus","shop":"farm","product":"beef","website":"https://rydalsgaard.dk/om-rydalsgaard/","nahe":"Holbæk"}]
+]
