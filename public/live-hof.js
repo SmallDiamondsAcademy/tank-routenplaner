@@ -4,7 +4,7 @@
 // (keine Ansage, damit die Navigation ruhig bleibt).
 // Besondere Erzeuger (siehe besonderheit in hof-core.js) erscheinen still als zugeklappte Tipp-Zeile,
 // die man antippt, um zu sehen, was es dort gibt. Höchstens TIPP_MAX pro Fahrt und mit TIPP_ABSTAND_MS Pause.
-import { produkt } from './hof-produkte.js';
+import { produkt, istArtWahl } from './hof-produkte.js';
 import { treffer, offenJetzt, oeffnungDeutsch, zeitenText, statusZeile, hofVoraus, besondererVoraus, tippAngebot, specialVoraus } from './hof-core.js';
 import { hoefeDerRoute, maerkteDerRoute, marktHtml, aufMaerktenHtml, loadList, specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { preisText, zeitraumText, aktuelleSpecials } from './hof-specials.js';
@@ -237,12 +237,12 @@ function goTo(h) {
 function showHint(h, liste, distKm) {
   const el = $('#live-hof');
   if (!el) return;
-  const was = treffer(h, liste).map((id) => produkt(id)).filter(Boolean).map((p) => `${p.icon} ${p.label}`).join(', ');
+  const was = treffer(h, liste).filter((id) => !istArtWahl(id)).map((id) => produkt(id)).filter(Boolean).map((p) => `${p.icon} ${p.label}`).join(', ');
   // Viele Imker verkaufen zu Hause ohne feste Zeiten: dann das dazusagen und, wenn bekannt, das Anrufen anbieten.
   const offen = offenJetzt(h.oeffnungszeiten);
   const zeit = offen === true ? 'jetzt offen' : h.oeffnungszeiten || h.rundAngenommen ? '' : 'Öffnungszeiten nicht eingetragen';
   el.innerHTML = `<p><span aria-hidden="true">${artIcon(h)}</span> In ${entfernung(distKm)}: <strong>${esc(h.name)}</strong><br>
-      <span class="meta">${artName(h)} · hat ${esc(was)} · Umweg ca. ${h.detourMin} Min${zeit ? ` · ${zeit}` : ''}</span>
+      <span class="meta">${artName(h)} ${was ? ` · hat ${esc(was)}` : ''} · Umweg ca. ${h.detourMin} Min${zeit ? ` · ${zeit}` : ''}</span>
       ${offen !== true && h.telefon ? `<br><a href="${esc(telHref(h.telefon))}">📞 Vorher anrufen</a>` : ''}</p>
     <div class="live-stau-btns">
       <button type="button" class="primary compact" data-hof="ja">Hinfahren</button>

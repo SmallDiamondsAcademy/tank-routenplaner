@@ -1,7 +1,7 @@
 // Hofläden an der Route: Höfe und Hofautomaten bis 3 km neben der Strecke, mit ihren Produkten.
 // Dazu eine Einkaufsliste mit Grundprodukten zum Ankreuzen; die App schlägt vor, an welchen Höfen
 // man alles bekommt. Die Liste bleibt nur auf dem Gerät.
-import { PRODUKTE, produkt } from './hof-produkte.js';
+import { PRODUKTE, ART_WAHL, MARKT_WAHL, produkt } from './hof-produkte.js';
 import { regionenDerRoute, jetztDort } from './regionen.js';
 import { bestaetigtSchild, treffer, einkaufsPlan, einkaufUnterwegs, sortiere, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, besondereHoefe, tippAngebot, hoefeMitSpecials } from './hof-core.js';
 import { aktuelleSpecials, zeitraumText, preisText } from './hof-specials.js';
@@ -71,7 +71,9 @@ function render() {
   const liste = loadList();
   // Mit „Unterwegs einkaufen“ steht der Plan oben in der eigenen Karte (#einkauf-plan); hier nicht noch einmal.
   const unterwegs = einkaufAn();
-  const plan = !liste.size ? null : unterwegs ? einkaufPlan() : einkaufsPlan(hoefe, liste);
+  // Ohne Ankunftszeit ist offen, ob dann Markt ist: Märkte stehen in diesem Fall nur unten in ihrer eigenen Liste.
+  const ohneMarkt = new Set([...liste].filter((id) => id !== MARKT_WAHL));
+  const plan = unterwegs ? (liste.size ? einkaufPlan() : null) : ohneMarkt.size ? einkaufsPlan(hoefe, ohneMarkt) : null;
   const sortiert = sortiere(hoefe, liste);
   const gefiltert = nurArt ? sortiert.filter((h) => h.art === nurArt) : sortiert;
   const sichtbar = alleZeigen ? gefiltert : gefiltert.slice(0, SHOW_FIRST);
@@ -382,19 +384,24 @@ function addMarkers(sortiert, plan, tipps = [], mitSpecials = []) {
   for (const m of maerkteOrdnen(state.maerkte).filter((x) => x.termin).slice(0, 20)) {
     L.marker([m.lat, m.lng], {
       title: m.name,
-      icon: L.divIcon({ className: '', html: `<span class="pin hof-pin markt">🥕</span>`, iconSize: null, iconAnchor: [0, 0] }),
+      icon: L.divIcon({ className: '', html: `<span class="pin hof-pin markt${imPlan.has(m.id) ? ' plan' : ''}">🥕${imPlan.has(m.id) ? ` ${esc(m.name)}` : ''}</span>`, iconSize: null, iconAnchor: [0, 0] }),
     }).bindPopup(marktHtml(m, { lage: `<p class="meta">Umweg ca. ${m.detourMin} Min</p>` })).addTo(layer);
   }
 }
 
 // Einkaufsliste zum Ankreuzen, auch im Reiter „Einkaufen“ (Einkaufstour). Beide Stellen bleiben gleich,
 // weil jede Änderung das Ereignis „hofliste“ auslöst.
-export function listeHtml(liste = loadList(), { titel = 'Meine Einkaufsliste', zusatz = 'zum Ankreuzen' } = {}) {
+export function listeHtml(liste = loadList(), { titel = 'Meine Einkaufsliste', zusatz = 'zum Ankreuzen', maerkte = true } = {}) {
+  const feld = (p) => `<label class="hof-check"><input type="checkbox" data-produkt="${p.id}" ${liste.has(p.id) ? 'checked' : ''}>
+          <span>${p.icon} ${esc(p.label)}</span></label>`;
   return `<fieldset class="hof-liste">
       <legend>${titel} <span class="meta">${zusatz}</span></legend>
       <div class="hof-checks">
-        ${PRODUKTE.map((p) => `<label class="hof-check"><input type="checkbox" data-produkt="${p.id}" ${liste.has(p.id) ? 'checked' : ''}>
-          <span>${p.icon} ${esc(p.label)}</span></label>`).join('')}
+        ${PRODUKTE.map(feld).join('')}
+      </div>
+      <p class="hof-liste-arten">Oder gezielt dorthin</p>
+      <div class="hof-checks">
+        ${ART_WAHL.filter((a) => maerkte || a.id !== MARKT_WAHL).map(feld).join('')}
       </div>
     </fieldset>`;
 }
@@ -423,7 +430,7 @@ export function setEinkaufAn(an) {
 export function einkaufPlan() {
   if (!state) return null;
   const { distanceKm, durationMin } = state.route;
-  return einkaufUnterwegs(state.hoefe, loadList(), { kmh: durationMin > 0 ? (distanceKm / durationMin) * 60 : 70 });
+  return einkaufUnterwegs([...state.hoefe, ...state.maerkte], loadList(), { kmh: durationMin > 0 ? (distanceKm / durationMin) * 60 : 70 });
 }
 
 export const hoefeFehler = () => fehler;

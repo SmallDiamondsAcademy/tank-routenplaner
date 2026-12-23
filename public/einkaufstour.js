@@ -4,6 +4,7 @@
 import { meldenKnopf } from './hof-melden.js';
 import { produkt } from './hof-produkte.js';
 import { bestaetigtSchild, einkaufsTour, rundfahrt, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
+import { MARKT_WAHL } from './hof-produkte.js';
 import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml, marktHtml, marktZeiten, haendlerHtml, aufMaerktenHtml } from './hoflaeden.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { artName, artIcon, ortText } from './hof-arten.js';
@@ -30,7 +31,7 @@ export function setupEinkaufstour() {
     <h2><span class="h-icon" aria-hidden="true">✨</span> Hoftour</h2>
     <p class="meta">Deine günstigste Einkaufstour. Kreuze an, was du brauchst. Die App sucht die Läden, die zusammen alles haben, mit möglichst wenig Fahrt.
       Nur Hofläden, Imkereien, Manufakturen, Getränke-Erzeuger und andere Erzeuger, das Geld geht direkt an sie. Wochenmärkte in der Nähe kannst du dazunehmen. Klappt auch mitten in der Stadt.</p>
-    <div data-tour-liste>${listeHtml()}</div>
+    <div data-tour-liste>${listeHtml(loadList(), { maerkte: false })}</div>
     <form id="tour-form" class="tour-form">
       <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse" autocomplete="street-address" value="${esc(saved.start || '')}" required></label>
       <button type="button" class="ghost compact" data-tour-gps>📍 Mein Standort</button>
@@ -44,7 +45,7 @@ export function setupEinkaufstour() {
 
   bindListe(el.querySelector('[data-tour-liste]'));
   window.addEventListener('hofliste', () => {
-    el.querySelector('[data-tour-liste]').innerHTML = listeHtml();
+    el.querySelector('[data-tour-liste]').innerHTML = listeHtml(loadList(), { maerkte: false });
     bindListe(el.querySelector('[data-tour-liste]'));
   });
   const form = el.querySelector('#tour-form');
@@ -72,6 +73,7 @@ function useGps(form) {
 
 async function plan(form) {
   const liste = loadList();
+  liste.delete(MARKT_WAHL); // Märkte nimmt man hier einzeln dazu, sie haben feste Tage
   const out = $('#tour-result');
   if (!liste.size) return status('Kreuze zuerst an, was du einkaufen willst.', true);
   const km = Number(form.elements.km.value);
