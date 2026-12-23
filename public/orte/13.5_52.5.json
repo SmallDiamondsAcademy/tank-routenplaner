@@ -4,6 +4,7 @@
 ["node-1094105651",52.5279,13.53885,{"name":"Wochenmarkt Helene-Weigel-Platz","amenity":"marketplace","nahe":"Biesdorf"}],
 ["node-12450167585",52.75319,13.67749,{"operator":"Lobetaler Anstalten","amenity":"vending_machine","vending":"eggs;joghurt","nahe":"Sydow"}],
 ["node-12752387894",52.58437,13.52017,{"name":"Berlin-Ei","operator":"Zehlendorfer Bio Ei GbR","shop":"farm","produce":"eggs;potatoes","organic":"only","opening_hours":"Mo-Su,PH 08:00-13:00","website":"https://berlin-ei.de/","phone":"+49 30 33774040","email":"mail@berlin-ei.de","addr:street":"Lindenberger Straße","addr:housenumber":"87","addr:city":"Berlin-Wartenberg"}],
+["node-14097723112",52.83814,13.91104,{"name":"Weingut Barnim","operator":"Peter Zablowski","craft":"winery","email":"peter.zablowski@berlin.de","addr:street":"Finowstraße","addr:housenumber":"3a","addr:city":"Niederfinow"}],
 ["node-14432670564",52.92901,13.92531,{"name":"Ökohof Engler","shop":"farm","contact:website":"https://www.oekohof-engler.de","contact:phone":"+49 170 2106589","contact:email":"oekohof-engler@gmx.de","nahe":"Serwest"}],
 ["node-1765534324",52.90261,13.95449,{"name":"Stockie's Hofladen","shop":"farm","organic":"only","nahe":"Brodowin"}],
 ["node-1805122410",52.83365,13.82079,{"name":"Markt","operator":"Deutsche Marktgilde eG","amenity":"marketplace","opening_hours":"Tu 08:00-17:00; Fr 08:00-16:00","website":"https://eberswalde.treffpunkt-wochenmarkt.de/1608-01/startseite","nahe":"Eberswalde 2"}],
@@ -34,5 +35,7 @@
 ["way-1133534265",52.54092,13.82669,{"name":"Eggersdorfer Wochenmarkt","amenity":"marketplace","opening_hours":"Th 08:00-15:00","nahe":"Eggersdorf"}],
 ["way-223068619",52.58072,13.88087,{"name":"Marktplatz","amenity":"marketplace","nahe":"Strausberg"}],
 ["way-223417409",52.57826,13.88348,{"name":"Lindenplatz","amenity":"marketplace","opening_hours":"Tu 08:00-16:00","nahe":"Strausberg"}],
+["way-240567364",52.84254,13.93732,{"name":"Feinbrennerei Niederfinow","shop":"alcohol","craft":"distillery","website":"https://diefeinbrennerei.de/","addr:street":"Hebewerkstraße","addr:housenumber":"41","addr:city":"Niederfinow"}],
+["way-42938081",52.67778,13.5705,{"name":"Neumann Süßmostkelterei","shop":"beverages","addr:street":"Im Blumenhag","addr:housenumber":"36-42","addr:city":"Bernau bei Berlin"}],
 ["way-480622510",52.63001,13.68239,{"name":"Geflügelzucht Gisela Peters","operator":"Gisela Peters","shop":"farm","phone":"+49 33398 7 65 22","addr:street":"Löhmer Dorfstraße","addr:housenumber":"24","addr:city":"Werneuchen"}]
 ]

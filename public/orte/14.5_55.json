@@ -1,5 +1,7 @@
 [
 ["node-10707472004",55.10545,14.99497,{"name":"Mønstergård gårdbutik","operator":"Småskala - Havrehøjvej 9 - 3751 Østermarie","shop":"farm","website":"https://undercanvasbornholm.dk/moenstergaard/","nahe":"Østermarie"}],
+["node-10709294295",55.23498,14.81333,{"name":"Pilegård Cideri","shop":"craft","craft":"brewery","product":"cider","nahe":"Tejn"}],
+["node-12960230271",55.07528,14.84275,{"name":"Wild Distillery","craft":"distillery","website":"https://wilddistillery.dk/","nahe":"Lobbæk"}],
 ["node-1308048194",55.10254,14.69938,{"name":"Store Torv","amenity":"marketplace","opening_hours":"24/7","nahe":"Rønne"}],
 ["node-14318661670",55.21044,14.74621,{"name":"Hammersly","shop":"farm","produce":"vegetables","description":"Community Supported Agriculture with vegetable subscribtion service","organic":"only","website":"https://www.hammersly.dk","phone":"+45 93 94 52 68","email":"info@hammersly.dk","nahe":"Hasle"}],
 ["node-5056762017",55.06075,14.95331,{"name":"Grøn Oase","shop":"farm","opening_hours":"Mo-Su 11:00-17:00","nahe":"Aakirkeby"}],
@@ -14,6 +16,7 @@
 ["node-9343868293",55.10255,14.76595,{"name":"Bornholms Bikompagni","shop":"farm","product":"honey","website":"https://bornholmsbikompagni.dk/","phone":"+45 61655611","nahe":"Vestermarie"}],
 ["node-9343868302",55.13137,14.76516,{"name":"Søndregård Nyker","operator":"Småskala - Buldregårdsvej 7 - Rønne","shop":"farm","product":"pork","nahe":"Nyker"}],
 ["node-9344935742",55.23385,14.77288,{"name":"Mostballaden","brand":"Mold;","shop":"farm","produce":"apple","opening_hours":"We-Su 11:00-16:00","website":"https://mostballaden.dk","phone":"+45 71 62 74 60","email":"info@mostballaden.dk","nahe":"Tejn"}],
+["node-9351158468",55.104,14.92578,{"name":"Sigtemøllevejen Cider & Vin","shop":"alcohol","craft":"brewery","product":"cider","nahe":"Aakirkeby"}],
 ["node-9989883683",55.15803,14.93951,{"name":"Honning Huset","shop":"honey","website":"https://honninghuset.dk/","nahe":"Østerlars"}],
 ["node-9992360049",55.1327,14.77353,{"name":"Hauges Honning","shop":"honey","nahe":"Nyker"}],
 ["way-532785235",55.17378,14.94403,{"name":"Lykkelund Gedemejeri","shop":"farm","opening_hours":"Th-Su 14:00-17:00","nahe":"Østerlars"}]

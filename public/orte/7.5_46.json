@@ -1,8 +1,23 @@
 [
+["node-13142949844",46.31326,7.57662,{"name":"Caldelari","craft":"winery","website":"https://salgesch.ch/keller/cave-caldelari/","nahe":"Salgesch"}],
 ["node-13306443580",46.00567,7.74034,{"shop":"farm","nahe":"Zermatt"}],
 ["node-13682272601",46.31203,7.97995,{"name":"Schaukäserei Rhone AG","shop":"deli","opening_hours":"Mo-Fr 08:00-12:00, 13:30-18:00","website":"https://www.schaukaeserei-rhone.ch/","email":"info@schaukaeserei-rhone.ch","addr:street":"Gliserallee","addr:housenumber":"166","nahe":"Glis"}],
+["node-419259248",46.27486,7.88912,{"name":"St. Jodern Kellerei","craft":"winery","website":"https://www.jodernkellerei.ch/","addr:street":"Unterstalden","addr:city":"Visperterminen"}],
+["node-7761803115",46.37999,7.62896,{"name":"Leyscher","craft":"winery","phone":"+41 27 243 28 02","nahe":"Leukerbad"}],
 ["node-7774088667",46.40229,7.77958,{"name":"Zentral Käserei Lötschen","shop":"cheese","opening_hours":"Mo-Su 09:00-18:00","addr:street":"Dorfstrasse","addr:housenumber":"77","addr:city":"Wiler (Lötschen)"}],
+["node-853575923",46.31105,7.56179,{"name":"Cina","craft":"winery","nahe":"Salgesch"}],
+["node-9540142466",46.30025,7.55877,{"name":"Caves du Paradis\nOlivier Roten SA","craft":"winery","opening_hours":"Mo-Fr 08:30-11:45, 13:30-17:00","website":"https://www.cavesduparadis.ch/","phone":"+41 27 455 19 03","addr:street":"Route de la Gemmi","addr:housenumber":"135","nahe":"Miège"}],
+["node-9540149944",46.28966,7.55074,{"name":"Domaine des Muses","craft":"winery","opening_hours":"Mo-Fr 09:00-12:00, 14:00-17:30","website":"https://www.domainedesmuses.ch/","phone":"+41 27 455 73 09","addr:street":"Rue du Manège","addr:housenumber":"2","nahe":"Chippis"}],
+["node-9783901700",46.31855,7.63311,{"name":"Vin d'oeuvre","craft":"winery","website":"https://www.vindoeuvre.ch","phone":"+41 27 473 38 38","email":"info@vindoeuvre.ch","nahe":"Leuk"}],
+["node-9856537972",46.31272,7.82379,{"name":"Germanus","craft":"winery","website":"https://www.germanus.ch","nahe":"Sankt German"}],
+["node-9856537977",46.31283,7.82357,{"name":"Salzgeber","craft":"winery","website":"https://www.salzgeber-weine.ch/","nahe":"Sankt German"}],
 ["node-9883206350",46.48947,7.66336,{"amenity":"vending_machine","vending":"cheese;soft_drinks","nahe":"Kandersteg"}],
+["node-9957351292",46.29277,7.54556,{"name":"Cave du Séminaire","craft":"winery","nahe":"Sierre"}],
+["way-1009059197",46.31029,7.57653,{"name":"Fernand Cina","craft":"winery","opening_hours":"Mo-Fr 09:00-12:00, 13:30-17:00; Sa 09:00-14:00","nahe":"Salgesch"}],
+["way-297870011",46.30496,7.72958,{"name":"Diroso","craft":"winery","website":"https://www.diroso.ch","phone":"+41 27 932 33 03","email":"info@diroso.ch","addr:street":"Kantonsstrasse","addr:housenumber":"81","addr:city":"Turtmann"}],
 ["way-313074390",46.30889,7.86476,{"amenity":"marketplace","nahe":"Baltschieder"}],
-["way-363679714",46.3666,7.96617,{"name":"Sennerei Alpe Bel","shop":"farm","opening_hours":"15:00-19:00 \"Summer\"","website":"https://www.belalp.ch/de/poi/sennerei","addr:street":"Bäll","addr:housenumber":"49","nahe":"Belalp"}]
+["way-323264121",46.28565,7.54528,{"name":"Domaines Rouvinez","operator":"Domaines Rouvinez","craft":"winery","website":"https://rouvinez.com","phone":"+41 27 452 22 52","nahe":"Chippis"}],
+["way-363679714",46.3666,7.96617,{"name":"Sennerei Alpe Bel","shop":"farm","opening_hours":"15:00-19:00 \"Summer\"","website":"https://www.belalp.ch/de/poi/sennerei","addr:street":"Bäll","addr:housenumber":"49","nahe":"Belalp"}],
+["way-449177144",46.31051,7.57577,{"name":"Weingut Fernand Cina S.A.","craft":"winery","website":"https://www.fernand-cina.ch/","addr:street":"Bahnhofstrasse","addr:housenumber":"27","addr:city":"Salgesch"}],
+["way-495644030",46.31021,7.54674,{"name":"Biocave","craft":"winery","addr:street":"Ancienne Route de Sierre","addr:housenumber":"17","addr:city":"Miège"}]
 ]

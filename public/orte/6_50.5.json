@@ -1,6 +1,7 @@
 [
 ["node-10136140303",50.54276,6.40786,{"shop":"farm","description":"Selbstbedienung, Eier und Kartoffeln","addr:street":"Hagefeld","addr:housenumber":"33","addr:city":"Schleiden"}],
 ["node-10270274185",50.77284,6.44647,{"name":"Imkerei Schmutzler","craft":"beekeeper","website":"https://www.imkereischmutzler.de","phone":"+49 1575 3653518","addr:street":"Bergstraße","addr:housenumber":"13","addr:city":"Düren"}],
+["node-1028020052",50.95933,6.2593,{"name":"Brauerei und Brennerei Jakob Rainer & Sohn","shop":"beverages","opening_hours":"We-Fr 09:00-18:00; Sa 08:30-12:00; PH,Su,Mo,Tu off","website":"http://www.brauerei-rainer.de","addr:street":"Kreisstraße","addr:housenumber":"33","addr:city":"Linnich"}],
 ["node-10813982602",50.75982,6.05483,{"name":"Bio-Automat Gut Hasselholz","operator":"Gut Hasselholz","amenity":"vending_machine","vending":"drinks;milk;coffee;honey;beer","website":"https://www.hasselholz.de","nahe":"Preuswald"}],
 ["node-10813989590",50.75943,6.05514,{"operator":"Gut Hasselholz","shop":"farm","product":"fruit, flowers, vegetables, chestnuts","description":"Bezahlt wird bar, indem man das Geld in ein Einweckglas legt oder bei Madam im Laden abgibt.","organic":"only","opening_hours":"Mo-Fr 14:00-18:00; Sa 10:00-16:00","nahe":"Preuswald"}],
 ["node-10814601072",50.7923,6.0349,{"name":"Hofladen Herzogshof","shop":"farm","description":"Verkauf von Eiern, Kartoffeln und sonstigen Sachen vom Hof mit Selbstbedienung und Bezahlung auf Vertrauensbasis.","addr:street":"Herzogsweg","addr:housenumber":"130","nahe":"Laurensberg"}],
@@ -85,6 +86,7 @@
 ["way-118559663",50.54338,6.40625,{"name":"Imker Gerd Goerke","craft":"beekeeper","phone":"+49 2485 955213","addr:street":"Oberstraße","addr:housenumber":"36a","addr:city":"Schleiden"}],
 ["way-122925441",50.57875,6.30438,{"name":"Honigmanufaktur","operator":"Susanne Jansen","shop":"honey","craft":"beekeeper","website":"http://www.honigmanufaktur-eifel.de/","phone":"+49 2473 6170","email":"suse.jansen@web.de","addr:street":"Am Weiher","addr:housenumber":"1a","addr:city":"Simmerath"}],
 ["way-125774206",50.80083,6.04671,{"name":"Imkerei Geller","craft":"beekeeper","opening_hours":"Th 15:00-18:00","website":"https://imkerei-geller.de/shop/shop_content.php?coID=22","phone":"+49 241 932 9932","addr:street":"Orsbacher Straße","addr:housenumber":"18","addr:city":"Aachen"}],
+["way-189495366",50.67146,6.12248,{"name":"Distillerie Radermacher","craft":"distillery","website":"https://www.distillerie.biz/","addr:street":"Spitalstraße","addr:housenumber":"50","addr:city":"Raeren"}],
 ["way-192237432",50.62714,6.36104,{"name":"Imkerei Hammerschmidt","craft":"beekeeper","nahe":"Steckenborn"}],
 ["way-193594114",50.73926,6.15525,{"name":"Hofladen Imkerei Dirk Ziemons","shop":"greengrocer","addr:street":"Niederforstbacher Straße","addr:housenumber":"93","addr:city":"Aachen"}],
 ["way-252881502",50.7792,6.0437,{"name":"Hochschulimkerei der RWTH Aachen","operator":"Studentische Hochschulimkergruppe","craft":"beekeeper","man_made":"beehive","opening_hours":"Apr-Sep: We 17:30-19:00 || \"sowie nach Vereinbarung\"","website":"https://www.imkerei.rwth-aachen.de/","nahe":"Vaals"}],

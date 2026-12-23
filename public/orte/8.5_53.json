@@ -37,6 +37,7 @@
 ["node-2480568580",53.11326,8.75971,{"name":"Bürgermeister-Ehlers-Platz","amenity":"marketplace","opening_hours":"Tu,Th,Sa 05:00-14:00","nahe":"Gröpelingen"}],
 ["node-2493723463",53.06045,8.79989,{"name":"Wochenmarkt Gottfried-Menken-Straße","amenity":"marketplace","opening_hours":"Fr,Sa 08:00-13:00","nahe":"Neustadt"}],
 ["node-2567352992",53.07275,8.82006,{"name":"Ulrichsplatz","amenity":"marketplace","opening_hours":"Tu,Fr 12:00-18:30","nahe":"Mitte"}],
+["node-2636387115",53.08587,8.77946,{"name":"Birgitta Rust Piekfeine Brände","shop":"alcohol","craft":"distillery","opening_hours":"Mo-Fr 09:00-14:30","website":"https://www.br-piekfeinebraende.de/","addr:street":"Hoerneckestraße","addr:housenumber":"3","addr:city":"Bremen"}],
 ["node-2751070328",53.04112,8.91814,{"name":"Arberger Dorfplatz","amenity":"marketplace","opening_hours":"Fr 08:00-13:00","nahe":"Osterholz"}],
 ["node-2751070334",53.08451,8.82045,{"name":"Bauernmarkt Slevogtstraße","amenity":"marketplace","opening_hours":"Th 10:00-16:00","nahe":"Mitte"}],
 ["node-2752319215",53.07624,8.80923,{"name":"Wochenmarkt Domshof","amenity":"marketplace","opening_hours":"Mo-Fr 08:00-14:00; Sa 08:00-15:00","website":"https://meine-wochenmaerkte.de/domshof/","addr:street":"Domshof","nahe":"Bremen"}],

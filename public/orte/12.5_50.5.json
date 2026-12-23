@@ -44,6 +44,7 @@
 ["node-4457883135",50.68739,12.60631,{"operator":"Roder GbR","shop":"farm","description":"Milchzapfstelle Roder","opening_hours":"07:00-20:00","addr:street":"Karl-Marx-Straße","addr:housenumber":"82","addr:city":"Wildenfels"}],
 ["node-4496678124",50.67477,12.514,{"amenity":"marketplace","opening_hours":"Th 08:00-15:00","nahe":"Wilkau-Haßlau"}],
 ["node-4548993526",50.57636,12.54493,{"operator":"Landwirtschaftsbetrieb Müller","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","contact:website":"http://www.landmueller.de/","nahe":"Hartmannsdorf"}],
+["node-4715557116",50.82702,12.97046,{"name":"Stonewood Braumanufaktur","shop":"beverages","craft":"brewery","opening_hours":"Mo-Fr 09:00-17:00","website":"https://brau-art.de/","nahe":"Gablenz"}],
 ["node-4846605224",50.63016,12.81348,{"amenity":"marketplace","opening_hours":"We","nahe":"Zwönitz"}],
 ["node-4900369524",50.88709,12.85564,{"name":"Frischmilchquelle","operator":"Wirtschaftshof \"Sachsenland\" Röhrsdorf/Wittgensdorf eG","amenity":"vending_machine","vending":"milk","opening_hours":"06:00-20:00","contact:website":"http://www.wirtschaftshof-sachsenland.de/","contact:phone":"+49 37200 88314","addr:street":"Obere Hauptstraße","addr:housenumber":"120","addr:city":"Wittgensdorf"}],
 ["node-4942634883",50.57785,12.86633,{"name":"Gunar Schindler","craft":"beekeeper","nahe":"Elterlein"}],

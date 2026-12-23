@@ -4,5 +4,6 @@
 ["node-3972055033",55.11763,15.06043,{"name":"Hallegaard Pølsemageri og Gårdbutik","shop":"farm","product":"meat","website":"https://www.hallegaard.dk/","nahe":"Østermarie"}],
 ["node-8647596416",55.09388,15.1338,{"name":"Høstet Gårdbutik","shop":"farm","product":"sea-buckthorn","description":"Rundvisninger varer en time og koster 60 kr. pr. person.","website":"https://xn--hstet-vua.dk/","phone":"+45 53542124","nahe":"Årsdale"}],
 ["node-8983549460",55.17485,15.02247,{"name":"Klippeøens Gårdbutik","shop":"farm","opening_hours":"Mo-Fr 10:00-17:00; Sa-Su 10:00-16:00","website":"https://www.oen.dk","phone":"+4524757080","nahe":"Østerlars"}],
-["node-9347113624",55.11342,15.04671,{"name":"Aronia food service","shop":"farm","product":"aronia_berries","opening_hours":"\"Not a public business\"","nahe":"Østermarie"}]
+["node-9347113624",55.11342,15.04671,{"name":"Aronia food service","shop":"farm","product":"aronia_berries","opening_hours":"\"Not a public business\"","nahe":"Østermarie"}],
+["way-369424453",55.32032,15.18994,{"name":"Chrøøl","shop":"alcohol","craft":"brewery","description":"Danmarks østligste bryggeri. Vi brygger bla. pale ale, IPA, stout, souer beer på Christiansø. Kan kun købes på Christiansø.","website":"https://bornholmskevarer.dk/brand/28-chrool","phone":"+45 29663728","email":"soebuch@gmail.com"}]
 ]

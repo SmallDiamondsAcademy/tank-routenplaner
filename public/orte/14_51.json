@@ -27,6 +27,7 @@
 ["node-9819289999",51.22231,14.12705,{"name":"Imkerei","operator":"Heiko Höhne","craft":"beekeeper","phone":"+49 177 8115583","addr:street":"Gersdorfer Straße","addr:housenumber":"29","addr:city":"Elstra"}],
 ["node-9895668709",51.08488,14.02011,{"name":"Hofladen","operator":"Familie Robert","shop":"farm","opening_hours":"Tu, Sa","nahe":"Fischbach"}],
 ["way-1497280165",51.02671,14.03234,{"name":"Straußenfarm","shop":"farm","nahe":"Helmsdorf"}],
+["way-153675697",51.09164,14.00704,{"name":"Kelterei Walther","craft":"juice_bottler","website":"https://www.walthers.de/","addr:street":"Am Gewerbegebiet","addr:housenumber":"2","addr:city":"Arnsdorf"}],
 ["way-18347092",51.1814,14.42407,{"name":"Hauptmarkt","amenity":"marketplace","opening_hours":"Apr-Oct Mo-Fr 09:00-17:00; Apr-Oct PH,Sa,Su 09:00-15:00; Nov-Mar Mo-Fr 10:00-17:00; Nov-Mar PH,Sa,Su 10:00-14:00","website":"https://www.sachsen-lausitz.de/bautzen/rathaus-markt.html","nahe":"Bautzen - Budyšin"}],
 ["way-296621568",51.09851,14.30477,{"amenity":"marketplace","nahe":"Neukirch/Lausitz"}],
 ["way-338411635",51.20614,14.18323,{"operator":"Agrar GmbH","shop":"farm","nahe":"Ostro - Wotrow"}],

@@ -1,4 +1,5 @@
 [
+["node-10242480668",53.06079,5.5342,{"name":"Us Heit Distillery","craft":"distillery","product":"whiskey","website":"https://www.usheit.com/nl/distillery","addr:street":"Snekerstraat","addr:housenumber":"43","addr:city":"Bolsward"}],
 ["node-11392611489",53.26103,5.75863,{"name":"Dinsdagmarkt Stiens","amenity":"marketplace","opening_hours":"Tu 13:00-17:00","nahe":"Stiens"}],
 ["node-12680483401",53.15817,5.62298,{"amenity":"vending_machine","vending":"milk;meat","nahe":"Winsum"}],
 ["node-13207136989",53.20628,5.97784,{"name":"Wâldpleats","shop":"farm","description":"Zuivel, ijs, kaas, vlees, groente, fruit, aardappelen, honing, meel, eieren, smaakmakers, delicatesse, koek en brood.","opening_hours":"We,Th 13:30-17:30; Fr 10:00-17:30; Sa 10:00-17:00","website":"https://waldpleats.nl/","phone":"+31 6 4074 3976","email":"info@waldpleats.nl","addr:street":"Zomerweg","addr:housenumber":"23","addr:city":"Burgum"}],

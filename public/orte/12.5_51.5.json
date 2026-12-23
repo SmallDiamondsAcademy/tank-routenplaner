@@ -1,6 +1,7 @@
 [
 ["node-1065182174",51.94499,12.78412,{"name":"Urkraft Leinmanufaktur","operator":"Eiserbeck Naturprodukte UG","shop":"farm","produce":"lineseed","organic":"yes","website":"https://www.urkraft-leinmanufaktur.de/","addr:street":"Rahnsdorfer Lindenstraße","addr:housenumber":"22","addr:city":"Zahna-Elster"}],
 ["node-13796574872",51.58217,12.69592,{"name":"Presseler Mühle","shop":"farm","opening_hours":"Sa 10:00-13:00","website":"https://www.presseler-muehle.de","phone":"+49 176 57400846","addr:street":"Authausener Straße","addr:housenumber":"9a","addr:city":"Pressel"}],
+["node-1894048308",51.60567,12.56604,{"name":"Fa. Gert Scheithauer (Dipl.-Ing. FH) Brennereispezialitäten","shop":"alcohol","craft":"distillery","contact:phone":"+49 34243 22375","contact:email":"scheithauer-sw@t-online.de","nahe":"Weinbergshäuser"}],
 ["node-5825284454",51.77512,12.64483,{"operator":"„Heideland“ e.G. Kemberg","amenity":"vending_machine","vending":"milk","opening_hours":"Mo-Su 06:00-21:00","phone":"+49 34921 20246","addr:street":"An der B 2","addr:housenumber":"4","addr:city":"Kemberg"}],
 ["node-6360766520",51.91913,12.88723,{"name":"Geka Seyda","shop":"farm","nahe":"Mark Friedersdorf"}],
 ["node-7260329817",51.56029,12.88273,{"name":"Hofladen Großwig","operator":"Agrar GmbH \"Heideland\" Dreiheide","shop":"farm","opening_hours":"Tu,Th,Fr 10:00-16:30","contact:phone":"+49 3421 7768015","addr:street":"Lange Stücken","addr:housenumber":"3","addr:city":"Dreiheide"}],

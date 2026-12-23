@@ -1,4 +1,6 @@
 [
+["node-11846990396",46.15151,5.98945,{"name":"Domaine de Champlong","shop":"wine","craft":"winery","nahe":"Avusy"}],
+["node-13576159892",46.17531,5.99866,{"name":"Domaine de la Printaniere","craft":"winery","website":"http://laprintaniere.ch/","nahe":"La Plaine"}],
 ["node-13752150919",46.17204,5.99282,{"name":"La Ferme Du Sonneur","shop":"farm","opening_hours":"We-Sa 09:00-16:00","nahe":"Avully"}],
 ["way-260117549",46.19747,5.99282,{"name":"Cultures Locales","shop":"farm","organic":"only","opening_hours":"2026 Mar 25-2026 Dec 18: We-Fr 13:00-18:00, 2026 Apr 24-2026 Sep 26: Sa 09:00-13:00","website":"https://www.cultureslocales.ch","phone":"+41 78 881 78 15","email":"info@cultureslocales.ch","addr:street":"Route du Mandement","addr:housenumber":"548","addr:city":"Dardagny"}]
 ]

@@ -7,10 +7,12 @@
 ["node-14094664339",54.86427,11.7358,{"shop":"farm","product":"honey","nahe":"Guldborg"}],
 ["node-14094664868",54.82604,11.64463,{"shop":"farm","product":"honey","nahe":"Sakskøbing"}],
 ["node-3745403088",54.82484,11.65678,{"name":"Lolle Frugt","shop":"farm","produce":"fruit;honey","opening_hours":"Mo-Fr 12:00-17:00; Sa 10:00-14:00","website":"https://lollefrugt.dk/","phone":"+45 21706424","nahe":"Sakskøbing"}],
+["node-3745442453",54.69301,11.57408,{"name":"Vester Ulslev Vingaard","craft":"winery","produce":"wine","website":"https://www.vesterulslevvin.dk/","phone":"+45 24678759","nahe":"Øster Ulslev"}],
 ["node-3758841699",54.69382,11.5733,{"name":"Dalbakkegaard","shop":"farm","produce":"chicken;egg;vegetables","opening_hours":"Mo-Fr 08:00-18:00; Sa-Su 09:00-15:00 \"produce\" || Fr 15:00-17:00; Sa 10:00-13:00; PH off \"sale of free range chicken\"","website":"http://www.dalbakkegaard.dk/","phone":"+45 21266693","nahe":"Øster Ulslev"}],
 ["node-3758869657",54.71722,11.78129,{"name":"Kildevejens Frugt","shop":"farm","produce":"fruit;berries","opening_hours":"07:00-19:00","nahe":"Frejlev"}],
 ["node-4448478916",54.83217,11.87333,{"name":"Sommergården","shop":"farm","website":"http://bruntofte.dk/","nahe":"Ønslev"}],
 ["node-8907286034",54.70724,11.72615,{"name":"Tokkerupgård","shop":"farm","nahe":"Kettinge"}],
+["node-8907373930",54.79939,11.5091,{"name":"ROUM Lolland","craft":"distillery","website":"https://www.ro-um.dk/","nahe":"Hunseby"}],
 ["node-8907373931",54.80782,11.51716,{"name":"Skovridergården","shop":"farm","amenity":"cafe","website":"https://knuthenborg.dk/spis-i-knuthenborg/skovridergaarden/","nahe":"Hunseby"}],
 ["node-8907568678",54.79943,11.63442,{"name":"Hotel Sakskjobing - Gårdbutik","shop":"farm","website":"https://hotel-saxkjobing.dk/gaardbutikken/","nahe":"Sakskøbing"}],
 ["node-8908247422",54.80384,11.62317,{"name":"Saxenhøj Økologi","shop":"farm","website":"https://handicap.nu/vores-tilbud/beskyttet-beskaeftigelse/saxenhoej-oekologi/","nahe":"Sakskøbing"}],
@@ -24,5 +26,6 @@
 ["node-8915886114",54.79153,11.80489,{"name":"Søren Petesen","shop":"farm","nahe":"Grænge"}],
 ["node-8916892178",54.87509,11.89075,{"name":"Ravnstrup Gårdbutik","shop":"farm","nahe":"Eskilstrup"}],
 ["node-8916892183",54.86448,11.89433,{"name":"Maglemosegård Gårdbutik","shop":"farm","website":"http://maglemosegaard.dk/noname5.htm","nahe":"Eskilstrup"}],
-["way-522820051",54.74787,11.98685,{"name":"Henning Due Larsen","craft":"beekeeper","contact:phone":"+45 54148207","nahe":"Idestrup"}]
+["way-522820051",54.74787,11.98685,{"name":"Henning Due Larsen","craft":"beekeeper","contact:phone":"+45 54148207","nahe":"Idestrup"}],
+["way-697626130",54.71128,11.92044,{"name":"Falster Destilleri & Bryghus","shop":"alcohol","craft":"distillery","opening_hours":"Fr 12:00-16:00; Sa 10:00-12:00","website":"https://falsterdestilleri.dk/","phone":"+45 30127554","nahe":"Væggerløse"}]
 ]

@@ -28,6 +28,8 @@ const ALKOHOL = new RegExp([
 ].join('|'), 'i');
 export const istAlkohol = (text) => ALKOHOL.test(text || '') && !/alkoholfrei|ohne alkohol/i.test(text);
 // Hat dieser Erzeuger Alkohol im Angebot? Beim Getränke-Erzeuger zählt auch der Name („Weingut Müller“).
-export const hatAlkohol = (h) => [h?.art === 'getraenke' ? h.name : '', h?.beschreibung, ...String(h?.mehr || '').split(/[,;]/),
+// Winzer und Brennereien aus der Karte heißen oft nur „Hohenfelser Hof“: Dort gilt Alkohol als gegeben, außer bei Mostereien.
+const ausKarte = (h) => h?.art === 'getraenke' && String(h.id || '').startsWith('osm-') && !/most|saft|kelter/i.test(h.name);
+export const hatAlkohol = (h) => ausKarte(h) || [h?.art === 'getraenke' ? h.name : '', h?.beschreibung, ...String(h?.mehr || '').split(/[,;]/),
   ...(h?.sortiment || []).map((r) => r.produkt), ...(h?.specials || []).map((s) => s.titel)].some(istAlkohol);
 export const ALKOHOL_TEXT = 'Wein und Bier ab 16, Likör und Spirituosen ab 18 Jahren. Wer fährt, probiert erst zu Hause.';

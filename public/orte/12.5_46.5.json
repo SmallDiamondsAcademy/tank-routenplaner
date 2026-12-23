@@ -5,7 +5,9 @@
 ["node-1389401308",46.74842,12.96986,{"amenity":"marketplace","nahe":"Oberdrauburg"}],
 ["node-14022686748",46.69411,12.81167,{"name":"Hofladen","shop":"farm","organic":"yes","opening_hours":"24/7","nahe":"Sankt Lorenzen im Lesachtal"}],
 ["node-4488805071",46.78436,12.9083,{"name":"Gasslerspeck","shop":"farm","nahe":"Nikolsdorf"}],
+["node-5453229421",46.82867,12.76257,{"name":"Schwarzer Brennerei","shop":"alcohol","opening_hours":"Mo-Th 09:00-12:15,14:00-18:00; Fr 09:00-18:00; Sa 09:00-12:15","website":"https://www.schwarzerbrennerei.at/","phone":"+43485273366","nahe":"Lienz"}],
 ["way-149750141",46.78254,12.60988,{"name":"Direktvermarkter Duregger Erwin","operator":"Duregger Erwin","shop":"farm","organic":"yes","phone":"+43 664 5111951; +43 4855 8729","addr:housenumber":"4","addr:city":"Assling","addr:place":"Kosten"}],
 ["way-149752094",46.79295,12.66568,{"name":"Direktvermarkter Stocker Johann","operator":"Stocker Johann","shop":"farm","phone":"+43 664 9859073; +43 4855 8627","addr:housenumber":"6","addr:city":"Assling","addr:place":"Dörfl"}],
-["way-149752686",46.79311,12.67167,{"name":"Direktvermarkter Vergeiner Peter","operator":"Vergeiner Peter","shop":"farm","organic":"yes","website":"https://www.untermaierhof.at/","phone":"+43 664 9148029; +43 4855 8621","email":"peter.vergeiner@aon.at","addr:housenumber":"1","addr:city":"Assling","addr:place":"Dörfl"}]
+["way-149752686",46.79311,12.67167,{"name":"Direktvermarkter Vergeiner Peter","operator":"Vergeiner Peter","shop":"farm","organic":"yes","website":"https://www.untermaierhof.at/","phone":"+43 664 9148029; +43 4855 8621","email":"peter.vergeiner@aon.at","addr:housenumber":"1","addr:city":"Assling","addr:place":"Dörfl"}],
+["way-655459863",46.92272,12.54321,{"name":"Geigenseer Privatbrauerei","operator":"Geigenseer GmbH","shop":"beverages","craft":"brewery","man_made":"works","product":"beer","opening_hours":"Mo-Th 08:00-16:00; Fr 08:00-12:00","website":"https://www.geigenseer.at","phone":"+43 664 5388898","addr:street":"Dölach","addr:housenumber":"33","addr:city":"Hopfgarten in Defereggen"}]
 ]

@@ -10,6 +10,7 @@
 ["node-1338290924",52.52974,6.10092,{"amenity":"marketplace","nahe":"Zwolle"}],
 ["node-1625361607",52.64461,6.2101,{"amenity":"marketplace","nahe":"Staphorst"}],
 ["node-2636800830",52.57008,6.11639,{"name":"Natuurboerderij Hogeboom","shop":"farm","produce":"milk,meat","website":"https://natuurboerderijhogeboom.nl","phone":"+31 6 23018286","email":"info@natuurboerderijhogeboom.nl","addr:street":"Verkavelingsweg","addr:housenumber":"4a","addr:city":"Hasselt"}],
+["node-2707045260",52.63226,6.32844,{"name":"Reestlandhoeve","craft":"winery","description":"wijngoed en zorghoeve","website":"https://reestlandhoeve.nl","addr:street":"Hoofdweg","addr:housenumber":"21","addr:city":"Balkbrug"}],
 ["node-2758120126",52.78508,6.33278,{"name":"Jan Steenbergen","shop":"farm","produce":"meat","organic":"yes","addr:street":"Dwingelerweg","addr:housenumber":"11","addr:city":"Ansen"}],
 ["node-2809217059",52.60095,6.45718,{"name":"Marktstraat 8","amenity":"marketplace","website":"https://marktstraat8.nl/","addr:street":"Marktstraat","addr:housenumber":"8","addr:city":"Dedemsvaart"}],
 ["node-2862008473",52.88095,6.16831,{"name":"Kloostertuin","shop":"farm","organic":"only","addr:street":"Vallaatweg","addr:housenumber":"8A","addr:city":"Noordwolde"}],

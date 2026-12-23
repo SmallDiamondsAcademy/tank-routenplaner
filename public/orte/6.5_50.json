@@ -21,6 +21,7 @@
 ["node-7850042750",50.28909,6.67231,{"amenity":"marketplace","opening_hours":"Th[1,3] 07:00-13:00","nahe":"Hillesheim"}],
 ["node-7990695985",50.29052,6.67111,{"name":"Frischemarkt, Wochenmarkt","amenity":"marketplace","opening_hours":"Th 07:00-13:00","nahe":"Hillesheim"}],
 ["node-8781010940",50.38623,6.54752,{"name":"Wochenmarkt Dahlem","amenity":"marketplace","opening_hours":"We 08:00-12:00","addr:street":"Bahnstraße","addr:city":"Dahlem"}],
+["node-9391905526",50.22,6.69705,{"name":"Obstbrennerei Hetzius","operator":"Familie Hetzius","craft":"fruit press","product":"viez","phone":"+49 6591 4565","email":"obstbrennerei.hetzius@t-online.de","nahe":"Gees"}],
 ["node-9429280642",50.03006,6.79512,{"name":"Oma Maria’s Spezialitäten","shop":"farm","opening_hours":"Mo-Sa 09:30-19:00, Su \"Bitte anrufen\"","contact:website":"https://www.omas-spezialitaeten.de/","contact:phone":"+49 6575 6813377","contact:email":"info@omas-spezialitaeten.de","nahe":"Großlittgen"}],
 ["node-9872531200",50.36344,6.5665,{"name":"Hofkäserei Bauer","craft":"cheese_factory","website":"https://www.hofkaese.de/hoefe/25765","addr:street":"Rabenberger Höfe","addr:housenumber":"2","addr:city":"Jünkerath"}],
 ["way-1424404904",50.02617,6.58427,{"name":"Hoflädchen Hoffmann","shop":"farm","opening_hours":"24/7","website":"http://www.xn--hofldchen-hoffmann-otb.de/","addr:street":"Bademerstrasse","addr:housenumber":"5","addr:city":"Wilsecker"}],

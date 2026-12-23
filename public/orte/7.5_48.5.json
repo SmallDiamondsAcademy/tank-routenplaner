@@ -1,5 +1,7 @@
 [
 ["node-10538641091",48.50664,7.98632,{"operator":"Kempf","shop":"farm","description":"Verkaufsstand","addr:street":"Am Durbach","addr:housenumber":"15","addr:city":"Durbach"}],
+["node-10803658586",48.50881,7.97971,{"name":"Destillerie Werner","operator":"Heiko Werner","craft":"distillery","website":"https://www.destillerie-werner.de/","phone":"+49 781 41933","email":"info@destillerie-werner.de","addr:street":"Windschläger Straße","addr:housenumber":"10","addr:city":"Durbach"}],
+["node-11056820762",48.70297,7.97549,{"name":"Fruchtsaftkelterei Zimmer","operator":"Fruchtsaftkelterei Zimmer GmbH","shop":"beverages","opening_hours":"Mo-Fr 08:00-12:00,13:00-17:00; Sa 08:00-12:00","website":"https://www.zimmer-fruchtsaft.de/saftladen","phone":"+49 7227 992070","email":"kontakt@zimmer-fruchtsaft.de","addr:street":"Im Großfeld","addr:housenumber":"2","addr:city":"Rheinau"}],
 ["node-11175410933",48.55118,7.98856,{"name":"Verkaufsstand Obstbau Wörner","operator":"Obstbau Wörner, Appenweier","shop":"farm","addr:street":"Römerweg","addr:city":"Appenweier"}],
 ["node-2958632869",48.53816,7.98187,{"name":"Sauers Bauernladen","shop":"farm","opening_hours":"Tu,Fr 08:00-19:00; Sa 08:00-12:30","website":"http://www.bauer-sauer.de/","phone":"+49 7805 2326","addr:street":"Bachstraße","addr:housenumber":"17","addr:city":"Appenweier"}],
 ["node-3445699943",48.56553,7.97395,{"name":"Baden Fruit","shop":"farm","nahe":"Urloffen"}],
@@ -13,14 +15,21 @@
 ["node-6949252514",48.64957,7.99179,{"name":"Ziegenhof Maiwald","shop":"farm","website":"https://www.ziegenhof-maiwald.de/","phone":"+49 7844 378","email":"info@ziegenhof-maiwald.de","addr:street":"Maiwald","addr:housenumber":"1","addr:city":"Renchen"}],
 ["node-6960360196",48.70736,7.97176,{"operator":"Zimpferhof Maiwald","amenity":"vending_machine","vending":"eggs","nahe":"Helmlingen"}],
 ["node-6960361233",48.67131,7.99437,{"amenity":"vending_machine","vending":"eggs","nahe":"Memprechtshofen"}],
+["node-7533193551",48.50239,7.99434,{"name":"Wein & Hof Glanzmann","operator":"Alexander Spinner-Glanzmann","craft":"winery","opening_hours":"We,Fr 16:00-18:00; Sa 11:00-13:00","website":"https://www.biowein-glanzmann.de","email":"info@biowein-glanzmann.de","addr:street":"Stöcken","addr:housenumber":"3","addr:city":"Durbach"}],
 ["node-7580243103",48.52853,7.85242,{"name":"Fred Scherwitz Direktvermarktung","operator":"Fred Scherwitz","shop":"farm","opening_hours":"Mo-Sa 08:00-20:00","addr:street":"Kehler Straße","addr:housenumber":"51","addr:city":"Willstätt"}],
+["node-7873555785",48.56466,7.90767,{"name":"Brennerei Günter Krieg","shop":"beverages","phone":"+49 7852 7451","nahe":"Legelshurst"}],
 ["node-8860514531",48.68027,7.94167,{"name":"Willi und Dietmar Kleis","craft":"beekeeper","addr:street":"Mühlenstraße","addr:housenumber":"19","addr:city":"Rheinau"}],
 ["node-9178446885",48.53801,7.83227,{"operator":"Freilandhaltung Familie Schäfer","amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","website":"https://www.schaefer-gefluegelhof.de/eierautomat/","phone":"+49 7854 980330","email":"matthias.schaefer-marlen@t-online.de","nahe":"Eckartsweier"}],
 ["node-9461290338",48.55425,7.97665,{"name":"Burgert's Gemüsewägele","operator":"Rolf Burgert","shop":"farm","description":"Frisches Obst und Gemüse - Selbstbedienung - Spargel, Erdbeeren, Feldsalat\nGemüsekiste - Lieferung direkt nach Hause","organic":"yes","opening_hours":"24/7","website":"https://www.burgert-bringts.de/","phone":"+49 157 87213549","email":"info@burgert-bringts.de","addr:street":"Güterstraße","addr:housenumber":"20","addr:city":"Appenweier"}],
 ["way-1075911828",48.54109,7.89492,{"name":"Rappenplatz","amenity":"marketplace","nahe":"Willstätt"}],
 ["way-203892752",48.50935,7.98015,{"name":"Evelyns Hofladen","operator":"Evelyn Glanzmann","shop":"farm","addr:street":"Gartenstraße","addr:city":"Durbach"}],
 ["way-214836684",48.62107,7.99485,{"name":"Bioland Späth","shop":"farm","addr:street":"Im Gässel","addr:housenumber":"2","addr:city":"Achern"}],
+["way-321005871",48.62507,7.99537,{"name":"Fischer Reinhard Edelbranntweinbrennerei","craft":"distillery","nahe":"Wagshurst"}],
+["way-375586692",48.62515,7.85336,{"name":"Kleinbrennerei K. & P. Hummel","craft":"distillery","addr:street":"Rheinwaldstraße","addr:housenumber":"19","addr:city":"Kehl"}],
+["way-375673652",48.62212,7.85919,{"name":"Brennerei Elfriede Hummel","craft":"distillery","addr:street":"Bodersweierer Straße","addr:housenumber":"23","addr:city":"Kehl"}],
+["way-42794163",48.66601,7.9442,{"name":"Häußler Edelbranntweinbrennerei","craft":"distillery","addr:street":"Turnhallenstraße","addr:housenumber":"10","addr:city":"Rheinau"}],
 ["way-517493817",48.51119,7.82021,{"name":"Imker/Mueller","operator":"Müller","craft":"beekeeper","opening_hours":"Mo-Fr 08:00-17:00","addr:street":"Römerstraße","addr:housenumber":"79","addr:city":"Kehl"}],
 ["way-53611019",48.66554,7.93802,{"name":"Markthalle Rheinau","amenity":"marketplace","opening_hours":"Fr 07:00-13:00","addr:street":"Rheinstraße","addr:housenumber":"18","addr:city":"Rheinau"}],
-["way-64973757",48.62219,7.89163,{"name":"Agrar Eier Sänger","shop":"farm","addr:street":"Tullastraße","addr:housenumber":"38","addr:city":"Rheinau"}]
+["way-64973757",48.62219,7.89163,{"name":"Agrar Eier Sänger","shop":"farm","addr:street":"Tullastraße","addr:housenumber":"38","addr:city":"Rheinau"}],
+["way-782679660",48.50241,7.99771,{"name":"Hofbrennerei Paul Kiefer","craft":"distillery","website":"https://www.durbacher-schnaps.de/","addr:street":"Stöcken","addr:housenumber":"2","addr:city":"Durbach"}]
 ]

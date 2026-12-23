@@ -1,5 +1,6 @@
 [
 ["node-11328923562",54.1457,9.07176,{"amenity":"marketplace","opening_hours":"Fr 09:00-11:30; PH off","nahe":"Hemmingstedt"}],
+["node-11519113312",54.19738,9.09826,{"name":"Meisner Sprituosen","craft":"distillery","website":"https://meisner-spirituosen.de","addr:street":"Brahmsstraße","addr:housenumber":"16a","addr:city":"Heide"}],
 ["node-11582735429",54.47699,9.0515,{"name":"Husumer Wochenmarkt","operator":"Stadt Husum","amenity":"marketplace","opening_hours":"Th 07:00-13:00; Sa 09:00-16:00","website":"https://www.husum.org/Freizeit-Kultur/Veranstaltungen/Wochenmarkt-/","addr:street":"Marktplatz","addr:city":"Husum"}],
 ["node-13011225114",54.47626,9.04378,{"name":"Hofladen Lammkontor","shop":"farm","opening_hours":"Su,Mo 10:00-15:00; Tu-Sa 10:00-21:00","nahe":"Altstadt"}],
 ["node-13158365698",54.45932,9.0038,{"operator":"Frerk Asmussen","amenity":"vending_machine","vending":"eggs","opening_hours":"07:00-20:00","nahe":"Altstadt"}],

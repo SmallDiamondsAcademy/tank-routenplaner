@@ -22,11 +22,13 @@
 ["node-8615107452",50.3171,4.86482,{"operator":"Verger de la Molignée","amenity":"vending_machine","vending":"eggs;vegetables;ice_cream;bread","opening_hours":"24/7","website":"https://www.vergerdelamolignee.com/espaces-de-travail","nahe":"Anhée"}],
 ["node-8763797109",50.25665,4.91334,{"name":"Marché Hebdomadaire","operator":"Comité du Quartier Saint-Nicolas","amenity":"marketplace","opening_hours":"Fr 06:00-14:00","nahe":"Dinant"}],
 ["node-9064260916",50.3672,4.70276,{"name":"Le Potager du Bien Manger","shop":"farm","organic":"only","website":"https://www.lepotagerdubienmanger.be","phone":"+32 71 79 91 62","addr:street":"Rue Haie Mayet","addr:housenumber":"49","nahe":"Fosses-la-Ville"}],
+["node-9595683956",50.25691,4.91642,{"name":"Piotr en Jeanette Van der Steen","craft":"winery","nahe":"Dinant"}],
 ["relation-14323000",50.09476,4.52186,{"name":"Marché de Mariembourg","amenity":"marketplace","opening_hours":"Su 07:00-15:00","website":"https://tourisme-couvin.be/project/marche-mariembourg/","addr:street":"Place Marie de Hongrie","nahe":"Mariembourg"}],
 ["way-1074852291",50.19623,4.5435,{"name":"Place d'Armes","amenity":"marketplace","opening_hours":"Sa 08:00-13:00","nahe":"Philippeville"}],
 ["way-1468576941",50.4241,4.87311,{"name":"Fraises de Wépion","shop":"farm","nahe":"Wépion"}],
 ["way-232301831",50.26042,4.51878,{"name":"Coquelet","shop":"farm","description":"lait-beurre-crème","organic":"no","nahe":"Fraire"}],
 ["way-440848614",50.41562,4.51697,{"amenity":"marketplace","addr:street":"Place Wilson","addr:housenumber":"1","addr:city":"Châtelineau"}],
 ["way-446852200",50.41816,4.7903,{"name":"Rucher du Volcan","craft":"beekeeper","addr:street":"Rue du Piroy","addr:housenumber":"68","addr:city":"Malonne"}],
-["way-689919449",50.18132,4.69306,{"name":"Ferme de Champignol","shop":"farm","addr:street":"Rue de la Brasserie","addr:housenumber":"20","nahe":"Surice"}]
+["way-689919449",50.18132,4.69306,{"name":"Ferme de Champignol","shop":"farm","addr:street":"Rue de la Brasserie","addr:housenumber":"20","nahe":"Surice"}],
+["way-695558423",50.25801,4.96941,{"name":"Château Bon Baron","craft":"winery","website":"http://www.fr.chateaubonbaron.be/","phone":"+32 497 70 03 03","nahe":"Sorinnes"}]
 ]

@@ -3,6 +3,8 @@
 ["node-1925285825",49.71516,12.15683,{"name":"Wochenmarkt Altenstadt","amenity":"marketplace","opening_hours":"We 07:00-18:00","nahe":"Altenstadt an der Waldnaab"}],
 ["node-2581112642",49.82413,12.2498,{"name":"Hofladen Grillmeier","operator":"Familie Girllmeier","shop":"farm","produce":"vegetables;potatoes","description":"Direktvermarktung eigener Produkte","organic":"yes","opening_hours":"Mo-Tu 08:00-12:00; Mo-Tu 13:00-18:00; We 08:00-12:00; Th-Fr 08:00-18:00","website":"htpps://www.meinbauer.de","phone":"+4996371088","email":"meinbauer@t-online.de","addr:housenumber":"2","addr:city":"Plößberg","addr:place":"Konnersreuth"}],
 ["node-2814248337",49.88151,12.06687,{"name":"Biolandhof Grenzmühle","operator":"Josef Schmidt","shop":"farm","amenity":"stables","website":"https://grenzmuehle.de/","phone":"+49 9683 929 744","email":"schmidt@steinwaldhoefe.de","addr:housenumber":"8","addr:city":"Erbendorf","addr:place":"Grenzmühle"}],
+["node-3314421262",49.84038,12.04828,{"name":"Steinwälder Hausbrennerei Schraml","shop":"alcohol","craft":"distillery","website":"https://www.brennerei-schraml.de/","phone":"+49 9682 183690","addr:street":"Pfarrgasse","addr:housenumber":"22","addr:city":"Erbendorf"}],
+["node-3314438403",49.83941,12.08114,{"name":"Obstbrennerei Schlötzer","craft":"distillery","nahe":"Plärn"}],
 ["node-3560336465",49.64464,12.15525,{"name":"Brunner","shop":"farm","organic":"yes","contact:website":"http://www.spargelhof-brunner.de/","nahe":"Ullersricht"}],
 ["node-3721695252",49.75792,12.08904,{"name":"Hofkäserei Lang","shop":"farm","organic":"yes","contact:website":"http://www.hofkaeserei-lang.de","nahe":"Döltsch"}],
 ["node-4456605118",49.63256,12.09367,{"name":"Beutnerhof","shop":"farm","opening_hours":"Mo-Fr 09:00-12:00, 14:30-17:00; Sa 09:00-12:00","contact:website":"http://www.beutnerhof.de","nahe":"Etzenricht"}],
@@ -17,6 +19,7 @@
 ["node-8892549081",49.73579,12.2151,{"name":"Fischzucht Siller","shop":"farm","contact:website":"http://www.fischzucht-siller.de","nahe":"Störnstein"}],
 ["way-1562568600",49.83603,12.09551,{"name":"Bio Gemüse Simon Rauch","shop":"farm","organic":"only","opening_hours":"Su-Fr 00:00-24:00; PH 00:00-24:00","website":"https://bio-simon.de/","phone":"+491607664207","email":"info@solawi-stoapfalz.de","addr:street":"Stockau","addr:housenumber":"4","addr:city":"Krummennaab"}],
 ["way-356086738",49.67611,12.16455,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"We 07:00-12:30; Sa 07:00-12:30","nahe":"Weiden in der Oberpfalz"}],
+["way-536729246",49.72938,12.20076,{"name":"Kriechenbauer","craft":"distillery","addr:street":"Lindenweg","addr:housenumber":"17","nahe":"Störnstein"}],
 ["way-638769921",49.59577,12.29504,{"name":"Mosterei Bernhard","craft":"juice_bottler","website":"https://www.streuobsthof-bernhard.de/","contact:phone":"+49 9659 932465","addr:street":"Steinach","addr:housenumber":"3","nahe":"Lerau"}],
 ["way-894264055",49.85767,12.05286,{"shop":"farm","organic":"yes","opening_hours":"Mo-Su 00:00-24:00","nahe":"Wetzldorf"}],
 ["way-97667090",49.73767,12.24273,{"name":"Mühlenladen","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-12:00,16:00-18:00","contact:website":"http://gailertsreuther-muehle.de/default.asp?SID=MBLMBM5","contact:phone":"+49 9603 353","addr:housenumber":"5","addr:city":"Floß","addr:place":"Gailertsreuth"}]

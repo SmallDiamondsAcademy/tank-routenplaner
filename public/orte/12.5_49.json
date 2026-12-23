@@ -12,6 +12,7 @@
 ["node-2978105237",49.10832,12.60644,{"name":"Imkerei Straub","operator":"Wilhelm Straub","shop":"honey","craft":"beekeeper","phone":"+499974301","addr:street":"Tradtstraße","addr:housenumber":"6","nahe":"Atzenzell"}],
 ["node-3689884019",49.1981,12.51686,{"name":"Bauernmarkt","amenity":"marketplace","opening_hours":"Fr 08:00-12:30","addr:street":"Am Esper","addr:city":"Roding"}],
 ["node-5589162980",49.17481,12.86431,{"operator":"Gerstl","amenity":"vending_machine","vending":"milk","nahe":"Bad Kötzting"}],
+["node-7092958196",49.29654,12.91308,{"name":"Obstbrennerei Meidinger","craft":"distillery","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-13:00; Su,PH off","website":"https://www.obstbrennerei-meidinger.de/","addr:street":"Mauthstraße","addr:housenumber":"14","addr:city":"Eschlkam"}],
 ["node-7973720440",49.3157,12.87157,{"name":"Mühlenladen","shop":"farm","nahe":"Seuchau"}],
 ["node-8296378006",49.01711,12.89585,{"name":"Biohof Gierl","shop":"farm","description":"Obstwerkstatt u. Milchtankstelle","organic":"only","addr:street":"Taffnern","addr:housenumber":"5","addr:city":"Kollnburg"}],
 ["node-8762282117",49.20962,12.72257,{"amenity":"vending_machine","vending":"milk","nahe":"Schlondorf"}],
@@ -20,5 +21,6 @@
 ["node-8762282517",49.34259,12.70026,{"amenity":"vending_machine","vending":"milk","nahe":"Machtesberg"}],
 ["way-260492464",49.12969,12.99711,{"name":"Graßl‘s Hofladen","operator":"Gerlinde Graßl","shop":"farm","opening_hours":"Mo 09:00 - 17:00; Fr 09:00 - 17:00; Sa 09:00 - 12:00","website":"https://www.grassl-arnbruck.de/","phone":"+4999452250","addr:street":"Graf-Arno-Straße","addr:housenumber":"3","addr:city":"Arnbruck"}],
 ["way-371591333",49.19561,12.51733,{"amenity":"marketplace","nahe":"Roding"}],
-["way-374927689",49.22779,12.67862,{"name":"Goldsteig Käsereien Bayerwald GmbH","operator":"GOLDSTEIG Käsereien Bayerwald GmbH","man_made":"works","product":"dairy","website":"https://www.goldsteig.de/","nahe":"Siechen"}]
+["way-374927689",49.22779,12.67862,{"name":"Goldsteig Käsereien Bayerwald GmbH","operator":"GOLDSTEIG Käsereien Bayerwald GmbH","man_made":"works","product":"dairy","website":"https://www.goldsteig.de/","nahe":"Siechen"}],
+["way-803611269",49.16897,12.87108,{"name":"Anleitner Erlebnis. Brennerei","operator":"Anleitner GmbH","shop":"alcohol","craft":"distillery","product":"wine;breakfast;whisky;gin;likör;rum","website":"https://www.anleitner.de/","phone":"+49 9941 3251","addr:street":"Pfingstreiterstraße","addr:housenumber":"44","addr:city":"Bad Kötzting"}]
 ]

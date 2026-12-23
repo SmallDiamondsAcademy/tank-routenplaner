@@ -50,6 +50,7 @@
 ["way-1460631577",51.63553,9.87707,{"name":"Ladentreff Alte Schule","shop":"farm","addr:street":"Hevenser Straße","addr:housenumber":"1","addr:city":"Hardegsen"}],
 ["way-247572252",51.85667,9.93964,{"name":"Imkerei Martin Walther","craft":"beekeeper","addr:street":"Gerichtsstraße","addr:housenumber":"24","addr:city":"Einbeck"}],
 ["way-261857658",51.96554,9.57527,{"name":"Voglerhof","shop":"farm","opening_hours":"Tu 15:00-18:00; Fr 09:00-18:00; Sa 07:00-13:00","website":"https://www.voglerhof.de/","phone":"+49 5533 1514","email":"info@voglerhof.de","addr:street":"Tiebrink","addr:housenumber":"4","addr:city":"Kirchbrak"}],
+["way-27955409",51.63326,9.90748,{"name":"Kelterei \"beckers bester GmbH & Co KG\"","man_made":"works","nahe":"Lütgenrode"}],
 ["way-308996552",51.56282,9.88995,{"name":"Meckes Hofladen","shop":"farm","produce":"eggs","opening_hours":"Mo-Sa 08:00-20:00; PH off","contact:phone":"+49 551 633115","addr:street":"Im Alten Dorfe","addr:housenumber":"11","addr:city":"Göttingen"}],
 ["way-421121473",51.53352,9.7351,{"name":"Timmermann Milchtankstelle","operator":"Milchviehbetrieb Timmermann","shop":"farm","opening_hours":"Mo-Su 08:00-22:00","nahe":"Güntersen"}],
 ["way-550253459",51.97839,9.65328,{"shop":"farm","nahe":"Capellenhagen"}],

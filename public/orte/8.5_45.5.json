@@ -1,7 +1,24 @@
 [
+["node-11281906957",45.84561,8.95493,{"name":"Agriloro SA","craft":"winery","website":"https://www.agriloro.ch/","phone":"+41 91 640 54 54","addr:street":"Via Prella","addr:housenumber":"14","addr:city":"Genestrerio"}],
+["node-11703797756",45.87538,8.9918,{"name":"Cantina Tagliabue","operator":"Nirvana e Giorgio Tagliabue","craft":"winery","website":"https://www.cantinatagliabue.ch/","phone":"+41 79 2070145","addr:street":"Via Lunga","addr:housenumber":"12","addr:city":"Salorino"}],
+["node-12423040614",45.88524,8.98214,{"name":"Gialdi Vini","craft":"winery","website":"https://www.gialdi.ch/","phone":"+41 91 640 30 30","addr:street":"Via Vignóo","addr:housenumber":"3","addr:city":"Mendrisio"}],
 ["node-12438654294",45.86449,8.99207,{"shop":"farm","opening_hours":"24/7","nahe":"Mendrisio"}],
+["node-12496230148",45.87071,8.99657,{"name":"Cantina Tagliabue","craft":"winery","website":"https://cantinatagliabue.ch","phone":"+41 91 646 72 62","nahe":"Salorino"}],
+["node-12496230163",45.87091,8.9965,{"name":"Cantina Rubio","craft":"winery","website":"https://www.rubio.ch","phone":"+41 91 646 83 52","email":"domingo@rubio.ch","addr:street":"Via Cantine di Salorino","addr:housenumber":"34","addr:city":"Salorino"}],
 ["node-12496297231",45.8843,8.9964,{"shop":"farm","nahe":"Salorino"}],
+["node-13195466405",45.84831,8.98949,{"name":"La Costa Azienda viti - vinicola","craft":"winery","website":"https://lacosta.ch/","nahe":"Coldrerio"}],
 ["node-13811034747",45.88066,8.95288,{"name":"Azienda Agricola Poma","shop":"farm","product":"cheese","website":"https://sites.google.com/view/azienda-agricola-marzio-poma/home","addr:street":"Via Monte San Giorgio","addr:housenumber":"9","addr:city":"Tremona"}],
+["node-13898372010",45.86309,8.97465,{"name":"Distilleria Pepet","craft":"distillery","addr:street":"Via Giorgio Bernasconi","addr:city":"Mendrisio"}],
 ["node-14457057805",45.90848,8.91779,{"name":"Azienda agricola Bombelli","shop":"farm","addr:city":"Porto Ceresio"}],
-["node-3741771729",45.86953,8.99006,{"name":"Il Magnifico Borgo","shop":"farm","opening_hours":"Mo-Sa 09:00-13:00","addr:street":"Via Industria","addr:housenumber":"5","addr:city":"Mendrisio"}]
+["node-3346518649",45.86703,8.9771,{"name":"Cantina Sociale Mendrisio","craft":"winery","website":"https://www.cantinamendrisio.ch/","addr:street":"Via Giorgio Bernasconi","addr:housenumber":"22","addr:city":"Mendrisio"}],
+["node-3741771729",45.86953,8.99006,{"name":"Il Magnifico Borgo","shop":"farm","opening_hours":"Mo-Sa 09:00-13:00","addr:street":"Via Industria","addr:housenumber":"5","addr:city":"Mendrisio"}],
+["node-4079697027",45.86441,8.99196,{"name":"Azienda Agricola Cadenazzi","craft":"winery","website":"https://www.cadenazzi.ch/","addr:street":"Via alla Selva","addr:housenumber":"11","addr:city":"Corteglia"}],
+["node-4081019712",45.86152,8.99287,{"name":"Parravicini Viticoltori","craft":"winery","website":"https://www.parravicini.ch/","addr:street":"Via alle Corti","addr:housenumber":"55","addr:city":"Corteglia"}],
+["node-4081019713",45.8633,8.99364,{"name":"Ortelli Mauro","craft":"winery","website":"http://ortellimauro.com","addr:street":"Alla Selva","addr:city":"Corteglia"}],
+["node-4083124886",45.86624,8.99703,{"name":"Colle d'Avrà","craft":"winery","website":"http://www.colledavra.ch","addr:street":"Strada Per Avra","addr:housenumber":"3","addr:city":"Castel San Pietro"}],
+["node-4161962685",45.85252,8.98828,{"name":"Tenuta vitivinicola Trapletti","craft":"winery","addr:street":"Via Pier Francesco Mola","addr:housenumber":"34","addr:city":"Coldrerio"}],
+["node-5404278115",45.87657,8.98759,{"name":"Vin Fratelli Valsangiacomo","craft":"distillery","website":"https://shop.valsangiacomo.ch/","nahe":"Mendrisio"}],
+["node-8919612331",45.86964,8.9742,{"name":"Fawino Sagl","craft":"winery","addr:street":"Via Francesco Borromini","addr:housenumber":"20","addr:city":"Mendrisio"}],
+["way-308925034",45.85857,8.96212,{"name":"Distilleria Valera","craft":"distillery","website":"https://www.distilleria-valera.ch/","addr:street":"Via Ponte Laveggio","addr:housenumber":"13","addr:city":"Ligornetto"}],
+["way-313459893",45.85573,8.92937,{"name":"Tenuta Montalbano","craft":"winery","addr:street":"Via Montalbano","addr:housenumber":"36","addr:city":"S. Pietro"}]
 ]

@@ -7,10 +7,15 @@
 ["node-4938711918",47.22755,12.99837,{"name":"Heustadlhof","shop":"farm","opening_hours":"Tu,Fr 09:00-18:00; Sa 09:00-12:00","phone":"+43 6544 63032","email":"heustadlhof@rauris.net","addr:street":"Rainbergstraße","addr:housenumber":"20","addr:city":"Rauris"}],
 ["node-6783525997",47.37675,12.58473,{"operator":"Feiersinger","amenity":"vending_machine","vending":"meat","nahe":"Hinterglemm"}],
 ["node-7741438225",47.19412,12.95675,{"amenity":"vending_machine","vending":"eggs;milk","nahe":"Wörth"}],
+["node-7840365049",47.49879,12.51509,{"name":"Gidis Genusswerkstatt","operator":"Melanie Treffer","shop":"alcohol","craft":"distillery","website":"https://www.g-schnaps.at/","phone":"+43 664 4988870","email":"info@g-schnaps.at","addr:street":"Enterpfarr","addr:housenumber":"16","addr:city":"Fieberbrunn"}],
+["node-8829117589",47.49156,12.9408,{"name":"Enzianbrennerei Grassl am Funtensee","operator":"Enzianbrennerei Grassl GmbH & Co. KG","craft":"distillery","description":"eine von mehreren Enzian-Brennereien der Firma Grassl"}],
 ["node-8903551911",47.49741,12.55239,{"name":"Bodnerhof","shop":"farm","nahe":"St. Jakob in Haus"}],
 ["node-8972567802",47.41703,12.85085,{"shop":"farm","nahe":"Thor"}],
+["node-9461241049",47.43483,12.73427,{"name":"Tom's Brennkessel by Stocki's","craft":"distillery","amenity":"bar","opening_hours":"Tu 18:00-22:00; We-Su 14:00-22:00; Mo off","website":"https://www.stockis-destillerie.at/","phone":"+43 6583 8395","email":"info@stockis-destillerie.at","addr:housenumber":"128a","addr:city":"Leogang","addr:place":"Rain"}],
+["node-9461241050",47.43476,12.73419,{"name":"Stocki's Mountain Destillerie","operator":"Kersten GmbH","craft":"distillery","website":"https://www.stockis-destillerie.at/","phone":"+43 6583 8395","email":"info@stockis-destillerie.at","addr:housenumber":"128a","addr:city":"Leogang","addr:place":"Rain"}],
 ["way-1294762038",47.36866,12.80515,{"amenity":"marketplace","nahe":"Mitterhofen"}],
 ["way-130544028",47.41815,12.91105,{"name":"Käseverkauf","operator":"Hofkäserei Onemoos","shop":"farm","description":"Käseverkauf in Selbstbedienung","nahe":"Krallerwinkl"}],
 ["way-230647908",47.45097,12.81849,{"name":"Imkerei Höttl","craft":"beekeeper","website":"http://www.bienenwelt-saalfelden.at/","addr:housenumber":"17","addr:city":"Saalfelden am Steinernen Meer","addr:place":"Euring"}],
+["way-384679422",47.28138,12.82363,{"name":"Pinzgau Bräu","operator":"Hans Peter Hochstaffl","shop":"beverages","craft":"brewery","opening_hours":"Mo-Fr 08:00-12:00; Sa 09:00-12:00","website":"https://www.pinzgau-braeu.at/","phone":"+43 654593080","email":"office@pinzgau-braeu.at","addr:street":"Glocknerstraße","addr:housenumber":"60A","addr:city":"Bruck"}],
 ["way-688744748",47.41758,12.85136,{"shop":"farm","nahe":"Thor"}]
 ]

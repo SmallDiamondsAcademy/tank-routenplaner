@@ -41,6 +41,7 @@
 ["node-9297590032",52.72983,7.95803,{"operator":"Wilhelm Hoffmann","craft":"beekeeper","amenity":"vending_machine","vending":"honey","addr:street":"Kastanienweg","addr:housenumber":"12","addr:city":"Essen (Oldenburg)"}],
 ["node-9297850976",52.71699,7.96263,{"name":"Hofladen Diers","shop":"farm","nahe":"Osteressen"}],
 ["node-9604274919",52.63277,7.94974,{"name":"Eltings Hofladen","shop":"farm","contact:website":"https://www.hof-elting.de","contact:phone":"+49 5433 279","contact:email":"info@hof-elting.de","addr:street":"Vehser Straße","addr:housenumber":"7","addr:city":"Badbergen"}],
+["node-9749743928",52.85099,7.68628,{"name":"Walter Deitermann GmbH","craft":"winery","opening_hours":"Mo-Fr 08:00-18:00; Sa 08:00- 14:00","website":"https://walterdeitermann.de/","phone":"+49 595 1840","addr:street":"Hauptstraße","addr:housenumber":"76","addr:city":"Werlte"}],
 ["node-9762801205",52.82336,7.76741,{"shop":"farm","addr:street":"Alte Dorfstraße","addr:housenumber":"25","addr:city":"Lindern (Oldenburg)"}],
 ["way-1211615834",52.99624,7.86957,{"name":"Hof Preut","shop":"farm","opening_hours":"24/7","addr:street":"Pehmertanger Weg","addr:housenumber":"18","addr:city":"Friesoythe"}],
 ["way-1380442389",52.77586,7.69481,{"name":"Michael Thien","craft":"beekeeper","contact:website":"http://bienenbaum.com/","nahe":"Vinnen"}],

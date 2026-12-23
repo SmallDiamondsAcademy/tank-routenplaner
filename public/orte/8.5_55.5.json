@@ -10,6 +10,7 @@
 ["node-8814836351",55.88676,8.57717,{"name":"Ådum Kalkunfarm","shop":"farm","product":"turkey","website":"https://aadumkalkunfarm.dk/","phone":"+45 97376076","nahe":"Tarm"}],
 ["node-8815756978",55.98329,8.70589,{"name":"St. Gåsdal Gårdbutik","operator":"Småskala - Gåsdalvej 36 - 6900 Skjern","shop":"farm","product":"meat","website":"https://oekogaardene.dk/","nahe":"Troldhede"}],
 ["node-9070798009",55.81338,8.66964,{"name":"Dansk Kvalitetskød","shop":"farm","product":"meat","nahe":"Ølgod"}],
+["node-9210157050",55.88248,8.78936,{"name":"Knaplund Destilleri","craft":"distillery","opening_hours":"11:00-15:00; Su-Fr off","website":"https://knaplund.dk/","phone":"+45 31903450","nahe":"Hoven"}],
 ["node-9326957963",55.57772,8.57705,{"name":"Jesper Svennesen","shop":"farm","nahe":"Vester Nebel"}],
 ["way-335203515",55.52631,8.58242,{"name":"Korskro Hestemarked","amenity":"marketplace","nahe":"Skads"}]
 ]

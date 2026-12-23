@@ -6,6 +6,7 @@
 ["node-13206336953",53.16768,6.33907,{"shop":"farm","nahe":"Niebert"}],
 ["node-13424662138",53.40318,6.42558,{"shop":"farm","nahe":"Kleine Huisjes"}],
 ["node-2797198053",53.24032,6.09634,{"name":"Frytsjam","shop":"farm","website":"https://www.frytsjam.nl","addr:street":"De Wedze","addr:housenumber":"22B","addr:city":"Twijzel"}],
+["node-2812727084",53.33716,6.453,{"name":"Wijngaard Groot Maarslag","craft":"winery","phone":"+31 6 19248249","email":"e.m.middel@gmail.com","addr:street":"Groot Maarslag","addr:housenumber":"12","addr:city":"Mensingeweer"}],
 ["node-2830294327",53.23054,6.47366,{"name":"Hoeve Zuidwending","shop":"farm","description":"Melkveebedrijf, verkoopt eigen kaas.","opening_hours":"Sa 10:00-15:00","phone":"+31 6 52549435","email":"hoevezuidwending@hotmail.com","addr:street":"Weersterweg","addr:housenumber":"2","addr:city":"Den Horn"}],
 ["node-2831790034",53.2868,6.33488,{"name":"Boerderijwinkel Oudebosch","shop":"farm","description":"Verkoopt appels, kersen en pruimen van eigen teelt.","opening_hours":"Mo-Fr 08:45-18:00; Sa 09:00-17:00; PH off","website":"https://www.oudeboschfruit.nl","addr:street":"Heereburen","addr:housenumber":"17","addr:city":"Niehove"}],
 ["node-3086960669",53.32807,6.49898,{"name":"Biologische Kaasboerderij Kleikracht","shop":"farm","product":"cheese","organic":"only","opening_hours":"Mo-We,Su closed; Th-Fr 13:30-17:00; Sa 10:00-17:00","website":"https://kleikracht.nl","phone":"+31 595 438 949","email":"info@kleikracht.nl","nahe":"Winsum"}],

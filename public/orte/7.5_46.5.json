@@ -56,6 +56,7 @@
 ["node-13046606568",46.90207,7.56173,{"shop":"farm","nahe":"Rubigen"}],
 ["node-13046617890",46.90952,7.55451,{"shop":"farm","nahe":"Rubigen"}],
 ["node-13047806516",46.91643,7.57581,{"shop":"farm","nahe":"Richigen"}],
+["node-13074091557",46.91227,7.93704,{"name":"Distillerie Studer","craft":"distillery","nahe":"Escholzmatt"}],
 ["node-13074309796",46.67367,7.8607,{"operator":"Hof am Rugen","shop":"farm","description":"Alpkäse, Hobelkäse, Raclettekäse, Ziegenkäse","opening_hours":"24/7","nahe":"Matten"}],
 ["node-13075128684",46.57453,7.94749,{"operator":"Wengeneralp","amenity":"vending_machine","vending":"cheffe;sausages;sweets","opening_hours":"24/7","nahe":"Lauterbrunnen"}],
 ["node-13196269132",46.66198,7.54725,{"name":"Knutti Geflügel.ch","operator":"Kilian & Milena Knutti","shop":"farm","produce":"meat","organic":"yes","opening_hours":"\"by appointment\"","website":"https://knuttigefluegel.ch/","phone":"+41 79 876 5070","addr:street":"Oberdorf","addr:housenumber":"366h","addr:city":"Erlenbach im Simmental"}],

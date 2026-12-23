@@ -1,7 +1,10 @@
 [
+["node-10052998399",49.07028,13.10344,{"name":"Rundai-Brennerei","craft":"distillery","nahe":"Bodenmais"}],
 ["node-13606348623",49.06476,13.10317,{"name":"Zülow","craft":"beekeeper","opening_hours":"Mo-Fr 10:00-12:00,14:00-17:00; Sa 10:00-12:00","website":"https://www.imkereibedarf-zuelow.de/","nahe":"Bodenmais"}],
 ["node-13606373156",49.06486,13.10312,{"amenity":"vending_machine","vending":"honey","nahe":"Bodenmais"}],
+["node-3691206712",49.19251,13.00171,{"name":"Whisky-Destillerie Drexler Arrach","shop":"beverages","nahe":"Arrach"}],
 ["node-9961814222",49.02865,13.23272,{"amenity":"vending_machine","vending":"eggs","nahe":"Theresienthal"}],
 ["node-9991677118",49.19413,13.04182,{"name":"Milchtankstelle Ginglmühle","amenity":"vending_machine","vending":"milk","nahe":"Lam"}],
+["way-360681500",49.19254,13.00157,{"name":"Bärwurzerei - Obstbrennerei - Whisky-Destillerie Drexler Arrach","craft":"distillery","nahe":"Arrach"}],
 ["way-365156319",49.13641,13.00392,{"name":"Beerenfleckerl","operator":"Silvia Heinrichmeyer","shop":"farm","produce":"berries","description":"Heidelbeeren und diverse Produkte aus Heidelbeeren im Direktverkauf vom eigenen Hof. Öffnungszeiten können je nach Saison ggf etwas abweichen.","opening_hours":"Jul 20-Sep 15 09:00-18:00","contact:website":"https://www.beerenfleckerl.de/","contact:phone":"+4999452222","contact:email":"s.heinrichmeyer@beerenfleckerl.de","addr:street":"Ecker Straße","addr:housenumber":"42","addr:city":"Arnbruck"}]
 ]

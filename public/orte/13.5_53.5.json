@@ -9,7 +9,7 @@
 ["node-9655818710",53.51179,13.7846,{"name":"Gut Ravensmühle","shop":"farm","organic":"only","website":"https://www.gut-ravensmuehle.com/","nahe":"Ziegelhausen"}],
 ["node-9774563910",53.66681,13.88459,{"name":"Straußenfarm","shop":"farm","opening_hours":"Fr 16:00-18:00; Sa 10:00-18:00","nahe":"Ferdinandshof"}],
 ["node-9774827102",53.65356,13.87747,{"name":"Bauerngarten","shop":"farm","nahe":"Ferdinandshof"}],
-["way-199094830",53.94353,13.86143,{"name":"Mosterei Nowack","shop":"greengrocer","nahe":"Lassan"}],
 ["way-233692786",53.85223,13.96318,{"name":"Inselkäserei Usedom","operator":"Steffen Schultze","shop":"farm","opening_hours":"Mo-Sa 10:00-17:00; Su 13:00-17:00","contact:website":"https://www.inselkaese.de/","contact:phone":"+49 38372 76139","contact:email":"info@inselkaese.de","addr:street":"Welzin","addr:housenumber":"30","addr:city":"Welzin"}],
-["way-369527875",53.97901,13.55421,{"name":"Ostseeländer Bio-Hofladen","shop":"farm","organic":"yes","opening_hours":"Tu-Sa 10:00-17:00; PH off","contact:website":"http://www.ostseeländer-biowelt.de","contact:phone":"+49 38355 689 82 8","addr:street":"Gustav-Jahn-Straße","addr:housenumber":"17","addr:city":"Züssow"}]
+["way-369527875",53.97901,13.55421,{"name":"Ostseeländer Bio-Hofladen","shop":"farm","organic":"yes","opening_hours":"Tu-Sa 10:00-17:00; PH off","contact:website":"http://www.ostseeländer-biowelt.de","contact:phone":"+49 38355 689 82 8","addr:street":"Gustav-Jahn-Straße","addr:housenumber":"17","addr:city":"Züssow"}],
+["way-394495928",53.71173,13.54622,{"name":"Gutsbrennerei;Brennerei Schloss Zinzow","operator":"Brennerei Schloss Zinzow GmbH & Co KG","craft":"distillery","opening_hours":"Mo-Fr 08:00-16:00; Sa,Su 14:00-17:00","website":"http://www.edel-destillate.de/index.html","phone":"+49 39722 22786","addr:housenumber":"61","addr:city":"Boldekow","addr:place":"Zinzow"}]
 ]

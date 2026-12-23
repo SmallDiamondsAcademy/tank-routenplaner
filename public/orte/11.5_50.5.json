@@ -1,6 +1,7 @@
 [
 ["node-10139517099",50.67425,11.96023,{"name":"Wurstautomat Silberfeld","operator":"Rinder- und Pferdehof Köber","amenity":"vending_machine","vending":"sausages;canned sausages","opening_hours":"24/7","addr:street":"Silberfelder Hauptstraße","addr:housenumber":"4","addr:city":"Zeulenroda-Triebes"}],
 ["node-10139517102",50.67425,11.96025,{"name":"Käse- und Eierautomat Silberfeld","operator":"Rinder- und Pferdehof Köber","amenity":"vending_machine","vending":"eggs;cheese","opening_hours":"24/7","addr:street":"Silberfelder Hauptstraße","addr:housenumber":"4","addr:city":"Zeulenroda-Triebes"}],
+["node-10576155568",50.80375,11.6201,{"name":"L VINOTOP","operator":"Weinhaus VINOTOP","craft":"winery","contact:website":"https://www.bioweinhaus-vinotop.de/","addr:street":"Dorfstraße","addr:housenumber":"32a","addr:city":"Seitenroda"}],
 ["node-10722131051",50.60235,11.76838,{"name":"Agrarbetrieb Heidrich","operator":"L&G Heidrich Agrar GbR","shop":"farm","contact:website":"https://www.hofladen-bauernladen.info/adressen/hofladen-catering-agrarbetrieb-neundorf-direktvermarktung-heidrich__3515.php","contact:phone":"+49 3663 428129","contact:mobile":"+49 170 4569188","addr:street":"Ortsstraße","addr:housenumber":"24","addr:city":"Neundorf"}],
 ["node-10864209655",50.72193,11.83442,{"name":"Fischzucht Hickethier","shop":"farm","opening_hours":"Fr 15:00-18:00; Sa 09:00-14:00","addr:street":"Hauptstraße","addr:housenumber":"18","addr:city":"Lemnitz"}],
 ["node-10864337449",50.72018,11.8403,{"operator":"Agrargenossenschaft Drei Eichen eG Leubsdorf","shop":"farm","product":"food","opening_hours":"24/7","nahe":"Leubsdorf"}],
@@ -10,6 +11,7 @@
 ["node-12433742953",50.9848,11.51409,{"name":"Nr. 5","shop":"farm","opening_hours":"Mo-Su,PH off; Tu,Fr 14:00-18:00","contact:website":"https://hofladennummer5.hpage.com","addr:street":"Jenaer Straße","addr:housenumber":"5","addr:city":"Bad Sulza"}],
 ["node-12542629817",50.95707,11.61678,{"operator":"Fleischerei G. Schmidt","amenity":"vending_machine","vending":"meat","nahe":"Zwätzen"}],
 ["node-12919589894",50.97724,11.64551,{"name":"Gönnataler Wurstautomat + Eierautomat","shop":"farm","nahe":"Porstendorf"}],
+["node-13167865503",50.97642,11.97858,{"name":"Crossener Süßmostkelterei und Getränkevertrieb","shop":"beverages","opening_hours":"Fr 07:00-12:00,14:00-18:00","nahe":"Crossen an der Elster"}],
 ["node-1726884667",50.66289,11.56862,{"name":"Sigmar Flämig","craft":"beekeeper","addr:street":"Planstraße","addr:housenumber":"20","addr:city":"Ranis"}],
 ["node-1794190670",50.60426,11.59512,{"name":"Hofladen Ziegenhof","shop":"farm","description":"selbstgemachter Ziegenkäse und andere lokale Produkte, Kaffee, Kuchen, Ziegeneis","organic":"no","contact:website":"https://www.thueringen.info/ziegenhof-goessitz-saaletal.html","nahe":"Altenbeuthen"}],
 ["node-3122954860",50.97583,11.94605,{"name":"Etzdorfer Hofladen","shop":"farm","website":"https://www.etzdorferhof.de","addr:street":"Crossener Straße","addr:housenumber":"16","addr:city":"Heideland"}],

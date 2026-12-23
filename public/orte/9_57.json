@@ -1,5 +1,9 @@
 [
 ["node-12951376940",57.0036,9.4799,{"name":"Leregården","shop":"farm","website":"https://www.leregaardenvin.dk/","nahe":"Farstrup"}],
 ["node-9322124476",57.04276,9.40683,{"name":"Kirstinesminde","shop":"farm","product":"meat","nahe":"Bonderup"}],
-["node-9330398963",57.13031,9.44794,{"name":"Naturbruget Tranum","shop":"farm","nahe":"Tranum"}]
+["node-9330398963",57.13031,9.44794,{"name":"Naturbruget Tranum","shop":"farm","nahe":"Tranum"}],
+["way-1172957531",57.12996,9.37696,{"name":"Nordisk Brænderi","craft":"distillery","website":"https://www.nordiskbraenderi.dk/","nahe":"Slettestrand"}],
+["way-212815137",57.13031,9.37707,{"name":"Nordisk Brænderi","craft":"distillery","website":"https://www.nordiskbraenderi.dk/","nahe":"Slettestrand"}],
+["way-256321753",57.13038,9.37728,{"name":"Nordisk Brænderi","craft":"distillery","website":"https://www.nordiskbraenderi.dk/","nahe":"Slettestrand"}],
+["way-956960307",57.13005,9.37713,{"name":"Nordisk Brænderi","craft":"distillery","website":"https://www.nordiskbraenderi.dk/","nahe":"Slettestrand"}]
 ]

@@ -1,6 +1,7 @@
 [
 ["node-10292016112",53.71291,11.82732,{"amenity":"vending_machine","vending":"eggs","nahe":"Sternberg"}],
 ["node-10713181616",53.83339,11.99042,{"operator":"Landwirtschaftsbetrieb Krüger","amenity":"vending_machine","vending":"eggs","contact:mobile":"+49 174 83 187 19","nahe":"Wolken"}],
+["node-12455834581",53.74233,11.71651,{"name":"Brennerei Brogilus","operator":"Willfried und Lydia Klammer","craft":"distillery","opening_hours":"Mo-Fr 10:00-16:00; Sa,Su off","contact:website":"https://www.brogilus.com/","contact:phone":"+49 38483 22244","contact:email":"brennerei@brogilus.eu","nahe":"Brüel"}],
 ["node-14065871325",53.66688,11.66645,{"name":"Bernsteinreiter Service Point","shop":"farm","nahe":"Wendorf"}],
 ["node-5077676581",53.84796,11.64023,{"name":"Storchenhof Reinstorf","shop":"farm","produce":"beef;eggs;honey","website":"https://hofladen-reinstorf.de/","contact:phone":"+49 38422 45525","contact:email":"reingard1@gmx.de","addr:street":"Hauptstraße Reinstorf","addr:housenumber":"9","addr:city":"Zurow"}],
 ["node-6109969752",53.9848,11.63204,{"name":"SaBö Hof","shop":"farm","opening_hours":"Mo-Su 10:00-18:00; Dec 24-Jan 31 off","website":"https://saboe-hof.de/","phone":"+49 38426 227997","nahe":"Alt Bukow"}],
@@ -9,6 +10,7 @@
 ["node-8942161057",53.89677,11.68635,{"amenity":"vending_machine","vending":"eggs","nahe":"Züsow"}],
 ["node-9032358261",53.87928,11.79839,{"name":"Regionalregal Hermannshagen","operator":"Gutshaus Hermannshagen e.V. & weitere","amenity":"vending_machine","vending":"food;eggs;drinks","nahe":"Lübberstorf"}],
 ["node-9076435869",53.97521,11.86592,{"name":"Satower Mosterei - Hofladen","operator":"Satower Mosterei – Peters OHG","shop":"farm","contact:website":"https://www.satower-mosterei.de/hofladen/","phone":"+49 382 95 78 20 6","addr:street":"An der Mosterei","addr:housenumber":"1","addr:city":"Satow"}],
+["way-242941097",53.89572,11.51069,{"name":"Hinricus Noyte's","operator":"Herbert Wenzel und Stefan Beck","craft":"distillery","opening_hours":"Th 14:00-18:00","contact:website":"https://www.hinricusnoyte.de/","contact:phone":"+49 3841 282889","contact:email":"info@hinricusnoyte.de","addr:street":"Am Ring","addr:housenumber":"15","addr:city":"Wismar"}],
 ["way-441880866",53.71138,11.54059,{"name":"Mosterei und Imkerei Ahrensboek","operator":"Dr. Mirko Lunau","craft":"beekeeper","opening_hours":"\"nach Vereinbarung\"","website":"https://mirkolunau.de","phone":"+4915233791570","addr:street":"Dorfstraße","addr:housenumber":"6","addr:city":"Cambs"}],
 ["way-441880878",53.71144,11.54038,{"name":"Mosterei und Imkerei Ahrensboek","shop":"farm","website":"https://mirkolunau.de/","nahe":"Cambs"}],
 ["way-513026783",53.7139,11.98239,{"name":"Biohof-Kröger","operator":"Lutz + Heike Kröger","shop":"farm","organic":"only","website":"http://www.biohof-kroeger.de/","addr:street":"Dorfstraße","addr:housenumber":"16","addr:city":"Mustin"}],

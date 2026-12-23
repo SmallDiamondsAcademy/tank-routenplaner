@@ -20,7 +20,9 @@
 ["node-13505105242",51.76015,8.46413,{"name":"Hofladen Noje","shop":"farm","opening_hours":"Fr 14:00-18:00","nahe":"Westenholz"}],
 ["node-13709318255",51.57375,8.40329,{"amenity":"vending_machine","vending":"food;sweets;drinks;eggs;honey","nahe":"Westereiden"}],
 ["node-14135406692",51.65443,8.44967,{"operator":"Geseker WiesenEi","amenity":"vending_machine","vending":"eggs;nudel;fleisch","nahe":"Ehringhausen"}],
+["node-1908097395",51.6512,8.04986,{"name":"Brennerei Nordhoff - Werksverkauf","craft":"distillery","website":"https://www.feinbrennerei-northoff.de/","nahe":"Hultrop"}],
 ["node-2113525039",51.76457,8.48156,{"name":"Michels Deele","shop":"farm","opening_hours":"Mo-Fr 15:00-18:30; Tu-Th 09:00-12:00; Sa 09:00-13:00","addr:street":"Im Kuhlen","addr:housenumber":"10","addr:city":"Delbrück"}],
+["node-2334713102",51.64915,8.13222,{"name":"Kornbrennerei Schilling","craft":"distillery","website":"http://www.kornbrennerei-schilling.de/","nahe":"Hovestadt"}],
 ["node-2392617789",51.70829,8.4711,{"name":"Sandmeyer's Eier SB","operator":"Sandmeyer","amenity":"vending_machine","vending":"eggs","nahe":"Rebbeke"}],
 ["node-2939818296",51.83485,8.02741,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"Th 08:00-13:00","nahe":"Ennigerloh"}],
 ["node-3465997595",51.56721,8.42299,{"name":"Hof Maas","operator":"Georg Dahlhausen","shop":"farm","organic":"only","opening_hours":"\"nach telefonischer Vereinbarung\"","contact:phone":"+49 2954 577","addr:street":"Hauptstraße","addr:housenumber":"25","addr:city":"Rüthen"}],
@@ -65,6 +67,9 @@
 ["way-159698890",51.76083,8.41175,{"name":"Hofladen Spargelhof Milsmann","shop":"farm","addr:street":"Haselhorststraße","addr:housenumber":"55","addr:city":"Rietberg"}],
 ["way-166923716",51.72285,8.31092,{"name":"Floreana","shop":"farm","addr:street":"Heideweg","addr:housenumber":"8","addr:city":"Wadersloh"}],
 ["way-308254666",51.90421,8.18248,{"name":"Hofladen Pavenstädt-Westhoff","shop":"farm","addr:street":"Letter Straße","addr:housenumber":"28c","addr:city":"Herzebrock-Clarholz"}],
+["way-384666068",51.752,8.05354,{"name":"Hessling - Kornbrandbrennerei","craft":"distillery","addr:street":"Lippweg","addr:housenumber":"65","addr:city":"Beckum"}],
+["way-451764756",51.80125,8.2143,{"name":"Brennerei Josef Druffel","craft":"distillery","website":"https://www.brennerei-druffel.de/","addr:street":"Kirchstraße","addr:housenumber":"12","addr:city":"Oelde"}],
+["way-47703695",51.76838,8.38257,{"name":"Paehler-Rietberg Markenspirituosen GmbH","craft":"distillery","opening_hours":"Mo-Fr 07:30-13:00,15:00-17:00","contact:website":"https://www.paehler-rietberg.de","contact:phone":"+49 2944 3411100","contact:email":"info@paehler-rietberg.de","addr:street":"Siemensstraße","addr:housenumber":"9a","addr:city":"Rietberg"}],
 ["way-700723686",51.56241,8.00938,{"name":"Oevel's Milchtankstelle","shop":"farm","man_made":"surveillance","amenity":"vending_machine","vending":"milk;meat","description":"Milchtankstelle und Automat für Grillfleisch usw.","addr:street":"Lindweg","addr:housenumber":"66","addr:city":"Soest"}],
 ["way-984733064",51.80172,8.20394,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Stromberg"}]
 ]

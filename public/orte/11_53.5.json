@@ -30,6 +30,7 @@
 ["way-129400707",53.51239,11.072,{"name":"Marktplatz","amenity":"marketplace","nahe":"Wittenburg"}],
 ["way-290055049",53.90767,11.21858,{"name":"Lohnmosterei Thorstorf","craft":"juice_bottler","opening_hours":"Sep-Oct: Mo,Th,Sa 13:00-18:00; Nov-Aug: Th 13:00-18:00; PH off","website":"http://www.michimost.de","phone":"+49 160 1770 650","email":"info@michimost.de","addr:street":"Dorfplatz","addr:housenumber":"1","addr:city":"Thorstorf"}],
 ["way-349443117",53.83918,11.47939,{"name":"Biohofladen Tacke","shop":"farm","organic":"yes","website":"https://www.biohof-tacke.de/hofladen/","nahe":"Dorf Mecklenburg"}],
+["way-525921620",53.66222,11.49842,{"name":"Brauerei Hennings","shop":"beverages","craft":"brewery","opening_hours":"Fr 10:00-17:00","website":"https://www.brauerei-hennings.de/","addr:street":"Schloßstraße","addr:housenumber":"1a","addr:city":"Leezen"}],
 ["way-92726302",53.60177,11.47907,{"name":"Fischereihof Mueß","shop":"farm","produce":"fish","description":"Lebendfisch, frischer Seefisch, sonstige Fischwaren, eigene Räucherei","opening_hours":"Tu-Fr 09:00-17:00; Sa 08:00-12:00; PH closed","website":"https://www.fischereihof-muess.de/","phone":"+49 385 201670","addr:street":"Zum Alten Bauernhof","addr:housenumber":"7a","addr:city":"Schwerin"}],
 ["way-98437878",53.64681,11.37186,{"name":"Imkerei","operator":"Henry Ahrndt","craft":"beekeeper","contact:website":"https://www.imkerei-arndt.de","phone":"+49 174 7906390","addr:street":"Gadebuscher Straße","addr:housenumber":"122","addr:city":"Schwerin"}]
 ]

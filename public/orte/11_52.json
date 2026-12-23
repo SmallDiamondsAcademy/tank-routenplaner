@@ -12,5 +12,6 @@
 ["node-9099155851",52.13142,11.33002,{"name":"Hofladen AG Dreileben","shop":"farm","nahe":"Dreileben"}],
 ["node-9693239956",52.339,11.14457,{"name":"Ab-Hof-Verkauf","shop":"farm","organic":"yes","contact:website":"https://jochen-dettmer.de/","contact:phone":"+49 39055 791","contact:email":"hofandereiche@gmail.com","addr:street":"An der Eiche","addr:housenumber":"6","addr:city":"Flechtingen"}],
 ["way-263392202",52.25281,11.40338,{"name":"Schlossimkerei Hundisburg","operator":"Ralf Bertram","craft":"beekeeper","website":"http://www.boerdehonig.de","phone":"+49 3904 464083","addr:city":"Haldensleben"}],
+["way-29202000",52.23287,11.00586,{"name":"Brennerei Diekmann","craft":"distillery","website":"https://www.weizenbrennerei.de/","addr:street":"Vorsfelder Straße","addr:housenumber":"1","addr:city":"Helmstedt"}],
 ["way-72606023",52.2913,11.4122,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"Tu, Th","nahe":"Haldensleben"}]
 ]

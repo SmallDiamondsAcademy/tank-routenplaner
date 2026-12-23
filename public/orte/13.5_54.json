@@ -1,17 +1,21 @@
 [
+["node-11722168554",54.33137,13.66109,{"name":"Störtebeker Brennerei","shop":"alcohol","opening_hours":"Mo-Sa 10:00-16:00","website":"https://stoertebeker-whisky.com","addr:street":"Alt Reddevitz","addr:housenumber":"36","addr:city":"Mönchgut"}],
 ["node-12291561663",54.13099,13.72677,{"name":"Der Eierbaron aus Freest","operator":"Dreifisch GmbH","shop":"farm","opening_hours":"24/7","contact:website":"https://www.eierbaron-freest.de/","contact:phone":"+49 38370 20101","contact:mobile":"+49 171 4856542","contact:email":"info@eierbaron-freest.de","addr:street":"Oberreihe","addr:housenumber":"1i","addr:city":"Kröslin"}],
 ["node-12951689631",54.04865,13.99989,{"name":"Hofladen Küstenglück","shop":"farm","opening_hours":"Mo-Su,PH 09:00-20:00","nahe":"Koserow"}],
 ["node-12997965410",54.06337,13.95594,{"name":"Sommer im Glas","shop":"honey","opening_hours":"24/7","nahe":"Zempin"}],
 ["node-1343017548",54.03481,13.88941,{"name":"Villa Kunterbunt","operator":"Anja Debniak","shop":"farm","organic":"only","opening_hours":"Mo-Fr 10:00-17:00; Sa 10:00-12:00","contact:website":"https://www.hofladen-usedom.de/","contact:phone":"+49 38377 43018","contact:email":"anja-debniak@t-online.de","addr:street":"Zinnowitzer Straße","addr:housenumber":"6","addr:city":"Lütow"}],
 ["node-455331527",54.08477,13.7372,{"name":"Hofladen","shop":"farm","organic":"only","nahe":"Groß Ernsthof"}],
 ["node-7159409156",54.07644,13.51709,{"name":"Milch und Mee(h)r...","operator":"Rinderzucht Augustin KG","shop":"dairy","amenity":"vending_machine","vending":"milk;cheese;eggs","opening_hours":"Mo-Su 06:00-24:00","contact:website":"https://www.rinderzucht-augustin.de/frischmilch.html","addr:street":"An der Greifswalder Landstraße","addr:housenumber":"1","nahe":"Kemnitz"}],
+["node-7282111590",54.33114,13.70682,{"name":"Weinkeller im Gutshaus","craft":"winery","phone":"+49 151703050901","addr:street":"Dorfstraße","addr:housenumber":"11","addr:city":"Mönchgut"}],
 ["node-845263652",54.33726,13.72962,{"name":"Ökohof \"Ranch am Torfmoor\" - Hofladen Göhren","operator":"Nils-Torsten Volk","shop":"farm","organic":"only","contact:website":"https://www.ruegener-insellamm-rudenlamm.de/","phone":"+49 173 2028693","contact:email":"n-t-v@t-online.de","addr:street":"Am Törf","addr:housenumber":"4","addr:city":"Göhren"}],
 ["node-9077733222",54.08451,13.73691,{"name":"Eierautomat","amenity":"vending_machine","vending":"food;eggs;drinks","nahe":"Groß Ernsthof"}],
+["node-9118333406",54.33128,13.66127,{"name":"Störtebeker Brennerei","operator":"Störtebeker Brennerei GmbH","craft":"distillery","contact:website":"https://stoertebeker-whisky.com/","addr:street":"Alt Reddevitz","addr:housenumber":"36","addr:city":"Mönchgut"}],
 ["node-9118339473",54.27982,13.70995,{"name":"Rügen-Markt","operator":"Kasüske GbR","amenity":"marketplace","opening_hours":"May-Oct: Tu,Th 09:00-16:00","contact:website":"https://www.ruegen-markt.de","addr:street":"Dampferweg","addr:housenumber":"1","addr:city":"Mönchgut"}],
 ["node-9118344087",54.33192,13.66437,{"name":"Bio-Obsthof Naturparadies Teutenberg","shop":"farm","contact:website":"https://www.naturparadies.info/bio-obsthof.html","addr:street":"Alt Reddevitz","addr:housenumber":"35","addr:city":"Mönchgut"}],
 ["node-9396876974",54.03192,13.7275,{"name":"Peeneland Agrar","shop":"farm","contact:website":"https://www.peeneland-agrar.de","addr:street":"Hohendorfer Chaussee","addr:housenumber":"22","addr:city":"Wolgast"}],
 ["node-9898945438",54.03473,13.8889,{"amenity":"vending_machine","vending":"eggs","nahe":"Lütow"}],
 ["way-115771398",54.38762,13.55076,{"name":"Karls Erdbeerhof in Zirkow","amenity":"marketplace","opening_hours":"Mo-Su,PH 08:00-19:00","nahe":"Zirkow"}],
 ["way-1260546360",54.05425,13.77701,{"name":"Rathausplatz","amenity":"marketplace","opening_hours":"Th 09:00-18:00+","nahe":"Wolgast"}],
+["way-174816672",54.0786,13.83421,{"name":"Usedom-Destillerie UG","operator":"Jörn Schnapke","craft":"distillery","opening_hours":"We-Sa 14:00-18:00","website":"https://www.usedomdestillerie.de","phone":"+49 173 5120261","email":"info@usedom-destillerie.de","addr:street":"Trassenheider Straße","addr:housenumber":"7a","addr:city":"Mölschow"}],
 ["way-268575475",54.36333,13.63777,{"name":"Bee happy","operator":"Horst-Dieter Priebe","craft":"beekeeper","phone":"+49 38303 955882","nahe":"Lancken-Granitz"}]
 ]

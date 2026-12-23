@@ -19,6 +19,7 @@
 ["node-13861076982",50.43082,10.29703,{"name":"Bündhof","shop":"farm","website":"https://www.buendhof.de/","nahe":"Mellrichstadt"}],
 ["node-14068345341",50.19913,10.0774,{"name":"Fürst & Feld Hofladen","shop":"farm","organic":"yes","opening_hours":"Tu-Fr 10:00-17:00, Sa 10:00-13:00","website":"https://www.projekt-direkt.de/","addr:street":"Ludwigstraße","addr:housenumber":"16","nahe":"Bad Kissingen"}],
 ["node-1485678497",50.43742,10.07226,{"name":"Rhönschaf-Laden","shop":"farm","opening_hours":"Mo-We,Fr 07:30-10:00; Sa 07:30-11:00","website":"http://www.rhoenschaf-laden.de/Rhoenschafladen.htm","phone":"+49 9774 8186","email":"rhoenschaf-laden@gmx.de","addr:street":"Friedhofsweg","addr:housenumber":"4","addr:city":"Oberelsbach"}],
+["node-3041553740",50.29858,10.46878,{"name":"Obstkelterei Schmitt","craft":"juice_bottler","addr:street":"Schottstraße","addr:housenumber":"4","addr:city":"Bad Königshofen im Grabfeld"}],
 ["node-319886712",50.25008,10.19669,{"name":"Steinmühlhof Fam. Petsch","operator":"Dieter Petsch","shop":"farm","opening_hours":"Mo-Fr 15:00-18:00, Sa 09:00-12:00","phone":"+49 9733 6575","email":"schlempet@t-online.de","addr:street":"Deutschherrnstraße","addr:housenumber":"21 1/2","addr:city":"Münnerstadt"}],
 ["node-3339632394",50.07834,10.15134,{"name":"Storchenmühle-Hofladen","shop":"farm","phone":"+49 9726 1213","addr:street":"Storchmühlenweg","addr:housenumber":"1","addr:city":"Poppenhausen"}],
 ["node-3488912016",50.0942,10.16992,{"name":"Göbels Milchtankstelle","operator":"Naturlandbetrieb Stefan Göbel","amenity":"vending_machine","vending":"milk","organic":"only","opening_hours":"Mo-Su 07:00-19:00","nahe":"Maibach"}],
@@ -32,6 +33,7 @@
 ["node-6036672840",50.08494,10.11289,{"name":"Imkerei Ute & Holger Hunger","operator":"Ute & Holger Hunger","craft":"beekeeper","website":"https://honig.kuetzberg.net","nahe":"Kützberg"}],
 ["node-6162151931",50.46898,10.44099,{"name":"Hofladen Kellermann","shop":"farm","contact:phone":"+49 36944 54436","addr:street":"Am Sportplatz","addr:housenumber":"3","addr:city":"Grabfeld"}],
 ["node-6698860361",50.35588,10.33998,{"name":"Biohof May","shop":"farm","nahe":"Wargolshausen"}],
+["node-6743867610",50.47369,10.18581,{"name":"Edelbrennerei Hohmann","shop":"alcohol","opening_hours":"Mo-Fr 18:00-19:30; Sa 13:00-15:00","website":"https://www.edelbrennerei-hohmann.de","phone":"+49 9779 1718","addr:street":"Bünd","addr:housenumber":"16","addr:city":"Nordheim v.d. Rhön"}],
 ["node-7090918344",50.03814,10.24888,{"name":"Kühne Werkverkauf","amenity":"marketplace","opening_hours":"Mo-Fr 07:00-13:00","nahe":"Sennfeld"}],
 ["node-7359315101",50.47538,10.18065,{"name":"Apfelhof Riedel","shop":"farm","organic":"yes","opening_hours":"Mo-Fr 09:00-11:00,13:00-17:00; Sa 09:00-11:00","nahe":"Nordheim vor der Rhön"}],
 ["node-7775296285",50.47668,10.18073,{"name":"Biobauernhof Mültner","shop":"farm","opening_hours":"24/7","nahe":"Nordheim vor der Rhön"}],
@@ -51,8 +53,13 @@
 ["way-157261734",50.27767,10.17485,{"name":"Lauertaler Imkerei","craft":"beekeeper","addr:street":"Asternweg","addr:housenumber":"11","addr:city":"Burglauer"}],
 ["way-23659142",50.04507,10.23423,{"name":"Markt","amenity":"marketplace","nahe":"Schweinfurt"}],
 ["way-259176057",50.40114,10.00758,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Bischofsheim in der Rhön"}],
+["way-289525396",50.34294,10.01281,{"name":"Fruchtsaftkelterei Söder","shop":"beverages","opening_hours":"Mo-Fr 08:00-12:00,14:00-18:00; Sa 08:00-12:00","contact:website":"https://kelterei-soeder.de/","contact:phone":"+49 9701 264","contact:email":"info@kelterei-soeder.de","addr:street":"Am Kapellchen","addr:housenumber":"1","addr:city":"Sandberg"}],
 ["way-314165227",50.14041,10.06636,{"name":"Imkerei G. Stöber","craft":"beekeeper","addr:street":"Urbanusweg","addr:housenumber":"2","addr:city":"Ramsthal"}],
+["way-314299182",50.13968,10.06533,{"name":"Weingut Neder","craft":"winery","addr:street":"Urbanusweg","addr:housenumber":"7","addr:city":"Ramsthal"}],
+["way-462114255",50.13877,10.06968,{"name":"Keller & Weinlager Weingut Baldauf","shop":"wine","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-16:00","website":"https://www.baldaufwein.de/","phone":"+49 9704 1595","email":"info@baldaufwein.de","addr:street":"Hauptstraße","addr:housenumber":"45","addr:city":"Ramsthal"}],
 ["way-588219634",50.26514,10.4004,{"name":"Linder Mühle","shop":"farm","man_made":"mill","description":"Getreideprodukte wie Mehl","nahe":"Sulzfeld"}],
 ["way-700841662",50.07058,10.22067,{"operator":"Imkerei Dr. Kriegebaum","shop":"honey","craft":"beekeeper","product":"honey;beewax","opening_hours":"Mo,We 18:00-19:00","contact:website":"https://kriegebaum.de","contact:phone":"+49 9721 7936073","addr:street":"An der Leithe","addr:housenumber":"3a","addr:city":"Dittelbrunn"}],
-["way-75901018",50.19971,10.07599,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"Mo-Su,PH 00:00-24:00","nahe":"Bad Kissingen"}]
+["way-704472327",50.15026,10.06636,{"name":"Weinbau Brand","shop":"wine","addr:street":"Kiesweg","addr:housenumber":"2","addr:city":"Euerdorf"}],
+["way-75901018",50.19971,10.07599,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"Mo-Su,PH 00:00-24:00","nahe":"Bad Kissingen"}],
+["way-87304262",50.03761,10.24552,{"name":"Weingut Dahms","operator":"Richard Dahms GmbH","craft":"winery","opening_hours":"Mo-Fr 08:00-17:00; Sa 09:00-13:00; Su off","website":"https://www.weingut-dahms.de/","addr:street":"August-Borsig-Straße","addr:housenumber":"8","addr:city":"Sennfeld"}]
 ]

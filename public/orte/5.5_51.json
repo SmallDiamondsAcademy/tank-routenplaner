@@ -13,6 +13,7 @@
 ["node-13813400330",51.28644,5.92246,{"operator":"Melk- en Pluimveebedrijf Van Nieuwenhoven","amenity":"vending_machine","vending":"eggs","phone":"+31 475 495028","email":"petertiny07@gmail.com","addr:street":"Heide","addr:housenumber":"7","addr:city":"Roggel"}],
 ["node-13813701042",51.23636,5.88738,{"operator":"Tuinbedrijf Bonten","amenity":"vending_machine","vending":"food;aardappelen;eggs;zuivel;aardbeien;asperges","opening_hours":"Mo-Su 08:00-20:00","addr:street":"Koelenstraat","addr:housenumber":"2","addr:city":"Baexem"}],
 ["node-14099488616",51.48088,5.65772,{"name":"Weekmarkt Helmond centrum","amenity":"marketplace","opening_hours":"Sa 08:30-15:00","nahe":"Helmond"}],
+["node-2147466281",51.16195,5.84226,{"name":"Wijngoed Thorn","craft":"winery","amenity":"bar","opening_hours":"Apr-Sep: We-Sa 14:00-16:00; Su 13:00-17:00; Oct-Mar: Th-Sa 14:00-16:00","website":"https://wijngoed-thorn.nl/","phone":"+31 475 561 002","email":"info@wijngoed-thorn.nl","nahe":"Thorn"}],
 ["node-2827876106",51.29229,5.74159,{"name":"Boerderijwinkel Linders","shop":"farm","website":"http://www.linderswijen.nl","phone":"+31 495 634 064","addr:street":"Strateris","addr:housenumber":"32","addr:city":"Nederweert"}],
 ["node-2828037036",51.25926,5.826,{"name":"Streekproduct Limburg","shop":"farm","description":"Groente en fruit, streekproducten, zuivel, kant-en-klaar","opening_hours":"Th 09:30-17:00; Fr,Sa 09:00-17:00","addr:street":"Leveroysedijk","addr:housenumber":"10","addr:city":"Leveroy"}],
 ["node-2839103770",51.29538,5.57877,{"name":"Boerderijwinkel Smits","shop":"farm","website":"https://www.boerderijwinkelsmits.nl/","phone":"+31 495 59 35 69","addr:street":"'t Winkel","addr:housenumber":"3a","addr:city":"Soerendonk"}],
@@ -32,6 +33,7 @@
 ["node-6193841769",51.04784,5.74717,{"name":"Hoevewinkel","shop":"farm","nahe":"Rotem"}],
 ["node-6421747042",51.49797,5.52684,{"name":"De Walhut","craft":"beekeeper","website":"https://www.imkerijdewalhut.nl","nahe":"Nederwetten"}],
 ["node-8190171200",51.0652,5.99205,{"name":"Paraplü","shop":"farm","opening_hours":"Mo-Fr 09:30-12:00, Mo-Fr 15:00-18:30, Sa 09:00-14:00","contact:phone":"+49 1590 6300941","addr:street":"Auf dem Wall","addr:housenumber":"6","addr:city":"Waldfeucht"}],
+["node-8764501331",51.43501,5.5013,{"name":"Bottle Distillery","shop":"alcohol","opening_hours":"We-Su 12:00-18:00","website":"https://www.bottledistillery.nl/","addr:street":"Kanaaldijk-Zuid","addr:housenumber":"1D","addr:city":"Eindhoven"}],
 ["node-8986377847",51.39479,5.57869,{"shop":"farm","nahe":"Heeze"}],
 ["node-9271249628",51.47421,5.5482,{"amenity":"marketplace","nahe":"Nuenen"}],
 ["node-9571476873",51.25217,5.86437,{"name":"Flavours of the Farm","shop":"farm","organic":"yes","opening_hours":"Th-Fr 10:00-18:00; Sa 10:00-17:00","website":"https://www.kalkoen.nl","phone":"+31 495 700217","email":"Shop@kalkoen.nl","addr:street":"Bosscherkampweg","addr:housenumber":"20a","addr:city":"Heythuysen"}],
@@ -42,5 +44,6 @@
 ["way-262434208",51.03066,5.95731,{"name":"BIO-Hofladen-Selfkant","operator":"Sabrina Hagen","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-16:00","website":"https://www.biohofladen-selfkant.de/","phone":"+49 2455 930082","email":"post@biohofladen-selfkant.de","addr:street":"Selfkantstraße","addr:housenumber":"146","addr:city":"Selfkant"}],
 ["way-280905465",51.24812,5.74302,{"name":"De Fruithal","shop":"farm","nahe":"Weert"}],
 ["way-289441233",51.23631,5.88736,{"name":"Tuinbedrijf Bonten","shop":"farm","opening_hours":"Mo-Th 16:00-17:00; Fr 10:00-11:30,16:00-17:00; Sa 09:00-12:00; Su 10:00-12:00","website":"http://www.tuinbouwbedrijf-bonten.nl/","email":"Info@tuinbouwbedrijfbonten.nl","addr:street":"Koelenstraat","addr:housenumber":"2","addr:city":"Baexem"}],
+["way-50646488",51.10339,5.80266,{"name":"Wijndomein Aldeneyck","craft":"winery","website":"https://wijndomein-aldeneyck.be/","addr:street":"Hamontweg","addr:housenumber":"81","nahe":"Maaseik"}],
 ["way-666623368",51.09468,5.79171,{"name":"Markt","amenity":"marketplace","opening_hours":"We 08:00-13:00","nahe":"Maaseik"}]
 ]

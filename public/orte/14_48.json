@@ -1,5 +1,6 @@
 [
 ["node-10034696741",48.3399,14.27076,{"name":"Beerenberg","shop":"farm","nahe":"Harbach"}],
+["node-10102699730",48.30465,14.28604,{"name":"Grand Whisky","craft":"distillery","nahe":"Linz"}],
 ["node-10124252761",48.2759,14.13976,{"name":"Little-Texas Ranch","shop":"farm","organic":"only","website":"https://www.little-texas.at/","phone":"+43 7274 7702","mobile":"+43 699 10422572","email":"haslmayr@little-texas.at","nahe":"Kirchberg"}],
 ["node-10129972094",48.34287,14.31374,{"shop":"farm","nahe":"St. Magdalena"}],
 ["node-10143094761",48.27518,14.4287,{"name":"Selbstbedienungsladen Peterseil","operator":"Bioobstbau Peterseil","shop":"farm","nahe":"Statzing"}],
@@ -135,7 +136,9 @@
 ["way-347166930",48.22628,14.17813,{"amenity":"marketplace","nahe":"Hörsching"}],
 ["way-349827151",48.42943,14.27987,{"name":"Hofladen Pilsl","operator":"Familie Pilsl","shop":"farm","organic":"only","opening_hours":"07:00-20:00","website":"https://www.pilsl.info","nahe":"Hellmonsödt"}],
 ["way-424683967",48.10063,14.43515,{"name":"Stögbauer","shop":"farm","opening_hours":"Mo-Fr 08:00-11:00, 13:00-18:00; Sa 08:00-11:00","website":"http://www.obstbau-stoegbauer.at","phone":"+43 7252 38790","email":"obstbau-stoegbauer@aon.at","addr:street":"Aigenstraße","addr:housenumber":"28","addr:city":"Dietach"}],
+["way-457584709",48.25481,14.11524,{"name":"Reisetbauer Qualitätsbrand","craft":"distillery","website":"https://www.reisetbauer.at","phone":"+43 7221 63690","email":"office@reisetbauer.at","addr:street":"Zum Kirchdorfergut","addr:housenumber":"1","addr:city":"Kirchberg-Thening"}],
 ["way-51753712",48.26618,14.24278,{"name":"Humer z'Reith","operator":"Familie Mistlbacher","shop":"farm","opening_hours":"Mo-Fr 07:00-12:00, 13:00-18:00; We off","website":"https://www.humer-z-reith.at/","phone":"+43 732 674874","addr:street":"Limesstraße","addr:housenumber":"34","addr:city":"Leonding"}],
+["way-53675453",48.39969,14.43913,{"name":"Whisky Destillerie Affenzeller","operator":"Peter Affenzeller","craft":"distillery","amenity":"events_venue","website":"https://peter-affenzeller.at/","phone":"+43 7235 70 444","email":"office@peter-affenzeller.at","addr:street":"Whiskyplatz","addr:housenumber":"1","addr:city":"Alberndorf in der Riedmark"}],
 ["way-82932839",48.26365,14.26416,{"name":"Obstgut St. Isidor","shop":"farm","opening_hours":"Mo-Fr 08:00-18:00; Sa 08:00-12:00","contact:phone":"+43 732 6782 15","contact:email":"antonschmid@gmx.at","nahe":"Hart"}],
 ["way-92224835",48.33461,14.28095,{"name":"Imkereizentrum","operator":"OÖ. Landesverband für Bienenzucht","craft":"beekeeper","website":"https://www.imkereizentrum.at/","phone":"+43 732 732070","email":"office@imkereizentrum.at","addr:street":"Pachmayrstraße","addr:housenumber":"57","addr:city":"Linz"}],
 ["way-93470177",48.33993,14.3286,{"name":"Ediths Hofladen Fam. Wolfsegger","shop":"farm","organic":"yes","website":"http://www.ediths-hofladen.sta.io/","phone":"+43 664 1002225","addr:street":"Altenberger Straße","addr:housenumber":"120","addr:city":"Linz"}],

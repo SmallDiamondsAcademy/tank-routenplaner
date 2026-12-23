@@ -3,6 +3,7 @@
 ["node-10779446940",47.43191,12.31076,{"name":"Krumma's Hofschätze","shop":"farm","organic":"no","opening_hours":"24/7","nahe":"Kirchberg in Tirol"}],
 ["node-12703695703",47.43499,12.19371,{"shop":"farm","nahe":"Westendorf"}],
 ["node-13007430076",47.44074,12.41459,{"name":"Lackenbauer","shop":"farm","opening_hours":"Mo-Sa 09:00-17:00","website":"https://www.lackenhof-kitz.at/","phone":"+43 5356 63416","addr:street":"Ried Zephirau","addr:housenumber":"38","addr:city":"Kitzbühel"}],
+["node-13545987625",47.49254,12.15464,{"name":"Brennerei Fuchs","craft":"distillery","website":"https://www.schnapsbrennerei-fuchs.at/","phone":"+436644242034","addr:street":"Paisslberg","addr:housenumber":"5","nahe":"Luech"}],
 ["node-14136664054",47.4844,12.12658,{"amenity":"vending_machine","vending":"drinks;eggs","nahe":"Luech"}],
 ["node-14357989760",47.4901,12.06198,{"name":"Wörgler Bauernmarkt","amenity":"marketplace","opening_hours":"Mar-Nov Sa 08:30-12:30; PH off","website":"https://www.bauernmarkt-woergl.at/","nahe":"Wörgl"}],
 ["node-1517993752",47.01787,12.37295,{"name":"Milchautomat","operator":"Weifer Bio-Bauernhof","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","nahe":"Prägraten"}],
@@ -17,5 +18,6 @@
 ["node-9587344975",47.4484,12.31418,{"name":"Neuwirtshof","shop":"farm","opening_hours":"Mo-Th 08:00-12:00,15:00-18:00; Fr 08:00-18:00; Sa 08:00-12:00","nahe":"Kirchberg in Tirol"}],
 ["node-9923921158",47.00027,12.44207,{"name":"Beerig Guat - Alois und Petra Berger","shop":"farm","description":"Beeren und Beerenprodukte","website":"https://beerig-guat.at/","phone":"+43 664 6459284","email":"office@beerig-guat.at","addr:housenumber":"45","addr:city":"Virgen","addr:place":"Niedermauern"}],
 ["node-9989460122",47.47579,12.1239,{"shop":"farm","nahe":"Luech"}],
-["way-1433128713",47.00149,12.41761,{"shop":"farm","nahe":"Niedermauern"}]
+["way-1433128713",47.00149,12.41761,{"shop":"farm","nahe":"Niedermauern"}],
+["way-152025790",47.47552,12.02998,{"name":"Gruberhof","craft":"distillery","addr:street":"Lahntal","addr:housenumber":"13","addr:city":"Wörgl"}]
 ]

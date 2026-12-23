@@ -7,6 +7,7 @@
 ["node-11940017042",50.85794,3.31146,{"name":"Markt","amenity":"marketplace","opening_hours":"Th 08:00-12:00","nahe":"Harelbeke"}],
 ["node-11950377525",50.75783,3.18911,{"name":"Pome d' Amour","shop":"farm","phone":"+32 56 41 73 12","addr:street":"Neerweg","addr:housenumber":"121","addr:city":"Menen"}],
 ["node-11953719109",50.99409,3.26551,{"amenity":"vending_machine","vending":"food;meat","opening_hours":"24/7","website":"https://www.slagerij-couteaux.be/","nahe":"Pittem"}],
+["node-12141878217",50.98724,3.37066,{"name":"Wijndomein 't Karelsgoed","craft":"winery","addr:street":"Goed te Karelsstraat","addr:housenumber":"5","addr:city":"Tielt"}],
 ["node-12221878592",50.93123,3.30703,{"name":"'t bloemblaadje","shop":"farm","opening_hours":"Mo,Th 13:30-18:30; We,Fr 10:30-18:30; Sa 09:00-18:00; Su 09:00-12:00","website":"https://tbloemblaadje.be/","mobile":"+32 497 38 11 25","email":"info@tbloemblaadje.be","addr:street":"Oostrozebekestraat","addr:housenumber":"244","nahe":"Oostrozebeke"}],
 ["node-12638433909",50.61276,3.3932,{"name":"Marché alimentaire du Samedi","amenity":"marketplace","nahe":"Tournai"}],
 ["node-12857167258",50.84071,3.3609,{"name":"Bokkeslot","shop":"farm","website":"https://www.bokkeslot.be/hoevewinkel/","nahe":"Deerlijk"}],
@@ -40,10 +41,14 @@
 ["relation-18859874",50.63955,3.25723,{"name":"Chez l'Anondor","shop":"farm","addr:street":"Rue Estafflers","addr:housenumber":"34","addr:city":"Templeuve"}],
 ["relation-8218700",50.92008,3.25453,{"name":"Marktplein","amenity":"marketplace","nahe":"Ingelmunster"}],
 ["way-286786567",50.80571,3.07644,{"name":"Ten Hoogen Elslande","operator":"Raoul en An Dhondt - Ghesquiere","shop":"farm","organic":"only","opening_hours":"We 10:00-12:00,14:00-18:30; Fr 14:00-18:30; Sa 10:00-12:00,14:00-18:00; Su 10:00-12:00","website":"https://www.tenhoogenelslande.be/","phone":"+32 56 53 36 42","mobile":"+32 499 16 50 57","email":"info@tenhoogenelslande.be","addr:street":"Zuidstraat","addr:housenumber":"43","nahe":"Geluwe"}],
+["way-287047614",50.80898,3.02883,{"name":"Wijndomein Ravenstein","operator":"Wijndomein Ravenstein","craft":"winery","website":"https://www.wijndomein-ravenstein.be/nl/","nahe":"Ten Brielen"}],
 ["way-377707962",50.77254,3.18932,{"name":"Rommelmarkt","amenity":"marketplace","opening_hours":"Sa 06:00-18:00","nahe":"Rekkem"}],
+["way-429050379",50.85831,3.36061,{"name":"Sentier74","craft":"winery","website":"https://sites.google.com/view/sentier74/home","addr:street":"Paanderstraat","addr:housenumber":"95","addr:city":"Deerlijk"}],
 ["way-582185173",50.72985,3.21239,{"name":"rucher du Tremplin","craft":"beekeeper","nahe":"Mont-à-Leux"}],
+["way-586261933",50.74797,3.41091,{"name":"The Spirits Valley","craft":"distillery","website":"https://thespiritsvalley.com","addr:street":"Doorniksesteenweg","addr:housenumber":"402","addr:city":"Avelgem"}],
 ["way-595039125",50.84308,3.23526,{"name":"De Fruithoek","shop":"farm","website":"https://www.defruithoek.com/","phone":"+32 56 35 03 72","addr:street":"Heuleplaats","addr:housenumber":"24","addr:city":"Kortrijk"}],
 ["way-711399276",50.88819,3.32963,{"name":"Debosschere-Depypere","shop":"farm","nahe":"Ooigem"}],
 ["way-744909863",50.87553,3.31144,{"amenity":"marketplace","nahe":"Bavikhove"}],
-["way-839703916",50.84081,3.2384,{"name":"Lokaalmarkt Heule","operator":"Stadsboerderij Kortrijk vzw","amenity":"marketplace","description":"De versmarkt met een verhaal. Lekker leuk lokaal.","opening_hours":"Sa 09:00-12:00","email":"lokaalmarktheule@hotmail.com","addr:street":"Stijn Streuvelslaan","addr:housenumber":"45","addr:city":"Heule"}]
+["way-839703916",50.84081,3.2384,{"name":"Lokaalmarkt Heule","operator":"Stadsboerderij Kortrijk vzw","amenity":"marketplace","description":"De versmarkt met een verhaal. Lekker leuk lokaal.","opening_hours":"Sa 09:00-12:00","email":"lokaalmarktheule@hotmail.com","addr:street":"Stijn Streuvelslaan","addr:housenumber":"45","addr:city":"Heule"}],
+["way-877917847",50.80566,3.41131,{"name":"Lijsternest","craft":"winery","nahe":"Otegem"}]
 ]

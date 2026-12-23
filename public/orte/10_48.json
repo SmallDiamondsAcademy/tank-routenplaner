@@ -19,6 +19,7 @@
 ["node-13123096196",48.37013,10.09861,{"operator":"Hofgut Neubronn","shop":"farm","organic":"only","addr:street":"Neubronn","addr:housenumber":"2","addr:city":"Neu-Ulm"}],
 ["node-13134434455",48.41652,10.13543,{"amenity":"vending_machine","vending":"eggs","nahe":"Straß"}],
 ["node-13247476689",48.4549,10.27883,{"name":"Günzburger Bauernmarkt","amenity":"marketplace","organic":"yes","opening_hours":"Sa 08:30-12:00","nahe":"Günzburg"}],
+["node-13294479538",48.48576,10.03202,{"name":"Back","operator":"Daniel Back","craft":"distillery","product":"liquor","website":"https://back-hoervelsingen.de/brennerei/","phone":"+49 7348 6243","email":"post@back-hoervelsingen.de","addr:street":"Herwigstraße","addr:housenumber":"35","addr:city":"Langenau"}],
 ["node-1348404142",48.17878,10.11046,{"name":"Milchomat","amenity":"vending_machine","vending":"milk","nahe":"Untereichen"}],
 ["node-13776564143",48.32897,10.36462,{"name":"Snackautomaten Däxle","operator":"Däxle Bastian","amenity":"vending_machine","vending":"food;drinks;sweets;water;ice_cream;eggs;e-cigarettes","description":"Verkauf von\nFrische Eier vom Hof,\nGrillware,\nEis,\nSnacks &\nGetränke","nahe":"Behlingen"}],
 ["node-14105873181",48.49737,10.48727,{"name":"Hämmerle Kartoffeln","operator":"Hämmerle","amenity":"vending_machine","vending":"potatoes","nahe":"Glött"}],
@@ -33,6 +34,7 @@
 ["node-2984211359",48.09087,10.48003,{"name":"Klostergut Lohhof","shop":"farm","description":"Frisches Gemüse","opening_hours":"Mo,Th, Fr 10:00-13:00, Th 15:00-17:00","nahe":"Hausen"}],
 ["node-3596529753",48.24865,10.18057,{"name":"Dorfimker","operator":"Dorfimker","craft":"beekeeper","website":"https://dorfimker.de","nahe":"Dietershofen"}],
 ["node-3768011528",48.47273,10.08127,{"name":"Reinhard Klingler Mosterei","shop":"beverages","craft":"juice_bottler","phone":"+49 7345 21179","addr:street":"Schulgasse","addr:housenumber":"5","addr:city":"Langenau"}],
+["node-3793781964",48.09898,10.15118,{"name":"Mosterei Helmut Anus","craft":"winery","nahe":"Pleß"}],
 ["node-3955840537",48.42937,10.12645,{"name":"Biohof Mack","shop":"farm","organic":"yes","opening_hours":"Fr 11:00-18:00","contact:phone":"+49 7308 42653","contact:email":"majo.mack@t-online.de","nahe":"Nersingen"}],
 ["node-4079026055",48.43041,10.12493,{"name":"Gutmanns Hofladen","operator":"Marion und Manfred Gutmann","shop":"farm","organic":"yes","opening_hours":"Tu-Fr 07:30-10:00, 16:00-19:00; Sa 07:30-12:00","contact:phone":"+49 7308 7426","nahe":"Nersingen"}],
 ["node-4278578853",48.34157,10.03394,{"name":"Milchautomat","amenity":"vending_machine","vending":"milk","nahe":"Gerlenhofen"}],
@@ -59,6 +61,7 @@
 ["node-725234231",48.25827,10.09501,{"name":"Hofladen Rapp","shop":"farm","organic":"yes","nahe":"Bellenberg"}],
 ["node-7326411086",48.33608,10.00104,{"name":"Hampp-Mühle","shop":"farm","opening_hours":"Mo, We, Sa 08:00-12:30; Tu, Th, Fr 08:00-12:30, 15:00-18:00","website":"http://www.hamppmuehle-illerkirchberg.de/","phone":"+49 7346 3800","email":"georg.remmele@gmx.de","addr:street":"Weihungstraße","addr:housenumber":"18","addr:city":"Illerkirchberg"}],
 ["node-7372902689",48.41567,10.06824,{"name":"s`hofhäusle","shop":"farm","organic":"yes","opening_hours":"We 15:30-18:00; Sa 09:30-12:30","contact:phone":"+49 731 7110474","nahe":"Burlafingen"}],
+["node-7606751093",48.14812,10.25988,{"name":"Brennerei Salzgeber","craft":"distillery","website":"https://www.salzgeber.com/","phone":"+49 8333 93074","addr:street":"Aspenstraße","addr:housenumber":"6","addr:city":"Babenhausen"}],
 ["node-7678127178",48.28212,10.31309,{"name":"Regiomat","amenity":"vending_machine","vending":"sausages;milk;cheese;eggs;butter;zaziki;honey;yoghurt;noodles;cereals;","opening_hours":"24/7","nahe":"Oberegg"}],
 ["node-7685188620",48.23721,10.29966,{"name":"Wurstautomat","operator":"Isabell & Armnin Kleinle","amenity":"vending_machine","vending":"sausages;meet","phone":"+49 151 65071096;+49 151 42462761","nahe":"Breitenthal"}],
 ["node-7729293851",48.37971,10.10324,{"name":"Jungingers Frischomat","operator":"Junginger","amenity":"vending_machine","vending":"drinks;eggs;meat;sausages","opening_hours":"24/7","nahe":"Holzheim"}],
@@ -82,7 +85,10 @@
 ["way-233807107",48.45542,10.27638,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Günzburg"}],
 ["way-237489698",48.22175,10.10586,{"amenity":"marketplace","opening_hours":"We,Sa 07:30-12:30","nahe":"Illertissen"}],
 ["way-247050892",48.21144,10.0478,{"name":"Biogeflügel Unterweger","shop":"farm","website":"https://www.biogefluegel-unterweger.de/","addr:street":"Neuhauserhof","addr:housenumber":"1","nahe":"Dietenheim"}],
-["way-314988794",48.29985,10.00014,{"name":"Mosterei und Getränkemarkt Brunner","shop":"beverages","phone":"+49 7346 6541","addr:street":"Bergstraße","addr:housenumber":"14","addr:city":"Staig"}],
+["way-252543143",48.21292,10.01701,{"name":"Kultschnaps","operator":"Kultschnaps","shop":"alcohol","craft":"distillery","opening_hours":"Th,Fr 17:00-19:00; Sa 10:00-13:00","contact:website":"https://kultschnaps.de/","addr:street":"Dorfstraße","addr:housenumber":"9","addr:city":"Schwendi"}],
+["way-276166059",48.13356,10.07728,{"name":"Distillery DIS ONE","craft":"distillery","website":"https://www.dis-one.de/","phone":"+49 7354 9355053","addr:street":"Waldstraße","addr:housenumber":"8","addr:city":"Kirchberg an der Iller"}],
 ["way-333176026",48.05858,10.49352,{"name":"Erdbeeren-Schmid","shop":"farm","nahe":"Mindelheim"}],
-["way-407208674",48.42751,10.1229,{"name":"Nersinger Wochenmarkt","operator":"Gemeinde Nersingen","amenity":"marketplace","opening_hours":"Fr 13:00-17:00; PH off","nahe":"Nersingen"}]
+["way-388200773",48.37824,10.09343,{"name":"Bärenbräu","shop":"alcohol","craft":"brewery","product":"beer","nahe":"Neuhausen"}],
+["way-407208674",48.42751,10.1229,{"name":"Nersinger Wochenmarkt","operator":"Gemeinde Nersingen","amenity":"marketplace","opening_hours":"Fr 13:00-17:00; PH off","nahe":"Nersingen"}],
+["way-907371667",48.11821,10.47105,{"name":"Bergwelt Brennerei","shop":"alcohol","website":"https://www.bergwelt-brennerei.de","phone":"+49 8265 730 500","email":"info@bergwelt-brennerei.de","addr:street":"Gewerbepark","addr:housenumber":"100","addr:city":"Salgen"}]
 ]

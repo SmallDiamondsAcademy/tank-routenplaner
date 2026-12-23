@@ -33,6 +33,7 @@
 ["node-5672160282",46.88969,8.90067,{"name":"Alpkäserei Urnerboden","shop":"dairy","website":"https://www.alpkaeserei-urnerboden.ch/","nahe":"Urnerboden"}],
 ["node-8041195245",46.9033,8.6962,{"amenity":"vending_machine","vending":"cheese","nahe":"Bürglen UR"}],
 ["node-8358224043",46.9391,8.99183,{"shop":"farm","nahe":"Braunwald"}],
+["node-8919355218",46.8023,8.67026,{"name":"Rebberg Buchholz","craft":"winery","website":"https://www.rebberg-buchholz.ch/","addr:street":"Buchholz","addr:housenumber":"50","addr:city":"Silenen"}],
 ["node-9160974698",46.86984,8.63709,{"amenity":"vending_machine","vending":"milk;eggs","opening_hours":"Mo-Su 07:00-21:00","nahe":"Attinghausen"}],
 ["way-100609239",46.71808,8.57387,{"name":"Käse","shop":"farm","addr:housenumber":"3","addr:city":"Meien","addr:place":"Husen"}],
 ["way-1109093514",46.88076,8.64448,{"name":"Altdorfer Wuchämärcht","amenity":"marketplace","opening_hours":"Sa 08:30-11:30","website":"https://www.altdorfer-wochenmarkt.ch/","addr:street":"Lehnplatz","addr:city":"Altdorf UR"}],

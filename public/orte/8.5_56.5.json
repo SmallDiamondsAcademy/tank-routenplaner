@@ -1,8 +1,10 @@
 [
 ["node-10944140984",56.55116,8.61663,{"name":"Venø Urtehave","shop":"farm","website":"https://venoe.dk/turist-paa-venoe/venoe-urtehave/","nahe":"Venø By"}],
+["node-12828619997",56.54631,8.96541,{"name":"Æ Brygstuow","shop":"alcohol","craft":"brewery","nahe":"Rønbjerg"}],
 ["node-12956753494",56.83165,8.96346,{"name":"Fur Bryghus Gårdbutik","shop":"farm","craft":"brewery","website":"https://www.furbryghus.dk/gaardbutik-og-oelbar/","nahe":"Nederby"}],
 ["node-12961101251",56.97365,8.55259,{"name":"Kraghøjgård Gårdbutik","shop":"farm","phone":"+45 40301054","nahe":"Sjørring"}],
 ["node-12961101268",56.99382,8.6141,{"name":"Tavs & Lam","shop":"farm","product":"lamb_meat;lamb;wool","website":"https://tavs-lam.dk/","phone":"+45 42428211","email":"mads@tavs-lam.dk","nahe":"Sjørring"}],
+["node-12961406219",56.79464,8.86336,{"name":"Fjord Bryggeri og Destilleri","shop":"alcohol","craft":"brewery","amenity":"bar","opening_hours":"\"depends on season\"","website":"https://fjord-bryg.dk/","nahe":"Nykøbing Mors"}],
 ["node-13075059420",56.98707,8.69771,{"name":"Lertoftegård","shop":"farm","craft":"winery","phone":"+45 27245000","email":"Hansjeppesen1965@gmail.com","nahe":"Hillerslev"}],
 ["node-13075171130",56.99869,8.79777,{"name":"Nørgaard Charolais","shop":"farm","product":"meat","nahe":"Sennels"}],
 ["node-13507842593",56.60862,8.75711,{"name":"Dalsgaard Agro","shop":"farm","nahe":"Lihme"}],
@@ -11,6 +13,9 @@
 ["node-9291533512",56.60934,8.80368,{"name":"Vejby Grønsagsgartneri","shop":"farm","product":"vegetables","nahe":"Lem"}],
 ["node-9294864902",56.5769,8.85056,{"name":"Landevejs Boden","shop":"farm","nahe":"Ramsing"}],
 ["node-9311470275",56.8761,8.57992,{"name":"Thy gårdbutik","shop":"farm","opening_hours":"10:00-17:00","website":"https://thygaardbutik.dk/","nahe":"Sundby Thy"}],
+["node-9311470305",56.73,8.7255,{"name":"Staunstrup Destilleri","shop":"alcohol","craft":"distillery","opening_hours":"\"by appointment\"","phone":"+45 24440226","nahe":"Øster Assels"}],
 ["node-9312307390",56.89756,8.60095,{"name":"Thy Lam","operator":"Småskala - Oddesundvej 105 - Snedsted","shop":"farm","product":"lamb_meat","website":"http://www.thylam.dk/","nahe":"Sundby Thy"}],
+["node-9315368738",56.75739,8.89403,{"name":"Tangs vingård","craft":"winery","website":"https://tangsvingård.dk/","nahe":"Glyngøre"}],
+["node-9315684367",56.73571,8.68691,{"name":"Sindbjerg Vingård","craft":"winery","opening_hours":"\"by appointment\"","website":"https://www.sindbjergvingaard.dk/","phone":"+45 29257039","nahe":"Redsted"}],
 ["node-9546083642",56.64075,8.79143,{"name":"Æblegrisen","shop":"farm","website":"https://aeblegrisen.dk/","nahe":"Rødding"}]
 ]
