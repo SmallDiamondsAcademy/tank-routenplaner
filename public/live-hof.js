@@ -201,7 +201,7 @@ function draw() {
 
 export function popupHtml(h, liste = loadList(), now = new Date()) {
   if (h.art === 'markt') {
-    return `<div class="hof-pop">${marktHtml({ ...h, termin: marktTermin(h.oeffnungszeiten, now) }, { now,
+    return `<div class="hof-pop">${marktHtml({ ...h, termin: marktTermin(h.oeffnungszeiten, now) }, { now, melden: false,
       lage: `<p class="meta">Umweg ca. ${h.detourMin} Min · ${String(h.detourKm).replace('.', ',')} km</p>`,
       knoepfe: h.id === stopId ? '<p class="meta"><b>Ist als Zwischenstopp eingeplant.</b></p>' : '<button type="button" class="primary compact" data-hof-stopp>Hinfahren</button>' })}</div>`;
   }

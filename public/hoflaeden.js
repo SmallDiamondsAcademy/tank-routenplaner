@@ -10,6 +10,7 @@ import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 import { meldenKnopf } from './hof-melden.js';
 import { ARTEN, artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT } from './hof-arten.js';
+import { warenHtml } from './markt-waren.js';
 import { maerkteOrdnen, terminText, marktOffenUm, marktPlan, tageText, marktZeile } from './hof-maerkte.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
@@ -152,7 +153,7 @@ export function marktZeiten(m) {
 }
 
 // Karte eines Marktes. `knoepfe` = eigene Knöpfe (Route: hinfahren, Hoftour: aufnehmen).
-export function marktHtml(m, { knoepfe = '', lage = '', now = new Date() } = {}) {
+export function marktHtml(m, { knoepfe = '', lage = '', now = new Date(), melden = true } = {}) {
   const wo = [m.adresse, ortText(m)].filter(Boolean).join(', ');
   return `<div class="hof hof-markt">
       <div class="hof-head"><strong>🥕 ${esc(m.name)}</strong>
@@ -160,6 +161,7 @@ export function marktHtml(m, { knoepfe = '', lage = '', now = new Date() } = {})
       ${wo ? `<div class="meta">${esc(wo)}</div>` : ''}
       ${m.oeffnungszeiten ? `<p class="meta">Markttage: ${esc(marktZeiten(m))}</p>` : '<p class="meta">Markttage sind nicht eingetragen.</p>'}
       ${lage}
+      ${warenHtml(m, { melden })}
       ${haendlerHtml(m)}
       ${kontaktHtml(m)}
       ${knoepfe}

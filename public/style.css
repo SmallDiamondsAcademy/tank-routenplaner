@@ -1558,6 +1558,15 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .hof-art-filter { margin: 0 0 .75rem; }
 .hof-art-filter button { cursor: pointer; font: inherit; font-size: .85rem; min-height: 40px; }
 .maerkte-titel { margin-top: 1.5rem; }
+/* „Was gibt es hier?“ auf Wochenmärkten */
+.markt-waren { margin: .7rem 0; }
+.markt-waren p { margin: .3rem 0; }
+.hof-markt .meta.small { padding: 0; margin: .3rem 0; }
+.markt-melden { min-height: 44px; padding: .3rem 0; border: 0; background: none; color: var(--accent-strong); font: inherit; font-size: .92rem; font-weight: 650; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.waren-dialog { max-height: 88dvh; overflow-y: auto; }
+.waren-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .8rem 0; }
+.waren-wahl .hof-check { min-height: 2.75rem; }
+.melden-dialog .waren-senden { width: 100%; background: var(--ink); color: var(--gold); text-align: center; }
 /* Marktsuche nach Ort und Tag */
 .markt-start { display: grid; gap: .5rem; }
 .markt-start button { justify-self: start; }
