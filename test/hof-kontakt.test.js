@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { telefonAus, emailAus, telHref, kontaktHtml } from '../public/hof-kontakt.js';
+import { telefonAus, emailAus, telHref, kontaktHtml, profilUrl } from '../public/hof-kontakt.js';
 import { parseHoflaeden } from '../lib/hoflaeden.js';
 import { parseHof, alsElement } from '../lib/hoefe.js';
 import { hofSeiteHtml } from '../lib/hof-seite.js';
@@ -68,4 +68,36 @@ test('Öffnungszeiten aus OSM auf Deutsch: Monate, Bemerkungen, offen', () => {
   assert.equal(oeffnungDeutsch('Mar-Oct: Mo-Su 07:00-18:00; PH off'), 'Mär–Okt: Mo–So 07:00–18:00 · Feiertag zu');
   assert.equal(oeffnungDeutsch('"nach Vereinbarung"'), 'nach Vereinbarung');
   assert.equal(oeffnungDeutsch('Jul-Apr open "Selbstbedienung"'), 'Jul–Apr offen Selbstbedienung');
+});
+
+test('Facebook und Instagram: Name, @Name und kopierte Links werden zur sauberen Adresse', () => {
+  const fb = (s) => profilUrl('facebook', s);
+  const ig = (s) => profilUrl('instagram', s);
+  assert.equal(fb(''), '');
+  for (const s of ['hof.mueller', '@hof.mueller', 'facebook.com/hof.mueller', 'https://m.facebook.com/hof.mueller/?ref=share', 'https://de-de.facebook.com/hof.mueller/posts/123', 'fb.com/hof.mueller']) {
+    assert.equal(fb(s), 'https://www.facebook.com/hof.mueller', s);
+  }
+  assert.equal(fb('https://www.facebook.com/profile.php?id=61550000000000&sk=about'), 'https://www.facebook.com/profile.php?id=61550000000000');
+  assert.equal(fb('https://www.facebook.com/share/1AbCdEfGh/?mibextid=x'), 'https://www.facebook.com/share/1AbCdEfGh/');
+  assert.equal(fb('https://www.facebook.com/p/Hof-M%C3%BCller-61550000000000/'), 'https://www.facebook.com/p/Hof-M%C3%BCller-61550000000000/');
+  for (const s of ['@hof_mueller', 'hof_mueller', 'instagram.com/hof_mueller', 'https://www.instagram.com/hof_mueller?igsh=abc%3D']) assert.equal(ig(s), 'https://www.instagram.com/hof_mueller', s);
+  for (const s of ['https://boese.de/hof', 'https://facebook.com.boese.de/hof', 'https://facebook.com@boese.de/x', 'https://www.facebook.com/l.php?u=https://boese.de', 'https://facebook.com/', 'javascript:alert(1)', 'Hof Müller', 'www.hof.de', 'hof.de', '"><b>', 'https://facebook.com/%']) assert.equal(fb(s), null, s);
+  for (const s of ['https://www.instagram.com/p/Abc123/', 'https://facebook.com/hof', 'hof.de', 'https://www.instagram.com/']) assert.equal(ig(s), null, s);
+});
+
+test('Eingetragener Hof: Facebook und Instagram erscheinen in Liste und Hof-Seite', () => {
+  const form = { name: 'Imkerei Test', art: 'imkerei', ort: 'Bochum', lat: 51.5, lng: 7, produkte: ['honig'], email: 'geheim@example.de', zustimmung: true };
+  assert.equal('facebook' in parseHof(form).value.daten, false);
+  assert.match(parseHof({ ...form, facebook: 'https://boese.de/x' }).error, /Facebook/);
+  assert.match(parseHof({ ...form, instagram: 'https://boese.de/x' }).error, /Instagram/);
+  assert.ok(parseHof({ ...form, instagram: '@hurensohn' }).error, 'Wortfilter gilt auch hier');
+  assert.match(parseHof({ ...form, beschreibung: 'www.instagram.com/x' }).error, /Felder/);
+  const { daten } = parseHof({ ...form, website: 'imkerei.de', facebook: 'imkerei.test', instagram: '@imkerei_test' }).value;
+  const [h] = parse(alsElement({ id: 'abc123', ...daten }));
+  const seite = hofSeiteHtml({ id: 'abc123', ...daten }, { origin: 'https://x' });
+  for (const html of [kontaktHtml(h), seite]) {
+    assert.ok(html.includes('href="https://www.facebook.com/imkerei.test"'));
+    assert.ok(html.includes('href="https://www.instagram.com/imkerei_test"'));
+  }
+  assert.ok(seite.includes('"sameAs":["https://imkerei.de/","https://www.facebook.com/imkerei.test","https://www.instagram.com/imkerei_test"]'));
 });
