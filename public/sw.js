@@ -2,7 +2,7 @@
 // Seiten und Skripte: erst Netz, bei Ausfall aus dem Cache. API-Antworten werden nicht gespeichert,
 // damit nie veraltete Spritpreise angezeigt werden (Ausnahme: Einkaufstipps).
 // App-Version: Die Seite zeigt sie als „1.x“ an (49 = 1.0, siehe versionText in update-core.js). Bei jeder Änderung in public/ um 1 hochzählen.
-const VERSION = 67;
+const VERSION = 68;
 const CACHE = `tankplaner-v${VERSION}`;
 const SHELL = ['/', '/anleitung.html', '/hof-anleitung.html', '/style.css', '/hof-melden.css', '/app.js', '/auto.js', '/alarm.js', '/share.js', '/empfehlen.js', '/empfehlen-core.js', '/icons/qr-goldroute.svg', '/icons/qr-ersatz.svg', '/ampel.js', '/live.js', '/live-core.js', '/tempo-core.js', '/karte-popup.js', '/routenwahl-core.js',
   '/live-hof.js', '/live-pause.js', '/pause-core.js', '/live-region.js', '/regionen.js', '/ampel-regionen.js', '/getankt.js', '/ersparnis.js', '/standort.js', '/geo-hilfe.js', '/version.js', '/verkehr.js', '/verkehr-core.js', '/hoflaeden.js', '/hof-core.js', '/hof-kontakt.js', '/oeffnung-core.js', '/hof-produkte.js', '/hof-specials.js', '/hof-feste.js', '/genuss.js', '/spezial.js', '/spezial-core.js', '/spezial.css', '/genuss-core.js', '/hof-seite-core.js', '/wortfilter.js', '/hof-melden.js', '/hof-melden-core.js', '/einkaufstour.js', '/einkauf-frage.js', '/wuensche.js', '/betrieb.js', '/betrieb-push.js', '/push-core.js', '/hof-tabelle.js', '/einfuehrung.js', '/datenschutz-zustimmung.js', '/spitzname.js', '/loeschen.js', '/sprache.js', '/sprache-core.js', '/sicherung.js', '/sicherung-core.js', '/update.js', '/update-core.js', '/fonts/fraunces-latin.woff2', '/fonts/manrope-latin.woff2', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png',
