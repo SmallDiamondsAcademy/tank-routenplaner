@@ -11,7 +11,7 @@ import { alsFormular, osmAus, vorhandeneHoefe } from './hof-vorhanden.js';
 import { FESTE_MAX, FEST_TITEL_MAX, FEST_TEXT_MAX, FEST_ZEIT_MAX, plusTage } from './hof-feste.js';
 
 import { MAERKTE_MAX, MARKT_NAME_MAX, marktPlan, tageText } from './hof-maerkte.js';
-import { artName, ortText } from './hof-arten.js';
+import { EINTRAG_ARTEN, artName, ortText } from './hof-arten.js';
 
 const KEY = 'tankplaner-hof-schluessel';
 const $ = (sel) => document.querySelector(sel);
@@ -166,6 +166,7 @@ function uebernehmen(h) {
   for (const k of ['name', 'strasse', 'ort', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail']) if (!f[k].value.trim()) f[k].value = d[k];
   if (!schluessel) {
     f.art.value = d.art;
+    artGewaehlt(false);
     if (d.bio) f.bio.checked = true;
   }
   for (const id of schluessel ? [] : d.produkte) kategorieAnkreuzen(id);
@@ -186,6 +187,13 @@ function vorhandenBinden() {
 }
 
 // ---------- Produkte und Tabelle ----------
+
+// Bei Getränken: Hinweis zum Jugendschutz zeigen und die passende Kategorie gleich ankreuzen.
+function artGewaehlt(ankreuzen) {
+  const getraenke = form.elements.art.value === 'getraenke';
+  $('#hof-getraenke-hinweis').hidden = !getraenke;
+  if (getraenke && ankreuzen) kategorieAnkreuzen('getraenke');
+}
 
 function produkteZeigen(gewaehlt = []) {
   $('#hof-produkte').innerHTML = PRODUKTE.map((p) => `<label class="hof-check"><input type="checkbox" name="produkte" value="${p.id}" ${gewaehlt.includes(p.id) ? 'checked' : ''}>
@@ -606,6 +614,7 @@ function formularFuellen(d, email) {
   f.email.value = email || '';
   f.zustimmung.checked = true;
   produkteZeigen(d.produkte || []);
+  artGewaehlt(false);
   zeitenZeigen(d.oeffnungsplan || '');
   sortiment = (d.sortiment || []).map((r) => ({ ...r }));
   tabelleZeigen();
@@ -938,6 +947,11 @@ function init() {
   $('#hof-tabelle-leeren').addEventListener('click', () => { sortiment = []; tabelleZeigen(); });
   $('#hof-loeschen').addEventListener('click', loeschen);
   form.addEventListener('submit', absenden);
+  form.elements.art.addEventListener('change', () => artGewaehlt(true));
+  // Link für Getränke-Erzeuger: /hof-eintragen?art=getraenke wählt die Art schon aus.
+  const art = new URLSearchParams(location.search).get('art');
+  if (EINTRAG_ARTEN.includes(art)) form.elements.art.value = art;
+  artGewaehlt(true);
   schluessel = gemerkt();
   if (schluessel) laden();
 }

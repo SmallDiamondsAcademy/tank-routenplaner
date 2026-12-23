@@ -9,7 +9,7 @@ import { hoefeMitFesten, kommendeFeste, festZeile } from './hof-feste.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 import { meldenKnopf } from './hof-melden.js';
-import { ARTEN, artName, artIcon, ortText } from './hof-arten.js';
+import { ARTEN, artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT } from './hof-arten.js';
 import { maerkteOrdnen, terminText, marktOffenUm, marktPlan, tageText, marktZeile } from './hof-maerkte.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
@@ -40,7 +40,7 @@ export async function showHoflaeden({ route, getMap }) {
   alleMaerkte = false;
   nurArt = '';
   clearMarkers();
-  el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route</h2><p class="meta">Suche Hofläden, Imkereien und Wochenmärkte entlang der Strecke …</p>`;
+  el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route</h2><p class="meta">Suche Hofläden, Imkereien, Winzer und Wochenmärkte entlang der Strecke …</p>`;
   el.hidden = false;
   window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
   try {
@@ -83,7 +83,7 @@ function render() {
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route</h2>
     <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
-      ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Erzeuger' : 'Hofläden, Imkereien, Manufakturen und Automaten'} bis 3 km neben der Strecke.` : ''}
+      ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Erzeuger' : 'Erzeuger: Hofläden, Imkereien, Manufakturen, Getränke und Automaten'} bis 3 km neben der Strecke.` : ''}
       ${state.unvollstaendig ? 'Für einen Teil der Strecke war der Kartendienst gerade nicht erreichbar, dort fehlen eventuell Höfe.' : ''}</p>
     ${feste.length ? festeRouteHtml(feste) : ''}
     ${mitSpecials.length ? specialsRouteHtml(mitSpecials) : ''}
@@ -101,7 +101,7 @@ function render() {
     <p class="meta">Hofläden aus OpenStreetMap und von Höfen, die sich selbst eingetragen haben. Produkte mit „?“ sind nur aus dem Namen vermutet, bei Höfen ohne Angabe lohnt ein Blick
       auf die Webseite. Viele Höfe haben saisonal oder nur an bestimmten Tagen offen, Automaten meist rund um die Uhr.
       Fehlt dein Lieblingshof? Jeder kann ihn auf <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">openstreetmap.org</a> eintragen.</p>
-    <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hofladen, eine Imkerei, eine Manufaktur oder einen Hofautomaten? Trag ihn kostenlos ein →</a></p>`;
+    <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hofladen, eine Imkerei, eine Manufaktur, einen Hofautomaten oder machst Likör, Wein oder Saft? Trag dich kostenlos ein →</a></p>`;
 
   bindListe(el);
   el.querySelector('[data-hof-alle]')?.addEventListener('click', () => {
@@ -323,6 +323,7 @@ function hofCard(h, liste) {
       ${kontaktHtml(h)}
       ${aufMaerktenHtml(h)}
       ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}
+      ${hatAlkohol(h) ? `<p class="meta small">${ALKOHOL_TEXT}</p>` : ''}
       <div class="hof-links">
         <button type="button" class="ghost compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>

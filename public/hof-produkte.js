@@ -31,8 +31,9 @@ export const PRODUKTE = [
     osm: ['bread', 'baked_goods', 'cake', 'pastry', 'brot'], name: /bäckerei|baeckerei|backhaus|hofbrot/i },
   { id: 'mehl', label: 'Mehl & Nudeln', icon: '🌾',
     osm: ['flour', 'grain', 'cereals', 'noodles', 'pasta', 'mehl', 'nudeln'], name: /mühle|muehle|nudel/i },
-  { id: 'getraenke', label: 'Saft & Wein', icon: '🍷',
-    osm: ['wine', 'juice', 'apple_juice', 'cider', 'beer', 'spirits', 'saft', 'wein'], name: /weingut|mosterei|brennerei|\bsaft/i },
+  { id: 'getraenke', label: 'Saft, Wein & Likör', icon: '🍷',
+    osm: ['wine', 'juice', 'apple_juice', 'cider', 'beer', 'spirits', 'liqueur', 'brandy', 'schnapps', 'whisky', 'gin', 'mead', 'saft', 'wein', 'likör', 'bier'],
+    name: /weingut|winzer|weinbau|mosterei|kelterei|brennerei|brauerei|likör|\bsaft/i },
   { id: 'blumen', label: 'Blumen & Pflanzen', icon: '💐',
     osm: ['flowers', 'cut_flowers', 'plants', 'blumen'], name: /blumen|gärtnerei|gaertnerei/i },
   { id: 'baum', label: 'Tannenbaum', icon: '🎄',
@@ -55,6 +56,7 @@ export function produkteAus(tags = {}, art = '') {
     if (p.id === 'honig' && (/\bbeekeeper\b/.test(tags.craft || '') || tags.shop === 'honey')) out.push({ id: p.id, sicher: true });
     else if (p.id === 'honig' && art === 'imkerei' && !werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: false });
     else if (werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: true });
+    else if (p.id === 'getraenke' && art === 'getraenke') out.push({ id: p.id, sicher: true });
     else if (p.id === 'mehl' && /(senf|öl|oel)m(ü|ue)hle/i.test(text)) continue; // keine Getreidemühle
     else if (text && p.name.test(text)) out.push({ id: p.id, sicher: false });
   }

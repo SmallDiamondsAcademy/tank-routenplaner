@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hofladen kostenlos eintragen · Goldroute</title>
-  <meta name="description" content="Hofläden und Hofautomaten tragen sich kostenlos ein, laden ihre Produkt- und Preisliste hoch und werden auf den Routen der Nutzer gefunden.">
+  <meta name="description" content="Hofläden, Imkereien, Manufakturen, Winzer, Likör-Erzeuger und Hofautomaten tragen sich kostenlos ein, laden ihre Produkt- und Preisliste hoch und werden auf den Routen der Nutzer gefunden.">
   <link rel="canonical" href="https://goldroute.smalldiamonds.de/hof-eintragen">
   <!-- Vorschau, wenn der Link in WhatsApp, Facebook & Co. geteilt wird -->
   <meta property="og:type" content="website">
@@ -29,10 +29,11 @@
   </header>
   <main class="legal hof-seite">
     <div class="card">
-      <p class="eyebrow">Für Hofläden, Imkereien, Manufakturen und Hofautomaten</p>
+      <p class="eyebrow">Für Hofläden, Imkereien, Manufakturen, Getränke-Erzeuger und Hofautomaten</p>
       <h2 id="hof-titel">Dein Hof in der App</h2>
       <p id="hof-intro">Wer mit der Goldroute unterwegs ist, sieht Hofläden direkt an seiner Strecke und plant mit der „Hoftour“ seinen Einkauf.
-        Trag deinen Hof <strong>kostenlos</strong> ein: Lage, Öffnungszeiten und deine Produkte, gern mit Preisliste.
+        Du brauchst keinen Bauernhof: Auch wer Likör, Wein, Bier, Saft oder Senf selbst herstellt, ist hier richtig.
+        Trag dich <strong>kostenlos</strong> ein: Lage, Öffnungszeiten und deine Produkte, gern mit Preisliste.
         Dein Hof ist sofort für alle sichtbar. Ändern kannst du alles jederzeit selbst über deinen persönlichen Bearbeitungslink.</p>
       <p><a href="/hof-anleitung.html">📖 Anleitung für Höfe: Schritt für Schritt</a></p>
       <ol class="hof-schritte">
@@ -65,16 +66,19 @@
 
       <h3>Dein Hof</h3>
       <div class="row">
-        <label class="wide">Name des Hofs oder Ladens <input name="name" required maxlength="80" placeholder="z. B. Hofladen Sonnenhof"></label>
+        <label class="wide">Name des Hofs, Ladens oder Betriebs <input name="name" required maxlength="80" placeholder="z. B. Hofladen Sonnenhof"></label>
         <label>Art
           <select name="art">
             <option value="hofladen">Hofladen</option>
             <option value="automat">Hofautomat</option>
             <option value="imkerei">Imkerei</option>
             <option value="manufaktur">Manufaktur (Senf, Öl, Käse …)</option>
+            <option value="getraenke">Getränke (Likör, Wein, Bier, Brände, Saft)</option>
           </select>
         </label>
       </div>
+      <p class="meta small" id="hof-getraenke-hinweis" hidden>🍷 Nur für Erzeuger, nicht für Getränkehändler. Bei Wein, Bier, Likör und Bränden zeigt die App das Mindestalter mit an.
+        Beim Verkauf achtest du selbst auf den Jugendschutz: Wein und Bier ab 16, Likör und Spirituosen ab 18 Jahren.</p>
       <label class="check"><input type="checkbox" name="bio"> Bio-zertifiziert</label>
 
       <h3>Wo findet man dich?</h3>
@@ -85,6 +89,8 @@
       </div>
       <button type="button" class="ghost compact" id="hof-suchen">📍 Adresse auf der Karte zeigen</button>
       <p class="meta small">Prüf die Nadel und zieh sie notfalls genau auf deinen Hof oder Automaten. Tippen auf die Karte setzt sie auch.</p>
+      <p class="meta small"><strong>Kein eigener Laden?</strong> Setz die Nadel dorthin, wo Kunden bei dir abholen können, und schreib unten bei den Öffnungszeiten zum Beispiel „Abholung nach Absprache“.
+        Der Punkt und die Adresse sind öffentlich. Straße und Hausnummer darfst du weglassen. Märkte, auf denen du stehst, trägst du unter „Auf dem Wochenmarkt“ ein.</p>
       <div id="hof-karte" class="hof-karte" aria-label="Karte zur Lage des Hofs"></div>
       <p id="hof-lage" class="meta small"></p>
       <div id="hof-nachbarn" class="hof-vorhanden-hinweis" hidden>

@@ -7,6 +7,9 @@ export const MAX_ZEILEN = 80;
 export const SPALTEN = ['Produkt', 'Kategorie', 'Preis in Euro', 'Einheit', 'Hinweis'];
 const BY_LABEL = new Map(PRODUKTE.flatMap((p) => [[p.id, p.id], [p.label.toLowerCase(), p.id], [p.label.split(/[ ,]/)[0].toLowerCase(), p.id]]));
 
+// So schreiben es Erzeuger auch. „Saft & Wein“ hieß die Kategorie früher, alte Tabellen sollen weiter passen.
+for (const s of ['saft & wein', 'getränke', 'wein', 'bier', 'likör', 'spirituosen', 'schnaps']) BY_LABEL.set(s, 'getraenke');
+
 export const kategorieId = (text) => BY_LABEL.get(String(text ?? '').trim().toLowerCase()) || '';
 
 const zelle = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
