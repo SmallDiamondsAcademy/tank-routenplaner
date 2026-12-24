@@ -7,13 +7,13 @@ import './karte-popup.js';
 // Auf dem iPhone hält iOS Web-Apps im Hintergrund ganz an; dort geht das nicht.
 import {
   buildTrack, locate, targetsFrom, nextTarget, key, dueStage, rangeNow, rangeStatus,
-  etaMin, liveZoom, ankunftUhr, zielKarteZeigen, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
+  etaMitStau, liveZoom, ankunftUhr, zielKarteZeigen, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
   turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenTurn,
   VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks, rangeForConsumption,
   schaetzeFortschritt, spokenTurnGeschaetzt, hintergrundText,
   NORDEN_KEY, naechsterWinkel, drehKante, punktHoehe,
 } from './live-core.js';
-import { fetchTraffic } from './verkehr.js';
+import { fetchTraffic, verkehrPin, stauLinien } from './verkehr.js';
 import { fetchWetter, wetterPins } from './wetter.js';
 import { ARTEN, wetterPunkte, punktBei, faelligeWarnungen, wetterAnsage, wetterAnsageArt } from './wetter-core.js';
 import {
@@ -30,7 +30,8 @@ import {
   tileOf, tilesNear, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
 } from './tempo-core.js';
 import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
-import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine } from './verkehr-core.js';
+import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine,
+  stauMinuten, imStau } from './verkehr-core.js';
 import { versionText } from './update-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -1320,6 +1321,7 @@ async function checkTraffic() {
     if (!s || s.track !== track) return;
     tr.messages = (data.messages || []).map((m) => ({ ...m, km: m.km + offset }));
     drawTraffic();
+    renderPanel();
     announceTraffic();
   } catch {
     // Ohne Meldungen geht die Fahrt normal weiter; nächster Versuch in 5 Minuten.
@@ -1601,7 +1603,7 @@ function renderPanel() {
   if (s.arrived) {
     el.innerHTML = '<div class="live-big">🏁 Ziel erreicht</div>';
   } else if (t) {
-    const eta = etaMin(s.distKm, s.speedKmh, s.avgKmh);
+    const eta = ankunftIn(s.distKm);
     const action = t.steps > 1 && t.step === 1 ? `nur ${t.liters} l tanken` : 'volltanken';
     el.innerHTML = `
       <div class="live-price"><span class="pump">${t.estimated ? '<small>ca.</small>' : ''}${pump(t.price)}</span><span class="unit">€/l</span></div>
@@ -1674,17 +1676,28 @@ function toggleDetails() {
   renderPanel();
   if (s.follow) recenter();
 }
+// Gemeldete Verzögerung auf den nächsten `distKm` und Fahrzeit dorthin einschließlich Stau.
+function stauVor(distKm) {
+  return stauMinuten(s.traffic.messages, s.progressKm, s.progressKm + distKm);
+}
+function ankunftIn(distKm) {
+  return etaMitStau(distKm, s.speedKmh, s.avgKmh, { delayMin: stauVor(distKm), imStau: imStau(s.traffic.messages, s.progressKm) });
+}
 function renderFahrt(details) {
   const el = $('#live-fahrt');
   if (s.arrived) { el.hidden = true; return; }
   const restKm = Math.max(0, s.track.totalKm - s.progressKm);
-  const uhr = ankunftUhr(etaMin(restKm, s.speedKmh, s.avgKmh));
+  const stau = stauVor(restKm);
+  const uhr = ankunftUhr(ankunftIn(restKm));
   const kmh = !s.simulate && s.lastFix == null ? null : Math.round(s.speedKmh || 0);
   el.querySelector('[data-kmh]').textContent = kmh == null ? '–' : kmh;
   el.querySelector('[data-uhr]').textContent = uhr || '–';
+  const klein = el.querySelector('[data-stau-min]');
+  klein.textContent = stau ? `+${stau} min Stau` : 'Ankunft';
+  klein.classList.toggle('stau', stau > 0);
   el.querySelector('[data-rest]').textContent = `${km1(restKm)} km`;
   el.setAttribute('aria-expanded', String(details));
-  el.setAttribute('aria-label', `${kmh == null ? 'Kein GPS' : `${kmh} km/h`}, Ankunft ${uhr || 'unbekannt'}, noch ${km1(restKm)} km. Antippen für ${details ? 'weniger' : 'mehr'} Infos.`);
+  el.setAttribute('aria-label', `${kmh == null ? 'Kein GPS' : `${kmh} km/h`}, Ankunft ${uhr || 'unbekannt'}${stau ? ` mit ${stau} Minuten Stau` : ''}, noch ${km1(restKm)} km. Antippen für ${details ? 'weniger' : 'mehr'} Infos.`);
   el.hidden = false;
 }
 
@@ -1759,14 +1772,14 @@ function drawStations() {
   }
 }
 
-const TRAFFIC_ICON = { sperrung: '⛔', stau: '🚗', warnung: '⚠️' };
 function drawTraffic() {
   if (!trafficLayer || !s) return;
   trafficLayer.clearLayers();
+  for (const l of stauLinien(s.traffic.messages, s.track.coords, s.track.cum, { weight: 8, abKm: s.progressKm })) l.addTo(trafficLayer);
   for (const m of s.traffic.messages) {
-    if (m.km < s.progressKm - 1) continue;
+    if (m.km + (m.lengthKm || 0) < s.progressKm - 1) continue;
     L.marker([m.at[1], m.at[0]], {
-      icon: L.divIcon({ className: '', html: `<span class="verkehr-pin ${m.kind}">${TRAFFIC_ICON[m.kind] || '⚠️'}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
+      icon: verkehrPin(m),
       zIndexOffset: 1500,
     }).bindPopup(`<strong>${esc(shortLine(m))}</strong><br>${esc(m.title)}`).addTo(trafficLayer);
   }

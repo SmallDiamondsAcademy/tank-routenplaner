@@ -7,7 +7,11 @@ import { onRequestPost as routeApi } from '../functions/api/route.js';
 import { clearMemoryCache } from '../lib/cache.js';
 import {
   significant, avoidPoints, compareRoutes, spokenMessage, dueMessages, shortLine, roadNames, delaySum,
+  stauMinuten, imStau, stauAbschnitte, kmListe,
 } from '../public/verkehr-core.js';
+import { etaMitStau } from '../public/live-core.js';
+import { autobahnenAnRoute, zellenEntlang } from '../lib/autobahn-lage.js';
+import { AUTOBAHNEN } from '../lib/autobahn-daten.js';
 
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; clearMemoryCache(); });
@@ -102,6 +106,8 @@ test('/api/verkehr: holt nur die Autobahnen der Route, schlägt Zielorte nach, f
           warning({ identifier: 'lkw', display_type: 'WEIGHT_LIMIT_35', coordinate: { lat: '51.45', long: '7.31' }, geometry: null }),
         ] });
       }
+      // Die Teststrecke läuft durch Bochum auch über die A 448.
+      if (u.pathname.startsWith('/o/autobahn/A448/')) return Response.json({});
       throw new Error('unerwartet ' + url);
     }
     if (u.hostname === 'api.heigit.org' && u.pathname === '/photon/v1/api') {
@@ -115,7 +121,7 @@ test('/api/verkehr: holt nur die Autobahnen der Route, schlägt Zielorte nach, f
   const res = await verkehr({ request: req, env: { ORS_API_KEY: 'ors' } });
   assert.equal(res.status, 200);
   const body = await res.json();
-  assert.deepEqual(body.roads, ['A40']);
+  assert.deepEqual([...body.roads].sort(), ['A40', 'A448']);
   assert.deepEqual(body.messages.map((m) => m.id), ['w1']);
   assert.equal(body.partial, false);
   assert.ok(!calls.some((c) => c.includes('/A1/')), 'keine fremden Autobahnen');
@@ -128,13 +134,13 @@ test('/api/verkehr: holt nur die Autobahnen der Route, schlägt Zielorte nach, f
 
 test('/api/verkehr: ohne Autobahn keine Abfrage, bei Ausfall Hinweis statt Fehler', async () => {
   globalThis.fetch = async () => { throw new Error('offline'); };
-  const none = await verkehr({ request: new Request('https://x/api/verkehr', { method: 'POST', body: JSON.stringify({ coords: ROUTE, names: ['Hauptstraße'] }) }), env: {} });
+  const none = await verkehr({ request: new Request('https://x/api/verkehr', { method: 'POST', body: JSON.stringify({ coords: [[8.2, 51.1], [8.3, 51.12]], names: ['Hauptstraße'] }) }), env: {} });
   assert.deepEqual((await none.json()).messages, []);
   const down = await verkehr({ request: new Request('https://x/api/verkehr', { method: 'POST', body: JSON.stringify({ coords: ROUTE, roads: ['A40', 'evil/../x'] }) }), env: {} });
   const body = await down.json();
   assert.equal(down.status, 200);
   assert.equal(body.unavailable, true);
-  assert.deepEqual(body.roads, ['A40'], 'ungültige Straßennamen werden verworfen');
+  assert.deepEqual([...body.roads].sort(), ['A40', 'A448'], 'ungültige Straßennamen werden verworfen');
 });
 
 test('/api/route: Umfahrung geht als avoid_polygons an openrouteservice', async () => {
@@ -216,4 +222,47 @@ test('compareRoutes: Ausweichen nur, wenn es echt Zeit spart und sich beim Sprit
   assert.equal(kostenText({ extraKm: -3, extraEur: -0.35 }), 'spart auch Sprit');
   assert.equal(kostenText({ extraKm: 0.4, extraEur: 0.05 }), 'kaum Umweg');
   assert.equal(kostenText({ extraKm: null, extraEur: 0 }), '');
+});
+
+test('stauMinuten: Rest im Stau, Überlappung nicht doppelt, nur bis zum Ziel', () => {
+  const ms = [
+    { kind: 'stau', km: 10, lengthKm: 4, delayMin: 20 },
+    { kind: 'stau', km: 12, lengthKm: 1, delayMin: 8 },
+    { kind: 'stau', km: 30, lengthKm: 2, delayMin: 6 },
+    { kind: 'stau', km: 40, lengthKm: 2, delayMin: null },
+  ];
+  assert.equal(stauMinuten(ms), 26);
+  assert.equal(stauMinuten(ms, 0, 20), 20);
+  assert.equal(stauMinuten([ms[0]], 12), 10);
+  assert.equal(stauMinuten(ms, 15), 6);
+  assert.equal(stauMinuten([]), 0);
+  assert.equal(imStau(ms, 11), true);
+  assert.equal(imStau(ms, 20), false);
+  assert.equal(etaMitStau(100, 10, 100, { delayMin: 12, imStau: true }), 72);
+  assert.equal(etaMitStau(100, 20, 100, { delayMin: 12, imStau: true }), 72, 'Schneckentempo im Stau nicht hochrechnen');
+});
+
+test('stauAbschnitte: richtige Stelle und Farbe, Schlimmstes zuletzt, Warnungen ohne Farbe', () => {
+  const cum = kmListe(ROUTE, 40);
+  assert.ok(Math.abs(cum.at(-1) - 40) < 1e-6);
+  const teile = stauAbschnitte([
+    { kind: 'sperrung', km: 30, lengthKm: 0 },
+    { kind: 'stau', what: 'Stau', km: 10, lengthKm: 4, delayMin: 12 },
+    { kind: 'warnung', km: 5, lengthKm: 2 },
+  ], ROUTE, cum);
+  assert.deepEqual(teile.map((t) => t.stufe), ['stau', 'steht']);
+  assert.ok(Math.abs(teile[0].coords[0][0] - 7.1) < 1e-6);
+  assert.ok(Math.abs(teile[0].coords.at(-1)[0] - 7.14) < 1e-6);
+  assert.equal(stauAbschnitte([{ kind: 'stau', what: 'Stau', km: 10, lengthKm: 4 }], ROUTE, cum, 20).length, 0);
+});
+
+test('autobahnenAnRoute: findet Autobahnen ohne Namen in den Abbiegehinweisen', () => {
+  const daten = {
+    A40: [...zellenEntlang(ROUTE)].join(''),
+    A43: [...zellenEntlang([[7.21, 51.3], [7.21, 51.6]])].join(''), // kreuzt nur
+  };
+  assert.deepEqual(autobahnenAnRoute(ROUTE, daten), ['A40']);
+  const koelnHamburg = [[7.008, 51.04], [7.13, 51.2], [7.55, 51.42], [7.72, 51.85], [8.03, 52.3], [8.6, 52.95], [9.35, 53.22], [9.95, 53.42]];
+  assert.ok(Object.keys(AUTOBAHNEN).length >= 80);
+  assert.ok(autobahnenAnRoute(koelnHamburg, AUTOBAHNEN).includes('A1'));
 });

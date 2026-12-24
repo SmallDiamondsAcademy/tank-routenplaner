@@ -121,3 +121,77 @@ export function spokenMessage(m, distKm) {
 export function dueMessages(messages, progressKm, announced = new Set(), aheadKm = 60) {
   return messages.filter((m) => !announced.has(m.id) && m.km >= progressKm - 0.3 && m.km - progressKm <= aheadKm);
 }
+
+// ---------- Stau auf der Karte und in der Ankunftszeit ----------
+
+// Farbe des Abschnitts wie auf bekannten Karten: orange = zäh, rot = Stau, dunkelrot = steht oder gesperrt.
+export const STAU_FARBE = { zaeh: '#f59e0b', stau: '#e11d2e', steht: '#8f1022' };
+export function stauStufe(m) {
+  if (m?.kind === 'sperrung') return 'steht';
+  if (m?.kind !== 'stau') return null;
+  if (m.what === 'Stehender Verkehr' || (m.speedKmh && m.speedKmh <= 15) || m.delayMin >= 30) return 'steht';
+  if (m.what === 'Stau' || (m.speedKmh && m.speedKmh <= 40) || m.delayMin >= 10) return 'stau';
+  return 'zaeh';
+}
+
+// Straßenkilometer je Routenpunkt (auf die Länge der Route gestreckt, so wie der Server die Meldungen einordnet).
+export function kmListe(coords, roadKm) {
+  const cum = [0];
+  for (let i = 1; i < coords.length; i++) cum.push(cum[i - 1] + km(coords[i - 1], coords[i]));
+  const total = cum[cum.length - 1];
+  const f = roadKm > 0 && total > 0 ? roadKm / total : 1;
+  return cum.map((k) => k * f);
+}
+
+// Teilstück der Route zwischen zwei Straßenkilometern.
+export function abschnitt(coords, cum, vonKm, bisKm) {
+  const ende = cum[cum.length - 1];
+  const von = Math.max(0, Math.min(vonKm, ende));
+  const bis = Math.max(von, Math.min(bisKm, ende));
+  const punkt = (k) => {
+    let i = cum.findIndex((c) => c >= k);
+    if (i < 0) i = cum.length - 1;
+    if (i === 0) return coords[0];
+    const len = cum[i] - cum[i - 1];
+    const t = len > 0 ? (k - cum[i - 1]) / len : 0;
+    return [0, 1].map((a) => coords[i - 1][a] + (coords[i][a] - coords[i - 1][a]) * t);
+  };
+  return [punkt(von), ...coords.filter((_, i) => cum[i] > von && cum[i] < bis), punkt(bis)];
+}
+
+// Farbige Abschnitte: [{ coords, stufe, m }]. Meldungen ohne Länge bekommen ein kurzes Stück, damit man sie sieht.
+// `abKm`: schon gefahrene Strecke nicht mehr einfärben.
+const MIN_STUECK_KM = 0.6;
+export function stauAbschnitte(messages, coords, cum, abKm = 0) {
+  const reihe = { zaeh: 0, stau: 1, steht: 2 };
+  return messages
+    .map((m) => ({ m, stufe: stauStufe(m), bis: m.km + Math.max(m.lengthKm || 0, MIN_STUECK_KM) }))
+    .filter((x) => x.stufe && x.bis > abKm)
+    .sort((a, b) => reihe[a.stufe] - reihe[b.stufe]) // das Schlimmste liegt oben
+    .map(({ m, stufe, bis }) => ({ m, stufe, coords: abschnitt(coords, cum, Math.max(m.km, abKm), bis) }));
+}
+
+// Gemeldete Verzögerung zwischen zwei Straßenkilometern in Minuten. Überlappen sich Meldungen, zählt nur die
+// größte (sonst doppelt). Wer schon im Stau steht, bekommt nur noch den Rest davon.
+export function stauMinuten(messages = [], vonKm = 0, bisKm = Infinity) {
+  let summe = 0;
+  let letzte = null;
+  for (const m of [...messages].filter((x) => x.delayMin > 0).sort((a, b) => a.km - b.km)) {
+    const ende = m.km + (m.lengthKm || 0);
+    if (ende < vonKm || m.km > bisKm) continue;
+    const rest = m.km < vonKm && m.lengthKm > 0 ? (ende - vonKm) / m.lengthKm : 1;
+    const min = m.delayMin * rest;
+    if (letzte && m.km < letzte.ende) {
+      if (min > letzte.min) { summe += min - letzte.min; letzte.min = min; }
+      letzte.ende = Math.max(letzte.ende, ende);
+    } else {
+      summe += min;
+      letzte = { ende, min };
+    }
+  }
+  return Math.round(summe);
+}
+
+export function imStau(messages = [], beiKm) {
+  return messages.some((m) => m.delayMin > 0 && m.km <= beiKm && beiKm < m.km + (m.lengthKm || 0));
+}

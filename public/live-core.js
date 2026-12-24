@@ -127,6 +127,13 @@ export function etaMin(distKm, speedKmh, avgKmh) {
   return v > 0 ? Math.max(0, Math.round((distKm / v) * 60)) : null;
 }
 
+// Wie etaMin, dazu die gemeldete Verzögerung vor mir. Mitten im Stau zählt der Plan statt des Schneckentempos,
+// sonst würde der Stau doppelt gerechnet (langsam hochgerechnet und als Verzögerung).
+export function etaMitStau(distKm, speedKmh, avgKmh, { delayMin = 0, imStau = false } = {}) {
+  const min = etaMin(distKm, imStau ? 0 : speedKmh, avgKmh);
+  return min == null ? null : min + Math.round(delayMin);
+}
+
 // Zoomstufe der Live-Karte: schneller = weiter heraus (nächste Ausfahrt früh sehen),
 // vor dem Abbiegen nah heran, damit man die Abzweigung genau erkennt.
 export function liveZoom(speedKmh, turnDistKm) {

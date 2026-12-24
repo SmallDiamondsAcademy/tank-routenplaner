@@ -654,6 +654,14 @@ body.live-on .tabs { display: none; }
 .verkehr-alt p { margin-top: 0; }
 .verkehr-pin { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff;
   border: 2px solid #dc2626; box-shadow: 0 2px 6px rgba(0,0,0,.3); font-size: 15px; line-height: 1; }
+.verkehr-pin i { font-style: normal; }
+.verkehr-pin.mit-min { display: inline-flex; align-items: center; gap: .25rem; width: auto; padding: 0 .55rem 0 .4rem; border-radius: 15px; white-space: nowrap; }
+.verkehr-pin b { font-size: .82rem; font-weight: 800; color: #a50f1f; }
+.verkehr-summe { font-size: 1.05rem; }
+.verkehr-summe strong, .live-fahrt small.stau { color: var(--bad); }
+.live-fahrt small.stau { text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.chip.chip-stau { background: var(--bad-soft); color: var(--bad); font-weight: 750; }
+.chip-stau[hidden] { display: none; }
 .verkehr-pin.sperrung { border-color: #7f1d1d; background: #fee2e2; }
 .verkehr-pin.warnung { border-color: var(--amber); }
 /* Wetterwarnungen: gleiche Liste und Markierungen wie beim Verkehr */

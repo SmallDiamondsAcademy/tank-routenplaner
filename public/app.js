@@ -14,6 +14,7 @@ import { setupErsparnis } from './ersparnis.js';
 import { attachLocation } from './standort.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
+import { ankunftUhr } from './live-core.js';
 import { showWetter } from './wetter.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { setupLoeschen } from './loeschen.js';
@@ -208,6 +209,13 @@ async function planeRoute(index) {
   });
   showTraffic({
     start, end, route, map, avoid,
+    onDelay: (min) => {
+      const chip = $('#chip-stau');
+      if (!chip) return;
+      chip.hidden = !min;
+      chip.textContent = `+${formatDuration(min)} Stau`;
+      $('#chip-ankunft').textContent = `Ankunft ca. ${ankunftUhr(route.durationMin + min)}`;
+    },
     onUse: (points) => {
       detour = { trip: tripKey, avoid: points };
       lastStart = start;
@@ -346,7 +354,9 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
     </div>
     <div class="chips">
       <span class="chip">${route.distanceKm.toLocaleString('de-DE')} km</span>
-      <span class="chip">ca. ${formatDuration(route.durationMin)}</span>
+      <span class="chip" id="chip-dauer">ca. ${formatDuration(route.durationMin)}</span>
+      <span class="chip chip-stau" id="chip-stau" hidden></span>
+      <span class="chip" id="chip-ankunft">Ankunft ca. ${ankunftUhr(route.durationMin)}</span>
       <span class="chip">${FUEL_NAMES[fuel]}</span>
       ${auto ? `<span class="chip chip-auto">${auto.name ? `${esc(auto.name)} · ` : ''}${fill.estimated ? 'ca. ' : ''}${fill.liters} l tanken</span>` : ''}
     </div>
