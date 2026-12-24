@@ -14,6 +14,7 @@ import { setupErsparnis } from './ersparnis.js';
 import { attachLocation } from './standort.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
+import { showWetter } from './wetter.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { setupLoeschen } from './loeschen.js';
 import { setupSprache } from './sprache.js';
@@ -213,6 +214,7 @@ async function planeRoute(index) {
       form.requestSubmit();
     },
   });
+  showWetter({ route, map });
   // Erst der Hinweis auf den Grenzort, dann (falls die Route durch NL führt) der beste Einkaufsort an der Strecke.
   renderEinkaufTeaser(start, end).catch(() => {});
   setStatus('');

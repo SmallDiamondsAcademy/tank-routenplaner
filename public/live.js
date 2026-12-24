@@ -14,6 +14,8 @@ import {
   NORDEN_KEY, naechsterWinkel, drehKante, punktHoehe,
 } from './live-core.js';
 import { fetchTraffic } from './verkehr.js';
+import { fetchWetter, wetterPins } from './wetter.js';
+import { ARTEN, wetterPunkte, punktBei, faelligeWarnungen, wetterAnsage, wetterAnsageArt } from './wetter-core.js';
 import {
   detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation, freeLiters, stationsAhead, topUpOffer, TOPUP_MIN_L,
 } from './getankt.js';
@@ -50,6 +52,10 @@ const REROUTE_EVERY_MS = 30 * 1000;
 const REROUTE_MAX = 20;
 // Verkehr: Meldungen alle 5 Minuten für die nächsten 200 km prüfen, ab 60 km Entfernung ansagen.
 // Ausweichroute höchstens 4 Mal pro Fahrt suchen und nur, wenn die Stelle noch mindestens 4 km entfernt ist.
+// Wetter: alle 20 Minuten für die nächsten 200 km (nach Fehler nach 5 Minuten), Ansage ab 40 km.
+const WETTER_EVERY_MS = 20 * 60 * 1000;
+const WETTER_RETRY_MS = 5 * 60 * 1000;
+const WETTER_AHEAD_KM = 200;
 const TRAFFIC_EVERY_MS = 5 * 60 * 1000;
 const TRAFFIC_AHEAD_KM = 200;
 const TRAFFIC_ANNOUNCE_KM = 60;
@@ -273,6 +279,8 @@ async function start(simulate, restore = null, hofVorab = null) {
     preference: trip.wahl?.preference || 'fastest',
     stuetz: trip.wahl?.stuetz ? { at: trip.wahl.stuetz, routeKm: locate(trip.wahl.stuetz, track).routeKm } : null,
     traffic: { messages: [], at: 0, busy: false, announced: new Set(), handled: new Set(), detours: 0, offer: null },
+    // Wetterwarnungen vor mir und schon gemeldete Arten (Art → { stufe, at }).
+    wetter: { warnungen: [], naechste: 0, busy: false, gemeldet: new Map() },
     // Tempolimit: geladene Kacheln, Warn-Zustand, Warnung an/aus (Schild bleibt immer sichtbar).
     tempo: {
       tiles: new Map(), loading: new Set(), failedAt: new Map(), watch: createWatch(),
@@ -365,6 +373,7 @@ export function liveSnapshot(version = null) {
       pause: pauseSnapshot(),
       declined: sets(s.topup.declined), topupAt: s.topup.at,
       traffic: { announced: sets(s.traffic.announced), handled: sets(s.traffic.handled), detours: s.traffic.detours },
+      wetter: [...s.wetter.gemeldet],
     },
   };
 }
@@ -387,6 +396,7 @@ function applySnapshot(snap) {
   s.topup.declined = new Set(st.declined);
   s.topup.at = st.topupAt;
   Object.assign(s.traffic, { announced: new Set(st.traffic.announced), handled: new Set(st.traffic.handled), detours: st.traffic.detours });
+  s.wetter.gemeldet = new Map(st.wetter || []);
 }
 
 /** Nach dem Neuladen: gemerkte Fahrt fortsetzen. Liefert true, wenn eine Fahrt wieder läuft. */
@@ -634,6 +644,7 @@ function update(point) {
   maybeRefresh();
   maybeTopUp();
   maybeTraffic();
+  maybeWetter();
   tempoUpdate(point, onRoute);
   renderPanel();
   moveMarker();
@@ -883,6 +894,8 @@ function useRoute(route, from, viaLegs) {
   // Meldungen auf die neue Route umrechnen: beim nächsten Durchlauf neu holen.
   s.traffic.messages = [];
   s.traffic.at = 0;
+  s.wetter.warnungen = [];
+  s.wetter.naechste = 0;
   drawRoute();
   drawStations();
   drawTraffic();
@@ -1315,6 +1328,47 @@ async function checkTraffic() {
   }
 }
 
+// ---------- Wetterwarnungen vor mir ----------
+
+async function maybeWetter() {
+  if (!s || s.wetter.busy || s.arrived || (s.idx == null && !s.simulate)) return;
+  if (Date.now() < s.wetter.naechste) { meldeWetter(); return; }
+  const fahrt = s;
+  const { track, wetter } = s;
+  wetter.busy = true;
+  wetter.naechste = Date.now() + WETTER_EVERY_MS;
+  try {
+    const idx = s.idx ?? 0;
+    const coords = remainingCoords(track, idx, WETTER_AHEAD_KM);
+    const km = track.cum[Math.min(track.cum.length - 1, idx + coords.length - 1)] - track.cum[idx];
+    const data = await fetchWetter(wetterPunkte(coords, km, (km / (s.avgKmh || 80)) * 60, track.cum[idx]));
+    if (s !== fahrt || s.track !== track) return;
+    if (data.unavailable) throw new Error('Wetter nicht erreichbar');
+    wetter.warnungen = data.warnungen;
+    drawTraffic();
+    meldeWetter();
+  } catch {
+    // Ohne Wetter geht die Fahrt normal weiter.
+    if (s?.track === track) wetter.naechste = Date.now() + WETTER_RETRY_MS;
+  } finally {
+    wetter.busy = false;
+  }
+}
+
+function meldeWetter() {
+  const { warnungen, gemeldet } = s.wetter;
+  // Nicht über einen gerade sichtbaren Hinweis (Tanken, Stau) schreiben: beim nächsten Standort erneut versuchen.
+  if (!$('#live-banner').hidden) return;
+  const w = faelligeWarnungen(warnungen, s.progressKm, gemeldet, Date.now())[0];
+  if (!w) return;
+  gemeldet.set(w.art, { stufe: w.stufe, at: Date.now() });
+  const art = wetterAnsageArt(w);
+  if (speaks(s.voice, art)) { beep([[660, 0.15, 0], [520, 0.2, 0.2]]); navigator.vibrate?.([200, 100, 200]); }
+  const text = wetterAnsage(w, s.progressKm);
+  banner(`${ARTEN[w.art].icon} ${text}`, 'warn', 12000);
+  say(text, art);
+}
+
 function announceTraffic() {
   const tr = s.traffic;
   const due = dueMessages(tr.messages, s.progressKm, tr.announced, TRAFFIC_ANNOUNCE_KM);
@@ -1486,8 +1540,8 @@ function alarm(stageId, text, spoken, kind = 'alarm', voiceKindId = `tank-${stag
 }
 
 const VOICE_HINTS = {
-  normal: 'Ansagen: Abbiegen, Tank-Alarm und Staus ab 5 Minuten.',
-  wichtig: 'Nur Wichtiges: Abbiegen einmal kurz vorher, Tankstelle ab 3 km, Sperrungen und lange Staus.',
+  normal: 'Ansagen: Abbiegen, Tank-Alarm, Wetterwarnungen und Staus ab 5 Minuten.',
+  wichtig: 'Nur Wichtiges: Abbiegen einmal kurz vorher, Tankstelle ab 3 km, Sperrungen, lange Staus und gefährliches Wetter.',
   aus: 'Ansagen aus: nur Hinweise auf dem Bildschirm.',
 };
 
@@ -1716,6 +1770,7 @@ function drawTraffic() {
       zIndexOffset: 1500,
     }).bindPopup(`<strong>${esc(shortLine(m))}</strong><br>${esc(m.title)}`).addTo(trafficLayer);
   }
+  wetterPins(s.wetter.warnungen.filter((w) => w.bisKm > s.progressKm), (km) => punktBei(s.track.coords, km / s.track.totalKm)).addTo(trafficLayer);
 }
 
 function drawDetour(alt) {
