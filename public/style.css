@@ -656,6 +656,13 @@ body.live-on .tabs { display: none; }
   border: 2px solid #dc2626; box-shadow: 0 2px 6px rgba(0,0,0,.3); font-size: 15px; line-height: 1; }
 .verkehr-pin.sperrung { border-color: #7f1d1d; background: #fee2e2; }
 .verkehr-pin.warnung { border-color: var(--amber); }
+/* Wetterwarnungen: gleiche Liste und Markierungen wie beim Verkehr */
+.verkehr-item.wetter-gefahr { border-left-color: var(--bad); background: var(--bad-soft); }
+.verkehr-item.wetter-info { border-left-color: var(--muted); }
+.verkehr-pin.wetter-warnung { border-color: var(--amber); }
+.wetter-amtlich { font-weight: 600; color: var(--muted); }
+.wetter-abfahrt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin-top: .6rem; }
+.wetter-abfahrt label { flex: 1 1 13rem; max-width: 20rem; }
 .live-stau { margin: .5rem 0 0; padding: .8rem 1rem; border-radius: var(--radius-sm); background: #11201c; color: #fff;
   border-left: 5px solid #dc2626; box-shadow: var(--shadow); font-weight: 650; }
 .live-stau p { margin: 0 0 .6rem; }

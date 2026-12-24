@@ -3,6 +3,7 @@
 // `worte` = weitere Suchwörter, damit die App beim Eintippen eines Wunsches sagen kann: „Das gibt es schon“.
 
 export const NEUHEITEN = [
+  { am: '2026-12-25', bereich: 'route', titel: 'Wetterwarnungen auf der Strecke', text: 'Glätte, Schnee, Nebel oder Sturm, passend zu deiner Abfahrt. Auch in der Live-Fahrt.', link: '/anleitung.html#wetter', worte: 'wetter glatteis temperatur regen gewitter hitze unwetter warnung' },
   { am: '2026-12-23', bereich: 'einkauf', titel: 'Erzeuger: Lage per Standort setzen', text: 'Beim Eintragen setzt „Ich bin gerade dort“ die Nadel auf deinen Standort.', link: '/anleitung.html#hoflaeden', worte: 'hof eintragen adresse nadel hofladen' },
   { am: '2026-12-23', bereich: 'einkauf', titel: 'Wochenmärkte nach Ort und Tag suchen', text: 'Mit „Was gibt es hier?“ siehst und ergänzt du, was ein Markt anbietet.', link: '/#einkauf', worte: 'markt marktsuche bauernmarkt' },
   { am: '2026-12-23', bereich: 'einkauf', titel: 'Winzer, Brennereien und Mostereien', text: 'Wein, Bier, Likör und Saft direkt vom Erzeuger.', link: '/#einkauf', worte: 'weingut brauerei getränke saft likör' },
