@@ -57,11 +57,11 @@ const formular = {
 };
 
 test('Hof-Formular nimmt Specials an und hält sie aus den geprüften Daten heraus', () => {
-  const { value, error } = parseHof({ ...formular, specials: [gans] });
+  const { value, error } = parseHof({ ...formular, specials: [{ ...gans, von: heute(), bis: heute() }] });
   assert.equal(error, undefined);
   assert.equal(value.specials.length, 1);
   assert.equal(value.daten.specials, undefined);
-  assert.match(parseHof({ ...formular, specials: [{ ...gans, titel: 'x' }] }).error, /Titel/);
+  assert.match(parseHof({ ...formular, specials: [{ ...gans, von: heute(), bis: heute(), titel: 'x' }] }).error, /Titel/);
 });
 
 test('öffentlicher Eintrag enthält nur nicht abgelaufene Specials', () => {

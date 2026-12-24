@@ -106,6 +106,8 @@ test('/api/verkehr: holt nur die Autobahnen der Route, schlägt Zielorte nach, f
           warning({ identifier: 'lkw', display_type: 'WEIGHT_LIMIT_35', coordinate: { lat: '51.45', long: '7.31' }, geometry: null }),
         ] });
       }
+      // Die Teststrecke läuft durch Bochum auch über die A 448.
+      if (u.pathname.startsWith('/o/autobahn/A448/')) return Response.json({});
       throw new Error('unerwartet ' + url);
     }
     if (u.hostname === 'api.heigit.org' && u.pathname === '/photon/v1/api') {
@@ -119,7 +121,7 @@ test('/api/verkehr: holt nur die Autobahnen der Route, schlägt Zielorte nach, f
   const res = await verkehr({ request: req, env: { ORS_API_KEY: 'ors' } });
   assert.equal(res.status, 200);
   const body = await res.json();
-  assert.deepEqual(body.roads, ['A40']);
+  assert.deepEqual([...body.roads].sort(), ['A40', 'A448']);
   assert.deepEqual(body.messages.map((m) => m.id), ['w1']);
   assert.equal(body.partial, false);
   assert.ok(!calls.some((c) => c.includes('/A1/')), 'keine fremden Autobahnen');
@@ -132,13 +134,13 @@ test('/api/verkehr: holt nur die Autobahnen der Route, schlägt Zielorte nach, f
 
 test('/api/verkehr: ohne Autobahn keine Abfrage, bei Ausfall Hinweis statt Fehler', async () => {
   globalThis.fetch = async () => { throw new Error('offline'); };
-  const none = await verkehr({ request: new Request('https://x/api/verkehr', { method: 'POST', body: JSON.stringify({ coords: ROUTE, names: ['Hauptstraße'] }) }), env: {} });
+  const none = await verkehr({ request: new Request('https://x/api/verkehr', { method: 'POST', body: JSON.stringify({ coords: [[8.2, 51.1], [8.3, 51.12]], names: ['Hauptstraße'] }) }), env: {} });
   assert.deepEqual((await none.json()).messages, []);
   const down = await verkehr({ request: new Request('https://x/api/verkehr', { method: 'POST', body: JSON.stringify({ coords: ROUTE, roads: ['A40', 'evil/../x'] }) }), env: {} });
   const body = await down.json();
   assert.equal(down.status, 200);
   assert.equal(body.unavailable, true);
-  assert.deepEqual(body.roads, ['A40'], 'ungültige Straßennamen werden verworfen');
+  assert.deepEqual([...body.roads].sort(), ['A40', 'A448'], 'ungültige Straßennamen werden verworfen');
 });
 
 test('/api/route: Umfahrung geht als avoid_polygons an openrouteservice', async () => {

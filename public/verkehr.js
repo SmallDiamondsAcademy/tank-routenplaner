@@ -1,6 +1,6 @@
 // Verkehrsmeldungen im Planer: Staus, Sperrungen und Warnungen entlang der Route (deutsche Autobahnen),
 // Markierungen auf der Karte und, wenn es sich lohnt, eine Ausweichroute zum Übernehmen.
-import { roadNames, roadLabel, significant, avoidPoints, delaySum, compareRoutes, shortLine,
+import { roadNames, significant, avoidPoints, delaySum, compareRoutes, shortLine,
   STAU_FARBE, stauAbschnitte, stauMinuten, kmListe } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -54,7 +54,7 @@ export async function showTraffic({ start, end, route, map, avoid = [], onUse, o
   } else if (!data.roads?.length) {
     parts.push('<p>Die Strecke führt über keine Autobahn. Für Bundes- und Landstraßen gibt es hier noch keine Meldungen.</p>');
   } else if (!messages.length) {
-    parts.push(`<p class="verkehr-frei">✅ Keine Staus oder Sperrungen auf ${data.roads.map(roadLabel).join(', ')} entlang deiner Strecke.</p>`);
+    parts.push(`<p class="verkehr-frei">✅ Kein Stau und keine Sperrung auf den Autobahnen deiner Strecke gemeldet.</p>`);
   } else {
     parts.push(`<ul class="verkehr-liste">${messages.map(item).join('')}</ul>`);
   }
