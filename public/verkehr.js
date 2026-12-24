@@ -1,6 +1,7 @@
 // Verkehrsmeldungen im Planer: Staus, Sperrungen und Warnungen entlang der Route (deutsche Autobahnen),
 // Markierungen auf der Karte und, wenn es sich lohnt, eine Ausweichroute zum Übernehmen.
-import { roadNames, roadLabel, significant, avoidPoints, delaySum, compareRoutes, shortLine } from './verkehr-core.js';
+import { roadNames, roadLabel, significant, avoidPoints, delaySum, compareRoutes, shortLine,
+  STAU_FARBE, stauAbschnitte, stauMinuten, kmListe } from './verkehr-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -21,8 +22,8 @@ export function fetchTraffic(coords, distanceKm, steps) {
   return post('/api/verkehr', { coords, distanceKm, names: roadNames(steps) });
 }
 
-// { start, end, route, map, avoid, onUse(avoidPoints) }
-export async function showTraffic({ start, end, route, map, avoid = [], onUse }) {
+// { start, end, route, map, avoid, onUse(avoidPoints), onDelay(minuten) }
+export async function showTraffic({ start, end, route, map, avoid = [], onUse, onDelay }) {
   const el = $('#verkehr');
   if (!el) return;
   const my = ++token;
@@ -39,6 +40,11 @@ export async function showTraffic({ start, end, route, map, avoid = [], onUse })
   if (my !== token) return;
   const messages = data.messages || [];
   const parts = [head(data.fetchedAt)];
+  const stau = stauMinuten(messages);
+  if (!data.unavailable) onDelay?.(stau);
+  if (stau) {
+    parts.push(`<p class="verkehr-summe"><strong>+${fmtMin(stau)}</strong> durch Stau, insgesamt etwa ${fmtMin(route.durationMin + stau)}.</p>`);
+  }
   if (avoid.length) {
     parts.push(`<p class="verkehr-aktiv">↪️ Du fährst die Ausweichroute um ${avoid.length > 1 ? `${avoid.length} Stellen` : 'die gemeldete Stelle'}.
       <button type="button" class="ghost compact" data-verkehr="normal">Normale Route</button></p>`);
@@ -55,10 +61,10 @@ export async function showTraffic({ start, end, route, map, avoid = [], onUse })
   if (data.partial && !data.unavailable) parts.push('<p class="meta">Für einen Teil der Autobahnen kamen gerade keine Meldungen.</p>');
   parts.push('<div class="verkehr-alt" hidden></div>');
   parts.push(`<p class="meta">Nur deutsche Autobahnen. Quelle: <a href="https://verkehr.autobahn.de" target="_blank" rel="noopener">Autobahn GmbH des Bundes</a>.
-    Die Fahrzeit oben ist ohne Stau gerechnet.</p>`);
+    Auf anderen Straßen kann es zusätzlich dauern.</p>`);
   el.innerHTML = parts.join('');
   el.querySelector('[data-verkehr="normal"]')?.addEventListener('click', () => onUse?.([]));
-  drawMarkers(map, messages);
+  drawMarkers(map, messages, route);
 
   // Ausweichroute nur suchen, wenn ein Stau oder eine Sperrung wirklich bremst.
   const points = avoidPoints(messages, [start.coord, end.coord]);
@@ -112,12 +118,29 @@ function fmtMin(min) {
   return h ? `${h} h ${String(m).padStart(2, '0')} min` : `${m} min`;
 }
 
-function drawMarkers(map, messages) {
+// Zeichen auf der Karte. Bei bekannter Verzögerung stehen die Minuten daneben.
+export function verkehrPin(m) {
+  const min = m.delayMin > 0 ? `<b>+${m.delayMin} min</b>` : '';
+  return L.divIcon({
+    className: '', iconSize: [30, 30], iconAnchor: [15, 15],
+    html: `<span class="verkehr-pin ${m.kind}${min ? ' mit-min' : ''}"><i>${ICON[m.kind] || '⚠️'}</i>${min}</span>`,
+  });
+}
+
+// Stau-Abschnitte farbig über die Routenlinie legen.
+export function stauLinien(messages, coords, cum, { weight, abKm = 0 }) {
+  return stauAbschnitte(messages, coords, cum, abKm).map((a) =>
+    L.polyline(a.coords.map(([lon, lat]) => [lat, lon]), { color: STAU_FARBE[a.stufe], weight, className: `stau-linie ${a.stufe}` })
+      .bindPopup(`<strong>${esc(shortLine(a.m))}</strong>`));
+}
+
+function drawMarkers(map, messages, route) {
   if (!map || !window.L) return;
   layer = L.featureGroup().addTo(map);
+  for (const l of stauLinien(messages, route.coords, kmListe(route.coords, route.distanceKm), { weight: 6 })) l.addTo(layer);
   for (const m of messages) {
     L.marker([m.at[1], m.at[0]], {
-      icon: L.divIcon({ className: '', html: `<span class="verkehr-pin ${m.kind}">${ICON[m.kind] || '⚠️'}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
+      icon: verkehrPin(m),
       zIndexOffset: 1500,
       title: shortLine(m),
     }).bindPopup(`<strong>${esc(shortLine(m))}</strong><br>${esc(m.title)}${m.direction ? `<br>Richtung ${esc(m.direction)}` : ''}`).addTo(layer);
@@ -130,4 +153,5 @@ function drawAlternative(map, alt) {
   L.polyline(latlngs, { color: '#ffffff', weight: 8, opacity: 0.8 }).addTo(layer).bringToBack();
   L.polyline(latlngs, { color: '#2563eb', weight: 4, dashArray: '8 8' }).addTo(layer)
     .bindPopup('Ausweichroute');
+  layer.eachLayer((l) => { if (l.options.className?.startsWith('stau-linie')) l.bringToFront(); });
 }

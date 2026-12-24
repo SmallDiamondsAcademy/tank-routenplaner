@@ -1,4 +1,6 @@
 import { fetchRoad, matchRoute, prepareRoute, roadsFromNames, isRoad } from '../../lib/verkehr.js';
+import { autobahnenAnRoute } from '../../lib/autobahn-lage.js';
+import { AUTOBAHNEN } from '../../lib/autobahn-daten.js';
 import { geocode } from '../../lib/ors.js';
 import { json, error } from '../../lib/http.js';
 import { cached } from '../../lib/cache.js';
@@ -10,7 +12,7 @@ const ROAD_TTL = 180;
 const PLACE_TTL = 30 * 86400;
 // Cloudflare erlaubt kostenlos 50 Unteranfragen pro Aufruf. Pro Autobahn sind es bis zu 4
 // (Speicher lesen, 2 Abrufe, Speicher schreiben), pro Zielort bis zu 3.
-const MAX_ROADS = 6;
+const MAX_ROADS = 8;
 const MAX_PLACES = 5;
 
 // Body: { coords: [[lon,lat],...], distanceKm?, roads?: ['A1', …], names?: ['A 40, E 34', …] }
@@ -26,7 +28,7 @@ export async function onRequestPost({ request, env }) {
   if (coords.length < 2) return error('Keine Route übergeben.');
   const given = Array.isArray(body.roads) ? body.roads.filter(isRoad) : [];
   const names = Array.isArray(body.names) ? body.names.slice(0, 600).map((n) => String(n).slice(0, 120)) : [];
-  const roads = [...new Set([...given, ...roadsFromNames(names)])].slice(0, MAX_ROADS);
+  const roads = [...new Set([...given, ...autobahnenAnRoute(coords, AUTOBAHNEN), ...roadsFromNames(names)])].slice(0, MAX_ROADS);
   const fetchedAt = new Date().toISOString();
   if (!roads.length) return json({ messages: [], roads, partial: false, fetchedAt });
 
