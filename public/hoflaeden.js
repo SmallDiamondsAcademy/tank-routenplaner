@@ -10,6 +10,7 @@ import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 import { meldenKnopf } from './hof-melden.js';
 import { ARTEN, artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT } from './hof-arten.js';
+import { zeitenFrageHtml } from './hof-zeiten.js';
 import { warenHtml } from './markt-waren.js';
 import { maerkteOrdnen, terminText, marktOffenUm, marktPlan, tageText, marktZeile } from './hof-maerkte.js';
 
@@ -324,6 +325,7 @@ function hofCard(h, liste) {
       ${h.beschreibung ? `<p class="hof-text">${esc(h.beschreibung)}</p>` : ''}
       ${h.mehr ? `<p class="meta">Außerdem: ${esc(h.mehr)}</p>` : ''}
       ${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
+      ${zeitenFrageHtml(h)}
       ${kontaktHtml(h)}
       ${aufMaerktenHtml(h)}
       ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}

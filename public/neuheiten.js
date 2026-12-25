@@ -3,6 +3,7 @@
 // `worte` = weitere Suchwörter, damit die App beim Eintippen eines Wunsches sagen kann: „Das gibt es schon“.
 
 export const NEUHEITEN = [
+  { am: '2026-12-25', bereich: 'einkauf', titel: 'Öffnungszeiten ergänzen', text: 'Fehlen bei einem Hof die Zeiten, kannst du sie anonym melden. Sie erscheinen, sobald zwei Leute dasselbe sagen.', link: '/anleitung.html#hoflaeden', worte: 'öffnungszeiten geöffnet offen fehlen melden besucher hofladen' },
   { am: '2026-12-25', bereich: 'einkauf', titel: 'Zeit verschenken', text: 'Eine Genussroute mit deinem Gruß als Geschenkkarte verschicken, zum Beispiel per WhatsApp.', link: '/anleitung.html#verschenken', worte: 'geschenk gutschein weihnachten geburtstag karte gruß' },
   { am: '2026-12-25', bereich: 'einkauf', titel: 'Genussrouten: Was ist jetzt offen?', text: 'Ein Tipp plant den Ausflug ab deinem Standort. Stopps kannst du tauschen, weglassen oder dazunehmen.', link: '/#einkauf', worte: 'ausflug interessen öffnungszeiten feiertag vorschlag umgebung' },
   { am: '2026-12-25', bereich: 'route', titel: 'Stau farbig auf der Route', text: 'Mit Minuten an der Stelle und in der Ankunftszeit, für deutsche Autobahnen.', link: '/anleitung.html#verkehr', worte: 'stau verzögerung ankunft ankunftszeit verkehr google' },

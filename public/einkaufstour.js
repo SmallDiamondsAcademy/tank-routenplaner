@@ -6,6 +6,7 @@ import { produkt } from './hof-produkte.js';
 import { bestaetigtSchild, einkaufsTour, rundfahrt, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile, offenJetzt, hoefeMitSpecials } from './hof-core.js';
 import { MARKT_WAHL } from './hof-produkte.js';
 import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml, marktHtml, marktZeiten, haendlerHtml, aufMaerktenHtml } from './hoflaeden.js';
+import { zeitenFrageHtml } from './hof-zeiten.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { artName, artIcon, ortText } from './hof-arten.js';
 import { maerkteOrdnen, terminText } from './hof-maerkte.js';
@@ -193,6 +194,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           ${specialBoxHtml(hof)}
           <div>Hier kaufen: ${produkte.map(name).join(', ')}</div>
           ${zeitenText(hof) ? `<div class="meta">Geöffnet: ${esc(zeitenText(hof))}${statusZeile(hof)}</div>` : ''}
+          ${zeitenFrageHtml(hof)}
           ${kontaktHtml(hof)}
           ${aufMaerktenHtml(hof)}
           ${hof.sortiment?.length ? sortimentHtml(hof.sortiment) : ''}
