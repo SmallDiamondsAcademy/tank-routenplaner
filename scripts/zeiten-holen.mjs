@@ -40,7 +40,9 @@ for (const liste of kacheln.values()) for (const [id, , , t] of liste) {
   kandidaten.push({ id, u, d });
 }
 // Eine Webseite für mehrere Läden: unklar, für welchen die Zeiten gelten.
-const liste = kandidaten.filter((k) => proDomain.get(k.d) === 1);
+// Mit --nur-bekannte: nur die prüfen, von denen wir schon Zeiten haben (nach Änderungen am Leseprogramm).
+const nurBekannte = process.argv.includes('--nur-bekannte');
+const liste = kandidaten.filter((k) => proDomain.get(k.d) === 1 && (!nurBekannte || alt[k.id]));
 
 async function laden(u, d) {
   const ctrl = AbortSignal.timeout(20000);
@@ -126,7 +128,7 @@ for (const m of Object.values(index.mit)) m.zeiten = 0;
 for (const [f, orte] of kacheln) {
   for (const [id, , , t] of orte) {
     ergaenzeZeiten(id, t, sortiert);
-    if (t.opening_hours) index.mit[artAus(t)].zeiten++;
+    if (t.opening_hours) { const m = index.mit[artAus(t)]; if (m) m.zeiten++; }
   }
   writeFileSync(`${ORDNER}/${f}`, `[\n${orte.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);
 }

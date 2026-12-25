@@ -33,6 +33,8 @@ test('Zeiten von der Webseite: im Zweifel nichts', () => {
     '<h2>Öffnungszeiten</h2><p>Nach Vereinbarung Mo-Fr 9-18 Uhr</p>',
     '<h2>Öffnungszeiten</h2><p>Mo-Fr</p><p>9-12 Uhr</p><p>irgendwann</p><p>13-17 Uhr</p>',
     '<h2>Öffnungszeiten</h2><p>Fr, Sa 18:00 - 24:00</p>',
+    '<h2>Öffnungszeiten Gutsausschank</h2><p>Freitag 16-20 Uhr</p>',
+    '<p>Hofladen mit Selbstbedienung täglich: 6.30 bis 21.00 Uhr</p><p>Öffnungszeiten</p><p>Donnerstag 13-19 Uhr</p>',
     '<h2>Weinfest</h2><p>Öffnungszeiten Weinstand:</p><p>Freitag 16-19 Uhr</p>',
     '<h2>Unser Hoffest</h2><p>Öffnungszeiten</p><p>Freitag 16-19 Uhr</p>',
     '<h2>Öffnungszeiten</h2><p>Aktuelle Zeiten entnehmen Sie bitte dem Kalender</p><p>Fr 9-18 Uhr</p>',
