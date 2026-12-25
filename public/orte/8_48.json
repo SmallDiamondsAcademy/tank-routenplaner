@@ -30,7 +30,7 @@
 ["node-13705610980",48.13246,8.45728,{"amenity":"vending_machine","vending":"eggs;food","nahe":"Neuhausen"}],
 ["node-14129532120",48.34738,8.06787,{"amenity":"vending_machine","vending":"meat","opening_hours":"24/7","nahe":"Zell am Harmersbach"}],
 ["node-14271148040",48.29315,8.07465,{"name":"Obsthof Maier","shop":"farm","addr:street":"Bollenbacher Straße","addr:housenumber":"42","addr:city":"Haslach im Kinzigtal"}],
-["node-14272870040",48.42971,8.18676,{"name":"BOAR Distillery","shop":"beverages","craft":"distillery","contact:website":"https://boargin.de","contact:phone":"+4978069929466","nahe":"Löcherberg"}],
+["node-14272870040",48.42971,8.18676,{"name":"BOAR Distillery","shop":"beverages","craft":"distillery","contact:website":"https://boargin.de","contact:phone":"+4978069929466","nahe":"Löcherberg","opening_hours":"Mo-Fr 08:00-12:00,13:00-17:00; Sa 09:00-12:00","zeiten_stand":"2026-12-25"}],
 ["node-14272870041",48.42976,8.18674,{"name":"Brennerei Keßler","shop":"beverages","craft":"distillery","contact:website":"https://www.brennerei-kessler.de","contact:phone":"+497806667490","nahe":"Löcherberg"}],
 ["node-14274269177",48.2865,8.08653,{"name":"Hofladen Schlossberghof","shop":"farm","website":"https://www.schlossberghof-schnellingen.de/hofladen.html","phone":"+49 7832 8790","email":"info@schlossberghof-schnellingen.de","addr:street":"Am Schloßberg","addr:housenumber":"15","addr:city":"Haslach im Kinzigtal"}],
 ["node-14342775069",48.27078,8.2487,{"amenity":"vending_machine","vending":"honey","nahe":"Kirnbach"}],

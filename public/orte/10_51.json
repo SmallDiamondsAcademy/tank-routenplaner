@@ -2,7 +2,7 @@
 ["node-10173506471",51.00768,10.15229,{"name":"Gärtnerhof \"Im Zipfel\"","shop":"farm","organic":"only","opening_hours":"Mo-Su off; Fr 14:00-18:00; PH off","contact:website":"https://www.slowfood.de/go-slow/einkaufen/bio-und-demeter-landwirtschaftshof","contact:phone":"+49 5654 922157","addr:street":"Hahnhofsweg","addr:housenumber":"3","addr:city":"Herleshausen"}],
 ["node-10962162957",51.19329,10.03278,{"name":"Regio-Box","amenity":"vending_machine","vending":"eggs;noodles","nahe":"Niederhone"}],
 ["node-10962211716",51.18457,10.0045,{"name":"Thiele's Milchtankstelle","amenity":"vending_machine","vending":"Milk;eggs;honey;potatoes","nahe":"Oberhone"}],
-["node-10972180366",51.44454,10.35949,{"name":"Putenhof Fricke - Hofladen","shop":"farm","website":"http://www.kirchohmfelder-putenhof.de/#Hofladen","addr:street":"Zur Trift","addr:housenumber":"1","addr:city":"Kirchohmfeld"}],
+["node-10972180366",51.44454,10.35949,{"name":"Putenhof Fricke - Hofladen","shop":"farm","website":"http://www.kirchohmfelder-putenhof.de/#Hofladen","addr:street":"Zur Trift","addr:housenumber":"1","addr:city":"Kirchohmfeld","opening_hours":"Th,Fr 14:00-18:00","zeiten_stand":"2026-12-25"}],
 ["node-11246283228",51.22187,10.30005,{"name":"Imkerei Stude","operator":"Ulrich Stude","craft":"beekeeper","contact:phone":"+49 36026 90329","contact:email":"ulrich-stude@online.de","addr:street":"Dorftal","addr:housenumber":"6","addr:city":"Dingelstädt"}],
 ["node-11938044151",51.28031,10.03236,{"shop":"farm","product":"game meat","nahe":"Asbach-Sickenberg"}],
 ["node-11938047126",51.12904,10.19587,{"name":"Heldraer Honig","shop":"honey","opening_hours":"Sa 11:00-13:00","contact:website":"https://www.biohonig-werratal.de/","contact:phone":"+49 5655 922470","nahe":"Heldra"}],

@@ -66,7 +66,7 @@
 ["node-3654860042",53.04748,9.80263,{"name":"Kartoffeln vom Bauernhof","amenity":"vending_machine","vending":"potatoes","nahe":"Reimerdingen"}],
 ["node-3654891643",53.06899,9.80411,{"name":"Eier vom Bauernhof","amenity":"vending_machine","vending":"eggs","nahe":"Langeloh"}],
 ["node-3749913836",53.1529,9.75332,{"name":"Eier vom Bauernhof","amenity":"vending_machine","vending":"eggs","nahe":"Insel"}],
-["node-3751508510",53.14719,9.76393,{"name":"Hofladen Familie Wesseloh","shop":"farm","website":"https://www.anjas-marmeladeninsel.de/","phone":"+49 5193 4633","addr:street":"Dannenbusch","addr:housenumber":"8","addr:city":"Schneverdingen"}],
+["node-3751508510",53.14719,9.76393,{"name":"Hofladen Familie Wesseloh","shop":"farm","website":"https://www.anjas-marmeladeninsel.de/","phone":"+49 5193 4633","addr:street":"Dannenbusch","addr:housenumber":"8","addr:city":"Schneverdingen","opening_hours":"Mo-Fr 07:00-20:00; Sa,Su 07:30-20:00","zeiten_stand":"2026-12-25"}],
 ["node-3751568620",53.14094,9.69533,{"name":"Brotens Hofladen","shop":"farm","addr:street":"Lauenbrücker Straße","addr:housenumber":"11","addr:city":"Schneverdingen"}],
 ["node-3791381245",53.11217,9.76458,{"name":"Kartoffeln und Eier vom Bauernhof","amenity":"vending_machine","vending":"potatoes;eggs","nahe":"Zahrensen"}],
 ["node-3791630085",53.08701,9.74971,{"name":"Kartoffeln und Spargel vom Bauernhof","amenity":"vending_machine","vending":"potatoes;asparagus","nahe":"Schülern"}],

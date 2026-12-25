@@ -1,5 +1,5 @@
 [
-["node-10061682656",52.8903,9.91805,{"name":"Wrogemann´s Hofladen","shop":"farm","website":"https://wrogemanns-hofladen.de/","nahe":"Becklingen"}],
+["node-10061682656",52.8903,9.91805,{"name":"Wrogemann´s Hofladen","shop":"farm","website":"https://wrogemanns-hofladen.de/","nahe":"Becklingen","opening_hours":"Mo-Fr 09:00-18:00; Sa,Su 09:30-18:00","zeiten_stand":"2026-12-25"}],
 ["node-10179005900",52.57753,9.52728,{"name":"Rittergut Evensen","shop":"farm","opening_hours":"\"Nach Absprache\"","website":"http://www.rittergut-evensen.de/","phone":"+49 5072 583","mobile":"+49 151 28841672","nahe":"Evensen"}],
 ["node-1055207446",52.60869,9.71697,{"name":"Hemme Milch","shop":"farm","addr:street":"Sprockhofer Straße","addr:housenumber":"9","addr:city":"Wedemark"}],
 ["node-11252290480",52.72842,9.57147,{"name":"Blaubeerland Café","shop":"farm","amenity":"cafe","website":"https://www.blaubeerland.de/","phone":"+49 5164 91420","email":"kontakt@blaubeergarten.de","addr:street":"Grethemer Hauptstraße","addr:housenumber":"35","addr:city":"Grethem"}],

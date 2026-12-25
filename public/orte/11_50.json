@@ -26,6 +26,6 @@
 ["way-1094619002",50.08809,11.37535,{"name":"Partenfelder","craft":"distillery","addr:housenumber":"6","addr:city":"Mainleus","addr:place":"Heinersreuth"}],
 ["way-1219889027",50.09877,11.20523,{"name":"Hoflädla","shop":"farm","organic":"yes","opening_hours":"PH,Mo-Su 10:00-22:00+","nahe":"Burkheim"}],
 ["way-234541627",50.11495,11.03579,{"name":"Edelbrennerei Schönthal","operator":"Werner Fritscher","shop":"alcohol","contact:phone":"+49 9573 3736","email":"FritscherW@t-online.de","addr:street":"Krausenbachstraße","addr:housenumber":"42","addr:city":"Bad Staffelstein"}],
-["way-706629196",50.22924,11.41932,{"name":"Gebranntes Glück","craft":"distillery","website":"https://www.gebranntes-glueck.de/","addr:housenumber":"8","addr:city":"Marktrodach","addr:place":"Waldbuch"}],
+["way-706629196",50.22924,11.41932,{"name":"Gebranntes Glück","craft":"distillery","website":"https://www.gebranntes-glueck.de/","addr:housenumber":"8","addr:city":"Marktrodach","addr:place":"Waldbuch","opening_hours":"Fr 17:00-19:00","zeiten_stand":"2026-12-25"}],
 ["way-892400554",50.11853,11.33987,{"name":"Spargelhof Stenglein","shop":"farm","description":"Frischer Spargel","opening_hours":"week 18-24 Mo-Fr 08:00-18:00; week 18-24 Sa 08:00-16:00; week 18-24 PH 09:00-14:00 open; week 18-24 Su 09:00-14:00","website":"https://www.rothwinder-spargel.de/","phone":"+49 8683 8948","email":"info@rothwinder-spargel.de","addr:street":"Eichberger Straße","addr:housenumber":"6","addr:city":"Mainleus"}]
 ]

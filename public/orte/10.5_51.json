@@ -1,5 +1,5 @@
 [
-["node-10235685142",51.2334,10.95565,{"name":"Hofladen Ziegenhof Peter","operator":"Dr. Wolfgang Peter und Dr. Katja Peter","shop":"farm","organic":"no","website":"https://www.ziegen-peter.de/","email":"info@ziegen-peter.de","addr:street":"Niedertopfstedter Straße","addr:city":"Greußen"}],
+["node-10235685142",51.2334,10.95565,{"name":"Hofladen Ziegenhof Peter","operator":"Dr. Wolfgang Peter und Dr. Katja Peter","shop":"farm","organic":"no","website":"https://www.ziegen-peter.de/","email":"info@ziegen-peter.de","addr:street":"Niedertopfstedter Straße","addr:city":"Greußen","opening_hours":"Tu 15:00-18:00; Th 10:00-12:00; Fr 15:00-18:00; Sa 10:00-12:00","zeiten_stand":"2026-12-25"}],
 ["node-10536712312",51.3714,10.87188,{"name":"grüner Wochenmarkt","operator":"Stadt Sondershausen","amenity":"marketplace","opening_hours":"Tu,Fr 08:00-14:00","contact:phone":"+49 3632 622186","contact:mobile":"+49 151 11723326","contact:email":"marktwesen@sondershausen.de","nahe":"Zentrum"}],
 ["node-11898200378",51.11692,10.84914,{"name":"Nicklas Hof","shop":"farm","organic":"yes","nahe":"Herbsleben"}],
 ["node-12079863526",51.0775,10.86322,{"name":"Obsthof Bosse","operator":"Obsthof Bosse GmbH & Co. KG","shop":"farm","contact:website":"https://obsthof-bosse.de/","phone":"+49 36206 20585","addr:street":"Lange Straße","addr:housenumber":"57","addr:city":"Dachwig"}],

@@ -1,7 +1,7 @@
 [
 ["node-1002940391",48.22268,11.668,{"name":"Wochenmarkt Holzerhof","operator":"Holzerhof","amenity":"marketplace","opening_hours":"Sa 08:30-13:30","nahe":"Ismaning"}],
 ["node-10081704530",48.43971,11.58233,{"amenity":"vending_machine","vending":"eggs;food","nahe":"Unterkienberg"}],
-["node-10090634821",48.11253,11.71967,{"name":"Habeker Hof","operator":"Habeker Hof Direktvermarktungs GbR","shop":"farm","organic":"only","contact:website":"https://www.habeker-hof.de/","contact:phone":"+49 89 467177","contact:email":"info@habeker-hof.de","addr:street":"Gronsdorfer Straße","addr:housenumber":"22","addr:city":"Haar"}],
+["node-10090634821",48.11253,11.71967,{"name":"Habeker Hof","operator":"Habeker Hof Direktvermarktungs GbR","shop":"farm","organic":"only","contact:website":"https://www.habeker-hof.de/","contact:phone":"+49 89 467177","contact:email":"info@habeker-hof.de","addr:street":"Gronsdorfer Straße","addr:housenumber":"22","addr:city":"Haar","opening_hours":"Mo-Sa 08:00-20:00","zeiten_stand":"2026-12-25"}],
 ["node-10116718098",48.11656,11.57082,{"name":"Wochenmarkt Hans-Mielich-Platz","amenity":"marketplace","opening_hours":"Th 12:00-18:00; Mo-We,Fr-Su,PH off","nahe":"Giesing"}],
 ["node-10130455867",48.02509,11.59539,{"name":"Schafflers Hofladen","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","website":"https://schafflers.de/hofladen","email":"hello@schafflers.de","addr:street":"Lanzenhaarer Straße","addr:housenumber":"2b","addr:city":"Oberhaching"}],
 ["node-10223646430",48.31318,11.66682,{"name":"Hofladen Pflüglerhof","shop":"farm","opening_hours":"Th 14:00-18:00; Fr 08:00-18:00; Sa 08:00-12:00","nahe":"Neufahrn bei Freising"}],

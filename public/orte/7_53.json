@@ -10,7 +10,7 @@
 ["node-12869228630",53.46928,7.47975,{"name":"die teemanufaktur","operator":"Angelika Schäfer","shop":"tea","opening_hours":"Mo-Fr 10:00-18:00; Sa 10:00-16:00","website":"https://www.die-teemanufaktur.de/","phone":"+49 4936 9159020","addr:street":"Burgstraße","addr:housenumber":"31","addr:city":"Aurich"}],
 ["node-12912532632",53.05735,7.34699,{"amenity":"vending_machine","vending":"meat","opening_hours":"24/7","nahe":"Aschendorf"}],
 ["node-13049870500",53.37647,7.40927,{"name":"Addi's Hofkiste","shop":"farm","website":"https://www.addishofkiste.de/","phone":"+491701897598","addr:street":"Ihlower Straße","addr:housenumber":"80","addr:city":"Ihlow"}],
-["node-13050659432",53.35047,7.30197,{"name":"Angushof Freerksen, Hofladen","shop":"farm","website":"https://www.freerksen.de/","phone":"+49 170 488 29 02","addr:street":"Helgenweg","addr:housenumber":"140","addr:city":"Emden"}],
+["node-13050659432",53.35047,7.30197,{"name":"Angushof Freerksen, Hofladen","shop":"farm","website":"https://www.freerksen.de/","phone":"+49 170 488 29 02","addr:street":"Helgenweg","addr:housenumber":"140","addr:city":"Emden","opening_hours":"We 17:00-18:00; Sa 10:00-12:00","zeiten_stand":"2026-12-25"}],
 ["node-13599450100",53.17392,7.41922,{"amenity":"vending_machine","vending":"eggs","nahe":"Grotegaste"}],
 ["node-13610523436",53.12247,7.42442,{"amenity":"vending_machine","vending":"milk","nahe":"Steenfelde"}],
 ["node-13831717143",53.27172,7.47306,{"name":"Milchtankstelle Baumann","operator":"Herbert Baumann","amenity":"vending_machine","vending":"milk;eggs","phone":"+49 491 65793","nahe":"Mooräcker"}],

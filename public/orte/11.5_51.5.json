@@ -24,7 +24,7 @@
 ["way-113707211",51.7511,11.97401,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Köthen (Anhalt)"}],
 ["way-185405755",51.56934,11.8671,{"name":"HollandLaden","shop":"farm","nahe":"Gimritz"}],
 ["way-189653814",51.5247,11.9034,{"name":"Imkerfachgeschäft Lieberam","shop":"yes","craft":"beekeeper","opening_hours":"Th,Fr 08:00-18:00; Sa 08:00-12:00","website":"http://www.koehler-huette.de/","addr:street":"Schiepziger Straße","addr:housenumber":"25","addr:city":"Halle (Saale)"}],
-["way-272123475",51.50281,11.73198,{"name":"Weingut Born","craft":"winery","website":"https://www.weingut-born.de/","addr:street":"Wanslebener Straße","addr:housenumber":"3","addr:city":"Höhnstedt"}],
+["way-272123475",51.50281,11.73198,{"name":"Weingut Born","craft":"winery","website":"https://www.weingut-born.de/","addr:street":"Wanslebener Straße","addr:housenumber":"3","addr:city":"Höhnstedt","opening_hours":"Mo-Fr 13:00-18:00; Sa 10:00-14:00","zeiten_stand":"2026-12-25"}],
 ["way-293120595",51.96658,11.88707,{"name":"Marktplatz","amenity":"marketplace","nahe":"Barby"}],
 ["way-32782788",51.95635,11.70931,{"name":"Marktplatz","amenity":"marketplace","nahe":"Großmühlingen"}],
 ["way-331777990",51.58533,11.80733,{"name":"Marktplatz","amenity":"marketplace","nahe":"Wettin"}],
