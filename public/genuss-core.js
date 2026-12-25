@@ -16,11 +16,11 @@ export const ARTEN = {
   natur: { label: 'Natur & Wandern', icon: '🥾', minuten: 75 },
 };
 
-// Umkreis, Zahl der Höfe und Ausflugsziele, Zeitrahmen je Tag (Minuten), mögliche Startzeiten (die erste ist die übliche).
+// Umkreis, Zahl der Höfe und Ausflugsziele, Zeitrahmen und höchste Fahrzeit je Tag (Minuten), mögliche Startzeiten (die erste ist die übliche).
 export const DAUER = {
-  halb: { label: 'Halber Tag', km: 15, hoefe: 2, ziele: 1, minuten: 270, startUhr: ['13:00', '10:00', '09:00'], tage: 1 },
-  tag: { label: 'Ganzer Tag', km: 25, hoefe: 3, ziele: 2, minuten: 510, startUhr: ['10:00', '09:00'], tage: 1 },
-  wochenende: { label: 'Wochenende', km: 35, hoefe: 4, ziele: 2, minuten: 510, startUhr: ['10:00', '09:00'], tage: 2 },
+  halb: { label: 'Halber Tag', km: 15, hoefe: 2, ziele: 1, minuten: 270, fahren: 100, startUhr: ['13:00', '10:00', '09:00'], tage: 1 },
+  tag: { label: 'Ganzer Tag', km: 25, hoefe: 3, ziele: 2, minuten: 510, fahren: 180, startUhr: ['10:00', '09:00'], tage: 1 },
+  wochenende: { label: 'Wochenende', km: 35, hoefe: 4, ziele: 2, minuten: 510, fahren: 180, startUhr: ['10:00', '09:00'], tage: 2 },
 };
 
 export const HOF_MINUTEN = 25;
@@ -287,12 +287,18 @@ function planeAb({ start, hoefe, ziele, datum, d, interessen, hofArten, ausschlu
   let maxZiele = d.ziele;
   let maxHoefe = d.hoefe;
   // Auswählen, durchrechnen, Unpassendes (bei Ankunft zu, dunkel, zu lang) sperren und neu auswählen.
-  for (let runde = 0; runde < 14; runde++) {
+  for (let runde = 0; runde < 20; runde++) {
     const stopps = waehle(start, hofKand.filter((x) => !gesperrt.has(x.item.id)), zielKand.filter((x) => !gesperrt.has(x.item.id)), d, maxHoefe, maxZiele);
     if (!stopps.length) return null;
     const a = besterAblauf(start, stopps, datum, [startMin], { faktor, maxMinuten, pause });
     if (a.zu) {
       a.halte.filter((h) => h.offen === false || h.dunkel).forEach((h) => gesperrt.add(stopps[h.i].item.id));
+      continue;
+    }
+    if (a.fahrMin > d.fahren && stopps.length > 2) {
+      // Zu viel im Auto: den Stopp streichen, der den größten Umweg macht.
+      const ohne = stopps.map((s, i) => besterAblauf(start, stopps.filter((_, j) => j !== i), datum, [startMin], { faktor }).fahrMin);
+      gesperrt.add(stopps[ohne.indexOf(Math.min(...ohne))].item.id);
       continue;
     }
     if (a.zuLang > 0) {
@@ -384,6 +390,9 @@ export function zeitenAm(oh, datum) {
   const uhr = (m) => `${Math.floor(m / 60)}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}`;
   return `${f.zeiten.map(([a, b]) => `${uhr(a)}–${uhr(b)}`).join(' und ')} Uhr`;
 }
+
+// Der Stopp, der am weitesten vom Start weg liegt.
+export const fernster = (start, stopps) => [...stopps].sort((a, b) => luftKm(start, pos(b.item)) - luftKm(start, pos(a.item)))[0];
 
 // Feste Stopps (geschenkter Ausflug) an einem Tag: beste Reihenfolge und Startzeit, nichts fällt weg.
 // Was dann zu hat, ist am Stopp gekennzeichnet (offen === false).

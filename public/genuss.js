@@ -5,7 +5,7 @@
 // Fertige Ausflüge kann man als Geschenkkarte verschicken (geschenk.js), geschenkte ab dem eigenen Start planen.
 // Gespeichert wird nur auf diesem Gerät: eingetippter Startort, Dauer, Tag und Interessen (nie der GPS-Standort).
 import { ARTEN as ERZEUGER, artIcon, artName, ortText } from './hof-arten.js';
-import { ARTEN, DAUER, HOF_ARTEN, PAUSE_MINUTEN, ausflugTage, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
+import { ARTEN, DAUER, HOF_ARTEN, PAUSE_MINUTEN, ausflugTage, fernster, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
 import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText } from './hof-core.js';
 import { ausHash, entpacke, packe, dauerText, mitFrischenDaten, umkreis } from './geschenk-core.js';
 import { setupGeschenkHinweis, verschenke } from './geschenk.js';
@@ -238,10 +238,10 @@ async function arbeite(tun) {
 
 // Echte Strecke zum Plan holen. `planen(faktor)` liefert den Plan; `faktor` gleicht die geschätzte an die echte Fahrzeit an.
 // Führt zu einem Stopp keine Straße, kommt er auf die Liste `raus`, und es wird neu geplant.
-async function mitStrecke(planen) {
+async function mitStrecke(planen, { fest = false } = {}) {
   let faktor = 1;
   let t = planen(faktor);
-  for (let versuch = 0; versuch < 5 && t.stopps.length; versuch++) {
+  for (let versuch = 0; versuch < 6 && t.stopps.length; versuch++) {
     let route;
     try {
       const start = ergebnis.start.coord;
@@ -253,11 +253,18 @@ async function mitStrecke(planen) {
       t = planen(faktor);
       continue;
     }
-    const genau = Math.min(2.5, Math.max(0.6, (faktor * route.durationMin) / Math.max(1, t.fahrMin)));
+    const echt = (faktor * route.durationMin) / Math.max(1, t.fahrMin);
+    if (!fest && echt > 2.5 && t.stopps.length > 2 && versuch < 5) {
+      // Dazwischen liegt eine Fähre oder ein Berg: lieber etwas auf dieser Seite.
+      ergebnis.raus.add(fernster(ergebnis.start.coord, t.stopps).item.id);
+      t = planen(faktor);
+      continue;
+    }
+    const genau = Math.min(2.5, Math.max(0.6, echt));
     if (Math.abs(genau / faktor - 1) < 0.08) return { ...t, route };
     const neu = planen(genau);
     const gleich = neu.stopps.length === t.stopps.length && neu.stopps.every((s, i) => s.item.id === t.stopps[i].item.id);
-    if (gleich || versuch === 4) return { ...(gleich ? neu : t), route };
+    if (gleich || versuch === 5) return { ...(gleich ? neu : t), route };
     faktor = genau;
     t = neu;
   }
@@ -269,7 +276,7 @@ const mitStopps = (i, stopps) => mitStrecke((faktor) => {
   const da = stopps.filter((s) => !ergebnis.raus.has(s.item.id));
   const { datum } = ergebnis.tage[i];
   return da.length ? planeStopps({ start: ergebnis.start.coord, stopps: da, datum, dauer: ergebnis.dauer, faktor }) : { stopps: [], datum };
-});
+}, { fest: true });
 
 const vorschlaege = (i, max) => weitereVorschlaege({
   start: ergebnis.start.coord, um: ergebnis.um, hoefe: ergebnis.alle, ziele: ergebnis.ziele, plan: ergebnis.tage[i], dauer: ergebnis.dauer,

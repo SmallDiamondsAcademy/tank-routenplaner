@@ -811,7 +811,7 @@ export const REGIONEN = [
     { icon: '🥔', text: 'Kartoffeln' },
     { icon: '🍯', text: 'Honig' },
   ] },
-  { id: 'sylt', name: 'Sylt, Föhr und Amrum', teil: 'Schleswig-Holstein und Hamburg', lat: 54.82, lng: 8.40, km: 24, dinge: [
+  { id: 'sylt', name: 'Sylt, Föhr und Amrum', teil: 'Schleswig-Holstein und Hamburg', lat: 54.90, lng: 8.33, km: 30, dinge: [
     { icon: '🦐', text: 'Nordseekrabben vom Kutter', monate: [3, 4, 5, 6, 7, 8, 9, 10, 11] },
     { icon: '🦪', text: 'Sylter Austern' },
   ] },
