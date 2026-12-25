@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { packe, entpacke, ausHash, ausTour, kartenLink, planLink, nachricht, whatsappLink, mitFrischenDaten, umkreis, gegendVon, skizze, linie, GRUSS_MAX, NAME_MAX, GRUESSE } from '../public/geschenk-core.js';
+import { geschenkAnlass } from '../public/datenschutz-zustimmung.js';
 import { karteHtml } from '../public/geschenk-bild.js';
 
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
@@ -80,4 +81,15 @@ test('Geschenk ist eingebunden: Seite, Vorschaubild, Cache, Anleitung, Datenschu
   for (const f of ['geschenk.js', 'geschenk-core.js', 'geschenk-bild.js', 'geschenk-karte.js', 'geschenk.css']) assert.ok(lies('sw.js').includes(`'/${f}'`), f);
   assert.match(lies('anleitung.html'), /id="verschenken"/);
   assert.match(lies('datenschutz.html'), /id="geschenk"/);
+});
+
+test('Öffentlicher Link /#verschenken: neue Nutzer sehen die Erklärseite, ihr Knopf führt ohne Schleife in die App', () => {
+  const html = lies('verschenken.html');
+  assert.match(html, /href="\/#verschenken-los"/);
+  assert.doesNotMatch(html, /href="\/#verschenken"/);
+  assert.ok(existsSync(new URL(`../public${/og:image" content="https:\/\/[^/]+(\/[^"]+)"/.exec(html)[1]}`, import.meta.url)));
+  assert.match(lies('datenschutz-zustimmung.js'), /hash === '#verschenken'\) \{ location\.replace\('\/verschenken'\)/);
+  assert.ok(geschenkAnlass('#verschenken-los') && geschenkAnlass('#geschenk=abc0'));
+  assert.equal(geschenkAnlass('#einkauf'), '');
+  assert.ok(lies('sw.js').includes("'/verschenken.html'"));
 });
