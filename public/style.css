@@ -1531,14 +1531,55 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .empfehlen h2 { margin: 0 2.2rem .3rem; justify-content: center; }
 .empfehlen p { margin: 0; }
 .empfehlen-zu { position: absolute; top: .5rem; right: .5rem; width: 44px; height: 44px; min-height: 0; padding: 0; background: none; border: 0; color: var(--muted); font-size: 1.7rem; line-height: 1; cursor: pointer; }
-.empfehlen-qr { display: block; width: 200px; height: 200px; margin: 1rem auto .6rem; border-radius: var(--radius-sm); border: 1px solid var(--line); }
-.empfehlen .empfehlen-adresse { font-weight: 700; margin-bottom: 1rem; }
 .empfehlen .primary { width: 100%; }
 .empfehlen .primary[hidden] { display: none; }
 .empfehlen-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .6rem 0 .8rem; }
 .empfehlen-knoepfe > * { min-height: 48px; font-size: .95rem; }
 .empfehlen-knoepfe > :last-child { grid-column: 1 / -1; }
-.empfehlen #empfehlen-status:not(:empty) { margin-bottom: .5rem; color: var(--text); font-weight: 600; }
+
+/* Fenster „Goldroute teilen“: Landschaft der Startseite, QR-Code, drei Wege und das Geschenk */
+.teilen { width: min(26rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow-x: hidden; overscroll-behavior: contain; }
+.teilen[open] { animation: rise .45s var(--ease) both; }
+.teilen-zu { position: sticky; top: 0; z-index: 2; height: 0; }
+.teilen-zu .empfehlen-zu { top: .7rem; right: .7rem; display: grid; place-items: center; border-radius: 50%; background: rgba(8, 17, 14, .62); color: #fffaf0; font-size: 1.5rem; }
+.teilen-kopf {
+  padding: 1.7rem 1.4rem 5.2rem; color: #fffaf0; text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 2px 18px rgba(0, 0, 0, .6);
+  background: linear-gradient(180deg, rgba(8, 17, 14, .74), rgba(8, 17, 14, .5) 55%, rgba(8, 17, 14, .2)), url("/start/sommer.webp") 58% 62% / cover no-repeat, var(--brand-800);
+}
+.winter .teilen-kopf { background: linear-gradient(180deg, rgba(9, 15, 28, .74), rgba(9, 15, 28, .5) 55%, rgba(9, 15, 28, .2)), url("/start/winter.webp") 58% 62% / cover no-repeat, #1a2740; }
+.teilen .teilen-kopf h2 { display: block; margin: 0 2.8rem .4rem 0; font-size: 1.75rem; font-weight: 500; line-height: 1.12; letter-spacing: -.015em; color: inherit; text-wrap: balance; }
+.teilen-kopf h2 em { font-style: normal; color: var(--gold); }
+.teilen-kopf p { font-size: .95rem; }
+.teilen-inhalt { padding: 0 1.2rem 1.1rem; text-align: center; }
+.teilen-code { position: relative; width: fit-content; max-width: 100%; margin: -4rem auto 1.1rem; padding: .5rem .5rem .7rem; border-radius: var(--radius); background: #fff; color: #112620; box-shadow: 0 0 0 1px rgba(201, 164, 92, .55), 0 22px 40px -22px rgba(10, 17, 15, .7); }
+.teilen-code img { display: block; width: 176px; height: 176px; margin: 0 auto; }
+.teilen-code figcaption { padding: 0 .5rem; font-size: .84rem; font-weight: 700; overflow-wrap: anywhere; }
+.teilen-wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .8rem 0 0; }
+.teilen-wege > * { display: grid; justify-items: center; align-content: center; gap: .35rem; min-height: 72px; padding: .6rem .2rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card-2); color: var(--accent-strong); font: 600 .84rem/1.2 var(--sans); text-decoration: none; cursor: pointer; }
+.teilen-wege svg { width: 24px; height: 24px; color: var(--amber-text); }
+.teilen-wege span { max-width: 100%; overflow-wrap: anywhere; }
+@media (hover: hover) { .teilen-wege > :hover { border-color: var(--amber); } }
+.teilen .teilen-status { font-size: .9rem; font-weight: 600; }
+.teilen .teilen-status:not(:empty) { margin-top: .7rem; }
+.teilen-geschenk {
+  display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: .9rem 1rem; margin: 1.1rem 0 .9rem; padding: 1.1rem; border-radius: 18px; text-align: left; color: #f4efe3;
+  background: radial-gradient(90% 150% at 100% 0%, rgba(64, 140, 112, .42), transparent 62%), linear-gradient(160deg, var(--brand-800), var(--brand-900)); box-shadow: inset 0 0 0 1px rgba(227, 197, 131, .4);
+}
+.teilen-paket { width: 100%; height: auto; stroke: none; }
+.teilen-geschenk h3 { margin: 0 0 .2rem; font: 500 1.35rem/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; color: #fffaf0; }
+.teilen .teilen-geschenk p { font-size: .88rem; line-height: 1.45; color: rgba(244, 239, 227, .82); }
+.teilen-geschenk button { grid-column: 1 / -1; width: 100%; min-height: 48px; padding: .6rem 1rem; border: 0; border-radius: 14px; background: var(--gold); color: var(--on-gold); font: 700 .95rem/1.25 var(--sans); cursor: pointer; }
+.teilen-geschenk button:focus-visible { outline: 3px solid #fffaf0; outline-offset: 2px; }
+.teilen .teilen-klein { font-size: .8rem; }
+@media (max-width: 330px) {
+  .teilen-inhalt { padding-inline: .8rem; }
+  .teilen-code figcaption { padding: 0; font-size: .74rem; }
+  .teilen-geschenk { grid-template-columns: 50px minmax(0, 1fr); column-gap: .8rem; }
+  .teilen-geschenk h3 { font-size: 1.15rem; }
+  .teilen-wege { gap: .35rem; }
+  .teilen-wege > * { padding-inline: 0; font-size: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .teilen[open] { animation: none; } }
 /* Schmale Handys: drei runde Knöpfe in einer Reihe. „App installieren“ rutscht darunter, sonst ragt es aus dem Bild. */
 @media (max-width: 520px) {
   .top-actions { flex-wrap: wrap; justify-content: flex-end; flex: 0 0 auto; gap: 6px; max-width: 140px; margin-left: auto; }

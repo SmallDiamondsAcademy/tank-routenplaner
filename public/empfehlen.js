@@ -1,4 +1,5 @@
-// Fenster „Goldroute teilen“: Teilen-Menü des Handys, WhatsApp, E-Mail, Link kopieren und QR-Code zum Zeigen.
+// Fenster „Goldroute teilen“: Teilen-Menü des Handys, WhatsApp, E-Mail, Link kopieren, QR-Code zum Zeigen
+// und der Weg zu „Zeit verschenken“.
 // Öffnet sich über jeden Knopf mit data-empfehlen.
 import { ERSATZ_URL, TITEL, TEXT, waehleAdresse, nachricht, whatsappLink, mailLink } from './empfehlen-core.js';
 
@@ -30,6 +31,7 @@ let geprueft = false;
 async function oeffne() {
   $('#empfehlen-status').textContent = '';
   dialog.showModal();
+  dialog.scrollTop = 0;
   if (geprueft) return;
   geprueft = true;
   const adresse = await waehleAdresse(location.origin, laedt);
@@ -54,11 +56,19 @@ async function kopiere() {
   }
 }
 
+// Führt wie die Startseite in den Bereich „Zeit verschenken“ (genuss.js hört auf die Adresse).
+function verschenke() {
+  dialog.close();
+  if (location.hash === '#verschenken-los') window.dispatchEvent(new Event('hashchange')); // schon dort: trotzdem hinspringen
+  else location.hash = '#verschenken-los';
+}
+
 if (dialog?.showModal) {
   zeige(ziel);
   $('#empfehlen-teilen').hidden = !navigator.share;
   $('#empfehlen-teilen').addEventListener('click', teile);
   $('#empfehlen-kopieren').addEventListener('click', kopiere);
+  $('#empfehlen-verschenken').addEventListener('click', verschenke);
   // Tipp neben das Fenster schließt es.
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   document.querySelectorAll('[data-empfehlen]').forEach((btn) => {

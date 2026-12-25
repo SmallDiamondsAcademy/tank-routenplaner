@@ -44,7 +44,7 @@ const ziel = (i, art) => ({ id: `z${i}`, name: `Ziel ${i}`, art, lat: 51.48 + Ma
 test('Genussroute: Höfe und Ziele, Hoffest bevorzugt, Wochenende ohne Doppelte', () => {
   const hoefe = [...Array(10)].map((_, i) => hof(i, i === 7 ? { feste: [{ id: 'f', titel: 'Hoffest', datum: '2026-12-26', bis: '2026-12-26' }] } : {}));
   const ziele = [ziel(1, 'burg'), ziel(2, 'aussicht'), ziel(3, 'museum'), ziel(4, 'wasser')];
-  const tag = planeTag({ start: START, hoefe, ziele, datum: '2026-12-26', dauer: 'tag' });
+  const tag = planeTag({ start: START, hoefe, ziele, datum: '2026-12-26', now: NOW, dauer: 'tag' });
   assert.equal(tag.stopps.filter((s) => s.typ === 'hof').length, DAUER.tag.hoefe);
   assert.equal(tag.stopps.filter((s) => s.typ === 'ziel').length, DAUER.tag.ziele);
   assert.ok(tag.stopps.some((s) => s.item.id === 'h7' && s.fest), 'Hof mit Hoffest ist dabei');
@@ -53,7 +53,7 @@ test('Genussroute: Höfe und Ziele, Hoffest bevorzugt, Wochenende ohne Doppelte'
   const arten = tag.stopps.filter((s) => s.typ === 'ziel').map((s) => s.item.art);
   assert.equal(new Set(arten).size, arten.length, 'verschiedene Arten');
 
-  const nurBurg = planeTag({ start: START, hoefe, ziele, datum: '2026-12-26', dauer: 'tag', interessen: new Set(['burg']) });
+  const nurBurg = planeTag({ start: START, hoefe, ziele, datum: '2026-12-26', now: NOW, dauer: 'tag', interessen: new Set(['burg']) });
   assert.deepEqual(nurBurg.stopps.filter((s) => s.typ === 'ziel').map((s) => s.item.art), ['burg']);
 
   const we = planeGenussroute({ start: START, hoefe, ziele, dauer: 'wochenende', now: NOW });
@@ -61,7 +61,7 @@ test('Genussroute: Höfe und Ziele, Hoffest bevorzugt, Wochenende ohne Doppelte'
   const ids = we.flatMap((t) => t.stopps.map((s) => s.item.id));
   assert.equal(new Set(ids).size, ids.length);
 
-  assert.equal(planeTag({ start: START, hoefe: [], ziele: [], datum: '2026-12-26' }).leer, true);
+  assert.equal(planeTag({ start: START, hoefe: [], ziele: [], datum: '2026-12-26', now: NOW }).leer, true);
 });
 
 const tagPlan = (o) => planeTag({ start: START, hoefe: [], ziele: [], datum: '2027-01-09', dauer: 'tag', now: NOW, ...o });
@@ -103,7 +103,7 @@ test('Genussroute: geschlossene Höfe fallen weg, Tage, Einfügen', () => {
   const zu = hof(1, { oeffnungszeiten: 'Mo-Fr 08:00-18:00' });
   assert.equal(amTagZu(zu.oeffnungszeiten, '2026-12-26'), true);
   assert.equal(amTagZu(zu.oeffnungszeiten, '2026-12-28'), false);
-  const tag = planeTag({ start: START, hoefe: [zu, hof(2), hof(3)], ziele: [], datum: '2026-12-26', dauer: 'tag' });
+  const tag = planeTag({ start: START, hoefe: [zu, hof(2), hof(3)], ziele: [], datum: '2026-12-26', now: NOW, dauer: 'tag' });
   assert.ok(!tag.stopps.some((s) => s.item.id === 'h1'));
   assert.deepEqual(ausflugTage('samstag', NOW), ['2026-12-26']);
   assert.deepEqual(ausflugTage('sonntag', NOW), ['2026-12-27']);
@@ -185,8 +185,8 @@ test('Geschlossene Ziele werden nicht vorgeschlagen', () => {
   const bleibt = ['Montags geschlossen, außer an Feiertagen', 'Generalsanierung wurde 2016 abgeschlossen.'];
   assert.deepEqual(parseZiele(['Dauerhaft geschlossen', 'Wegen Sanierung geschlossen', 'Bis auf weiteres geschlossen!', ...bleibt].map(text), START, 10).map((z) => z.beschreibung), bleibt);
   const museum = { ...ziel(1, 'museum'), oeffnungszeiten: 'Tu-Fr 10:00-17:00' };
-  assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-02' }).leer, true); // Samstag
-  assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-05' }).stopps.length, 1); // Dienstag
+  assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-02', now: NOW }).leer, true); // Samstag
+  assert.equal(planeTag({ start: START, ziele: [museum], datum: '2027-01-05', now: NOW }).stopps.length, 1); // Dienstag
 });
 
 test('Fehlt eine Kartendatei nur kurz, fasst die App einmal nach', async () => {
