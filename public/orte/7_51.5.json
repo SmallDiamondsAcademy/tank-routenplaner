@@ -125,7 +125,7 @@
 ["node-9178493228",51.65238,7.33945,{"name":"Dattelner Wochenmarkt","amenity":"marketplace","opening_hours":"We,Sa 08:00-13:00","nahe":"Datteln"}],
 ["node-9310829520",51.50765,7.24694,{"name":"Hof Sasse","shop":"farm","opening_hours":"Tu,We,Fr 11:00-18:00; Sa,Su,PH 11:00-17:00","website":"https://www.hof-sasse.de","addr:street":"Hiltroper Straße","addr:housenumber":"308","addr:city":"Bochum"}],
 ["node-9575499728",51.70984,7.44151,{"amenity":"vending_machine","vending":"drinks;food;sweets;milk;eggs;water","nahe":"Selm"}],
-["node-9668544190",51.51587,7.16466,{"name":"Schmitz-Mühle","shop":"farm","website":"https://www.schmitz-muehle.de/","addr:street":"Eickeler Bruch","addr:housenumber":"60","addr:city":"Herne"}],
+["node-9668544190",51.51587,7.16466,{"name":"Schmitz-Mühle","shop":"farm","website":"https://www.schmitz-muehle.de/","addr:street":"Eickeler Bruch","addr:housenumber":"60","addr:city":"Herne","opening_hours":"Mo 09:00-13:00; Tu 09:00-13:00,15:00-18:00; We 09:00-13:00; Th 09:00-13:00,15:00-18:00; Fr,Sa 09:00-13:00","zeiten_stand":"2026-12-25"}],
 ["node-9731978863",51.87602,7.45925,{"name":"Hofladen Halsbenning Bioland","shop":"farm","organic":"only","website":"https://www.hof-halsbenning.com","phone":"+49 1709015536","addr:street":"Wierling","addr:housenumber":"21","addr:city":"Senden"}],
 ["node-9864473147",51.7937,7.43707,{"name":"Kleine Auszeit","shop":"farm","description":"Pausenhäuschen mit Getränken, Kaffee, Dinkel-Cookies und Eis, Saisonales Gemüse und Eier, Selbstbedienung","opening_hours":"Apr-Oct: 10:00-18:00","nahe":"Lüdinghausen"}],
 ["node-9928056543",51.99716,7.46182,{"name":"Dorfladen","amenity":"vending_machine","vending":"eggs;drinks;milk;sausages","opening_hours":"24/7","nahe":"Hohenholte"}],

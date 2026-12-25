@@ -179,7 +179,7 @@
 ["way-1200842528",51.38576,7.29253,{"name":"Kartoffelhütte","shop":"farm","nahe":"Hiddinghausen"}],
 ["way-1206227394",51.22688,7.19831,{"name":"Ronsdorfer Wochenmarkt","amenity":"marketplace","opening_hours":"Tu 07:00-13:00; Fr 07:00-18:00","nahe":"Ronsdorf"}],
 ["way-1310717309",51.17123,7.08381,{"name":"Alter Markt","amenity":"marketplace","nahe":"Mitte"}],
-["way-141210707",51.11613,7.02695,{"name":"Leichlinger Champignonzucht","operator":"Familie Marseille","shop":"farm","website":"https://www.leichlinger-champignonzucht.de/","addr:street":"Bergerhof","addr:housenumber":"71c","addr:city":"Leichlingen (Rheinland)"}],
+["way-141210707",51.11613,7.02695,{"name":"Leichlinger Champignonzucht","operator":"Familie Marseille","shop":"farm","website":"https://www.leichlinger-champignonzucht.de/","addr:street":"Bergerhof","addr:housenumber":"71c","addr:city":"Leichlingen (Rheinland)","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-14:00","zeiten_stand":"2026-12-25"}],
 ["way-1444666571",51.1853,7.04097,{"name":"Walder Marktplatz","operator":"Solingen","amenity":"marketplace","opening_hours":"Fr 07:00-13:00","addr:street":"Walder Marktplatz","addr:city":"Solingen"}],
 ["way-226640659",51.34918,7.42993,{"name":"Eversbusch","operator":"Christoph Eversbusch, Peter Eversbusch","shop":"alcohol","craft":"distillery","opening_hours":"Mo-Fr 08:00-12:00,13:00-16:00; Sa,Su,PH off","contact:website":"https://www.eversbusch.de/","contact:phone":"+49 2331 41033","contact:email":"info@eversbusch.de","addr:street":"Berliner Straße","addr:housenumber":"90","addr:city":"Hagen"}],
 ["way-230114986",51.43624,7.11311,{"amenity":"marketplace","nahe":"Horst"}],

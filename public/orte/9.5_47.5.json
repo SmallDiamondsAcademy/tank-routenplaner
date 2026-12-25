@@ -131,7 +131,7 @@
 ["node-6003155580",47.55476,9.69303,{"name":"Obsthof Schmid","shop":"farm","nahe":"Aeschach"}],
 ["node-6103146524",47.93905,9.63578,{"name":"Gold Imkerei","craft":"beekeeper","opening_hours":"Mo-Fr 10:00-18:00; Sa 10:00-12:00","website":"http://goldimkerei.de","contact:phone":"+49 7525 923177","nahe":"Rugetsweiler"}],
 ["node-6170854387",47.59661,9.59886,{"amenity":"marketplace","nahe":"Kressbronn am Bodensee"}],
-["node-6189018063",47.65789,9.75962,{"shop":"farm","organic":"only","website":"https://www.biohof-endrass.de/","phone":"+49 7528 7840","addr:street":"Friedhager Straße","addr:housenumber":"49","addr:city":"Wangen im Allgäu"}],
+["node-6189018063",47.65789,9.75962,{"shop":"farm","organic":"only","website":"https://www.biohof-endrass.de/","phone":"+49 7528 7840","addr:street":"Friedhager Straße","addr:housenumber":"49","addr:city":"Wangen im Allgäu","opening_hours":"Sa 09:00-12:00","zeiten_stand":"2026-12-25"}],
 ["node-6255657680",47.5575,9.95223,{"amenity":"vending_machine","vending":"vegan_cheese","nahe":"Irsengund"}],
 ["node-6260633381",47.60919,9.87588,{"name":"Hofgut Ratzenberg","shop":"farm","website":"https://www.ratzenberg.de/","phone":"+49 8381 91235-30","addr:street":"Sedanstraße","addr:housenumber":"55","addr:city":"Lindenberg im Allgäu"}],
 ["node-6268074823",47.56094,9.71289,{"name":"Brög","shop":"farm","opening_hours":"Mo-Sa 08:30-12:00","nahe":"Oberreutin"}],

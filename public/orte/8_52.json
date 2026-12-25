@@ -63,5 +63,5 @@
 ["way-44868685",52.17408,8.45786,{"name":"Honerkamps Bauernmarkt KG","shop":"farm","description":"Hühnerhof: Bio-, Freiland- und Eier aus Bodenhaltung","organic":"yes","opening_hours":"Mo-Fr 08:30-12:00,14:30-18:00, Sa 08:00-12:00","addr:street":"Herforder Straße","addr:housenumber":"70","addr:city":"Melle"}],
 ["way-620156013",52.25458,8.08823,{"operator":"Hof Thiesing","shop":"farm","nahe":"Voxtrup"}],
 ["way-658704945",52.27048,8.05164,{"name":"Wochenmarkt Neustadt / Johanniskirche","operator":"Interessengemeinschaft Osnabrücker Wochenmarktbeschicker e.V.","amenity":"marketplace","organic":"yes","opening_hours":"Tu 12:00-18:00","website":"https://www.wochenmarkt-osnabrueck.de/neustadt/","nahe":"Osnabrück"}],
-["way-959744986",52.24247,8.4104,{"name":"Fischhandel Schult","shop":"farm","website":"https://www.forellenzucht-melle.de/","nahe":"Buer"}]
+["way-959744986",52.24247,8.4104,{"name":"Fischhandel Schult","shop":"farm","website":"https://www.forellenzucht-melle.de/","nahe":"Buer","opening_hours":"Tu-Fr 09:00-17:00; Sa 09:00-15:00","zeiten_stand":"2026-12-25"}]
 ]

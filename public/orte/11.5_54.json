@@ -5,7 +5,7 @@
 ["node-10770662454",54.05468,11.7681,{"name":"Imkerei Gerber","craft":"beekeeper","nahe":"Kröpelin"}],
 ["node-10938938763",54.00413,11.99305,{"name":"Hofladen Brandt","operator":"Familie Brandt","shop":"farm","opening_hours":"Mo-Su 07:30-19:00","phone":"+49 3820 770179","addr:street":"Ahornallee","addr:housenumber":"35","addr:city":"Satow"}],
 ["node-11077241856",54.05658,11.75006,{"name":"Biohof Garbe","shop":"farm","organic":"yes","opening_hours":"Th,Fr 09:00-18:00; Sa 10:00-13:00","website":"https://biohof-garbe.de/webbaukasten/hofladen/","nahe":"Kröpelin"}],
-["node-12118451782",54.13109,11.73033,{"name":"Holundergut","shop":"farm","website":"https://holundergut.de/","nahe":"Kühlungsborn"}],
+["node-12118451782",54.13109,11.73033,{"name":"Holundergut","shop":"farm","website":"https://holundergut.de/","nahe":"Kühlungsborn","opening_hours":"Mo-Fr 10:00-16:00","zeiten_stand":"2026-12-25"}],
 ["node-2353136662",54.12555,11.7007,{"name":"Hofladen Gutshof Bastorf","shop":"farm","opening_hours":"Sa-Su 10:00-17:00","nahe":"Bastorf"}],
 ["node-2708420114",54.05785,11.93312,{"shop":"farm","organic":"yes","nahe":"Hanstorf"}],
 ["node-2801874017",54.05791,11.93307,{"amenity":"vending_machine","vending":"eggs","nahe":"Hanstorf"}],

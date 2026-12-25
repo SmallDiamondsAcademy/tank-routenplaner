@@ -2,7 +2,7 @@
 ["node-10038343353",51.15261,9.69598,{"name":"Biohof Weisner","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-19:00, Sa 09:00-14:00","phone":"+4956639386885","addr:street":"Spangenberger Straße","addr:housenumber":"11","addr:city":"Spangenberg"}],
 ["node-10057287250",51.18045,9.76601,{"name":"Der Hofladen Siebald mit Bauerngarten","shop":"farm","opening_hours":"Mo-We 08:00-13:00, Su 12:00-18:00","website":"https://www.der-hofladen-siebald.de/","phone":"+491721406935","addr:street":"Dorfstraße","addr:housenumber":"18","addr:city":"Hessisch Lichtenau"}],
 ["node-10103718931",51.28534,9.6021,{"name":"Rote Rübe","operator":"Kommune Niederkaufungen","shop":"farm","opening_hours":"Fr 15:00-18:00; Sa 10:00-13:00","addr:street":"Kirchweg","addr:housenumber":"1 (a)","addr:city":"Kaufungen"}],
-["node-10125155210",51.19506,9.51504,{"name":"Heidehof","shop":"farm","website":"https://heidehof-albshausen.de/","nahe":"Albshausen"}],
+["node-10125155210",51.19506,9.51504,{"name":"Heidehof","shop":"farm","website":"https://heidehof-albshausen.de/","nahe":"Albshausen","opening_hours":"Mo-Su 08:00-21:00","zeiten_stand":"2026-12-25"}],
 ["node-10162698766",51.03891,9.68314,{"name":"Mustergeflügelhof Leonhard Häde","shop":"farm","organic":"yes","opening_hours":"Mo,We 09:00-15:00; Fr 09:00-12:00","website":"https://mustergefluegelhof.de/","phone":"+49 173 25 45 900","nahe":"Hergershausen"}],
 ["node-10189426420",51.31283,9.82519,{"amenity":"vending_machine","vending":"sausages","nahe":"Dohrenbach"}],
 ["node-10235944249",51.3448,9.83535,{"shop":"farm","website":"https://www.hof-kindervatter.de/","phone":"+49 5542 2620","nahe":"Witzenhausen"}],
