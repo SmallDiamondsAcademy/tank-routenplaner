@@ -64,7 +64,7 @@ test('Genussroute: Höfe und Ziele, Hoffest bevorzugt, Wochenende ohne Doppelte'
   assert.equal(planeTag({ start: START, hoefe: [], ziele: [], datum: '2026-12-26', now: NOW }).leer, true);
 });
 
-const tagPlan = (o) => planeTag({ start: START, hoefe: [], ziele: [], datum: '2027-01-09', now: NOW, dauer: 'tag', now: NOW, ...o });
+const tagPlan = (o) => planeTag({ start: START, hoefe: [], ziele: [], datum: '2027-01-09', dauer: 'tag', now: NOW, ...o });
 test('Genussroute: Feiertage, Ankunftszeit, Automaten', () => {
   const ohnePH = [1, 2, 3].map((i) => hof(i, { oeffnungszeiten: 'Mo-Sa 09:00-18:00' }));
   assert.equal(tagPlan({ hoefe: ohnePH, datum: '2026-12-26' }).leer, true, 'Feiertag ohne Angabe: nicht hinschicken');
