@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: '41 3 3 * *'
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-8lw7ly]
-    paths: [lib/zeiten-webseite.js, scripts/zeiten-holen.mjs]
 
 permissions:
   contents: write
@@ -24,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/zeiten-holen.mjs --nur-bekannte | tee /tmp/lauf.txt
+      - run: node scripts/zeiten-holen.mjs | tee /tmp/lauf.txt
         shell: bash # bricht auch ab, wenn das Skript vor tee scheitert
       - name: Speichern
         run: |
