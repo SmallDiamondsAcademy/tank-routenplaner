@@ -12,11 +12,11 @@
 .spezial-zeile::after { content: "▾"; color: var(--gold-2); grid-column: 4; }
 .spezial-zeile[aria-expanded="true"]::after { content: "▴"; }
 .spezial-icon { font-size: 1.45rem; }
-.spezial-text { display: grid; }
+.spezial-text { display: grid; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .spezial-text .meta, .spezial-angebote .meta { display: block; margin: 0; }
 .spezial-treffer { padding: 0 0 1rem; }
 .spezial-treffer p { margin: .4rem 0; }
-.spezial-hoefe { display: grid; gap: .7rem; margin-bottom: .8rem; }
+.spezial-hoefe { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; margin-bottom: .8rem; }
 .spezial-hoefe .hof-links { align-items: center; }
 .spezial-grund { font-size: .9rem; font-weight: 650; color: var(--accent-strong); }
 .spezial-angebote { margin: .6rem 0; }
@@ -31,4 +31,10 @@
 @media (min-width: 700px) {
   .tabs { max-width: min(800px, calc(100% - 1.5rem)); }
   .tab { white-space: nowrap; }
+}
+/* Sehr schmal oder große Systemschrift: „Saison“ unter den Namen statt darüber */
+@media (max-width: 340px) {
+  .spezial-zeile { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+  .spezial-zeile::after { grid-column: 3; grid-row: 1; }
+  .spezial-zeile > .badge { grid-column: 2; grid-row: 2; justify-self: start; }
 }
