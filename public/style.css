@@ -735,7 +735,10 @@ body.live-on .tabs { display: none; }
 .genuss-hof { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
 .genuss-zeit { font: 650 1rem/1.3 var(--serif); color: var(--accent-strong); }
 .genuss-karte { height: 300px; border-radius: 16px; overflow: hidden; margin-bottom: .8rem; border: 1px solid var(--line); }
-.genuss-knoepfe { flex-wrap: wrap; gap: .5rem; }
+.genuss-knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.genuss-knoepfe .primary { grid-column: 1 / -1; }
+.genuss-knoepfe a.button-link { justify-content: center; border-radius: 14px; text-align: center; }
+.genuss-nr { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--gold); border: 2px solid var(--gold); font: 700 14px/1 var(--sans); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
 .fest-box { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
 #genuss-status.bad, #markt-status.bad { color: var(--bad); }
 
@@ -1622,6 +1625,39 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .markt-feiertag { background: var(--amber-soft); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem; margin: .8rem 0; }
 .markt-feiertag p { margin: 0 0 .5rem; }
 .hof-links { align-items: center; }
+
+/* ---------- Genussrouten anpassen und Zeit verschenken ---------- */
+.genuss-jetzt { width: 100%; margin-top: 1rem; }
+.genuss-oder { margin: .9rem 0 0; }
+.genuss-datum { flex: 1 1 100%; }
+.genuss-datum[hidden] { display: none; }
+.genuss-stopp .meta { overflow-wrap: anywhere; }
+.badge.warn { background: var(--bad-soft); color: var(--bad); }
+.genuss-pause { display: grid; grid-template-columns: 3.4rem 1fr; gap: .6rem; padding: .2rem .8rem; color: var(--muted); }
+.genuss-stopp-knoepfe { display: flex; gap: 1.2rem; }
+.genuss-stopp-knoepfe button { min-height: 44px; padding: 0; color: var(--accent-strong); font-size: .88rem; opacity: 1; }
+.genuss-mehr { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 14px; padding: 0 .9rem; }
+.genuss-mehr summary { padding: .8rem 0; font-weight: 650; cursor: pointer; }
+.genuss-mehr ul { list-style: none; margin: 0; padding: 0; }
+.genuss-mehr li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .6rem 0; border-top: var(--hair); }
+.genuss-mehr li > div { min-width: 0; overflow-wrap: anywhere; }
+.genuss-mehr li button { flex: none; }
+.genuss-schenken, .geschenk-hinweis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin: 1.2rem 0; padding: 1rem; border-radius: 16px; background: var(--amber-soft); border: 1px solid color-mix(in srgb, var(--gold-2) 45%, var(--line)); }
+.genuss-schenken > div, .geschenk-hinweis > div { flex: 1 1 13rem; }
+.genuss-schenken .meta, .geschenk-hinweis .meta { display: block; }
+.geschenk-hinweis { position: relative; margin: -2.8rem 0 1rem; box-shadow: var(--shadow); }
+.geschenk-hinweis:not([hidden]) + .hero-card { margin-top: 0; }
+@media (min-width: 700px) { .geschenk-hinweis { margin-top: 1.4rem; } }
+.genuss-stopp .meta.small { min-height: 0; padding: .15rem 0; }
+.geschenk-hinweis[hidden] { display: none; }
+.geschenk-hinweis .geschenk-knoepfe { display: flex; align-items: center; gap: .9rem; flex: 0 1 auto; }
+.genuss-geschenk { margin: 1rem 0; padding: 1rem; border-radius: 16px; background: var(--amber-soft); border: 1px solid var(--gold-2); }
+.genuss-geschenk[hidden] { display: none; }
+.genuss-geschenk h3, .genuss-geschenk p { margin: 0 0 .4rem; }
+.geschenk-dialog { overflow-y: auto; }
+.gs-form { display: grid; gap: .8rem; margin: 1rem 0; text-align: left; }
+.gs-form textarea { width: 100%; resize: vertical; }
+.gs-vorschau-titel { margin: 1.3rem 0 .6rem; }
 
 /* ---------- Schneefall in der Weihnachtszeit (schnee.js) ---------- */
 .schnee { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1050; pointer-events: none; }

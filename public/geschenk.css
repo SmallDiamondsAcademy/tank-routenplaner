@@ -1,0 +1,60 @@
+/* Geschenkkarte „Zeit verschenken“: Seite /geschenk und Vorschau im Schenken-Fenster. */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/fraunces-latin.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/manrope-latin.woff2") format("woff2"); }
+
+.gk-karte {
+  position: relative; box-sizing: border-box; padding: 2rem 1.4rem 1.5rem; border-radius: 22px; text-align: center; overflow-wrap: anywhere;
+  font-family: "Manrope", system-ui, sans-serif; line-height: 1.55; color: #16191a; background: #fffdf8;
+  box-shadow: inset 0 0 0 1px #e3c583, inset 0 0 0 6px #fffdf8, inset 0 0 0 7px rgba(201, 164, 92, .45);
+}
+.gk-karte p, .gk-karte h1, .gk-karte h2, .gk-karte h3 { margin: 0; }
+.gk-anlass { font-size: .9rem; font-weight: 700; color: #8a6a2a; }
+.gk-karte h1 { margin: .5rem 0 0; font: 500 2rem/1.12 "Fraunces", Georgia, serif; letter-spacing: -.01em; color: #112620; outline: 0; text-wrap: balance; }
+.gk-karte h1 em { font-style: normal; color: #8a6a2a; }
+.gk-karte .gk-gruss { margin-top: 1rem; font-size: 1.05rem; text-align: left; }
+.gk-karte .gk-von { margin-top: .6rem; font: 500 1.25rem/1.3 "Fraunces", Georgia, serif; text-align: right; color: #112620; }
+.gk-tour { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid #e5dccb; }
+.gk-karte h2 { display: block; font: 600 1.2rem/1.25 "Fraunces", Georgia, serif; color: #112620; }
+.gk-karte h3 { margin-top: 1rem; font-size: .95rem; font-weight: 700; color: #112620; }
+.gk-klein { font-size: .85rem; color: #6f6a60; }
+.gk-skizze { display: block; width: 100%; height: auto; margin: .8rem 0; border-radius: 14px; background: radial-gradient(110% 100% at 80% 0, #1f5042, #112620 60%, #0a110f); }
+.gk-linie { fill: none; stroke: #e3c583; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+.gk-punkt circle { fill: #112620; stroke: #e3c583; stroke-width: 2; }
+.gk-punkt text { fill: #f6e7bf; stroke: none; font: 700 11px "Manrope", sans-serif; text-anchor: middle; }
+.gk-stopps { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; text-align: left; }
+.gk-stopps li { display: grid; grid-template-columns: 1.4rem 1.5rem 1fr; align-items: baseline; font-weight: 600; }
+.gk-stopps b { color: #8a6a2a; }
+
+/* ---------- Eigene Seite ---------- */
+.gk-seite { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: #f4efe3; font-family: "Manrope", system-ui, sans-serif; line-height: 1.55;
+  background: radial-gradient(90% 60% at 85% -5%, rgba(64, 140, 112, .4), transparent 65%), radial-gradient(80% 50% at 0 105%, rgba(201, 164, 92, .2), transparent 65%), linear-gradient(170deg, #112620, #0a110f 70%) #0a110f; -webkit-font-smoothing: antialiased; }
+.gk-seite *, .gk-seite { box-sizing: border-box; }
+.gk-seite main { flex: 1; width: min(27rem, 100%); margin: 0 auto; padding: calc(1.2rem + env(safe-area-inset-top)) 1rem 1rem; display: grid; align-items: center; }
+.gk-schnee { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.gk-schnee[hidden] { display: none; }
+.gk-zu { display: grid; justify-items: center; width: 100%; padding: 1rem; border: 0; border-radius: 22px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.gk-zu:focus-visible, .gk-knopf:focus-visible { outline: 3px solid #e3c583; outline-offset: 3px; }
+.gk-paket { width: min(15rem, 62vw); overflow: visible; animation: gk-wackeln 4s ease-in-out 1s infinite; transform-origin: 50% 95%; }
+.gk-deckel { transition: transform .7s cubic-bezier(.3, .7, .2, 1), opacity .5s .25s; transform-origin: 85% 45%; transform-box: view-box; }
+.gk-zu.auf .gk-paket { animation: none; }
+.gk-zu.auf .gk-deckel { transform: translate(30px, -90px) rotate(24deg); opacity: 0; }
+.gk-fuer { margin-top: 1.4rem; font: 500 2.1rem/1.15 "Fraunces", Georgia, serif; color: #f6e7bf; overflow-wrap: anywhere; }
+.gk-absender { margin-top: .3rem; font-size: 1.05rem; overflow-wrap: anywhere; }
+.gk-tipp { margin-top: 1.6rem; padding: .8rem 1.5rem; border-radius: 99px; background: #e3c583; color: #2a1f08; font-weight: 700; }
+.gk-offen { animation: gk-auf .7s cubic-bezier(.2, .7, .2, 1) both; }
+.gk-offen .gk-linie { animation: gk-fahrt 2.2s .5s ease-in-out both; }
+.gk-offen .gk-punkt circle, .gk-offen .gk-punkt text { animation: gk-da .4s calc(.5s + var(--i) * .35s) both; }
+.gk-knoepfe { display: grid; gap: .6rem; margin: 1.1rem 0; }
+.gk-knopf { display: grid; place-items: center; min-height: 52px; padding: .7rem 1.2rem; border-radius: 16px; background: #e3c583; color: #2a1f08; font-weight: 700; text-decoration: none; text-align: center; }
+.gk-knopf.leise { background: transparent; color: #f6e7bf; box-shadow: inset 0 0 0 1px rgba(227, 197, 131, .55); }
+.gk-offen > .gk-klein { margin: .5rem 0 0; color: #b9b4a6; text-align: center; }
+.gk-fehlt { text-align: center; }
+.gk-fehlt h1 { font: 500 2rem/1.15 "Fraunces", Georgia, serif; }
+.gk-fehlt em { font-style: normal; color: #e3c583; }
+.gk-fuss { padding: 1rem 1rem calc(1.2rem + env(safe-area-inset-bottom)); text-align: center; font-size: .85rem; color: #b9b4a6; }
+.gk-fuss a { display: inline-block; padding: .4rem 0; color: inherit; }
+@keyframes gk-wackeln { 0%, 78%, 100% { transform: none; } 82% { transform: rotate(-3deg); } 86% { transform: rotate(3deg); } 90% { transform: rotate(-2deg); } 94% { transform: rotate(1.5deg); } }
+@keyframes gk-auf { from { opacity: 0; transform: translateY(26px) scale(.97); } }
+@keyframes gk-fahrt { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gk-da { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gk-seite *, .gk-seite *::before { animation: none !important; transition: none !important; } }

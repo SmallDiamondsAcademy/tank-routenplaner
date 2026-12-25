@@ -3,7 +3,7 @@ import { aktuelleSpecials, specialZeile } from './hof-specials.js';
 import { statusText } from './oeffnung-core.js';
 import { hatAlkohol, istAlkohol } from './hof-arten.js';
 import { ART_WAHL } from './hof-produkte.js';
-import { marktOffenUm } from './hof-maerkte.js';
+import { istFeiertag, marktOffenUm } from './hof-maerkte.js';
 
 // Schild an selbst eingetragenen Höfen: Hat jemand geprüft, dass wirklich der Hof dahintersteht? (siehe lib/hof-bestaetigung.js)
 export const bestaetigtSchild = (h) => (!h?.eingetragen ? '' : h.bestaetigt
@@ -180,26 +180,57 @@ export function oeffnungDeutsch(oh) {
     .join(' · ');
 }
 
-// Jetzt geöffnet? true/false, oder null, wenn die Angabe für eine sichere Aussage zu kompliziert ist
-// (Monate, Feiertage als einzige Regel, Sonnenaufgang …). Unterstützt „Mo-Fr 08:00-18:00; Sa 08:00-12:00; Su off“.
-export function offenJetzt(oh, now = new Date()) {
+// Zeitfenster eines Tages aus einer OpenStreetMap-Angabe: { zeiten: [[von, bis], …] in Minuten, sicher } oder null
+// (nicht sicher lesbar). Versteht Wochentage, Sommer- und Winterzeiten („Apr-Oct: …“), „Su[1]“ und Feiertage („PH“).
+// Steht an einem Feiertag nichts zu Feiertagen da, bleibt `sicher` false: Die meisten Betriebe haben dann zu.
+// Dasselbe gilt für die Nachmittage von Heiligabend und Silvester.
+const TAG = '(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)';
+const TAGE_RE = `${TAG}(?:-${TAG}|\\[-?\\d(?:,-?\\d)*\\])?`;
+const MONAT = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
+const ZEITRAUM = `${MONAT}(?: \\d{1,2})?(?:-(?:${MONAT}(?: \\d{1,2})?|\\d{1,2}))?`;
+const REGEL = new RegExp(`^(?:(${ZEITRAUM}(?:,${ZEITRAUM})*):?(?:\\s+|$))?(?:(${TAGE_RE}(?:,${TAGE_RE})*):?\\s+)?(off|closed|\\d\\d:\\d\\d-\\d\\d:\\d\\d(?:,\\d\\d:\\d\\d-\\d\\d:\\d\\d)*)$`);
+const MONATE_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function fensterAm(oh, tag = new Date()) {
   if (!oh) return null;
-  const text = oh.trim();
-  if (text === '24/7') return true;
-  const heute = TAGE_EN[now.getDay()];
-  const minute = now.getHours() * 60 + now.getMinutes();
-  let zeiten = null; // Zeitfenster für heute laut der letzten passenden Regel
-  for (const raw of text.split(';')) {
-    const regel = raw.trim();
-    if (!regel) continue;
-    const m = /^(?:((?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:,(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)\s+)?(off|closed|\d\d:\d\d-\d\d:\d\d(?:,\s*\d\d:\d\d-\d\d:\d\d)*)$/.exec(regel);
+  const text = String(oh).trim();
+  if (text === '24/7') return { zeiten: [[0, 1440]], sicher: true };
+  const feiertag = istFeiertag(tag);
+  let zeiten = null; // laut der letzten passenden Regel
+  let zumFeiertag = false;
+  let nenntZeiten = false;
+  // „Mo-Fr 08:00-18:00, Sa 08:00-12:00“ meint zwei Regeln.
+  for (const roh of text.replace(/(\d\d:\d\d),\s*(?=[A-Z][a-z]\b|PH\b|SH\b)/g, '$1;').split(';')) {
+    const r = roh.trim().replace(/\s*,\s*/g, ',').replace(/\s*-\s*(?=\S)/g, '-').replace(/(^|[\s,-])(\d):(\d\d)/g, '$10$2:$3');
+    if (!r || /^"[^"]*"$/.test(r) || /^SH (?:off|closed)$/.test(r) || /^easter\b/.test(r)) continue; // Ostern steckt schon in den Feiertagen
+    const m = REGEL.exec(r);
     if (!m) return null;
-    const [, tage, wann] = m;
-    if (tage && !tageEnthalten(tage, heute)) continue;
-    zeiten = /^(off|closed)$/.test(wann) ? [] : wann.split(',').map((z) => z.trim().split('-').map(minuten));
+    const [, raum, tage, wann] = m;
+    const zu = /^(off|closed)$/.test(wann);
+    if (!zu) nenntZeiten = true;
+    if (raum && !raum.split(',').some((x) => imZeitraum(x, tag))) continue;
+    const ph = feiertag && Boolean(tage) && tage.split(',').includes('PH');
+    if (!ph && (zumFeiertag || (tage && !tageEnthalten(tage, tag)))) continue;
+    if (ph) zumFeiertag = true;
+    zeiten = zu ? [] : wann.split(',').flatMap((z) => {
+      const [von, bis] = z.split('-').map(minuten);
+      return bis > von ? [[von, bis]] : [[von, 1440], [0, bis]];
+    });
   }
-  if (!zeiten) return false; // heute nicht genannt: geschlossen
-  return zeiten.some(([von, bis]) => (bis > von ? minute >= von && minute < bis : minute >= von || minute < bis));
+  if (!nenntZeiten && !zeiten) return null; // z. B. nur „Nov-Apr closed“, gefragt ist der Mai
+  zeiten ||= []; // an dem Tag nicht genannt: geschlossen
+  const rund = zeiten.some(([a, b]) => a === 0 && b >= 1439);
+  return { zeiten, sicher: rund || !zeiten.length || zumFeiertag || !feiertag };
+}
+
+// Geöffnet um diese Zeit? true/false, oder null, wenn die Angabe für eine sichere Aussage nicht reicht.
+export function offenJetzt(oh, now = new Date()) {
+  const f = fensterAm(oh, now);
+  if (!f) return null;
+  const minute = now.getHours() * 60 + now.getMinutes();
+  if (!f.zeiten.some(([von, bis]) => minute >= von && minute < bis)) return false;
+  const halberTag = now.getMonth() === 11 && [24, 31].includes(now.getDate()) && minute >= 13 * 60 && !f.zeiten.some(([a, b]) => a === 0 && b >= 1439);
+  return f.sicher && !halberTag ? true : null;
 }
 
 function minuten(hhmm) {
@@ -207,10 +238,28 @@ function minuten(hhmm) {
   return h * 60 + m;
 }
 
-function tageEnthalten(tage, heute) {
-  const idx = (d) => (TAGE_EN.indexOf(d) + 6) % 7; // Mo = 0 … So = 6
-  return tage.split(',').some((teil) => {
+// „Apr-Oct“, „Dec 24“, „Mar 15-Oct 31“, „Dec 01-24“; auch über den Jahreswechsel.
+function imZeitraum(raum, d) {
+  const [a, b = a] = raum.split('-');
+  const teil = (t, monat) => { const m = MONATE_EN.indexOf(t.slice(0, 3)); return m < 0 ? [monat, Number(t)] : [m, Number(t.slice(4)) || null]; };
+  const [m1, t1] = teil(a);
+  const [m2, t2] = teil(b, m1);
+  const von = m1 * 100 + (t1 || 1);
+  const bis = m2 * 100 + (t2 || 31);
+  const x = d.getMonth() * 100 + d.getDate();
+  return von <= bis ? x >= von && x <= bis : x >= von || x <= bis;
+}
+
+function tageEnthalten(tage, d) {
+  const idx = (t) => (TAGE_EN.indexOf(t) + 6) % 7; // Mo = 0 … So = 6
+  const heute = TAGE_EN[d.getDay()];
+  return tage.split(/,(?![^[]*\])/).some((teil) => {
     if (teil === 'PH') return false;
+    const nte = /^(\w\w)\[(.+)\]$/.exec(teil);
+    if (nte) {
+      const letzter = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      return nte[1] === heute && nte[2].split(',').some((n) => (Number(n) > 0 ? Math.ceil(d.getDate() / 7) === Number(n) : Math.floor((letzter - d.getDate()) / 7) + 1 === -Number(n)));
+    }
     const [a, b] = teil.split('-');
     if (!b) return a === heute;
     const h = idx(heute);

@@ -3,6 +3,8 @@
 // `worte` = weitere Suchwörter, damit die App beim Eintippen eines Wunsches sagen kann: „Das gibt es schon“.
 
 export const NEUHEITEN = [
+  { am: '2026-12-25', bereich: 'einkauf', titel: 'Zeit verschenken', text: 'Eine Genussroute mit deinem Gruß als Geschenkkarte verschicken, zum Beispiel per WhatsApp.', link: '/anleitung.html#verschenken', worte: 'geschenk gutschein weihnachten geburtstag karte gruß' },
+  { am: '2026-12-25', bereich: 'einkauf', titel: 'Genussrouten: Was ist jetzt offen?', text: 'Ein Tipp plant den Ausflug ab deinem Standort. Stopps kannst du tauschen, weglassen oder dazunehmen.', link: '/#einkauf', worte: 'ausflug interessen öffnungszeiten feiertag vorschlag umgebung' },
   { am: '2026-12-25', bereich: 'route', titel: 'Stau farbig auf der Route', text: 'Mit Minuten an der Stelle und in der Ankunftszeit, für deutsche Autobahnen.', link: '/anleitung.html#verkehr', worte: 'stau verzögerung ankunft ankunftszeit verkehr google' },
   { am: '2026-12-25', bereich: 'route', titel: 'Wetterwarnungen auf der Strecke', text: 'Glätte, Schnee, Nebel oder Sturm, passend zu deiner Abfahrt. Auch in der Live-Fahrt.', link: '/anleitung.html#wetter', worte: 'wetter glatteis temperatur regen gewitter hitze unwetter warnung' },
   { am: '2026-12-25', bereich: 'sonstiges', titel: 'Es schneit in der Goldroute', text: 'Bis Dreikönig. Die Schneeflocke oben schaltet den Schnee aus und wieder ein.', link: '/anleitung.html#schnee', worte: 'schnee schneien weihnachten winter flocken' },

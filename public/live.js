@@ -767,7 +767,7 @@ async function navigate(from, isReroute) {
     const res = await fetch('/api/route', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ start: from, via, end, ...routeWahl(durch), ...(avoid.length ? { avoid } : {}) }),
+      body: JSON.stringify({ start: from, via, end, ...(trip?.genussArt === 'genuss' ? { ausflug: true } : {}), ...routeWahl(durch), ...(avoid.length ? { avoid } : {}) }),
     });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Route konnte nicht berechnet werden.');

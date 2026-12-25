@@ -1,4 +1,4 @@
-import { route, routeVariants } from '../../lib/ors.js';
+import { route, routeVariants, NichtErreichbarError } from '../../lib/ors.js';
 import { json, error, requireEnv, handleError } from '../../lib/http.js';
 import { isCoord } from '../../lib/validate.js';
 import { cached } from '../../lib/cache.js';
@@ -24,6 +24,8 @@ export async function onRequestPost({ request, env }) {
   // Nummern der Zwischenziele, durch die nur hindurchgefahren wird (Stützpunkte einer gewählten Route).
   const durch = Array.isArray(body.durch) ? body.durch.filter((i) => Number.isInteger(i) && i >= 0 && i < via.length) : [];
   const preference = ['fastest', 'shortest', 'recommended'].includes(body.preference) ? body.preference : 'fastest';
+  // Genussroute: Ausflugsziele liegen oft abseits der Straße, dann zählt die nächste Straße im Umkreis.
+  const umkreisM = body.ausflug === true ? 1500 : 0;
   try {
     const apiKey = requireEnv(env, 'ORS_API_KEY');
     // Auswahl mehrerer Routen (günstigste, schnellste, optimale) für die Planung.
@@ -33,12 +35,14 @@ export async function onRequestPost({ request, env }) {
       // Oben die schnellste wie bisher, damit ältere Teile der App weiter funktionieren.
       return json({ ...value[0], varianten: value });
     }
-    const key = `ors-route:v3:${preference}:${durch.join(',')}:${start}:${via.join(';')}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}`;
+    const key = `ors-route:v3:${preference}:${durch.join(',')}:${start}:${via.join(';')}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}${umkreisM ? ':ausflug' : ''}`;
     // Umfahrungen nur 15 Minuten speichern: Staus lösen sich auf.
     const ttl = avoid.length ? 900 : 86400;
-    const { value } = await cached(key, ttl, () => route(start, end, apiKey, fetch, { via, avoid, durch, preference }));
+    const { value } = await cached(key, ttl, () => route(start, end, apiKey, fetch, { via, avoid, durch, preference, umkreisM }));
     return json(value);
   } catch (err) {
+    // `punkt`: Nummer des Zwischenziels (0 = erstes), -1 = Start. Die Genussroute lässt es weg und plant neu.
+    if (err instanceof NichtErreichbarError) return json({ error: err.message, punkt: err.punkt - 1 }, { status: 422 });
     return handleError(err);
   }
 }

@@ -37,7 +37,8 @@ test('offenJetzt versteht den Wochenplan (Mittagspause, Ruhetag)', () => {
   assert.equal(offenJetzt(plan, am(0, 10)), false, 'Montag Ruhetag');
   assert.equal(offenJetzt(plan, am(1, 10)), true);
   assert.equal(offenJetzt(plan, am(1, 13)), false, 'Mittagspause');
-  assert.equal(offenJetzt(plan, am(5, 12, 59)), true);
+  assert.equal(offenJetzt(plan, am(12, 12, 59)), true);
+  assert.equal(offenJetzt(plan, am(5, 12)), null, '26.12.: Feiertag ohne Angabe ist unsicher');
   assert.equal(offenJetzt(plan, am(5, 13)), false);
 });
 
