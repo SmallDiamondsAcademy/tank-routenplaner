@@ -197,3 +197,15 @@ test('Fehlt eine Kartendatei nur kurz, fasst die App einmal nach', async () => {
   assert.equal(r.elements.length, 1);
   assert.equal(n, 3);
 });
+
+test('Strecke: nicht erreichbarer Stopp wird mit seiner Nummer gemeldet', async () => {
+  const { route, NichtErreichbarError } = await import('../lib/ors.js');
+  const antwort = (message) => async (_, init) => { antwort.body = JSON.parse(init.body); return new Response(JSON.stringify({ error: { code: 2010, message } }), { status: 404 }); };
+  const fahre = (message) => route([7, 51], [7, 51], 'k', antwort(message), { via: [[7.1, 51], [7.2, 51]], umkreisM: 1500 });
+  for (const m of ['Could not find routable point within a radius of 1500.0 meters of specified coordinate 2: 7.2000000 51.0000000.',
+    'Route could not be found - Unable to find a route between points 1 (7.1000000 51.0000000) and 2 (7.2000000 51.0000000).']) {
+    await assert.rejects(fahre(m), (e) => e instanceof NichtErreichbarError && e.punkt === 2);
+  }
+  assert.deepEqual(antwort.body.radiuses, [6000, 1500, 1500, 6000]);
+  await assert.rejects(fahre('etwas anderes'), (e) => !(e instanceof NichtErreichbarError));
+});
