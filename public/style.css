@@ -1659,15 +1659,10 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .genuss-mehr li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .6rem 0; border-top: var(--hair); }
 .genuss-mehr li > div { min-width: 0; overflow-wrap: anywhere; }
 .genuss-mehr li button { flex: none; }
-.genuss-schenken, .geschenk-hinweis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin: 1.2rem 0; padding: 1rem; border-radius: 16px; background: var(--amber-soft); border: 1px solid color-mix(in srgb, var(--gold-2) 45%, var(--line)); }
-.genuss-schenken > div, .geschenk-hinweis > div { flex: 1 1 13rem; }
-.genuss-schenken .meta, .geschenk-hinweis .meta { display: block; }
-.geschenk-hinweis { position: relative; margin: -2.8rem 0 1rem; box-shadow: var(--shadow); }
-.geschenk-hinweis:not([hidden]) + .hero-card { margin-top: 0; }
-@media (min-width: 700px) { .geschenk-hinweis { margin-top: 1.4rem; } }
+.genuss-schenken { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin: 1.2rem 0; padding: 1rem; border-radius: 16px; background: var(--amber-soft); border: 1px solid color-mix(in srgb, var(--gold-2) 45%, var(--line)); }
+.genuss-schenken > div { flex: 1 1 13rem; }
+.genuss-schenken .meta { display: block; }
 .genuss-stopp .meta.small { min-height: 0; padding: .15rem 0; }
-.geschenk-hinweis[hidden] { display: none; }
-.geschenk-hinweis .geschenk-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; flex: 0 1 auto; }
 .geschenk-knoepfe .compact { flex: 1 1 auto; padding-inline: .9rem; }
 .genuss-geschenk { margin: 1rem 0; padding: 1rem; border-radius: 16px; background: var(--amber-soft); border: 1px solid var(--gold-2); }
 .genuss-geschenk[hidden], #genuss [data-nur-selbst][hidden] { display: none; }
@@ -1683,14 +1678,14 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 #schnee-knopf[hidden] { display: none; }
 #schnee-knopf[aria-pressed="false"] { opacity: .5; }
 /* Schneehaube auf der obersten Karte, wächst langsam */
-.schneit .hero-card::before, .schneit .panel > .card:first-child::before {
+.schneit .hero-card::before, .schneit .panel > .card:first-child::before, .schneit .vorhaben:first-child::before {
   content: ""; position: absolute; left: 12px; right: 12px; top: -9px; height: 14px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0 11C20 9 34 4 62 4s40 4 66 3 38-6 70-6 44 6 72 6 36-4 64-4 44 6 66 8c-30 3-60 1-96 2s-60 1-100 0-70 1-108 0-64 1-96-2z' fill='%23fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   filter: drop-shadow(0 1px 1px rgba(60, 85, 100, .25));
   transform-origin: bottom; animation: schneehaube 25s ease-out both;
 }
 @keyframes schneehaube { from { transform: scaleY(0); } }
-@media (prefers-reduced-motion: reduce) { .schneit .hero-card::before, .schneit .panel > .card:first-child::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .schneit .hero-card::before, .schneit .panel > .card:first-child::before, .schneit .vorhaben:first-child::before { animation: none; } }
 
 /* ---------- Schmale Handys und große Systemschrift (Android) ----------
    Android vergrößert mit der Schrift auch die ganze Seite: Aus 360 px Breite werden rechnerisch rund 280.

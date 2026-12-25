@@ -26,6 +26,8 @@ window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => { if (lastDraw && !chartEl.hidden) drawChart(...lastDraw); }, 150);
 });
+// Verborgen gezeichnet kennt das Diagramm seine Breite nicht: beim Öffnen des Reiters neu zeichnen.
+window.addEventListener('tankplaner:tab', (e) => { if (e.detail === 'route' && lastDraw && !chartEl.hidden) drawChart(...lastDraw); });
 
 init();
 

@@ -3,6 +3,7 @@
 // `worte` = weitere Suchwörter, damit die App beim Eintippen eines Wunsches sagen kann: „Das gibt es schon“.
 
 export const NEUHEITEN = [
+  { am: '2026-12-25', bereich: 'sonstiges', titel: 'Neue Startseite', text: 'Die Goldroute fragt, wie sie dich unterstützen kann. Ein Tipp führt direkt hin, und dein letzter Wunsch steht vorn.', link: '/anleitung.html#start', worte: 'start einstieg übersicht menü startseite begrüßung' },
   { am: '2026-12-25', bereich: 'einkauf', titel: 'Öffnungszeiten ergänzen', text: 'Fehlen bei einem Hof die Zeiten, kannst du sie anonym melden. Sie erscheinen, sobald zwei Leute dasselbe sagen.', link: '/anleitung.html#hoflaeden', worte: 'öffnungszeiten geöffnet offen fehlen melden besucher hofladen' },
   { am: '2026-12-25', bereich: 'einkauf', titel: 'Zeit verschenken', text: 'Eine Genussroute mit deinem Gruß als Geschenkkarte verschicken, zum Beispiel per WhatsApp.', link: '/anleitung.html#verschenken', worte: 'geschenk gutschein weihnachten geburtstag karte gruß' },
   { am: '2026-12-25', bereich: 'einkauf', titel: 'Genussrouten: Was ist jetzt offen?', text: 'Ein Tipp plant den Ausflug ab deinem Standort. Stopps kannst du tauschen, weglassen oder dazunehmen.', link: '/#einkauf', worte: 'ausflug interessen öffnungszeiten feiertag vorschlag umgebung' },

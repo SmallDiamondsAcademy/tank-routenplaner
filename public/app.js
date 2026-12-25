@@ -7,7 +7,7 @@ import { setupMarktsuche } from './marktsuche.js';
 import { setupSpezial } from './spezial.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
-import { setTrip, setupLive, liveActive, resumeLive, losfahren, unlockAudio } from './live.js';
+import { setTrip, setupLive, liveActive, resumeLive, losfahren, unlockAudio, RESUME_KEY } from './live.js';
 import { FORM_KEY, FORM_EVENT, formularGueltig } from './update-core.js';
 import { detectRefuel, buildEntry, addEntry, startReference } from './getankt.js';
 import { setupErsparnis } from './ersparnis.js';
@@ -301,7 +301,7 @@ window.addEventListener(FORM_EVENT, () => {
   const f = {
     at: Date.now(), start: start.value, end: end.value, rangeKm: rangeKm.value,
     lastStart: lastStart && lastStart.label === start.value ? lastStart : null,
-    geplant: !$('#result').hidden,
+    geplant: !$('#result').hidden, ansicht: document.body.dataset.ansicht,
   };
   try { sessionStorage.setItem(FORM_KEY, JSON.stringify(f)); } catch { /* egal */ }
 });
@@ -312,6 +312,10 @@ function nachUpdateWeiter() {
     f = JSON.parse(sessionStorage.getItem(FORM_KEY) || 'null');
     sessionStorage.removeItem(FORM_KEY);
   } catch { /* egal */ }
+  // Fahrt oder geplante Route von vor dem Update: wieder zur Planung, nicht auf die Startseite.
+  let fahrt = false;
+  try { fahrt = !!sessionStorage.getItem(RESUME_KEY); } catch { /* egal */ }
+  if (fahrt || (f?.geplant && !f.ansicht)) showTab('route');
   const live = resumeLive();
   if (!formularGueltig(f)) return live;
   const { start, end, rangeKm } = form.elements;
@@ -662,6 +666,7 @@ function openSharedTrip() {
   if (trip.fuel) fuel.value = trip.fuel;
   lastEnd = trip.zielCoord ? { label: trip.end, country: '', coord: trip.zielCoord } : null;
   updateAutoInfo();
+  showTab('route');
   const hint = $('#shared-hint');
   hint.textContent = trip.start
     ? 'Dir wurde eine Fahrt geschickt. Die Preise werden gerade frisch berechnet.'
@@ -756,15 +761,26 @@ function setupTabs() {
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
   const tabAusHash = () => {
     const fromHash = location.hash.slice(1);
-    if (['einkauf', 'regional', 'alarm', 'wuensche', 'betrieb'].includes(fromHash)) showTab(fromHash);
+    if (['route', 'einkauf', 'regional', 'alarm', 'wuensche', 'betrieb'].includes(fromHash)) showTab(fromHash);
     // Betreiber melden sich einmal über …/#admin an; danach zeigt die App den Reiter „Betrieb“.
     if (fromHash === 'admin') showTab('betrieb');
   };
   tabAusHash();
   window.addEventListener('hashchange', tabAusHash);
+  // Zurück-Taste: aus einem Bereich wieder auf die Startseite. In der Live-Fahrt gehört die Taste live.js.
+  window.addEventListener('popstate', () => {
+    if (!location.hash && !liveActive() && !document.body.classList.contains('live-on')) showTab('start');
+  });
+  document.querySelectorAll('[data-zum-start]').forEach((el) => el.addEventListener('click', (e) => {
+    e.preventDefault();
+    showTab('start');
+  }));
 }
 
 function showTab(name) {
+  const vorher = document.body.dataset.ansicht;
+  document.body.dataset.ansicht = name;
+  $('#tab-start').hidden = name !== 'start';
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
   $('#tab-route').hidden = name !== 'route';
   $('#tab-einkauf').hidden = name !== 'einkauf';
@@ -772,7 +788,10 @@ function showTab(name) {
   $('#tab-alarm').hidden = name !== 'alarm';
   $('#tab-wuensche').hidden = name !== 'wuensche';
   $('#tab-betrieb').hidden = name !== 'betrieb';
-  history.replaceState(null, '', name === 'route' ? location.pathname : `#${name}`);
+  const adresse = name === 'start' ? location.pathname : `#${name}`;
+  // Von der Startseite aus ein neuer Schritt, damit die Zurück-Taste wieder dorthin führt.
+  if (vorher === 'start' && name !== 'start' && !location.hash) history.pushState(null, '', adresse);
+  else history.replaceState(null, '', adresse);
   if (name === 'route' && map) setTimeout(() => map.invalidateSize(), 0);
   window.dispatchEvent(new CustomEvent('tankplaner:tab', { detail: name }));
   window.scrollTo({ top: 0 });

@@ -1,6 +1,6 @@
-// „Zeit verschenken“ in der App: Fenster zum Schreiben und Verschicken der Geschenkkarte, der Hinweis in der
-// Weihnachtszeit und das Planen eines geschenkten Ausflugs ab dem eigenen Start.
-import { ANLAESSE, GRUESSE, GRUSS_MAX, HINWEIS_KEY, NAME_MAX, anlassHeute, ausTour, kartenLink, mailLink, nachricht, whatsappLink } from './geschenk-core.js';
+// „Zeit verschenken“ in der App: Fenster zum Schreiben und Verschicken der Geschenkkarte
+// und das Planen eines geschenkten Ausflugs ab dem eigenen Start.
+import { ANLAESSE, GRUESSE, GRUSS_MAX, NAME_MAX, anlassHeute, ausTour, kartenLink, mailLink, nachricht, whatsappLink } from './geschenk-core.js';
 import { karteHtml } from './geschenk-bild.js';
 import { leseName } from './spitzname.js';
 
@@ -100,18 +100,4 @@ async function kopiere() {
   } catch {
     status('Kopieren ging nicht. Nimm WhatsApp oder E-Mail.');
   }
-}
-
-/** Hinweis auf der Startseite, nur in der Weihnachtszeit und bis man ihn schließt. */
-export function setupGeschenkHinweis(oeffne) {
-  const el = document.querySelector('#geschenk-hinweis');
-  if (!el || anlassHeute() !== 'weihnachten') return;
-  const jahr = String(new Date(Date.now() - 10 * 86400000).getFullYear()); // Anfang Januar zählt zum alten Jahr
-  try { if (localStorage.getItem(HINWEIS_KEY) === jahr) return; } catch { /* privater Modus */ }
-  el.hidden = false;
-  el.querySelector('[data-geschenk-los]').addEventListener('click', oeffne);
-  el.querySelector('[data-geschenk-zu]').addEventListener('click', () => {
-    el.hidden = true;
-    try { localStorage.setItem(HINWEIS_KEY, jahr); } catch { /* egal */ }
-  });
 }
