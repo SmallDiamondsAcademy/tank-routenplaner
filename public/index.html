@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/hof-melden.css">
   <link rel="stylesheet" href="/spezial.css">
+  <link rel="stylesheet" href="/geschenk.css">
 </head>
 <body>
   <header class="top">
@@ -94,6 +95,11 @@
 
   <main>
     <section id="tab-route" class="panel">
+      <div id="geschenk-hinweis" class="geschenk-hinweis" hidden>
+        <div><strong>🎁 Noch ein Geschenk gesucht?</strong> <span class="meta">Verschenk Zeit: einen gemeinsamen Ausflug zu Höfen und schönen Zielen, mit deinem Gruß.</span></div>
+        <div class="geschenk-knoepfe"><button type="button" class="primary compact" data-geschenk-los>Zeit verschenken</button>
+        <button type="button" class="ghost compact" data-geschenk-zu>Nein danke</button></div>
+      </div>
       <form id="plan" class="card hero-card">
         <div id="sprache" class="sprache">
           <button type="button" class="ghost sprache-knopf" data-sprache="mikro" aria-pressed="false">

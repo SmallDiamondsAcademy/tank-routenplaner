@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pruefeFeste, kommendeFeste, festZeile, festeNichtVorbei, hoefeMitFesten, festeAnTagen } from '../public/hof-feste.js';
-import { planeTag, planeGenussroute, ausflugTage, amTagZu, einfuegen, stoppsEinordnen, regionenBei, DAUER } from '../public/genuss-core.js';
+import { planeStopps, sonnenuntergang, planeTag, planeGenussroute, ausflugTage, amTagZu, einfuegen, stoppsEinordnen, regionenBei, DAUER } from '../public/genuss-core.js';
 import { parseZiele, ausflugQuery, umkreisBox, istZiel, zieleImUmkreis } from '../lib/ausflug.js';
 import { parseHof } from '../lib/hoefe.js';
 import { buildTrack, locate } from '../public/live-core.js';
@@ -38,7 +38,7 @@ test('Hof-Formular nimmt Hoffeste an', () => {
 });
 
 const START = [7.22, 51.48];
-const hof = (i, extra = {}) => ({ id: `h${i}`, name: `Hof ${i}`, art: 'hofladen', lat: 51.48 + Math.sin(i) * 0.1, lng: 7.22 + Math.cos(i) * 0.14, produkte: [{ id: 'eier', sicher: true }], ...extra });
+const hof = (i, extra = {}) => ({ id: `h${i}`, name: `Hof ${i}`, art: 'hofladen', lat: 51.48 + Math.sin(i) * 0.1, lng: 7.22 + Math.cos(i) * 0.14, produkte: [{ id: 'eier', sicher: true }], oeffnungszeiten: 'Mo-Su,PH 08:00-20:00', ...extra });
 const ziel = (i, art) => ({ id: `z${i}`, name: `Ziel ${i}`, art, lat: 51.48 + Math.sin(i + 2) * 0.08, lng: 7.22 + Math.cos(i + 2) * 0.1, bekannt: 2 });
 
 test('Genussroute: Höfe und Ziele, Hoffest bevorzugt, Wochenende ohne Doppelte', () => {
@@ -62,6 +62,41 @@ test('Genussroute: Höfe und Ziele, Hoffest bevorzugt, Wochenende ohne Doppelte'
   assert.equal(new Set(ids).size, ids.length);
 
   assert.equal(planeTag({ start: START, hoefe: [], ziele: [], datum: '2026-12-26' }).leer, true);
+});
+
+const tagPlan = (o) => planeTag({ start: START, hoefe: [], ziele: [], datum: '2027-01-09', dauer: 'tag', now: NOW, ...o });
+test('Genussroute: Feiertage, Ankunftszeit, Automaten', () => {
+  const ohnePH = [1, 2, 3].map((i) => hof(i, { oeffnungszeiten: 'Mo-Sa 09:00-18:00' }));
+  assert.equal(tagPlan({ hoefe: ohnePH, datum: '2026-12-26' }).leer, true, 'Feiertag ohne Angabe: nicht hinschicken');
+  assert.equal(tagPlan({ hoefe: ohnePH.map((h) => ({ ...h, oeffnungszeiten: null })), datum: '2026-12-25' }).leer, true);
+  assert.equal(tagPlan({ hoefe: ohnePH }).stopps.length, 3);
+  // Samstags nur bis 12 Uhr offen: kommt früh dran oder gar nicht, aber nie, wenn schon zu ist
+  const kurz = [1, 2, 3, 4].map((i) => hof(i, { oeffnungszeiten: 'Sa 09:00-12:00' }));
+  for (const s of tagPlan({ hoefe: kurz, ziele: [ziel(1, 'burg'), ziel(2, 'aussicht')] }).stopps) {
+    if (s.typ === 'hof') assert.ok(s.ankunft < '12:00' && s.offen === true, s.ankunft);
+  }
+  const automaten = [1, 2, 3, 4].map((i) => hof(i, { art: 'automat', oeffnungszeiten: '24/7' }));
+  const t = tagPlan({ hoefe: [...automaten, hof(5)] });
+  assert.equal(t.stopps.filter((s) => s.item.art === 'automat').length, 1);
+  assert.equal(t.stopps.find((s) => s.item.art === 'automat').bleibMin, 10);
+});
+
+test('Genussroute: Tageslicht, Mittagspause, heute nicht in der Vergangenheit', () => {
+  const unter = sonnenuntergang('2026-12-26', START);
+  assert.ok(Math.abs(unter - (16 * 60 + 24 + new Date(2026, 11, 26).getTimezoneOffset() * -1 - 60)) < 6, String(unter));
+  const t = tagPlan({ hoefe: [1, 2, 3].map((i) => hof(i)), ziele: [ziel(1, 'burg'), ziel(2, 'aussicht')] });
+  assert.equal(t.stopps.filter((s) => s.pauseUm).length, 1);
+  const jetzt = new Date(2027, 0, 9, 14, 5);
+  const spaet = tagPlan({ hoefe: [1, 2, 3].map((i) => hof(i)), ziele: [ziel(2, 'aussicht')], now: jetzt });
+  assert.equal(spaet.startUhr, '14:30');
+  assert.ok(spaet.ende <= '21:00');
+  assert.equal(tagPlan({ hoefe: [hof(1)], now: new Date(2027, 0, 9, 21, 0) }).leer, true);
+});
+
+test('Geschenkter Ausflug: alle Stopps bleiben, Geschlossenes ist gekennzeichnet', () => {
+  const stopps = [hof(1), hof(2, { oeffnungszeiten: 'Mo-Fr 09:00-18:00' })].map((item) => ({ typ: 'hof', item }));
+  const p = planeStopps({ start: START, stopps, datum: '2027-01-09', now: NOW });
+  assert.deepEqual(Object.fromEntries(p.stopps.map((s) => [s.item.id, s.offen])), { h1: true, h2: false });
 });
 
 test('Genussroute: geschlossene Höfe fallen weg, Tage, Einfügen', () => {
@@ -100,6 +135,9 @@ test('Ausflugsziele: nur Natur und Kultur, keine Marken, Bekanntes zuerst', () =
   assert.deepEqual(ziele.map((z) => z.name), ['Burg Blankenstein', 'Kemnader See']);
   assert.equal(ziele[0].art, 'burg');
   assert.equal(ziele[1].art, 'wasser');
+  const schwach = [{ name: 'Sandentnahmestelle Neustadtgödens', leisure: 'nature_reserve', wikidata: 'Q1' }, { name: 'Zugspitze', natural: 'peak', wikidata: 'Q2' }]
+    .map((tags, id) => ({ type: 'node', id, lat: 51.5, lon: 7.25, tags }));
+  assert.deepEqual(parseZiele(schwach, START, 25), []);
 });
 
 test('Genussroute ist eingebunden: Seite, Cache, Anleitung, Datenschutz', () => {

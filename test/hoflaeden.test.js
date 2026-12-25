@@ -82,7 +82,24 @@ test('offenJetzt und oeffnungDeutsch', () => {
   assert.equal(offenJetzt('Mo-Fr 09:00-12:00,14:00-18:00', new Date(2026, 11, 21, 13, 0)), false);
   assert.equal(offenJetzt('Mo-Sa 08:00-18:00; PH off', so10), false);
   assert.equal(offenJetzt('Fr-Mo 08:00-18:00', so10), true);
-  assert.equal(offenJetzt('Apr-Jun Mo-Sa 08:00-18:00', mo10), null);
+  assert.equal(offenJetzt('Apr-Jun Mo-Sa 08:00-18:00', mo10), false);
+  assert.equal(offenJetzt('Apr-Oct: Mo-Su 10:00-18:00; Nov-Mar: Mo-Sa 10:00-16:00', mo10), true);
+  assert.equal(offenJetzt('Mo-Fr 08:00-18:00, Sa 08:00-12:00', new Date(2027, 0, 9, 11)), true);
+  assert.equal(offenJetzt('Nov-Apr closed', mo10), false);
+  assert.equal(offenJetzt('Nov-Apr closed', new Date(2027, 4, 5, 11)), null);
+  assert.equal(offenJetzt('Mar 15-Oct 31 10:00-18:00', new Date(2027, 2, 14, 11)), false);
+  assert.equal(offenJetzt('Mar 15-Oct 31 10:00-18:00', new Date(2027, 2, 15, 11)), true);
+  assert.equal(offenJetzt('Su[1] 14:00-17:00', new Date(2027, 0, 3, 15)), true);
+  assert.equal(offenJetzt('Su[1] 14:00-17:00', new Date(2027, 0, 10, 15)), false);
+  assert.equal(offenJetzt('sunrise-sunset', mo10), null);
+  // Feiertage: ausdrücklich genannt gilt, sonst unsicher; rund um die Uhr bleibt offen
+  const w = (h) => new Date(2026, 11, 25, h);
+  assert.equal(offenJetzt('Mo-Sa 08:00-18:00; PH off', w(11)), false);
+  assert.equal(offenJetzt('Tu-Su,PH 10:00-17:00', w(11)), true);
+  assert.equal(offenJetzt('Mo-Sa 08:00-18:00; PH 14:00-16:00', w(11)), false);
+  assert.equal(offenJetzt('Mo-Sa 08:00-18:00', w(11)), null);
+  assert.equal(offenJetzt('Mo-Su 00:00-24:00', w(11)), true);
+  assert.equal(offenJetzt('Mo-Sa 08:00-18:00', new Date(2026, 11, 24, 15)), null, 'Heiligabend nachmittags');
   assert.equal(offenJetzt('08:00-20:00', so10), true);
   assert.equal(oeffnungDeutsch('Mo-Fr 09:00-18:00; Su off'), 'Mo–Fr 09:00–18:00 · So zu');
 });

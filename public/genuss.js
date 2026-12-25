@@ -1,10 +1,15 @@
 // Genussrouten: Ausflug für einen halben Tag, einen Tag oder das Wochenende. Verbindet besondere Hofläden
 // (Saison-Specials, Hoffeste, eigene Preisliste) mit Unternehmungen in der Nähe (Aussicht, Burg, Museum, See,
 // Natur) zu einer Rundfahrt mit Uhrzeiten. Start per Live-Fahrt oder Probefahrt.
+// Jeder Stopp lässt sich tauschen, weglassen oder ergänzen; die Uhrzeiten rechnet die App jedes Mal neu.
+// Fertige Ausflüge kann man als Geschenkkarte verschicken (geschenk.js), geschenkte ab dem eigenen Start planen.
 // Gespeichert wird nur auf diesem Gerät: eingetippter Startort, Dauer, Tag und Interessen (nie der GPS-Standort).
-import { artIcon } from './hof-arten.js';
-import { ARTEN, DAUER, planeGenussroute, regionenBei } from './genuss-core.js';
-import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText, statusZeile } from './hof-core.js';
+import { ARTEN as ERZEUGER, artIcon, artName, ortText } from './hof-arten.js';
+import { ARTEN, DAUER, HOF_ARTEN, PAUSE_MINUTEN, ausflugTage, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
+import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText } from './hof-core.js';
+import { ausHash, entpacke, packe, dauerText, mitFrischenDaten, umkreis } from './geschenk-core.js';
+import { setupGeschenkHinweis, verschenke } from './geschenk.js';
+import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { hoefeMitFesten, festZeile } from './hof-feste.js';
 import { REGIONEN, TEILE } from './regionen.js';
 import { specialBoxHtml, festBoxHtml } from './hoflaeden.js';
@@ -15,16 +20,21 @@ import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 
 export const GENUSS_KEY = 'tankplaner-genuss';
+const GESCHENK_KEY = 'tankplaner-geschenk'; // sessionStorage: nur bis der Tab zugeht
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const kmText = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 1 });
 const WOCHENTAG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-const WANN = { heute: 'Heute', samstag: 'Samstag', sonntag: 'Sonntag' };
+const WANN = { heute: 'Heute', samstag: 'Samstag', sonntag: 'Sonntag', datum: 'Anderer Tag' };
+const MAX_STOPPS = 8; // so viele Zwischenziele erlaubt /api/route
 
 const STANDORT = 'standort'; // Auswahl „Aktueller Standort“ in der Gegend-Liste, wird nicht gespeichert
 let gpsStart = null; // { label, coord } aus „Mein Standort“
-let ergebnis = null; // { start, tage: [{ ...plan, route }] }
+let ergebnis = null; // { start, tage: [{ ...plan, route }], alle, ziele, raus, … }
+let beschaeftigt = false;
+// Vor allem anderen lesen: Beim Reiterwechsel räumt die App den Teil hinter dem # auf.
+const startHash = typeof location === 'undefined' ? '' : location.hash;
 let karten = [];
 
 export function setupGenuss() {
@@ -32,10 +42,15 @@ export function setupGenuss() {
   if (!el) return;
   const saved = loadSaved();
   const interessen = new Set(saved.interessen || Object.keys(ARTEN));
+  const hofArten = new Set(saved.hofArten || HOF_ARTEN);
+  const heute = isoTag(new Date());
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">🍯</span> Genussrouten</h2>
     <p class="meta">Nicht wissen, was man unternehmen soll? Die App stellt dir einen Ausflug zusammen: besondere Hofläden mit Spezialitäten der Region,
       Hoffesten und Saison-Specials, dazu Aussichtspunkte, Burgen, Museen, Seen und Natur in der Nähe. Als Rundfahrt mit Uhrzeiten, los geht's per Live-Fahrt.</p>
+    <div id="genuss-geschenk" class="genuss-geschenk" hidden></div>
+    <button type="button" class="primary genuss-jetzt" data-genuss-jetzt>📍 Was ist jetzt bei mir offen?</button>
+    <p class="meta genuss-oder">Ein Tipp genügt, oder stell dir den Ausflug selbst zusammen:</p>
     <form id="genuss-form" class="tour-form genuss-form">
       <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse oder ein Ort" autocomplete="street-address" value="${esc(saved.start || '')}"></label>
       <div class="row genuss-start-knoepfe">
@@ -49,9 +64,13 @@ export function setupGenuss() {
       </fieldset>
       <fieldset class="genuss-wahl" data-genuss-wann><legend>Wann?</legend>
         ${Object.entries(WANN).map(([id, t]) => `<label class="hof-check"><input type="radio" name="wann" value="${id}" ${(saved.wann || 'samstag') === id ? 'checked' : ''}> <span>${t}</span></label>`).join('')}
+        <label class="genuss-datum" hidden>Datum <input type="date" name="datum" min="${heute}" value="${heute}"></label>
       </fieldset>
       <fieldset class="genuss-wahl"><legend>Was magst du unterwegs?</legend>
         ${Object.entries(ARTEN).map(([id, a]) => `<label class="hof-check"><input type="checkbox" name="interesse" value="${id}" ${interessen.has(id) ? 'checked' : ''}> <span>${a.icon} ${esc(a.label)}</span></label>`).join('')}
+      </fieldset>
+      <fieldset class="genuss-wahl"><legend>Wo möchtest du einkaufen?</legend>
+        ${HOF_ARTEN.map((id) => `<label class="hof-check"><input type="checkbox" name="hofart" value="${id}" ${hofArten.has(id) ? 'checked' : ''}> <span>${ERZEUGER[id].icon} ${esc(ERZEUGER[id].mehrere)}</span></label>`).join('')}
       </fieldset>
       <button type="submit" class="primary">Genussroute planen</button>
     </form>
@@ -60,8 +79,11 @@ export function setupGenuss() {
 
   const form = el.querySelector('#genuss-form');
   const wannBox = el.querySelector('[data-genuss-wann]');
-  const dauerWechsel = () => { wannBox.hidden = form.elements.dauer.value === 'wochenende'; };
-  form.addEventListener('change', (e) => { if (e.target.name === 'dauer') dauerWechsel(); });
+  const dauerWechsel = () => {
+    wannBox.hidden = form.elements.dauer.value === 'wochenende';
+    wannBox.querySelector('.genuss-datum').hidden = form.elements.wann.value !== 'datum';
+  };
+  form.addEventListener('change', (e) => { if (e.target.name === 'dauer' || e.target.name === 'wann') dauerWechsel(); });
   dauerWechsel();
   form.elements.start.addEventListener('input', () => { gpsStart = null; if (form.elements.start.value || form.elements.region.value === STANDORT) form.elements.region.value = ''; });
   form.elements.region.addEventListener('change', () => {
@@ -75,6 +97,31 @@ export function setupGenuss() {
     plan(form);
   });
   el.querySelector('#genuss-result').addEventListener('click', onResultClick);
+  el.querySelector('[data-genuss-jetzt]').addEventListener('click', async () => {
+    if (beschaeftigt) return;
+    form.elements.dauer.value = new Date().getHours() < 12 ? 'tag' : 'halb';
+    form.elements.wann.value = 'heute';
+    dauerWechsel();
+    form.elements.region.value = STANDORT;
+    if (await useGps(form)) plan(form);
+  });
+  const zeigen = () => {
+    document.querySelector('.tab[data-tab="einkauf"]')?.click();
+    setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
+  };
+  setupGeschenkHinweis(zeigen);
+  if (startHash === '#verschenken') zeigen();
+  const empfangen = (g) => { zeigen(); try { sessionStorage.setItem(GESCHENK_KEY, packe(g)); } catch { /* egal */ } setupEmpfang(g); };
+  const ausLink = ausHash(startHash);
+  let gemerkt = null; // nach einem automatischen Update der App: das Geschenk bleibt da
+  try { gemerkt = entpacke(sessionStorage.getItem(GESCHENK_KEY)); } catch { /* egal */ }
+  if (ausLink) datenschutzBereit().then(() => empfangen(ausLink));
+  else if (gemerkt) setupEmpfang(gemerkt);
+  window.addEventListener('hashchange', () => {
+    const g = ausHash(location.hash);
+    if (g) empfangen(g);
+    else if (location.hash === '#verschenken') zeigen();
+  });
 }
 
 function gegendenHtml(gewaehlt) {
@@ -87,23 +134,26 @@ function useGps(form) {
   const f = form.elements;
   if (!navigator.geolocation) {
     f.region.value = '';
-    return status('Dein Gerät gibt keinen Standort heraus.', true);
+    status('Dein Gerät gibt keinen Standort heraus.', true);
+    return Promise.resolve(false);
   }
   gpsStart = null;
   f.start.value = '';
   f.region.value = STANDORT;
   status('Bestimme deinen Standort …');
-  holeStandort().then(
+  return holeStandort().then(
     (pos) => {
-      if (f.region.value !== STANDORT) return; // inzwischen etwas anderes gewählt
+      if (f.region.value !== STANDORT) return false; // inzwischen etwas anderes gewählt
       gpsStart = { label: 'Mein Standort', coord: [pos.coords.longitude, pos.coords.latitude] };
       f.start.value = 'Mein Standort';
       status('');
+      return true;
     },
     (err) => {
-      if (f.region.value !== STANDORT) return;
+      if (f.region.value !== STANDORT) return false;
       f.region.value = '';
       status(standortFehlerText(err), true);
+      return false;
     },
   );
 }
@@ -115,52 +165,202 @@ async function startOrt(form) {
   if (region) return { label: region.name, coord: [region.lng, region.lat], region: true };
   const text = form.elements.start.value.trim();
   if (!text) throw new Error('Gib einen Startort ein, nimm deinen Standort oder wähle eine Gegend.');
+  return ort(text);
+}
+
+async function ort(text) {
   const body = await getJson(`/api/geocode?q=${encodeURIComponent(text)}`);
   if (!body.results?.length) throw new Error(`„${text}“ wurde nicht gefunden.`);
   return body.results[0];
 }
 
+const isoTag = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 async function plan(form) {
-  const out = $('#genuss-result');
+  if (beschaeftigt) return;
   const f = form.elements;
   const dauer = f.dauer.value || 'tag';
   const wann = f.wann.value || 'samstag';
-  const interessen = new Set([...form.querySelectorAll('input[name="interesse"]:checked')].map((c) => c.value));
-  saveSaved({ start: gpsStart ? '' : f.start.value.trim(), region: f.region.value === STANDORT ? '' : f.region.value, dauer, wann, interessen: [...interessen] });
-  const button = form.querySelector('button[type=submit]');
-  button.disabled = true;
-  out.hidden = true;
-  try {
+  const gewaehlt = (name) => new Set([...form.querySelectorAll(`input[name="${name}"]:checked`)].map((c) => c.value));
+  const interessen = gewaehlt('interesse');
+  const hofArten = gewaehlt('hofart');
+  if (!interessen.size && !hofArten.size) return status('Hake mindestens eine Sache an, die du magst.', true);
+  if (dauer !== 'wochenende' && wann === 'datum' && !(f.datum.value >= isoTag(new Date()))) return status('Wähle ein Datum ab heute.', true);
+  saveSaved({ start: gpsStart ? '' : f.start.value.trim(), region: f.region.value === STANDORT ? '' : f.region.value, dauer, wann, interessen: [...interessen], hofArten: [...hofArten] });
+  await arbeite(async () => {
+    $('#genuss-result').hidden = true;
     status('Suche den Startort …');
     const start = await startOrt(form);
     const auto = loadAuto();
-    const d = DAUER[dauer];
     status('Suche besondere Hofläden und schöne Ziele in der Gegend …');
-    const data = await getJson(`/api/genuss?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${d.km}&fuel=${auto.fuel}`);
-    const tage = planeGenussroute({ start: start.coord, hoefe: data.hoflaeden || [], ziele: data.ziele || [], wann, dauer, interessen });
-    if (tage.every((t) => !t.stopps.length)) {
-      status('');
-      out.innerHTML = `<p>Rund um ${esc(start.label)} hat die App für diese Auswahl nichts Passendes gefunden. Versuch „Ganzer Tag“ oder mehr Interessen.</p>`;
-      out.hidden = false;
+    const data = await getJson(`/api/genuss?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${DAUER[dauer].km}&fuel=${auto.fuel}`);
+    const tage = dauer === 'wochenende' ? ausflugTage('wochenende') : ausflugTage(wann === 'datum' ? f.datum.value : wann);
+    ergebnis = { start, um: start.coord, tage: [], auto, sprit: data.sprit, alle: data.hoflaeden || [], ziele: data.ziele || [], fehlt: data.fehlt || [], dauer, interessen, hofArten, raus: new Set() };
+    status('Berechne die Strecke …');
+    for (const datum of tage) {
+      const i = ergebnis.tage.length;
+      ergebnis.tage.push({ stopps: [], datum });
+      const waehle = (faktor) => planeTag({
+        start: start.coord, hoefe: ergebnis.alle, ziele: ergebnis.ziele, datum, dauer, interessen, hofArten, faktor,
+        ausschluss: new Set([...ergebnis.raus, ...andereTage(i)]),
+      });
+      ergebnis.tage[i] = await mitStrecke(waehle);
+    }
+    status('');
+    if (ergebnis.tage.every((t) => !t.stopps.length)) {
+      const spaet = wann === 'heute' && dauer !== 'wochenende' && new Date().getHours() >= 17;
+      $('#genuss-result').innerHTML = `<p>${spaet ? 'Für heute ist es dafür zu spät. Wähle Samstag, Sonntag oder einen anderen Tag.'
+        : `Rund um ${esc(start.label)} hat die App für diese Auswahl nichts Passendes gefunden. Versuch „Ganzer Tag“, einen anderen Tag oder mehr Interessen.`}</p>`;
+      $('#genuss-result').hidden = false;
+      ergebnis = null;
       return;
     }
-    status('Berechne die Strecke …');
-    for (const t of tage) {
-      if (!t.stopps.length) continue;
-      try {
-        t.route = await getJson('/api/route', { start: start.coord, end: start.coord, via: t.stopps.map((s) => [s.item.lng, s.item.lat]) });
-      } catch {
-        t.route = null; // ohne echte Strecke bleibt die Schätzung
-      }
-    }
-    ergebnis = { start, tage, auto, sprit: data.sprit, alle: data.hoflaeden || [], fehlt: data.fehlt || [], dauer };
-    status('');
     render();
+  });
+}
+
+const andereTage = (i) => ergebnis.tage.flatMap((t, n) => (n === i ? [] : t.stopps.map((s) => s.item.id)));
+
+// Immer nur eine Berechnung zur Zeit; Fehler landen in der Statuszeile.
+async function arbeite(tun) {
+  if (beschaeftigt) return;
+  beschaeftigt = true;
+  document.querySelectorAll('#genuss button').forEach((b) => { b.disabled = true; });
+  try {
+    await tun();
   } catch (err) {
     status(err.message, true);
   } finally {
-    button.disabled = false;
+    beschaeftigt = false;
+    document.querySelectorAll('#genuss button').forEach((b) => { b.disabled = false; });
   }
+}
+
+// Echte Strecke zum Plan holen. `planen(faktor)` liefert den Plan; `faktor` gleicht die geschätzte an die echte Fahrzeit an.
+// Führt zu einem Stopp keine Straße, kommt er auf die Liste `raus`, und es wird neu geplant.
+async function mitStrecke(planen) {
+  let faktor = 1;
+  let t = planen(faktor);
+  for (let versuch = 0; versuch < 5 && t.stopps.length; versuch++) {
+    let route;
+    try {
+      const start = ergebnis.start.coord;
+      route = await getJson('/api/route', { start, end: start, via: t.stopps.map((s) => [s.item.lng, s.item.lat]), ausflug: true });
+    } catch (err) {
+      const weg = t.stopps[err.punkt];
+      if (!weg) return { ...t, route: null }; // ohne echte Strecke bleibt die Schätzung
+      ergebnis.raus.add(weg.item.id);
+      t = planen(faktor);
+      continue;
+    }
+    const genau = Math.min(2.5, Math.max(0.6, (faktor * route.durationMin) / Math.max(1, t.fahrMin)));
+    if (Math.abs(genau / faktor - 1) < 0.08) return { ...t, route };
+    const neu = planen(genau);
+    const gleich = neu.stopps.length === t.stopps.length && neu.stopps.every((s, i) => s.item.id === t.stopps[i].item.id);
+    if (gleich || versuch === 4) return { ...(gleich ? neu : t), route };
+    faktor = genau;
+    t = neu;
+  }
+  return { ...t, route: null };
+}
+
+// Tag i mit genau diesen Stopps neu rechnen (nach Tauschen, Weglassen, Dazunehmen oder bei einem Geschenk).
+const mitStopps = (i, stopps) => mitStrecke((faktor) => {
+  const da = stopps.filter((s) => !ergebnis.raus.has(s.item.id));
+  const { datum } = ergebnis.tage[i];
+  return da.length ? planeStopps({ start: ergebnis.start.coord, stopps: da, datum, dauer: ergebnis.dauer, faktor }) : { stopps: [], datum };
+});
+
+const vorschlaege = (i, max) => weitereVorschlaege({
+  start: ergebnis.start.coord, um: ergebnis.um, hoefe: ergebnis.alle, ziele: ergebnis.ziele, plan: ergebnis.tage[i], dauer: ergebnis.dauer,
+  interessen: ergebnis.interessen, hofArten: ergebnis.hofArten, ausschluss: new Set([...ergebnis.raus, ...andereTage(i)]), max,
+});
+
+function aendere(i, art, id) {
+  const t = ergebnis.tage[i];
+  const alt = t.stopps.find((s) => s.item.id === id);
+  const rest = t.stopps.filter((s) => s !== alt);
+  let stopps = rest;
+  if (art === 'dazu') {
+    const neu = vorschlaege(i, 4).find((v) => v.item.id === id);
+    if (!neu) return;
+    if (t.stopps.length >= MAX_STOPPS) return status(`Mehr als ${MAX_STOPPS} Stopps passen nicht in einen Tag.`, true);
+    stopps = [...t.stopps, neu];
+  } else if (!alt) {
+    return;
+  }
+  if (art === 'weg' && !rest.length) return status('Ein Stopp muss bleiben.', true);
+  if (art === 'tausch') {
+    // Der beste Vorschlag gleicher Sorte, der bei der Ankunft auch offen hat.
+    const passt = vorschlaege(i, 8).filter((v) => v.typ === alt.typ).find((v) => {
+      const p = planeStopps({ start: ergebnis.start.coord, stopps: [...rest, v], datum: t.datum, dauer: ergebnis.dauer });
+      return !p.stopps.some((s) => s.item.id === v.item.id && (s.offen === false || s.dunkel));
+    });
+    if (!passt) return status('In der Nähe gibt es an dem Tag nichts anderes, das passt.', true);
+    stopps = [...rest, passt];
+  }
+  arbeite(async () => {
+    status('Rechne den Ausflug neu …');
+    const vorher = new Set(ergebnis.raus);
+    if (art !== 'dazu') ergebnis.raus.add(id);
+    const neu = await mitStopps(i, stopps);
+    if (!neu.stopps.length || (art === 'dazu' && ergebnis.raus.has(id))) {
+      ergebnis.raus = new Set([...vorher, id]);
+      return status('Dorthin führt leider keine Straße.', true);
+    }
+    ergebnis.tage[i] = neu;
+    render({ springe: false });
+    status('Ausflug angepasst.');
+  });
+}
+
+// ---------- Geschenkter Ausflug ----------
+
+function setupEmpfang(g) {
+  const box = $('#genuss-geschenk');
+  const samstag = ausflugTage('samstag')[0];
+  box.innerHTML = `
+    <h3>🎁 ${g.von ? `Ein Geschenk von ${esc(g.von)}` : 'Dein Geschenk'}</h3>
+    <p>${esc(g.gegend ? `Ein Ausflug: ${g.gegend}, ${dauerText(g)}.` : `Ein Ausflug, ${dauerText(g)}.`)} Sag nur noch, wo und wann ihr startet.</p>
+    <form class="tour-form">
+      <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse oder ein Ort" autocomplete="street-address"></label>
+      <button type="button" class="ghost compact" data-geschenk-gps>📍 Mein Standort</button>
+      <label>${g.tage.length > 1 ? 'Erster Tag' : 'Tag'} <input type="date" name="datum" required min="${isoTag(new Date())}" value="${samstag}"></label>
+      <button type="submit" class="primary">Geschenk einlösen</button>
+    </form>`;
+  box.hidden = false;
+  const form = box.querySelector('form');
+  let gps = null;
+  form.elements.start.addEventListener('input', () => { gps = null; });
+  box.querySelector('[data-geschenk-gps]').addEventListener('click', () => {
+    status('Bestimme deinen Standort …');
+    holeStandort().then((pos) => {
+      gps = { label: 'Mein Standort', coord: [pos.coords.longitude, pos.coords.latitude] };
+      form.elements.start.value = gps.label;
+      status('');
+    }, (err) => status(standortFehlerText(err), true));
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = form.elements.start.value.trim();
+    if (!text) return status('Gib einen Startort ein oder nimm deinen Standort.', true);
+    const tag1 = form.elements.datum.value;
+    arbeite(async () => {
+      $('#genuss-result').hidden = true;
+      status('Suche Öffnungszeiten und Strecke …');
+      const start = gps || await ort(text);
+      const auto = loadAuto();
+      const u = umkreis(g.tage.flat());
+      // Ohne frische Daten geht es mit dem weiter, was auf der Karte steht.
+      const data = await getJson(`/api/genuss?lat=${u.lat}&lon=${u.lng}&km=${u.km}&fuel=${auto.fuel}`).catch(() => ({ fehlt: ['hoefe', 'kultur', 'natur'] }));
+      const t0 = new Date(`${tag1}T12:00:00`);
+      const datum = (i) => isoTag(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i, 12));
+      ergebnis = { start, um: [u.lng, u.lat], tage: g.tage.map((_, i) => ({ stopps: [], datum: datum(i) })), auto, sprit: data.sprit, alle: data.hoflaeden || [], ziele: data.ziele || [], fehlt: data.fehlt || [], dauer: g.dauer, interessen: null, hofArten: null, raus: new Set(), geschenk: g };
+      for (let i = 0; i < g.tage.length; i++) ergebnis.tage[i] = await mitStopps(i, mitFrischenDaten(g.tage[i], data));
+      status('');
+      render();
+    });
+  });
 }
 
 const tagName = (datum) => {
@@ -168,43 +368,96 @@ const tagName = (datum) => {
   return `${WOCHENTAG[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`;
 };
 
-function stoppHtml(s) {
+// Offen bei der Ankunft? Und was steht für genau diesen Tag in der Karte?
+function offenSchild(s) {
+  if (s.dunkel) return '<span class="badge">dann schon dunkel</span>';
+  if (s.offen === true) return '<span class="badge good">dann offen</span>';
+  if (s.offen === false) return '<span class="badge warn">hat dann zu</span>';
+  return '';
+}
+
+function zeitenZeile(it, datum) {
+  const amTag = zeitenAm(it.oeffnungszeiten, datum);
+  const alle = zeitenText(it);
+  const tag = WOCHENTAG[new Date(`${datum}T12:00:00`).getDay()];
+  if (amTag) return `<div class="meta"><strong>${tag}: ${esc(amTag)}</strong>${alle && amTag !== 'rund um die Uhr' ? ` <span class="small">(${esc(alle)})</span>` : ''}</div>`;
+  return alle ? `<div class="meta">Geöffnet: ${esc(alle)}</div>` : '';
+}
+
+// Zum Nachsehen, auch wenn der Anbieter keine Webseite hat: der Eintrag in OpenStreetMap.
+function kartenLinkHtml(it) {
+  const m = /^osm-(node|way|relation)-(\d+)$/.exec(it.id || '');
+  return m ? `<a href="https://www.openstreetmap.org/${m[1]}/${m[2]}" target="_blank" rel="noopener">Auf der Karte ansehen</a>` : '';
+}
+
+function wikiLink(it) {
+  if (!it.wiki || !/^[a-z]{2,3}:/.test(it.wiki)) return '';
+  const url = `https://${it.wiki.split(':')[0]}.wikipedia.org/wiki/${encodeURIComponent(it.wiki.slice(it.wiki.indexOf(':') + 1).replace(/ /g, '_'))}`;
+  return `<a href="${esc(url)}" target="_blank" rel="noopener">Wikipedia</a>`;
+}
+
+const hofName = (it) => (it.eingetragen ? `<a href="${esc(hofPfad({ id: it.id.replace(/^hof-/, ''), name: it.name }))}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name));
+
+function stoppHtml(s, tag, datum) {
   const it = s.item;
+  const pause = s.pauseUm ? `<li class="genuss-pause"><span class="genuss-zeit">${esc(s.pauseUm)}</span> <span>🥪 Mittagspause, ${PAUSE_MINUTEN} Min. Picknick mit dem Eingekauften oder einkehren.</span></li>` : '';
+  const knoepfe = `<div class="genuss-stopp-knoepfe">
+    <button type="button" class="link-btn" data-aendern="tausch" data-tag="${tag}" data-id="${esc(it.id)}" aria-label="${esc(it.name)} tauschen">Tauschen</button>
+    <button type="button" class="link-btn" data-aendern="weg" data-tag="${tag}" data-id="${esc(it.id)}" aria-label="${esc(it.name)} weglassen">Weglassen</button></div>`;
   if (s.typ === 'hof') {
-    const offen = s.offen === true ? '<span class="badge good">offen</span>' : s.offen === false ? '<span class="badge">evtl. zu</span>' : '';
-    return `<li class="genuss-stopp genuss-hof">
+    const gruende = (s.gruende || []).filter((g) => g !== 'Bio' && !/^[🎁🎪]/u.test(g)).slice(0, 3);
+    const wo = [it.adresse, ortText(it)].filter(Boolean).join(', ');
+    return `${pause}<li class="genuss-stopp genuss-hof">
       <div class="genuss-zeit">${esc(s.ankunft)}</div>
       <div>
-        <div class="hof-head"><strong>${artIcon(it)} ${it.eingetragen ? `<a href="${esc(hofPfad({ id: it.id.replace(/^hof-/, ''), name: it.name }))}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name)}</strong>
-          ${it.bio ? '<span class="badge good">Bio</span>' : ''} ${bestaetigtSchild(it)} ${offen}</div>
-        ${s.gruende?.filter((g) => !/^[🎁🎪]/u.test(g)).length ? `<div class="meta">${esc(s.gruende.filter((g) => !/^[🎁🎪]/u.test(g)).slice(0, 3).join(' · '))}</div>` : ''}
+        <div class="hof-head"><strong>${artIcon(it)} ${hofName(it)}</strong>
+          ${it.bio ? '<span class="badge good">Bio</span>' : ''} ${bestaetigtSchild(it)} ${offenSchild(s)}</div>
+        <div class="meta">${esc([artName(it), ...gruende].join(' · '))}</div>
         ${specialBoxHtml(it)}${festBoxHtml(it)}
-        ${it.mehr ? `<div class="meta">Spezialitäten: ${esc(it.mehr)}</div>` : ''}
-        ${zeitenText(it) ? `<div class="meta">Geöffnet: ${esc(zeitenText(it))}${statusZeile(it)}</div>` : ''}
+        ${it.mehr ? `<div class="meta">Spezialitäten: ${esc(it.mehr)}</div>` : it.beschreibung && !/^https?:\S+$/.test(it.beschreibung) ? `<div class="meta">${esc(it.beschreibung)}</div>` : ''}
+        ${zeitenZeile(it, datum) || '<div class="meta">Öffnungszeiten nicht bekannt, bitte vorher nachfragen.</div>'}
         ${kontaktHtml(it)}
-        <div class="meta small">ca. ${s.bleibMin} Min${[it.adresse, it.ort].filter(Boolean).length ? ` · ${esc([it.adresse, it.ort].filter(Boolean).join(', '))}` : ''}</div>
+        <div class="meta small">ca. ${s.bleibMin} Min${wo ? ` · ${esc(wo)}` : ''}${kartenLinkHtml(it) ? ` · ${kartenLinkHtml(it)}` : ''}</div>
+        ${knoepfe}
       </div></li>`;
   }
   const a = ARTEN[it.art] || { icon: '📍', label: '' };
-  const wiki = it.wiki && /^[a-z]{2,3}:/.test(it.wiki) ? `https://${it.wiki.split(':')[0]}.wikipedia.org/wiki/${encodeURIComponent(it.wiki.slice(it.wiki.indexOf(':') + 1).replace(/ /g, '_'))}` : null;
-  return `<li class="genuss-stopp genuss-ziel">
+  const links = [wikiLink(it), it.website && `<a href="${esc(it.website)}" target="_blank" rel="noopener">Webseite</a>`, kartenLinkHtml(it)].filter(Boolean);
+  return `${pause}<li class="genuss-stopp genuss-ziel">
     <div class="genuss-zeit">${esc(s.ankunft)}</div>
     <div>
-      <div class="hof-head"><strong>${a.icon} ${esc(it.name)}</strong> <span class="badge">${esc(a.label)}</span>
-        ${s.offen === false ? '<span class="badge">evtl. zu</span>' : ''}</div>
+      <div class="hof-head"><strong>${a.icon} ${esc(it.name)}</strong> <span class="badge">${esc(a.label)}</span> ${offenSchild(s)}</div>
       ${it.beschreibung ? `<div class="meta">${esc(it.beschreibung)}</div>` : ''}
-      <div class="meta small">ca. ${s.bleibMin} Min${it.oeffnungszeiten ? ` · Geöffnet: ${esc(oeffnungDeutsch(it.oeffnungszeiten))}` : ''}
-        ${wiki ? ` · <a href="${esc(wiki)}" target="_blank" rel="noopener">Wikipedia</a>` : ''}${it.website ? ` · <a href="${esc(it.website)}" target="_blank" rel="noopener">Webseite</a>` : ''}</div>
+      ${zeitenZeile(it, datum) || (it.art === 'burg' ? '<div class="meta">Von außen ansehen. Ob man hineinkommt, bitte vorher prüfen.</div>' : it.art === 'museum' ? '<div class="meta">Öffnungszeiten nicht bekannt, bitte vorher prüfen.</div>' : '')}
+      <div class="meta small">ca. ${s.bleibMin} Min${links.length ? ` · ${links.join(' · ')}` : ''}</div>
+      ${knoepfe}
     </div></li>`;
 }
 
-function render() {
+// „Das geht auch“: was an dem Tag sonst noch offen ist, zum Dazunehmen.
+function vorschlaegeHtml(i) {
+  const { datum } = ergebnis.tage[i];
+  const liste = vorschlaege(i, 4);
+  if (!liste.length) return '';
+  return `<details class="genuss-mehr"><summary>Das geht an dem Tag auch in der Nähe (${liste.length})</summary>
+    <ul>${liste.map((v) => {
+      const it = v.item;
+      const hof = v.typ === 'hof';
+      const zeit = zeitenAm(it.oeffnungszeiten, datum);
+      const link = it.website ? `<a href="${esc(it.website)}" target="_blank" rel="noopener">Webseite</a>` : (!hof && wikiLink(it)) || kartenLinkHtml(it);
+      return `<li><div><strong>${hof ? artIcon(it) : ARTEN[it.art]?.icon || '📍'} ${hof ? hofName(it) : esc(it.name)}</strong>
+        <div class="meta">${[esc(hof ? artName(it) : ARTEN[it.art]?.label), hof && esc(ortText(it)), zeit ? `offen: ${esc(zeit)}` : (hof || it.art === 'museum') && 'Zeiten nicht bekannt', link].filter(Boolean).join(' · ')}</div></div>
+        <button type="button" class="ghost compact" data-aendern="dazu" data-tag="${i}" data-id="${esc(it.id)}" aria-label="${esc(it.name)} dazunehmen">Dazu</button></li>`;
+    }).join('')}</ul></details>`;
+}
+
+function render({ springe = true } = {}) {
   const out = $('#genuss-result');
-  const { start, tage, auto, sprit, alle, fehlt, dauer } = ergebnis;
+  const { start, um, tage, auto, sprit, alle, fehlt, dauer, geschenk } = ergebnis;
   const d = DAUER[dauer];
   const imPlan = new Set(tage.flatMap((t) => t.stopps.map((s) => s.item.id)));
   const feste = hoefeMitFesten(alle.filter((h) => !imPlan.has(h.id)), { max: 3 });
-  const regionen = regionenBei(start.coord, d.km);
+  const regionen = regionenBei(um, d.km);
   out.innerHTML = `
     ${regionen.length ? `<div class="genuss-region-box"><strong>🗺️ Typisch für die Gegend:</strong>
       ${regionen.map(({ region, dinge }) => `${esc(region.name)}: ${dinge.slice(0, 4).map((x) => `${x.icon} ${esc(x.text)}`).join(', ')}`).join(' · ')}</div>` : ''}
@@ -224,30 +477,37 @@ function render() {
           ${kosten != null ? `<div><span class="big">${eur(kosten)}</span><span class="meta">Sprit</span></div>` : ''}
         </div>
         <p class="tour-home">${esc(t.startUhr)} Start: ${esc(start.label)}</p>
-        ${t.stopps.some((s) => s.typ === 'hof') ? '' : '<p class="meta">Die Höfe in der Gegend haben an diesem Tag zu (oder sind schon an Tag 1 dabei), deshalb nur Ausflugsziele.</p>'}
-        <ol class="genuss-stopps">${t.stopps.map(stoppHtml).join('')}</ol>
+        ${t.stopps.some((s) => s.typ === 'hof') ? '' : '<p class="meta">In dieser Tour ist kein Hof dabei: An diesem Tag hat keiner sicher offen, oder die Auswahl passt nicht.</p>'}
+        <ol class="genuss-stopps">${t.stopps.map((s) => stoppHtml(s, i, t.datum)).join('')}</ol>
         <p class="tour-home">${esc(t.ende)} zurück: ${esc(start.label)}</p>
+        ${vorschlaegeHtml(i)}
         <div class="genuss-karte" id="genuss-karte-${i}"></div>
         <div class="row genuss-knoepfe">
           ${t.route ? `<button type="button" class="primary compact" data-genuss-live="${i}">▶ Live-Fahrt starten</button>
           <button type="button" class="ghost compact" data-genuss-probe="${i}">Probefahrt</button>` : ''}
-          <a class="ghost compact button-link" href="${gmaps}" target="_blank" rel="noopener">In Google Maps öffnen</a>
+          <a class="ghost compact button-link" href="${gmaps}" target="_blank" rel="noopener">Google Maps</a>
         </div>
       </section>`;
     }).join('')}
+    ${geschenk ? '' : `<div class="genuss-schenken"><div><strong>🎁 Diesen Ausflug verschenken</strong>
+      <span class="meta">Mit deinem Gruß als Geschenkkarte, zum Beispiel per WhatsApp.</span></div>
+      <button type="button" class="primary compact" data-genuss-schenken>Zeit verschenken</button></div>`}
     ${feste.length ? `<div class="hof-specials-route hof-feste-route"><h3><span aria-hidden="true">🎪</span> Hoffeste in der Gegend</h3>
       ${feste.map(({ hof: h, fest: f }) => `<p><strong>${esc(h.name)}</strong> ${h.ort ? `<span class="meta">${esc(h.ort)}</span>` : ''}<br>${esc(festZeile(f))}${f.text ? ` · <span class="meta">${esc(f.text)}</span>` : ''}</p>`).join('')}</div>` : ''}
-    <p class="meta">Uhrzeiten sind grob geschätzt (Landstraße, typische Aufenthalte). Öffnungszeiten vor allem kleiner Höfe bitte vorher prüfen.
+    <p class="meta">Die Fahrzeiten kommen aus der Strecke, die Aufenthalte sind typische Werte. Höfe und Museen, die bei deiner Ankunft sicher zu haben, plant die App nicht ein, auch an Feiertagen. Öffnungszeiten kleiner Höfe trotzdem bitte vorher prüfen.
       Die App wählt Höfe nach Besonderheit (Hoffest, Saison-Special, eigene Preisliste, Bio) und Ausflugsziele nach Bekanntheit und kurzem Umweg.
       Nur Erzeuger und Natur und Kultur: keine Handelsketten, keine Freizeitparks.
       ${fehlt.includes('kultur') && fehlt.includes('natur') ? 'Ausflugsziele waren gerade nicht abrufbar, deshalb nur Höfe. ' : fehlt.includes('kultur') || fehlt.includes('natur') ? 'Ein Teil der Ausflugsziele war gerade nicht abrufbar. ' : ''}${fehlt.includes('hoefe') ? 'Hofläden aus OpenStreetMap waren gerade nicht abrufbar. ' : ''}
       Daten aus OpenStreetMap und von Höfen, die sich selbst eingetragen haben.</p>`;
   out.hidden = false;
   drawMaps();
-  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (springe) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function onResultClick(e) {
+  const a = e.target.closest('[data-aendern]');
+  if (a && ergebnis) return aendere(Number(a.dataset.tag), a.dataset.aendern, a.dataset.id);
+  if (e.target.closest('[data-genuss-schenken]') && ergebnis) return verschenke(ergebnis);
   const live = e.target.closest('[data-genuss-live]');
   const probe = e.target.closest('[data-genuss-probe]');
   const b = live || probe;
@@ -284,8 +544,8 @@ function drawMaps() {
     }
     t.stopps.forEach((s, n) => items.push(L.marker([s.item.lat, s.item.lng], {
       title: s.item.name,
-      icon: L.divIcon({ className: '', html: `<span class="pin hof-pin plan">${n + 1} ${s.typ === 'hof' ? artIcon(s.item) : ARTEN[s.item.art]?.icon || '📍'} ${esc(s.item.name)}</span>`, iconSize: null, iconAnchor: [0, 0] }),
-    })));
+      icon: L.divIcon({ className: '', html: `<span class="genuss-nr">${n + 1}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
+    }).bindPopup(`<strong>${n + 1}. ${esc(s.item.name)}</strong><br>${esc(s.ankunft)} Uhr`)));
     const layer = L.featureGroup(items).addTo(map);
     map.fitBounds(layer.getBounds(), { padding: [30, 30] });
     karten.push(map);
@@ -295,7 +555,7 @@ function drawMaps() {
 async function getJson(url, post) {
   const res = await fetch(url, post ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(post) } : undefined);
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(body.error || 'Anfrage fehlgeschlagen');
+  if (!res.ok) throw Object.assign(new Error(body.error || 'Anfrage fehlgeschlagen'), { punkt: body.punkt });
   return body;
 }
 
