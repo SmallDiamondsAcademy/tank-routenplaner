@@ -29,9 +29,11 @@ export function speichereName(text) {
 
 /** Begrüßung je nach Tageszeit. */
 export function begruessung(name, stunde = new Date().getHours()) {
-  if (!name) return '';
-  const gruss = stunde < 5 ? 'Gute Nacht' : stunde < 11 ? 'Guten Morgen' : stunde < 18 ? 'Hallo' : 'Guten Abend';
-  return `${gruss}, ${name}`;
+  return name ? `${tagesgruss(stunde)}, ${name}` : '';
+}
+
+export function tagesgruss(stunde = new Date().getHours()) {
+  return stunde < 5 ? 'Gute Nacht' : stunde < 11 ? 'Guten Morgen' : stunde < 18 ? 'Hallo' : 'Guten Abend';
 }
 
 function zeigeGruss() {

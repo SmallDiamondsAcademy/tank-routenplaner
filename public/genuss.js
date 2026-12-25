@@ -8,7 +8,7 @@ import { ARTEN as ERZEUGER, artIcon, artName, ortText } from './hof-arten.js';
 import { ARTEN, DAUER, HOF_ARTEN, PAUSE_MINUTEN, ausflugTage, fernster, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
 import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText } from './hof-core.js';
 import { ausHash, entpacke, packe, dauerText, mitFrischenDaten, umkreis } from './geschenk-core.js';
-import { setupGeschenkHinweis, verschenke } from './geschenk.js';
+import { verschenke } from './geschenk.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { hoefeMitFesten, festZeile } from './hof-feste.js';
 import { REGIONEN, TEILE } from './regionen.js';
@@ -112,6 +112,8 @@ export function setupGenuss() {
     form.elements.region.value = STANDORT;
     if (await useGps(form)) plan(form);
   });
+  // Von der Startseite: Ausflug für sich selbst, ein früherer Geschenk-Modus gilt dann nicht mehr.
+  window.addEventListener('tankplaner:ausflug', () => { schenkModus(false); zeigen(); });
   const zeigen = () => {
     document.querySelector('.tab[data-tab="einkauf"]')?.click();
     setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
@@ -130,7 +132,6 @@ export function setupGenuss() {
     history.replaceState(null, '', `${location.pathname}${VERSCHENKEN[1]}`);
   };
   el.querySelector('[data-schenk-ende]').addEventListener('click', () => { schenkModus(false); zeigen(); });
-  setupGeschenkHinweis(verschenken);
   if (VERSCHENKEN.includes(startHash)) verschenken();
   const empfangen = (g) => { schenkModus(false); zeigen(); try { sessionStorage.setItem(GESCHENK_KEY, packe(g)); } catch { /* egal */ } setupEmpfang(g); };
   const ausLink = ausHash(startHash);

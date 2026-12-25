@@ -7,7 +7,6 @@ import { REGIONEN } from './regionen.js';
 
 export const NAME_MAX = 40;
 export const GRUSS_MAX = 300;
-export const HINWEIS_KEY = 'tankplaner-geschenk-hinweis';
 const MAX_STOPPS = 8; // je Tag, so viele Zwischenziele erlaubt /api/route
 const MAX_LINK = 6000;
 
