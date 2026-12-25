@@ -60,6 +60,10 @@ test('Einlösen: frische Daten zu den Stopps, sonst die von der Karte', () => {
   assert.ok(u.km >= 5 && u.km <= 40);
 });
 
+test('Karte endet mit dem Schlusssatz', () => {
+  assert.match(karteHtml(G), /Ich schenke dir Zeit, Geld und Nachhaltiges\.<\/p>\s*<\/article>$/);
+});
+
 test('Skizze: alle Punkte im Bild, auch bei nur einem Stopp', () => {
   for (const st of [G.tage[0], [stopp(1)], [stopp(1), stopp(1)]]) {
     const p = skizze(st);
