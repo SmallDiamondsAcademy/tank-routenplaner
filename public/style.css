@@ -1615,6 +1615,22 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .waren-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .8rem 0; }
 .waren-wahl .hof-check { min-height: 2.75rem; }
 .melden-dialog .waren-senden { width: 100%; background: var(--ink); color: var(--gold); text-align: center; }
+/* „Weißt du, wann hier offen ist?“ bei Höfen ohne Zeiten */
+.zeiten-felder { display: grid; gap: .6rem; margin: .8rem 0; }
+.zeiten-felder .hof-check { min-height: 2.75rem; }
+.zeiten-zeile { margin: 0 0 .7rem; padding: 0; border: 0; min-width: 0; }
+.zeiten-zeile legend { padding: 0; margin-bottom: .35rem; }
+.zeiten-tage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; }
+.zeiten-tage label { position: relative; display: block; margin: 0; }
+.zeiten-tage input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.zeiten-tage span { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; font-weight: 650; }
+.zeiten-tage input:checked + span { background: var(--ink); color: var(--gold); border-color: var(--gold); }
+.zeiten-tage input:focus-visible + span { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.zeiten-uhr { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .5rem; }
+.zeiten-uhr input { width: 100%; min-width: 0; min-height: 44px; }
+.melden-dialog .zeiten-felder .markt-melden { border: 0; padding: .3rem 0; }
+.meta.small.zeiten-danke { padding: 0; }
+.zeiten-felder [hidden] { display: none; }
 /* Marktsuche nach Ort und Tag */
 .markt-start { display: grid; gap: .5rem; }
 .markt-start button { justify-self: start; }

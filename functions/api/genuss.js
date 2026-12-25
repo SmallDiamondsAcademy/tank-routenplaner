@@ -1,6 +1,7 @@
 import { orteImUmkreis, parseHoflaeden } from '../../lib/hoflaeden.js';
 import { eingetrageneHoefe, hoefeNahe, zusammenfuehren } from '../../lib/hoefe.js';
 import { umkreisBox, zieleImUmkreis, parseZiele } from '../../lib/ausflug.js';
+import { gemeldeteZeiten } from '../../lib/hof-zeiten.js';
 import { deAveragePrice } from '../../lib/de-price.js';
 import { json, error } from '../../lib/http.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
@@ -17,10 +18,11 @@ export async function onRequestGet({ env, request }) {
   const fuel = ['diesel', 'e5', 'e10'].includes(params.get('fuel')) ? params.get('fuel') : 'diesel';
   const sprit = deAveragePrice(fuel) || deAveragePrice('e5');
   const box = umkreisBox(point, km);
-  const [hofErg, zielErg, index] = await Promise.allSettled([
+  const [hofErg, zielErg, index, zeiten] = await Promise.allSettled([
     orteImUmkreis(point, km, { env, request }),
     zieleImUmkreis(box, { env, request }),
     eingetrageneHoefe(env),
+    gemeldeteZeiten(env),
   ]);
   const { elements, fehlt, gruende } = zielErg.status === 'fulfilled' ? zielErg.value : { elements: [], fehlt: ['kultur', 'natur'], gruende: [zielErg.reason] };
   const eigene = hoefeNahe(index.status === 'fulfilled' ? index.value : [], [point], km);
@@ -28,7 +30,7 @@ export async function onRequestGet({ env, request }) {
   if (hofErg.status === 'rejected' && fehlt.length === 2 && !eigene.length) {
     return error('OpenStreetMap-Daten sind gerade nicht erreichbar. Bitte später noch einmal versuchen.', 503);
   }
-  const hoflaeden = parseHoflaeden(zusammenfuehren(osm, eigene, index.status === 'fulfilled' ? index.value : []), [point], [0], { max: 100, maxAbstandKm: km })
+  const hoflaeden = parseHoflaeden(zusammenfuehren(osm, eigene, index.status === 'fulfilled' ? index.value : []), [point], [0], { max: 100, maxAbstandKm: km, zeiten: zeiten.value })
     .sort((a, b) => a.entfernungKm - b.entfernungKm);
   const ziele = parseZiele(elements, point, km);
   return json({

@@ -2,6 +2,7 @@ import { routePoints, routeBoxes, orteAnRoute, parseHoflaeden, parseMaerkte, HOF
 import { eingetrageneHoefe, hoefeNahe, zusammenfuehren } from '../../lib/hoefe.js';
 import { cumulativeKm } from '../../lib/route-pos.js';
 import { gemeldeteWaren } from '../../lib/markt-waren.js';
+import { gemeldeteZeiten } from '../../lib/hof-zeiten.js';
 import { json, error, handleError } from '../../lib/http.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 
@@ -23,16 +24,17 @@ export async function onRequestPost({ request, env }) {
   const cum = cumulativeKm(coords, clampNumber(body.distanceKm, 0, 5000, 0));
   try {
     // Selbst eingetragene Höfe kommen frisch dazu (nicht im Wochen-Zwischenspeicher), damit Freischaltungen gleich wirken.
-    const [{ elements, fehlend, fehler }, index, gemeldet] = await Promise.all([
+    const [{ elements, fehlend, fehler }, index, gemeldet, zeiten] = await Promise.all([
       orteAnRoute(boxes, { env, request }),
       eingetrageneHoefe(env),
       gemeldeteWaren(env),
+      gemeldeteZeiten(env),
     ]);
     const eigene = hoefeNahe(index, points, HOF_RADIUS_M / 1000);
     // OpenStreetMap ganz ausgefallen und kein selbst eingetragener Hof in der Nähe: dann ehrlich einen Fehler melden.
     if (fehler && !eigene.length) throw fehler;
     const maxAbstandKm = HOF_RADIUS_M / 1000;
-    return json({ maerkte: parseMaerkte(elements, coords, cum, { maxAbstandKm, index, gemeldet }), hoflaeden: parseHoflaeden(zusammenfuehren(elements, eigene, index), coords, cum, { maxAbstandKm }), quelle: 'OpenStreetMap', eingetragen: eigene.length, unvollstaendig: fehlend > 0 });
+    return json({ maerkte: parseMaerkte(elements, coords, cum, { maxAbstandKm, index, gemeldet }), hoflaeden: parseHoflaeden(zusammenfuehren(elements, eigene, index), coords, cum, { maxAbstandKm, zeiten }), quelle: 'OpenStreetMap', eingetragen: eigene.length, unvollstaendig: fehlend > 0 });
   } catch (err) {
     return handleError(err);
   }
