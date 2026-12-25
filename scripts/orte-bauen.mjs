@@ -4,7 +4,7 @@
 // Daten © OpenStreetMap-Mitwirkende, ODbL.
 import { createReadStream, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { artAus, FELDER, kachel } from '../lib/orte.js';
+import { artAus, ergaenzeZeiten, FELDER, kachel } from '../lib/orte.js';
 import { istZiel, ZIEL_FELDER } from '../lib/ausflug.js';
 
 const [ordnerOrte, ordnerZiele, ...dateien] = process.argv.slice(2);
@@ -13,6 +13,9 @@ const ausnahmen = new Set(existsSync('scripts/orte-ausnahmen.json') ? JSON.parse
 
 // Erzeuger, die in OpenStreetMap fehlen, von Hand ergänzt (Angaben von der Webseite des Betriebs). Kennung „zusatz-<nummer>“.
 const zusatz = JSON.parse(readFileSync(new URL('./orte-zusatz.json', import.meta.url), 'utf8'));
+
+// Zeiten von den Webseiten der Betriebe (scripts/zeiten-holen.mjs).
+const zeiten = existsSync('scripts/orte-zeiten.json') ? JSON.parse(readFileSync('scripts/orte-zeiten.json', 'utf8')) : {};
 
 const orte = new Map();
 const ziele = new Map();
@@ -94,6 +97,7 @@ const mit = {};
 for (const [, { art, daten }] of [...orte].sort(([a], [b]) => (a < b ? -1 : 1))) {
   const [, lat, lon, tags] = daten;
   if (!tags['addr:city'] && !tags['addr:place']) { const n = naechsteOrtschaft(lat, lon); if (n) tags.nahe = n; }
+  ergaenzeZeiten(daten[0], tags, zeiten);
   const k = kachel(lat, lon);
   if (!kacheln.has(k)) kacheln.set(k, []);
   kacheln.get(k).push(daten);

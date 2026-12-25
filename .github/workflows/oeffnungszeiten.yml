@@ -1,0 +1,35 @@
+# Liest einmal im Monat fehlende Öffnungszeiten von den eigenen Webseiten der Betriebe (Regeln: scripts/zeiten-holen.mjs)
+# und trägt sie in public/orte/ ein. Läuft einen Tag nach „Kartendaten erneuern“.
+name: Öffnungszeiten von Webseiten
+
+on:
+  schedule:
+    - cron: '41 3 3 * *'
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-8lw7ly]
+    paths: [lib/zeiten-webseite.js, scripts/zeiten-holen.mjs]
+
+permissions:
+  contents: write
+
+concurrency: kartendaten-${{ github.ref }}
+
+jobs:
+  lesen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/zeiten-holen.mjs | tee /tmp/lauf.txt
+      - name: Speichern
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/orte scripts/orte-zeiten.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Öffnungszeiten von Webseiten der Betriebe erneuert' -m "$(cat /tmp/lauf.txt)"
+          git push
