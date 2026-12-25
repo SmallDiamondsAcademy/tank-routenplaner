@@ -29,3 +29,11 @@ test('Skripte und QR-Codes sind offline verfügbar', () => {
   const sw = lies('/sw.js');
   for (const f of ['/empfehlen.js', '/empfehlen-core.js', APP_URL.qr, ERSATZ_URL.qr]) assert.ok(sw.includes(`'${f}'`), f);
 });
+
+test('Teilen-Fenster führt auch zu „Zeit verschenken“', () => {
+  const html = lies('/index.html');
+  const fenster = html.slice(html.indexOf('<dialog id="empfehlen"'), html.indexOf('</dialog>'));
+  assert.ok(fenster.includes('id="empfehlen-verschenken"'));
+  // Dieselbe Adresse, auf die genuss.js hört
+  assert.ok(lies('/empfehlen.js').includes("'#verschenken-los'") && lies('/genuss.js').includes("'#verschenken-los'"));
+});
