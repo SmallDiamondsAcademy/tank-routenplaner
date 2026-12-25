@@ -50,6 +50,13 @@ export function nurBestaetigungFehlt(gespeichert) {
   try { return Number(JSON.parse(gespeichert)?.stand) > 0; } catch { return false; }
 }
 
+/** Wer mit einem Geschenk-Link kommt, sieht statt der Tank-Vorstellung gleich den letzten Schritt mit diesem Satz. */
+export function geschenkAnlass(hash = '') {
+  if (hash === '#verschenken-los') return 'Gleich kannst du Zeit verschenken';
+  if (hash.startsWith('#geschenk=')) return 'Gleich geht es zu deinem Geschenk';
+  return '';
+}
+
 const PUNKTE = [
   ['Ohne Konto, ohne Cookies, ohne Tracking und ohne Werbung.', ''],
   ['Start, Ziel und Route', 'gehen an unseren Server und von dort ohne deine IP-Adresse an Kartendienste und Tankerkönig, um Route und Preise zu finden.'],
@@ -134,7 +141,11 @@ function init() {
   let gespeichert = null;
   try { gespeichert = localStorage.getItem(DATENSCHUTZ_KEY); } catch { /* privater Modus */ }
   if (istBestaetigt(gespeichert)) { fertig(); return; }
+  // Der Link /#verschenken steht öffentlich auf Facebook. Wer die App noch nicht kennt, sieht zuerst, worum es geht;
+  // der Knopf dort führt mit #verschenken-los zurück in die App.
+  if (!gespeichert && location.hash === '#verschenken') { location.replace('/verschenken'); return; }
   const startBeiBestaetigung = nurBestaetigungFehlt(gespeichert);
+  const geschenk = geschenkAnlass(location.hash);
 
   const anzahl = SCHRITTE.length + 1;
   const box = document.createElement('div');
@@ -164,7 +175,7 @@ function init() {
       </section>`).join('')}
       <section class="wk-schritt wk-letzt" data-i="${SCHRITTE.length}" aria-hidden="true">
         <div class="wk-worte">
-          <p class="wk-eyebrow">${startBeiBestaetigung ? 'Kurz bestätigen' : 'Fast geschafft'}</p>
+          <p class="wk-eyebrow">${geschenk || (startBeiBestaetigung ? 'Kurz bestätigen' : 'Fast geschafft')}</p>
           <h2>${startBeiBestaetigung ? 'Unsere Datenschutzhinweise <em>sind neu.</em>' : 'Schön, dass du <em>da bist.</em>'}</h2>
           <label class="wk-name">Wie dürfen wir dich nennen?
             <input id="ds-spitzname" maxlength="24" autocomplete="nickname" placeholder="z. B. ${beispielName()}">
@@ -271,7 +282,7 @@ function init() {
     }
   });
 
-  zeige(startBeiBestaetigung ? anzahl - 1 : 0);
+  zeige(startBeiBestaetigung || geschenk ? anzahl - 1 : 0);
   requestAnimationFrame(() => box.classList.add('sichtbar'));
 }
 

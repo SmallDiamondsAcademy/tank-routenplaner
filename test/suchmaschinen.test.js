@@ -20,7 +20,7 @@ test('Sitemap: feste Seiten und alle sichtbaren Höfe', async () => {
 
 test('Sitemap geht auch ohne Speicher', async () => {
   const xml = await (await sitemap({ env: {} })).text();
-  assert.equal(xml.match(/<loc>/g).length, 4);
+  assert.equal(xml.match(/<loc>/g).length, 5);
 });
 
 test('robots.txt nennt die Sitemap', () => {

@@ -3,7 +3,7 @@ import { eingetrageneHoefe } from '../lib/hoefe.js';
 import { hofPfad } from '../public/hof-seite-core.js';
 
 // GET /sitemap.xml: Seitenliste für Suchmaschinen. Neue Höfe stehen automatisch mit drin, sobald sie sichtbar sind.
-const SEITEN = ['/', '/anleitung', '/hof-eintragen', '/hof-anleitung'];
+const SEITEN = ['/', '/anleitung', '/verschenken', '/hof-eintragen', '/hof-anleitung'];
 
 export async function onRequestGet({ env }) {
   const pfade = [...SEITEN, ...(await eingetrageneHoefe(env)).map(hofPfad)];

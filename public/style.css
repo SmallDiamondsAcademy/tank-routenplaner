@@ -1652,7 +1652,7 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .geschenk-hinweis[hidden] { display: none; }
 .geschenk-hinweis .geschenk-knoepfe { display: flex; align-items: center; gap: .9rem; flex: 0 1 auto; }
 .genuss-geschenk { margin: 1rem 0; padding: 1rem; border-radius: 16px; background: var(--amber-soft); border: 1px solid var(--gold-2); }
-.genuss-geschenk[hidden] { display: none; }
+.genuss-geschenk[hidden], #genuss [data-nur-selbst][hidden] { display: none; }
 .genuss-geschenk h3, .genuss-geschenk p { margin: 0 0 .4rem; }
 .geschenk-dialog { overflow-y: auto; }
 .gs-form { display: grid; gap: .8rem; margin: 1rem 0; text-align: left; }

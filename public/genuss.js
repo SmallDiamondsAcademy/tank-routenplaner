@@ -33,6 +33,8 @@ const STANDORT = 'standort'; // Auswahl „Aktueller Standort“ in der Gegend-L
 let gpsStart = null; // { label, coord } aus „Mein Standort“
 let ergebnis = null; // { start, tage: [{ ...plan, route }], alle, ziele, raus, … }
 let beschaeftigt = false;
+const VERSCHENKEN = ['#verschenken', '#verschenken-los']; // der geteilte Link und der Knopf auf der Seite /verschenken
+let schenken = false; // über „Zeit verschenken“ gekommen: der Bereich spricht vom Geschenk
 // Vor allem anderen lesen: Beim Reiterwechsel räumt die App den Teil hinter dem # auf.
 const startHash = typeof location === 'undefined' ? '' : location.hash;
 let karten = [];
@@ -45,12 +47,17 @@ export function setupGenuss() {
   const hofArten = new Set(saved.hofArten || HOF_ARTEN);
   const heute = isoTag(new Date());
   el.innerHTML = `
-    <h2><span class="h-icon" aria-hidden="true">🍯</span> Genussrouten</h2>
-    <p class="meta">Nicht wissen, was man unternehmen soll? Die App stellt dir einen Ausflug zusammen: besondere Hofläden mit Spezialitäten der Region,
+    <div id="genuss-schenk-modus" class="genuss-geschenk" hidden>
+      <h2><span class="h-icon" aria-hidden="true">🎁</span> Zeit verschenken</h2>
+      <p>Plane hier den Ausflug, den du verschenken möchtest. Danach schreibst du deinen Gruß und verschickst ihn als Geschenkkarte.</p>
+      <button type="button" class="ghost compact" data-schenk-ende>Doch für mich selbst planen</button>
+    </div>
+    <h2 data-nur-selbst><span class="h-icon" aria-hidden="true">🍯</span> Genussrouten</h2>
+    <p class="meta" data-nur-selbst>Nicht wissen, was man unternehmen soll? Die App stellt dir einen Ausflug zusammen: besondere Hofläden mit Spezialitäten der Region,
       Hoffesten und Saison-Specials, dazu Aussichtspunkte, Burgen, Museen, Seen und Natur in der Nähe. Als Rundfahrt mit Uhrzeiten, los geht's per Live-Fahrt.</p>
     <div id="genuss-geschenk" class="genuss-geschenk" hidden></div>
-    <button type="button" class="primary genuss-jetzt" data-genuss-jetzt>📍 Was ist jetzt bei mir offen?</button>
-    <p class="meta genuss-oder">Ein Tipp genügt, oder stell dir den Ausflug selbst zusammen:</p>
+    <button type="button" class="primary genuss-jetzt" data-nur-selbst data-genuss-jetzt>📍 Was ist jetzt bei mir offen?</button>
+    <p class="meta genuss-oder" data-nur-selbst>Ein Tipp genügt, oder stell dir den Ausflug selbst zusammen:</p>
     <form id="genuss-form" class="tour-form genuss-form">
       <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse oder ein Ort" autocomplete="street-address" value="${esc(saved.start || '')}"></label>
       <div class="row genuss-start-knoepfe">
@@ -109,9 +116,23 @@ export function setupGenuss() {
     document.querySelector('.tab[data-tab="einkauf"]')?.click();
     setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
   };
-  setupGeschenkHinweis(zeigen);
-  if (startHash === '#verschenken') zeigen();
-  const empfangen = (g) => { zeigen(); try { sessionStorage.setItem(GESCHENK_KEY, packe(g)); } catch { /* egal */ } setupEmpfang(g); };
+  const schenkModus = (an) => {
+    schenken = an;
+    el.querySelector('#genuss-schenk-modus').hidden = !an;
+    el.querySelectorAll('[data-nur-selbst]').forEach((x) => { x.hidden = an; });
+    form.querySelector('[type=submit]').textContent = an ? 'Ausflug zum Verschenken planen' : 'Genussroute planen';
+    if (ergebnis) render({ springe: false });
+  };
+  const verschenken = () => {
+    zeigen();
+    schenkModus(true);
+    // Der Reiterwechsel räumt die Adresse auf. Hier bleibt sie stehen, damit ein Neuladen (auch nach einem Update) wieder hier landet.
+    history.replaceState(null, '', `${location.pathname}${VERSCHENKEN[1]}`);
+  };
+  el.querySelector('[data-schenk-ende]').addEventListener('click', () => { schenkModus(false); zeigen(); });
+  setupGeschenkHinweis(verschenken);
+  if (VERSCHENKEN.includes(startHash)) verschenken();
+  const empfangen = (g) => { schenkModus(false); zeigen(); try { sessionStorage.setItem(GESCHENK_KEY, packe(g)); } catch { /* egal */ } setupEmpfang(g); };
   const ausLink = ausHash(startHash);
   let gemerkt = null; // nach einem automatischen Update der App: das Geschenk bleibt da
   try { gemerkt = entpacke(sessionStorage.getItem(GESCHENK_KEY)); } catch { /* egal */ }
@@ -120,7 +141,7 @@ export function setupGenuss() {
   window.addEventListener('hashchange', () => {
     const g = ausHash(location.hash);
     if (g) empfangen(g);
-    else if (location.hash === '#verschenken') zeigen();
+    else if (VERSCHENKEN.includes(location.hash)) verschenken();
   });
 }
 
@@ -465,7 +486,11 @@ function render({ springe = true } = {}) {
   const imPlan = new Set(tage.flatMap((t) => t.stopps.map((s) => s.item.id)));
   const feste = hoefeMitFesten(alle.filter((h) => !imPlan.has(h.id)), { max: 3 });
   const regionen = regionenBei(um, d.km);
+  const schenkBox = `<div class="genuss-schenken"><div><strong>🎁 Diesen Ausflug verschenken</strong>
+      <span class="meta">Mit deinem Gruß als Geschenkkarte, zum Beispiel per WhatsApp.</span></div>
+      <button type="button" class="primary compact" data-genuss-schenken>Zeit verschenken</button></div>`;
   out.innerHTML = `
+    ${schenken && !geschenk ? schenkBox : ''}
     ${regionen.length ? `<div class="genuss-region-box"><strong>🗺️ Typisch für die Gegend:</strong>
       ${regionen.map(({ region, dinge }) => `${esc(region.name)}: ${dinge.slice(0, 4).map((x) => `${x.icon} ${esc(x.text)}`).join(', ')}`).join(' · ')}</div>` : ''}
     ${tage.map((t, i) => {
@@ -496,9 +521,7 @@ function render({ springe = true } = {}) {
         </div>
       </section>`;
     }).join('')}
-    ${geschenk ? '' : `<div class="genuss-schenken"><div><strong>🎁 Diesen Ausflug verschenken</strong>
-      <span class="meta">Mit deinem Gruß als Geschenkkarte, zum Beispiel per WhatsApp.</span></div>
-      <button type="button" class="primary compact" data-genuss-schenken>Zeit verschenken</button></div>`}
+    ${geschenk || schenken ? '' : schenkBox}
     ${feste.length ? `<div class="hof-specials-route hof-feste-route"><h3><span aria-hidden="true">🎪</span> Hoffeste in der Gegend</h3>
       ${feste.map(({ hof: h, fest: f }) => `<p><strong>${esc(h.name)}</strong> ${h.ort ? `<span class="meta">${esc(h.ort)}</span>` : ''}<br>${esc(festZeile(f))}${f.text ? ` · <span class="meta">${esc(f.text)}</span>` : ''}</p>`).join('')}</div>` : ''}
     <p class="meta">Die Fahrzeiten kommen aus der Strecke, die Aufenthalte sind typische Werte. Höfe und Museen, die bei deiner Ankunft sicher zu haben, plant die App nicht ein, auch an Feiertagen. Öffnungszeiten kleiner Höfe trotzdem bitte vorher prüfen.
