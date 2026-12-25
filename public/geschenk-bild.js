@@ -33,5 +33,6 @@ export function karteHtml(g) {
         <ol class="gk-stopps" start="${ab}">${t.map((s, n) => `<li><b>${ab + n}</b><span aria-hidden="true">${icon(s)}</span> <span>${esc(s.name)}</span></li>`).join('')}</ol>`;
       }).join('')}
     </section>
+    <p class="gk-schluss">Ich schenke dir Zeit, Geld und Nachhaltiges.</p>
   </article>`;
 }
