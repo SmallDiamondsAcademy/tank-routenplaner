@@ -37,7 +37,7 @@ test('Einkaufsplan: Höfe mit Umweg, unbekannte Öffnungszeiten ehrlich benannt,
 test('Formular fragt vor dem Absenden, und die App lädt das Modul auch offline', () => {
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.ok(html.indexOf('id="einkauf-frage"') > html.indexOf('id="plan"'));
-  assert.ok(html.indexOf('id="einkauf-frage"') < html.indexOf('type="submit"'));
+  assert.ok(html.indexOf('id="einkauf-frage"') < html.indexOf('type="submit"', html.indexOf('id="plan"')));
   assert.ok(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8').includes("'/einkauf-frage.js'"));
 });
 

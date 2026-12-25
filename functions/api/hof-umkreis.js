@@ -2,6 +2,7 @@ import { orteImUmkreis, parseHoflaeden, parseMaerkte } from '../../lib/hoflaeden
 import { eingetrageneHoefe, hoefeNahe, zusammenfuehren } from '../../lib/hoefe.js';
 import { deAveragePrice } from '../../lib/de-price.js';
 import { gemeldeteWaren } from '../../lib/markt-waren.js';
+import { gemeldeteZeiten } from '../../lib/hof-zeiten.js';
 import { json, error, handleError } from '../../lib/http.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 
@@ -17,14 +18,15 @@ export async function onRequestGet({ request, env }) {
   const fuel = ['diesel', 'e5', 'e10'].includes(params.get('fuel')) ? params.get('fuel') : 'diesel';
   const sprit = deAveragePrice(fuel) || deAveragePrice('e5');
   try {
-    const [value, index, gemeldet] = await Promise.all([
+    const [value, index, gemeldet, zeiten] = await Promise.all([
       orteImUmkreis(point, km, { env, request }),
       eingetrageneHoefe(env),
       gemeldeteWaren(env),
+      gemeldeteZeiten(env),
     ]);
     const eigene = hoefeNahe(index, [point], km);
     // Ein einzelner „Routenpunkt“ zu Hause: detourKm ist dann die Fahrt hin und zurück.
-    const hoflaeden = parseHoflaeden(zusammenfuehren(value, eigene, index), [point], [0], { max: 120, maxAbstandKm: km }).sort((a, b) => a.entfernungKm - b.entfernungKm);
+    const hoflaeden = parseHoflaeden(zusammenfuehren(value, eigene, index), [point], [0], { max: 120, maxAbstandKm: km, zeiten }).sort((a, b) => a.entfernungKm - b.entfernungKm);
     const maerkte = parseMaerkte(value, [point], [0], { maxAbstandKm: km, index, gemeldet }).sort((a, b) => a.entfernungKm - b.entfernungKm);
     return json({ hoflaeden, maerkte, sprit: sprit && { price: sprit.price, date: sprit.date, fuel }, quelle: 'OpenStreetMap' });
   } catch (err) {

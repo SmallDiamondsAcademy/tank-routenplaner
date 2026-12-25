@@ -1,0 +1,80 @@
+/* ---------- Startseite: Landschaft mit goldener Straße, Gruß, Frage und fünf Wünsche ---------- */
+.top h1 a { color: inherit; text-decoration: none; }
+.brand img[data-zum-start] { cursor: pointer; }
+.zum-start { display: inline-flex; align-items: center; gap: .3rem; margin-top: .1rem; padding: .3rem .4rem .3rem 0; font-size: .82rem; font-weight: 600; color: var(--gold); text-decoration: none; }
+.zum-start svg { width: 1em; height: 1em; }
+.zum-start:hover { text-decoration: underline; }
+body[data-ansicht="start"] .zum-start, body[data-ansicht="start"] .gruss,
+body:not([data-ansicht="start"])[data-ansicht] .tagline,
+body:not([data-ansicht="start"]) .start-kopf { display: none; }
+
+body[data-ansicht="start"] .top {
+  padding-bottom: 5.4rem;
+  background:
+    linear-gradient(180deg, rgba(8, 17, 14, .86) 0%, rgba(8, 17, 14, .5) 24%, rgba(8, 17, 14, .08) 42%, rgba(8, 17, 14, .66) 72%, rgba(8, 17, 14, .8) 100%),
+    url("/start/sommer.webp") 58% 50% / cover no-repeat, var(--brand-800);
+}
+body[data-ansicht="start"].winter .top {
+  background:
+    linear-gradient(180deg, rgba(9, 15, 28, .86) 0%, rgba(9, 15, 28, .5) 24%, rgba(9, 15, 28, .08) 42%, rgba(9, 15, 28, .62) 72%, rgba(9, 15, 28, .8) 100%),
+    url("/start/winter.webp") 58% 50% / cover no-repeat, #1a2740;
+}
+.start-kopf { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding-top: 7.4rem; text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 2px 22px rgba(0, 0, 0, .65); animation: rise .9s var(--ease) both; }
+.start-gruss { margin: 0 0 .35rem; font-size: 1rem; font-weight: 600; color: #f4e3b8; overflow-wrap: anywhere; }
+.start-kopf h2 { margin: 0; max-width: 13em; font-size: clamp(1.9rem, 8.6vw, 3.1rem); font-weight: 500; line-height: 1.08; letter-spacing: -.02em; color: #fffaf0; font-variation-settings: "opsz" 144, "SOFT" 50; text-wrap: balance; }
+.start-kopf h2 em { color: var(--gold); font-style: normal; }
+
+.vorhaben-liste { position: relative; z-index: 1; list-style: none; margin: -3.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.vorhaben { position: relative; display: grid; border-radius: var(--radius); background: var(--card); border: var(--hair); box-shadow: var(--shadow); animation: rise .7s var(--ease) both; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+.vorhaben:nth-child(2) { animation-delay: .07s; } .vorhaben:nth-child(3) { animation-delay: .13s; }
+.vorhaben:nth-child(4) { animation-delay: .19s; } .vorhaben:nth-child(5) { animation-delay: .25s; }
+.vh-knopf { display: grid; align-content: start; gap: .8rem; width: 100%; padding: 1.05rem 1rem 1.1rem; background: none; color: var(--text); text-align: left; border-radius: inherit; }
+.vh-bild { width: 54px; height: 54px; stroke-width: 1.9; color: var(--accent); }
+.vh-bild .g { fill: color-mix(in srgb, var(--amber) 38%, transparent); stroke: none; }
+.vh-bild .a { stroke: var(--amber); stroke-width: 2.3; }
+.vh-text { display: grid; gap: .3rem; min-width: 0; }
+.vh-text strong { font-family: var(--serif); font-size: 1.14rem; font-weight: 500; line-height: 1.22; letter-spacing: -.01em; hyphens: manual; overflow-wrap: anywhere; }
+.vh-text > span { font-size: .84rem; line-height: 1.4; color: var(--muted); }
+.vh-pfeil, .vh-zuletzt, .vh-ziel { display: none; }
+@media (hover: hover) { .vorhaben:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--amber) 60%, transparent); } }
+
+/* Der erste Wunsch: groß, in Tinte und Gold */
+.vorhaben:first-child { grid-column: 1 / -1; color: #f4efe3; border: 1px solid rgba(227, 197, 131, .4); background: radial-gradient(90% 150% at 100% 0%, rgba(64, 140, 112, .42), transparent 62%), linear-gradient(160deg, var(--brand-800), var(--brand-900)); box-shadow: var(--shadow-lg); }
+.vorhaben:first-child .vh-knopf { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.05rem; padding: 1.25rem 1.15rem; color: inherit; }
+.vorhaben:first-child .vh-bild { width: 62px; height: 62px; color: #f4efe3; }
+.vorhaben:first-child .vh-bild .a { stroke: var(--gold); }
+.vorhaben:first-child .vh-bild .g { fill: rgba(227, 197, 131, .38); }
+.vorhaben:first-child .vh-text strong { font-size: 1.4rem; line-height: 1.16; }
+.vorhaben:first-child .vh-text > span { color: rgba(244, 239, 227, .78); font-size: .9rem; }
+.vorhaben:first-child .vh-pfeil { display: block; color: var(--gold); }
+.kennt-dich .vorhaben:first-child .vh-zuletzt { display: block; font-size: .78rem; font-weight: 600; color: var(--gold); }
+.kennt-dich .vorhaben:first-child .vh-ziel { display: flex; gap: .55rem; padding: 0 1.15rem 1.2rem; }
+.vh-ziel label { min-width: 0; }
+.vh-weiter { flex: none; display: grid; place-items: center; width: 52px; min-height: 52px; background: var(--gold); color: var(--on-gold); }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.start-fuss { margin: 1.3rem 0 .4rem; text-align: center; font-size: .84rem; color: var(--muted); }
+
+#tour, #markt, #genuss { scroll-margin-top: 1rem; }
+.schneit .vorhaben:first-child::before { left: 14px; right: 14px; }
+
+@media (max-width: 699px) and (max-height: 700px) { .start-kopf { padding-top: 4.4rem; } }
+@media (max-width: 340px) { .start-kopf { padding-top: 2.2rem; } }
+@media (max-width: 330px) {
+  .vorhaben-liste { grid-template-columns: minmax(0, 1fr); }
+  .vorhaben:not(:first-child) .vh-knopf { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .vorhaben:first-child .vh-knopf { gap: .8rem; padding-inline: .9rem; }
+  .vorhaben:first-child .vh-bild { width: 48px; height: 48px; }
+  .vorhaben:first-child .vh-text strong { font-size: 1.22rem; }
+  .vorhaben:first-child .vh-pfeil { display: none; }
+}
+@media (min-width: 700px) {
+  body[data-ansicht="start"] .top { padding-bottom: 7rem; }
+  body[data-ansicht="start"] .top, body[data-ansicht="start"].winter .top { background-position: 50% 0, 50% 46%; }
+  .start-kopf { padding-top: 9.5rem; }
+  .vorhaben-liste { margin-top: 1.5rem; gap: 1rem; }
+  .vh-knopf { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.1rem; padding: 1.35rem 1.3rem; }
+  .vorhaben:first-child .vh-knopf { padding: 1.6rem 1.7rem; }
+  .vorhaben:first-child .vh-text strong { font-size: 1.7rem; }
+  .kennt-dich .vorhaben:first-child .vh-ziel { padding: 0 1.7rem 1.6rem; }
+  #tour, #markt, #genuss { scroll-margin-top: 5.5rem; }
+}
