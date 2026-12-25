@@ -5,7 +5,7 @@
 // Gespeichert werden nur Zeiten, Adresse der Seite und Datum; die Seiten selbst nie.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { artAus, ergaenzeZeiten } from '../lib/orte.js';
-import { zeitenAus, robotsErlaubt, vorbehalten } from '../lib/zeiten-webseite.js';
+import { zeitenAus, hinderung, robotsErlaubt, vorbehalten } from '../lib/zeiten-webseite.js';
 
 const NAME = 'oeffnungszeiten-leser';
 const AGENT = `${NAME}/1.0`;
@@ -95,12 +95,13 @@ async function betrieb({ u, d }) {
       }
     }
   }
-  const { plan, grund } = zeitenAus(seiten);
+  const { plan, grund } = zeitenAus(seiten, (z) => { const h = hinderung(z); hindernisse[h] = (hindernisse[h] || 0) + 1; });
   return plan ? { grund, plan, seite: seite || u.href } : { grund };
 }
 
 const neu = {};
 const gruende = {};
+const hindernisse = {};
 let naechster = 0;
 await Promise.all(Array.from({ length: GLEICHZEITIG }, async () => {
   while (naechster < liste.length) {
@@ -114,6 +115,7 @@ await Promise.all(Array.from({ length: GLEICHZEITIG }, async () => {
   }
 }));
 console.log(`${kandidaten.length} Betriebe ohne Zeiten mit eigener Webseite, ${liste.length} geprüft`, gruende);
+console.log('Häufigste Hindernisse:', Object.entries(hindernisse).filter(([, n]) => n > 2).sort((a, b) => b[1] - a[1]).slice(0, 80).map(([w, n]) => `${w} ${n}`).join(' · '));
 
 const sortiert = Object.fromEntries(Object.entries(neu).sort(([a], [b]) => (a < b ? -1 : 1)));
 writeFileSync(ZIEL, `{\n${Object.entries(sortiert).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);

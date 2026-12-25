@@ -17,11 +17,23 @@ test('Zeiten von der Webseite: übliche Schreibweisen', () => {
   assert.equal(plan('<h2>Öffnungszeiten</h2>Mo, Mi, Fr 9-18 Uhr'), 'Mo 09:00-18:00; We 09:00-18:00; Fr 09:00-18:00');
 });
 
+test('Zusätze, die nichts ändern: Termine, Feiertage, vormittags', () => {
+  const soll = 'Mo-Fr 09:00-18:00';
+  for (const z of ['Mo-Fr 9-18 Uhr und nach Vereinbarung', 'Mo-Fr 9-18 Uhr</p><p>Samstag nach telefonischer Vereinbarung', 'Mo-Fr 9-18 Uhr</p><p>Sonn- und Feiertage geschlossen',
+    'Mo-Fr 9-18 Uhr</p><p>An Feiertagen geschlossen', 'Mo-Fr 9-18 Uhr</p><p>sowie nach Absprache']) assert.equal(plan(`<h2>Öffnungszeiten</h2><p>${z}</p>`), soll, z);
+  assert.equal(plan('<h2>Öffnungszeiten</h2><p>Montag bis Freitag</p><p>vormittags</p><p>9:00 – 12:00 Uhr</p><p>nachmittags</p><p>13:00 – 17:00 Uhr</p>'), 'Mo-Fr 09:00-12:00,13:00-17:00');
+  assert.equal(plan('<h2>Öffnungszeiten</h2><p>Sa, So und Feiertage 10-18 Uhr</p>'), 'Sa,Su 10:00-18:00');
+});
+
 test('Zeiten von der Webseite: im Zweifel nichts', () => {
   for (const html of [
     '<h2>Öffnungszeiten</h2><p>April bis Oktober</p><p>Mo-Fr 9-18 Uhr</p>',
     '<h2>Öffnungszeiten</h2><p>Mo-Fr 9-18 Uhr</p><p>Im Winter bis 17 Uhr</p>',
-    '<h2>Öffnungszeiten</h2><p>Mo-Fr 9-18 Uhr und nach Vereinbarung</p>',
+    '<h2>Öffnungszeiten</h2><p>Mo-Fr 9-18 Uhr nur nach Vereinbarung</p>',
+    '<h2>Öffnungszeiten</h2><p>Nach Vereinbarung Mo-Fr 9-18 Uhr</p>',
+    '<h2>Öffnungszeiten</h2><p>Mo-Fr</p><p>9-12 Uhr</p><p>irgendwann</p><p>13-17 Uhr</p>',
+    '<h2>Öffnungszeiten</h2><p>Fr, Sa 18:00 - 24:00</p>',
+    '<h2>Öffnungszeiten</h2><p>Aktuelle Zeiten entnehmen Sie bitte dem Kalender</p><p>Fr 9-18 Uhr</p>',
     '<h2>Öffnungszeiten Café</h2><p>Sa 14-18 Uhr</p>',
     '<h2>Öffnungszeiten</h2><p>Jeden ersten Samstag 9-12 Uhr</p>',
     '<h2>Öffnungszeiten</h2><p>Freitag ab 14 Uhr</p>',
