@@ -13,6 +13,7 @@ export function verschenke(geplant) {
   tour = geplant;
   if (!dialog) baue();
   dialog.querySelector('.gs-status').textContent = '';
+  dialog.querySelector('.gs-form').elements.geheim.checked = Boolean(tour.geheim);
   frisch();
   dialog.showModal();
   dialog.scrollTop = 0;
@@ -34,6 +35,7 @@ function baue() {
         ${Object.entries(ANLAESSE).map(([id, a]) => `<label class="hof-check"><input type="radio" name="anlass" value="${id}" ${id === anlass ? 'checked' : ''}> <span>${a.icon} ${a.label}</span></label>`).join('')}
       </fieldset>
       <label>Dein Gruß <textarea name="gruss" rows="4" maxlength="${GRUSS_MAX}">${GRUESSE[anlass]}</textarea></label>
+      <label class="check"><input type="checkbox" name="geheim"> <span>Ziele geheim halten: Sie zeigen sich erst unterwegs.</span></label>
     </form>
     <button type="button" class="primary gs-teilen">Jetzt verschicken</button>
     <div class="empfehlen-knoepfe">
@@ -65,7 +67,7 @@ function baue() {
 
 function geschenk() {
   const f = dialog.querySelector('.gs-form').elements;
-  return ausTour(tour, { von: f.von.value, fuer: f.fuer.value, gruss: f.gruss.value, anlass: f.anlass.value });
+  return ausTour(tour, { von: f.von.value, fuer: f.fuer.value, gruss: f.gruss.value, anlass: f.anlass.value, geheim: f.geheim.checked });
 }
 
 function text() {

@@ -140,7 +140,7 @@
 ["way-309850523",53.33931,9.83775,{"name":"FRITZ' HOFF","operator":"FRITZ' HOFF GbR","shop":"farm","organic":"yes","website":"http://www.fritz-hoff.de/","addr:street":"Meilsener Straße","addr:housenumber":"1","addr:city":"Buchholz in der Nordheide"}],
 ["way-370475665",53.29542,9.97259,{"shop":"farm","nahe":"Asendorf"}],
 ["way-393658848",53.42181,9.79882,{"name":"Kartoffelhof Prigge","operator":"Nils Prigge","shop":"farm","organic":"yes","opening_hours":"24/7","nahe":"Schwiederstorf"}],
-["way-399129399",53.21775,9.71573,{"shop":"farm","opening_hours":"Mo-Su 0:00-24:00","addr:street":"Wümmegrund","addr:housenumber":"1","addr:city":"Otter"}],
+["way-399129399",53.21775,9.71573,{"shop":"farm","opening_hours":"Mo-Su 00:00-24:00","addr:street":"Wümmegrund","addr:housenumber":"1","addr:city":"Otter"}],
 ["way-928934851",53.3664,9.93313,{"name":"Löscher Spargel und Erdbeeren","shop":"farm","opening_hours":"Mo-Su,PH 00:00-00:00","nahe":"Klecken"}],
 ["way-994029051",53.4501,9.78911,{"name":"Zum Dorfkrug Landhof","operator":"Zum Dorfkrug","shop":"farm","opening_hours":"Mo-Su 11:00-18:30","website":"https://landhof.zum-dorfkrug.de/","addr:street":"Höftenberg","addr:housenumber":"2","addr:city":"Neu Wulmstorf"}]
 ]

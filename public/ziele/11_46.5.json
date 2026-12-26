@@ -6,7 +6,7 @@
 ["node-12457444366",46.87877,11.08882,{"name":"Äußere Schwenzerspitze","natural":"peak","wikidata":"Q31636337"}],
 ["node-12477871728",46.96105,11.19217,{"name":"Becher - Bicchiere","natural":"peak","wikidata":"Q100293722"}],
 ["node-1371834816",46.95787,11.12963,{"name":"Gamsplatzl","tourism":"viewpoint"}],
-["node-1375008333",46.97763,11.03813,{"name":"Söldenkogel - Gipfelkreuz","tourism":"viewpoint"}],
+["node-1375008333",46.97763,11.03813,{"name":"Söldenkogel - Gipfelkreuz","tourism":"viewpoint","man_made":"cross"}],
 ["node-14085643890",46.96395,11.14964,{"name":"Zuckerhütl - Westgipfel","natural":"peak","wikidata":"Q874400","wikipedia":"de:Pfaffenschneide"}],
 ["node-1828430181",46.96254,11.20702,{"name":"Roter Grat - Cresta Rossa","natural":"peak","wikidata":"Q2168372","wikipedia":"de:Roter Grat"}],
 ["node-1837681545",46.97381,11.1072,{"name":"Kleiner Isidor","natural":"peak","wikidata":"Q110725923"}],

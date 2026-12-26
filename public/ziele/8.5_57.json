@@ -1,5 +1,6 @@
 [
 ["node-10111079067",57.08405,8.62752,{"name":"Udsigtsplatform Sårup","tourism":"viewpoint"}],
+["node-11078943969",57.09407,8.71411,{"name":"Kaniner","tourism":"zoo"}],
 ["node-1589425167",57.04553,8.61304,{"name":"Isbjerg","tourism":"viewpoint","natural":"peak"}],
 ["node-1589505632",57.05204,8.667,{"name":"Udsigt over Langsande","tourism":"viewpoint"}],
 ["node-1612174393",57.02692,8.62588,{"name":"Atterhøj","tourism":"viewpoint"}],
@@ -8,15 +9,21 @@
 ["relation-1879847",57.01998,8.91708,{"name":"Arup Vejle","natural":"water","water":"lake","wikidata":"Q23750342","wikipedia":"da:Arup Vejle"}],
 ["relation-1979034",57.00021,8.81677,{"name":"Lønnerup Fjord","natural":"water","water":"lake","wikidata":"Q12325413"}],
 ["relation-6317301",57.0534,8.96268,{"name":"Tømmerby Fjord","natural":"water","water":"lake","wikidata":"Q23734778","wikipedia":"da:Tømmerby Fjord"}],
+["way-1005632543",57.06279,8.88776,{"name":"Udkikstårn","man_made":"tower","tower:type":"observation"}],
 ["way-109491312",57.05485,8.59869,{"name":"Hykær","natural":"water","water":"lake","wikidata":"Q23746876"}],
+["way-1158410662",57.09515,8.71503,{"name":"Geder","tourism":"zoo","natural":"grassland"}],
 ["way-122962102",57.11206,8.59878,{"name":"The old Boat House","tourism":"museum"}],
 ["way-122962105",57.12084,8.61641,{"name":"Bunkermuseum Hanstholm","tourism":"museum","wikidata":"Q56528266","wikipedia":"da:Bunkermuseum Hanstholm","description":"Bunkermuseum","website":"https://bunkermuseumhanstholm.dk/","opening_hours":"Feb-Nov Mo-Su 10:00-16:00; Jun-Aug 10:00-17:00"}],
 ["way-151529061",57.06377,8.60793,{"name":"Blegsø","natural":"water","water":"lake","wikidata":"Q23750475"}],
 ["way-154279497",57.01458,8.55846,{"name":"Vandet Sø","natural":"water","water":"lake","wikidata":"Q23734931","wikipedia":"da:Vandet Sø"}],
+["way-156617357",57.03717,8.93266,{"name":"Tømmerbytårnet","leisure":"bird_hide","man_made":"tower","tower:type":"observation"}],
 ["way-166207307",57.07545,8.95817,{"name":"Kirsten Kjær Museum","tourism":"museum","wikidata":"Q29917905","wikipedia":"da:Kirsten Kjærs Museum","website":"https://www.kkmuseum.dk/"}],
 ["way-379676290",57.12062,8.61766,{"name":"Hanstholm Batterie II","historic":"castle","castle_type":"fortress"}],
 ["way-379676291",57.10583,8.58731,{"name":"Friluftsmuseet Batteri \"Hanstholm I\"","tourism":"museum","website":"https://nationalparkthy.dk/oplev-nationalparken/det-skal-du-ogsaa-se/batteri-1","opening_hours":"24/7"}],
 ["way-4124373",57.00979,8.87127,{"name":"Østerild Fjord","natural":"water","water":"lake","wikidata":"Q12342129","wikipedia":"da:Østerild Fjord"}],
+["way-456191103",57.11271,8.59855,{"name":"Hanstholm Fyr","tourism":"attraction","historic":"yes","wikidata":"Q723232","wikipedia":"da:Hanstholm Fyr","man_made":"lighthouse"}],
+["way-484233243",57.01667,8.88019,{"name":"Østerildtårnet","leisure":"bird_hide","man_made":"tower","tower:type":"observation"}],
+["way-486318757",57.07353,8.69012,{"name":"Thy Karting Center","leisure":"sports_centre","website":"https://thymotorsport.dk/","sport":"karting"}],
 ["way-702182222",57.06391,8.62005,{"name":"Tormål","natural":"water","water":"lake","wikidata":"Q23734791"}],
 ["way-99553906",57.08174,8.79505,{"name":"Vullum Sø","natural":"water","water":"lake","wikidata":"Q23732958","wikipedia":"da:Vullum Sø"}]
 ]

@@ -5,9 +5,9 @@
 // Fertige Ausflüge kann man als Geschenkkarte verschicken (geschenk.js), geschenkte ab dem eigenen Start planen.
 // Gespeichert wird nur auf diesem Gerät: eingetippter Startort, Dauer, Tag und Interessen (nie der GPS-Standort).
 import { ARTEN as ERZEUGER, artIcon, artName, ortText } from './hof-arten.js';
-import { ARTEN, DAUER, HOF_ARTEN, PAUSE_MINUTEN, ausflugTage, fernster, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
+import { ARTEN, DAUER, HOF_ARTEN, MIT_ZEITEN, PAUSE_MINUTEN, ausflugTage, fernster, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
 import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText } from './hof-core.js';
-import { ausHash, entpacke, packe, dauerText, mitFrischenDaten, umkreis } from './geschenk-core.js';
+import { ausHash, entpacke, packe, dauerText, themenText, mitFrischenDaten, umkreis } from './geschenk-core.js';
 import { verschenke } from './geschenk.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { hoefeMitFesten, festZeile } from './hof-feste.js';
@@ -36,6 +36,7 @@ const STANDORT = 'standort'; // Auswahl „Aktueller Standort“ in der Gegend-L
 let gpsStart = null; // { label, coord } aus „Mein Standort“
 let ergebnis = null; // { start, tage: [{ ...plan, route }], alle, ziele, raus, … }
 let beschaeftigt = false;
+const melden = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
 const VERSCHENKEN = ['#verschenken', '#verschenken-los']; // der geteilte Link und der Knopf auf der Seite /verschenken
 let schenken = false; // über „Zeit verschenken“ gekommen: der Bereich spricht vom Geschenk
 // Vor allem anderen lesen: Beim Reiterwechsel räumt die App den Teil hinter dem # auf.
@@ -46,13 +47,14 @@ export function setupGenuss() {
   const el = $('#genuss');
   if (!el) return;
   const saved = loadSaved();
-  const interessen = new Set(saved.interessen || Object.keys(ARTEN));
+  const interessen = new Set(saved.interessen || Object.keys(ARTEN).filter((id) => !ARTEN[id].wunsch));
   const hofArten = new Set(saved.hofArten || HOF_ARTEN);
   const heute = isoTag(new Date());
   el.innerHTML = `
     <div id="genuss-schenk-modus" class="genuss-geschenk" hidden>
       <h2><span class="h-icon" aria-hidden="true">🎁</span> Zeit verschenken ${hilfeKnopf('verschenken')}</h2>
       <p>Plane hier den Ausflug, den du verschenken möchtest. Danach schreibst du deinen Gruß und verschickst ihn als Geschenkkarte.</p>
+      <button type="button" class="primary compact" data-schenk-thema>Überraschungstag nach Themen</button>
       <button type="button" class="ghost compact" data-schenk-ende>Doch für mich selbst planen</button>
     </div>
     <h2 data-nur-selbst><span class="h-icon" aria-hidden="true">🍯</span> Genussrouten ${hilfeKnopf('genuss')}</h2>
@@ -135,6 +137,7 @@ export function setupGenuss() {
     history.replaceState(null, '', `${location.pathname}${VERSCHENKEN[1]}`);
   };
   el.querySelector('[data-schenk-ende]').addEventListener('click', () => { schenkModus(false); zeigen(); });
+  el.querySelector('[data-schenk-thema]').addEventListener('click', () => melden('tankplaner:ueberraschung'));
   if (VERSCHENKEN.includes(startHash)) verschenken();
   const empfangen = (g) => { schenkModus(false); zeigen(); try { sessionStorage.setItem(GESCHENK_KEY, packe(g)); } catch { /* egal */ } setupEmpfang(g); };
   const ausLink = ausHash(startHash);
@@ -193,13 +196,13 @@ async function startOrt(form) {
   return ort(text);
 }
 
-async function ort(text) {
+export async function ort(text) {
   const body = await getJson(`/api/geocode?q=${encodeURIComponent(text)}`);
   if (!body.results?.length) throw new Error(`„${text}“ wurde nicht gefunden.`);
   return body.results[0];
 }
 
-const isoTag = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const isoTag = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 async function plan(form) {
   if (beschaeftigt) return;
@@ -247,14 +250,14 @@ async function plan(form) {
 const andereTage = (i) => ergebnis.tage.flatMap((t, n) => (n === i ? [] : t.stopps.map((s) => s.item.id)));
 
 // Immer nur eine Berechnung zur Zeit; Fehler landen in der Statuszeile.
-async function arbeite(tun) {
+const arbeite = (tun) => exklusiv(tun).catch((err) => status(err.message, true));
+
+export async function exklusiv(tun) {
   if (beschaeftigt) return;
   beschaeftigt = true;
   document.querySelectorAll('#genuss button').forEach((b) => { b.disabled = true; });
   try {
     await tun();
-  } catch (err) {
-    status(err.message, true);
   } finally {
     beschaeftigt = false;
     document.querySelectorAll('#genuss button').forEach((b) => { b.disabled = false; });
@@ -346,14 +349,65 @@ function aendere(i, art, id) {
   });
 }
 
+// ---------- Überraschungstag (Fenster „Lass dich leiten“ in ueberraschung.js) ----------
+
+// Rechnet einen Überraschungstag durch. `waehle(data)` liefert planen(faktor) aus den Orten der Gegend. → Tour wie `ergebnis`.
+export async function ueberrasche({ start, datum, dauer, km, themen, waehle, melde }) {
+  let tour = null;
+  await exklusiv(async () => {
+    $('#genuss-result').hidden = true;
+    melde('Ich schaue mich in der Gegend um …');
+    const auto = loadAuto();
+    const data = await getJson(`/api/genuss?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${km}&fuel=${auto.fuel}`);
+    const raus = new Set();
+    ergebnis = { start, um: start.coord, tage: [{ stopps: [], datum }], auto, sprit: data.sprit, alle: data.hoflaeden || [], ziele: data.ziele || [], fehlt: data.fehlt || [], dauer, interessen: null, hofArten: null, raus, themen, geheim: true };
+    melde('Ich packe deine Überraschung …');
+    ergebnis.tage[0] = await mitStrecke(waehle({ hoefe: ergebnis.alle, ziele: ergebnis.ziele, ausschluss: raus }));
+    tour = ergebnis;
+    await ladeWissen(tour);
+  });
+  return tour;
+}
+
+// Kurztexte aus Wikipedia dazuholen. Fehlen sie, fehlt nur der Text.
+async function ladeWissen(tour) {
+  const ziele = tour.tage.flatMap((t) => t.stopps.map((s) => s.item)).filter((it) => /^de:/.test(it.wiki || ''));
+  if (!ziele.length) return;
+  const { texte = {} } = await getJson(`/api/wissen?${ziele.slice(0, 6).map((it) => `wiki=${encodeURIComponent(it.wiki)}`).join('&')}`).catch(() => ({}));
+  for (const it of ziele) if (texte[it.wiki]) it.wissen = texte[it.wiki];
+}
+
+/** Tour aufdecken: wie eine Genussroute anzeigen, mit Karte, Tauschen und Verschenken. */
+export function zeigeTour(tour) {
+  ergebnis = tour;
+  tour.geheim = false;
+  status('');
+  render();
+}
+
 // ---------- Geschenkter Ausflug ----------
+
+// Stopps von einer Karte ab eigenem Start und Tag planen, mit frischen Öffnungszeiten.
+export async function planeGeschenk(g, start, tag1, melde = status) {
+  melde('Suche Öffnungszeiten und Strecke …');
+  const auto = loadAuto();
+  const u = umkreis(g.tage.flat());
+  // Ohne frische Daten geht es mit dem weiter, was auf der Karte steht.
+  const data = await getJson(`/api/genuss?lat=${u.lat}&lon=${u.lng}&km=${u.km}&fuel=${auto.fuel}`).catch(() => ({ fehlt: ['hoefe', 'kultur', 'natur'] }));
+  const t0 = new Date(`${tag1}T12:00:00`);
+  const datum = (i) => isoTag(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i, 12));
+  ergebnis = { start, um: [u.lng, u.lat], tage: g.tage.map((_, i) => ({ stopps: [], datum: datum(i) })), auto, sprit: data.sprit, alle: data.hoflaeden || [], ziele: data.ziele || [], fehlt: data.fehlt || [], dauer: g.dauer, interessen: null, hofArten: null, raus: new Set(), geschenk: g, themen: g.themen, geheim: Boolean(g.geheim) };
+  for (let i = 0; i < g.tage.length; i++) ergebnis.tage[i] = await mitStopps(i, mitFrischenDaten(g.tage[i], data));
+  await ladeWissen(ergebnis);
+  return ergebnis;
+}
 
 function setupEmpfang(g) {
   const box = $('#genuss-geschenk');
   const samstag = ausflugTage('samstag')[0];
   box.innerHTML = `
     <h3>🎁 ${g.von ? `Ein Geschenk von ${esc(g.von)}` : 'Dein Geschenk'}</h3>
-    <p>${esc(g.gegend ? `Ein Ausflug: ${g.gegend}, ${dauerText(g)}.` : `Ein Ausflug, ${dauerText(g)}.`)} Sag nur noch, wo und wann ihr startet.</p>
+    <p>${esc(g.geheim ? `Ein Überraschungstag${g.themen ? ` mit ${themenText(g)}` : ''}, ${dauerText(g)}.` : g.gegend ? `Ein Ausflug: ${g.gegend}, ${dauerText(g)}.` : `Ein Ausflug, ${dauerText(g)}.`)} Sag nur noch, wo und wann ihr startet.</p>
     <form class="tour-form">
       <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse oder ein Ort" autocomplete="street-address"></label>
       <button type="button" class="ghost compact" data-geschenk-gps>📍 Mein Standort</button>
@@ -379,23 +433,15 @@ function setupEmpfang(g) {
     const tag1 = form.elements.datum.value;
     arbeite(async () => {
       $('#genuss-result').hidden = true;
-      status('Suche Öffnungszeiten und Strecke …');
-      const start = gps || await ort(text);
-      const auto = loadAuto();
-      const u = umkreis(g.tage.flat());
-      // Ohne frische Daten geht es mit dem weiter, was auf der Karte steht.
-      const data = await getJson(`/api/genuss?lat=${u.lat}&lon=${u.lng}&km=${u.km}&fuel=${auto.fuel}`).catch(() => ({ fehlt: ['hoefe', 'kultur', 'natur'] }));
-      const t0 = new Date(`${tag1}T12:00:00`);
-      const datum = (i) => isoTag(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i, 12));
-      ergebnis = { start, um: [u.lng, u.lat], tage: g.tage.map((_, i) => ({ stopps: [], datum: datum(i) })), auto, sprit: data.sprit, alle: data.hoflaeden || [], ziele: data.ziele || [], fehlt: data.fehlt || [], dauer: g.dauer, interessen: null, hofArten: null, raus: new Set(), geschenk: g };
-      for (let i = 0; i < g.tage.length; i++) ergebnis.tage[i] = await mitStopps(i, mitFrischenDaten(g.tage[i], data));
+      const tour = await planeGeschenk(g, gps || await ort(text), tag1);
       status('');
+      if (g.geheim) return melden('tankplaner:geheim', tour); // die Ziele bleiben verdeckt
       render();
     });
   });
 }
 
-const tagName = (datum) => {
+export const tagName = (datum) => {
   const d = new Date(`${datum}T12:00:00`);
   return `${WOCHENTAG[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`;
 };
@@ -408,7 +454,7 @@ function offenSchild(s) {
   return '';
 }
 
-function zeitenZeile(it, datum) {
+export function zeitenZeile(it, datum) {
   const amTag = zeitenAm(it.oeffnungszeiten, datum);
   const alle = zeitenText(it);
   const tag = WOCHENTAG[new Date(`${datum}T12:00:00`).getDay()];
@@ -417,18 +463,18 @@ function zeitenZeile(it, datum) {
 }
 
 // Zum Nachsehen, auch wenn der Anbieter keine Webseite hat: der Eintrag in OpenStreetMap.
-function kartenLinkHtml(it) {
+export function kartenLinkHtml(it) {
   const m = /^osm-(node|way|relation)-(\d+)$/.exec(it.id || '');
   return m ? `<a href="https://www.openstreetmap.org/${m[1]}/${m[2]}" target="_blank" rel="noopener">Auf der Karte ansehen</a>` : '';
 }
 
-function wikiLink(it) {
+export function wikiLink(it) {
   if (!it.wiki || !/^[a-z]{2,3}:/.test(it.wiki)) return '';
   const url = `https://${it.wiki.split(':')[0]}.wikipedia.org/wiki/${encodeURIComponent(it.wiki.slice(it.wiki.indexOf(':') + 1).replace(/ /g, '_'))}`;
   return `<a href="${esc(url)}" target="_blank" rel="noopener">Wikipedia</a>`;
 }
 
-const hofName = (it) => (it.eingetragen ? `<a href="${esc(hofPfad({ id: it.id.replace(/^hof-/, ''), name: it.name }))}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name));
+export const hofName = (it) => (it.eingetragen ? `<a href="${esc(hofPfad({ id: it.id.replace(/^hof-/, ''), name: it.name }))}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name));
 
 function stoppHtml(s, tag, datum) {
   const it = s.item;
@@ -458,9 +504,9 @@ function stoppHtml(s, tag, datum) {
   return `${pause}<li class="genuss-stopp genuss-ziel">
     <div class="genuss-zeit">${esc(s.ankunft)}</div>
     <div>
-      <div class="hof-head"><strong>${a.icon} ${esc(it.name)}</strong> <span class="badge">${esc(a.label)}</span> ${offenSchild(s)}</div>
-      ${it.beschreibung ? `<div class="meta">${esc(it.beschreibung)}</div>` : ''}
-      ${zeitenZeile(it, datum) || (it.art === 'burg' ? '<div class="meta">Von außen ansehen. Ob man hineinkommt, bitte vorher prüfen.</div>' : it.art === 'museum' ? '<div class="meta">Öffnungszeiten nicht bekannt, bitte vorher prüfen.</div>' : '')}
+      <div class="hof-head"><strong>${a.icon} ${esc(it.name)}</strong> <span class="badge">${esc(it.was || a.label)}</span> ${offenSchild(s)}</div>
+      ${it.wissen ? `<div class="meta">${esc(it.wissen)}</div>` : it.beschreibung ? `<div class="meta">${esc(it.beschreibung)}</div>` : ''}
+      ${zeitenZeile(it, datum) || (it.art === 'burg' ? '<div class="meta">Von außen ansehen. Ob man hineinkommt, bitte vorher prüfen.</div>' : MIT_ZEITEN.has(it.art) ? '<div class="meta">Öffnungszeiten nicht bekannt, bitte vorher prüfen.</div>' : '')}
       <div class="meta small">ca. ${s.bleibMin} Min${links.length ? ` · ${links.join(' · ')}` : ''}</div>
       ${knoepfe}
     </div></li>`;
@@ -478,7 +524,7 @@ function vorschlaegeHtml(i) {
       const zeit = zeitenAm(it.oeffnungszeiten, datum);
       const link = it.website ? `<a href="${esc(it.website)}" target="_blank" rel="noopener">Webseite</a>` : (!hof && wikiLink(it)) || kartenLinkHtml(it);
       return `<li><div><strong>${hof ? artIcon(it) : ARTEN[it.art]?.icon || '📍'} ${hof ? hofName(it) : esc(it.name)}</strong>
-        <div class="meta">${[esc(hof ? artName(it) : ARTEN[it.art]?.label), hof && esc(ortText(it)), zeit ? `offen: ${esc(zeit)}` : (hof || it.art === 'museum') && 'Zeiten nicht bekannt', link].filter(Boolean).join(' · ')}</div></div>
+        <div class="meta">${[esc(hof ? artName(it) : it.was || ARTEN[it.art]?.label), hof && esc(ortText(it)), zeit ? `offen: ${esc(zeit)}` : (hof || MIT_ZEITEN.has(it.art)) && 'Zeiten nicht bekannt', link].filter(Boolean).join(' · ')}</div></div>
         <button type="button" class="ghost compact" data-aendern="dazu" data-tag="${i}" data-id="${esc(it.id)}" aria-label="${esc(it.name)} dazunehmen">Dazu</button></li>`;
     }).join('')}</ul></details>`;
 }
@@ -530,7 +576,7 @@ function render({ springe = true } = {}) {
       ${feste.map(({ hof: h, fest: f }) => `<p><strong>${esc(h.name)}</strong> ${h.ort ? `<span class="meta">${esc(h.ort)}</span>` : ''}<br>${esc(festZeile(f))}${f.text ? ` · <span class="meta">${esc(f.text)}</span>` : ''}</p>`).join('')}</div>` : ''}
     <p class="meta">Die Fahrzeiten kommen aus der Strecke, die Aufenthalte sind typische Werte. Höfe und Museen, die bei deiner Ankunft sicher zu haben, plant die App nicht ein, auch an Feiertagen. Öffnungszeiten kleiner Höfe trotzdem bitte vorher prüfen.
       Die App wählt Höfe nach Besonderheit (Hoffest, Saison-Special, eigene Preisliste, Bio) und Ausflugsziele nach Bekanntheit und kurzem Umweg.
-      Nur Erzeuger und Natur und Kultur: keine Handelsketten, keine Freizeitparks.
+      Keine Handelsketten, keine Freizeitparks.
       ${fehlt.includes('kultur') && fehlt.includes('natur') ? 'Ausflugsziele waren gerade nicht abrufbar, deshalb nur Höfe. ' : fehlt.includes('kultur') || fehlt.includes('natur') ? 'Ein Teil der Ausflugsziele war gerade nicht abrufbar. ' : ''}${fehlt.includes('hoefe') ? 'Hofläden aus OpenStreetMap waren gerade nicht abrufbar. ' : ''}
       Daten aus OpenStreetMap und von Höfen, die sich selbst eingetragen haben.</p>`;
   out.hidden = false;

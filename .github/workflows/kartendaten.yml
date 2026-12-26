@@ -29,7 +29,9 @@ jobs:
           for land in germany netherlands belgium luxembourg austria switzerland denmark; do
             curl -fsSL --retry 3 -A 'goldroute-kartendaten' -o land.pbf "https://download.geofabrik.de/europe/$land-latest.osm.pbf"
             osmium tags-filter --no-progress -O -o klein.pbf land.pbf nwr/shop nwr/craft nwr/man_made=works nwr/amenity=marketplace,vending_machine n/place=city,town,village,suburb \
-              nwr/tourism=viewpoint,museum nwr/historic=castle,fort,monastery,city_gate,tower,ruins nwr/waterway=waterfall wr/water=lake,reservoir wr/leisure=nature_reserve n/natural=peak n/highway=trailhead
+              nwr/tourism=viewpoint,museum nwr/historic=castle,fort,monastery,city_gate,tower,ruins nwr/waterway=waterfall wr/water=lake,reservoir wr/leisure=nature_reserve n/natural=peak,cave_entrance n/highway=trailhead \
+              nwr/man_made=lighthouse,windmill,watermill,tower nwr/tourism=attraction,zoo nwr/leisure=park,garden,ice_rink,miniature_golf,escape_game,trampoline_park \
+              nwr/garden:type=botanical 'nwr/sport=*climbing_adventure*' 'nwr/sport=*karting*' 'nwr/sport=*canoe*' nwr/attraction=summer_toboggan w/aerialway=zip_line
             rm land.pbf
             osmium export --no-progress -O -u type_id -f geojsonseq -o "$land.geojsonseq" klein.pbf
             rm klein.pbf

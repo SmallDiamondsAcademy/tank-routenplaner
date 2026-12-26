@@ -11,6 +11,10 @@
 ["node-9261242934",57.04198,9.01071,{"name":"Skårup Høje","tourism":"viewpoint"}],
 ["relation-12244412",57.10899,9.03983,{"name":"Lund Fjord","natural":"water","water":"lake","wikidata":"Q23744993","wikipedia":"da:Lund Fjord"}],
 ["way-166565154",57.02587,9.00635,{"name":"Johan Skjoldborgs hus","tourism":"museum"}],
+["way-166568331",57.02458,9.06011,{"name":"Bygholm Mølle","wikidata":"Q15955105","man_made":"windmill"}],
 ["way-212786593",57.06428,9.47997,{"name":"Kokkedal Slot","tourism":"hotel","historic":"castle","wikidata":"Q10547029","wikipedia":"da:Kokkedal Slot (Nordjylland)","website":"https://www.slotshotel.dk/"}],
-["way-212849165",57.10379,9.17046,{"name":"Klim Kalkovn","tourism":"museum","website":"https://hanherred.dk/havogfjord/klimkalkovn/","opening_hours":"May 1-Oct 1"}]
+["way-212849165",57.10379,9.17046,{"name":"Klim Kalkovn","tourism":"museum","website":"https://hanherred.dk/havogfjord/klimkalkovn/","opening_hours":"May 1-Oct 1"}],
+["way-212858455",57.05927,9.09708,{"name":"Kraptårnet","leisure":"bird_hide","man_made":"tower","tower:type":"observation"}],
+["way-395189862",57.14073,9.28281,{"name":"Lyngmøllen","tourism":"attraction","wikidata":"Q12314517","wikipedia":"da:Grønnestrand Vindmølle","man_made":"windmill"}],
+["way-619285327",57.10497,9.43589,{"name":"Janum Kjøt","tourism":"attraction","natural":"stone","wikidata":"Q12319118","wikipedia":"da:Janum Kjøt","description":"200-250 tons stor vandreblok"}]
 ]

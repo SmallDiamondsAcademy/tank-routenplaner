@@ -14,6 +14,11 @@ export const ARTEN = {
   museum: { label: 'Museum', icon: '🏛️', minuten: 75 },
   wasser: { label: 'See & Wasser', icon: '🌊', minuten: 45 },
   natur: { label: 'Natur & Wandern', icon: '🥾', minuten: 75 },
+  park: { label: 'Park & Garten', icon: '🌳', minuten: 60 },
+  kurios: { label: 'Besonderes', icon: '✨', minuten: 40 },
+  // `wunsch`: nur, wenn man es ausdrücklich auswählt.
+  tiere: { label: 'Tierpark', icon: '🦌', minuten: 120, wunsch: true },
+  action: { label: 'Action', icon: '🧗', minuten: 120, wunsch: true },
 };
 
 // Umkreis, Zahl der Höfe und Ausflugsziele, Zeitrahmen und höchste Fahrzeit je Tag (Minuten), mögliche Startzeiten (die erste ist die übliche).
@@ -92,7 +97,7 @@ export function amTagZu(oh, datum) {
 // `von`/`bis`: Zeitrahmen des Tages in Minuten.
 export function hofWert(h, datum, von = 600, bis = 1080) {
   const b = besonderheit(h, zeitpunkt(datum, '11:00'));
-  let punkte = b.punkte - (b.offen === true ? 2 : 0);
+  let punkte = b.punkte - (b.offen === true ? 2 : 0) + (h.bonus || 0);
   // Ob offen ist, steht am Stopp mit der Ankunftszeit.
   const gruende = b.gruende.filter((g) => g !== 'jetzt offen');
   const fest = festeAnTagen(h, [datum])[0] || null;
@@ -112,17 +117,24 @@ export function hofWert(h, datum, von = 600, bis = 1080) {
   return { punkte, gruende, fest: null };
 }
 
-const DRAUSSEN = new Set(['aussicht', 'wasser', 'natur']);
+const DRAUSSEN = new Set(['aussicht', 'wasser', 'natur', 'park', 'kurios', 'tiere']);
+const draussen = (z) => DRAUSSEN.has(z.art) || Boolean(z.saison);
+// Hier steht man ohne Öffnungszeiten vielleicht vor verschlossener Tür.
+export const MIT_ZEITEN = new Set(['museum', 'tiere', 'action']);
 
 export function zielWert(z, interessen, datum = null) {
-  if (interessen && !interessen.has(z.art)) return null;
+  if (interessen ? !interessen.has(z.art) : ARTEN[z.art]?.wunsch) return null;
   // Aussichtspunkte und Seen haben selten einen eigenen Artikel, lohnen sich aber.
-  let wert = 2 + (z.bekannt || 0) + ({ burg: 0.5, aussicht: 1, wasser: 0.5 }[z.art] || 0);
-  if (z.art === 'museum' && datum) {
+  let wert = 2 + (z.bekannt || 0) + ({ burg: 0.5, aussicht: 1, wasser: 0.5 }[z.art] || 0) + (z.bonus || 0);
+  if (MIT_ZEITEN.has(z.art) && datum) {
     const tag = zeitpunkt(datum, '12:00');
     const zu = amTagZu(z.oeffnungszeiten, datum);
     if (zu === true) return null;
+    // Eingetragene Zeiten vergessen bei Minigolf und Kletterwald oft die Winterpause: lieber zuerst etwas Drinnen.
+    const winter = z.saison && [10, 11, 0, 1, 2].includes(tag.getMonth());
+    if (winter) wert -= 4;
     if (zu === null) {
+      if (winter) return null;
       if (istFeiertag(tag) || (tag.getMonth() === 11 && [24, 31].includes(tag.getDate()))) return null;
       wert -= 1.5;
     }
@@ -174,7 +186,7 @@ function vorbereiten(start, stopps, datum, faktor) {
       const f = fensterAm(s.item.oeffnungszeiten, tag);
       return f && (f.sicher || !f.zeiten.length) ? f.zeiten : null;
     }),
-    draussen: stopps.map((s) => s.typ === 'ziel' && DRAUSSEN.has(s.item.art)),
+    draussen: stopps.map((s) => s.typ === 'ziel' && draussen(s.item)),
   };
 }
 
@@ -251,9 +263,11 @@ function startzeiten(d, datum, now) {
 }
 
 // Plant einen Ausflugstag. `start` = [lng, lat]. `ausschluss` = Ids, die nicht in Frage kommen (schon verplant, nicht erreichbar).
+// `mix` = andere Zahl der Höfe und Ziele oder anderer Umkreis { hoefe, ziele, km }, `umweg` = Umweg in km, den ein einzelnes
+// Ziel kosten darf (sonst so viel wie `km`).
 // `faktor` = echte Fahrzeit geteilt durch die geschätzte, wenn die Strecke schon einmal berechnet wurde.
-export function planeTag({ start, hoefe = [], ziele = [], datum, dauer = 'tag', interessen = null, hofArten = null, ausschluss = new Set(), faktor = 1, now = new Date() }) {
-  const d = DAUER[dauer] || DAUER.tag;
+export function planeTag({ start, hoefe = [], ziele = [], datum, dauer = 'tag', interessen = null, hofArten = null, ausschluss = new Set(), faktor = 1, mix = null, now = new Date() }) {
+  const d = { ...(DAUER[dauer] || DAUER.tag), ...mix };
   let best = null;
   startzeiten(d, datum, now).forEach((startMin, n) => {
     const plan = planeAb({ start, hoefe, ziele, datum, d, interessen, hofArten, ausschluss, faktor, startMin, now });
@@ -277,7 +291,7 @@ function planeAb({ start, hoefe, ziele, datum, d, interessen, hofArten, ausschlu
     .slice(0, MAX_KANDIDATEN_HOF);
   const dunkel = sonnenuntergang(datum, start) - 10;
   const zielKand = ziele
-    .filter((z) => !ausschluss.has(z.id) && luftKm(start, pos(z)) <= d.km && !(DRAUSSEN.has(z.art) && startMin >= dunkel))
+    .filter((z) => !ausschluss.has(z.id) && luftKm(start, pos(z)) <= d.km && !(draussen(z) && startMin >= dunkel))
     .map((z) => ({ typ: 'ziel', item: z, punkte: zielWert(z, interessen, datum) }))
     .filter((x) => x.punkte !== null)
     .sort((a, b) => b.punkte - a.punkte)
@@ -343,7 +357,7 @@ function waehle(start, hofKand, zielKand, d, maxHoefe, maxZiele) {
     for (const x of zielKand) {
       if (auswahl.some((s) => s.item.id === x.item.id || luftKm(pos(s.item), pos(x.item)) < 0.3)) continue;
       const ins = einfuegen(start, auswahl.map((s) => s.item), pos(x.item));
-      if (ins.extraKm > d.km) continue;
+      if (ins.extraKm > (d.umweg ?? d.km)) continue;
       const w = x.punkte - ins.extraKm * KM_GEWICHT - (arten.has(x.item.art) ? 2 : 0);
       if (!bestes || w > bestes.w) bestes = { w, x, ins };
     }
@@ -377,7 +391,7 @@ export function weitereVorschlaege({ start, hoefe = [], ziele = [], plan, dauer 
   };
   return [
     ...sortiert(hoefe.filter((h) => frei(h) && passtArt(h, hofArten)).map((item) => ({ typ: 'hof', item, ...hofWert(item, plan.datum, von, bis) }))),
-    ...sortiert(ziele.filter((z) => frei(z) && !(DRAUSSEN.has(z.art) && von >= dunkel)).map((item) => ({ typ: 'ziel', item, punkte: zielWert(item, interessen, plan.datum) }))),
+    ...sortiert(ziele.filter((z) => frei(z) && !(draussen(z) && von >= dunkel)).map((item) => ({ typ: 'ziel', item, punkte: zielWert(item, interessen, plan.datum) }))),
   ];
 }
 

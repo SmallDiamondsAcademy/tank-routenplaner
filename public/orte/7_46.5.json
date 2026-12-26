@@ -121,7 +121,6 @@
 ["node-6935876900",46.97819,7.43548,{"name":"Hofladen Chutze","shop":"farm","organic":"only","opening_hours":"07:00-20:00","website":"https://www.raclette3047.ch","nahe":"Bremgarten"}],
 ["node-6935912100",46.9827,7.43675,{"shop":"farm","opening_hours":"24/7","nahe":"Bremgarten"}],
 ["node-7105610957",46.99502,7.39947,{"shop":"farm","nahe":"Ortschwaben"}],
-["node-7154952068",46.98857,7.46351,{"name":"Hofladen Rütti","shop":"farm","opening_hours":"08:00-19:00","nahe":"Zollikofen"}],
 ["node-7481727344",46.91006,7.40613,{"amenity":"vending_machine","vending":"milk","opening_hours":"24/7","nahe":"Schliern"}],
 ["node-7481753798",46.92113,7.39383,{"name":"Könizer Milch","amenity":"vending_machine","vending":"milk","nahe":"Niederwangen"}],
 ["node-7481916627",46.89839,7.32965,{"name":"Biohof Schore","shop":"farm","produce":"Polenta, Amarant, Kartoffelnh","organic":"only","opening_hours":"24/7","nahe":"Thörishaus"}],

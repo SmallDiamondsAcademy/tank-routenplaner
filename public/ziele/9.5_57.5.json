@@ -1,8 +1,11 @@
 [
 ["node-10671972443",57.5845,9.94188,{"name":"Stensamling","tourism":"museum","website":"https://www.vendsysselstenklub.dk/"}],
+["node-13069494962",57.59333,9.95586,{"name":"Det Sorte Tårn","man_made":"tower","tower:type":"observation"}],
 ["node-2330595140",57.53477,9.97616,{"name":"Tornby Bjerg","tourism":"viewpoint"}],
 ["node-296931671",57.58495,9.94281,{"name":"Bunkermuseum","tourism":"museum","website":"https://www.hirtshalsbunkermuseum.dk","opening_hours":"Mo-Su,PH 10:00+"}],
 ["node-4283131760",57.5015,9.86019,{"name":"Nørlev Strand","tourism":"viewpoint"}],
+["way-141796728",57.58474,9.9419,{"name":"Hirtshals Fyr","tourism":"yes","historic":"yes","wikidata":"Q12316822","wikipedia":"da:Hirtshals Fyr","website":"https://hirtshals-fyrtaarn.dk/","opening_hours":"Mo-Su, PH 10:00-sunset","man_made":"lighthouse"}],
+["way-228145352",57.55523,9.93236,{"name":"Camping Tornby Strand Minigolf","leisure":"miniature_golf","opening_hours":"Mo-Su,PH 08:00-19:00"}],
 ["way-233098588",57.58948,9.95993,{"name":"Hirtshals Museum","tourism":"museum"}],
 ["way-287149703",57.51862,9.87975,{"name":"Vandplasken","natural":"water","water":"lake","wikidata":"Q12343703","wikipedia":"da:Vandplasken"}]
 ]

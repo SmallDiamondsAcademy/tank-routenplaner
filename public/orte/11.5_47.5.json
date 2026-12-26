@@ -28,6 +28,7 @@
 ["node-14049777140",47.96068,11.59439,{"name":"Dorfkramer 24/7","shop":"farm","opening_hours":"24/7","nahe":"Altkirchen"}],
 ["node-14106221766",47.76216,11.56788,{"amenity":"vending_machine","vending":"eggs;noodles;honey","nahe":"Bad Tölz"}],
 ["node-14443246817",47.85935,11.79888,{"amenity":"vending_machine","vending":"honey","opening_hours":"24/7","nahe":"Weyarn"}],
+["node-14517750215",47.84623,11.97105,{"shop":"farm","vending":"apple;eggs;honey","opening_hours":"24/7","nahe":"Berbling"}],
 ["node-1917534747",47.71625,11.94486,{"amenity":"vending_machine","vending":"milk","organic":"only","nahe":"Fischbachau"}],
 ["node-1925847504",47.73778,11.86063,{"name":"Destillerie Hoermann","craft":"distillery","description":"Verkaufsgeschäft in Seestraße 5a","nahe":"Schliersee"}],
 ["node-2365572929",47.73361,11.86549,{"name":"Brennerei Hoermann","shop":"alcohol","website":"https://destillerie-schliersee.de/","phone":"+49 8026 6539","nahe":"Schliersee"}],

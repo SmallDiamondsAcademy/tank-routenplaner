@@ -74,7 +74,6 @@
 ["node-4168677789",51.66474,7.27741,{"name":"Möller's Deele","shop":"farm","amenity":"cafe","opening_hours":"We-Su 09:15-12:30","addr:street":"Recklinghäuser Straße","addr:housenumber":"170","addr:city":"Datteln"}],
 ["node-4254534360",51.7856,7.36458,{"name":"Milchtankstelle Krückendorf","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","nahe":"Seppenrade"}],
 ["node-436483519",51.77283,7.44469,{"name":"Genußmanufaktur Fuchs","shop":"deli","opening_hours":"Th-Fr 09:30-18:00; Sa 09:30-15:00","website":"http://genussmanufaktur-fuchs.de","phone":"+491786858108","addr:street":"Münsterstraße","addr:housenumber":"18","addr:city":"Lüdinghausen"}],
-["node-4439155943",51.51026,7.09495,{"name":"Weinkontor","craft":"winery","addr:street":"Am Rundhöfchen","addr:housenumber":"4","addr:city":"Gelsenkirchen"}],
 ["node-5114463225",51.7709,7.46307,{"amenity":"vending_machine","vending":"honey","opening_hours":"24/7","website":"https://www.lh-honig.de","nahe":"Lüdinghausen"}],
 ["node-5155772604",51.77823,7.14868,{"name":"Hof Hagedorn","shop":"farm","opening_hours":"Fr-We 08:00-18:00; Th closed","website":"https://www.hof-hagedorn.de/","phone":"+49 2364 108383","addr:street":"Rekener Straße","addr:housenumber":"117","addr:city":"Haltern am See"}],
 ["node-5196467276",51.93955,7.28126,{"name":"Eizelle","amenity":"vending_machine","vending":"eggs;pasta","nahe":"Osthellermark"}],

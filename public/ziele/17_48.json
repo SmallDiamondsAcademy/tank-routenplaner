@@ -1,14 +1,14 @@
 [
 ["node-2090714868",48.11556,17.02311,{"name":"Königswarte","natural":"peak","wikidata":"Q1796511","wikipedia":"de:Königswarte"}],
 ["node-3709159940",48.01271,17.10304,{"name":"Dorfmuseum: Gerätehaus","tourism":"museum","wikidata":"Q85684779"}],
-["node-4123954742",48.05045,17.04798,{"name":"LIFE+ Großtrappe Pama","tourism":"viewpoint"}],
-["node-6218094232",48.10552,17.04231,{"name":"Bratislava Blick","tourism":"viewpoint"}],
+["node-4123954742",48.05045,17.04798,{"name":"LIFE+ Großtrappe Pama","tourism":"viewpoint","man_made":"tower","tower:type":"observation"}],
+["node-6218094232",48.10552,17.04231,{"name":"Bratislava Blick","tourism":"viewpoint","amenity":"bench"}],
 ["node-6245779438",48.11932,17.02631,{"name":"Burgruine Pottenburg","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q106546674","wikipedia":"de:Burg Pottenburg"}],
 ["node-6837900481",48.10309,17.00054,{"name":"Panoramaplattform","tourism":"viewpoint"}],
 ["relation-4453660",48.09315,17.0672,{"name":"Altes Schloss","historic":"castle","wikidata":"Q5475690","wikipedia":"de:Altes Schloss Kittsee"}],
 ["way-120360260",48.10781,17.08151,{"name":"Hřbitov","tourism":"museum","historic":"yes","wikidata":"Q27559932","website":"https://bunker.bs8.sk/","opening_hours":"Mo-Su 15:00-18:00"}],
 ["way-168538768",48.09373,17.05853,{"name":"Schloss Kittsee","historic":"castle","castle_type":"stately","wikidata":"Q38053152"}],
-["way-177479983",48.11519,17.02414,{"name":"Aussichtsturm","tourism":"viewpoint","wikidata":"Q100599034"}],
+["way-177479983",48.11519,17.02414,{"name":"Aussichtsturm","tourism":"viewpoint","wikidata":"Q100599034","man_made":"tower","tower:type":"observation"}],
 ["way-42229849",48.03898,17.12137,{"name":"CHVÚ Sysľovské polia","leisure":"nature_reserve","wikidata":"Q23929461","wikipedia":"sk:Sysľovské polia"}],
 ["way-490899015",48.00667,17.16094,{"name":"Der Dreiländer Skulpturenpark","tourism":"museum"}]
 ]

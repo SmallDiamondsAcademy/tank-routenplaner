@@ -9,6 +9,7 @@
 ["node-14020703501",50.34907,4.53105,{"name":"La Chèvrerie du Moulin","shop":"farm","opening_hours":"Tu-Su 10:00-17:30","website":"https://www.facebook.com/100064966991177/","phone":"+32 496 72 56 13","addr:street":"Rue de Moncheret","addr:housenumber":"2","nahe":"Acoz"}],
 ["node-14093820101",50.10759,4.95831,{"name":"Le Comptoir Paysan","shop":"farm","opening_hours":"We-Fr 11:00-18:00; Sa 10:00-18:00","website":"https://comptoirpaysan.be/","addr:street":"Rue de Bouillon","addr:housenumber":"82","nahe":"Beauraing"}],
 ["node-14276820117",50.30989,4.93899,{"name":"Les fromages de Julie et autres délices","shop":"farm","addr:street":"Rue des Bons Bonniers","addr:city":"Purnode"}],
+["node-14518309888",50.29779,4.77125,{"name":"Vachement ferme","shop":"farm","opening_hours":"We 14:00-18:00; Th-Su 10:00-18:00; Mo,Tu off","nahe":"Sosoye"}],
 ["node-1735521776",50.42803,4.55296,{"name":"Marché","amenity":"marketplace","opening_hours":"Mo","nahe":"Farciennes"}],
 ["node-1786108740",50.44478,4.85575,{"name":"Marché bio de la Plante","amenity":"marketplace","opening_hours":"Tu 15:00-20:00","nahe":"Jambes"}],
 ["node-2258414669",50.41569,4.51813,{"name":"Marché de Chatelineau","amenity":"marketplace","addr:street":"Place Wilson","addr:city":"Châtelineau"}],

@@ -2,8 +2,15 @@
 ["node-247752424",57.45996,10.53642,{"name":"Bunkermuseet","tourism":"museum","website":"https://www.kystmuseet.dk/besoeg-os/kystmuseet-bangsbo-fort/bunkermuseet/"}],
 ["node-441918566",57.4086,10.51602,{"name":"Kystmuseet Bangsbo Fort - Bunker Museum","tourism":"museum","website":"https://www.kystmuseet.dk/","opening_hours":"Jun,Aug-Oct Mo-Fr 10:00-16:00; Jun,Aug-Oct PH,Sa,Su 11:00-16:00; Jul Mo-Fr 10:00-17:00; Jul PH,Sa,Su 11:00-17:00"}],
 ["node-577203890",57.4153,10.51329,{"name":"Pikkerbakken","tourism":"viewpoint","wikidata":"Q12331869","wikipedia":"da:Pikkerbakken"}],
+["relation-4654339",57.36025,10.92319,{"name":"Nordre Rønner Fyr","wikidata":"Q28375546","man_made":"lighthouse"}],
 ["way-104366855",57.42023,10.50418,{"name":"Bangsbo Museum","tourism":"museum","historic":"manor","wikidata":"Q12302853","wikipedia":"da:Bangsbo Museum","website":"https://www.kystmuseet.dk/bangsbo-frederikshavn/"}],
+["way-127397221",57.34399,10.5064,{"name":"Nellemanns Have","leisure":"park","wikidata":"Q12328522","wikipedia":"da:Nellemanns Have"}],
+["way-166332191",57.46469,10.5282,{"name":"Frederikshavn Adventure Minigolf","leisure":"miniature_golf"}],
+["way-238831653",57.41929,10.5062,{"name":"Bangsbo Botaniske Have","leisure":"garden","garden:type":"botanical"}],
+["way-483546620",57.23958,10.99029,{"name":"Læsø Saltsyderi","tourism":"attraction","wikidata":"Q12334413","wikipedia":"da:Saltsydning på Læsø","website":"https://www.saltsyderiet.dk"}],
+["way-503545936",57.41966,10.50412,{"name":"Boolsens Stenhave","leisure":"park","wikidata":"Q12304110","wikipedia":"da:Boolsens Stenhave"}],
+["way-503545937",57.42003,10.50177,{"name":"Bangsbo Botaniske Have","leisure":"garden","garden:type":"botanical"}],
 ["way-555290629",57.33541,10.52115,{"name":"Sæby Museum","tourism":"museum","wikidata":"Q100348791","wikipedia":"da:Sæby Museum"}],
 ["way-736298951",57.44785,10.50481,{"name":"Sognefogedgården","tourism":"museum","wikidata":"Q71294229","wikipedia":"da:Sognefogedgården","website":"https://www.sognefogedgården.dk/"}],
-["way-81660799",57.48547,10.6246,{"name":"Hirsholm Fyr","tourism":"attraction","historic":"tower","ruins":"no","wikidata":"Q28375553","wikipedia":"da:Hirsholm Fyr","website":"https://www.danskefyr.dk/hirsholm-fyr/"}]
+["way-81660799",57.48547,10.6246,{"name":"Hirsholm Fyr","tourism":"attraction","historic":"tower","ruins":"no","wikidata":"Q28375553","wikipedia":"da:Hirsholm Fyr","website":"https://www.danskefyr.dk/hirsholm-fyr/","man_made":"lighthouse"}]
 ]

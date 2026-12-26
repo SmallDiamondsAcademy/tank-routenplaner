@@ -68,7 +68,7 @@
 ["node-9830893152",51.47521,9.03808,{"name":"Schäferei Pieper","shop":"farm","website":"https://www.schaeferei-pieper.de/","phone":"+49 5694 776","email":"schaeferei.pieper@t-online.de","addr:street":"Laubach","addr:housenumber":"8","nahe":"Rhoden"}],
 ["node-9834356508",51.49308,9.37389,{"name":"Kräuter-Thomas","craft":"beekeeper","website":"https://kraeuter-thomas.de/","phone":"+49 173 48 47 214","addr:street":"Ulmenweg","addr:housenumber":"18","addr:city":"Hofgeismar"}],
 ["node-9977115794",51.05396,9.17182,{"name":"Landstübchen","shop":"farm","opening_hours":"Mo 08:30-12:30,17:00-18:00; Fr 08:30-12:30,16:00-18:00","addr:street":"Wildunger Straße","addr:housenumber":"5","addr:city":"Bad Zwesten"}],
-["way-1289300800",51.20602,9.06226,{"amenity":"marketplace","nahe":"Waldeck"}],
+["way-1289300800",51.20602,9.06226,{"name":"Marktplatz","amenity":"marketplace","nahe":"Waldeck"}],
 ["way-1354423326",51.17873,9.49928,{"shop":"farm","opening_hours":"24/7","nahe":"Körle"}],
 ["way-183822566",51.43421,9.38095,{"name":"Kartoffelhof Neutze","operator":"Hartmut Neutze","shop":"farm","opening_hours":"Mo-Sa 09:00-18:00","website":"https://www.kartoffelhofneutze.de/","phone":"+49 5674 6726","addr:street":"Grebensteiner Straße","addr:housenumber":"1","addr:city":"Grebenstein"}],
 ["way-220994324",51.34037,9.23793,{"name":"Bärenberg Imkerei","craft":"beekeeper","addr:street":"Am Forthfeld","addr:housenumber":"10","addr:city":"Wolfhagen"}],

@@ -42,6 +42,11 @@ export function istFeiertag(d) {
   const j = d.getFullYear();
   const tag = `${d.getMonth() + 1}-${d.getDate()}`;
   if (['1-1', '5-1', '10-3', '12-25', '12-26'].includes(tag)) return true;
+  const abstand = Math.round((new Date(j, d.getMonth(), d.getDate()) - ostersonntag(j)) / 86400000);
+  return [-2, 1, 39, 50].includes(abstand);
+}
+
+export function ostersonntag(j) {
   const a = j % 19;
   const b = Math.floor(j / 100);
   const c = j % 100;
@@ -49,9 +54,7 @@ export function istFeiertag(d) {
   const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
   const m = Math.floor((a + 11 * h + 22 * l) / 451);
   const n = h + l - 7 * m + 114;
-  const ostern = new Date(j, Math.floor(n / 31) - 1, (n % 31) + 1);
-  const abstand = Math.round((new Date(j, d.getMonth(), d.getDate()) - ostern) / 86400000);
-  return [-2, 1, 39, 50].includes(abstand);
+  return new Date(j, Math.floor(n / 31) - 1, (n % 31) + 1);
 }
 
 // Der laufende oder nächste Markt: { jetzt, von, bis } oder null (keine lesbaren Markttage). Feiertage übersprungen.

@@ -126,7 +126,8 @@ function einkaufVorbereiten() {
 // Genussroute (Ausflug mit Hofläden und Ausflugszielen) als Live-Fahrt: Rundfahrt über alle Stopps.
 // `stopps`: [{ id, name, typ: 'hof'|'ziel', lat, lng }] in Fahrtreihenfolge. Kein Tankplan, keine Tank-Infos
 // (mit „Tanken“ lässt sich trotzdem jederzeit eine günstige Tankstelle suchen).
-export function startGenuss({ start: from, label = 'Start', route, stopps, simulate = false }) {
+// Überraschungstag: `geheim: { name, text }` am Stopp verdeckt den echten Namen bis zur Ankunft.
+export function startGenuss({ start: from, label = 'Start', route, stopps, titel = 'Genussroute', simulate = false }) {
   if (s) stop();
   const auto = loadAuto();
   trip = {
@@ -134,8 +135,9 @@ export function startGenuss({ start: from, label = 'Start', route, stopps, simul
     prices: { stations: [], nlStations: [], reachesDestination: true, getankt: false },
     wahl: { preference: 'fastest' },
     settings: { fuel: auto.fuel, consumption: auto.consumption },
-    genuss: stopps.map(({ id, name, typ, lat, lng }) => ({ id, name, typ, lat, lng })),
+    genuss: stopps.map(({ id, name, typ, lat, lng, geheim }) => ({ id, name, typ, lat, lng, ...(geheim ? { geheim } : {}) })),
     genussArt: 'genuss',
+    genussTitel: titel,
   };
   start(simulate);
 }
@@ -318,7 +320,9 @@ async function start(simulate, restore = null, hofVorab = null) {
   if (trip.genuss && !restore) {
     banner(trip.genussArt === 'einkauf'
       ? `🧺 Einkauf unterwegs: ${trip.genuss.length === 1 ? '1 Hofladen' : `${trip.genuss.length} Hofläden`} eingeplant. Erster: ${trip.genuss[0]?.name || ''}, danach weiter zum Ziel.`
-      : `🧺 Genussroute: ${trip.genuss.length} Stopps. Erster: ${trip.genuss[0]?.name || ''}. Viel Spaß!`, 'ok', 7000);
+      : trip.genuss.some((g) => g.geheim)
+        ? `🎁 Lass dich leiten: ${trip.genuss.length === 1 ? 'eine Überraschung wartet' : `${trip.genuss.length} Stopps warten`}. Bei der Ankunft verrate ich dir, wo du bist.`
+        : `🧺 ${trip.genussTitel || 'Genussroute'}: ${trip.genuss.length} Stopps. Erster: ${trip.genuss[0]?.name || ''}. Viel Spaß!`, 'ok', 7000);
   }
   if (hofVorab) banner(`${artIcon(hofVorab)} Los geht's zu ${hofVorab.name}, danach weiter zum Ziel.`, 'ok', 6000);
   pauseStart({ map: liveMap, track: s.track, stop: hofAlsStopp, say, simulate, restore: restore?.st?.pause });
@@ -885,17 +889,22 @@ function checkHofStop(point) {
 function checkGenuss(point) {
   const g = s.genuss?.find((x) => !x.erledigt);
   if (!g) return;
-  const there = haversineKm(point, [g.lng, g.lat]) < 0.2;
+  // Überraschungen liegen oft ein Stück neben der Straße: angekommen ist man am nächsten Punkt der Strecke, sonst bliebe sie verdeckt.
+  const there = haversineKm(point, [g.lng, g.lat]) < 0.2 || Boolean(g.geheim && s.progressKm >= (g.routeKm ?? Infinity) - 0.1);
   const passed = s.progressKm > (g.routeKm ?? Infinity) + 1;
   if (!there && !passed) return;
   g.erledigt = true;
+  const geheim = g.geheim;
+  if (geheim) { g.name = geheim.name; delete g.geheim; }
   const next = s.genuss.find((x) => !x.erledigt);
   if (there) {
     const einkauf = trip?.genussArt === 'einkauf';
     const weiter = next ? ` Danach geht es weiter zu ${next.name}.` : einkauf ? ' Danach geht es weiter zum Ziel.' : ' Danach geht es zurück zum Start.';
     const kaufen = g.kaufen?.length ? ` Hier gibt es: ${g.kaufen.join(', ')}.` : ' Viel Spaß!';
-    banner(`${g.typ === 'hof' ? artIcon(g) : '📍'} Du bist da: ${g.name}.${kaufen}${weiter}`, 'ok', 10000);
-    say(`Du bist da: ${g.name}.`, 'ankunft');
+    banner(geheim
+      ? `🎁 Überraschung! Du bist da: ${g.name}.${geheim.text ? ` ${geheim.text}` : ' Viel Spaß!'}${weiter}`
+      : `${g.typ === 'hof' ? artIcon(g) : '📍'} Du bist da: ${g.name}.${kaufen}${weiter}`, 'ok', geheim ? 25000 : 10000);
+    say(`${geheim ? 'Überraschung! ' : ''}Du bist da: ${g.name}.`, 'ankunft');
   }
 }
 
@@ -1654,8 +1663,8 @@ function renderPanel() {
     const nr = s.genuss.indexOf(g) + 1;
     const dist = Math.max(0, (g.routeKm ?? s.progressKm) - s.progressKm);
     el.innerHTML = `<div class="live-text">
-        <span class="eyebrow">${trip?.genussArt === 'einkauf' ? 'Einkauf unterwegs' : 'Genussroute'} · Stopp ${nr} von ${s.genuss.length}</span>
-        <strong>${g.typ === 'hof' ? artIcon(g) : '📍'} ${esc(g.name)}</strong>
+        <span class="eyebrow">${trip?.genussArt === 'einkauf' ? 'Einkauf unterwegs' : esc(trip?.genussTitel || 'Genussroute')} · Stopp ${nr} von ${s.genuss.length}</span>
+        <strong>${g.geheim ? '🎁' : g.typ === 'hof' ? artIcon(g) : '📍'} ${esc(g.name)}</strong>
         ${g.kaufen?.length ? `<span class="meta">${esc(g.kaufen.join(', '))}</span>` : ''}
       </div>
       <div class="live-dist"><strong>${km1(dist)}</strong><span>km</span></div>`;

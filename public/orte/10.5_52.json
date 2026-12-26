@@ -19,6 +19,7 @@
 ["node-13527137390",52.26682,10.78287,{"name":"Knust","shop":"farm","vending":"food","opening_hours":"24/7","addr:street":"Kornstraße","addr:housenumber":"20","addr:city":"Königslutter am Elm"}],
 ["node-14102970719",52.44112,10.84053,{"name":"Imkerei Temme","craft":"beekeeper","nahe":"Vorsfelde"}],
 ["node-1417067501",52.2621,10.53006,{"name":"Wochenmarkt auf dem Magnikirchplatz","amenity":"marketplace","opening_hours":"Th 10:00-18:00","phone":"+49 531 470 57 52","email":"marktwesen@braunschweig.de","nahe":"Braunschweig"}],
+["node-14513418730",52.2484,10.65113,{"shop":"farm","product":"potatos","opening_hours":"24/7","nahe":"Cremlingen"}],
 ["node-1700825999",52.42781,10.59369,{"name":"Hofladen","shop":"farm","organic":"only","nahe":"Isenbüttel"}],
 ["node-1779810304",52.16154,10.72726,{"name":"Hofladen Lindenhof","shop":"farm","description":"Im Hofladen bieten wir an Lindenhof-Produkten neben den Vollkornbackwaren aus unserer Backstube, Getreide, Kartoffeln, Wurst und Gemüse der Saison auch ein umfassendes Sortiment an Naturkost, einschli","organic":"yes","opening_hours":"Mo-Tu,Th-Fr 09:00-13:00,15:00-18:00; Sa 09:00-13:00; We,Su,PH off","website":"https://www.lindenhof-eilum.de/","phone":"+49 5332 3547","email":"lindenhof@eilum.de","addr:street":"Presseweg","addr:housenumber":"6","addr:city":"Kneitlingen"}],
 ["node-1782477525",52.2477,10.65242,{"name":"Hof Reuer","shop":"farm","opening_hours":"Mo-We off; Th-Su 09:00-18:00","nahe":"Cremlingen"}],

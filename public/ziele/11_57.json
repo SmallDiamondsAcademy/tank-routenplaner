@@ -1,6 +1,7 @@
 [
 ["relation-4130251",57.26317,11.03263,{"name":"Museumsgården \"På Lynget\"","tourism":"museum","description":"Bindingsværksgård med tangtag og inventar fra midten af 1800-tallet","website":"http://www.laesoe-museum.dk/"}],
 ["way-309112712",57.30764,11.12546,{"name":"Hedvigs Hus","tourism":"museum","website":"http://www.laesoe-museum.dk/"}],
+["way-309256472",57.25274,11.00543,{"name":"Læsøtårnet","tourism":"attraction","access":"yes","wikidata":"Q12325360","wikipedia":"da:Læsøtårnet","man_made":"tower","tower:type":"observation"}],
 ["way-309258014",57.30696,11.01585,{"name":"Redningsstation","tourism":"museum"}],
 ["way-826593662",57.2535,11.00487,{"name":"Museumshuset","tourism":"museum","website":"http://www.laesoe-museum.dk/"}]
 ]

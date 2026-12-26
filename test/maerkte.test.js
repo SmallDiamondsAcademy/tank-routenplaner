@@ -134,7 +134,7 @@ test('/api/hof-umkreis und /api/genuss: gleiche Daten im Umkreis', async () => {
   assert.equal(u.maerkte.length, 1);
   const g = await (await genuss({ request: new Request('https://x/api/genuss?lat=51.55&lon=7.1&km=10'), env })).json();
   assert.equal(g.hoflaeden.length, 2);
-  assert.deepEqual(g.fehlt, ['kultur', 'natur']);
+  assert.deepEqual(g.fehlt, ['kultur', 'natur', 'erlebnis']);
 });
 
 test('ohne eigene Daten oder außerhalb: diese Rechtecke gehen an Overpass', async () => {

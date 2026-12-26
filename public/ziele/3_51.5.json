@@ -1,5 +1,10 @@
 [
+["node-1375241326",51.5292,3.44715,{"name":"Het Hoge Licht","wikidata":"Q1821477","man_made":"lighthouse"}],
+["node-1438575685",51.54009,3.43687,{"name":"Het Lage Licht","wikidata":"Q1423636","man_made":"lighthouse"}],
 ["node-381203587",51.56321,3.4906,{"name":"Hoge Hil","tourism":"viewpoint"}],
 ["node-4409708390",51.5224,3.44231,{"name":"Wijzersteen","tourism":"viewpoint"}],
+["way-277713167",51.5046,3.47352,{"name":"De Sergeant","man_made":"lighthouse"}],
+["way-277714026",51.50267,3.48357,{"name":"Zoutelandse Molen","wikidata":"Q2189536","wikipedia":"nl:Zoutelandse Molen","description":"Korenmolen; ronde bakstenen bovenkruier zonder stelling grondzeiler, 1722","man_made":"windmill"}],
+["way-277882173",51.53004,3.44179,{"name":"De Noorman","wikidata":"Q2033956","wikipedia":"nl:De Noorman","description":"Korenmolen. Gedeeltelijk gewitte ronde bakstenen bovenkruier met stelling. 1852.","man_made":"windmill"}],
 ["way-277882177",51.52716,3.43544,{"name":"Polderhuis Dijk- en Oorlogsmuseum","tourism":"museum","contact:website":"https://www.polderhuiswestkapelle.nl/","opening_hours":"PH,Mo-Su 10:00-17:00"}]
 ]

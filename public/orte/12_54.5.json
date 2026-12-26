@@ -5,6 +5,7 @@
 ["node-12782095011",54.99797,12.16409,{"shop":"farm","product":"jam; potted_plant; art","nahe":"Kalvehave"}],
 ["node-12811183249",54.99679,12.09093,{"shop":"farm","product":"honey; jam; cake","nahe":"Langebæk"}],
 ["node-12828718502",54.97225,12.25767,{"name":"Bryghuset Møn - Besøgscenter","shop":"alcohol","craft":"brewery","amenity":"bar","website":"https://bryghusetmoen.dk/butik/","nahe":"Lendemarke"}],
+["node-13509298100",54.98935,12.45441,{"name":"Golden Hour Cider","craft":"cidery","website":"https://goldenhourcider.dk/","email":"service@goldenhourcider.dk","nahe":"Borre"}],
 ["node-13785252003",54.91721,12.16852,{"name":"Fanefjord Torv","operator":"Fonden Fanefjord Torv","amenity":"marketplace","description":"Centralt mødested i Vestmøn med torvehalle, lokalt madmarked, bageri/café og støtte til bæredygtig turisme for cyklister og vandrere.","website":"https://www.fanefjordtorv.dk/","phone":"+45 71 79 47 92","email":"info@fanefjordtorv.dk","nahe":"Store Damme"}],
 ["node-14219525681",54.98006,12.04307,{"shop":"farm","product":"cheramics","nahe":"Stensved"}],
 ["node-5224873326",54.96686,12.23511,{"name":"Møn Honning","craft":"beekeeper","nahe":"Lendemarke"}],

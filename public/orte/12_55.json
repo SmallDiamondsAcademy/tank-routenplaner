@@ -14,6 +14,7 @@
 ["node-12828718501",55.00419,12.33894,{"name":"Refshalegården","shop":"farm","amenity":"events_venue","nahe":"Stege"}],
 ["node-12834806651",55.35003,12.00273,{"name":"Sølvskovgård","shop":"farm","nahe":"Terslev"}],
 ["node-12838423628",55.27541,12.34782,{"name":"Stæremosegård Gårdbutik","shop":"farm","nahe":"Rødvig"}],
+["node-12917092386",55.30106,12.19076,{"name":"TBPCVB","operator":"Tue Bach Petersen","shop":"craft","craft":"cidery","website":"https://www.tuebach.dk/cider","phone":"+45 28 56 07 81","nahe":"Karise"}],
 ["node-13016394602",55.11035,12.0526,{"name":"Præstø vingård Granabri","craft":"winery","website":"https://praestoevingaard.dk/","phone":"+45 20192204","email":"info@praestoevingaard.dk","nahe":"Præstø"}],
 ["node-13032009844",55.36954,12.19881,{"name":"Herefordhaven","shop":"farm","product":"meat","nahe":"Hårlev"}],
 ["node-1312447334",55.35814,12.31311,{"name":"Klippingegård","shop":"farm","nahe":"Klippinge"}],

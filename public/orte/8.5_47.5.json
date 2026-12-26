@@ -63,6 +63,7 @@
 ["node-14273174122",47.68356,8.67794,{"operator":"Ühlehof","shop":"farm","nahe":"Neuparadies"}],
 ["node-14273619533",47.60113,8.83732,{"operator":"Nicolas Keller","shop":"farm","nahe":"Buch b. Frauenfeld"}],
 ["node-14436366196",47.52591,8.8136,{"name":"Hofladen Schmid","shop":"farm","opening_hours":"24/7","nahe":"Bertschikon"}],
+["node-14515505025",47.98289,8.82997,{"amenity":"vending_machine","vending":"honey","nahe":"Tuttlingen"}],
 ["node-1474046937",47.76237,8.84246,{"name":"Wochenmarkt Singen Hohentwiel","amenity":"marketplace","opening_hours":"Tu 06:30-12:30, Sa 06:30-12:30","nahe":"Singen (Hohentwiel)"}],
 ["node-2288341294",47.59878,8.97859,{"shop":"farm","nahe":"Pfyn"}],
 ["node-2321655472",47.61133,8.72426,{"amenity":"vending_machine","vending":"milk","nahe":"Ossingen"}],

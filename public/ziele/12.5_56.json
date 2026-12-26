@@ -9,8 +9,11 @@
 ["relation-1924354",56.0617,12.54934,{"name":"Bondedammen","natural":"water","water":"lake","wikidata":"Q42662557","wikipedia":"da:Bondedammen"}],
 ["way-114688882",56.02212,12.56242,{"name":"Danmarks Tekniske Museum","tourism":"museum","wikidata":"Q10466595","wikipedia":"da:Danmarks Tekniske Museum","website":"https://tekniskmuseum.dk/","opening_hours":"Tu-Su 10:00-16:00"}],
 ["way-115207176",56.00416,12.55483,{"name":"Flynderupgaardmuseet","tourism":"museum","wikidata":"Q16323547","wikipedia":"da:Flynderupgård Museet"}],
-["way-147341404",56.0652,12.55396,{"name":"Hammermøllen","tourism":"museum","wikidata":"Q5645718","wikipedia":"da:Hammermøllen"}],
+["way-1327499195",56.04198,12.61069,{"name":"Kronborg Minigolf","leisure":"miniature_golf","website":"https://www.flexguide.dk/kronborg-minigolf/"}],
+["way-147341404",56.0652,12.55396,{"name":"Hammermøllen","tourism":"museum","wikidata":"Q5645718","wikipedia":"da:Hammermøllen","man_made":"watermill"}],
 ["way-192140803",56.03897,12.61625,{"name":"M/S Museet for Søfart","tourism":"museum","wikidata":"Q5219764","wikipedia":"da:M/S Museet for Søfart","website":"https://mfs.dk/","opening_hours":"Jan-Jun:Tu-Su 11:00-17:00; Jul-Aug 11:00-18:00; Sep-Dec:Tu-Su 11:00-17:00"}],
+["way-448806291",56.07994,12.52797,{"name":"Nordskov Mølle","tourism":"attraction","wikidata":"Q18552244","wikipedia":"da:Nordskov Mølle","description":"Renoveret 2016","man_made":"windmill"}],
+["way-544575882",56.0441,12.59714,{"name":"Kongenshave","leisure":"park","wikidata":"Q12322605","wikipedia":"da:Kongens Have (Helsingør)"}],
 ["way-88119670",56.04201,12.60197,{"name":"Marienlyst Slot","historic":"castle","castle_type":"manor","wikidata":"Q359027","wikipedia":"da:Marienlyst Slot"}],
 ["way-88425469",56.05876,12.55834,{"name":"Kobberdammen","natural":"water","water":"lake","wikidata":"Q88386287"}]
 ]

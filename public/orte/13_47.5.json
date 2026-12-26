@@ -57,7 +57,7 @@
 ["way-155638101",47.70234,13.09885,{"name":"Bauernmarkt","amenity":"marketplace","nahe":"Oberalm"}],
 ["way-1568581790",47.79938,13.04307,{"name":"Grünmarkt am Universitätsplatz","amenity":"marketplace","opening_hours":"Mo-Fr 07:00-19:00; Sa 06:00-15:00","website":"https://www.stadt-salzburg.at/orte/gruenmarkt-am-universitaetsplatz/","nahe":"Salzburg"}],
 ["way-1580167588",47.80708,13.04582,{"name":"Kleiner Grünmarkt","amenity":"marketplace","nahe":"Schallmoos"}],
-["way-1580169802",47.81373,13.02668,{"name":"Markt Neue-Mitte-Lehen","amenity":"marketplace","opening_hours":"Fr 06:00-14:00; PH off","website":"https://www.stadt-salzburg.at/orte/markt-neue-mitte-lehen","nahe":"Lehen"}],
+["way-1580169802",47.81376,13.02665,{"name":"Markt Neue-Mitte-Lehen","amenity":"marketplace","opening_hours":"Fr 06:00-14:00; PH off","website":"https://www.stadt-salzburg.at/orte/markt-neue-mitte-lehen","nahe":"Lehen"}],
 ["way-1580171275",47.79669,13.05198,{"name":"Bio-Bauernmarkt am Kajetanerplatz","amenity":"marketplace","opening_hours":"Fr 06:00-14:00","website":"https://www.salzburgschmeckt.at/marktplatz/maerkte/bio-bauernmarkt-kajetanerplatz","nahe":"Salzburg"}],
 ["way-228097880",47.77348,13.08428,{"name":"Beerenstadl Salzburg","shop":"farm","website":"https://lehners-beeren.at/beerenstadl-salzburg/","addr:street":"Aigner Straße","addr:housenumber":"134","addr:city":"Salzburg"}],
 ["way-245154471",47.61128,13.16149,{"name":"Hofkäserei Fürstenhof","craft":"cheese_dairy","contact:website":"http://www.fuerstenhof.co.at/","nahe":"Torren"}],

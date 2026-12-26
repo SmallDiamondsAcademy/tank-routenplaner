@@ -7,8 +7,8 @@ import { erlaubterKey } from '../public/sicherung-core.js';
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 
 test('Zuletzt Genutztes steht vorn, Unbekanntes ändert nichts', () => {
-  assert.deepEqual(reihenfolge(null), ['tanken', 'hof', 'markt', 'ausflug', 'verschenken']);
-  assert.deepEqual(reihenfolge('markt'), ['markt', 'tanken', 'hof', 'ausflug', 'verschenken']);
+  assert.deepEqual(reihenfolge(null), ['tanken', 'ueberraschung', 'hof', 'markt', 'ausflug', 'verschenken']);
+  assert.deepEqual(reihenfolge('markt'), ['markt', 'tanken', 'ueberraschung', 'hof', 'ausflug', 'verschenken']);
   assert.deepEqual(reihenfolge('quatsch'), Object.keys(VORHABEN));
 });
 
