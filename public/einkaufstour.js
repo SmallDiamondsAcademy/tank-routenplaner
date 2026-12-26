@@ -15,6 +15,7 @@ import { loadAuto } from './auto.js';
 import { mitAnhaenger } from './gespann-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
+import { ergaenzeLaden, ladenHinweisHtml, ladenHtml, ladenAn, schalterHtml } from './laden.js';
 
 const START_KEY = 'tankplaner-tour';
 const $ = (sel) => document.querySelector(sel);
@@ -25,6 +26,7 @@ const MAERKTE_ZEIGEN = 5;
 let map = null;
 let layer = null;
 let mitMarkt = new Set(); // Wochenmärkte, die in die Tour sollen
+let letzte = null; // zuletzt gezeigte Tour, damit der Ladesäulen-Schalter sofort wirkt
 let gpsStart = null; // { label, coord } aus „Mein Standort“
 
 export function setupEinkaufstour() {
@@ -42,6 +44,7 @@ export function setupEinkaufstour() {
       <label>Umkreis
         <select name="km">${[5, 10, 20, 30].map((k) => `<option value="${k}" ${k === (saved.km || 10) ? 'selected' : ''}>${k} km</option>`).join('')}</select>
       </label>
+      ${schalterHtml()}
       <button type="submit" class="primary">Hoftour berechnen</button>
     </form>
     <p id="tour-status" class="meta" role="status" aria-live="polite"></p>
@@ -55,6 +58,12 @@ export function setupEinkaufstour() {
   const form = el.querySelector('#tour-form');
   form.elements.start.addEventListener('input', () => { gpsStart = null; });
   el.querySelector('[data-tour-gps]').addEventListener('click', () => useGps(form));
+  window.addEventListener('tankplaner:laden', async () => {
+    const l = letzte;
+    if (!l) return;
+    await ergaenzeLaden(l.orte);
+    if (letzte === l) l.zeigen();
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     mitMarkt = new Set();
@@ -94,6 +103,7 @@ async function plan(form) {
   // Eigener Standort wird nicht gespeichert, nur ein eingetippter Ort.
   saveSaved({ start: gpsStart ? '' : text, km });
   button.disabled = true;
+  letzte = null;
   out.hidden = true;
   try {
     status('Suche den Startort …');
@@ -101,6 +111,7 @@ async function plan(form) {
     const auto = loadAuto();
     status('Suche Erzeuger und Wochenmärkte in der Nähe …');
     const near = await getJson(`/api/hof-umkreis?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${km}&fuel=${auto.fuel}`);
+    await ergaenzeLaden(near.hoflaeden, near.maerkte);
     const maerkte = maerkteOrdnen(near.maerkte);
     const tour = mitMaerkten(start.coord, einkaufsTour(start.coord, near.hoflaeden, liste), maerkte.filter((m) => mitMarkt.has(m.id)));
     if (!tour.stopps.length) {
@@ -125,9 +136,14 @@ async function plan(form) {
     const preis = near.sprit?.price;
     const kosten = preis ? fahrtkosten(strecke, auto.consumption, preis) : null;
     status('');
-    render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt: !route, km, alle: near.hoflaeden, maerkte });
-    marktKnoepfe(out, form);
-    drawMap(start, tour, route);
+    const zeigen = () => {
+      render({ start, tour, strecke, minuten, kosten: ladenAn() ? null : kosten, preis, auto, geschaetzt: !route, km, alle: near.hoflaeden, maerkte });
+      marktKnoepfe(out, form);
+      drawMap(start, tour, route);
+    };
+    letzte = { zeigen, orte: [...near.hoflaeden, ...maerkte] };
+    zeigen();
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     status(err.message, true);
   } finally {
@@ -192,6 +208,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           return `<li><div class="hof-head"><strong>🥕 ${esc(hof.name)}</strong> <span class="badge${hof.termin?.jetzt ? ' good' : ''}">${esc(terminText(hof.termin) || 'Wochenmarkt')}</span></div>
           ${ortText(hof) ? `<div class="meta">${esc(ortText(hof))}</div>` : ''}
           ${hof.oeffnungszeiten ? `<div class="meta">Markttage: ${esc(marktZeiten(hof))}</div>` : ''}
+          ${ladenHtml(hof)}
           ${haendlerHtml(hof)}
           <button type="button" class="ghost compact" data-markt-weg="${esc(hof.id)}">Aus der Tour nehmen</button></li>`;
         }
@@ -206,6 +223,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           <div>Hier kaufen: ${produkte.map(name).join(', ')}</div>
           ${zeitenText(hof) ? `<div class="meta">Geöffnet: ${esc(zeitenText(hof))}${statusZeile(hof)}</div>` : ''}
           ${zeitenFrageHtml(hof)}
+          ${ladenHtml(hof)}
           ${kontaktHtml(hof)}
           <div class="hof-links">${merkKnopf(hof)}</div>
           ${aufMaerktenHtml(hof)}
@@ -222,12 +240,12 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
     <div id="tour-map"></div>
     <div class="row"><a class="primary compact button-link" href="${gmaps}" target="_blank" rel="noopener">Hoftour in Google Maps öffnen</a></div>
     <p class="meta">Die App wählt die Läden nach der kürzesten Fahrt, die deine ganze Liste abdeckt${geschaetzt ? '' : ', Strecke von openrouteservice'}.
-      Fahrtkosten mit dem deutschen Durchschnittspreis${preis ? ` (${preis.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €/l)` : ''}.
+      ${kosten != null ? `Fahrtkosten mit dem deutschen Durchschnittspreis (${preis.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €/l).` : ''}
       Ladenpreise einzelner Produkte sind in Deutschland nicht öffentlich abrufbar, die vergleicht die App deshalb nicht.
       Handelsketten lässt die Hoftour bewusst weg: Hier kaufst du frisch beim Erzeuger, und das Geld bleibt bei ihm.
-      Läden aus OpenStreetMap.</p>`;
+      Läden aus OpenStreetMap.</p>
+    ${ladenHinweisHtml()}`;
   out.hidden = false;
-  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function drawMap(start, tour, route) {

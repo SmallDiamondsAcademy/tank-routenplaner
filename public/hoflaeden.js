@@ -15,6 +15,7 @@ import { warenHtml } from './markt-waren.js';
 import { maerkteOrdnen, terminText, marktOffenUm, marktPlan, tageText, marktZeile } from './hof-maerkte.js';
 import { merkKnopf } from './liebling.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
+import { ergaenzeLaden, ladenHinweisHtml, ladenHtml, schalterHtml } from './laden.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
 const EINKAUF_KEY = 'tankplaner-live-einkauf'; // „Unterwegs einkaufen?“ an/aus
@@ -56,6 +57,8 @@ export async function showHoflaeden({ route, getMap }) {
     const body = await res.json();
     if (my !== request) return; // inzwischen neue Route geplant
     if (!res.ok) throw new Error(body.error || 'Suche fehlgeschlagen');
+    await ergaenzeLaden(body.hoflaeden, body.maerkte);
+    if (my !== request) return;
     state = { hoefe: body.hoflaeden || [], maerkte: body.maerkte || [], coords: route.coords, route, getMap, unvollstaendig: Boolean(body.unvollstaendig) };
     render();
     window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
@@ -91,6 +94,7 @@ function render() {
     <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
       ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Erzeuger' : 'Erzeuger: Hofläden, Imkereien, Manufakturen, Getränke und Automaten'} bis 3 km neben der Strecke.` : ''}
       ${state.unvollstaendig ? 'Für einen Teil der Strecke war der Kartendienst gerade nicht erreichbar, dort fehlen eventuell Höfe.' : ''}</p>
+    ${hoefe.length || state.maerkte.length ? schalterHtml() : ''}
     ${feste.length ? festeRouteHtml(feste) : ''}
     ${mitSpecials.length ? specialsRouteHtml(mitSpecials) : ''}
     ${tipps.length ? tippsHtml(tipps) : ''}
@@ -107,6 +111,7 @@ function render() {
     <p class="meta">Hofläden aus OpenStreetMap und von Höfen, die sich selbst eingetragen haben. Produkte mit „?“ sind nur aus dem Namen vermutet, bei Höfen ohne Angabe lohnt ein Blick
       auf die Webseite. Viele Höfe haben saisonal oder nur an bestimmten Tagen offen, Automaten meist rund um die Uhr.
       Fehlt dein Lieblingshof? Jeder kann ihn auf <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">openstreetmap.org</a> eintragen.</p>
+    ${ladenHinweisHtml()}
     <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hofladen, eine Imkerei, eine Manufaktur, einen Hofautomaten oder machst Likör, Wein oder Saft? Erzeuger kostenlos eintragen →</a></p>`;
 
   bindListe(el);
@@ -166,6 +171,7 @@ export function marktHtml(m, { knoepfe = '', lage = '', now = new Date(), melden
       ${wo ? `<div class="meta">${esc(wo)}</div>` : ''}
       ${m.oeffnungszeiten ? `<p class="meta">Markttage: ${esc(marktZeiten(m))}</p>` : '<p class="meta">Markttage sind nicht eingetragen.</p>'}
       ${lage}
+      ${ladenHtml(m)}
       ${warenHtml(m, { melden })}
       ${haendlerHtml(m)}
       ${kontaktHtml(m)}
@@ -329,6 +335,7 @@ function hofCard(h, liste) {
       ${h.mehr ? `<p class="meta">Außerdem: ${esc(h.mehr)}</p>` : ''}
       ${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
       ${zeitenFrageHtml(h)}
+      ${ladenHtml(h)}
       ${kontaktHtml(h)}
       ${aufMaerktenHtml(h)}
       ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}
@@ -422,6 +429,13 @@ export function bindListe(el) {
 }
 
 for (const ev of ['hofliste', 'tankplaner:einkauf']) window.addEventListener(ev, () => { if (state) render(); });
+
+window.addEventListener('tankplaner:laden', async () => {
+  const s = state;
+  if (!s) return;
+  await ergaenzeLaden(s.hoefe, s.maerkte);
+  if (state === s) render();
+});
 
 export const einkaufAn = () => {
   try { return localStorage.getItem(EINKAUF_KEY) === 'an'; } catch { return false; }

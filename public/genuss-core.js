@@ -7,6 +7,7 @@ import { istFeiertag } from './hof-maerkte.js';
 import { festeAnTagen } from './hof-feste.js';
 import { heute } from './hof-specials.js';
 import { REGIONEN, jetztDort } from './regionen.js';
+import { ladenBonus } from './laden-core.js';
 
 export const ARTEN = {
   aussicht: { label: 'Aussicht', icon: '🏞️', minuten: 25 },
@@ -97,7 +98,7 @@ export function amTagZu(oh, datum) {
 // `von`/`bis`: Zeitrahmen des Tages in Minuten.
 export function hofWert(h, datum, von = 600, bis = 1080) {
   const b = besonderheit(h, zeitpunkt(datum, '11:00'));
-  let punkte = b.punkte - (b.offen === true ? 2 : 0) + (h.bonus || 0);
+  let punkte = b.punkte - (b.offen === true ? 2 : 0) + (h.bonus || 0) + ladenBonus(h);
   // Ob offen ist, steht am Stopp mit der Ankunftszeit.
   const gruende = b.gruende.filter((g) => g !== 'jetzt offen');
   const fest = festeAnTagen(h, [datum])[0] || null;
@@ -125,7 +126,7 @@ export const MIT_ZEITEN = new Set(['museum', 'tiere', 'action']);
 export function zielWert(z, interessen, datum = null) {
   if (interessen ? !interessen.has(z.art) : ARTEN[z.art]?.wunsch) return null;
   // Aussichtspunkte und Seen haben selten einen eigenen Artikel, lohnen sich aber.
-  let wert = 2 + (z.bekannt || 0) + ({ burg: 0.5, aussicht: 1, wasser: 0.5 }[z.art] || 0) + (z.bonus || 0);
+  let wert = 2 + (z.bekannt || 0) + ({ burg: 0.5, aussicht: 1, wasser: 0.5 }[z.art] || 0) + (z.bonus || 0) + ladenBonus(z);
   if (MIT_ZEITEN.has(z.art) && datum) {
     const tag = zeitpunkt(datum, '12:00');
     const zu = amTagZu(z.oeffnungszeiten, datum);

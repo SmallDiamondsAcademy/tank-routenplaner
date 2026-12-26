@@ -7,6 +7,7 @@ import { ortText } from './hof-arten.js';
 import { oeffnungDeutsch } from './hof-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
+import { ergaenzeLaden, ladenHinweisHtml, schalterHtml } from './laden.js';
 
 const KEY = 'tankplaner-markt';
 const UMKREIS = [5, 10, 20, 30];
@@ -63,6 +64,12 @@ export function setupMarktsuche() {
   el.querySelector('[data-markt-gps]').addEventListener('click', () => standort(form));
   form.addEventListener('submit', (e) => { e.preventDefault(); suche(form); });
   $('#markt-result').addEventListener('click', (e) => klick(e, form));
+  window.addEventListener('tankplaner:laden', async () => {
+    const t = treffer;
+    if (!t) return;
+    await ergaenzeLaden(t.maerkte);
+    if (treffer === t) zeige();
+  });
   // Die Karte kennt ihre Größe erst, wenn der Reiter sichtbar ist.
   window.addEventListener('tankplaner:tab', (e) => { if (e.detail === 'einkauf' && map) setTimeout(() => map?.invalidateSize(), 0); });
 }
@@ -88,6 +95,7 @@ async function suche(form) {
     status('Suche Wochenmärkte …');
     const ort = gps || await findeOrt(text);
     const { maerkte } = await getJson(`/api/maerkte?lat=${ort.coord[1].toFixed(2)}&lon=${ort.coord[0].toFixed(2)}&km=${km}`);
+    await ergaenzeLaden(maerkte);
     if (nr !== lauf) return; // inzwischen neu gesucht
     treffer = { ort, km, maerkte };
     alle = false;
@@ -124,6 +132,7 @@ function zeige() {
     <h3>${offen.length ? `${offen.length} ${offen.length === 1 ? 'Markt' : 'Märkte'}` : 'Kein Markt'} am ${esc(tagText(tag))}</h3>
     <p class="meta">Bis ${km} km um ${ort.fromGps ? 'deinen Standort' : esc(ort.label)}, das Nächste zuerst.${vorbei.length ? ` ${vorbei.length === 1 ? 'Ein Markt ist' : `${vorbei.length} Märkte sind`} heute schon vorbei.` : ''}</p>
     ${hinweisHtml(tag, offen.length)}
+    ${offen.length ? schalterHtml() : ''}
     ${offen.length ? '<div id="markt-map" aria-label="Karte der Märkte"></div>' : ''}
     ${offen.length ? `<ul class="hof-list">${sichtbar.map((m) => `<li>${marktHtml(m, { now,
       lage: `<p class="meta">ca. ${m.entfernungKm.toLocaleString('de-DE')} km entfernt${m.termin.feiertag ? ' · Feiertag, vorher nachfragen' : ''}</p>`,
@@ -134,7 +143,8 @@ function zeige() {
     ${!offen.length && groesser ? `<button type="button" class="ghost compact" data-markt-km="${groesser}">Bis ${groesser} km suchen</button>` : ''}
     ${unklar.length ? `<details><summary>${unklar.length === 1 ? 'Ein weiterer Markt' : `${unklar.length} weitere Märkte`} ohne genaue Markttage</summary>
       <ul class="meta">${unklar.map((m) => `<li>${esc(m.name)}${ortText(m) ? `, ${esc(ortText(m))}` : ''}${m.oeffnungszeiten ? `: ${esc(oeffnungDeutsch(m.oeffnungszeiten))}` : ''}</li>`).join('')}</ul></details>` : ''}
-    <p class="meta small">Markttage aus OpenStreetMap und von Erzeugern, ohne Gewähr. Nicht jeder Markt ist eingetragen.</p>`;
+    <p class="meta small">Markttage aus OpenStreetMap und von Erzeugern, ohne Gewähr. Nicht jeder Markt ist eingetragen.</p>
+    ${ladenHinweisHtml()}`;
   out.hidden = false;
   if (offen.length) zeichne(offen, ort, now);
 }
