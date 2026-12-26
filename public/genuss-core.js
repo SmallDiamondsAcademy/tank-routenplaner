@@ -130,8 +130,11 @@ export function zielWert(z, interessen, datum = null) {
     const tag = zeitpunkt(datum, '12:00');
     const zu = amTagZu(z.oeffnungszeiten, datum);
     if (zu === true) return null;
+    // Eingetragene Zeiten vergessen bei Minigolf und Kletterwald oft die Winterpause: lieber zuerst etwas Drinnen.
+    const winter = z.saison && [10, 11, 0, 1, 2].includes(tag.getMonth());
+    if (winter) wert -= 4;
     if (zu === null) {
-      if (z.saison && [10, 11, 0, 1, 2].includes(tag.getMonth())) return null;
+      if (winter) return null;
       if (istFeiertag(tag) || (tag.getMonth() === 11 && [24, 31].includes(tag.getDate()))) return null;
       wert -= 1.5;
     }
@@ -260,7 +263,8 @@ function startzeiten(d, datum, now) {
 }
 
 // Plant einen Ausflugstag. `start` = [lng, lat]. `ausschluss` = Ids, die nicht in Frage kommen (schon verplant, nicht erreichbar).
-// `mix` = andere Zahl der Höfe und Ziele oder anderer Umkreis { hoefe, ziele, km }.
+// `mix` = andere Zahl der Höfe und Ziele oder anderer Umkreis { hoefe, ziele, km }, `umweg` = Umweg in km, den ein einzelnes
+// Ziel kosten darf (sonst so viel wie `km`).
 // `faktor` = echte Fahrzeit geteilt durch die geschätzte, wenn die Strecke schon einmal berechnet wurde.
 export function planeTag({ start, hoefe = [], ziele = [], datum, dauer = 'tag', interessen = null, hofArten = null, ausschluss = new Set(), faktor = 1, mix = null, now = new Date() }) {
   const d = { ...(DAUER[dauer] || DAUER.tag), ...mix };
@@ -353,7 +357,7 @@ function waehle(start, hofKand, zielKand, d, maxHoefe, maxZiele) {
     for (const x of zielKand) {
       if (auswahl.some((s) => s.item.id === x.item.id || luftKm(pos(s.item), pos(x.item)) < 0.3)) continue;
       const ins = einfuegen(start, auswahl.map((s) => s.item), pos(x.item));
-      if (ins.extraKm > d.km) continue;
+      if (ins.extraKm > (d.umweg ?? d.km)) continue;
       const w = x.punkte - ins.extraKm * KM_GEWICHT - (arten.has(x.item.art) ? 2 : 0);
       if (!bestes || w > bestes.w) bestes = { w, x, ins };
     }

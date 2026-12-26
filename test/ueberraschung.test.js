@@ -59,6 +59,16 @@ test('Erst sicher Offenes, Unbekanntes nur, wenn das Thema sonst fehlt', () => {
   assert.deepEqual(mit([action(null, { saison: true })]), [], 'Kletterwald im Januar nicht auf Verdacht');
 });
 
+test('Passt das Thema neben Hof und Aussicht nicht in die Zeit, hat das Thema Vorrang', () => {
+  // Eisbahn weit draußen: mit Hof und Aussicht in der Nähe wäre der halbe Tag zu lang.
+  const eis = { id: 'x/eis', art: 'action', was: 'Eisbahn', name: 'Eishalle', lat: START[1] + 0.15, lng: START[0], oeffnungszeiten: 'Mo-Su 10:00-20:00', bekannt: 0 };
+  const nah = ziele.filter((z) => z.art === 'aussicht');
+  for (let i = 1; i <= 10; i++) {
+    const p = plane({ ziele: [...nah, eis], dauer: 'halb', themen: ['action'], rng: zufall(i) }).planen(1.6);
+    assert.deepEqual(ohneTreffer(['action'], p.stopps), [], `Wurf ${i}`);
+  }
+});
+
 test('Andeutung verrät keinen Namen, bleibt gleich; Einpackliste und Tage passen', () => {
   const s = { typ: 'ziel', item: { id: 'x', name: 'Burg Blankenstein', art: 'burg' } };
   assert.equal(andeutung(s), andeutung(s));
@@ -91,6 +101,8 @@ test('Geheimes Geschenk: Ziele stehen nicht auf der Karte, Themen schon', () => 
 
 test('Kartendaten: Besonderes wird erkannt, Freizeitparks und Fahrgeschäfte nicht', () => {
   const art = (t) => erlebnis({ name: 'X', ...t })?.art ?? null;
+  for (const name of ['Bahn 1 (rot)', 'Halle 2', 'Kanuverein Hansa']) assert.equal(art({ name, leisure: 'miniature_golf' }), null, name);
+  assert.equal(art({ name: 'Bahnhof-Minigolf', leisure: 'miniature_golf' }), 'action');
   assert.equal(art({ man_made: 'lighthouse' }), 'kurios');
   assert.equal(art({ man_made: 'windmill' }), null);
   assert.equal(art({ man_made: 'windmill', wikidata: 'Q1' }), 'kurios');

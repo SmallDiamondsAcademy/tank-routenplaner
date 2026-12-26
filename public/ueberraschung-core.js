@@ -33,11 +33,12 @@ export function mische(ids, dauer = 'tag') {
   const i = dauer === 'halb' ? 0 : 1;
   const vorliebe = {};
   for (const t of quelle) for (const [art, p] of Object.entries(t.vorliebe)) vorliebe[art] = Math.max(vorliebe[art] ?? -Infinity, p);
+  const km = KM[dauer] || KM.tag;
   return {
     vorliebe,
     interessen: new Set(Object.keys(vorliebe)),
     hofArten: new Set(quelle.flatMap((t) => t.hofArten || HOF_ALLE)),
-    mix: { hoefe: Math.max(...quelle.map((t) => t.hoefe[i])), ziele: Math.max(...quelle.map((t) => t.ziele[i]), Math.min(3, themen.length)), km: KM[dauer] || KM.tag },
+    mix: { hoefe: Math.max(...quelle.map((t) => t.hoefe[i])), ziele: Math.max(...quelle.map((t) => t.ziele[i]), Math.min(3, themen.length)), km, umweg: km * 2.7 },
   };
 }
 
@@ -56,6 +57,7 @@ export function sicherOffen(typ, item, datum) {
  * Stellt einen Überraschungstag zusammen → { planen(faktor), themen }. `planen` liefert für jeden Faktor dieselbe
  * Mischung (einmal gewürfelt), damit die Tour beim Angleichen an die echte Fahrzeit nicht springt.
  * Erst nur mit Orten, die sicher offen sind; fehlt dann ein gewünschtes Thema, auch mit unbekannten Zeiten.
+ * Passt das Thema neben den anderen Stopps nicht in die Zeit, hat es Vorrang: nur Orte, die dazugehören, ohne Hof.
  */
 export function ueberraschung({ start, hoefe = [], ziele = [], datum, dauer = 'tag', themen = [], gesehen = [], ausschluss = new Set(), rng = Math.random, now = new Date() }) {
   const ids = gueltigeThemen(themen);
@@ -64,19 +66,26 @@ export function ueberraschung({ start, hoefe = [], ziele = [], datum, dauer = 't
   const mitBonus = (x, plus) => ({ ...x, bonus: plus + rng() * 3 - (alt.has(x.id) ? 5 : 0) });
   const h = hoefe.map((x) => mitBonus(x, 0));
   const z = ziele.filter((x) => interessen.has(x.art)).map((x) => mitBonus(x, vorliebe[x.art]));
-  const plan = (faktor, streng) => planeTag({
-    start, datum, dauer, mix, interessen, hofArten, faktor, now, ausschluss,
-    hoefe: streng ? h.filter((x) => sicherOffen('hof', x, datum)) : h,
-    ziele: streng ? z.filter((x) => sicherOffen('ziel', x, datum)) : z,
+  const kern = new Set(ids.flatMap((id) => THEMEN[id].kern));
+  const knapp = { ...mix, hoefe: kern.has('hof') ? 1 : 0, ziele: Math.max(1, mix.ziele - 1) };
+  const plan = (faktor, streng, nurKern) => planeTag({
+    start, datum, dauer, mix: nurKern ? knapp : mix, interessen, hofArten, faktor, now, ausschluss,
+    hoefe: h.filter((x) => !streng || sicherOffen('hof', x, datum)),
+    ziele: z.filter((x) => (!streng || sicherOffen('ziel', x, datum)) && (!nurKern || kern.has(x.art))),
   });
   return {
     themen: ids,
     planen(faktor = 1) {
-      const a = plan(faktor, true);
-      if (a.stopps.length && !ohneTreffer(ids, a.stopps).length) return a;
-      const b = plan(faktor, false);
-      if (!a.stopps.length) return b;
-      return ohneTreffer(ids, b.stopps).length < ohneTreffer(ids, a.stopps).length ? b : a;
+      let best = null;
+      for (const [streng, nurKern] of [[true, false], [true, true], [false, false], [false, true]]) {
+        if (nurKern && !ids.length) continue;
+        const p = plan(faktor, streng, nurKern);
+        if (!p.stopps.length) continue;
+        const fehlt = ohneTreffer(ids, p.stopps).length;
+        if (!best || fehlt < best.fehlt) best = { p, fehlt };
+        if (!fehlt) break;
+      }
+      return best ? best.p : plan(faktor, false, false);
     },
   };
 }
