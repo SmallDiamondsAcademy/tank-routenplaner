@@ -19,6 +19,7 @@ import { showWetter } from './wetter.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { setupLoeschen } from './loeschen.js';
 import { setupSprache } from './sprache.js';
+import { setupStrecken, renderMerken } from './strecken.js';
 import { bewerteRouten, waehle, unterschied, stuetzpunkt, ART_TEXT, RICHTPREIS } from './routenwahl-core.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -90,6 +91,7 @@ window.addEventListener('tankplaner:verbrauch', (e) => {
   if (!liveActive() && !planning && !$('#result').hidden && form.elements.start.value && form.elements.end.value) form.requestSubmit();
 });
 form.addEventListener('input', updateAutoInfo);
+form.addEventListener('input', renderMerken);
 form.addEventListener('change', (e) => {
   if (e.target.closest('#auto')) storeAuto();
   updateAutoInfo();
@@ -97,10 +99,40 @@ form.addEventListener('change', (e) => {
 $('#swap').addEventListener('click', () => {
   const { start, end } = form.elements;
   [start.value, end.value] = [end.value, start.value];
+  renderMerken();
 });
 $('#locate').addEventListener('click', useMyLocation);
 form.elements.start.addEventListener('input', () => { lastStart = null; });
 form.elements.end.addEventListener('input', () => { lastEnd = null; });
+setupStrecken(() => {
+  const von = form.elements.start.value.trim();
+  const nach = form.elements.end.value.trim();
+  return {
+    von, nach,
+    vonGps: !!lastStart?.fromGps && lastStart.label === form.elements.start.value,
+    nachCoord: lastEnd && !lastEnd.fromGps && lastEnd.label === form.elements.end.value ? lastEnd.coord : undefined,
+  };
+});
+// Gemerkte Strecke (Liste, Startseite oder Sprachbefehl): eintragen und mit frischen Preisen planen, mit `los` gleich losfahren.
+window.addEventListener('tankplaner:strecke', async (e) => {
+  const { strecke: s, los } = e.detail;
+  if (planning || liveActive() || $('#locate').disabled) return;
+  if (los) unlockAudio(); // muss noch im Antippen passieren (iPhone)
+  showTab('route');
+  const { start, end } = form.elements;
+  start.value = s.hier ? '' : s.von;
+  end.value = s.nach;
+  lastStart = s.vonCoord ? { label: s.von, country: '', coord: s.vonCoord } : null;
+  lastEnd = s.nachCoord ? { label: s.nach, country: '', coord: s.nachCoord } : null;
+  fromSharedLink = false;
+  $('#shared-hint').hidden = true;
+  renderMerken();
+  statusEl.scrollIntoView({ block: 'center' });
+  if (s.hier && !(await useMyLocation())) return;
+  // Während der Standort kam, etwas anderes eingetippt? Dann nicht dazwischenfunken.
+  if (end.value !== s.nach || planning) return;
+  form.requestSubmit(form.querySelector(los ? '[data-losfahren]' : '.nur-planen'));
+});
 $('#share-btn').addEventListener('click', shareTrip);
 $('#share-copy').addEventListener('click', copyTripLink);
 if ('serviceWorker' in navigator) {
@@ -197,6 +229,7 @@ async function planeRoute(index) {
   renderRoutenwahl(prices);
   lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm, inputs: { start: data.start, end: data.end } };
   renderShare();
+  renderMerken();
   $('#shared-hint').hidden = true;
   showHoflaeden({ route, getMap: () => map });
   // Live-Fahrt fragt unterwegs mit denselben Werten nach (Füllmenge und Verbrauch aus „Mein Auto“).
@@ -364,6 +397,7 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
       <span class="chip">${FUEL_NAMES[fuel]}</span>
       ${auto ? `<span class="chip chip-auto">${auto.name ? `${esc(auto.name)} · ` : ''}${fill.estimated ? 'ca. ' : ''}${fill.liters} l tanken</span>` : ''}
     </div>
+    <button type="button" class="ghost merken-knopf" data-strecke-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>Diese Strecke merken</button>
     ${prices.dePricesUnavailable ? `<p>${prices.deAverage
         ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
           <span class="meta">(Durchschnitt laut ${esc(prices.deAverage.source)}, Stand ${esc(prices.deAverage.date)}).</span>`
@@ -816,12 +850,13 @@ function setupInstall() {
   window.addEventListener('appinstalled', () => { btn.hidden = true; });
 }
 
-function useMyLocation() {
-  if (!navigator.geolocation) { setStatus('Dein Browser kann den Standort nicht bestimmen.', true); return; }
+// Liefert true, sobald der Standort als Start eingetragen ist, sonst false (mit Meldung).
+async function useMyLocation() {
+  if (!navigator.geolocation) { setStatus('Dein Browser kann den Standort nicht bestimmen.', true); return false; }
   const btn = $('#locate');
   btn.disabled = true;
   setStatus('Bestimme deinen Standort …');
-  holeStandort().then(async (pos) => {
+  return holeStandort().then(async (pos) => {
     try {
       const lat = pos.coords.latitude;
       const lon = pos.coords.longitude;
@@ -833,15 +868,19 @@ function useMyLocation() {
       place.fromGps = true;
       lastStart = place;
       form.elements.start.value = place.label;
+      renderMerken();
       setStatus('');
+      return true;
     } catch (err) {
       setStatus(err.message, true);
+      return false;
     } finally {
       btn.disabled = false;
     }
   }, (err) => {
     btn.disabled = false;
     setStatus(standortFehlerText(err), true);
+    return false;
   });
 }
 

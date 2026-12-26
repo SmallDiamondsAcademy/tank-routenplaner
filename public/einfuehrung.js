@@ -72,6 +72,7 @@ function init() {
     inhalt.innerHTML = html;
     if (!dialog.open) {
       document.documentElement.classList.add('hilfe-offen');
+      dialog.setAttribute('aria-modal', 'true'); // solange offen, lädt update.js nicht neu
       dialog.showModal();
     }
     dialog.scrollTop = istUebersicht ? stelle : 0;
@@ -106,6 +107,7 @@ function init() {
   }
 
   dialog.addEventListener('close', () => {
+    dialog.removeAttribute('aria-modal');
     document.documentElement.classList.remove('hilfe-offen');
     try { localStorage.setItem(SPEICHER_KEY, String(EINFUEHRUNG_STAND)); } catch { /* privater Modus */ }
   });

@@ -11,6 +11,13 @@ export const BEREICHE = {
     tipp: 'Erst einmal schauen? „Nur planen und ansehen“ zeigt Route, Preise und Tankplan in Ruhe.',
     anker: 'route', los: { tab: 'route', ziel: '#plan' },
   },
+  strecken: {
+    titel: 'Deine Strecken', kurz: 'Zur Arbeit mit einem Tipp',
+    satz: 'Wege, die du oft fährst, musst du nur einmal eingeben.',
+    schritte: ['Start und Ziel eintragen und „Diese Strecke merken“ antippen.', 'Einen Namen geben, zum Beispiel „Zur Arbeit“.', 'Ab jetzt genügt ein Tipp, und die App plant mit frischen Preisen.'],
+    tipp: 'Du kannst den Namen auch ansagen: „Zur Arbeit“. Gemerkt wird alles nur auf diesem Gerät.',
+    anker: 'strecken', braucht: '#strecken', los: { tab: 'route', ziel: '#plan' },
+  },
   live: {
     titel: 'Live-Fahrt', kurz: 'Navigation, die ans Tanken denkt',
     satz: 'Die Goldroute führt dich über die günstige Tankstelle bis ans Ziel.',
@@ -131,7 +138,7 @@ export const BEREICHE = {
 
 /** Reihenfolge und Gruppen in der Übersicht. */
 export const GRUPPEN = [
-  { titel: 'Unterwegs', bereiche: ['tanken', 'live', 'verkehr', 'ampel', 'alarm', 'holland', 'auto'] },
+  { titel: 'Unterwegs', bereiche: ['tanken', 'live', 'strecken', 'verkehr', 'ampel', 'alarm', 'holland', 'auto'] },
   { titel: 'Direkt vom Erzeuger', bereiche: ['einkauf', 'markt', 'genuss', 'verschenken', 'hoftour', 'regional'] },
   { titel: 'Rund um die App', bereiche: ['ersparnis', 'wuensche', 'app', 'sicherung'] },
 ];
