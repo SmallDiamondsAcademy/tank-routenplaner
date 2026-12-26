@@ -190,10 +190,10 @@ export async function fuehreAus(text) {
     return;
   }
   if (b.typ === 'pause') throw new Error('Pausenvorschläge gibt es während der Live-Fahrt. Starte die Fahrt, dann sag „Pause“.');
-  // „Zur Arbeit“, „Nach Hause“, „Strecke Oma“: eine gemerkte Strecke mit diesem Namen.
+  // „Zur Arbeit“, „Nach Hause“, „Lieblingsziel Oma“: ein Lieblingsziel oder eine gemerkte Strecke mit diesem Namen.
   const strecke = b.typ === 'route' && b.ziel && !b.start && !b.startHier ? findeStrecke(ladeStrecken(), b.ziel) : null;
   if (strecke) {
-    const ansage = `Strecke „${strecke.name}“. Ich hole frische Preise.`;
+    const ansage = `${strecke.hier ? 'Lieblingsziel' : 'Strecke'} „${strecke.name}“. Ich hole frische Preise.`;
     zeige(ansage);
     sage(ansage);
     if (b.reichweite != null) { f.rangeKm.value = String(b.reichweite); f.rangeKm.dispatchEvent(new Event('input', { bubbles: true })); }

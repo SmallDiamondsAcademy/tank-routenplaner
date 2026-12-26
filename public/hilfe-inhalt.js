@@ -12,10 +12,10 @@ export const BEREICHE = {
     anker: 'route', los: { tab: 'route', ziel: '#plan' },
   },
   strecken: {
-    titel: 'Deine Strecken', kurz: 'Zur Arbeit mit einem Tipp',
-    satz: 'Wege, die du oft fährst, musst du nur einmal eingeben.',
-    schritte: ['Start und Ziel eintragen und „Diese Strecke merken“ antippen.', 'Einen Namen geben, zum Beispiel „Zur Arbeit“.', 'Ab jetzt genügt ein Tipp, und die App plant mit frischen Preisen.'],
-    tipp: 'Du kannst den Namen auch ansagen: „Zur Arbeit“. Gemerkt wird alles nur auf diesem Gerät.',
+    titel: 'Deine Lieblinge', kurz: 'Lieblingsziele und Strecken mit einem Tipp',
+    satz: 'Orte und Wege, die du oft fährst, musst du nur einmal eingeben.',
+    schritte: ['„Lieblingsziel hinzufügen“ antippen oder das Herz bei einem Hof, Markt oder Ausflugsziel.', 'Fester Start dabei? Start und Ziel eintragen, dann „Strecke merken“.', 'Ab jetzt genügt ein Tipp, und die App plant mit frischen Preisen.'],
+    tipp: 'Du kannst den Namen auch ansagen: „Zur Arbeit“ oder „Zu Oma“. Gemerkt wird alles nur auf diesem Gerät.',
     anker: 'strecken', braucht: '#strecken', los: { tab: 'route', ziel: '#plan' },
   },
   live: {

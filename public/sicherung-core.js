@@ -136,7 +136,10 @@ export function inhalt(sicherung) {
   }
   const n = jsonArr(d[LOG_KEY]).length;
   if (n) teile.push(`${n} Tankvorgang${n === 1 ? '' : 'e'} mit Ersparnis`);
-  const strecken = jsonArr(d[STRECKEN_KEY]).length;
+  const gemerkt = jsonArr(d[STRECKEN_KEY]);
+  const ziele = gemerkt.filter((s) => s?.hier).length;
+  if (ziele) teile.push(`${ziele} Lieblingsziel${ziele === 1 ? '' : 'e'}`);
+  const strecken = gemerkt.length - ziele;
   if (strecken) teile.push(`${strecken} gemerkte Strecke${strecken === 1 ? '' : 'n'}`);
   if (d['tankplaner-name']) teile.push(`Spitzname „${d['tankplaner-name']}“`);
   if (jsonArr(d['tankplaner-einkaufsliste']).length || jsonArr(d['tankplaner-hofliste']).length) teile.push('Einkaufslisten');

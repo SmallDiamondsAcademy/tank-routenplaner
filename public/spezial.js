@@ -10,6 +10,7 @@ import { zeitenText, statusZeile, bestaetigtSchild } from './hof-core.js';
 import { preisText, zeitraumText } from './hof-specials.js';
 import { produkt } from './hof-produkte.js';
 import { zeitenFrageHtml } from './hof-zeiten.js';
+import { merkKnopf } from './liebling.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 import { meldenKnopf } from './hof-melden.js';
@@ -179,7 +180,7 @@ function hofFuss(h) {
   return `${zeitenText(h) ? `<p class="meta">Geöffnet: ${esc(zeitenText(h))}${statusZeile(h)}</p>` : ''}
     ${zeitenFrageHtml(h)}
     ${kontaktHtml(h)}
-    <div class="hof-links"><button type="button" class="primary compact" data-ziel="${esc(h.id)}">Als Ziel nehmen</button>
+    <div class="hof-links"><button type="button" class="primary compact" data-ziel="${esc(h.id)}">Als Ziel nehmen</button>${merkKnopf(h)}
       ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Erzeuger-Seite</a>` : ''}${meldenKnopf(h)}</div>`;
 }
 
