@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="/spezial.css">
   <link rel="stylesheet" href="/geschenk.css">
   <link rel="stylesheet" href="/start.css">
+  <link rel="stylesheet" href="/strecken.css">
 </head>
 <body data-ansicht="start">
   <header class="top">
@@ -108,6 +109,7 @@
             <span class="vh-text"><small class="vh-zuletzt">Wie beim letzten Mal</small><strong>Hilf mir, günstig zu tanken</strong><span>Route planen und unterwegs sparen</span></span>
             <svg class="vh-pfeil" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+          <div id="start-strecken" class="vh-strecken" role="group" aria-label="Deine Strecken" hidden></div>
           <form class="vh-ziel" id="start-ziel">
             <label><span class="nur-vorlesen">Wohin fährst du?</span><input name="ziel" placeholder="Wohin fährst du?" autocomplete="off" enterkeyhint="go"></label>
             <button type="submit" class="vh-weiter" aria-label="Weiter zur Route"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -169,6 +171,11 @@
             <li><a href="/anleitung.html#sprachbefehle">Alle Sprachbefehle in der Anleitung</a></li>
           </ul>
         </div>
+        <section id="strecken" class="strecken" aria-labelledby="strecken-titel" hidden>
+          <h2 id="strecken-titel">Deine Strecken</h2>
+          <ul></ul>
+          <button type="button" class="ghost small" data-alle hidden></button>
+        </section>
         <div class="place">
           <label>Start <input name="start" data-loeschbar required placeholder="z. B. Bochum" autocomplete="off" enterkeyhint="next"></label>
           <button type="button" id="locate" class="icon" title="Mein Standort als Start" aria-label="Mein Standort als Start"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
@@ -177,6 +184,7 @@
           <label>Ziel <input name="end" data-loeschbar required placeholder="z. B. Venlo" autocomplete="off" enterkeyhint="go"></label>
           <button type="button" id="swap" class="icon" title="Start und Ziel tauschen" aria-label="Start und Ziel tauschen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button>
         </div>
+        <button type="button" class="ghost merken-knopf" data-strecke-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>Diese Strecke merken</button>
         <label class="range">Restreichweite laut Bordcomputer (km)
           <input name="rangeKm" data-loeschbar type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="optional, z. B. 180">
         </label>
@@ -307,7 +315,7 @@
       </section>
       <section id="sicherung" class="card sicherung" aria-labelledby="sicherung-title">
         <h2 id="sicherung-title"><span class="h-icon" aria-hidden="true">💾</span> Deine Daten sichern</h2>
-        <p class="meta">Mein Auto, Tankvorgänge und Ersparnis, Spitzname, Einkaufslisten und Einstellungen liegen nur auf diesem Gerät. Updates der App ändern daran nichts. Damit beim Handywechsel oder nach dem Löschen der Browserdaten nichts verloren geht, speichere ab und zu eine Sicherung, z. B. in iCloud, Google Drive oder per Mail an dich selbst.</p>
+        <p class="meta">Mein Auto, Tankvorgänge und Ersparnis, deine Strecken, Spitzname, Einkaufslisten und Einstellungen liegen nur auf diesem Gerät. Updates der App ändern daran nichts. Damit beim Handywechsel oder nach dem Löschen der Browserdaten nichts verloren geht, speichere ab und zu eine Sicherung, z. B. in iCloud, Google Drive oder per Mail an dich selbst.</p>
         <p id="sicherung-stand" class="meta sicherung-stand"></p>
         <div class="sicherung-knoepfe">
           <button type="button" class="primary" id="sicherung-speichern">

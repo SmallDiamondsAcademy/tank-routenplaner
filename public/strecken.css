@@ -1,0 +1,27 @@
+/* ---------- Deine Strecken: Liste im Planer, Knöpfe auf der Startseite, Fenster zum Merken ---------- */
+.strecken[hidden], .merken-knopf[hidden], .vh-strecken[hidden], .strecke-dialog [hidden] { display: none; }
+.strecken h2 { font-size: 1.15rem; margin: 0 0 .55rem; }
+.strecken [data-alle] { margin-top: .55rem; min-height: 44px; }
+.strecken ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.strecke { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card-2); overflow: hidden; }
+.strecke-plan { display: grid; gap: .1rem; padding: .7rem .9rem .3rem; background: none; color: var(--text); text-align: left; border-radius: 0; }
+.strecke-plan strong { font-size: 1.02rem; font-weight: 700; overflow-wrap: anywhere; }
+.strecke-plan > span { font-size: .86rem; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.strecke-los { grid-row: 1 / 3; grid-column: 2; display: grid; place-content: center; justify-items: center; gap: .15rem; min-width: 62px; padding: .5rem; border-radius: 0; background: linear-gradient(160deg, var(--ink-2), var(--ink)); color: var(--gold); font-size: .8rem; font-weight: 700; }
+.strecke-mehr { display: flex; flex-wrap: wrap; padding: 0 .35rem .2rem; }
+.strecke-mehr button { min-height: 44px; padding: 0 .55rem; background: none; color: var(--accent-strong); font-size: .86rem; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.strecke button:focus-visible { outline-offset: -3px; }
+.merken-knopf { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem 1rem; font-size: .9rem; }
+#summary .merken-knopf { margin-top: .9rem; }
+
+/* Startseite: nur in der großen Kachel „günstig tanken“ */
+.vh-strecken { display: none; }
+.vorhaben:first-child .vh-strecken:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0 1.15rem 1.2rem; }
+.kennt-dich .vorhaben:first-child .vh-strecken:not([hidden]) { padding-bottom: .9rem; }
+.vh-strecken button { max-width: 100%; min-height: 44px; padding: .45rem 1rem; border: 1px solid rgba(227, 197, 131, .55); border-radius: 999px; background: rgba(227, 197, 131, .1); color: var(--gold); font-size: .95rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+@media (min-width: 700px) { .vorhaben:first-child .vh-strecken:not([hidden]) { padding-inline: 1.7rem; } }
+
+.strecke-dialog { max-height: 88dvh; overflow-y: auto; }
+.strecke-dialog form { margin-top: .9rem; }
+.strecke-dialog form p { margin: 0; }
+.melden-dialog button.strecke-weg { color: var(--bad); }

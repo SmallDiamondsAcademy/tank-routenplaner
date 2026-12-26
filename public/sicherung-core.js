@@ -2,6 +2,8 @@
 // als Datei oder Text mitnehmen und auf einem anderen oder neu eingerichteten Gerät wieder einspielen.
 // Kein Konto und kein Server: die Datei bleibt beim Nutzer.
 
+import { STRECKEN_KEY, fuehreZusammen } from './strecken-core.js';
+
 export const PREFIX = 'tankplaner-';
 export const FORMAT = 1;
 export const APP = 'tankplaner';
@@ -97,7 +99,7 @@ const jsonArr = (s) => { try { const a = JSON.parse(s ?? '[]'); return Array.isA
 
 /**
  * Spielt eine Sicherung ein. Was schon auf dem Gerät ist, geht nicht verloren:
- * Tankvorgänge und Merklisten werden zusammengeführt, alles andere übernimmt den Stand aus der Sicherung.
+ * Tankvorgänge, Strecken und Merklisten werden zusammengeführt, alles andere übernimmt den Stand aus der Sicherung.
  * Daten, die nicht in der Sicherung stehen, bleiben unberührt.
  */
 export function spieleEin(sicherung, storage = globalThis.localStorage) {
@@ -113,6 +115,8 @@ export function spieleEin(sicherung, storage = globalThis.localStorage) {
       }
       liste.sort((a, b) => String(a.at).localeCompare(String(b.at)));
       neu = JSON.stringify(liste);
+    } else if (alt != null && k === STRECKEN_KEY) {
+      neu = JSON.stringify(fuehreZusammen(jsonArr(alt), jsonArr(v)));
     } else if (alt != null && LISTEN.has(k)) {
       neu = JSON.stringify([...new Set([...jsonArr(alt), ...jsonArr(v)])]);
     }
@@ -132,6 +136,8 @@ export function inhalt(sicherung) {
   }
   const n = jsonArr(d[LOG_KEY]).length;
   if (n) teile.push(`${n} Tankvorgang${n === 1 ? '' : 'e'} mit Ersparnis`);
+  const strecken = jsonArr(d[STRECKEN_KEY]).length;
+  if (strecken) teile.push(`${strecken} gemerkte Strecke${strecken === 1 ? '' : 'n'}`);
   if (d['tankplaner-name']) teile.push(`Spitzname „${d['tankplaner-name']}“`);
   if (jsonArr(d['tankplaner-einkaufsliste']).length || jsonArr(d['tankplaner-hofliste']).length) teile.push('Einkaufslisten');
   if (d['tankplaner-hof-schluessel']) teile.push('Bearbeitungslink deines Erzeuger-Eintrags');
