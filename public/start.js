@@ -2,6 +2,7 @@
 // Was man zuletzt gemacht hat, steht beim nächsten Mal groß an erster Stelle. Gemerkt wird das nur auf diesem Gerät.
 import { leseName, tagesgruss } from './spitzname.js';
 import { istSchneezeit } from './schnee-core.js';
+import { BEREICHE, bereichAus } from './teilen-bereiche.js';
 
 export const ZULETZT_KEY = 'tankplaner-vorhaben';
 
@@ -34,9 +35,13 @@ function merke(id) {
 }
 
 function los(id) {
-  const v = VORHABEN[id];
-  if (!v) return;
+  if (!VORHABEN[id]) return;
   merke(id);
+  oeffne(id);
+}
+
+function oeffne(id) {
+  const v = VORHABEN[id];
   if (v.hash) location.hash = v.hash;
   else if (v.ereignis) window.dispatchEvent(new CustomEvent(v.ereignis));
   else {
@@ -92,6 +97,13 @@ function init() {
   window.addEventListener('spitzname', zeige);
   window.addEventListener('tankplaner:tab', (e) => { if (e.detail === 'start') zeige(); });
   zeige();
+
+  // Geteilter Link zu einem Bereich (/?zeige=hof): gleich dorthin, wenn alle Skripte bereit sind. Als eigenes Vorhaben zählt das nicht.
+  const bereich = bereichAus(location.search);
+  if (bereich) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    window.addEventListener('load', () => oeffne(BEREICHE[bereich].wunsch), { once: true });
+  }
 }
 
 if (typeof document !== 'undefined') init();
