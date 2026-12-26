@@ -6,6 +6,7 @@ import { maerkteAm, suchTag, terminText, istFeiertag } from './hof-maerkte.js';
 import { ortText } from './hof-arten.js';
 import { oeffnungDeutsch } from './hof-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
+import { hilfeKnopf } from './hilfe-inhalt.js';
 
 const KEY = 'tankplaner-markt';
 const UMKREIS = [5, 10, 20, 30];
@@ -29,7 +30,7 @@ export function setupMarktsuche() {
   const saved = laden();
   const vorgabe = new Date().getHours() >= 17 ? 'morgen' : 'heute'; // abends sind die Märkte vorbei
   el.innerHTML = `
-    <h2><span class="h-icon" aria-hidden="true">🥕</span> Wochenmarkt finden</h2>
+    <h2><span class="h-icon" aria-hidden="true">🥕</span> Wochenmarkt finden ${hilfeKnopf('markt')}</h2>
     <p class="meta">Wo ist heute, morgen oder am Samstag Markt? Such nach Ort und Tag, und fahr direkt hin.</p>
     <form id="markt-form" class="tour-form">
       <div class="markt-start">

@@ -14,6 +14,7 @@ import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 import { meldenKnopf } from './hof-melden.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
+import { hilfeKnopf } from './hilfe-inhalt.js';
 
 const KEY = 'tankplaner-spezial';
 const STANDORT = 'standort';
@@ -38,7 +39,7 @@ export function setupSpezial() {
   Object.assign(s, laden());
   el.innerHTML = `
     <div class="card spezial-kopf">
-      <h2><span class="h-icon" aria-hidden="true">🧀</span> Regionale Spezialitäten</h2>
+      <h2><span class="h-icon" aria-hidden="true">🧀</span> Regionale Spezialitäten ${hilfeKnopf('regional')}</h2>
       <p class="meta">Schinken, Käse, Wild, Spargel: Such dir aus, worauf du Lust hast. Die App zeigt, wo es das gerade gibt, und die Höfe dazu.</p>
       <label>Wo?
         <select id="spezial-wo"><option value="">Überall</option><option value="${STANDORT}">📍 In meiner Nähe</option>${TEILE.map((teil) => `<optgroup label="${esc(teil)}">${REGIONEN.filter((r) => r.teil === teil)

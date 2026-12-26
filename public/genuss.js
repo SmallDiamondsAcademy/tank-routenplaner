@@ -18,6 +18,7 @@ import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { startGenuss } from './live.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
+import { hilfeKnopf } from './hilfe-inhalt.js';
 
 export const GENUSS_KEY = 'tankplaner-genuss';
 const GESCHENK_KEY = 'tankplaner-geschenk'; // sessionStorage: nur bis der Tab zugeht
@@ -48,11 +49,11 @@ export function setupGenuss() {
   const heute = isoTag(new Date());
   el.innerHTML = `
     <div id="genuss-schenk-modus" class="genuss-geschenk" hidden>
-      <h2><span class="h-icon" aria-hidden="true">🎁</span> Zeit verschenken</h2>
+      <h2><span class="h-icon" aria-hidden="true">🎁</span> Zeit verschenken ${hilfeKnopf('verschenken')}</h2>
       <p>Plane hier den Ausflug, den du verschenken möchtest. Danach schreibst du deinen Gruß und verschickst ihn als Geschenkkarte.</p>
       <button type="button" class="ghost compact" data-schenk-ende>Doch für mich selbst planen</button>
     </div>
-    <h2 data-nur-selbst><span class="h-icon" aria-hidden="true">🍯</span> Genussrouten</h2>
+    <h2 data-nur-selbst><span class="h-icon" aria-hidden="true">🍯</span> Genussrouten ${hilfeKnopf('genuss')}</h2>
     <p class="meta" data-nur-selbst>Nicht wissen, was man unternehmen soll? Die App stellt dir einen Ausflug zusammen: besondere Hofläden mit Spezialitäten der Region,
       Hoffesten und Saison-Specials, dazu Aussichtspunkte, Burgen, Museen, Seen und Natur in der Nähe. Als Rundfahrt mit Uhrzeiten, los geht's per Live-Fahrt.</p>
     <div id="genuss-geschenk" class="genuss-geschenk" hidden></div>
