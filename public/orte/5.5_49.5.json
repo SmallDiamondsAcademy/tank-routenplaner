@@ -40,6 +40,7 @@
 ["node-659917437",49.55953,5.86676,{"name":"Biobuttek Jeekelshaff","shop":"farm","organic":"only","phone":"+352 23 65 14 15","addr:street":"Rue d'Athus","addr:housenumber":"70","addr:city":"Pétange"}],
 ["node-6694931393",49.54953,5.96884,{"name":"Lampecher Gaart","operator":"APEMH","shop":"farm","opening_hours":"Mo-Fr 07:30-18:00, Sa 08:00-12:00","website":"https://www.apemh.lu/les-sites/domaine-de-limpach","phone":"+352 28560830","email":"serre.limpach@apemh.lu","addr:street":"Rue de Soleuvre","addr:housenumber":"88-94","addr:city":"Limpach"}],
 ["node-6723333959",49.55802,5.98241,{"name":"Holstein Bosseler Limpach","shop":"farm","produce":"milk;eggs","organic":"yes","nahe":"Limpach"}],
+["node-6724035806",49.59518,5.72297,{"name":"Rachecourt Jus","craft":"juicery","website":"https://rachecourt-jus.be/","nahe":"Rachecourt"}],
 ["node-6979373551",49.64799,5.95571,{"amenity":"vending_machine","vending":"eggs","nahe":"Wandhaff"}],
 ["node-7216214906",49.58381,5.83408,{"name":"Ferme les Bleuets","shop":"farm","website":"https://ferme-les-bleuets.be/","nahe":"Longeau"}],
 ["node-7341312304",49.69073,5.82094,{"name":"L'Abeille Arlonaise","craft":"beekeeper","website":"http://www.abeille-arlonaise.be/","email":"abeillearlonaise@gmail.com","nahe":"Arlon"}],

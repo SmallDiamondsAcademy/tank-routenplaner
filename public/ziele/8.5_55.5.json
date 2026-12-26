@@ -2,15 +2,22 @@
 ["node-11881777528",55.85048,8.75914,{"name":"Hoven Skole Museum - Hoven kvindehøjskolen 1891 - 1926","tourism":"museum","website":"https://hoven-museum.dk/"}],
 ["node-1202959832",55.64297,8.50621,{"name":"Troldhøj","tourism":"viewpoint"}],
 ["node-1256403442",55.75784,8.87062,{"name":"Museumsgården Karensminde","tourism":"museum","website":"https://markmuseum.dk/museumsg%C3%A5rden-karensminde","opening_hours":"Apr 07-Jun 29: Mo-Fr off; Apr 07-Jun 29: Sa-Su 10:00-04:00; Jun 29-Aug 31: Mo-Fr 10:00-04:00; Sep 01-Oct 10: Mo-Fr off; Sep 01-Oct 10: Sa-Su 10:00-04:00; Oct 10-19: Mo-Su 10:00-04:00; Oct 19-Nov 01: Mo-Fr off; Oct 19-Nov 01: Sa-Su 10:00-04:00"}],
+["node-2216849378",55.73755,8.91768,{"name":"Grindsted Gokart Klub","website":"https://www.grindstedgokartklub.dk/","sport":"karting","club":"sport"}],
+["node-2469918429",55.60765,8.50713,{"name":"Golfborgen","leisure":"miniature_golf","contact:website":"https://golfborgen.dk/"}],
+["node-2956956508",55.59472,8.90644,{"name":"Klelund Udsigtstårn","website":"https://friluftsvejen.inst.vejen.dk/naturperler/klelund-dyrehave/","man_made":"tower","tower:type":"observation"}],
 ["node-2959118125",55.94296,8.57985,{"name":"Fandens Eng","tourism":"viewpoint"}],
 ["node-4108082590",55.93003,8.52554,{"name":"Pumpestation Øst","tourism":"viewpoint","website":"https://realdania.dk/samlet-projektliste/stedet-taeller/nyheder/pumpestationer-skjern-208015"}],
 ["way-126717547",55.92431,8.51072,{"name":"Skjern Enge","leisure":"nature_reserve","wikidata":"Q12335708","wikipedia":"da:Skjern Enge"}],
 ["way-1383841098",55.72017,8.6078,{"name":"Janus - Museum for Samtidskunst","tourism":"museum","wikidata":"Q115195490","wikipedia":"da:Janus - Museum for Samtidskunst","description":"Kunstmuseum","website":"https://vardemuseerne.dk/museum/janus/"}],
 ["way-19090403",55.7251,8.76872,{"name":"Kvie Sø","natural":"water","water":"lake","wikidata":"Q23746314","wikipedia":"da:Kvie Sø"}],
+["way-239179224",55.64908,8.6109,{"name":"Tambours Have","tourism":"attraction","leisure":"park","wikidata":"Q12342921","wikipedia":"da:Tambours Have","website":"https://tambour.vardekommune.dk/","opening_hours":"May-Sep 10:00-17:00"}],
+["way-262893344",55.95001,8.88223,{"name":"Skarrildhus","leisure":"park","wikidata":"Q12306440","wikipedia":"da:Skarrildhus"}],
 ["way-29225596",55.75907,8.89072,{"name":"Engsøen","natural":"water","water":"lake","wikidata":"Q19562264"}],
 ["way-452663080",55.70514,8.74974,{"name":"Ansager Lokalhistoriske Arkiv","tourism":"museum","website":"http://www.ansager-arkiv.dk/"}],
 ["way-5069784",55.646,8.60184,{"name":"Karlsgårde Sø","natural":"water","water":"lake","wikidata":"Q23746958","wikipedia":"da:Karlsgårde Sø"}],
 ["way-512313477",55.69843,8.64602,{"name":"Hodde gl. Skole","tourism":"museum","website":"https://vardemuseerne.dk/museum/hodde-gamle-skole/"}],
 ["way-630202353",55.97643,8.89829,{"name":"Skarrild-Karstoft Museum og Lokalarkiv","tourism":"museum"}],
-["way-699181088",55.79229,8.61358,{"name":"Hjedding Andelsmejeri","tourism":"museum","wikidata":"Q12316870","wikipedia":"da:Hjedding Mejerimuseum","opening_hours":"Mo-Su 10:00-16:00 \"Åben adgang. Ved døren er et tlf nummer, der skal ringes til for at få kode til døren\""}]
+["way-685516624",55.7026,8.75048,{"name":"Mariehaven","leisure":"park","wikidata":"Q12326091","wikipedia":"da:Mariehaven i Ansager"}],
+["way-699181088",55.79229,8.61358,{"name":"Hjedding Andelsmejeri","tourism":"museum","wikidata":"Q12316870","wikipedia":"da:Hjedding Mejerimuseum","opening_hours":"Mo-Su 10:00-16:00 \"Åben adgang. Ved døren er et tlf nummer, der skal ringes til for at få kode til døren\""}],
+["way-717379586",55.5391,8.58026,{"name":"Great Escape","leisure":"escape_game","website":"https://great-escape.dk/"}]
 ]

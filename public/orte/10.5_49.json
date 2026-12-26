@@ -64,7 +64,6 @@
 ["node-9937135295",49.45544,10.88669,{"shop":"farm","opening_hours":"Fr 14:00-18:00; Sa 09:00-12:00","website":"https://www.biohof-decker.de/","nahe":"Wachendorf"}],
 ["way-1426379652",49.34534,10.79097,{"name":"Kupfers 24/7 Box","amenity":"vending_machine","vending":"food;drink;coffee;milk","opening_hours":"24/7","nahe":"Heilsbronn"}],
 ["way-187874928",49.496,10.94834,{"name":"Bayernland Emmentaler Käserei","man_made":"works","nahe":"Unterfarrnbach"}],
-["way-237812580",49.12524,10.75898,{"name":"Mosterei Weinhaus Binninger","shop":"beverages","opening_hours":"Mo-Fr 08:30-12:30, 13:30-18:00; Sa 08:30-12:30","website":"http://www.binninger-noerdlingen.de/html/gunzenhausen.html","phone":"+49 9831 2280","addr:street":"In der Stritt","addr:housenumber":"18","addr:city":"Gunzenhausen"}],
 ["way-318797169",49.45544,10.88665,{"operator":"Egerer-Decker GbR","shop":"farm","website":"https://www.biohof-decker.de/","nahe":"Wachendorf"}],
 ["way-326453753",49.16914,10.94308,{"name":"Landgasthof Zum Schnapsbrenner","shop":"farm","craft":"distillery","amenity":"restaurant","website":"https://schnapsbrennerei.com","contact:website":"http://www.schnapsbrennerei.com","phone":"+49 9175 797 80","contact:email":"info@pension-schnapsbrennerei.de","addr:street":"Dorfstraße","addr:housenumber":"67","addr:city":"Spalt","opening_hours":"Mo-Sa 08:00-12:00","zeiten_stand":"2026-12-25"}],
 ["way-457310480",49.14693,10.91596,{"name":"Renate's Bauernladen","shop":"farm","nahe":"Enderndorf am See"}],

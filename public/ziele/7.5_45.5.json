@@ -50,7 +50,7 @@
 ["node-365064161",45.94101,7.74773,{"name":"Breithorn Occidentale / Westgipfel","natural":"peak","wikidata":"Q3644197","wikipedia":"it:Breithorn Occidentale"}],
 ["node-365064325",45.93217,7.87141,{"name":"Zumsteinspitze","natural":"peak","wikidata":"Q30400","wikipedia":"it:Punta Zumstein"}],
 ["node-3651057032",45.97429,7.65372,{"name":"Pic Tyndall","natural":"peak","wikidata":"Q1752180","wikipedia":"it:Pic Tyndall"}],
-["node-393165629",45.98158,7.75815,{"name":"Riffelhorn","natural":"peak","wikidata":"Q3647493"}],
+["node-393165629",45.98158,7.75815,{"name":"Riffelhorn","natural":"peak","wikidata":"Q3647493","man_made":"cross"}],
 ["node-393165636",45.99803,7.76802,{"name":"Gugle","natural":"peak","wikidata":"Q22652820"}],
 ["node-393169669",45.98659,7.57533,{"name":"Tête Blanche","natural":"peak","wikidata":"Q674392","wikipedia":"it:Tête Blanche (Alpi Pennine)"}],
 ["node-393171421",45.9265,7.82323,{"name":"Liskamm Westgipfel","natural":"peak","wikidata":"Q2575023","wikipedia":"it:Lyskamm Occidentale"}],

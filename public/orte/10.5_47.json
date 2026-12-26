@@ -26,6 +26,7 @@
 ["node-5897860008",47.26442,10.76351,{"name":"Weingut Tangl","operator":"Edgar Tangl","craft":"winery","website":"https://www.tangl.at","phone":"+43 5412 61142","email":"weinhof@tangl.at","addr:street":"Trujegasse","addr:city":"Tarrenz"}],
 ["node-7777602212",47.26234,10.8857,{"name":"Weinbau Zoller-Saumwald","craft":"winery","description":"Österreichischer Qualitätswein aus Nordtirol","website":"https://www.zoller-saumwald.at/","nahe":"Haiming"}],
 ["node-8088328801",47.13271,10.5116,{"name":"Schnapsbrennerei Wille","craft":"distillery","nahe":"Pians"}],
+["node-8179005196",47.0778,10.66634,{"name":"Obstverarbeitungsanlage Prutz","craft":"juicery","nahe":"Prutz"}],
 ["node-8179886472",47.08185,10.67314,{"name":"Mair-Hof","shop":"farm","nahe":"Faggen"}],
 ["node-8179886596",47.08531,10.66212,{"name":"Weingut Aniballi","craft":"winery","nahe":"Faggen"}],
 ["node-8180027956",47.14773,10.54887,{"name":"Brennerei Schimpfössl","craft":"distillery","nahe":"Stanz bei Landeck"}],

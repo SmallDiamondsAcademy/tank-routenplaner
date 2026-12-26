@@ -58,6 +58,7 @@
 ["way-270096384",52.34497,8.22499,{"name":"Marktplatz","amenity":"marketplace","nahe":"Ostercappeln"}],
 ["way-278791641",52.20334,8.03308,{"name":"Freitagsmarkt","amenity":"marketplace","nahe":"Alt-Georgsmarienhütte"}],
 ["way-290434729",52.46882,8.41937,{"name":"Scheunen Café","shop":"farm","opening_hours":"Fr-We 14:00+","nahe":"Brockum"}],
+["way-373626874",52.40638,8.45201,{"name":"Saftwerk","operator":"Hartmut Knost","craft":"juice_bottler","contact:website":"http://www.saftwerk-stemwede.de/","addr:street":"Niedermehner Straße","addr:housenumber":"29","addr:city":"Stemwede"}],
 ["way-37687919",52.2957,8.05257,{"name":"Wochenmarkt Dodesheide","operator":"Interessengemeinschaft Osnabrücker Wochenmarktbeschicker e.V.","amenity":"marketplace","opening_hours":"May-Sep: Tu 07:00-13:00; Oct-Apr: Tu 08:00-13:00","website":"https://www.wochenmarkt-osnabrueck.de/dodesheide/","addr:street":"Lerchenstraße","addr:city":"Osnabrück"}],
 ["way-42306670",52.09358,8.37173,{"name":"Biohof Meyer zu Theenhausen","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-13:00","addr:street":"Theenhausener Straße","addr:housenumber":"3","addr:city":"Werther (Westf.)"}],
 ["way-44868685",52.17408,8.45786,{"name":"Honerkamps Bauernmarkt KG","shop":"farm","description":"Hühnerhof: Bio-, Freiland- und Eier aus Bodenhaltung","organic":"yes","opening_hours":"Mo-Fr 08:30-12:00,14:30-18:00, Sa 08:00-12:00","addr:street":"Herforder Straße","addr:housenumber":"70","addr:city":"Melle"}],

@@ -87,6 +87,7 @@
 ["way-210611047",53.47856,8.67389,{"name":"Hofladen Dünenfähr","operator":"Werner OHG","shop":"farm","opening_hours":"Mo-Fr 09:00-18:00; Sa-Su 09:00-13:00","contact:website":"https://www.werner-derspargelhof.de/verkaufsstellen/hofladen-d%C3%BCnenf%C3%A4hr.html","contact:phone":"+49 4703 920596","addr:street":"Dünenfähr","addr:housenumber":"5","addr:city":"Loxstedt"}],
 ["way-234714743",53.09254,8.84615,{"name":"Wochenmarkt H.-H.-Meier-Allee","amenity":"marketplace","opening_hours":"Fr 08:00-13:00","nahe":"Schwachhausen"}],
 ["way-243421546",53.07292,8.82678,{"name":"Ziegenmarkt","amenity":"marketplace","opening_hours":"Mo,Tu,Th,Sa 08:00-13:00; We,Fr 08:00-18:00","nahe":"Östliche Vorstadt"}],
+["way-255534740",53.01184,8.7897,{"name":"Marktplatz","operator":"Gemeinde Stuhr","amenity":"marketplace","nahe":"Brinkum"}],
 ["way-287202939",53.12918,8.86689,{"name":"Hofladen Hof Stein","operator":"Sandra und Stefan Malcherek","shop":"farm","opening_hours":"Fr,Su 13:00-16:00; Sa 10:00-13:00","addr:street":"Am Lehester Deich","addr:housenumber":"159","addr:city":"Bremen"}],
 ["way-290065297",53.0647,8.83184,{"name":"Bienengarten","shop":"farm","craft":"beekeeper","opening_hours":"\"Honigverkauf nach Vereinbarung\"","addr:street":"Ilseweg","addr:housenumber":"1","addr:city":"Bremen"}],
 ["way-290678362",53.1534,8.93289,{"name":"Altländer Obst","shop":"farm","opening_hours":"We,Fr 08:30-17:30; Th,Sa 08:30-13:30","website":"https://obsthof-ritter.de","nahe":"Falkenberg"}],

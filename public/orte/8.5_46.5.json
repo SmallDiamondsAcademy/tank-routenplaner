@@ -16,7 +16,7 @@
 ["node-12063563655",46.93424,8.69169,{"name":"Alpkäserei Bissig","shop":"farm","addr:street":"Liedernen","addr:housenumber":"2","nahe":"Riemenstalden"}],
 ["node-12063563699",46.91732,8.67537,{"shop":"farm","nahe":"Riemenstalden"}],
 ["node-12090218485",46.86708,8.64097,{"amenity":"vending_machine","vending":"cheese","nahe":"Schattdorf"}],
-["node-12100515887",46.87598,8.62785,{"name":"Selbstbedienung Chamlialp-Käse","shop":"farm","opening_hours":"24/7","addr:street":"Eygasse","addr:city":"Altdorf UR"}],
+["node-12100515887",46.87598,8.62785,{"name":"Selbstbedienung Chamlialp-Käse","shop":"farm","opening_hours":"24/7","nahe":"Altdorf UR"}],
 ["node-12235460475",46.92636,8.99848,{"name":"Selbstbedienungshüttli Schöpfgruben","shop":"farm","nahe":"Linthal"}],
 ["node-13127492223",46.95325,8.62612,{"operator":"Lidernen","amenity":"vending_machine","vending":"cheese","nahe":"Sisikon"}],
 ["node-13249975898",46.90465,8.69886,{"shop":"farm","description":"Käseverkauf","nahe":"Spiringen"}],

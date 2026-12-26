@@ -1,11 +1,17 @@
 [
 ["node-11030124128",54.18236,7.88779,{"name":"Bunkerstollen Unterland","tourism":"museum","website":"https://www.museum-helgoland.de/home/bunkeranlagen/bunkerunterland.html","opening_hours":"09:00-19:00"}],
+["node-1460052646",54.18132,7.91347,{"name":"Helgoland Düne Unterfeuer","description":"Rot-weißer Mast (14 m); Richtfeuerlinie 20°","website":"https://leuchtturmneuwerk.de/sehenswuerdigkeiten/cuxhaven/cuxhaven-helgoland/sehenswuerdigkeiten-helgoland/leuchtturm-helgoland-duene/unterfeuer/","man_made":"lighthouse"}],
 ["node-1782687445",54.18641,7.87495,{"name":"Pinneberg","natural":"peak","wikidata":"Q50734","wikipedia":"de:Pinneberg (Helgoland)"}],
 ["node-2773541829",54.1852,7.88728,{"name":"Museum Helgoland","tourism":"museum","wikidata":"Q20850721","wikipedia":"de:Museum Helgoland","website":"https://www.museum-helgoland.de/","opening_hours":"Mar 15-Oct 31 Mo-Su 10:00-14:30;Nov 01-Mar 14 We,Sa 12:00-16:30;Dec 23-Jan 07 12:00-16:30;Dec 24,Dec 31 closed"}],
 ["node-7612967443",54.18772,7.8725,{"name":"Piz Feli","tourism":"viewpoint"}],
 ["node-9008213708",54.18287,7.88622,{"name":"Strandfundemuseum","tourism":"museum","opening_hours":"Tu-Su 10:00-14:00"}],
 ["relation-4662368",54.19455,7.86885,{"name":"Helgoländer Felssockel","leisure":"nature_reserve","wikidata":"Q1602442","wikipedia":"de:Helgoländer Felssockel"}],
+["way-116940588",54.18186,7.8823,{"name":"Leuchtturm Helgoland","wikidata":"Q50740","wikipedia":"de:Leuchtturm Helgoland","website":"https://leuchtturmneuwerk.de/sehenswuerdigkeiten/cuxhaven/cuxhaven-helgoland/sehenswuerdigkeiten-helgoland/leuchtturm-helgoland/","man_made":"lighthouse"}],
+["way-167044047",54.18427,7.91209,{"name":"Minigolf Düne","leisure":"miniature_golf","access":"customers","opening_hours":"Apr-May: 10:00-17:00; Jun-Oct: 10:00-18:00"}],
+["way-223031936",54.18813,7.86971,{"name":"Lange Anna","tourism":"attraction","natural":"bare_rock","wikidata":"Q896804","wikipedia":"de:Lange Anna","website":"https://leuchtturmneuwerk.de/sehenswuerdigkeiten/cuxhaven/cuxhaven-helgoland/sehenswuerdigkeiten-helgoland/lange-anna/","opening_hours":"24/7"}],
+["way-24027701",54.18475,7.88742,{"name":"Minigolfplatz","leisure":"miniature_golf","access":"customers","opening_hours":"Mar-Oct"}],
 ["way-253261994",54.18502,7.88655,{"name":"Museumshof","tourism":"museum","opening_hours":"May-Oct: Mo-Su 11:00-16:00"}],
+["way-274802073",54.1823,7.91406,{"name":"Helgoland Düne Oberfeuer","historic":"yes","wikidata":"Q50736","wikipedia":"de:Leuchtturm Helgoland Düne","description":"Rot-weißer Turm (15 m); Richtfeuerlinie 20°","website":"https://leuchtturmneuwerk.de/sehenswuerdigkeiten/cuxhaven/cuxhaven-helgoland/sehenswuerdigkeiten-helgoland/leuchtturm-helgoland-duene/","man_made":"lighthouse"}],
 ["way-284156069",54.18652,7.87306,{"name":"Lummenfelsen der Insel Helgoland","leisure":"nature_reserve","wikidata":"Q50738","wikipedia":"de:Lummenfelsen","website":"https://www.jordsand.de/helgoland/lummenfelsen/"}],
 ["way-379885411",54.18511,7.88624,{"name":"James Krüss Museum","tourism":"museum","website":"https://www.jameskruess.de/museum-helgoland.html","opening_hours":"May-Oct: Mo-Su 11:00-16:00"}]
 ]

@@ -67,6 +67,7 @@
 ["way-159698890",51.76083,8.41175,{"name":"Hofladen Spargelhof Milsmann","shop":"farm","addr:street":"Haselhorststraße","addr:housenumber":"55","addr:city":"Rietberg"}],
 ["way-166923716",51.72285,8.31092,{"name":"Floreana","shop":"farm","addr:street":"Heideweg","addr:housenumber":"8","addr:city":"Wadersloh"}],
 ["way-308254666",51.90421,8.18248,{"name":"Hofladen Pavenstädt-Westhoff","shop":"farm","addr:street":"Letter Straße","addr:housenumber":"28c","addr:city":"Herzebrock-Clarholz"}],
+["way-322431744",51.80326,8.00704,{"name":"direktSAFT","craft":"juice_bottler","contact:website":"http://www.direktsaft-obstkelterei.de","addr:street":"In der Laake","addr:housenumber":"9","addr:city":"Beckum"}],
 ["way-384666068",51.752,8.05354,{"name":"Hessling - Kornbrandbrennerei","craft":"distillery","addr:street":"Lippweg","addr:housenumber":"65","addr:city":"Beckum"}],
 ["way-451764756",51.80125,8.2143,{"name":"Brennerei Josef Druffel","craft":"distillery","website":"https://www.brennerei-druffel.de/","addr:street":"Kirchstraße","addr:housenumber":"12","addr:city":"Oelde"}],
 ["way-47703695",51.76838,8.38257,{"name":"Paehler-Rietberg Markenspirituosen GmbH","craft":"distillery","opening_hours":"Mo-Fr 07:30-13:00,15:00-17:00","contact:website":"https://www.paehler-rietberg.de","contact:phone":"+49 2944 3411100","contact:email":"info@paehler-rietberg.de","addr:street":"Siemensstraße","addr:housenumber":"9a","addr:city":"Rietberg"}],

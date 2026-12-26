@@ -39,6 +39,7 @@
 ["node-8050917014",51.66777,9.90856,{"name":"Keeses Bauernhof","operator":"Frank Keese","shop":"farm","organic":"only","opening_hours":"Mo-Su 08:00-19:00","website":"https://www.keeses-bauernhof.de","addr:street":"Am Schmandberge","addr:housenumber":"1","addr:city":"Moringen"}],
 ["node-9313330275",51.55018,9.77647,{"amenity":"vending_machine","vending":"honey","nahe":"Barterode"}],
 ["node-9313336949",51.55035,9.78125,{"amenity":"vending_machine","vending":"honey","nahe":"Barterode"}],
+["node-9403714636",51.79918,9.68964,{"name":"Creydt Fruchtsaft e.K.","operator":"Andreas Creydt","craft":"juice_bottler","website":"https://creydt-fruchtsaft.de/","phone":"+49 5564 96 160","addr:street":"Theodor-Storm-Straße","addr:housenumber":"13","addr:city":"Dassel"}],
 ["node-9468386453",51.50719,9.96035,{"name":"Pflanzenhof","shop":"farm","opening_hours":"Mo-Sa 09:00-13:00, Th,Fr 15:00-17:00; We off; PH off","contact:phone":"+49 551 7975828","addr:street":"Duderstädter Landstraße","addr:housenumber":"1","addr:city":"Göttingen"}],
 ["node-9776461712",51.53412,9.73683,{"name":"Angus vom Backenberg","shop":"farm","website":"https://angusvombackenberg.friedhold.de/","nahe":"Güntersen"}],
 ["node-9776478522",51.53358,9.73562,{"name":"Honigverkauf","shop":"honey","nahe":"Güntersen"}],

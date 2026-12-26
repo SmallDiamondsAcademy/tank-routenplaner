@@ -16,6 +16,7 @@
 ["node-6690712805",51.8586,9.16207,{"name":"Hofladen Futterkrippe","shop":"farm","nahe":"Hagedorn"}],
 ["node-7079863488",51.50629,9.32307,{"name":"Diemelstrand UG & Co. KG","craft":"distillery","opening_hours":"Mo-Fr 09:00-14:00, Sa 10:00-14:00","website":"https://fieldfare-gin.de/","phone":"+49 5676 920 9107","addr:street":"In der Breite","addr:housenumber":"2a","addr:city":"Liebenau"}],
 ["node-7198581122",51.77508,9.17187,{"name":"Imkerei Hensel","operator":"Lukas Hensel","craft":"beekeeper","phone":"+49 5276 8792","addr:street":"Im Hohlen Graben","addr:housenumber":"12","addr:city":"Brakel"}],
+["node-7484057239",51.50596,9.06683,{"name":"Stefani","craft":"juicery","addr:street":"Asselerfeld","addr:housenumber":"1","addr:city":"Warburg"}],
 ["node-8074038197",51.65915,9.2722,{"operator":"Familie Waldeyer","amenity":"vending_machine","vending":"milk;cheese","opening_hours":"24/7","nahe":"Natingen"}],
 ["node-8386654604",51.73362,9.36437,{"name":"Helle Bauer","shop":"farm","organic":"yes","opening_hours":"May-Nov: We 09:00-12:00,16:00-17:00; May-Nov: Sa 09:00-12:00","website":"https://hellebauer.de","addr:street":"Zur Helle","addr:housenumber":"15","addr:city":"Höxter"}],
 ["node-8439171395",51.7577,9.38862,{"name":"Ölmühle Solling","shop":"yes","website":"https://www.oelmuehle-solling.de","addr:street":"Höxtersche Straße","addr:housenumber":"3","addr:city":"Boffzen"}],

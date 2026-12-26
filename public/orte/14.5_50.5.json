@@ -10,6 +10,7 @@
 ["node-7058144609",50.89606,14.80667,{"name":"Wochenmarkt/Frischemarkt","amenity":"marketplace","opening_hours":"We 08:00-16:00; Sa 08:00-12:00","nahe":"Zittau"}],
 ["node-7388560100",50.87247,14.76283,{"name":"Marktplatz Hochwaldstraße","amenity":"marketplace","nahe":"Olbersdorf"}],
 ["node-8210655985",50.89633,14.81067,{"name":"Zittauer Senfladen","operator":"Hotel Dresdner Hof Zittau GmbH","shop":"deli","opening_hours":"Mo-Fr 10:00-17:00; Sa 10:00-12:00","website":"https://www.zittauer-senfladen.de/","phone":"+49 3583 7966690","addr:street":"Neustadt","addr:housenumber":"22","addr:city":"Zittau"}],
+["way-232918157",50.97886,14.6244,{"name":"Linke Fruchtsäfte","craft":"juice_bottler","addr:street":"Ringstraße","addr:housenumber":"8","addr:city":"Ebersbach-Neugersdorf"}],
 ["way-275803050",50.90494,14.70391,{"name":"Pasta Laden","shop":"farm","organic":"yes","opening_hours":"Tu 14:00-18:00, Th 10:00-19:00, Fr 10:00-18:00","nahe":"Hainewalde"}],
 ["way-41396605",50.94512,14.88899,{"name":"Marktplatz Hirschfelde","amenity":"marketplace","nahe":"Hirschfelde"}]
 ]

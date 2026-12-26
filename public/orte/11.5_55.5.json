@@ -24,6 +24,7 @@
 ["node-13030740185",55.7688,11.79863,{"name":"UMA_Orø","craft":"distillery","nahe":"Bybjerg"}],
 ["node-13048718179",55.80125,11.55912,{"name":"OLG Loppemarked","amenity":"marketplace","opening_hours":"Su 10:00-16:00","website":"https://www.olg.dk/","nahe":"Grevinge"}],
 ["node-13048803910",55.6506,11.87899,{"name":"Glass Agro","shop":"farm","produce":"meat","nahe":"Torkilstrup"}],
+["node-13085535219",55.94194,11.75298,{"name":"Ciderklub","craft":"cidery","nahe":"Rørvig"}],
 ["node-13152918361",55.78171,11.60027,{"name":"Lipperts Landbod","shop":"farm","nahe":"Gundestrup"}],
 ["node-13442662646",55.92365,11.72853,{"name":"Kildegaarden","shop":"farm","nahe":"Øster Lyng"}],
 ["node-13462253012",55.72106,11.51978,{"name":"Stavnskær Gårdbutik","shop":"farm","product":"egg","nahe":"Kundby"}],

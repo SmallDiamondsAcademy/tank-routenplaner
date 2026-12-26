@@ -1,7 +1,7 @@
 [
 ["node-10089793889",48.82576,8.13132,{"operator":"Spargel Schneider","amenity":"vending_machine","vending":"food;eggs;drinks","nahe":"Iffezheim"}],
 ["node-10124896503",48.91443,8.3829,{"amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Oberweier"}],
-["node-10178387310",48.83377,8.45703,{"shop":"farm","description":"Schwarzwälder Schinken Verkauf","opening_hours":"Mo,We,Fr 8:00-11:00","nahe":"Schielberg"}],
+["node-10178387310",48.83377,8.45703,{"shop":"farm","description":"Schwarzwälder Schinken Verkauf","opening_hours":"Mo,We,Fr 08:00-11:00","nahe":"Schielberg"}],
 ["node-10309682170",48.8163,8.30718,{"name":"Brennerei M. Zilavec","craft":"distillery","phone":"+49 7225 72141","addr:street":"Eichelbergstraße","addr:housenumber":"15","addr:city":"Gaggenau"}],
 ["node-10309692325",48.7861,8.3375,{"name":"Pregger Fruchsaftkelterei","shop":"beverages","website":"https://www.kelterei-pregger.de","contact:website":"http://www.kelterei-pregger.de/","phone":"+49 179 6603737","addr:street":"Pionierweg","addr:housenumber":"1j","addr:city":"Gaggenau"}],
 ["node-10314380324",48.50203,8.02881,{"name":"Ortenauer Weinpfad","shop":"farm","description":"Verkaufsstand","opening_hours":"Mo-Su,PH 00:00+","nahe":"Durbach"}],
