@@ -1,6 +1,6 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { summarize, addSample, dueRegions, verdict, hourProfile, nearestRegion, REGIONS, KEEP_MS } from '../lib/ampel.js';
+import { summarize, addSample, dueRegions, verdict, MITTAG_PROFILE, NEUJAHR_2027, hourProfile, nearestRegion, REGIONS, KEEP_MS } from '../lib/ampel.js';
 import { TEILE } from '../public/ampel-regionen.js';
 import { collect, freshSeries, MAX_REGIONS_PER_RUN } from '../lib/ampel-store.js';
 import { onRequestGet as ampelGet } from '../functions/api/ampel/index.js';
@@ -99,11 +99,24 @@ test('verdict: mittags auf normalem Niveau → gelb', () => {
 });
 
 test('verdict ohne Messungen: Faustregel', () => {
-  const v = verdict([], Date.UTC(2026, 11, 21, 6, 0)); // 7 Uhr
+  const v = verdict([], Date.UTC(2027, 0, 21, 6, 0)); // 7 Uhr
   assert.equal(v.profileSource, 'faustregel');
   assert.equal(v.level, 'rot');
-  const v2 = verdict([], Date.UTC(2026, 11, 21, 19, 30)); // 20:30
+  const v2 = verdict([], Date.UTC(2027, 0, 21, 19, 30)); // 20:30
   assert.equal(v2.level, 'gruen');
+});
+
+test('verdict bis Silvester: vor 12 Uhr tanken, nie zum Warten über den Jahreswechsel raten', () => {
+  const um = (iso, pts = []) => verdict(pts, Date.parse(`${iso}:00+01:00`));
+  assert.equal(um('2026-12-28T11:20').level, 'gruen');
+  assert.equal(um('2026-12-28T12:30').level, 'rot');
+  assert.match(um('2026-12-30T16:30').text, /^Morgen gegen 11 Uhr/);
+  assert.match(um('2026-12-31T12:30').text, /^Gegen 21 Uhr/);
+  assert.equal(um('2026-12-31T22:30').level, 'gruen');
+  // Alte Messungen mit Sprung um 12 Uhr bestimmen den Tagesverlauf im neuen Jahr nicht mehr.
+  const alt = Array.from({ length: 144 }, (_, i) => ({ t: NEUJAHR_2027 - (144 - i) * 3600e3, price: 2 + MITTAG_PROFILE[i % 24] }));
+  assert.equal(um('2026-12-31T13:30', alt).profileSource, 'messung');
+  assert.equal(um('2027-01-01T13:30', alt).profileSource, 'faustregel');
 });
 
 test('collect: misst höchstens MAX_REGIONS_PER_RUN Regionen pro Lauf und bremst zu schnelle Läufe', async () => {

@@ -39,6 +39,13 @@ export const BEREICHE = {
     tipp: 'Die kleine Kurve zeigt, wie sich der Preis entwickelt hat.',
     anker: 'route', braucht: '#ampel', los: { tab: 'route', ziel: '#ampel' },
   },
+  wichtig: {
+    titel: 'Gerade wichtig', kurz: 'Der Spartipp, auf den es jetzt ankommt',
+    satz: 'Oben auf der Startseite steht, was beim Tanken im Moment Geld spart.',
+    schritte: ['Startseite öffnen und den obersten Tipp lesen. Läuft etwas ab, steht dabei, wie lange du noch Zeit hast.', 'Weitere Spartipps darunter aufklappen.', 'Mehr wissen? Die Quelle steht bei jedem Tipp.'],
+    tipp: 'Was vorbei ist, verschwindet von selbst. Trag deine Tankgröße unter „Mein Auto“ ein, dann rechnet die App mit deinem Tank.',
+    anker: 'start', braucht: '#wichtig',
+  },
   alarm: {
     titel: 'Preis-Alarm', kurz: 'Dein Handy sagt, wann es günstig ist',
     satz: 'Du musst nicht mehr nachschauen. Die Goldroute meldet sich bei dir.',
@@ -138,7 +145,7 @@ export const BEREICHE = {
 
 /** Reihenfolge und Gruppen in der Übersicht. */
 export const GRUPPEN = [
-  { titel: 'Unterwegs', bereiche: ['tanken', 'live', 'strecken', 'verkehr', 'ampel', 'alarm', 'holland', 'auto'] },
+  { titel: 'Unterwegs', bereiche: ['tanken', 'live', 'strecken', 'verkehr', 'ampel', 'wichtig', 'alarm', 'holland', 'auto'] },
   { titel: 'Direkt vom Erzeuger', bereiche: ['einkauf', 'markt', 'genuss', 'verschenken', 'hoftour', 'regional'] },
   { titel: 'Rund um die App', bereiche: ['ersparnis', 'wuensche', 'app', 'sicherung'] },
 ];
