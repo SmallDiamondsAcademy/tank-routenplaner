@@ -37,7 +37,7 @@ export function setupEinkaufstour() {
       Nur Hofläden, Imkereien, Manufakturen, Getränke-Erzeuger und andere Erzeuger, das Geld geht direkt an sie. Wochenmärkte in der Nähe kannst du dazunehmen. Klappt auch mitten in der Stadt.</p>
     <div data-tour-liste>${listeHtml(loadList(), { maerkte: false })}</div>
     <form id="tour-form" class="tour-form">
-      <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse" autocomplete="street-address" value="${esc(saved.start || '')}" required></label>
+      <label>Start und Ziel <input name="start" placeholder="Mein Standort oder Adresse" autocomplete="street-address" value="${esc(saved.start || '')}"></label>
       <button type="button" class="ghost compact" data-tour-gps>📍 Mein Standort</button>
       <label>Umkreis
         <select name="km">${[5, 10, 20, 30].map((k) => `<option value="${k}" ${k === (saved.km || 10) ? 'selected' : ''}>${k} km</option>`).join('')}</select>
@@ -63,15 +63,16 @@ export function setupEinkaufstour() {
 }
 
 function useGps(form) {
-  if (!navigator.geolocation) return status('Dein Gerät gibt keinen Standort heraus.', true);
+  if (!navigator.geolocation) { status('Dein Gerät gibt keinen Standort heraus.', true); return Promise.resolve(false); }
   status('Bestimme deinen Standort …');
-  holeStandort().then(
+  return holeStandort().then(
     (pos) => {
       gpsStart = { label: 'Mein Standort', coord: [pos.coords.longitude, pos.coords.latitude] };
       form.elements.start.value = 'Mein Standort';
       status('');
+      return true;
     },
-    (err) => status(standortFehlerText(err), true),
+    (err) => { status(standortFehlerText(err), true); return false; },
   );
 }
 
@@ -81,10 +82,17 @@ async function plan(form) {
   const out = $('#tour-result');
   if (!liste.size) return status('Kreuze zuerst an, was du einkaufen willst.', true);
   const km = Number(form.elements.km.value);
+  const button = form.querySelector('button[type=submit]');
+  // Kein Start eingetragen: ab dem aktuellen Standort.
+  if (!form.elements.start.value.trim()) {
+    button.disabled = true;
+    const da = await useGps(form);
+    button.disabled = false;
+    if (!da) return;
+  }
   const text = form.elements.start.value.trim();
   // Eigener Standort wird nicht gespeichert, nur ein eingetippter Ort.
   saveSaved({ start: gpsStart ? '' : text, km });
-  const button = form.querySelector('button[type=submit]');
   button.disabled = true;
   out.hidden = true;
   try {
