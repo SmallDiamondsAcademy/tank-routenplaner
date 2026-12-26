@@ -3,6 +3,7 @@
 // `worte` = weitere Suchwörter, damit die App beim Eintippen eines Wunsches sagen kann: „Das gibt es schon“.
 
 export const NEUHEITEN = [
+  { am: '2026-12-26', bereich: 'sonstiges', titel: 'Neue Bilder beim Teilen', text: 'Teilst du die Goldroute aus einem Bereich heraus, zeigt das Bild zum Link genau diesen Bereich.', link: '/anleitung.html#teilen', worte: 'vorschaubild vorschau link whatsapp facebook startbild' },
   { am: '2026-12-26', bereich: 'tanken', titel: 'Gerade wichtig: aktuelle Spartipps', text: 'Oben auf der Startseite steht, was beim Tanken gerade Geld spart, zum Beispiel zum Ende des Tankrabatts.', link: '/anleitung.html#start', worte: 'spartipp sparen info hinweis tankrabatt spritpreisdeckel höchstpreis' },
   { am: '2026-12-26', bereich: 'sonstiges', titel: '„So geht’s“ für jeden Bereich', text: 'Jeder Bereich hat jetzt einen eigenen Knopf, der ihn in drei Schritten erklärt. Die Übersicht mit Bildern öffnet das Fragezeichen oben rechts.', link: '/anleitung.html#start', worte: 'hilfe erklärung anleitung einführung tour fragezeichen bedienung' },
   { am: '2026-12-26', bereich: 'route', titel: 'Deine Strecken', text: 'Merk dir Wege, die du oft fährst, zum Beispiel zur Arbeit. Ein Tipp plant sie mit frischen Preisen.', link: '/anleitung.html#strecken', worte: 'standardroute standardstrecke favorit lieblingsroute arbeitsweg pendeln speichern merken strecke route' },
