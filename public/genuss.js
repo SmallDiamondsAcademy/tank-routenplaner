@@ -17,6 +17,7 @@ import { loadAuto } from './auto.js';
 import { mitAnhaenger } from './gespann-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { startGenuss } from './live.js';
+import { merkKnopf } from './liebling.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
@@ -434,7 +435,7 @@ function stoppHtml(s, tag, datum) {
   const pause = s.pauseUm ? `<li class="genuss-pause"><span class="genuss-zeit">${esc(s.pauseUm)}</span> <span>🥪 Mittagspause, ${PAUSE_MINUTEN} Min. Picknick mit dem Eingekauften oder einkehren.</span></li>` : '';
   const knoepfe = `<div class="genuss-stopp-knoepfe">
     <button type="button" class="link-btn" data-aendern="tausch" data-tag="${tag}" data-id="${esc(it.id)}" aria-label="${esc(it.name)} tauschen">Tauschen</button>
-    <button type="button" class="link-btn" data-aendern="weg" data-tag="${tag}" data-id="${esc(it.id)}" aria-label="${esc(it.name)} weglassen">Weglassen</button></div>`;
+    <button type="button" class="link-btn" data-aendern="weg" data-tag="${tag}" data-id="${esc(it.id)}" aria-label="${esc(it.name)} weglassen">Weglassen</button>${merkKnopf(it)}</div>`;
   if (s.typ === 'hof') {
     const gruende = (s.gruende || []).filter((g) => g !== 'Bio' && !/^[🎁🎪]/u.test(g)).slice(0, 3);
     const wo = [it.adresse, ortText(it)].filter(Boolean).join(', ');

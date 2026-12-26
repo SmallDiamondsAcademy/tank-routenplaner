@@ -13,6 +13,7 @@ import { ARTEN, artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT } from './ho
 import { zeitenFrageHtml } from './hof-zeiten.js';
 import { warenHtml } from './markt-waren.js';
 import { maerkteOrdnen, terminText, marktOffenUm, marktPlan, tageText, marktZeile } from './hof-maerkte.js';
+import { merkKnopf } from './liebling.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
@@ -168,6 +169,7 @@ export function marktHtml(m, { knoepfe = '', lage = '', now = new Date(), melden
       ${warenHtml(m, { melden })}
       ${haendlerHtml(m)}
       ${kontaktHtml(m)}
+      <div class="hof-links">${merkKnopf({ ...m, ort: ortText(m) })}</div>
       ${knoepfe}
     </div>`;
 }
@@ -225,7 +227,7 @@ export function festeRouteHtml(liste, now = new Date()) {
           ${festBoxHtml(h, now)}
           <div class="hof-tipp-btns">
             <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
-            <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
+            <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>${merkKnopf(h)}
           </div>
         </div>`).join('')}
     </div>`;
@@ -242,7 +244,7 @@ export function specialsRouteHtml(liste, now = new Date()) {
       ${kontaktHtml(h)}
           <div class="hof-tipp-btns">
             <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
-            <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
+            <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>${merkKnopf(h)}
           </div>
         </div>`).join('')}
     </div>`;
@@ -280,7 +282,7 @@ export function tippsHtml(tipps) {
       ${kontaktHtml(h)}
             <div class="hof-tipp-btns">
               <button type="button" class="primary compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
-              <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>
+              <button type="button" class="ghost compact" data-tipp-karte="${esc(h.id)}">Auf der Karte</button>${merkKnopf(h)}
             </div>
             <p class="meta small">„Hinfahren“ startet die Live-Fahrt mit dem Hof als Zwischenstopp, danach geht es weiter zum Ziel.</p>
           </div>
@@ -334,6 +336,7 @@ function hofCard(h, liste) {
       <div class="hof-links">
         <button type="button" class="ghost compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>
+        ${merkKnopf(h)}
         ${h.eingetragen ? `<a href="${esc(hofPfad(h))}" target="_blank" rel="noopener">Erzeuger-Seite</a>` : ''}
         ${meldenKnopf(h)}
       </div>

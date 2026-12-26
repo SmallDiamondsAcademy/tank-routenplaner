@@ -398,7 +398,7 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
       <span class="chip">${FUEL_NAMES[fuel]}</span>
       ${auto ? `<span class="chip chip-auto">${auto.name ? `${esc(auto.name)} · ` : ''}${fill.estimated ? 'ca. ' : ''}${fill.liters} l tanken</span>` : ''}
     </div>
-    <button type="button" class="ghost merken-knopf" data-strecke-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>Diese Strecke merken</button>
+    <div class="merken-zeile"><button type="button" class="ghost merken-knopf" data-ziel-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.1-8.5 11.1z"/></svg>Ziel merken</button><button type="button" class="ghost merken-knopf" data-strecke-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>Strecke merken</button></div>
     ${prices.dePricesUnavailable ? `<p>${prices.deAverage
         ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
           <span class="meta">(Durchschnitt laut ${esc(prices.deAverage.source)}, Stand ${esc(prices.deAverage.date)}).</span>`
@@ -680,12 +680,13 @@ async function copyTripLink() {
   }
 }
 
-// Ein Hof aus dem Reiter „Regional“ wird das Ziel. Den Start ergänzt der Nutzer.
+// Ein Hof, Markt oder Lieblingsziel wird das Ziel. Den Start ergänzt der Nutzer.
 window.addEventListener('tankplaner:ziel', (e) => {
   const { label, coord, start } = e.detail;
   form.elements.end.value = label;
-  lastEnd = { label, country: '', coord };
+  lastEnd = coord ? { label, country: '', coord } : null;
   if (start && !form.elements.start.value) { form.elements.start.value = start.label; lastStart = start; }
+  renderMerken();
   showTab('route');
   setStatus(form.elements.start.value ? 'Ziel übernommen. Tippe auf „Losfahren“ oder „Nur planen und ansehen“.' : 'Ziel übernommen. Trag noch deinen Start ein.');
   if (!form.elements.start.value) form.elements.start.focus();

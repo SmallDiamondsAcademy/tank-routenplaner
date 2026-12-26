@@ -2,9 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  STRECKEN_KEY, STRECKEN_MAX, NAME_MAX, normalisiereStrecke, ladeStrecken, speichereStrecken, schonGemerkt, setzeStrecke, rueckweg, findeStrecke, fuehreZusammen,
+  STRECKEN_KEY, STRECKEN_MAX, NAME_MAX, normalisiereStrecke, ladeStrecken, speichereStrecken, schonGemerkt, setzeStrecke, rueckweg, findeStrecke, fuehreZusammen, zielVon,
 } from '../public/strecken-core.js';
 import { erstelleSicherung, spieleEin, inhalt } from '../public/sicherung-core.js';
+import { merkKnopf } from '../public/liebling.js';
 import { verstehe } from '../public/sprache-core.js';
 
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
@@ -64,7 +65,7 @@ test('Sprache findet Strecken beim Namen, normale Ziele bleiben normale Ziele', 
 
 test('Sicherung nimmt Strecken mit und führt sie zusammen', () => {
   const s = erstelleSicherung(speicher({ [STRECKEN_KEY]: JSON.stringify([ARBEIT, HEIM]) }));
-  assert.match(inhalt(s).join(), /2 gemerkte Strecken/);
+  assert.match(inhalt(s).join(), /1 Lieblingsziel,1 gemerkte Strecke/);
   const da = speicher({ [STRECKEN_KEY]: JSON.stringify([VENLO, { ...ARBEIT, id: 'z', name: 'Büro' }]) });
   spieleEin(s, da);
   assert.deepEqual(ladeStrecken(da).map((x) => x.name), ['Venlo', 'Büro', 'Nach Hause']);
@@ -72,7 +73,30 @@ test('Sicherung nimmt Strecken mit und führt sie zusammen', () => {
 });
 
 test('Offline-Speicher, Datenschutz und Anleitung kennen die Strecken', () => {
-  for (const f of ['strecken.js', 'strecken-core.js', 'strecken.css']) assert.ok(lies('sw.js').includes(`'/${f}'`), f);
+  for (const f of ['strecken.js', 'strecken-core.js', 'liebling.js', 'strecken.css']) assert.ok(lies('sw.js').includes(`'/${f}'`), f);
   assert.ok(lies('datenschutz.html').includes(STRECKEN_KEY));
   assert.ok(lies('anleitung.html').includes('id="strecken"'));
+});
+
+test('Hof als Lieblingsziel: öffentliche Lage, kein Start, per Name ansprechbar', () => {
+  const hof = { name: 'Hof "Schulte"', ort: 'Bochum', lat: 51.45, lng: 7.2 };
+  const l = setzeStrecke([], { ...zielVon(hof), id: 'z' });
+  assert.deepEqual(l, [{ id: 'z', name: 'Hof "Schulte"', hier: true, von: '', nach: 'Hof "Schulte", Bochum', nachCoord: [7.2, 51.45] }]);
+  assert.ok(schonGemerkt(l, zielVon(hof)));
+  assert.match(merkKnopf(hof), /aria-pressed="false".*Merken/);
+  assert.ok(!merkKnopf(hof).includes('"Schulte"'));
+  assert.equal(merkKnopf({ name: 'Ohne Lage' }), '');
+});
+
+test('Sprache: Lieblingsziele, auch „Nach Hause“ für „Zuhause“', () => {
+  const l = [{ id: 'o', name: 'Oma', hier: true, von: '', nach: 'Essen' }, { id: 'zh', name: 'Zuhause', hier: true, von: '', nach: 'Bochum' }];
+  const sag = (t) => findeStrecke(l, verstehe(t).ziel)?.id ?? null;
+  assert.equal(sag('Zu Oma'), 'o');
+  assert.equal(sag('Lieblingsziel Oma'), 'o');
+  assert.equal(sag('Nach Hause'), 'zh');
+  assert.equal(sag('Nach Essen'), null);
+});
+
+test('Skripte mit Lieblingen lassen sich laden (kein Tippfehler in den Vorlagen)', async () => {
+  assert.equal(typeof (await import('../public/strecken.js')).setupStrecken, 'function');
 });

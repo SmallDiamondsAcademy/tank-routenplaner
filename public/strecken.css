@@ -1,6 +1,11 @@
-/* ---------- Deine Strecken: Liste im Planer, Knöpfe auf der Startseite, Fenster zum Merken ---------- */
+/* ---------- Deine Lieblinge: Liste im Planer, Knöpfe auf der Startseite, Fenster zum Merken ---------- */
 .strecken[hidden], .merken-knopf[hidden], .vh-strecken[hidden], .strecke-dialog [hidden] { display: none; }
 .strecken h2 { font-size: 1.15rem; margin: 0 0 .55rem; }
+.strecken h3 { font-size: .95rem; margin: .2rem 0 .45rem; color: var(--muted); }
+.strecken [data-gruppe] + [data-gruppe] h3 { margin-top: .9rem; }
+.strecken [data-gruppe][hidden], .strecken [data-leer][hidden] { display: none; }
+.strecken [data-leer] { margin: 0; }
+.strecken [data-ziel-neu] { margin-top: .6rem; }
 .strecken [data-alle] { margin-top: .55rem; min-height: 44px; }
 .strecken ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
 .strecke { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card-2); overflow: hidden; }
@@ -12,13 +17,20 @@
 .strecke-mehr button { min-height: 44px; padding: 0 .55rem; background: none; color: var(--accent-strong); font-size: .86rem; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .strecke button:focus-visible { outline-offset: -3px; }
 .merken-knopf { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem 1rem; font-size: .9rem; }
-#summary .merken-knopf { margin-top: .9rem; }
+#summary .merken-zeile { margin-top: .9rem; }
+.merken-zeile { display: flex; flex-wrap: wrap; gap: .5rem; }
+.merken-zeile:not(:has(> :not([hidden]))) { display: none; }
+.herz { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; }
+.strecke-plan .herz { margin-right: .4rem; vertical-align: -.12em; fill: var(--gold); stroke: var(--gold); }
+.liebling { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .5rem; background: none; color: var(--accent-strong); font-size: .92rem; font-weight: 650; }
+.liebling[aria-pressed="true"] .herz { fill: var(--gold); stroke: var(--gold); }
 
 /* Startseite: nur in der großen Kachel „günstig tanken“ */
 .vh-strecken { display: none; }
 .vorhaben:first-child .vh-strecken:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0 1.15rem 1.2rem; }
 .kennt-dich .vorhaben:first-child .vh-strecken:not([hidden]) { padding-bottom: .9rem; }
-.vh-strecken button { max-width: 100%; min-height: 44px; padding: .45rem 1rem; border: 1px solid rgba(227, 197, 131, .55); border-radius: 999px; background: rgba(227, 197, 131, .1); color: var(--gold); font-size: .95rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.vh-strecken button { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; min-height: 44px; padding: .45rem 1rem; border: 1px solid rgba(227, 197, 131, .55); border-radius: 999px; background: rgba(227, 197, 131, .1); color: var(--gold); font-size: .95rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.vh-strecken .vh-dazu { min-width: 44px; justify-content: center; border-style: dashed; background: none; }
 @media (min-width: 700px) { .vorhaben:first-child .vh-strecken:not([hidden]) { padding-inline: 1.7rem; } }
 
 .strecke-dialog { max-height: 88dvh; overflow-y: auto; }
