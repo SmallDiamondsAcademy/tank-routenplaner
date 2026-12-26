@@ -1,5 +1,6 @@
 // „Goldroute teilen“: Adresse und Text zum Weiterempfehlen der App (nicht einer Fahrt, das macht share.js).
-// Die Links sind für alle gleich: keine Kennung, kein Zähler, nichts über den Absender.
+// Die Links tragen keine Kennung und keinen Zähler, nichts über den Absender. Aus einem Bereich heraus geteilt steht
+// nur der Bereich dabei (teilen-bereiche.js), damit das passende Vorschaubild erscheint.
 
 // Wunsch-Adresse zuerst. Lädt sie nicht, wird die Ersatz-Adresse geteilt. Zu jeder Adresse gehört ein fertiger
 // QR-Code; test/empfehlen.test.js prüft, dass Adresse und Code zusammenpassen.
