@@ -113,9 +113,10 @@ function render({ region, fuel, series, verdict: v, collecting }, hinweis) {
     notes.push(t === 0 ? 'Im Wochenvergleich etwa gleich' : `Seit einer Woche um ${Math.abs(t)} Cent ${t > 0 ? 'gestiegen' : 'gefallen'}`);
   }
   if (v.profileSource === 'faustregel') {
+    const verlauf = v.mittagsregel ? 'ab 12 Uhr teuer, kurz vor 12 Uhr am günstigsten' : 'morgens teuer, abends zwischen 19 und 22 Uhr am günstigsten';
     notes.push(collecting
-      ? 'Der Verlauf wird noch gesammelt. Bis dahin gilt der typische Tagesverlauf: morgens teuer, abends zwischen 19 und 22 Uhr am günstigsten.'
-      : 'Noch keine eigenen Messungen. Die Ansage folgt dem typischen Tagesverlauf: morgens teuer, abends zwischen 19 und 22 Uhr am günstigsten.');
+      ? `Der Verlauf wird noch gesammelt. Bis dahin gilt der typische Tagesverlauf: ${verlauf}.`
+      : `Noch keine eigenen Messungen. Die Ansage folgt dem typischen Tagesverlauf: ${verlauf}.`);
   }
   $('#ampel-note').textContent = notes.map((n) => `${n.replace(/\.$/, '')}.`).join(' ');
   drawChart(series, v);
