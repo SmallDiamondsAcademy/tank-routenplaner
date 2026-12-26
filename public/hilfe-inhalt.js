@@ -85,7 +85,7 @@ export const BEREICHE = {
     titel: 'Genussrouten', kurz: 'Ein schöner Ausflug, fertig geplant',
     satz: 'Höfe, Burgen, Seen und Aussicht, verbunden zu einer Rundfahrt mit Uhrzeiten.',
     schritte: ['„Was ist jetzt bei mir offen?“ antippen, oder Gegend, Tag und Dauer selbst wählen.', 'Gefällt dir ein Stopp nicht? „Tauschen“ oder „Weglassen“.', 'Live-Fahrt starten, und die Goldroute führt dich von Stopp zu Stopp.'],
-    tipp: 'Am Sonntag oder Feiertag? Was dann sicher geschlossen ist, lässt die App weg.',
+    tipp: 'Du fährst elektrisch? Mit dem Häkchen bei „Laden und genießen“ bevorzugt die App Stopps mit Ladesäule in Laufweite.',
     anker: 'genuss', braucht: '#genuss', los: { ereignis: 'tankplaner:ausflug' },
   },
   ueberraschung: {
