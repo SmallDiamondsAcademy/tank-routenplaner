@@ -47,6 +47,7 @@
       <nav class="anl-inhalt" aria-label="Inhalt">
         <a href="#start">Startseite</a>
         <a href="#route">Route &amp; Tanken</a>
+        <a href="#strecken">Deine Strecken</a>
         <a href="#routenwahl">Routenwahl</a>
         <a href="#auto">Mein Auto</a>
         <a href="#live">Live-Fahrt</a>
@@ -97,6 +98,18 @@
         <li><strong>Preis-Ampel:</strong> vergleicht den Preis in deiner Region mit den letzten sieben Tagen. Grün heißt: guter Moment. Rot heißt: wenn es geht, später tanken. Region aus der Liste wählen (z. B. Münsterland, Ruhrgebiet, Niederrhein) oder <strong>📍 Aktueller Standort</strong>, dann nimmt die App die nächste Region.</li>
         <li><strong>Fahrt teilen:</strong> schickt Start, Ziel und Reichweite als Link. Wer ihn öffnet, bekommt die Route frisch geplant. Deinen Standort enthält der Link nur, wenn du das Häkchen setzt.</li>
       </ul>
+    </section>
+
+    <section class="card anl-abschnitt" id="strecken">
+      <h3><span aria-hidden="true">🔖</span> Deine Strecken</h3>
+      <p>Fährst du einen Weg immer wieder, zum Beispiel zur Arbeit oder zu den Eltern? Trag Start und Ziel ein und tippe auf <strong>Diese Strecke merken</strong>. Gib ihr einen Namen, fertig.</p>
+      <ul>
+        <li><strong>Ein Tipp auf den Namen</strong> plant die Strecke mit frischen Preisen. <strong>Los</strong> startet danach gleich die Live-Fahrt.</li>
+        <li><strong>Rückweg</strong> plant dieselbe Strecke andersherum.</li>
+        <li><strong>Ändern</strong> öffnet Name, Start und Ziel. Dort löschst du die Strecke auch oder setzt sie an die erste Stelle.</li>
+        <li><strong>Immer dort starten, wo ich gerade bin:</strong> praktisch für „Nach Hause“. Dein Standort wird dabei nicht gespeichert, die App fragt ihn erst beim Losfahren ab.</li>
+      </ul>
+      <p>Die ersten vier Strecken stehen auch auf der Startseite, wenn du zuletzt getankt hast oder die App neu ist. Per Sprache sagst du einfach den Namen, zum Beispiel <q data-typ="route">Zur Arbeit</q>. Alles bleibt nur auf deinem Gerät und kommt mit in die Datensicherung.</p>
     </section>
 
     <section class="card anl-abschnitt" id="routenwahl">
@@ -288,7 +301,7 @@
 
     <section class="card anl-abschnitt" id="sicherung">
       <h3><span aria-hidden="true">💾</span> Datensicherung</h3>
-      <p>Alles, was du einstellst (Mein Auto, Tankvorgänge, Einkaufszettel, Alarm), liegt nur auf deinem Gerät. Unter „Deine Daten sichern“ speicherst du es als Datei oder kopierst es als Code. Auf einem neuen Handy liest du die Datei oder den Code wieder ein. Tankvorgänge und Einkaufslisten werden dabei zusammengeführt, nicht überschrieben.</p>
+      <p>Alles, was du einstellst (Mein Auto, deine Strecken, Tankvorgänge, Einkaufszettel, Alarm), liegt nur auf deinem Gerät. Unter „Deine Daten sichern“ speicherst du es als Datei oder kopierst es als Code. Auf einem neuen Handy liest du die Datei oder den Code wieder ein. Tankvorgänge, Strecken und Einkaufslisten werden dabei zusammengeführt, nicht überschrieben.</p>
     </section>
 
     <section class="card anl-abschnitt" id="teilen">
@@ -336,6 +349,7 @@
           <tr><td><q data-typ="route">Route nach Venlo</q> · <q data-typ="route">Nach Venlo</q></td><td>Ziel eintragen, Start ist dein Standort, planen und gleich losfahren.</td></tr>
           <tr><td><q data-typ="route">Von hier nach Venlo</q></td><td>Wie oben, ausdrücklich ab deinem Standort.</td></tr>
           <tr><td><q data-typ="route">Nach Venlo, Reichweite 180</q></td><td>Ziel und Restreichweite in einem Satz.</td></tr>
+          <tr><td><q data-typ="route">Zur Arbeit</q> · <q data-typ="route">Nach Hause</q></td><td>Fährt deine <a href="#strecken">gemerkte Strecke</a> mit diesem Namen.</td></tr>
           <tr><td><q data-typ="route">Start Bochum</q> · <q data-typ="route">Ziel ist Venlo</q></td><td>Nur das Feld füllen, noch nicht planen.</td></tr>
           <tr><td><q data-typ="route">Venlo</q></td><td>Nur ein Ort: wird als Ziel eingetragen.</td></tr>
           <tr><td><q data-typ="reichweite">Reichweite 180</q> · <q data-typ="reichweite">Noch 180 Kilometer</q></td><td>Restreichweite eintragen.</td></tr>

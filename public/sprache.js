@@ -4,6 +4,7 @@ import { verstehe, bestaetigung, sprachFehlerText } from './sprache-core.js';
 import { geraet } from './geo-hilfe.js';
 import { leere } from './loeschen.js';
 import { loadAuto } from './auto.js';
+import { ladeStrecken, findeStrecke } from './strecken-core.js';
 
 const HINWEIS_KEY = 'tankplaner-sprache-hinweis';
 const $ = (sel) => document.querySelector(sel);
@@ -189,6 +190,16 @@ export async function fuehreAus(text) {
     return;
   }
   if (b.typ === 'pause') throw new Error('Pausenvorschläge gibt es während der Live-Fahrt. Starte die Fahrt, dann sag „Pause“.');
+  // „Zur Arbeit“, „Nach Hause“, „Strecke Oma“: eine gemerkte Strecke mit diesem Namen.
+  const strecke = b.typ === 'route' && b.ziel && !b.start && !b.startHier ? findeStrecke(ladeStrecken(), b.ziel) : null;
+  if (strecke) {
+    const ansage = `Strecke „${strecke.name}“. Ich hole frische Preise.`;
+    zeige(ansage);
+    sage(ansage);
+    if (b.reichweite != null) { f.rangeKm.value = String(b.reichweite); f.rangeKm.dispatchEvent(new Event('input', { bubbles: true })); }
+    window.dispatchEvent(new CustomEvent('tankplaner:strecke', { detail: { strecke, los: b.planen } }));
+    return;
+  }
   const msg = bestaetigung(b);
   zeige(msg);
   sage(msg);

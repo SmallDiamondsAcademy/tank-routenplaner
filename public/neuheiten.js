@@ -4,6 +4,7 @@
 
 export const NEUHEITEN = [
   { am: '2026-12-26', bereich: 'tanken', titel: 'Gerade wichtig: aktuelle Spartipps', text: 'Oben auf der Startseite steht, was beim Tanken gerade Geld spart, zum Beispiel zum Ende des Tankrabatts.', link: '/anleitung.html#start', worte: 'spartipp sparen info hinweis tankrabatt spritpreisdeckel höchstpreis' },
+  { am: '2026-12-26', bereich: 'route', titel: 'Deine Strecken', text: 'Merk dir Wege, die du oft fährst, zum Beispiel zur Arbeit. Ein Tipp plant sie mit frischen Preisen.', link: '/anleitung.html#strecken', worte: 'standardroute standardstrecke favorit lieblingsroute arbeitsweg pendeln speichern merken strecke route' },
   { am: '2026-12-26', bereich: 'sonstiges', titel: 'Teilen und verschenken in einem Fenster', text: 'Das Teilen-Fenster ist neu gestaltet. Von dort stellst du auch ein Geschenk zusammen.', link: '/anleitung.html#teilen', worte: 'teilen weiterempfehlen verschenken geschenk qr' },
   { am: '2026-12-25', bereich: 'sonstiges', titel: 'Neue Startseite', text: 'Die Goldroute fragt, wie sie dich unterstützen kann. Ein Tipp führt direkt hin, und dein letzter Wunsch steht vorn.', link: '/anleitung.html#start', worte: 'start einstieg übersicht menü startseite begrüßung' },
   { am: '2026-12-25', bereich: 'einkauf', titel: 'Öffnungszeiten ergänzen', text: 'Fehlen bei einem Hof die Zeiten, kannst du sie anonym melden. Sie erscheinen, sobald zwei Leute dasselbe sagen.', link: '/anleitung.html#hoflaeden', worte: 'öffnungszeiten geöffnet offen fehlen melden besucher hofladen' },
