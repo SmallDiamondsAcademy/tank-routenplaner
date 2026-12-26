@@ -7,6 +7,7 @@ import { bestaetigtSchild, einkaufsTour, rundfahrt, fahrtkosten, oeffnungDeutsch
 import { MARKT_WAHL } from './hof-produkte.js';
 import { listeHtml, bindListe, loadList, sortimentHtml, specialBoxHtml, marktHtml, marktZeiten, haendlerHtml, aufMaerktenHtml } from './hoflaeden.js';
 import { zeitenFrageHtml } from './hof-zeiten.js';
+import { merkKnopf } from './liebling.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { artName, artIcon, ortText } from './hof-arten.js';
 import { maerkteOrdnen, terminText } from './hof-maerkte.js';
@@ -158,7 +159,7 @@ function specialsNaheHtml(hoefe, tourIds, km) {
       ${liste.map(({ hof: h }) => `<div class="hof-tipp-body">
           <div class="hof-head"><strong>${esc(h.name)}</strong> ${bestaetigtSchild(h)} <span class="meta">${esc(h.ort || '')}${h.entfernungKm != null ? ` · ca. ${String(h.entfernungKm).replace('.', ',')} km` : ''}</span></div>
           ${specialBoxHtml(h)}
-          <div class="hof-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a></div>
+          <div class="hof-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>${merkKnopf(h)}</div>
           ${kontaktHtml(h)}
         </div>`).join('')}
       <p class="meta small">Von den Höfen selbst eingetragen, im Umkreis von ${km} km.</p>
@@ -198,6 +199,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           ${zeitenText(hof) ? `<div class="meta">Geöffnet: ${esc(zeitenText(hof))}${statusZeile(hof)}</div>` : ''}
           ${zeitenFrageHtml(hof)}
           ${kontaktHtml(hof)}
+          <div class="hof-links">${merkKnopf(hof)}</div>
           ${aufMaerktenHtml(hof)}
           ${hof.sortiment?.length ? sortimentHtml(hof.sortiment) : ''}
           ${hof.produkte.some((p) => produkte.includes(p.id) && !p.sicher) ? '<div class="meta">Angebot nur aus dem Namen vermutet, vorher kurz prüfen.</div>' : ''}

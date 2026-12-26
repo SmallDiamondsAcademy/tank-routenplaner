@@ -1602,7 +1602,7 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 .genuss-stopp .meta { overflow-wrap: anywhere; }
 .badge.warn { background: var(--bad-soft); color: var(--bad); }
 .genuss-pause { display: grid; grid-template-columns: 3.4rem 1fr; gap: .6rem; padding: .2rem .8rem; color: var(--muted); }
-.genuss-stopp-knoepfe { display: flex; gap: 1.2rem; }
+.genuss-stopp-knoepfe { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
 .genuss-stopp-knoepfe button { min-height: 44px; padding: 0; color: var(--accent-strong); font-size: .88rem; opacity: 1; }
 .genuss-mehr { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 14px; padding: 0 .9rem; }
 .genuss-mehr summary { padding: .8rem 0; font-weight: 650; cursor: pointer; }

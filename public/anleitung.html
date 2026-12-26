@@ -47,7 +47,7 @@
       <nav class="anl-inhalt" aria-label="Inhalt">
         <a href="#start">Startseite</a>
         <a href="#route">Route &amp; Tanken</a>
-        <a href="#strecken">Deine Strecken</a>
+        <a href="#strecken">Deine Lieblinge</a>
         <a href="#routenwahl">Routenwahl</a>
         <a href="#auto">Mein Auto</a>
         <a href="#live">Live-Fahrt</a>
@@ -102,15 +102,16 @@
     </section>
 
     <section class="card anl-abschnitt" id="strecken">
-      <h3><span aria-hidden="true">🔖</span> Deine Strecken</h3>
-      <p>Fährst du einen Weg immer wieder, zum Beispiel zur Arbeit oder zu den Eltern? Trag Start und Ziel ein und tippe auf <strong>Diese Strecke merken</strong>. Gib ihr einen Namen, fertig.</p>
+      <h3><span aria-hidden="true">🔖</span> Deine Lieblinge: Ziele und Strecken</h3>
+      <p><strong>Lieblingsziele</strong> sind Orte, zu denen du öfter fährst, egal von wo. Tippe auf <strong>Lieblingsziel hinzufügen</strong> und gib Name und Adresse ein. Oder tippe bei einem Hof, Wochenmarkt oder Ausflugsziel auf das Herz <strong>Merken</strong>. Noch einmal antippen nimmt es wieder heraus.</p>
+      <p><strong>Lieblingsstrecken</strong> haben einen festen Start, zum Beispiel von zu Hause zur Arbeit. Trag Start und Ziel ein und tippe auf <strong>Strecke merken</strong>.</p>
       <ul>
-        <li><strong>Ein Tipp auf den Namen</strong> plant die Strecke mit frischen Preisen. <strong>Los</strong> startet danach gleich die Live-Fahrt.</li>
-        <li><strong>Rückweg</strong> plant dieselbe Strecke andersherum.</li>
-        <li><strong>Ändern</strong> öffnet Name, Start und Ziel. Dort löschst du die Strecke auch oder setzt sie an die erste Stelle.</li>
-        <li><strong>Immer dort starten, wo ich gerade bin:</strong> praktisch für „Nach Hause“. Dein Standort wird dabei nicht gespeichert, die App fragt ihn erst beim Losfahren ab.</li>
+        <li><strong>Ein Tipp auf den Namen</strong> plant die Fahrt mit frischen Preisen, bei Lieblingszielen ab deinem Standort. <strong>Los</strong> startet danach gleich die Live-Fahrt.</li>
+        <li><strong>Nur eintragen</strong> setzt ein Lieblingsziel ins Zielfeld. Den Start wählst du dann selbst.</li>
+        <li><strong>Rückweg</strong> plant eine Strecke andersherum.</li>
+        <li><strong>Ändern</strong> öffnet Name und Orte. Dort löschst du den Eintrag auch oder setzt ihn an die erste Stelle.</li>
       </ul>
-      <p>Die ersten vier Strecken stehen auch auf der Startseite, wenn du zuletzt getankt hast oder die App neu ist. Per Sprache sagst du einfach den Namen, zum Beispiel <q data-typ="route">Zur Arbeit</q>. Alles bleibt nur auf deinem Gerät und kommt mit in die Datensicherung.</p>
+      <p>Die ersten vier stehen auch auf der Startseite, wenn du zuletzt getankt hast oder die App neu ist. Per Sprache sagst du einfach den Namen, zum Beispiel <q data-typ="route">Zur Arbeit</q> oder <q data-typ="route">Zu Oma</q>. Alles bleibt nur auf deinem Gerät und kommt mit in die Datensicherung. Dein Standort wird nicht gespeichert, die App fragt ihn erst beim Planen ab.</p>
     </section>
 
     <section class="card anl-abschnitt" id="routenwahl">
@@ -320,7 +321,7 @@
 
     <section class="card anl-abschnitt" id="sicherung">
       <h3><span aria-hidden="true">💾</span> Datensicherung</h3>
-      <p>Alles, was du einstellst (Mein Auto, deine Strecken, Tankvorgänge, Einkaufszettel, Alarm), liegt nur auf deinem Gerät. Unter „Deine Daten sichern“ speicherst du es als Datei oder kopierst es als Code. Auf einem neuen Handy liest du die Datei oder den Code wieder ein. Tankvorgänge, Strecken und Einkaufslisten werden dabei zusammengeführt, nicht überschrieben.</p>
+      <p>Alles, was du einstellst (Mein Auto, deine Lieblingsziele und Strecken, Tankvorgänge, Einkaufszettel, Alarm), liegt nur auf deinem Gerät. Unter „Deine Daten sichern“ speicherst du es als Datei oder kopierst es als Code. Auf einem neuen Handy liest du die Datei oder den Code wieder ein. Tankvorgänge, Lieblinge und Einkaufslisten werden dabei zusammengeführt, nicht überschrieben.</p>
     </section>
 
     <section class="card anl-abschnitt" id="teilen">
@@ -368,7 +369,7 @@
           <tr><td><q data-typ="route">Route nach Venlo</q> · <q data-typ="route">Nach Venlo</q></td><td>Ziel eintragen, Start ist dein Standort, planen und gleich losfahren.</td></tr>
           <tr><td><q data-typ="route">Von hier nach Venlo</q></td><td>Wie oben, ausdrücklich ab deinem Standort.</td></tr>
           <tr><td><q data-typ="route">Nach Venlo, Reichweite 180</q></td><td>Ziel und Restreichweite in einem Satz.</td></tr>
-          <tr><td><q data-typ="route">Zur Arbeit</q> · <q data-typ="route">Nach Hause</q></td><td>Fährt deine <a href="#strecken">gemerkte Strecke</a> mit diesem Namen.</td></tr>
+          <tr><td><q data-typ="route">Zur Arbeit</q> · <q data-typ="route">Nach Hause</q></td><td>Fährt dein <a href="#strecken">Lieblingsziel oder deine Strecke</a> mit diesem Namen.</td></tr>
           <tr><td><q data-typ="route">Start Bochum</q> · <q data-typ="route">Ziel ist Venlo</q></td><td>Nur das Feld füllen, noch nicht planen.</td></tr>
           <tr><td><q data-typ="route">Venlo</q></td><td>Nur ein Ort: wird als Ziel eingetragen.</td></tr>
           <tr><td><q data-typ="reichweite">Reichweite 180</q> · <q data-typ="reichweite">Noch 180 Kilometer</q></td><td>Restreichweite eintragen.</td></tr>

@@ -1,18 +1,21 @@
-// „Deine Strecken“ im Planer und auf der Startseite: merken, mit einem Tipp planen oder losfahren, ändern, löschen.
+// Lieblingsziele und Lieblingsstrecken im Planer und auf der Startseite: merken, mit einem Tipp planen oder losfahren, ändern, löschen.
 // Geplant wird über das Ereignis tankplaner:strecke (app.js), immer mit frischen Preisen.
 import {
   ladeStrecken, speichereStrecken, schonGemerkt, setzeStrecke, rueckweg, NAME_MAX, STRECKEN_MAX, STRECKEN_KEY,
 } from './strecken-core.js';
+import { HERZ } from './liebling.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const START_MAX = 4; // so viele stehen auf der Startseite und im Planer, der Rest dort hinter „Alle zeigen“
+const START_MAX = 4; // so viele stehen auf der Startseite und je Gruppe im Planer, der Rest dort hinter „Alle zeigen“
 
 let alle = false;
 
 let liesFormular = () => null; // liefert { von, nach, vonGps, nachCoord } aus dem Planer
 
-const verlauf = (s) => `${s.hier ? 'Ab deinem Standort' : esc(s.von)} <span aria-hidden="true">→</span><span class="nur-vorlesen">nach</span> ${esc(s.nach)}`;
+const neueId = () => `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+// Beim Lieblingsziel genügt der Ort. Heißt es genauso, steht dort, wo die Fahrt beginnt.
+const verlauf = (s) => (s.hier ? (s.nach === s.name ? 'Ab deinem Standort' : esc(s.nach)) : `${esc(s.von)} <span aria-hidden="true">→</span><span class="nur-vorlesen">nach</span> ${esc(s.nach)}`);
 
 function fahre(strecke, los) {
   window.dispatchEvent(new CustomEvent('tankplaner:strecke', { detail: { strecke, los } }));
@@ -20,33 +23,45 @@ function fahre(strecke, los) {
 
 function zeileHtml(s) {
   return `<li class="strecke" data-id="${esc(s.id)}">
-    <button type="button" class="strecke-plan" data-tun="plan"><strong>${esc(s.name)}</strong><span>${verlauf(s)}</span></button>
+    <button type="button" class="strecke-plan" data-tun="plan"><strong>${s.hier ? HERZ : ''}${esc(s.name)}</strong><span>${verlauf(s)}</span></button>
     <button type="button" class="strecke-los" data-tun="los" aria-label="${esc(s.name)}: losfahren" title="Losfahren"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Los</span></button>
-    <span class="strecke-mehr">${s.hier ? '' : `<button type="button" data-tun="zurueck" aria-label="${esc(s.name)}: Rückweg planen">Rückweg</button>`}<button type="button" data-tun="aendern" aria-label="${esc(s.name)} ändern">Ändern</button></span>
+    <span class="strecke-mehr">${s.hier ? `<button type="button" data-tun="eintragen" aria-label="${esc(s.name)} nur als Ziel eintragen">Nur eintragen</button>` : `<button type="button" data-tun="zurueck" aria-label="${esc(s.name)}: Rückweg planen">Rückweg</button>`}<button type="button" data-tun="aendern" aria-label="${esc(s.name)} ändern">Ändern</button></span>
   </li>`;
 }
 
 function render() {
   const liste = ladeStrecken();
   const box = $('#strecken');
-  box.hidden = !liste.length;
-  box.querySelector('ul').innerHTML = (alle ? liste : liste.slice(0, START_MAX)).map(zeileHtml).join('');
+  const gruppen = { ziele: liste.filter((s) => s.hier), wege: liste.filter((s) => !s.hier) };
+  for (const [id, teil] of Object.entries(gruppen)) {
+    const g = box.querySelector(`[data-gruppe="${id}"]`);
+    g.hidden = !teil.length;
+    g.querySelector('ul').innerHTML = (alle ? teil : teil.slice(0, START_MAX)).map(zeileHtml).join('');
+  }
+  box.querySelector('[data-leer]').hidden = !!liste.length;
   const mehr = box.querySelector('[data-alle]');
-  mehr.hidden = alle || liste.length <= START_MAX;
-  mehr.textContent = `Alle ${liste.length} Strecken zeigen`;
+  mehr.hidden = alle || Object.values(gruppen).every((g) => g.length <= START_MAX);
+  mehr.textContent = `Alle ${liste.length} zeigen`;
   const start = $('#start-strecken');
-  start.hidden = !liste.length;
-  start.innerHTML = liste.slice(0, START_MAX).map((s) => `<button type="button" data-id="${esc(s.id)}">${esc(s.name)}</button>`).join('');
+  start.innerHTML = liste.slice(0, START_MAX).map((s) => `<button type="button" data-id="${esc(s.id)}">${s.hier ? HERZ : ''}<span>${esc(s.name)}</span></button>`).join('')
+    + `<button type="button" class="vh-dazu" data-ziel-neu>${liste.length ? '<span aria-hidden="true">+</span><span class="nur-vorlesen">Lieblingsziel hinzufügen</span>' : `${HERZ}<span>Lieblingsziel merken</span>`}</button>`;
+  document.querySelectorAll('[data-liebling]').forEach((b) => {
+    const da = !!schonGemerkt(liste, JSON.parse(b.dataset.liebling));
+    b.setAttribute('aria-pressed', da);
+    b.querySelector('span').textContent = da ? 'Gemerkt' : 'Merken';
+  });
   renderMerken();
 }
 
-/** Knopf „Diese Strecke merken“ nur, wenn Start und Ziel dastehen und es sie noch nicht gibt. */
+/** „Ziel merken“, sobald ein Ziel dasteht, „Strecke merken“ mit festem Start. Beide nur, wenn es das noch nicht gibt. */
 export function renderMerken() {
   const f = liesFormular();
   const liste = ladeStrecken();
   // Auch der Rückweg einer gemerkten Strecke gilt als gemerkt.
-  const neu = !!(f?.von && f?.nach) && !schonGemerkt(liste, f) && !schonGemerkt(liste, { von: f.nach, nach: f.von }) && !(f.vonGps && schonGemerkt(liste, { ...f, hier: true }));
+  const neu = !!(f?.von && f?.nach) && !f.vonGps && !schonGemerkt(liste, f) && !schonGemerkt(liste, { von: f.nach, nach: f.von });
   document.querySelectorAll('[data-strecke-merken]').forEach((b) => { b.hidden = !neu; });
+  const zielNeu = f?.nach?.length > 1 && f.nach !== 'Mein Standort' && !schonGemerkt(liste, { nach: f.nach, hier: true });
+  document.querySelectorAll('[data-ziel-merken]').forEach((b) => { b.hidden = !zielNeu; });
 }
 
 function oeffnen(s, neu) {
@@ -54,18 +69,19 @@ function oeffnen(s, neu) {
   d.className = 'melden-dialog strecke-dialog';
   d.setAttribute('aria-modal', 'true'); // solange offen, lädt update.js nicht neu
   d.setAttribute('aria-labelledby', 'strecke-titel');
+  const nurZiel = neu && s.hier; // neues Lieblingsziel: nur Name und Ort fragen
   const erste = ladeStrecken()[0]?.id === s.id;
-  d.innerHTML = `<h3 id="strecke-titel">${neu ? 'Strecke merken' : 'Strecke ändern'}</h3>
+  d.innerHTML = `<h3 id="strecke-titel">${s.hier ? 'Lieblingsziel' : 'Strecke'} ${neu ? 'merken' : 'ändern'}</h3>
     <form novalidate>
-      <label>Name <input name="name" maxlength="${NAME_MAX}" placeholder="z. B. Zur Arbeit" autocomplete="off" enterkeyhint="done" value="${esc(s.name)}"></label>
+      <label>Name <input name="name" maxlength="${NAME_MAX}" placeholder="${s.hier ? 'z. B. Oma' : 'z. B. Zur Arbeit'}" autocomplete="off" enterkeyhint="done" value="${esc(s.name)}"></label>
       <label data-von>Start <input name="von" maxlength="120" autocomplete="off" value="${esc(s.von)}"></label>
-      <label class="check"><input type="checkbox" name="hier" ${s.hier ? 'checked' : ''}> <span>Immer dort starten, wo ich gerade bin</span></label>
-      <label>Ziel <input name="nach" maxlength="120" autocomplete="off" value="${esc(s.nach)}"></label>
+      <label class="check"${nurZiel ? ' hidden' : ''}><input type="checkbox" name="hier" ${s.hier ? 'checked' : ''}> <span>Immer dort starten, wo ich gerade bin</span></label>
+      <label>${s.hier ? 'Ort oder Adresse' : 'Ziel'} <input name="nach" maxlength="120" placeholder="z. B. Hauptstraße 5, Essen" autocomplete="off" value="${esc(s.nach)}"></label>
       ${neu || erste ? '' : '<label class="check"><input type="checkbox" name="vorn"> <span>An die erste Stelle setzen</span></label>'}
       <p class="meta" role="status" aria-live="polite">Bleibt nur auf diesem Gerät.</p>
       <button type="submit" class="waren-senden">${neu ? 'Merken' : 'Speichern'}</button>
     </form>
-    ${neu ? '' : '<button type="button" class="melden-zu strecke-weg" data-weg>Strecke löschen</button>'}
+    ${neu ? '' : `<button type="button" class="melden-zu strecke-weg" data-weg>${s.hier ? 'Lieblingsziel' : 'Strecke'} löschen</button>`}
     <button type="button" class="melden-zu" data-zu>Abbrechen</button>`;
   document.body.append(d);
   const form = d.querySelector('form');
@@ -102,14 +118,30 @@ function oeffnen(s, neu) {
     }
     const liste = ladeStrecken();
     const doppelt = schonGemerkt(liste, { hier, von, nach });
-    if (doppelt && doppelt.id !== s.id) { info.textContent = `Die Strecke gibt es schon: „${doppelt.name}“.`; return; }
-    if (neu && liste.length >= STRECKEN_MAX) { info.textContent = `Mehr als ${STRECKEN_MAX} Strecken gehen nicht. Lösche erst eine, die du nicht mehr brauchst.`; return; }
+    if (doppelt && doppelt.id !== s.id) { info.textContent = `Das hast du schon gemerkt: „${doppelt.name}“.`; return; }
+    if (neu && liste.length >= STRECKEN_MAX) { info.textContent = `Mehr als ${STRECKEN_MAX} gehen nicht. Lösche erst etwas, das du nicht mehr brauchst.`; return; }
     sichern(setzeStrecke(liste, {
       id: s.id, name: f.name.value, hier, von, nach, nachCoord: nach === s.nach ? s.nachCoord : undefined,
     }, { nachVorn: f.vorn?.checked }));
   });
   d.showModal();
   if (neu) f.name.select();
+}
+
+const neuesZiel = (nach = '', nachCoord) => oeffnen({ id: neueId(), name: '', hier: true, von: '', nach, nachCoord }, true);
+
+/** Herz an Hof, Markt oder Ausflugsziel: merken, beim zweiten Antippen wieder vergessen. */
+function schalteLiebling(knopf) {
+  const ziel = JSON.parse(knopf.dataset.liebling);
+  const liste = ladeStrecken();
+  const da = schonGemerkt(liste, ziel);
+  const text = knopf.querySelector('span');
+  if (!da && liste.length >= STRECKEN_MAX) { text.textContent = 'Liste ist voll'; return; }
+  if (!speichereStrecken(da ? liste.filter((x) => x.id !== da.id) : setzeStrecke(liste, { ...ziel, id: neueId() }))) {
+    text.textContent = 'Speichern geht hier nicht';
+    return;
+  }
+  render();
 }
 
 export function setupStrecken(lies) {
@@ -121,18 +153,28 @@ export function setupStrecken(lies) {
     if (!s) return;
     const tun = knopf.dataset.tun;
     if (tun === 'aendern') oeffnen(s, false);
+    else if (tun === 'eintragen') window.dispatchEvent(new CustomEvent('tankplaner:ziel', { detail: { label: s.nach, coord: s.nachCoord } }));
     else fahre(tun === 'zurueck' ? rueckweg(s) : s, tun === 'los');
   });
   $('#start-strecken').addEventListener('click', (e) => {
     const s = ladeStrecken().find((x) => x.id === e.target.closest('[data-id]')?.dataset.id);
     if (s) fahre(s, false);
   });
+  // In der Aufnahmephase: Fenster auf der Karte (Leaflet) lassen Klicks sonst nicht bis hierher durch.
   document.addEventListener('click', (e) => {
+    const herz = e.target.closest('[data-liebling]');
+    if (herz) { schalteLiebling(herz); return; }
+    if (e.target.closest('[data-ziel-neu]')) { neuesZiel(); return; }
+    if (e.target.closest('[data-ziel-merken]')) {
+      const z = liesFormular();
+      if (z?.nach) neuesZiel(z.nach, z.nachCoord);
+      return;
+    }
     if (!e.target.closest('[data-strecke-merken]')) return;
     const f = liesFormular();
     if (!f?.nach) return;
-    oeffnen({ id: `s${Date.now().toString(36)}`, name: '', hier: !!f.vonGps, von: f.vonGps ? '' : f.von, nach: f.nach, nachCoord: f.nachCoord }, true);
-  });
+    oeffnen({ id: neueId(), name: '', hier: false, von: f.von, nach: f.nach, nachCoord: f.nachCoord }, true);
+  }, true);
   window.addEventListener('storage', (e) => { if (e.key === STRECKEN_KEY) render(); });
   render();
 }
