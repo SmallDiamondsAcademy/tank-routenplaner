@@ -144,6 +144,11 @@ if ('serviceWorker' in navigator) {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  // Ton muss schon beim Antippen freigeschaltet werden (iPhone), also vor der Standortabfrage.
+  const los = e.submitter?.hasAttribute('data-losfahren') ?? false;
+  if (los) unlockAudio();
+  // Kein Start eingetragen: ab dem aktuellen Standort.
+  if (!form.elements.start.value.trim() && !(await startAmStandort())) return;
   const data = Object.fromEntries(new FormData(form));
   // Eine geteilte Fahrt soll das eigene gespeicherte Auto nicht überschreiben (z. B. anderer Kraftstoff im Link).
   const auto = fromSharedLink ? normalizeAuto(readAuto()) : storeAuto();
@@ -151,9 +156,7 @@ form.addEventListener('submit', async (e) => {
   const rangeKm = data.rangeKm === '' ? null : Number(data.rangeKm);
   const fill = fillLiters(auto, rangeKm);
   // „Losfahren“: nach der Suche startet die Live-Fahrt von selbst. Geteilte Fahrten und automatisches Neuplanen
-  // haben keinen Knopf (submitter) und planen nur. Ton muss schon beim Antippen freigeschaltet werden (iPhone).
-  const los = e.submitter?.hasAttribute('data-losfahren') ?? false;
-  if (los) unlockAudio();
+  // haben keinen Knopf (submitter) und planen nur.
   const buttons = form.querySelectorAll('button[type=submit]');
   buttons.forEach((b) => { b.disabled = true; });
   planning = true;
@@ -682,7 +685,7 @@ async function copyTripLink() {
   }
 }
 
-// Ein Hof, Markt oder Lieblingsziel wird das Ziel. Den Start ergänzt der Nutzer.
+// Ein Hof, Markt oder Lieblingsziel wird das Ziel. Ohne eingetragenen Start geht es am Standort los.
 window.addEventListener('tankplaner:ziel', (e) => {
   const { label, coord, start } = e.detail;
   form.elements.end.value = label;
@@ -690,8 +693,7 @@ window.addEventListener('tankplaner:ziel', (e) => {
   if (start && !form.elements.start.value) { form.elements.start.value = start.label; lastStart = start; }
   renderMerken();
   showTab('route');
-  setStatus(form.elements.start.value ? 'Ziel übernommen. Tippe auf „Losfahren“ oder „Nur planen und ansehen“.' : 'Ziel übernommen. Trag noch deinen Start ein.');
-  if (!form.elements.start.value) form.elements.start.focus();
+  setStatus(`Ziel übernommen. ${form.elements.start.value ? '' : 'Ohne Eingabe bei „Start“ geht es an deinem Standort los. '}Tippe auf „Losfahren“ oder „Nur planen und ansehen“.`);
 });
 
 function openSharedTrip() {
@@ -708,15 +710,13 @@ function openSharedTrip() {
   const hint = $('#shared-hint');
   hint.textContent = trip.start
     ? 'Dir wurde eine Fahrt geschickt. Die Preise werden gerade frisch berechnet.'
-    : 'Dir wurde ein Ziel geschickt. Trag deinen Start ein und tippe auf „Losfahren“ oder „Nur planen und ansehen“.';
+    : 'Dir wurde ein Ziel geschickt. Ohne Eingabe bei „Start“ geht es an deinem Standort los. Tippe auf „Losfahren“ oder „Nur planen und ansehen“.';
   hint.hidden = false;
   // Adresse aufräumen, damit ein Neuladen nicht wieder die geteilte Fahrt lädt.
   history.replaceState(null, '', location.pathname + location.hash);
   if (trip.start) {
     fromSharedLink = true;
     form.requestSubmit();
-  } else {
-    start.focus();
   }
 }
 
@@ -852,6 +852,20 @@ function setupInstall() {
     btn.hidden = true;
   });
   window.addEventListener('appinstalled', () => { btn.hidden = true; });
+}
+
+// Leerer Start beim Planen: Standort holen, solange bleiben die Knöpfe gesperrt.
+async function startAmStandort() {
+  if (planning) return false;
+  const buttons = form.querySelectorAll('button[type=submit]');
+  buttons.forEach((b) => { b.disabled = true; });
+  planning = true;
+  try {
+    return await useMyLocation();
+  } finally {
+    buttons.forEach((b) => { b.disabled = false; });
+    planning = false;
+  }
 }
 
 // Liefert true, sobald der Standort als Start eingetragen ist, sonst false (mit Meldung).

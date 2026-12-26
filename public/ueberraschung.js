@@ -3,7 +3,7 @@
 // Gespeichert wird nur auf diesem Gerät: Themen, Dauer, eingetippter Startort, schon gezeigte Orte (damit es beim
 // nächsten Mal andere sind) und eine für später gemerkte Überraschung. Der GPS-Standort nie.
 import { ARTEN, sonnenuntergang, uhrText } from './genuss-core.js';
-import { exklusiv, hofName, isoTag, kartenLinkHtml, ort, planeGeschenk, tagName, ueberrasche, wikiLink, zeigeTour, zeitenZeile } from './genuss.js';
+import { exklusiv, hofName, istSchenken, isoTag, kartenLinkHtml, ort, planeGeschenk, tagName, ueberrasche, wikiLink, zeigeTour, zeitenZeile } from './genuss.js';
 import { THEMEN, KM, andeutung, artText, auswahlTage, einpacken, geheimName, gueltigeThemen, merkeGesehen, ohneTreffer, ueberraschung, zeitenUnklar } from './ueberraschung-core.js';
 import { ausTour, entpacke, packe } from './geschenk-core.js';
 import { artIcon, artName } from './hof-arten.js';
@@ -34,6 +34,7 @@ export function setupUeberraschung() {
     <h2><span class="h-icon" aria-hidden="true">🎁</span> Lass dich leiten ${hilfeKnopf('ueberraschung')}</h2>
     <p class="ub-motto">Ich zeige dir die schönsten Orte in deiner Nähe. Welche das sind, erfährst du erst, wenn du da bist.</p>
     <div class="ub-gemerkt" hidden></div>
+    <p class="meta" data-ub-schenken hidden><strong>🎁 Zum Verschenken:</strong> Gib bei „Start“ ein, wo der Tag für die Beschenkten beginnt.</p>
     <form class="tour-form" id="ub-form">
       <fieldset class="ub-themen"><legend>Worauf hast du Lust?</legend>
         ${Object.entries(THEMEN).map(([id, t]) => `<label class="ub-thema"><input type="checkbox" name="thema" value="${id}" ${themen.has(id) ? 'checked' : ''}>
@@ -44,7 +45,7 @@ export function setupUeberraschung() {
         ${[['halb', 'Halber Tag'], ['tag', 'Ganzer Tag']].map(([id, t]) => `<label class="hof-check"><input type="radio" name="dauer" value="${id}" ${(saved.dauer || 'halb') === id ? 'checked' : ''}> <span>${t}</span></label>`).join('')}
       </fieldset>
       <fieldset class="genuss-wahl" data-tage><legend>Wann?</legend></fieldset>
-      <label>Start <input name="start" placeholder="Mein Standort (oder Ort eintippen)" autocomplete="street-address" value="${esc(saved.start || '')}"></label>
+      <label>Start <input name="start" placeholder="Mein Standort oder Ort" autocomplete="street-address" value="${esc(saved.start || '')}"></label>
       <button type="submit" class="primary ub-los">Überrasch mich</button>
     </form>
     <p id="ub-status" class="meta" role="status" aria-live="polite"></p>
@@ -55,9 +56,18 @@ export function setupUeberraschung() {
   form.addEventListener('submit', (e) => { e.preventDefault(); los(form); });
   el.querySelector('#ub-ergebnis').addEventListener('click', klick);
   el.querySelector('.ub-gemerkt').addEventListener('click', gemerktKlick);
+  schenkModus();
+  window.addEventListener('tankplaner:schenkmodus', schenkModus);
   window.addEventListener('tankplaner:ueberraschung', () => { tageHtml(); zeigen(); });
   // Geschenkte Überraschung: genuss.js hat sie ab dem eigenen Start geplant.
   window.addEventListener('tankplaner:geheim', (e) => { zuletzt = null; zeige(e.detail); });
+}
+
+// Verschenkt wird ab dem Ort der Beschenkten, sonst ohne Eingabe ab dem eigenen Standort.
+function schenkModus() {
+  const an = istSchenken();
+  el.querySelector('[data-ub-schenken]').hidden = !an;
+  el.querySelector('#ub-form').elements.start.placeholder = an ? 'z. B. Wohnort der Beschenkten' : 'Mein Standort oder Ort';
 }
 
 function zeigen() {
@@ -80,9 +90,10 @@ function status(text, bad = false) {
   s.classList.toggle('bad', bad);
 }
 
-async function startOrt() {
+async function startOrt(geschenk = false) {
   const text = el.querySelector('#ub-form').elements.start.value.trim();
   if (text) return ort(text);
+  if (geschenk) throw new Error('Gib bei „Start“ ein, wo der Tag für die Beschenkten beginnt.');
   status('Bestimme deinen Standort …');
   try {
     const { coords } = await holeStandort();
@@ -110,7 +121,7 @@ function los(form) {
   const wahl = { datum: f.datum.value, dauer: f.dauer.value, themen: gueltigeThemen([...form.querySelectorAll('[name=thema]:checked')].map((x) => x.value)) };
   speichere({ themen: wahl.themen, dauer: wahl.dauer, start: f.start.value.trim() });
   return rechne(async () => {
-    zuletzt = { ...wahl, start: await startOrt() };
+    zuletzt = { ...wahl, start: await startOrt(istSchenken()) };
     await packen();
   });
 }

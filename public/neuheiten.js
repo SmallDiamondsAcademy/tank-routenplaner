@@ -3,6 +3,7 @@
 // `worte` = weitere Suchwörter, damit die App beim Eintippen eines Wunsches sagen kann: „Das gibt es schon“.
 
 export const NEUHEITEN = [
+  { am: '2026-12-26', bereich: 'route', titel: 'Start leer lassen', text: 'Steht bei „Start“ nichts, geht es an deinem aktuellen Standort los. Auch bei Hoftour und Genussrouten.', link: '/anleitung.html#route', worte: 'abfahrt start startort standort leer automatisch gps' },
   { am: '2026-12-26', bereich: 'einkauf', titel: 'Lass dich leiten: der Überraschungstag', text: 'Romantik, Action, Bildung, Natur und mehr: Thema antippen, und die Goldroute führt dich zu den schönsten Orten in deiner Nähe. Welche das sind, zeigt sich erst bei der Ankunft. Auch als Geschenk.', link: '/anleitung.html#ueberraschung', worte: 'überraschung überraschungsroute überraschungstag thema romantik action bildung familie valentinstag muttertag ausflug geheim' },
   { am: '2026-12-26', bereich: 'route', titel: 'Lieblingsziele', text: 'Merk dir Orte, Höfe, Märkte und Ausflugsziele mit dem Herz. Ein Tipp plant die Fahrt ab deinem Standort.', link: '/anleitung.html#strecken', worte: 'favorit favoriten lieblingsziel lieblingsort lieblingshof herz merken speichern adresse ziel' },
   { am: '2026-12-26', bereich: 'live', titel: 'Mit Anhänger unterwegs', text: 'Unter „Mein Auto“ einstellen, dann passen Tempo-Schild und Fahrzeit zum Gespann. Auch die Tempo-Grenze deiner Winterreifen lässt sich eintragen.', link: '/anleitung.html#auto', worte: 'anhänger wohnwagen caravan gespann winterreifen tempo 100 höchstgeschwindigkeit' },

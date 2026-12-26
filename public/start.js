@@ -87,7 +87,9 @@ function init() {
       plan.end.dispatchEvent(new Event('input', { bubbles: true }));
       feld.value = '';
     }
-    (plan.start.value ? plan.end : plan.start).focus();
+    // Ohne Start geht es am Standort los, es fehlt also höchstens das Ziel.
+    if (plan.end.value) document.querySelector('#plan [data-losfahren]').focus();
+    else plan.end.focus();
   });
 
   // Auch wer über die Reiter geht, soll sein Vorhaben beim nächsten Mal vorn finden.

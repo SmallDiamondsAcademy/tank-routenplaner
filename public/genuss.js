@@ -33,6 +33,8 @@ const WANN = { heute: 'Heute', samstag: 'Samstag', sonntag: 'Sonntag', datum: 'A
 const MAX_STOPPS = 8; // so viele Zwischenziele erlaubt /api/route
 
 const STANDORT = 'standort'; // Auswahl „Aktueller Standort“ in der Gegend-Liste, wird nicht gespeichert
+const START_LEER = 'Mein Standort oder Ort';
+const START_GESCHENK = 'z. B. Wohnort der Beschenkten';
 let gpsStart = null; // { label, coord } aus „Mein Standort“
 let ergebnis = null; // { start, tage: [{ ...plan, route }], alle, ziele, raus, … }
 let beschaeftigt = false;
@@ -64,7 +66,7 @@ export function setupGenuss() {
     <button type="button" class="primary genuss-jetzt" data-nur-selbst data-genuss-jetzt>📍 Was ist jetzt bei mir offen?</button>
     <p class="meta genuss-oder" data-nur-selbst>Ein Tipp genügt, oder stell dir den Ausflug selbst zusammen:</p>
     <form id="genuss-form" class="tour-form genuss-form">
-      <label>Start und Ziel <input name="start" placeholder="z. B. deine Adresse oder ein Ort" autocomplete="street-address" value="${esc(saved.start || '')}"></label>
+      <label>Start und Ziel <input name="start" placeholder="${START_LEER}" autocomplete="street-address" value="${esc(saved.start || '')}"></label>
       <div class="row genuss-start-knoepfe">
         <button type="button" class="ghost compact" data-genuss-gps>📍 Mein Standort</button>
         <label class="genuss-region">oder eine Gegend entdecken
@@ -124,7 +126,15 @@ export function setupGenuss() {
     setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
   };
   const schenkModus = (an) => {
+    // Ein Geschenk beginnt bei den Beschenkten: den eigenen Standort nicht aus einer früheren Planung übernehmen.
+    if (an && !schenken && (gpsStart || form.elements.region.value === STANDORT)) {
+      gpsStart = null;
+      form.elements.start.value = '';
+      form.elements.region.value = '';
+    }
     schenken = an;
+    form.elements.start.placeholder = an ? START_GESCHENK : START_LEER;
+    melden('tankplaner:schenkmodus');
     el.querySelector('#genuss-schenk-modus').hidden = !an;
     el.querySelectorAll('[data-nur-selbst]').forEach((x) => { x.hidden = an; });
     form.querySelector('[type=submit]').textContent = an ? 'Ausflug zum Verschenken planen' : 'Genussroute planen';
@@ -137,7 +147,9 @@ export function setupGenuss() {
     history.replaceState(null, '', `${location.pathname}${VERSCHENKEN[1]}`);
   };
   el.querySelector('[data-schenk-ende]').addEventListener('click', () => { schenkModus(false); zeigen(); });
-  el.querySelector('[data-schenk-thema]').addEventListener('click', () => melden('tankplaner:ueberraschung'));
+  el.querySelector('[data-schenk-thema]').addEventListener('click', () => melden('tankplaner:ueberraschung', { schenken: true }));
+  // Von der Startseite oder Hilfe: Überraschungstag für sich selbst.
+  window.addEventListener('tankplaner:ueberraschung', (e) => { if (!e.detail?.schenken) schenkModus(false); });
   if (VERSCHENKEN.includes(startHash)) verschenken();
   const empfangen = (g) => { schenkModus(false); zeigen(); try { sessionStorage.setItem(GESCHENK_KEY, packe(g)); } catch { /* egal */ } setupEmpfang(g); };
   const ausLink = ausHash(startHash);
@@ -192,9 +204,15 @@ async function startOrt(form) {
   const region = REGIONEN.find((r) => r.id === form.elements.region.value);
   if (region) return { label: region.name, coord: [region.lng, region.lat], region: true };
   const text = form.elements.start.value.trim();
-  if (!text) throw new Error('Gib einen Startort ein, nimm deinen Standort oder wähle eine Gegend.');
-  return ort(text);
+  if (text) return ort(text);
+  if (schenken) throw new Error('Gib ein, wo der Ausflug für die Beschenkten starten soll, oder wähle eine Gegend.');
+  // Nichts eingetragen: ab dem aktuellen Standort. Wer währenddessen doch etwas einträgt, bekommt das.
+  if (await useGps(form)) return gpsStart;
+  return form.elements.start.value.trim() || form.elements.region.value ? startOrt(form) : null;
 }
+
+/** Wird gerade ein Geschenk geplant? Dann gilt der eigene Standort nicht als Start. */
+export const istSchenken = () => schenken;
 
 export async function ort(text) {
   const body = await getJson(`/api/geocode?q=${encodeURIComponent(text)}`);
@@ -219,6 +237,7 @@ async function plan(form) {
     $('#genuss-result').hidden = true;
     status('Suche den Startort …');
     const start = await startOrt(form);
+    if (!start) return; // Standort nicht verfügbar, die Meldung steht schon da
     const auto = loadAuto();
     status('Suche besondere Hofläden und schöne Ziele in der Gegend …');
     const data = await getJson(`/api/genuss?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${DAUER[dauer].km}&fuel=${auto.fuel}`);
