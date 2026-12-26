@@ -78,7 +78,7 @@
   <nav class="tabs" aria-label="Bereiche">
     <button type="button" class="tab" data-tab="route" aria-selected="false">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h5v4H7z"/></svg>
-      <span>Route &amp; Tanken</span>
+      <span data-tab-route>Route &amp; Tanken</span>
     </button>
     <button type="button" class="tab" data-tab="einkauf" aria-selected="false">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
@@ -213,10 +213,14 @@
                 <option value="diesel">Diesel</option>
                 <option value="e10">Super E10</option>
                 <option value="e5">Super E5</option>
+                <option value="elektro">⚡ Elektro</option>
               </select>
             </label>
-            <label>Tankgröße (l) <input name="tankL" type="number" inputmode="numeric" min="10" max="150" step="1" value="50" required></label>
-            <label>Verbrauch (l/100 km) <input name="consumption" type="number" inputmode="decimal" min="2" max="30" step="0.1" value="6.5" required></label>
+            <label class="nur-sprit">Tankgröße (l) <input name="tankL" type="number" inputmode="numeric" min="10" max="150" step="1" value="50" required></label>
+            <label class="nur-sprit">Verbrauch (l/100 km) <input name="consumption" type="number" inputmode="decimal" min="2" max="30" step="0.1" value="6.5" required></label>
+            <label class="nur-strom">Akku (kWh) <input name="akkuKwh" type="number" inputmode="decimal" min="10" max="250" step="0.1" value="60" required disabled></label>
+            <label class="nur-strom">Verbrauch (kWh/100 km) <input name="kwh100" type="number" inputmode="decimal" min="8" max="80" step="0.1" value="18" required disabled></label>
+            <label class="nur-strom">Schnellladen bis (kW) <input name="ladeKw" type="number" inputmode="numeric" min="20" max="500" step="1" value="120" required disabled></label>
           </div>
           <p id="auto-fill" class="auto-hint"></p>
           <div class="row">
@@ -298,7 +302,7 @@
           <p id="share-status" class="meta" role="status" aria-live="polite"></p>
         </div>
         <div id="live-start" class="card live-start" hidden>
-          <h2><span class="h-icon" aria-hidden="true">🧭</span> Live-Fahrt mit Tank-Alarm <button type="button" class="hilfe-knopf" data-hilfe="live" aria-haspopup="dialog" aria-label="So geht’s: Live-Fahrt">So geht’s</button></h2>
+          <h2><span class="h-icon" aria-hidden="true">🧭</span> <span data-live-titel>Live-Fahrt mit Tank-Alarm</span> <button type="button" class="hilfe-knopf" data-hilfe="live" aria-haspopup="dialog" aria-label="So geht’s: Live-Fahrt">So geht’s</button></h2>
           <p data-live-ziel></p>
           <p class="meta">Die App muss dafür offen bleiben, der Bildschirm bleibt dann an. Am besten das Handy in die Halterung
             und laden. Google Maps oder Apple Karten brauchst du dafür nicht. Kommt ein Anruf oder wechselst du in eine andere App, sagt die Navigation das nächste Abbiegen weiter an (geschätzt, solange kein GPS kommt) und zeigt es als Mitteilung. Am iPhone geht das nicht, dort bitte die App vorne lassen.

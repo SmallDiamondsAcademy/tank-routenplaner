@@ -63,7 +63,7 @@ export const BEREICHE = {
   auto: {
     titel: 'Mein Auto', kurz: 'Einmal einstellen, immer passend',
     satz: 'Mit deinen Werten stimmen Tankplan, Füllmenge und Ersparnis.',
-    schritte: ['„Mein Auto“ beim Planen aufklappen.', 'Kraftstoff, Tankgröße und Verbrauch eintragen.', 'Das war es. Die App merkt sich alles, nur auf diesem Gerät.'],
+    schritte: ['„Mein Auto“ beim Planen aufklappen.', 'Kraftstoff, Tankgröße und Verbrauch eintragen. Beim E-Auto „Elektro“ wählen, dann Akku und Verbrauch.', 'Das war es. Die App merkt sich alles, nur auf diesem Gerät.'],
     tipp: 'Mit Anhänger oder Winterreifen? Beides stellst du hier ein. Verbraucht er unterwegs mehr oder weniger? In der Live-Fahrt einfach den Verbrauch antippen.',
     anker: 'auto', braucht: '#auto', los: { tab: 'route', ziel: '#auto' },
   },
@@ -85,7 +85,7 @@ export const BEREICHE = {
     titel: 'Genussrouten', kurz: 'Ein schöner Ausflug, fertig geplant',
     satz: 'Höfe, Burgen, Seen und Aussicht, verbunden zu einer Rundfahrt mit Uhrzeiten.',
     schritte: ['„Was ist jetzt bei mir offen?“ antippen, oder Gegend, Tag und Dauer selbst wählen.', 'Gefällt dir ein Stopp nicht? „Tauschen“ oder „Weglassen“.', 'Live-Fahrt starten, und die Goldroute führt dich von Stopp zu Stopp.'],
-    tipp: 'Du fährst elektrisch? Mit dem Häkchen bei „Laden und genießen“ bevorzugt die App Stopps mit Ladesäule in Laufweite.',
+    tipp: 'Du fährst elektrisch? Mit „Elektro“ in „Mein Auto“ oder dem Häkchen hier bevorzugt die App Stopps mit Ladesäule in Laufweite.',
     anker: 'genuss', braucht: '#genuss', los: { ereignis: 'tankplaner:ausflug' },
   },
   ueberraschung: {

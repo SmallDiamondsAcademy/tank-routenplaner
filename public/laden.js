@@ -1,6 +1,7 @@
 // „Laden und genießen“: zeigt Ladesäulen bei Höfen, Märkten und Ausflugszielen. Ein Schalter gilt für die ganze App und bleibt auf dem Gerät.
 // Die Säulen kommen als kleine Dateien von unserem eigenen Server; dieses Gerät sucht selbst, welche passt. Keine Preise, keine Belegung:
 // Dafür gibt es keine verlässliche freie Quelle.
+import { loadAuto, istElektro } from './auto.js';
 import { fussMin, kachelnUm, ladenBei, raster, saeuleText } from './laden-core.js';
 
 const KEY = 'tankplaner-laden';
@@ -9,8 +10,18 @@ const dateien = new Map(); // Kachel → Promise(Standorte)
 let index = null;
 
 export const ladenAn = () => {
-  try { return localStorage.getItem(KEY) === 'an'; } catch { return false; }
+  try {
+    const wahl = localStorage.getItem(KEY);
+    return wahl ? wahl === 'an' : istElektro(loadAuto());
+  } catch { return false; }
 };
+
+/** „Elektro“ in „Mein Auto“ und das Häkchen gehören zusammen: gemerkt wird es für die ganze App. */
+export function setLadenAn(an) {
+  try { localStorage.setItem(KEY, an ? 'an' : 'aus'); } catch { /* privater Modus */ }
+  document.querySelectorAll('[data-laden-schalter]').forEach((x) => { x.checked = an; });
+  window.dispatchEvent(new CustomEvent('tankplaner:laden'));
+}
 
 export const schalterHtml = () => `<label class="hof-check laden-schalter"><input type="checkbox" data-laden-schalter ${ladenAn() ? 'checked' : ''}>
   <span>⚡ Ich fahre elektrisch: Ladesäulen zeigen</span></label>`;
@@ -19,10 +30,7 @@ export const schalterHtml = () => `<label class="hof-check laden-schalter"><inpu
 if (typeof document !== 'undefined') {
   document.addEventListener('change', (e) => {
     if (!e.target.matches?.('[data-laden-schalter]')) return;
-    const an = e.target.checked;
-    try { localStorage.setItem(KEY, an ? 'an' : 'aus'); } catch { /* privater Modus */ }
-    document.querySelectorAll('[data-laden-schalter]').forEach((x) => { x.checked = an; });
-    window.dispatchEvent(new CustomEvent('tankplaner:laden'));
+    setLadenAn(e.target.checked);
   });
 }
 
@@ -32,18 +40,23 @@ async function hole(datei) {
   return res.json();
 }
 
+/** Alle Standorte in den Kacheln rund um diese Orte. Wirft einen Fehler, wenn das Netz fehlt. */
+export async function standorteUm(orte, km) {
+  index ||= hole('index').catch((e) => { index = null; throw e; });
+  const { kacheln } = await index;
+  const teile = await Promise.all(kachelnUm(orte, km).filter((k) => kacheln[k]).map((k) => {
+    if (!dateien.has(k)) dateien.set(k, hole(k).catch((e) => { dateien.delete(k); throw e; }));
+    return dateien.get(k);
+  }));
+  return teile.flat();
+}
+
 /** Schreibt an jeden Ort `laden: { fuss, nah }`, wenn der Schalter an ist. Klappt es nicht, fehlt nur diese Angabe. */
 export async function ergaenzeLaden(...listen) {
   const orte = listen.flat().filter((o) => o && Number.isFinite(o.lat) && Number.isFinite(o.lng));
   if (!ladenAn() || !orte.length) return;
   try {
-    index ||= hole('index').catch((e) => { index = null; throw e; });
-    const { kacheln } = await index;
-    const teile = await Promise.all(kachelnUm(orte).filter((k) => kacheln[k]).map((k) => {
-      if (!dateien.has(k)) dateien.set(k, hole(k).catch((e) => { dateien.delete(k); throw e; }));
-      return dateien.get(k);
-    }));
-    const g = raster(teile.flat());
+    const g = raster(await standorteUm(orte));
     for (const o of orte) o.laden = ladenBei(o, g);
   } catch { /* ohne Ladesäulen weiter */ }
 }

@@ -1,10 +1,12 @@
 // Sprachbedienung der Routenplanung: Mikrofon-Knopf, Spracherkennung des Browsers (Web Speech API),
 // dann Befehl ausführen („Von Bochum nach Venlo“, „Fahrt starten“ …). Logik in sprache-core.js.
-import { verstehe, bestaetigung, sprachFehlerText } from './sprache-core.js';
+import { verstehe, bestaetigung as bestaetigungsText, sprachFehlerText } from './sprache-core.js';
 import { geraet } from './geo-hilfe.js';
 import { leere } from './loeschen.js';
-import { loadAuto } from './auto.js';
+import { loadAuto, istElektro } from './auto.js';
 import { ladeStrecken, findeStrecke } from './strecken-core.js';
+
+const bestaetigung = (b) => bestaetigungsText(b, { elektro: istElektro(loadAuto()) });
 
 const HINWEIS_KEY = 'tankplaner-sprache-hinweis';
 const $ = (sel) => document.querySelector(sel);
@@ -302,8 +304,10 @@ async function fuehreLiveAus(b, text) {
 // und rechnen Füllmenge, Reichweite, Tankplan und Kosten neu. Ohne Zahl: aktuellen Wert nennen.
 function verbrauch(b, schonGesagt) {
   if (b.l == null) {
-    const jetzt = String(loadAuto().consumption).replace('.', ',');
-    const msg = `Dein Verbrauch steht auf ${jetzt} Liter auf 100 Kilometer. Zum Ändern sag z. B. „Verbrauch 5,7“.`;
+    const auto = loadAuto();
+    const e = istElektro(auto);
+    const jetzt = String(e ? auto.kwh100 : auto.consumption).replace('.', ',');
+    const msg = `Dein Verbrauch steht auf ${jetzt} ${e ? 'Kilowattstunden' : 'Liter'} auf 100 Kilometer. Zum Ändern sag z. B. „Verbrauch ${e ? '18,5' : '5,7'}“.`;
     zeige(msg); sage(msg);
     return;
   }

@@ -71,6 +71,8 @@ export const TIPPS = [
 
 /** Alle Tipps, die jetzt gelten und zum Kraftstoff passen. `fuel` ist null, wenn noch kein Auto gespeichert ist. */
 export function aktuelleTipps(jetzt = Date.now(), { fuel = null, liter = 50 } = {}, tipps = TIPPS) {
+  // Alle Tipps drehen sich ums Tanken. Wer elektrisch fährt, braucht sie nicht.
+  if (fuel === 'elektro') return [];
   const t = Number(jetzt);
   return tipps
     .filter((x) => (!x.von || t >= Date.parse(x.von)) && (!x.bis || t < Date.parse(x.bis)) && !x.nicht?.includes(fuel))

@@ -20,7 +20,7 @@ init();
 function init() {
   try {
     const fuel = JSON.parse(localStorage.getItem('tankplaner-settings') || '{}').fuel;
-    if (fuel) form.elements.fuel.value = fuel;
+    if (FUEL_NAMES[fuel]) form.elements.fuel.value = fuel;
   } catch { /* egal */ }
   form.elements.ort.addEventListener('input', () => { place = null; });
   $('#alarm-locate').addEventListener('click', locate);
