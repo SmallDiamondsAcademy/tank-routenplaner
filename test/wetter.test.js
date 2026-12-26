@@ -20,7 +20,7 @@ test('Vorhersage: Glätte, Schnee und Frost je nach Temperatur und Nässe', () =
   assert.deepEqual(arten({ tempMin: 0, feuchte: 97 }), ['glaette:warnung']);
   assert.deepEqual(arten({ tempMin: 2 }), ['frostnah:info']);
   assert.deepEqual(arten({ tempMin: 0, regen: 2, lagen: ['snow'] }), ['schnee:gefahr']);
-  assert.deepEqual(arten({ tempMin: 6, regen: 3, lagen: ['rain'] }), []);
+  assert.deepEqual(arten({ tempMin: 6, regen: 3, lagen: ['rain'] }), ['naesse:warnung']);
 });
 
 test('Vorhersage: Nebel, Sturm, Starkregen, Hitze', () => {
@@ -78,7 +78,7 @@ test('Texte und Ansage', () => {
   assert.match(woWann(w, 200), /^km 40 bis 90, etwa \d\d:00 Uhr, Raum Kassel$/);
   assert.match(woWann({ ...w, vonKm: 0, bisKm: 200 }, 200), /^auf der ganzen Strecke/);
   assert.equal(tempText({ min: -2.2, max: 3 }), '−2 bis 3 °C');
-  assert.equal(wetterAnsage(w, 19), 'Achtung, Glätte in etwa 20 Kilometern. Bitte langsam fahren und Abstand halten.');
+  assert.equal(wetterAnsage(w, 19), 'Achtung, Glätte möglich in etwa 20 Kilometern. Unsere Empfehlung: entspannt fahren und mehr Abstand lassen.');
   assert.match(wetterAnsage(w, 50), /auf den nächsten Kilometern/);
 });
 

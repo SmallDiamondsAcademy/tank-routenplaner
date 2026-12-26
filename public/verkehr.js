@@ -3,6 +3,8 @@
 import { roadNames, significant, avoidPoints, delaySum, compareRoutes, shortLine,
   STAU_FARBE, stauAbschnitte, stauMinuten, kmListe } from './verkehr-core.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
+import { loadAuto } from './auto.js';
+import { mitAnhaenger } from './gespann-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -74,7 +76,7 @@ export async function showTraffic({ start, end, route, map, avoid = [], onUse, o
   box.hidden = false;
   box.innerHTML = '<p class="meta">Suche eine Ausweichroute …</p>';
   try {
-    const alt = await post('/api/route', { start: start.coord, end: end.coord, avoid: [...avoid, ...points].slice(0, 3) });
+    const alt = mitAnhaenger(await post('/api/route', { start: start.coord, end: end.coord, avoid: [...avoid, ...points].slice(0, 3) }), loadAuto());
     if (my !== token) return;
     const relevant = messages.filter((m) => significant(m) && points.includes(m.at));
     const closed = relevant.some((m) => m.kind === 'sperrung');

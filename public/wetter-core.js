@@ -1,17 +1,20 @@
 // Wetterwarnungen: reine Rechenlogik ohne Browser-Abhängigkeiten (auch auf dem Server und in Tests genutzt).
 
 // Arten in Reihenfolge der Wichtigkeit, mit Tipp für die Fahrt.
+// Die Tipps sind bewusst unverbindliche Empfehlungen (Wunsch Carsten): keine Anweisungen, keine Tempo-Vorgaben.
+// Nur was in Deutschland Vorschrift ist (Winterreifen, 50 km/h bei Sicht unter 50 m), steht als Tatsache da.
 export const ARTEN = {
-  glaette: { icon: '🧊', name: 'Glätte', tipp: 'Langsam fahren, viel Abstand, sanft bremsen und lenken. Bei Glätte sind in Deutschland Winterreifen Pflicht.' },
-  schnee: { icon: '❄️', name: 'Schnee', tipp: 'Mehr Zeit einplanen, Abstand halten. Bei Schnee sind in Deutschland Winterreifen Pflicht.' },
-  hagel: { icon: '🌨️', name: 'Hagel', tipp: 'Tempo runter, Licht an. Wenn es geht, auf einem Parkplatz abwarten.' },
-  gewitter: { icon: '⛈️', name: 'Gewitter', tipp: 'Mit Böen und Starkregen rechnen. Im Auto bist du vor Blitzen geschützt.' },
-  sturm: { icon: '💨', name: 'Sturm', tipp: 'Vorsicht auf Brücken und beim Überholen von Lkw. Dachbox und Anhänger sind besonders gefährdet.' },
-  nebel: { icon: '🌫️', name: 'Nebel', tipp: 'Abblendlicht an, Abstand nach Sicht. Unter 50 m Sicht höchstens 50 km/h, erst dann Nebelschlussleuchte.' },
-  regen: { icon: '🌧️', name: 'Starkregen', tipp: 'Tempo runter, Aquaplaning möglich. Licht an und Spurrinnen meiden.' },
-  hitze: { icon: '🥵', name: 'Hitze', tipp: 'Genug trinken, Pausen im Schatten. Kinder und Tiere nie im Auto lassen.' },
-  kaelte: { icon: '🥶', name: 'Strenge Kälte', tipp: 'Decke und warme Kleidung mitnehmen, Frostschutz im Wischwasser prüfen.' },
-  frostnah: { icon: '🌡️', name: 'Nahe am Gefrierpunkt', tipp: 'Auf Brücken und im Wald vorsichtig fahren.' },
+  glaette: { icon: '🧊', name: 'Glätte', tipp: 'Lieber etwas entspannter fahren und mehr Abstand lassen. In Deutschland sind bei Glätte Winterreifen Pflicht.' },
+  schnee: { icon: '❄️', name: 'Schnee', tipp: 'Mehr Zeit einplanen und Abstand lassen macht die Fahrt entspannter. In Deutschland sind bei Schnee Winterreifen Pflicht.' },
+  hagel: { icon: '🌨️', name: 'Hagel', tipp: 'Wer Zeit hat, wartet den Schauer lieber auf einem Parkplatz ab.' },
+  gewitter: { icon: '⛈️', name: 'Gewitter', tipp: 'Böen und Starkregen sind möglich, eine ruhige Fahrweise hilft.' },
+  sturm: { icon: '💨', name: 'Sturm', tipp: 'Auf Brücken und beim Überholen von Lkw kann es kräftig schieben, besonders mit Dachbox oder Anhänger.' },
+  nebel: { icon: '🌫️', name: 'Nebel', tipp: 'Licht an und mehr Abstand helfen. In Deutschland gilt bei Sicht unter 50 m höchstens Tempo 50.' },
+  regen: { icon: '🌧️', name: 'Starkregen', tipp: 'Aquaplaning ist möglich, besonders in Spurrinnen. Etwas entspannter fahren lohnt sich.' },
+  naesse: { icon: '💧', name: 'Nässe', tipp: 'Auf nasser Straße wird der Bremsweg länger. Etwas entspannter fahren und mehr Abstand lassen hilft.' },
+  hitze: { icon: '🥵', name: 'Hitze', tipp: 'Genug trinken und Pausen im Schatten tun gut. Kinder und Tiere nicht im Auto lassen.' },
+  kaelte: { icon: '🥶', name: 'Strenge Kälte', tipp: 'Eine Decke, warme Kleidung und Frostschutz im Wischwasser sind jetzt praktisch.' },
+  frostnah: { icon: '🌡️', name: 'Nahe am Gefrierpunkt', tipp: 'Brücken und Waldstücke können glatt sein.' },
 };
 export const STUFEN = ['info', 'warnung', 'gefahr'];
 export const stufeRang = (s) => STUFEN.indexOf(s);
@@ -85,20 +88,21 @@ export function faelligeWarnungen(warnungen, progressKm, gemeldet, jetzt, voraus
 export const wetterAnsageArt = (w) => (w.stufe === 'gefahr' ? 'wetter-gefahr' : 'wetter');
 
 const TIPP_KURZ = {
-  glaette: 'Bitte langsam fahren und Abstand halten.',
-  schnee: 'Bitte langsam fahren und Abstand halten.',
-  hagel: 'Bitte Tempo verringern.',
-  gewitter: 'Bitte vorsichtig fahren.',
-  sturm: 'Vorsicht auf Brücken und beim Überholen.',
-  nebel: 'Bitte Licht einschalten und Abstand halten.',
-  regen: 'Bitte Tempo verringern, Aquaplaning möglich.',
-  hitze: 'Bitte genug trinken.',
-  kaelte: 'Bitte vorsichtig fahren.',
+  glaette: 'entspannt fahren und mehr Abstand lassen',
+  schnee: 'entspannt fahren und mehr Abstand lassen',
+  hagel: 'wenn möglich, kurz abwarten',
+  gewitter: 'eine ruhige Fahrweise',
+  sturm: 'auf Brücken und beim Überholen aufpassen',
+  nebel: 'Licht an und mehr Abstand lassen',
+  regen: 'etwas entspannter fahren, Aquaplaning ist möglich',
+  naesse: 'etwas entspannter fahren und mehr Abstand lassen',
+  hitze: 'genug trinken',
 };
 
-// „Achtung, Glätte in etwa 20 Kilometern. Bitte langsam fahren und Abstand halten.“
+// „Achtung, Glätte möglich in etwa 20 Kilometern. Unsere Empfehlung: entspannt fahren und mehr Abstand lassen.“
 export function wetterAnsage(w, progressKm) {
   const d = Math.round(w.vonKm - progressKm);
   const wo = d < 5 ? 'auf den nächsten Kilometern' : `in etwa ${Math.round(d / 5) * 5} Kilometern`;
-  return `Achtung, ${ARTEN[w.art].name} ${wo}. ${TIPP_KURZ[w.art] || ''}`.trim();
+  const tipp = TIPP_KURZ[w.art] ? ` Unsere Empfehlung: ${TIPP_KURZ[w.art]}.` : '';
+  return `${w.stufe === 'gefahr' ? 'Achtung' : 'Wetterhinweis'}, ${ARTEN[w.art].name} möglich ${wo}.${tipp}`;
 }

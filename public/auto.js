@@ -1,12 +1,25 @@
 // „Mein Auto“: Kraftstoff, Tankgröße und Verbrauch jedes Nutzers.
 // Gespeichert wird nur im eigenen Browser (localStorage), nie auf dem Server.
 
+import { ANHAENGER, REIFEN } from './gespann-core.js';
+
 export const AUTO_KEY = 'tankplaner-settings';
 export const FUELS = ['diesel', 'e10', 'e5'];
 export const DEFAULT_AUTO = { name: '', fuel: 'diesel', tankL: 50, consumption: 6.5 };
 // Ohne Restreichweite nehmen wir an, dass noch etwa so viel im Tank ist (Reservelampe).
 export const ASSUMED_LEFT_SHARE = 0.1;
 export const MIN_FILL_L = 5;
+
+// Anhänger und Reifen gibt es nur, wenn sie eingetragen sind.
+function zusatz(r) {
+  const out = {};
+  if (Object.hasOwn(ANHAENGER, r.anhaenger ?? '')) {
+    out.anhaenger = r.anhaenger;
+    if (r.tempo100 === true) out.tempo100 = true;
+  }
+  if (Object.hasOwn(REIFEN, r.reifenKmh ?? '')) out.reifenKmh = Number(r.reifenKmh);
+  return out;
+}
 
 const num = (v, min, max, fallback) => {
   const n = Number(String(v ?? '').replace(',', '.'));
@@ -22,6 +35,7 @@ export function normalizeAuto(raw) {
     fuel: FUELS.includes(r.fuel) ? r.fuel : DEFAULT_AUTO.fuel,
     tankL: Math.round(num(r.tankL ?? r.liters, 10, 150, DEFAULT_AUTO.tankL)),
     consumption: Math.round(num(r.consumption, 2, 30, DEFAULT_AUTO.consumption) * 10) / 10,
+    ...zusatz(r),
   };
 }
 

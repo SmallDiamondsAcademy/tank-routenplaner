@@ -20,6 +20,7 @@ import {
   detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation, freeLiters, stationsAhead, topUpOffer, TOPUP_MIN_L,
 } from './getankt.js';
 import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
+import { ANHAENGER, laenderNahe, fahrzeugLimit, gespannWarnText, mitAnhaenger } from './gespann-core.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
 import { artName, artAm, artIcon } from './hof-arten.js';
 import { loadList, einkaufAn, setEinkaufAn, einkaufPlan, hoefeFehler } from './hoflaeden.js';
@@ -27,7 +28,7 @@ import { produkt, istArtWahl } from './hof-produkte.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
 import { stoppsEinordnen } from './genuss-core.js';
 import {
-  tileOf, tilesNear, matchWay, limitOf, createWatch, watchStep, warnText, TEMPO_KEY,
+  tileOf, tilesNear, matchWay, limitOf, createWatch, watchStep, OVER_FACTOR, TEMPO_KEY,
 } from './tempo-core.js';
 import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine,
@@ -285,9 +286,12 @@ async function start(simulate, restore = null, hofVorab = null) {
     // Tempolimit: geladene Kacheln, Warn-Zustand, Warnung an/aus (Schild bleibt immer sichtbar).
     tempo: {
       tiles: new Map(), loading: new Set(), failedAt: new Map(), watch: createWatch(),
-      on: localStorage.getItem(TEMPO_KEY) !== 'aus', limit: null, matchAt: 0, over: false,
+      on: localStorage.getItem(TEMPO_KEY) !== 'aus', limit: null, way: null, matchAt: 0, over: false,
+      // Anhänger und Reifen aus „Mein Auto“ (gelten für die ganze Fahrt) und was daraus für diese Straße folgt.
+      auto: loadAuto(), laender: null, jetzt: null,
     },
   };
+  ladeLaender();
   if (s.noTank) s.targets = [];
   if (restore) applySnapshot(restore);
   // Aus der Planung „Hinfahren“ gewählt: der Hof ist von Anfang an Zwischenstopp (die erste Route führt schon hin).
@@ -574,7 +578,7 @@ function startSimulation() {
     // (kleine Schritte, damit die „Jetzt“-Ansage kurz vor dem Abbiegen nicht übersprungen wird).
     const turn = nextStep(s.steps, km);
     const slow = turn && turn.km - km < 1.2;
-    s.speedKmh = slow ? 50 : 120;
+    s.speedKmh = slow ? 50 : ANHAENGER[s.tempo.auto.anhaenger] ? 80 : 120;
     km += slow ? 0.07 : 0.33;
     s.odometerBase += slow ? 0.07 : 0.33;
     s.simKm = km;
@@ -663,6 +667,23 @@ const TEMPO_PARALLEL = 3;
 // Kurz ohne Treffer (Kreuzung, GPS-Sprung, Auffahrt ohne Angabe in OpenStreetMap): letztes Limit halten.
 const TEMPO_HOLD_MS = 15000;
 
+// Umrisse der Länder nur mit Anhänger laden: Das Höchsttempo hängt vom Land ab. Klappt es nicht, später noch einmal.
+async function ladeLaender() {
+  const t = s.tempo;
+  if (t.laender || !ANHAENGER[t.auto.anhaenger] || Date.now() - (t.laenderAt || 0) < TEMPO_RETRY_MS) return;
+  t.laenderAt = Date.now();
+  try {
+    const res = await fetch('/laender.json');
+    if (res.ok) t.laender = await res.json();
+  } catch { /* offline: nächster Versuch beim nächsten Standort */ }
+}
+
+// Straße gerade nass? Zählt nur in Luxemburg für das Tempo mit Anhänger.
+function nassHier() {
+  return s.wetter.warnungen.some((w) => ['regen', 'naesse', 'gewitter', 'schnee', 'glaette'].includes(w.art)
+    && w.vonKm <= s.progressKm && w.bisKm >= s.progressKm);
+}
+
 async function loadTile(id) {
   const t = s.tempo;
   if (t.tiles.has(id) || t.loading.has(id) || t.loading.size >= TEMPO_PARALLEL
@@ -696,23 +717,31 @@ function tempoLoad(point, onRoute) {
 function tempoUpdate(point, onRoute) {
   const t = s.tempo;
   tempoLoad(point, onRoute);
+  ladeLaender();
   const ways = tilesNear(point).flatMap((id) => t.tiles.get(id) || []);
   const accuracy = s.simulate ? 5 : s.accuracy;
   const hit = ways.length ? matchWay(ways, point, s.speedKmh > 5 ? s.heading : null, accuracy) : null;
   const limit = hit ? limitOf(hit.way, hit.forward) : null;
   const now = Date.now();
-  if (limit != null) {
+  // Mit Anhänger zählt die Autobahn auch ohne eingetragenes Limit.
+  const autobahn = hit && ANHAENGER[t.auto.anhaenger] && /^motorway/.test(hit.way.h);
+  if (limit != null || autobahn) {
     t.limit = limit;
+    t.way = hit.way;
     t.matchAt = now;
   } else if (now - t.matchAt > TEMPO_HOLD_MS) {
     t.limit = null;
+    t.way = null;
   }
-  const r = watchStep(t.watch, { limit: t.limit, speedKmh: s.speedKmh, now });
+  t.jetzt = fahrzeugLimit(t.limit, t.way, t.auto, laenderNahe(t.laender, point), nassHier());
+  // Reifen: Warnung genau ab der eingetragenen Grenze, ohne die üblichen 10 %.
+  const warnAb = t.jetzt.grund === 'reifen' ? t.jetzt.warnAb / OVER_FACTOR : t.jetzt.warnAb;
+  const r = watchStep(t.watch, { limit: warnAb, speedKmh: s.speedKmh, now });
   t.over = r.over;
   if (r.warn && t.on && !s.arrived) {
     if (speaks(s.voice, 'tempo')) {
       beep([[988, 0.14, 0.06], [740, 0.22, 0]]);
-      say(warnText(t.limit), 'tempo');
+      say(gespannWarnText(t.jetzt), 'tempo');
     }
     navigator.vibrate?.([120, 80, 120]);
   }
@@ -722,19 +751,24 @@ function tempoUpdate(point, onRoute) {
 function renderTempo() {
   const t = s.tempo;
   const el = $('#live-tempo');
-  const known = typeof t.limit === 'number' || t.limit === 'none' || t.limit === 'signals';
+  const { limit = null, grund, hoechstens } = t.jetzt || {};
+  const known = typeof limit === 'number' || limit === 'none' || limit === 'signals';
   el.hidden = !known;
   if (!known) return;
-  const anzeige = t.limit === 'signals';
+  const anzeige = limit === 'signals';
   el.classList.toggle('zu-schnell', t.over && t.on);
-  el.classList.toggle('ohne-limit', t.limit === 'none');
+  el.classList.toggle('ohne-limit', limit === 'none');
   el.classList.toggle('anzeige', anzeige);
   el.classList.toggle('stumm', !t.on);
-  el.classList.toggle('dreistellig', typeof t.limit === 'number' && t.limit >= 100);
-  el.querySelector('b').textContent = t.limit === 'none' ? '' : anzeige ? 'LED' : t.limit;
-  el.querySelector('small').textContent = anzeige ? 'Anzeige' : '';
-  el.setAttribute('aria-label', `${t.limit === 'none' ? 'Kein Tempolimit'
-    : anzeige ? 'Tempolimit wechselt, bitte die Anzeigen über der Fahrbahn beachten' : `Tempolimit ${t.limit}`}. Warnung ${t.on ? 'an' : 'aus'}. Tippen zum Umschalten.`);
+  el.classList.toggle('dreistellig', typeof limit === 'number' && limit >= 100);
+  el.querySelector('b').textContent = limit === 'none' ? '' : anzeige ? 'LED' : limit;
+  // Kurz dazu, wenn Anhänger oder Reifen mitreden: „Anhänger“, „max. 80“ neben der LED-Anzeige, „Reifen 190“.
+  el.querySelector('small').textContent = grund === 'anhaenger' ? (anzeige ? `max. ${hoechstens}` : 'Anhänger')
+    : anzeige ? 'Anzeige' : grund === 'reifen' ? `Reifen ${hoechstens}` : '';
+  const dazu = grund === 'anhaenger' ? (anzeige ? `, mit Anhänger in der Regel höchstens ${hoechstens}` : ' mit Anhänger')
+    : grund === 'reifen' && !anzeige ? `, deine Reifen sind mit ${hoechstens} eingetragen` : '';
+  el.setAttribute('aria-label', `${limit === 'none' ? 'Kein Tempolimit'
+    : anzeige ? 'Tempolimit wechselt, bitte die Anzeigen über der Fahrbahn beachten' : `Tempolimit ${limit}`}${dazu}. Warnung ${t.on ? 'an' : 'aus'}. Tippen zum Umschalten.`);
 }
 
 function toggleTempo() {
@@ -772,7 +806,7 @@ async function navigate(from, isReroute) {
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Route konnte nicht berechnet werden.');
     if (!s) return;
-    useRoute(body, from, labels);
+    useRoute(mitAnhaenger(body, loadAuto()), from, labels);
   } catch (err) {
     if (s && isReroute) banner(`${err.message} Die bisherige Route bleibt.`, 'warn', 6000);
     else if (s && !s.steps.length) banner('Abbiegehinweise sind gerade nicht verfügbar. Karte und Tank-Alarm laufen weiter.', 'warn', 6000);
@@ -1420,7 +1454,7 @@ async function offerDetour() {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ start: from, via, end, avoid, ...routeWahl(durch) }),
     });
-    const alt = await res.json();
+    const alt = mitAnhaenger(await res.json(), loadAuto());
     if (!res.ok) throw new Error(alt.error);
     if (!s || s.track !== track) return;
     const leftKm = Math.max(0, s.track.totalKm - s.progressKm);

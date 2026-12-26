@@ -11,6 +11,7 @@ import { kontaktHtml } from './hof-kontakt.js';
 import { artName, artIcon, ortText } from './hof-arten.js';
 import { maerkteOrdnen, terminText } from './hof-maerkte.js';
 import { loadAuto } from './auto.js';
+import { mitAnhaenger } from './gespann-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
 
@@ -106,7 +107,7 @@ async function plan(form) {
     const stops = tour.stopps.map((s) => [s.hof.lng, s.hof.lat]);
     let route = null;
     try {
-      route = await getJson('/api/route', { start: start.coord, end: start.coord, via: stops });
+      route = mitAnhaenger(await getJson('/api/route', { start: start.coord, end: start.coord, via: stops }), loadAuto());
     } catch {
       // Ohne echte Strecke bleibt die Schätzung aus der Luftlinie.
     }
