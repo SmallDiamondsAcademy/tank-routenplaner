@@ -2,6 +2,7 @@
 // Markierungen auf der Karte und, wenn es sich lohnt, eine Ausweichroute zum Übernehmen.
 import { roadNames, significant, avoidPoints, delaySum, compareRoutes, shortLine,
   STAU_FARBE, stauAbschnitte, stauMinuten, kmListe } from './verkehr-core.js';
+import { hilfeKnopf } from './hilfe-inhalt.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -98,7 +99,7 @@ export async function showTraffic({ start, end, route, map, avoid = [], onUse, o
 
 function head(fetchedAt) {
   const time = fetchedAt ? new Date(fetchedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
-  return `<h2><span class="h-icon" aria-hidden="true">🚦</span> Verkehr${time ? ` <small class="meta">Stand ${time} Uhr</small>` : ''}</h2>`;
+  return `<h2><span class="h-icon" aria-hidden="true">🚦</span> Verkehr${time ? ` <small class="meta">Stand ${time} Uhr</small>` : ''} ${hilfeKnopf('verkehr')}</h2>`;
 }
 
 function item(m) {

@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="/spezial.css">
   <link rel="stylesheet" href="/geschenk.css">
   <link rel="stylesheet" href="/start.css">
+  <link rel="stylesheet" href="/einfuehrung.css">
 </head>
 <body data-ansicht="start">
   <header class="top">
@@ -147,6 +148,7 @@
 
     <section id="tab-route" class="panel" hidden>
       <form id="plan" class="card hero-card">
+        <h2>Route planen <button type="button" class="hilfe-knopf" data-hilfe="tanken" aria-haspopup="dialog" aria-label="So geht’s: Günstig tanken">So geht’s</button></h2>
         <div id="sprache" class="sprache">
           <button type="button" class="ghost sprache-knopf" data-sprache="mikro" aria-pressed="false">
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
@@ -182,6 +184,7 @@
         </label>
         <details class="settings" id="auto">
           <summary><svg class="auto-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></svg><em class="auto-title">Mein Auto:</em> <span id="settings-summary">Diesel · 50‑l‑Tank · 6,5 l/100 km</span></summary>
+          <p class="hilfe-zeile"><button type="button" class="hilfe-knopf" data-hilfe="auto" aria-haspopup="dialog" aria-label="So geht’s: Mein Auto">So geht’s</button></p>
           <p id="auto-intro" class="auto-hint" hidden>Trag einmal dein Auto ein. Dann rechnen Tankplan, Füllmenge und Ersparnis mit deinen Werten. Die Angaben bleiben nur auf diesem Gerät.</p>
           <div class="row">
             <label class="wide">Name (optional) <input name="autoName" data-loeschbar maxlength="40" placeholder="z. B. Golf Variant" autocomplete="off"></label>
@@ -201,6 +204,7 @@
         </details>
         <details id="einkauf-frage" class="settings einkauf-frage">
           <summary><em class="auto-title">🧺 Unterwegs einkaufen?</em> <span id="einkauf-frage-stand">Nein</span></summary>
+          <p class="hilfe-zeile"><button type="button" class="hilfe-knopf" data-hilfe="einkauf" aria-haspopup="dialog" aria-label="So geht’s: Unterwegs beim Hof">So geht’s</button></p>
           <div class="einkauf-frage-kopf">
             <span id="einkauf-frage-text">Erzeuger einplanen</span>
             <div class="ja-nein" role="group" aria-labelledby="einkauf-frage-text">
@@ -248,7 +252,7 @@
           <p id="share-status" class="meta" role="status" aria-live="polite"></p>
         </div>
         <div id="live-start" class="card live-start" hidden>
-          <h2><span class="h-icon" aria-hidden="true">🧭</span> Live-Fahrt mit Tank-Alarm</h2>
+          <h2><span class="h-icon" aria-hidden="true">🧭</span> Live-Fahrt mit Tank-Alarm <button type="button" class="hilfe-knopf" data-hilfe="live" aria-haspopup="dialog" aria-label="So geht’s: Live-Fahrt">So geht’s</button></h2>
           <p data-live-ziel></p>
           <p class="meta">Die App muss dafür offen bleiben, der Bildschirm bleibt dann an. Am besten das Handy in die Halterung
             und laden. Google Maps oder Apple Karten brauchst du dafür nicht. Kommt ein Anruf oder wechselst du in eine andere App, sagt die Navigation das nächste Abbiegen weiter an (geschätzt, solange kein GPS kommt) und zeigt es als Mitteilung. Am iPhone geht das nicht, dort bitte die App vorne lassen.
@@ -274,6 +278,7 @@
       </section>
 
       <section id="ampel" class="card ampel" aria-labelledby="ampel-title">
+        <p class="hilfe-zeile"><button type="button" class="hilfe-knopf" data-hilfe="ampel" aria-haspopup="dialog" aria-label="So geht’s: Preis-Ampel">So geht’s</button></p>
         <div class="ampel-head">
           <div class="ampel-light" aria-hidden="true"><i class="rot"></i><i class="gelb"></i><i class="gruen"></i></div>
           <div class="ampel-say">
@@ -298,7 +303,7 @@
         </div>
       </section>
       <section id="ersparnis" class="card ersparnis" aria-labelledby="ersparnis-title">
-        <h2 id="ersparnis-title"><span class="h-icon" aria-hidden="true">💶</span> Deine Ersparnis</h2>
+        <h2 id="ersparnis-title"><span class="h-icon" aria-hidden="true">💶</span> Deine Ersparnis <button type="button" class="hilfe-knopf" data-hilfe="ersparnis" aria-haspopup="dialog" aria-label="So geht’s: Deine Ersparnis">So geht’s</button></h2>
         <div id="ersparnis-inhalt"></div>
         <div class="empfehlen-zeile">
           <p class="meta">Kennst du jemanden, der auch sparen möchte?</p>
@@ -306,7 +311,7 @@
         </div>
       </section>
       <section id="sicherung" class="card sicherung" aria-labelledby="sicherung-title">
-        <h2 id="sicherung-title"><span class="h-icon" aria-hidden="true">💾</span> Deine Daten sichern</h2>
+        <h2 id="sicherung-title"><span class="h-icon" aria-hidden="true">💾</span> Deine Daten sichern <button type="button" class="hilfe-knopf" data-hilfe="sicherung" aria-haspopup="dialog" aria-label="So geht’s: Daten sichern">So geht’s</button></h2>
         <p class="meta">Mein Auto, Tankvorgänge und Ersparnis, Spitzname, Einkaufslisten und Einstellungen liegen nur auf diesem Gerät. Updates der App ändern daran nichts. Damit beim Handywechsel oder nach dem Löschen der Browserdaten nichts verloren geht, speichere ab und zu eine Sicherung, z. B. in iCloud, Google Drive oder per Mail an dich selbst.</p>
         <p id="sicherung-stand" class="meta sicherung-stand"></p>
         <div class="sicherung-knoepfe">
@@ -344,7 +349,7 @@
         <span><strong>Erzeuger eintragen</strong>
           <span class="meta">Du hast einen Hofladen, eine Imkerei oder eine Manufaktur oder machst Wein, Likör oder Saft? Trag dich kostenlos ein, lade deine Produkt- und Preisliste hoch und werde auf den Routen der Nutzer gefunden.</span></span>
       </a>
-      <h2 class="section-title">Beutezug in den Niederlanden</h2>
+      <h2 class="section-title">Beutezug in den Niederlanden <button type="button" class="hilfe-knopf" data-hilfe="holland" aria-haspopup="dialog" aria-label="So geht’s: Tanken in Holland">So geht’s</button></h2>
       <div id="einkauf" class="card"><p class="meta">Lade Einkaufstipps …</p></div>
     </section>
     <section id="tab-regional" class="panel" hidden>
@@ -352,7 +357,7 @@
     </section>
     <section id="tab-alarm" class="panel" hidden>
       <div class="card">
-        <h2>Preis-Alarm aufs Handy</h2>
+        <h2>Preis-Alarm aufs Handy <button type="button" class="hilfe-knopf" data-hilfe="alarm" aria-haspopup="dialog" aria-label="So geht’s: Preis-Alarm">So geht’s</button></h2>
         <p class="meta">Die Goldroute meldet sich mit der günstigsten geöffneten Tankstelle in deiner Nähe:
           einmal am Tag zur gewählten Uhrzeit und/oder sobald der Preis unter deinen Wunschpreis fällt.
           Live-Preise aus Deutschland, geprüft etwa alle 30 Minuten zwischen 6 und 22 Uhr.</p>
@@ -420,7 +425,7 @@
     <section id="tab-wuensche" class="panel" hidden>
       <div class="card wunsch-intro">
         <p class="eyebrow">Wunschbox</p>
-        <h2>Bau die Goldroute mit</h2>
+        <h2>Bau die Goldroute mit <button type="button" class="hilfe-knopf" data-hilfe="wuensche" aria-haspopup="dialog" aria-label="So geht’s: Wünsche">So geht’s</button></h2>
         <p class="meta">Was fehlt dir, was nervt, was wäre genial? Schreib es hier rein. Nach einer kurzen Prüfung
           steht dein Wunsch für alle zum Abstimmen bereit. Was die meisten Stimmen hat, bauen wir zuerst. Du siehst hier,
           wenn dein Wunsch geplant, in Arbeit oder umgesetzt ist. Du kannst auch einen Hof oder Laden vorschlagen, der dir

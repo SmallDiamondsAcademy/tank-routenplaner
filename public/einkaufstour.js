@@ -12,6 +12,7 @@ import { artName, artIcon, ortText } from './hof-arten.js';
 import { maerkteOrdnen, terminText } from './hof-maerkte.js';
 import { loadAuto } from './auto.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
+import { hilfeKnopf } from './hilfe-inhalt.js';
 
 const START_KEY = 'tankplaner-tour';
 const $ = (sel) => document.querySelector(sel);
@@ -29,7 +30,7 @@ export function setupEinkaufstour() {
   if (!el) return;
   const saved = loadSaved();
   el.innerHTML = `
-    <h2><span class="h-icon" aria-hidden="true">✨</span> Hoftour</h2>
+    <h2><span class="h-icon" aria-hidden="true">✨</span> Hoftour ${hilfeKnopf('hoftour')}</h2>
     <p class="meta">Deine günstigste Einkaufstour. Kreuze an, was du brauchst. Die App sucht die Läden, die zusammen alles haben, mit möglichst wenig Fahrt.
       Nur Hofläden, Imkereien, Manufakturen, Getränke-Erzeuger und andere Erzeuger, das Geld geht direkt an sie. Wochenmärkte in der Nähe kannst du dazunehmen. Klappt auch mitten in der Stadt.</p>
     <div data-tour-liste>${listeHtml(loadList(), { maerkte: false })}</div>

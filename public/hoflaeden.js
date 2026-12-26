@@ -13,6 +13,7 @@ import { ARTEN, artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT } from './ho
 import { zeitenFrageHtml } from './hof-zeiten.js';
 import { warenHtml } from './markt-waren.js';
 import { maerkteOrdnen, terminText, marktOffenUm, marktPlan, tageText, marktZeile } from './hof-maerkte.js';
+import { hilfeKnopf } from './hilfe-inhalt.js';
 
 const LIST_KEY = 'tankplaner-hofliste';
 const EINKAUF_KEY = 'tankplaner-live-einkauf'; // „Unterwegs einkaufen?“ an/aus
@@ -42,7 +43,7 @@ export async function showHoflaeden({ route, getMap }) {
   alleMaerkte = false;
   nurArt = '';
   clearMarkers();
-  el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route</h2><p class="meta">Suche Hofläden, Imkereien, Winzer und Wochenmärkte entlang der Strecke …</p>`;
+  el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route ${hilfeKnopf('einkauf')}</h2><p class="meta">Suche Hofläden, Imkereien, Winzer und Wochenmärkte entlang der Strecke …</p>`;
   el.hidden = false;
   window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
   try {
@@ -59,7 +60,7 @@ export async function showHoflaeden({ route, getMap }) {
     window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
   } catch (err) {
     if (my !== request) return;
-    el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route</h2>
+    el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route ${hilfeKnopf('einkauf')}</h2>
       <p class="meta">Die Hofläden konnten gerade nicht geladen werden (${esc(err.message)}). Plane die Route später noch einmal.</p>`;
     fehler = true;
     window.dispatchEvent(new CustomEvent('tankplaner:hoflaeden'));
@@ -85,7 +86,7 @@ function render() {
   const feste = hoefeMitFesten(hoefe);
 
   el.innerHTML = `
-    <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route</h2>
+    <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route ${hilfeKnopf('einkauf')}</h2>
     <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
       ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Erzeuger' : 'Erzeuger: Hofläden, Imkereien, Manufakturen, Getränke und Automaten'} bis 3 km neben der Strecke.` : ''}
       ${state.unvollstaendig ? 'Für einen Teil der Strecke war der Kartendienst gerade nicht erreichbar, dort fehlen eventuell Höfe.' : ''}</p>
