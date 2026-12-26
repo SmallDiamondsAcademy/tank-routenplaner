@@ -123,7 +123,7 @@ test('Ausflugsziele: nur Natur und Kultur, keine Marken, Bekanntes zuerst', () =
   const box = umkreisBox(START, 25);
   assert.equal(box.length, 4);
   assert.match(ausflugQuery(box), /tourism"="viewpoint/);
-  assert.doesNotMatch(ausflugQuery(box), /theme_park|zoo|water_park/);
+  assert.doesNotMatch(ausflugQuery(box), /theme_park|water_park/);
   const ziele = parseZiele([
     { type: 'node', id: 1, lat: 51.5, lon: 7.25, tags: { name: 'Burg Blankenstein', historic: 'castle', wikipedia: 'de:Burg Blankenstein' } },
     { type: 'way', id: 2, center: { lat: 51.43, lon: 7.17 }, tags: { name: 'Kemnader See', natural: 'water', water: 'reservoir', wikidata: 'Q1' } },

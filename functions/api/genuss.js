@@ -8,7 +8,7 @@ import { isCoord, clampNumber } from '../../lib/validate.js';
 
 // GET /api/genuss?lat=51.48&lon=7.22&km=25&fuel=diesel
 // → { hoflaeden, ziele, sprit } für eine Genussroute: Hofläden (OSM + selbst eingetragene, mit Specials und
-//   Hoffesten) und Ausflugsziele (Natur und Kultur, keine kommerziellen Freizeitketten) im Umkreis.
+//   Hoffesten) und Ausflugsziele (Natur, Kultur, Besonderes, auf Wunsch Tierparks und Action, keine Freizeitketten) im Umkreis.
 // Fällt eine der beiden Quellen aus, kommt die andere trotzdem (mit Hinweis).
 export async function onRequestGet({ env, request }) {
   const params = new URL(request.url).searchParams;
@@ -27,7 +27,7 @@ export async function onRequestGet({ env, request }) {
   const { elements, fehlt, gruende } = zielErg.status === 'fulfilled' ? zielErg.value : { elements: [], fehlt: ['kultur', 'natur'], gruende: [zielErg.reason] };
   const eigene = hoefeNahe(index.status === 'fulfilled' ? index.value : [], [point], km);
   const osm = hofErg.status === 'fulfilled' ? hofErg.value : [];
-  if (hofErg.status === 'rejected' && fehlt.length === 2 && !eigene.length) {
+  if (hofErg.status === 'rejected' && fehlt.length >= 2 && !eigene.length) {
     return error('OpenStreetMap-Daten sind gerade nicht erreichbar. Bitte später noch einmal versuchen.', 503);
   }
   const hoflaeden = parseHoflaeden(zusammenfuehren(osm, eigene, index.status === 'fulfilled' ? index.value : []), [point], [0], { max: 100, maxAbstandKm: km, zeiten: zeiten.value })
