@@ -50,6 +50,7 @@
         <a href="#strecken">Deine Lieblinge</a>
         <a href="#routenwahl">Routenwahl</a>
         <a href="#auto">Mein Auto</a>
+        <a href="#elektro">E-Auto: Ladestopps</a>
         <a href="#live">Live-Fahrt</a>
         <a href="#verkehr">Verkehr &amp; Umleitung</a>
         <a href="#wetter">Wetterwarnungen</a>
@@ -132,6 +133,18 @@
       <p><strong>Mit Anhänger unterwegs?</strong> Wähl unter „Anhänger“ aus, wie schwer dein Gespann laut Papieren sein darf. Das Tempo-Schild in der Live-Fahrt zeigt dann den Wert, der mit Anhänger in der Regel gilt, und die Fahrzeit rechnet mit höchstens 80 oder 100 km/h. In Deutschland sind das außerorts 80, mit Tempo-100-Plakette auf Autobahn und Kraftfahrstraße 100. Hinterlegt sind auch die Niederlande, Belgien, Luxemburg, Österreich, die Schweiz, Dänemark und Frankreich. Außerhalb Deutschlands zählt die deutsche Plakette nicht. Nahe der Grenze zeigt die App den niedrigeren Wert.</p>
       <p><strong>Winterreifen:</strong> Ein eigenes Tempolimit gibt es dafür in Deutschland nicht, aber jeder Reifen hat eine Höchstgeschwindigkeit. Der Buchstabe steht auf der Reifenflanke. Trägst du ihn ein, erinnert dich die App auf Strecken ohne Tempolimit, sobald du schneller fährst.</p>
       <p class="hint">Alles nur zur Orientierung und ohne Gewähr. Es gelten die Schilder, deine Fahrzeugpapiere und die Regeln im jeweiligen Land. Stand der Werte: 26.12.2026. Nach der Fahrt ohne Anhänger weiter? Dann stell wieder „Ohne Anhänger“ ein.</p>
+    </section>
+
+    <section class="card anl-abschnitt" id="elektro">
+      <h3><span aria-hidden="true">⚡</span> E-Auto: Ladestopps auf der Strecke</h3>
+      <p>Wähl in „Mein Auto“ bei Kraftstoff <strong>Elektro</strong> und trag Akku (nutzbare kWh), Verbrauch auf 100 km und Ladeleistung ein. Tankstellen und Spritpreise verschwinden dann. Dafür plant die Goldroute Schnelllader ab 50 kW ein.</p>
+      <ul>
+        <li><strong>Dein Ladeplan:</strong> Wo du lädst, von wie viel auf wie viel Prozent und wie lange es etwa dauert. Es bleiben 10 % Reserve. Geladen wird meist nur bis 80 %, weil es darüber langsam geht.</li>
+        <li><strong>Falls belegt:</strong> Zu jedem Stopp stehen, wo vorhanden, bis zu zwei andere Schnelllader in der Nähe.</li>
+        <li><strong>Zu Fuß zum Hof:</strong> Liegt ein Hofladen in Laufweite der Säule, steht er dabei.</li>
+        <li><strong>In der Live-Fahrt:</strong> Die Navigation führt dich über die Ladestopps. „Andere Säule“ sucht eine neue, „Geladen“ übernimmt deine neue Reichweite. Danach plant die App gleich neu.</li>
+      </ul>
+      <p>Ladezeiten sind geschätzt. Kälte, Wind und hohes Tempo kosten Reichweite, trag darum am besten die Restreichweite aus dem Bordcomputer ein. Ob eine Säule frei ist, was der Strom kostet und ob deine Karte dort gilt, zeigt die App deines Anbieters. Säulen von Handelsketten plant die Goldroute nicht ein, weil sie oft nur zu Ladenzeiten laufen.</p>
     </section>
 
     <section class="card anl-abschnitt" id="live">
@@ -238,7 +251,7 @@
         <li>Liegt kein Schnelllader (ab 50 kW) in Laufweite, nennt die App den nächsten bis etwa 5 km Luftlinie.</li>
         <li>Genussrouten und Überraschungstage bevorzugen Stopps, an denen du laden kannst.</li>
       </ul>
-      <p>Die Standorte in Deutschland kommen aus dem Ladesäulenregister der Bundesnetzagentur, in den Nachbarländern aus OpenStreetMap. Wir erneuern sie einmal im Monat. Ob eine Säule gerade frei ist und was der Strom kostet, weiß die Goldroute nicht. Sieh dafür in die App deines Anbieters. Ladestopps auf der Fahrstrecke nach Akkustand plant die App noch nicht.</p>
+      <p>Die Standorte in Deutschland kommen aus dem Ladesäulenregister der Bundesnetzagentur, in den Nachbarländern aus OpenStreetMap. Wir erneuern sie einmal im Monat. Ob eine Säule gerade frei ist und was der Strom kostet, weiß die Goldroute nicht. Sieh dafür in die App deines Anbieters. Ladestopps auf der Fahrstrecke plant die App, sobald in „Mein Auto“ <a href="#elektro">Elektro</a> eingestellt ist.</p>
     </section>
 
     <section class="card anl-abschnitt" id="verschenken">
@@ -386,6 +399,7 @@
           <tr><td><q data-typ="reichweite">Reichweite 180</q> · <q data-typ="reichweite">Noch 180 Kilometer</q></td><td>Restreichweite eintragen.</td></tr>
           <tr><td><q data-typ="reichweite">Getankt, Reichweite 600</q></td><td>Getankt: neue Reichweite, Tankplan passt sich an.</td></tr>
           <tr><td><q data-typ="getankt">Voll getankt</q></td><td>Rechnet mit vollem Tank (aus Mein Auto).</td></tr>
+          <tr><td><q data-typ="getankt">Voll geladen</q> · <q data-typ="reichweite">Geladen, Reichweite 300</q></td><td>Dasselbe für E-Autos.</td></tr>
           <tr><td><q data-typ="planen">Route planen</q></td><td>Mit den eingetragenen Feldern nur planen, ohne loszufahren.</td></tr>
           <tr><td><q data-typ="tanken">Wo kann ich günstig tanken?</q></td><td>Plant die Route mit Tankplan.</td></tr>
           <tr><td><q data-typ="fahrt">Fahrt starten</q> · <q data-typ="fahrt">Navigation starten</q></td><td>Live-Fahrt starten (plant vorher, falls nötig).</td></tr>

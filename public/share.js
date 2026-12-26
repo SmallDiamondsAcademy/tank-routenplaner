@@ -59,9 +59,16 @@ const name = (s) => `${s.brand || s.name}${s.place ? ` (${s.place})` : ''}`;
 /** Kurzer Text für WhatsApp & Co. mit Strecke und Tankplan. */
 export function shareText({ startLabel, endLabel, distanceKm, fuelName, prices }) {
   const lines = [];
+  const zeichen = prices?.elektro ? '⚡' : '⛽';
   lines.push(startLabel
-    ? `⛽ Fahrt ${startLabel} → ${endLabel}, ${distanceKm.toLocaleString('de-DE')} km (${fuelName})`
-    : `⛽ Fahrt nach ${endLabel} (${fuelName})`);
+    ? `${zeichen} Fahrt ${startLabel} → ${endLabel}, ${distanceKm.toLocaleString('de-DE')} km (${fuelName})`
+    : `${zeichen} Fahrt nach ${endLabel} (${fuelName})`);
+  if (prices?.elektro) {
+    const stopps = prices.ladeplan?.stopps || [];
+    if (stopps.length) lines.push(`Laden: ${stopps.map((s) => `bei km ${Math.round(s.routeKm)} ${s.brand} (${s.kw} kW)`).join(', ')}.`);
+    lines.push('Karte und Ladestopps:');
+    return lines.join('\n');
+  }
   const plan = prices?.plan;
   if (plan?.type === 'split') {
     const [a, b] = plan.stops;

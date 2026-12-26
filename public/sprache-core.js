@@ -109,6 +109,12 @@ export function verstehe(text) {
 
   if (/^(start und ziel\s+)?(tauschen|umdrehen|vertauschen)$|^(tausche|vertausche) start und ziel$|^rückweg$|^zurück nach hause$/.test(t)) return { typ: 'tauschen' };
 
+  // E-Auto: „voll geladen“, „geladen, Reichweite 300“ und „laden“ sind dasselbe wie beim Tanken.
+  t = t.replace(/^((?:ich\s+)?(?:habe\s+|hab\s+)?(?:voll\s*)?)(?:auf)?geladen(?=\s|$)/, '$1getankt')
+    .replace(/^((?:jetzt\s+|ich\s+(?:will|möchte|muss)\s+(?:jetzt\s+)?)?)(?:auf|nach)?laden$/, '$1tanken')
+    .replace(/^(?:(?:ladesäule|ladestation|schnelllader)\s+(?:suchen|finden)|wo kann ich laden)$/, 'tanken');
+  if (/^andere (säule|ladesäule)$/.test(t)) return { typ: 'preise' };
+
   // Getankt: „voll getankt“, „ich habe getankt, Reichweite 600“, „getankt 600 Kilometer“
   const gt = t.match(/^(?:ich\s+)?(?:habe\s+|hab\s+)?(voll\s*)?getankt(?:\s+(?:und\s+|jetzt\s+)*(?:(?:rest)?reichweite\s+(?:ist\s+|von\s+)?|noch\s+)?(\w+)(?:\s*(?:kilometer|km))?(?:\s+(?:rest)?reichweite)?)?$/);
   if (gt) {
@@ -178,8 +184,24 @@ export function verstehe(text) {
   return { typ: 'unbekannt', text: t };
 }
 
+// Beim E-Auto heißt es laden statt tanken, und Preise gibt es nicht.
+function bestaetigungElektro(b) {
+  switch (b.typ) {
+    case 'verbrauch': return b.l != null
+      ? `Verbrauch ${String(b.l).replace('.', ',')} Kilowattstunden auf 100 Kilometer.`
+      : 'Wie hoch ist der Verbrauch? Sag z. B. „Verbrauch 18,5“.';
+    case 'reichweite': return `${b.getankt ? 'Geladen. ' : ''}Restreichweite ${b.km} Kilometer.`;
+    case 'getankt': return 'Voll geladen. Ich rechne mit vollem Akku.';
+    case 'tanken': return 'Ich suche einen Schnelllader.';
+    case 'preise': return 'Ich suche eine andere Ladesäule.';
+    default: return null;
+  }
+}
+
 /** Kurze Bestätigung zum Vorlesen und Anzeigen. */
-export function bestaetigung(b) {
+export function bestaetigung(b, { elektro = false } = {}) {
+  const e = elektro && bestaetigungElektro(b);
+  if (e) return e;
   switch (b.typ) {
     case 'route': {
       const teile = [];

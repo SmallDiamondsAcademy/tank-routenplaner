@@ -1674,3 +1674,8 @@ span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
   #live-mitte { bottom: calc(6rem + 54px + 48px + 1.6rem + env(safe-area-inset-bottom)); }
   .live-btn { font-size: .66rem; text-align: center; }
 }
+
+/* ---------- E-Auto: Akku-Felder statt Tank-Felder, keine Spritpreise ---------- */
+#auto .nur-strom { display: none; }
+.auto-elektro #auto .nur-strom { display: grid; }
+.auto-elektro #auto .nur-sprit, .auto-elektro #ampel, .auto-elektro #ersparnis { display: none; }

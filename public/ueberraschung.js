@@ -2,6 +2,7 @@
 // Jeder Stopp ist ein Päckchen: antippen deckt ihn auf, sonst verrät ihn erst die Live-Fahrt bei der Ankunft.
 // Gespeichert wird nur auf diesem Gerät: Themen, Dauer, eingetippter Startort, schon gezeigte Orte (damit es beim
 // nächsten Mal andere sind) und eine für später gemerkte Überraschung. Der GPS-Standort nie.
+import { ladenAn } from './laden.js';
 import { ARTEN, sonnenuntergang, uhrText } from './genuss-core.js';
 import { exklusiv, hofName, istSchenken, isoTag, kartenLinkHtml, ort, planeGeschenk, tagName, ueberrasche, wikiLink, zeigeTour, zeitenZeile } from './genuss.js';
 import { THEMEN, KM, andeutung, artText, auswahlTage, einpacken, geheimName, gueltigeThemen, merkeGesehen, ohneTreffer, ueberraschung, zeitenUnklar } from './ueberraschung-core.js';
@@ -191,7 +192,7 @@ function render() {
     ${tage.map((t, i) => {
       if (!t.stopps.length) return '';
       const km = Math.round(t.route?.distanceKm ?? t.km);
-      const kosten = sprit?.price ? fahrtkosten(km, auto.consumption, sprit.price) : null;
+      const kosten = sprit?.price && !ladenAn() ? fahrtkosten(km, auto.consumption, sprit.price) : null;
       const sonne = themen.includes('romantik') ? sonnenuntergang(t.datum, start.coord) : null;
       return `<section class="ub-tag">
         <h3>${esc(tagName(t.datum))}: dein ${TITEL}</h3>

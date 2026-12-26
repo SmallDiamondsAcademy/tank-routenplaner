@@ -1,12 +1,14 @@
 import './karte-popup.js';
-import { showHoflaeden } from './hoflaeden.js';
+import { showHoflaeden, hoefeDerRoute } from './hoflaeden.js';
 import { setupEinkaufFrage } from './einkauf-frage.js';
 import { setupEinkaufstour } from './einkaufstour.js';
 import { setupGenuss } from './genuss.js';
 import { setupUeberraschung } from './ueberraschung.js';
 import { setupMarktsuche } from './marktsuche.js';
 import { setupSpezial } from './spezial.js';
-import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
+import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm, istElektro, AKKU_GRENZEN, DEFAULT_AKKU } from './auto.js';
+import { setLadenAn, ladenAn } from './laden.js';
+import { ladePrices, ladeplanHtml } from './ladeplan.js';
 import { ANHAENGER, mitAnhaenger } from './gespann-core.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive, liveActive, resumeLive, losfahren, unlockAudio, RESUME_KEY } from './live.js';
@@ -27,7 +29,7 @@ import { bewerteRouten, waehle, unterschied, stuetzpunkt, ART_TEXT, RICHTPREIS }
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
 const statusEl = $('#status');
-const FUEL_NAMES = { diesel: 'Diesel', e10: 'Super E10', e5: 'Super E5' };
+const FUEL_NAMES = { diesel: 'Diesel', e10: 'Super E10', e5: 'Super E5', elektro: 'Elektro' };
 
 const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const literPrice = (n) => `${n.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/l`;
@@ -87,8 +89,10 @@ window.addEventListener('tankplaner:reichweite', (e) => {
 // Steht schon eine Route da, neu planen, damit Tankplan, Füllmenge und Kosten stimmen. Während der Live-Fahrt rechnet live.js.
 window.addEventListener('tankplaner:verbrauch', (e) => {
   const l = Number(e.detail?.l);
-  if (!Number.isFinite(l) || l < 2 || l > 30) return;
-  form.elements.consumption.value = String(l);
+  const elektro = form.elements.fuel.value === 'elektro';
+  const [min, max] = elektro ? AKKU_GRENZEN.kwh100 : [2, 30];
+  if (!Number.isFinite(l) || l < min || l > max) return;
+  form.elements[elektro ? 'kwh100' : 'consumption'].value = String(l);
   storeAuto();
   updateAutoInfo();
   if (!liveActive() && !planning && !$('#result').hidden && form.elements.start.value && form.elements.end.value) form.requestSubmit();
@@ -97,6 +101,8 @@ form.addEventListener('input', updateAutoInfo);
 form.addEventListener('input', renderMerken);
 form.addEventListener('change', (e) => {
   if (e.target.closest('#auto')) storeAuto();
+  // Elektro gewählt: Ladesäulen auch bei Höfen, Märkten und Ausflügen zeigen, bei anderem Kraftstoff wieder aus.
+  if (e.target.name === 'fuel' && ladenAn() !== (e.target.value === 'elektro')) setLadenAn(e.target.value === 'elektro');
   updateAutoInfo();
 });
 $('#swap').addEventListener('click', () => {
@@ -175,7 +181,7 @@ form.addEventListener('submit', async (e) => {
     const avoid = detour.trip === tripKey ? detour.avoid : [];
     const antwort = mitAnhaenger(await api('/api/route', { start: start.coord, end: end.coord, varianten: true, ...(avoid.length ? { avoid } : {}) }), auto);
     const varianten = antwort.varianten?.length ? antwort.varianten : [antwort];
-    const bewertet = bewerteRouten(varianten, { consumption: auto.consumption });
+    const bewertet = bewerteRouten(varianten, wahlWerte(auto));
     const index = waehle(bewertet, ladeVorliebe())?.index ?? 0;
     wahl = { start, end, varianten, bewertet, index, avoid, tripKey, auto, fill, data, rangeKm, refuel };
     await planeRoute(index);
@@ -195,7 +201,7 @@ form.addEventListener('submit', async (e) => {
 // Prüft, ob die eingetragene Restreichweite nach Tanken aussieht (gleiche Fahrt, mindestens 40 km mehr).
 // Mit `record` wird der Tankvorgang gespeichert (Vergleich: Tankstellen am Startort gegen den geplanten Stopp).
 function refuelFromForm(record) {
-  if (!lastTrip) return null;
+  if (!lastTrip || lastTrip.prices.elektro || form.elements.fuel.value === 'elektro') return null;
   const { start, end, rangeKm } = form.elements;
   if (start.value !== lastTrip.inputs.start || end.value !== lastTrip.inputs.end || rangeKm.value === '') return null;
   const beforeKm = lastTrip.rangeKm === '' || lastTrip.rangeKm == null ? null : Number(lastTrip.rangeKm);
@@ -218,8 +224,9 @@ async function planeRoute(index) {
   const { start, end, varianten, avoid, tripKey, auto, fill, data, rangeKm, refuel } = wahl;
   wahl.index = index;
   const route = varianten[index];
-  setStatus('Lade aktuelle Spritpreise entlang der Strecke …');
-  const prices = await api('/api/stations', {
+  const elektro = istElektro(auto);
+  setStatus(elektro ? 'Suche Schnelllader entlang der Strecke …' : 'Lade aktuelle Spritpreise entlang der Strecke …');
+  const prices = elektro ? await ladePrices({ route, rangeKm, auto }) : await api('/api/stations', {
     coords: route.coords,
     distanceKm: route.distanceKm,
     rangeKm,
@@ -244,7 +251,7 @@ async function planeRoute(index) {
   setTrip({
     start, end, route, prices, fuel: auto.fuel, avoid,
     wahl: { preference: route.preference || 'fastest', stuetz },
-    settings: { ...data, liters: fill.liters, consumption: auto.consumption },
+    settings: { ...data, liters: elektro ? 0 : fill.liters, consumption: elektro ? auto.kwh100 : auto.consumption },
   });
   showTraffic({
     start, end, route, map, avoid,
@@ -267,6 +274,10 @@ async function planeRoute(index) {
   setStatus('');
 }
 
+// Womit Zeit und Weg der Routen abgewogen werden. Beim E-Auto zählt 1 kWh mit 50 Cent, ein Mittelwert nur für die Auswahl.
+const KWH_RICHTPREIS = 0.5;
+const wahlWerte = (auto) => (istElektro(auto) ? { consumption: auto.kwh100, price: KWH_RICHTPREIS } : { consumption: auto.consumption });
+
 // Literpreis, mit dem die Spritkosten der Routen verglichen werden: der Preis des Tankplans, sonst der beste
 // oder mittlere Preis der Strecke, sonst der Durchschnitt.
 function vergleichsPreis(p) {
@@ -277,13 +288,14 @@ function vergleichsPreis(p) {
 function renderRoutenwahl(prices) {
   const el = $('#routenwahl');
   const { varianten, auto } = wahl;
+  const elektro = istElektro(auto);
   if (varianten.length < 2) {
     el.hidden = true;
     return;
   }
-  const price = vergleichsPreis(prices);
+  const price = elektro ? KWH_RICHTPREIS : vergleichsPreis(prices);
   // Mit dem echten Preis neu rechnen; welche Route günstigste/schnellste/empfohlene ist, bleibt wie bei der Auswahl.
-  const echt = bewerteRouten(varianten, { consumption: auto.consumption, price });
+  const echt = bewerteRouten(varianten, { ...wahlWerte(auto), price });
   const arten = new Map(wahl.bewertet.map((r) => [r.index, r.arten]));
   const liste = wahl.bewertet.map((b) => ({ ...echt.find((r) => r.index === b.index), arten: arten.get(b.index) }));
   const basis = liste.find((r) => r.index === wahl.index);
@@ -292,19 +304,24 @@ function renderRoutenwahl(prices) {
     <div class="routen" role="radiogroup" aria-label="Route wählen">
       ${liste.map((r) => {
         const an = r.index === wahl.index;
-        const tags = r.arten.map((a) => `<span class="rw-tag rw-${a}">${a === 'optimal' ? '★ ' : ''}${ART_TEXT[a]}</span>`).join('')
+        const tags = r.arten.map((a) => `<span class="rw-tag rw-${a}">${a === 'optimal' ? '★ ' : ''}${elektro && a === 'guenstig' ? 'Sparsamste' : ART_TEXT[a]}</span>`).join('')
           || '<span class="rw-tag">Weitere Route</span>';
         return `<button type="button" class="route-opt${an ? ' is-on' : ''}" role="radio" aria-checked="${an}" data-route="${r.index}">
           <span class="rw-tags">${tags}</span>
-          <span class="rw-werte"><strong>${formatDuration(r.durationMin)}</strong><span>${r.distanceKm.toLocaleString('de-DE')} km</span><span>${eur(r.kosten)} Sprit</span></span>
-          <span class="meta">${r.ueber.length ? `über ${esc(r.ueber.join(', '))}` : ''}${!an ? `${r.ueber.length ? ' · ' : ''}${esc(unterschied(r, basis, eur))}` : ''}</span>
+          <span class="rw-werte"><strong>${formatDuration(r.durationMin)}</strong><span>${r.distanceKm.toLocaleString('de-DE')} km</span><span>${elektro ? `ca. ${Math.round(r.liter)} kWh` : `${eur(r.kosten)} Sprit`}</span></span>
+          <span class="meta">${r.ueber.length ? `über ${esc(r.ueber.join(', '))}` : ''}${!an ? `${r.ueber.length ? ' · ' : ''}${esc(elektro ? minutenMehr(r, basis) : unterschied(r, basis, eur))}` : ''}</span>
         </button>`;
       }).join('')}
     </div>
-    <p class="meta">Spritkosten: ${basis.liter.toLocaleString('de-DE')} l für diese Strecke bei ${literPrice(price)}. Empfohlen ist der beste Kompromiss:
-      jede Minute Fahrzeit zählt mit 20 ct. Tankplan, Hofläden und Live-Fahrt richten sich nach der gewählten Route.</p>`;
+    <p class="meta">${elektro ? 'Fahrzeit ohne Laden. Ladeplan, Hofläden und Live-Fahrt richten sich nach der gewählten Route.' : `Spritkosten: ${basis.liter.toLocaleString('de-DE')} l für diese Strecke bei ${literPrice(price)}. Empfohlen ist der beste Kompromiss:
+      jede Minute Fahrzeit zählt mit 20 ct. Tankplan, Hofläden und Live-Fahrt richten sich nach der gewählten Route.`}</p>`;
   el.hidden = false;
   el.querySelectorAll('[data-route]').forEach((b) => b.addEventListener('click', () => routeWaehlen(Number(b.dataset.route))));
+}
+
+function minutenMehr(r, basis) {
+  const d = r.durationMin - basis.durationMin;
+  return Math.abs(d) >= 1 ? `${d > 0 ? '+' : '−'}${Math.abs(d)} min` : 'etwa gleich schnell';
 }
 
 async function routeWaehlen(index) {
@@ -390,6 +407,8 @@ async function api(path, payload) {
 function render({ start, end, route, prices, fuel, auto, fill }) {
   $('#result').hidden = false;
   const best = prices.stations[0];
+  const { elektro } = prices;
+  document.body.classList.toggle('plan-elektro', Boolean(elektro));
   $('#summary').innerHTML = `
     <div class="trip">
       <div class="trip-line" aria-hidden="true"><span></span><i></i><span></span></div>
@@ -401,10 +420,11 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
       <span class="chip chip-stau" id="chip-stau" hidden></span>
       <span class="chip" id="chip-ankunft">Ankunft ca. ${ankunftUhr(route.durationMin)}</span>
       <span class="chip">${FUEL_NAMES[fuel]}</span>
-      ${auto ? `<span class="chip chip-auto">${auto.name ? `${esc(auto.name)} · ` : ''}${fill.estimated ? 'ca. ' : ''}${fill.liters} l tanken</span>` : ''}
+      ${auto ? `<span class="chip chip-auto">${auto.name ? `${esc(auto.name)} · ` : ''}${elektro ? `${auto.akkuKwh.toLocaleString('de-DE')} kWh` : `${fill.estimated ? 'ca. ' : ''}${fill.liters} l tanken`}</span>` : ''}
+      ${prices.ladeplan?.minuten ? `<span class="chip">+ ca. ${formatDuration(prices.ladeplan.minuten)} laden</span>` : ''}
     </div>
     <div class="merken-zeile"><button type="button" class="ghost merken-knopf" data-ziel-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.1-8.5 11.1z"/></svg>Ziel merken</button><button type="button" class="ghost merken-knopf" data-strecke-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>Strecke merken</button></div>
-    ${prices.dePricesUnavailable ? `<p>${prices.deAverage
+    ${elektro ? '' : prices.dePricesUnavailable ? `<p>${prices.deAverage
         ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
           <span class="meta">(Durchschnitt laut ${esc(prices.deAverage.source)}, Stand ${esc(prices.deAverage.date)}).</span>`
         : `Für ${FUEL_NAMES[fuel]} liegt kein Durchschnittspreis für Deutschland vor.`}
@@ -426,11 +446,28 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
       : prices.deUnavailable ? '<p>Die Live-Preise für Deutschland sind gerade nicht erreichbar (viele Anfragen gleichzeitig). Bitte in ein paar Minuten noch einmal versuchen.</p>'
       : '<p>Auf dieser Strecke wurden keine geöffneten Tankstellen in Deutschland gefunden.</p>'}`;
 
+  if (elektro) {
+    $('#nl').hidden = true;
+    $('#stations-title').hidden = true;
+    $('#stations').innerHTML = '';
+    renderLadeplan(prices);
+    renderMap(route, (prices.ladeplan?.stopps || []));
+    return;
+  }
+  $('#stations-title').hidden = false;
   renderPlan(prices, fuel);
   renderNl(prices, fuel);
   renderStations(prices);
   renderMap(route, [...prices.stations, ...(prices.nlStations || [])]);
 }
+
+function renderLadeplan(prices) {
+  const el = $('#tankplan');
+  el.innerHTML = ladeplanHtml(prices, hoefeDerRoute());
+  el.hidden = false;
+}
+// Sobald die Hofläden der Strecke da sind: zeigen, welcher vom Ladestopp aus zu Fuß erreichbar ist.
+window.addEventListener('tankplaner:hoflaeden', () => { if (lastTrip?.prices.elektro) renderLadeplan(lastTrip.prices); });
 
 function renderNl({ nl, nlComparison, liters, dePricesUnavailable, deAverage, verdict: countryResult }, fuel) {
   const el = $('#nl');
@@ -607,7 +644,11 @@ function renderMap(route, stations) {
     L.polyline(v.coords.map(([lon, lat]) => [lat, lon]), { color: '#8b8678', weight: 5, opacity: 0.55, dashArray: '2 8' })
       .bindTooltip(`${formatDuration(v.durationMin)} · ${v.distanceKm.toLocaleString('de-DE')} km · antippen zum Wählen`)
       .on('click', () => routeWaehlen(i)));
-  const markers = stations.map((s) =>
+  const markers = stations.map((s) => (s.laden
+    ? L.marker([s.lat, s.lng], {
+      title: s.brand, icon: L.divIcon({ className: '', html: `<span class="pin best">⚡ ${s.kw} kW</span>`, iconSize: null, iconAnchor: [0, 0] }), zIndexOffset: 1000,
+    }).bindPopup(`<strong>${esc(s.brand)}</strong><br>bis ${s.kw} kW<br>etwa ${s.minuten} Minuten laden`)
+    :
     L.marker([s.lat, s.lng], {
       title: s.name,
       icon: L.divIcon({
@@ -620,7 +661,7 @@ function renderMap(route, stations) {
     }).bindPopup(
       `${flag(s)} <strong>${esc(s.brand || s.name)}</strong><br>${s.estimated ? 'ca. ' : ''}${literPrice(s.price)}${s.estimated ? ' (geschätzt)' : ''}
        <br>${esc(s.place)}${s.reachable === false ? '<br>nur mit Vortanken erreichbar' : ''}`,
-    ),
+    )),
   );
   layer = L.featureGroup([...andere, casing, line, ...ends, ...markers]).addTo(map);
   map.fitBounds(layer.getBounds(), { padding: [20, 20] });
@@ -703,7 +744,8 @@ function openSharedTrip() {
   start.value = trip.start;
   end.value = trip.end;
   rangeKm.value = trip.rangeKm ?? '';
-  if (trip.fuel) fuel.value = trip.fuel;
+  // Wer elektrisch fährt, plant auch eine geteilte Fahrt mit dem eigenen Auto.
+  if (trip.fuel && fuel.value !== 'elektro') fuel.value = trip.fuel;
   lastEnd = trip.zielCoord ? { label: trip.end, country: '', coord: trip.zielCoord } : null;
   updateAutoInfo();
   showTab('route');
@@ -904,7 +946,8 @@ async function useMyLocation() {
 
 function readAuto() {
   const f = form.elements;
-  return { name: f.autoName.value, fuel: f.fuel.value, tankL: f.tankL.value, consumption: f.consumption.value,
+  const gespeichert = loadAuto();
+  return { ...(f.fuel.value === 'elektro' || gespeichert.akkuKwh != null ? { akkuKwh: f.akkuKwh.value, kwh100: f.kwh100.value, ladeKw: f.ladeKw.value } : {}), name: f.autoName.value, fuel: f.fuel.value, tankL: f.tankL.value, consumption: f.consumption.value,
     anhaenger: f.anhaenger.value, tempo100: f.tempo100.checked, reifenKmh: f.reifenKmh.value };
 }
 
@@ -921,6 +964,7 @@ function restoreAuto() {
   f.fuel.value = auto.fuel;
   f.tankL.value = auto.tankL;
   f.consumption.value = auto.consumption;
+  for (const k of Object.keys(DEFAULT_AKKU)) f[k].value = auto[k] ?? DEFAULT_AKKU[k];
   f.anhaenger.value = auto.anhaenger || '';
   f.tempo100.checked = Boolean(auto.tempo100);
   f.reifenKmh.value = auto.reifenKmh || '';
@@ -932,19 +976,37 @@ function restoreAuto() {
 }
 
 function autoLabel(auto) {
+  if (istElektro(auto)) {
+    return [auto.name, '⚡ Elektro', `${auto.akkuKwh.toLocaleString('de-DE')} kWh`, `${auto.kwh100.toLocaleString('de-DE')} kWh/100 km`, ANHAENGER[auto.anhaenger] ? 'mit Anhänger' : '']
+      .filter(Boolean).join(' · ');
+  }
   return [auto.name, FUEL_NAMES[auto.fuel], `${auto.tankL}\u2011l\u2011Tank`, `${auto.consumption.toLocaleString('de-DE')} l/100 km`, ANHAENGER[auto.anhaenger] ? 'mit Anhänger' : '']
     .filter(Boolean).join(' · ');
 }
 
 function updateAutoInfo() {
   const raw = readAuto();
+  const elektro = raw.fuel === 'elektro';
+  document.body.classList.toggle('auto-elektro', elektro);
+  $('[data-tab-route]').textContent = elektro ? 'Route & Laden' : 'Route & Tanken';
+  // Ausgeblendete Felder abschalten, sonst hält eine falsche Zahl darin das Absenden auf.
+  document.querySelectorAll('#auto .nur-sprit input').forEach((x) => { x.disabled = elektro; });
+  document.querySelectorAll('#auto .nur-strom input').forEach((x) => { x.disabled = !elektro; });
   const auto = { ...raw, tankL: Number(raw.tankL), consumption: Number(String(raw.consumption).replace(',', '.')) };
-  const valid = auto.tankL >= 10 && auto.tankL <= 150 && auto.consumption >= 2 && auto.consumption <= 30;
-  const shown = valid ? auto : loadAuto();
+  const zahl = (k) => Number(String(raw[k]).replace(',', '.'));
+  const valid = elektro ? Object.entries(AKKU_GRENZEN).every(([k, [min, max]]) => zahl(k) >= min && zahl(k) <= max)
+    : auto.tankL >= 10 && auto.tankL <= 150 && auto.consumption >= 2 && auto.consumption <= 30;
+  const shown = valid ? (elektro ? normalizeAuto(raw) : auto) : loadAuto();
   $('#settings-summary').textContent = autoLabel(shown);
   $('#anhaenger-mehr').hidden = !ANHAENGER[raw.anhaenger];
   $('#reifen-hint').hidden = !raw.reifenKmh;
   const rangeVal = form.elements.rangeKm.value;
+  if (elektro) {
+    $('#auto-fill').textContent = valid
+      ? `Voller Akku reicht etwa ${fullRangeKm(raw).toLocaleString('de-DE')} km. Statt Tankstellen plant die App Schnelllader ein. Der Akku zählt mit der nutzbaren Größe, die Ladeleistung steht als „DC“ in den Daten deines Autos.`
+      : 'Bitte Akku (10 bis 250 kWh), Verbrauch (8 bis 80 kWh/100 km) und Ladeleistung (20 bis 500 kW) prüfen.';
+    return;
+  }
   const fill = fillLiters(shown, rangeVal === '' ? null : Number(rangeVal));
   $('#auto-fill').textContent = !valid
     ? 'Bitte Tankgröße (10 bis 150 l) und Verbrauch (2 bis 30 l/100 km) prüfen.'

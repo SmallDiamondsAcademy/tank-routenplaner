@@ -19,7 +19,10 @@ import { ARTEN, wetterPunkte, punktBei, faelligeWarnungen, wetterAnsage, wetterA
 import {
   detectRefuel, reach, buildEntry, addEntry, startReference, nearestStation, freeLiters, stationsAhead, topUpOffer, TOPUP_MIN_L,
 } from './getankt.js';
-import { loadAuto, saveAuto, fullRangeKm } from './auto.js';
+import { loadAuto, saveAuto, fullRangeKm, AKKU_GRENZEN } from './auto.js';
+import { holeLadeplan, stoppText } from './ladeplan.js';
+import { saeuleText } from './laden-core.js';
+import { ladeMinuten } from './ladeplan-core.js';
 import { ANHAENGER, laenderNahe, fahrzeugLimit, gespannWarnText, mitAnhaenger } from './gespann-core.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
 import { artName, artAm, artIcon } from './hof-arten.js';
@@ -72,6 +75,9 @@ const NOTE_MS = 12000;
 let trip = null; // { route, prices, start, end, fuel, settings }
 let s = null; // Zustand der laufenden Fahrt
 
+// E-Auto: Ladestopps statt Tankstopps, keine Preise. Geplant wird auf dem Gerät (ladeplan.js).
+const elektro = () => trip?.fuel === 'elektro';
+
 export function setTrip(t) {
   trip = t;
   const card = $('#live-start');
@@ -79,7 +85,8 @@ export function setTrip(t) {
   const enough = Boolean(t.prices.getankt) || t.prices.reachesDestination === true;
   const targets = enough ? [] : targetsFrom(t.prices);
   card.hidden = false;
-  card.querySelector('[data-live-ziel]').innerHTML = enough
+  card.querySelector('h2 [data-live-titel]').textContent = elektro() ? 'Live-Fahrt mit Ladestopps' : 'Live-Fahrt mit Tank-Alarm';
+  card.querySelector('[data-live-ziel]').innerHTML = elektro() ? elektroStartText(enough, targets) : enough
     ? `${t.prices.getankt ? 'Getankt, die' : 'Deine'} Reichweite reicht bis zum Ziel. Die Karte folgt dir und lotst dich direkt hin.
        Tank-Infos blendet sie aus. Lohnt sich unterwegs günstiges Nachtanken, meldet sie sich. Mit dem Knopf „Tanken“ suchst du jederzeit eine günstige Tankstelle.`
     : targets.length
@@ -88,6 +95,13 @@ export function setTrip(t) {
        Vor der Tankstelle meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt mit Ton und Vibration.`
     : 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Für diese Strecke gibt es gerade keine Tankstelle mit Preis, daher kein Tank-Alarm.';
   renderEinkauf();
+}
+
+function elektroStartText(enough, targets) {
+  if (enough) return 'Deine Reichweite reicht bis zum Ziel. Die Karte folgt dir und lotst dich direkt hin. Mit dem Knopf „Laden“ suchst du jederzeit einen Schnelllader.';
+  if (!targets.length) return 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Ein Ladestopp ist noch nicht eingeplant. Mit dem Knopf „Andere Säule“ sucht die App unterwegs neu.';
+  return `Die Karte folgt dir und lotst dich ${targets.length > 1 ? `über deine ${targets.length} Ladestopps` : `über den Ladestopp <strong>${esc(targets[0].brand)}</strong>`} zum Ziel.
+    Vor der Säule meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt. Ist sie belegt, tippst du auf „Andere Säule“.`;
 }
 
 // ---------- „Unterwegs beim Hof einkaufen“ ----------
@@ -134,7 +148,7 @@ export function startGenuss({ start: from, label = 'Start', route, stopps, titel
     start: { label, coord: from }, end: { label, coord: from }, route, fuel: auto.fuel, avoid: [],
     prices: { stations: [], nlStations: [], reachesDestination: true, getankt: false },
     wahl: { preference: 'fastest' },
-    settings: { fuel: auto.fuel, consumption: auto.consumption },
+    settings: { fuel: auto.fuel, consumption: auto.fuel === 'elektro' ? auto.kwh100 : auto.consumption },
     genuss: stopps.map(({ id, name, typ, lat, lng, geheim }) => ({ id, name, typ, lat, lng, ...(geheim ? { geheim } : {}) })),
     genussArt: 'genuss',
     genussTitel: titel,
@@ -182,19 +196,19 @@ export function setupLive() {
   vp.addEventListener('submit', (e) => {
     e.preventDefault();
     const l = Number(String(vp.elements.l.value).replace(',', '.'));
-    if (!(l >= 2 && l <= 30)) { vp.elements.l.focus(); return; }
+    if (!verbrauchOk(l)) { vp.elements.l.focus(); return; }
     closeVerbrauchPanel();
     setConsumption(l);
   });
   vp.querySelectorAll('[data-vb-schritt]').forEach((b) => b.addEventListener('click', () => {
     const jetzt = Number(String(vp.elements.l.value).replace(',', '.')) || currentConsumption();
-    const neu = Math.min(30, Math.max(2, Math.round((jetzt + Number(b.dataset.vbSchritt)) * 10) / 10));
+    const neu = verbrauchKlemmen(Math.round((jetzt + Number(b.dataset.vbSchritt)) * 10) / 10);
     vp.elements.l.value = l1(neu);
   }));
   vp.querySelector('[data-vb="zu"]').addEventListener('click', closeVerbrauchPanel);
   window.addEventListener('tankplaner:verbrauch', (e) => {
     const l = Number(e.detail?.l);
-    if (s && !e.detail?.ausLive && l >= 2 && l <= 30) setConsumption(l, true);
+    if (s && !e.detail?.ausLive && verbrauchOk(l)) setConsumption(l, true);
   });
   window.addEventListener('tankplaner:reichweite', (e) => {
     if (!s) return;
@@ -214,11 +228,11 @@ export function setupLive() {
   $('#live-ton').addEventListener('click', cycleVoice);
   $('#live-tempo').addEventListener('click', toggleTempo);
   $('#live-fahrt').addEventListener('click', toggleDetails);
-  $('#live-preise').addEventListener('click', () => (s?.noTank ? wantTank() : refreshPrices(true)));
+  $('#live-preise').addEventListener('click', () => (elektro() ? neueLadestopps(s?.noTank ? 'wunsch' : 'andere') : s?.noTank ? wantTank() : refreshPrices(true)));
   $('#live-nachtanken [data-nt="ja"]').addEventListener('click', () => { const o = s?.topup.offer; hideTopUp(false); if (o) wantTank(o); });
   $('#live-nachtanken [data-nt="nein"]').addEventListener('click', () => hideTopUp(true));
   // „Tanken“ (z. B. per Sprache): neue Preissuche auf der restlichen Strecke, günstigste erreichbare Tankstelle anfahren.
-  window.addEventListener('tankplaner:tanken', () => { if (s) wantTank(); });
+  window.addEventListener('tankplaner:tanken', () => { if (s) { if (elektro()) neueLadestopps('wunsch'); else wantTank(); } });
   // „Hinfahren“ bei einem besonderen Hof aus der Planung: Live-Fahrt mit dem Hof als Zwischenstopp starten.
   window.addEventListener('tankplaner:hof-hinfahren', (e) => {
     const h = e.detail;
@@ -257,6 +271,7 @@ async function start(simulate, restore = null, hofVorab = null) {
     startRef: startReference(prices),
     // Reicht der Tank bis zum Ziel, gibt es keinen Tankstopp und keine Tank-Infos, bis man „Tanken“ wählt.
     noTank: Boolean(prices.getankt) || prices.reachesDestination === true,
+    gemieden: new Set(), // Ladesäulen, die ich nicht mehr will („Andere Säule“)
     topup: { at: 0, declined: new Set(), offer: null, timer: null },
     pricesAt: prices.fetchedAt ? Date.parse(prices.fetchedAt) : Date.now(),
     lastRefresh: 0,
@@ -307,6 +322,7 @@ async function start(simulate, restore = null, hofVorab = null) {
   document.body.classList.add('live-on');
   window.dispatchEvent(new CustomEvent('tankplaner:live', { detail: true }));
   $('#live').hidden = false;
+  beschrifte();
   renderVoice();
   $('#live-sim').hidden = !simulate;
   banner(restore
@@ -628,7 +644,9 @@ function update(point) {
     else passedUnvisited = true;
   }
   let target = nextTarget(s.targets, s.progressKm, s.done);
-  if (!target && passedUnvisited && !s.arrived && !s.noTank) target = replacementTarget('passiert');
+  if (!target && passedUnvisited && !s.arrived && !s.noTank && !elektro()) target = replacementTarget('passiert');
+  // Am Ladestopp vorbei, ohne zu laden: Alle weiteren Stopps gehen von mehr Ladung aus, darum ganz neu planen.
+  if (passedUnvisited && !s.arrived && elektro()) neueLadestopps('passiert');
 
   s.target = target;
   s.distKm = target ? Math.max(0, target.routeKm - s.progressKm) : null;
@@ -823,7 +841,7 @@ async function navigate(from, isReroute) {
 function viaPoints() {
   const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
   const stops = [];
-  if (next) stops.push({ at: [next.lng, next.lat], km: next.routeKm, label: 'Tankstelle' });
+  if (next) stops.push({ at: [next.lng, next.lat], km: next.routeKm, label: elektro() ? 'Ladesäule' : 'Tankstelle' });
   if (s.hofStop) stops.push({ at: [s.hofStop.lng, s.hofStop.lat], km: s.hofStop.routeKm ?? 0, label: stoppName(s.hofStop) });
   // Genussroute: alle noch offenen Stopps (die Route hat höchstens 8 Zwischenziele).
   for (const g of (s.genuss || []).filter((x) => !x.erledigt).slice(0, 8 - stops.length - 1)) {
@@ -968,6 +986,14 @@ function checkTurn(turn) {
 
 // Nach dem Tanken: Reichweite anpassen. Volltanken → Reichweite unbekannt, keine Warnungen mehr.
 function refueled(t) {
+  if (elektro()) {
+    // Ab hier zählt die geplante Ladung, bis man die echte Reichweite einträgt.
+    s.startRangeKm = t.reichweiteAb + Math.max(s.baseKm + s.progressKm, s.odometerKm);
+    s.rangeFired.clear();
+    banner(`${s.simulate ? 'Probefahrt: angenommen, du hast geladen.' : 'Geladen?'} Ich rechne mit ${t.bisProzent} %, etwa ${t.reichweiteAb} km.${s.simulate ? '' : ' Weicht das ab, tippe auf „Geladen“.'}`, 'ok', 9000);
+    drawStations();
+    return;
+  }
   const full = t.step === t.steps;
   if (s.startRangeKm != null) {
     // Reichweite vor dem Tanken merken: Gibt man danach die neue ein, zählt das als Tankvorgang.
@@ -990,7 +1016,7 @@ function toggleTankPanel() {
   if (!panel.hidden) { closeTankPanel(); return; }
   closeVerbrauchPanel();
   panel.elements.km.value = '';
-  panel.querySelector('[data-tank="voll"] span').textContent = `Voll getankt (ca. ${fullRangeKm(loadAuto()).toLocaleString('de-DE')} km)`;
+  panel.querySelector('[data-tank="voll"] span').textContent = `Voll ${elektro() ? 'geladen' : 'getankt'} (ca. ${fullRangeKm(loadAuto()).toLocaleString('de-DE')} km)`;
   panel.hidden = false;
   $('#live-getankt').setAttribute('aria-expanded', 'true');
   panel.elements.km.focus();
@@ -1008,7 +1034,107 @@ function closeTankPanel() {
 const l1 = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 function currentConsumption() {
-  return Number(trip?.settings?.consumption) || loadAuto().consumption;
+  return Number(trip?.settings?.consumption) || (elektro() ? loadAuto().kwh100 : loadAuto().consumption);
+}
+const verbrauchGrenzen = () => (elektro() ? AKKU_GRENZEN.kwh100 : [2, 30]);
+const verbrauchOk = (l) => l >= verbrauchGrenzen()[0] && l <= verbrauchGrenzen()[1];
+const verbrauchKlemmen = (l) => Math.min(verbrauchGrenzen()[1], Math.max(verbrauchGrenzen()[0], l));
+const einheit = () => (elektro() ? 'kWh/100 km' : 'l/100 km');
+
+const ZAPFSAEULE = 'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3';
+const BLITZ = 'M13 2.5L5 13.5h6l-1 8 8-11h-6z';
+// Knöpfe und Eingaben der Live-Fahrt passend zum Auto beschriften.
+function beschrifte() {
+  const e = elektro();
+  const text = (sel, t) => { $(sel).textContent = t; };
+  text('#live-getankt span', e ? 'Geladen' : 'Getankt');
+  for (const p of document.querySelectorAll('#live-getankt svg path, #live-verbrauch-knopf svg path')) p.setAttribute('d', e ? BLITZ : ZAPFSAEULE);
+  text('#live-tank > p', `${e ? 'Geladen' : 'Getankt'}? Neue Restreichweite laut Bordcomputer:`);
+  $('#live-tank').elements.km.placeholder = e ? 'z. B. 280' : 'z. B. 650';
+  text('#live-verbrauch .live-tank-row span', einheit());
+  $('#live-verbrauch').elements.l.placeholder = e ? '18,5' : '5,7';
+  $('#live-verbrauch').elements.l.setAttribute('aria-label', `Verbrauch in ${e ? 'Kilowattstunden' : 'Liter'} auf 100 km`);
+  text('#live-verbrauch .vb-hinweis', `Gilt auch für Mein Auto. ${e ? 'Reichweite und Ladestopps' : 'Reichweite, Füllmenge und Kosten'} rechnen gleich neu. Per Sprache: „Verbrauch ${e ? '18,5' : '5,7'}“.`);
+}
+
+// ---------- E-Auto: Ladestopps unterwegs neu planen ----------
+
+const LADE_TEXT = {
+  passiert: 'Ladestopp ausgelassen. ', andere: '', wunsch: '', geladen: 'Geladen erkannt. ', reichweite: '', verbrauch: '',
+};
+
+// Neuer Ladeplan ab hier mit der aktuellen Restreichweite. `andere`: den nächsten Stopp nicht noch einmal nehmen,
+// `wunsch`: laden, obwohl es nicht nötig wäre (nächster guter Schnelllader voraus).
+async function neueLadestopps(grund) {
+  if (!s) return;
+  if (s.ladeSuche) { s.ladeNochmal = grund; return; }
+  const fahrt = s;
+  if (grund === 'wunsch' && s.rangeLeftKm > fullRangeKm({ ...loadAuto(), kwh100: currentConsumption() }) * 0.85) {
+    banner('Dein Akku ist noch fast voll. Laden lohnt sich später mehr.', 'info', NOTE_MS);
+    return;
+  }
+  s.ladeSuche = true;
+  if (grund === 'andere' && s.target) s.gemieden.add(key(s.target));
+  if (grund === 'andere' || grund === 'wunsch') banner('Suche Schnelllader auf der restlichen Strecke …', 'info', 0);
+  const auto = { ...loadAuto(), kwh100: currentConsumption() };
+  const rw = s.rangeLeftKm ?? null;
+  try {
+    const track = s.track;
+    let plan = await holeLadeplan({ track, abKm: s.progressKm, reichweiteKm: rw, auto, ohne: s.gemieden });
+    if (plan.reicht && grund === 'wunsch') plan = await wunschStopp({ track, auto, rw });
+    if (s !== fahrt) return;
+    // Inzwischen gilt eine neue Route: Die Kilometer passen nicht mehr, darum mit ihr noch einmal rechnen.
+    if (s.track !== track) { s.ladeNochmal = grund; return; }
+    const offenVorher = s.targets.some((t) => !s.done.has(key(t)));
+    if (plan.reicht) {
+      s.targets = s.targets.filter((t) => s.done.has(key(t)));
+      s.noTank = true;
+      s.target = null;
+      banner(`${LADE_TEXT[grund]}${rw} km reichen bis zum Ziel. Kein Ladestopp nötig.`, 'ok', NOTE_MS);
+      if (offenVorher) rerouteNow();
+    } else if (!plan.stopps.length) {
+      banner(`${LADE_TEXT[grund]}Kein passender Schnelllader in Reichweite bekannt. ${offenVorher ? 'Der bisherige Plan bleibt.' : 'Bitte lade an der nächsten Säule, die du siehst.'}`, 'warn', NOTE_MS);
+    } else {
+      const neu = plan.stopps.map((t, i) => ({ ...t, liters: t.kwh, step: i + 1, steps: plan.stopps.length, replaced: grund }));
+      for (const t of neu) { s.done.delete(key(t)); s.visited.delete(key(t)); s.fired.delete(key(t)); }
+      s.targets = [...s.targets.filter((t) => s.done.has(key(t))), ...neu];
+      s.noTank = false;
+      const t = neu[0];
+      const dist = Math.max(0, t.routeKm - s.progressKm);
+      banner(`${LADE_TEXT[grund]}Nächster Ladestopp: ${t.brand}, bis ${t.kw} kW, in ${km1(dist)} km. Laden ${stoppText(t)}.`, 'ok', NOTE_MS);
+      say(`Nächster Ladestopp ${t.brand}, in ${Math.max(1, Math.round(dist))} Kilometern.`, 'neues-ziel');
+      rerouteNow();
+    }
+    drawStations();
+    renderPanel();
+  } catch {
+    if (s === fahrt) banner('Die Ladesäulen sind gerade nicht erreichbar. Bitte später noch einmal versuchen.', 'warn', NOTE_MS);
+  } finally {
+    fahrt.ladeSuche = false;
+    if (s === fahrt && s.ladeNochmal) {
+      const g = s.ladeNochmal;
+      s.ladeNochmal = null;
+      neueLadestopps(g);
+    }
+  }
+}
+
+// Die Reichweite reicht, trotzdem laden: Gesucht wird, als käme man nur noch gut 40 km weit. Die Ladezeit rechnet mit dem echten Ladestand.
+async function wunschStopp({ track, auto, rw }) {
+  const voll = fullRangeKm(auto);
+  const knapp = Math.min(rw ?? voll, voll * 0.1 + 40);
+  const kurz = await holeLadeplan({ track, abKm: s.progressKm, reichweiteKm: knapp, auto, ohne: s.gemieden });
+  const t = kurz.stopps[0];
+  if (!t) return { reicht: false, stopps: [] };
+  const an = Math.max(0, (rw ?? knapp) - (t.routeKm - s.progressKm) - t.detourKm / 2);
+  const ab = Math.min(voll, Math.max(an + voll * 0.1, voll * 0.8));
+  return {
+    reicht: false,
+    stopps: [{
+      ...t, reichweiteAn: Math.round(an), reichweiteAb: Math.round(ab), vonProzent: Math.round((an / voll) * 100), bisProzent: Math.round((ab / voll) * 100),
+      kwh: Math.round(((ab - an) / voll) * auto.akkuKwh), minuten: Math.max(5, Math.round(ladeMinuten(an / voll, ab / voll, t.kw, auto) / 5) * 5),
+    }],
+  };
 }
 
 function toggleVerbrauchPanel() {
@@ -1034,11 +1160,12 @@ function closeVerbrauchPanel() {
 function setConsumption(l, perSprache = false) {
   if (!s || !trip) return;
   const old = currentConsumption();
-  const c = saveAuto({ ...loadAuto(), consumption: l }).consumption;
+  const feld = elektro() ? 'kwh100' : 'consumption';
+  const c = saveAuto({ ...loadAuto(), [feld]: l })[feld];
   trip.settings = { ...trip.settings, consumption: c };
   // Formular „Mein Auto“ angleichen (app.js); live.js selbst überspringt Ereignisse mit ausLive.
   if (!perSprache) window.dispatchEvent(new CustomEvent('tankplaner:verbrauch', { detail: { l: c, ausLive: true } }));
-  const text = `Verbrauch ${l1(c)} l/100 km übernommen.`;
+  const text = `Verbrauch ${l1(c)} ${einheit()} übernommen.`;
   if (s.rangeLeftKm == null || c === old) {
     banner(`${text}${s.rangeLeftKm == null ? ' Füllmenge und Kosten rechnen jetzt damit.' : ''}`, 'info', 5000);
     renderPanel();
@@ -1050,6 +1177,7 @@ function setConsumption(l, perSprache = false) {
   s.startRangeKm = km + driven;
   s.rangeLeftKm = km;
   s.rangeFired.clear();
+  if (elektro()) { banner(`${text} Reichweite jetzt ca. ${km} km.`, 'info', 4000); renderPanel(); neueLadestopps('verbrauch'); return; }
   const open = s.targets.filter((t) => !s.done.has(key(t)));
   const { reaches } = reach(km, remaining);
   const rwText = `${text} Reichweite jetzt ca. ${km} km.`;
@@ -1086,6 +1214,13 @@ function setRange(km) {
   s.startRangeKm = km + driven;
   s.rangeLeftKm = km;
   s.rangeFired.clear();
+  if (elektro()) {
+    // Steht das Auto noch an der Säule, ist dieser Stopp damit erledigt.
+    for (const t of s.targets) if (det && s.visited.has(key(t))) s.done.add(key(t));
+    renderPanel();
+    neueLadestopps(det ? 'geladen' : 'reichweite');
+    return;
+  }
   if (det) logLiveRefuel(det, km);
   const open = s.targets.filter((t) => !s.done.has(key(t)));
   const { reaches } = reach(km, remaining);
@@ -1180,7 +1315,7 @@ async function wantTank(offer = null) {
 
 // Still prüfen, ob sich Nachtanken lohnt, obwohl der Tank bis zum Ziel reicht (höchstens alle 15 Minuten).
 function maybeTopUp() {
-  if (!s || !s.noTank || s.arrived || s.refreshing || s.topup.offer) return;
+  if (!s || elektro() || !s.noTank || s.arrived || s.refreshing || s.topup.offer) return;
   if (Date.now() - s.topup.at < TOPUP_EVERY_MS) return;
   if (s.idx == null && !s.simulate) return;
   const auto = autoNow();
@@ -1246,8 +1381,13 @@ function checkStage(target) {
   for (const st of ['vorschau', 'bald', 'jetzt']) { fired.add(st); if (st === stage.id) break; }
   const name = target.brand || target.name;
   const liters = target.steps > 1 && target.step === 1 ? `nur ${target.liters} Liter` : 'volltanken';
-  const priceText = `${target.estimated ? 'ca. ' : ''}${price3(target.price)} €/l`;
-  const texts = {
+  const priceText = elektro() ? '' : `${target.estimated ? 'ca. ' : ''}${price3(target.price)} €/l`;
+  const dort = elektro() ? `Laden ${stoppText(target)}` : '';
+  const texts = elektro() ? {
+    vorschau: [`In ${km1(s.distKm)} km: ${name}, bis ${target.kw} kW. ${dort}.`, `In ${Math.round(s.distKm)} Kilometern laden bei ${name}.`],
+    bald: [`In ${km1(s.distKm)} km abfahren: ${name}, bis ${target.kw} kW.`, `In ${Math.max(1, Math.round(s.distKm))} Kilometern abfahren zur Ladesäule ${name}.`],
+    jetzt: [`Jetzt abfahren: ${name}. ${dort}.`, `Jetzt abfahren zur Ladesäule ${name}. Etwa ${target.minuten} Minuten laden.`],
+  } : {
     vorschau: [`In ${km1(s.distKm)} km: ${name}, ${priceText}. Dort ${liters}.`, `In ${Math.round(s.distKm)} Kilometern tanken bei ${name}.`],
     bald: [`In ${km1(s.distKm)} km abfahren: ${name}, ${priceText}.`, `In ${Math.max(1, Math.round(s.distKm))} Kilometern abfahren zur Tankstelle ${name}.`],
     jetzt: [`Jetzt abfahren: ${name}. ${liters[0].toUpperCase()}${liters.slice(1)}.`, `Jetzt abfahren zur Tankstelle ${name}.`],
@@ -1264,10 +1404,10 @@ function checkRange() {
   if (!status || status === 'ok' || s.rangeFired.has(status)) return;
   s.rangeFired.add(status);
   if (status === 'kritisch') {
-    alarm('jetzt', `Reichweite kritisch: nur noch etwa ${s.rangeLeftKm} km. Bitte an der nächsten Tankstelle tanken.`,
-      `Achtung, nur noch etwa ${s.rangeLeftKm} Kilometer Reichweite. Bitte bald tanken.`, 'warn', 'reichweite');
+    alarm('jetzt', `Reichweite kritisch: nur noch etwa ${s.rangeLeftKm} km. ${elektro() ? 'Bitte an der nächsten Säule laden.' : 'Bitte an der nächsten Tankstelle tanken.'}`,
+      `Achtung, nur noch etwa ${s.rangeLeftKm} Kilometer Reichweite. Bitte bald ${elektro() ? 'laden' : 'tanken'}.`, 'warn', 'reichweite');
   } else {
-    alarm('bald', `Reichweite wird knapp: noch etwa ${s.rangeLeftKm} km${s.target ? `, bis zur Tankstelle ${km1(s.distKm)} km` : ''}. Lieber früher tanken.`,
+    alarm('bald', `Reichweite wird knapp: noch etwa ${s.rangeLeftKm} km${s.target ? `, bis zur ${elektro() ? 'Ladesäule' : 'Tankstelle'} ${km1(s.distKm)} km` : ''}. Lieber früher ${elektro() ? 'laden' : 'tanken'}.`,
       `Die Reichweite wird knapp. Noch etwa ${s.rangeLeftKm} Kilometer.`, 'warn', 'reichweite');
   }
 }
@@ -1275,7 +1415,7 @@ function checkRange() {
 // ---------- Preise unterwegs prüfen ----------
 
 async function maybeRefresh() {
-  if (!s || !s.target || s.target.estimated || s.refreshing) return;
+  if (!s || elektro() || !s.target || s.target.estimated || s.refreshing) return;
   const old = Date.now() - s.pricesAt > REFRESH_EVERY_MS;
   const due = Date.now() - s.lastRefresh > REFRESH_EVERY_MS;
   if (s.distKm <= REFRESH_WITHIN_KM && old && due) refreshPrices(false);
@@ -1283,7 +1423,7 @@ async function maybeRefresh() {
 
 // `force`: auch kurz nach der letzten Prüfung (Tanken gewünscht, Nachtank-Prüfung), ohne eigene Meldungen.
 async function refreshPrices(manual, { force = false } = {}) {
-  if (!s || s.refreshing || s.idx == null && !s.simulate) return;
+  if (!s || elektro() || s.refreshing || s.idx == null && !s.simulate) return;
   if (force && Date.now() - s.lastRefresh < 60 * 1000) return; // Preise sind ohnehin frisch
   if (manual && Date.now() - s.lastRefresh < 60 * 1000) {
     banner('Preise wurden gerade erst geprüft.', 'info', 3000);
@@ -1435,6 +1575,7 @@ function announceTraffic() {
 
 // Spritpreis für die Umweg-Rechnung: Preis des Tankziels, sonst des Tankplans, sonst Richtwert.
 function fuelPrice() {
+  if (elektro()) return 0; // Beim E-Auto zählt für den Umweg nur die Zeit, Ladepreise kennen wir nicht.
   const p = trip?.prices || {};
   return s?.targets?.[0]?.price ?? p.plan?.stops?.[0]?.station?.price ?? p.stations?.[0]?.price ?? p.deAverage?.price ?? 1.75;
 }
@@ -1486,7 +1627,7 @@ async function offerDetour() {
     const first = relevant[0];
     const dist = Math.max(0, first.km - s.progressKm);
     const gain = cmp.saveMin > 0 ? `spart etwa ${cmp.saveMin} Minuten` : 'umfährt die Sperrung';
-    const kosten = kostenText(cmp);
+    const kosten = elektro() ? '' : kostenText(cmp);
     const gainText = kosten ? `${gain}, ${kosten}` : gain;
     tr.offer = { alt, from, via, labels, avoid, ids: relevant.map((m) => m.id) };
     const box = $('#live-stau');
@@ -1585,8 +1726,8 @@ function alarm(stageId, text, spoken, kind = 'alarm', voiceKindId = `tank-${stag
 }
 
 const VOICE_HINTS = {
-  normal: 'Ansagen: Abbiegen, Tank-Alarm, Wetterwarnungen und Staus ab 5 Minuten.',
-  wichtig: 'Nur Wichtiges: Abbiegen einmal kurz vorher, Tankstelle ab 3 km, Sperrungen, lange Staus und gefährliches Wetter.',
+  normal: 'Ansagen: Abbiegen, Tank- und Ladestopps, Wetterwarnungen und Staus ab 5 Minuten.',
+  wichtig: 'Nur Wichtiges: Abbiegen einmal kurz vorher, Tank- und Ladestopp ab 3 km, Sperrungen, lange Staus und gefährliches Wetter.',
   aus: 'Ansagen aus: nur Hinweise auf dem Bildschirm.',
 };
 
@@ -1645,6 +1786,17 @@ function renderPanel() {
   const el = $('#live-ziel');
   if (s.arrived) {
     el.innerHTML = '<div class="live-big">🏁 Ziel erreicht</div>';
+  } else if (t && elektro()) {
+    const eta = ankunftIn(s.distKm);
+    el.innerHTML = `
+      <div class="live-price"><span class="pump">${t.kw}</span><span class="unit">kW</span></div>
+      <div class="live-text">
+        <span class="eyebrow">${t.steps > 1 ? `Ladestopp ${t.step} von ${t.steps}` : 'Nächster Ladestopp'}</span>
+        <strong>⚡ ${esc(t.brand)}</strong>
+        <span class="meta">${esc(saeuleText({ kw: t.kw, punkte: t.punkte }))}</span>
+        <span class="meta">Laden ${t.vonProzent} auf ${t.bisProzent} %, ca. ${t.minuten} min</span>
+      </div>
+      <div class="live-dist"><strong>${km1(s.distKm)}</strong><span>km</span>${eta != null ? `<small>ca. ${eta} min</small>` : ''}</div>`;
   } else if (t) {
     const eta = ankunftIn(s.distKm);
     const action = t.steps > 1 && t.step === 1 ? `nur ${t.liters} l tanken` : 'volltanken';
@@ -1670,7 +1822,7 @@ function renderPanel() {
       <div class="live-dist"><strong>${km1(dist)}</strong><span>km</span></div>`;
   } else {
     const tanked = s.noTank || [...s.done].some((k) => s.visited.has(k)) || (s.simulate && s.done.size);
-    el.innerHTML = `<div class="live-big">${s.noTank ? '✅ Reichweite reicht bis zum Ziel' : tanked ? '✅ Getankt, weiter zum Ziel' : s.targets.length ? 'Keine günstige Tankstelle mehr in Reichweite' : 'Keine Tankstelle mit Preis auf der Strecke'}</div>
+    el.innerHTML = `<div class="live-big">${s.noTank ? '✅ Reichweite reicht bis zum Ziel' : tanked ? `✅ ${elektro() ? 'Geladen' : 'Getankt'}, weiter zum Ziel` : elektro() ? 'Kein Ladestopp eingeplant' : s.targets.length ? 'Keine günstige Tankstelle mehr in Reichweite' : 'Keine Tankstelle mit Preis auf der Strecke'}</div>
       <span class="meta">Noch ${km1(Math.max(0, s.track.totalKm - s.progressKm))} km bis zum Ziel.</span>`;
   }
   // Schlanke Ansicht (Standard): oben nur Abbiegehinweis, die Infokarte erst kurz vor dem Tankstopp.
@@ -1681,12 +1833,12 @@ function renderPanel() {
   renderFahrt(details);
   const info = [];
   if (s.rangeLeftKm != null) {
-    info.push(`<span class="chip ${s.rangeStatus === 'ok' ? '' : 'bad'}">⛽ Reichweite ca. ${s.rangeLeftKm} km${s.rangeStatus === 'kritisch' ? ' · Reserve!' : ''}</span>`);
+    info.push(`<span class="chip ${s.rangeStatus === 'ok' ? '' : 'bad'}">${elektro() ? '🔋' : '⛽'} Reichweite ca. ${s.rangeLeftKm} km${s.rangeStatus === 'kritisch' ? ' · Reserve!' : ''}</span>`);
   }
   info.push(`<span class="chip">Ziel in ${km1(Math.max(0, s.track.totalKm - s.progressKm))} km</span>`);
   if (s.offRouteKm > OFF_ROUTE_KM && !s.simulate) info.push(`<span class="chip bad">${km1(s.offRouteKm)} km neben der Route</span>`);
   if (!s.simulate && s.lastFix == null) info.push('<span class="chip">Suche GPS …</span>');
-  if (t && !t.estimated) {
+  if (t && !t.estimated && !elektro()) {
     const age = Math.round((Date.now() - s.pricesAt) / 60000);
     info.push(`<span class="chip">${s.refreshing ? 'Prüfe Preise …' : `Preis von vor ${age} min`}</span>`);
   }
@@ -1695,9 +1847,9 @@ function renderPanel() {
   const box = $('#live-chips');
   if (box.dataset.html !== chips) { box.innerHTML = chips; box.dataset.html = chips; }
   const vk = $('#live-verbrauch-knopf');
-  vk.querySelector('span').textContent = `${l1(currentConsumption())} l/100 km`;
-  vk.setAttribute('aria-label', `Verbrauch ${l1(currentConsumption())} Liter auf 100 Kilometer. Antippen zum Ändern.`);
-  $('#live-preise span').textContent = s.noTank ? 'Tanken' : 'Preise prüfen';
+  vk.querySelector('span').textContent = `${l1(currentConsumption())} ${einheit()}`;
+  vk.setAttribute('aria-label', `Verbrauch ${l1(currentConsumption())} ${elektro() ? 'Kilowattstunden' : 'Liter'} auf 100 Kilometer. Antippen zum Ändern.`);
+  $('#live-preise span').textContent = elektro() ? (s.noTank || !t ? 'Laden' : 'Andere Säule') : s.noTank ? 'Tanken' : 'Preise prüfen';
   // Navigation zur Tankstelle, danach zum Ziel.
   const nav = $('#live-nav');
   const [lng, lat] = t ? [t.lng, t.lat] : s.track.coords[s.track.coords.length - 1];
@@ -1788,6 +1940,15 @@ function setupMap() {
 function drawStations() {
   if (!stationLayer) return;
   stationLayer.clearLayers();
+  if (elektro()) {
+    for (const t of s.targets) {
+      L.marker([t.lat, t.lng], {
+        icon: L.divIcon({ className: '', html: `<span class="pin${s.done.has(key(t)) ? ' off' : ' best'}">⚡ ${t.kw} kW</span>`, iconSize: null, iconAnchor: [0, 0] }),
+        zIndexOffset: 1000,
+      }).bindPopup(`<strong>${esc(t.brand)}</strong><br>${esc(saeuleText({ kw: t.kw, punkte: t.punkte }))}<br>Laden ${stoppText(t)}`).addTo(stationLayer);
+    }
+    return;
+  }
   // Tank reicht bis zum Ziel: keine Preis-Fähnchen, außer einem Nachtank-Vorschlag.
   if (s.noTank) {
     const o = s.topup.offer?.station;
