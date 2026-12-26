@@ -12,6 +12,7 @@ import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
 import { startGenuss } from './live.js';
 import { verschenke } from './geschenk.js';
+import { merkKnopf } from './liebling.js';
 
 export const UEBERRASCHUNG_KEY = 'tankplaner-ueberraschung';
 const TITEL = 'Überraschungstag';
@@ -162,7 +163,7 @@ function stoppHtml(s, nr, datum) {
     <div class="ub-text"><small>${esc(s.typ === 'hof' ? artName(it) : artText(s))}</small><strong>${s.typ === 'hof' ? hofName(it) : esc(it.name)}</strong>${wann}
       ${s.fest ? `<p>🎪 ${esc(s.fest.titel)}</p>` : ''}${text(it) ? `<p>${esc(text(it))}</p>` : ''}
       ${zeitenZeile(it, datum) || (it.art === 'burg' ? '<div class="meta">Von außen ansehen. Ob man hineinkommt, bitte vorher prüfen.</div>' : '')}
-      ${links.length ? `<div class="meta small">${links.join(' · ')}</div>` : ''}</div></li>`;
+      ${links.length ? `<div class="meta small">${links.join(' · ')}</div>` : ''}${merkKnopf(it)}</div></li>`;
 }
 
 const dauerText = (min) => (min < 60 ? `${min} Min.` : `${Math.floor(min / 60)} Std.${min % 60 ? ` ${min % 60} Min.` : ''}`);

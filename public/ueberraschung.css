@@ -53,3 +53,4 @@
 .ub-tag h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text); }
 .ub-text .meta { padding: 0; margin: 0; }
 .ub-text .meta a:first-child { margin-left: 0; padding-left: 0; }
+.ub-offen .liebling { justify-self: start; }
