@@ -88,6 +88,13 @@ export const BEREICHE = {
     tipp: 'Am Sonntag oder Feiertag? Was dann sicher geschlossen ist, lässt die App weg.',
     anker: 'genuss', braucht: '#genuss', los: { ereignis: 'tankplaner:ausflug' },
   },
+  ueberraschung: {
+    titel: 'Lass dich leiten', kurz: 'Ein Tag voller Überraschungen',
+    satz: 'Sag nur, worauf du Lust hast. Wohin es geht, erfährst du unterwegs.',
+    schritte: ['Themen antippen, zum Beispiel Romantik oder Action, dann Dauer und Tag.', '„Überrasch mich“: Die schönsten Orte in deiner Nähe liegen verpackt bereit.', 'Losfahren. Bei jeder Ankunft verrät dir die Goldroute, wo du bist.'],
+    tipp: 'Zu neugierig? Tippe ein Päckchen an, dann zeigt es sich sofort.',
+    anker: 'ueberraschung', braucht: '#ueberraschung', los: { ereignis: 'tankplaner:ueberraschung' },
+  },
   verschenken: {
     titel: 'Zeit verschenken', kurz: 'Ein Ausflug als Geschenkkarte',
     satz: 'Verschenk einen gemeinsamen Tag statt noch eines Päckchens.',
@@ -146,7 +153,7 @@ export const BEREICHE = {
 /** Reihenfolge und Gruppen in der Übersicht. */
 export const GRUPPEN = [
   { titel: 'Unterwegs', bereiche: ['tanken', 'live', 'strecken', 'verkehr', 'ampel', 'wichtig', 'alarm', 'holland', 'auto'] },
-  { titel: 'Direkt vom Erzeuger', bereiche: ['einkauf', 'markt', 'genuss', 'verschenken', 'hoftour', 'regional'] },
+  { titel: 'Direkt vom Erzeuger', bereiche: ['einkauf', 'markt', 'ueberraschung', 'genuss', 'verschenken', 'hoftour', 'regional'] },
   { titel: 'Rund um die App', bereiche: ['ersparnis', 'wuensche', 'app', 'sicherung'] },
 ];
 

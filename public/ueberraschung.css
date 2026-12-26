@@ -1,0 +1,55 @@
+/* „Lass dich leiten“: Überraschungstag mit Themen und verdeckten Stopps (ueberraschung.js) */
+.ub-motto { margin: .2rem 0 0; font-size: 1.02rem; line-height: 1.5; }
+.ub-themen { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.ub-themen legend { padding: 0; margin-bottom: .5rem; font-family: var(--serif); font-size: 1.2rem; }
+.ub-thema { position: relative; display: block; cursor: pointer; }
+.ub-thema input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ub-thema > span { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; align-items: center; height: 100%; min-height: 64px; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card-2); color: var(--text); transition: border-color .2s, background .2s; }
+.ub-thema b { grid-row: 1 / span 2; font-size: 1.5rem; line-height: 1; }
+.ub-thema strong { align-self: end; font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; }
+.ub-thema small { align-self: start; font-size: .78rem; line-height: 1.3; color: var(--muted); }
+.ub-thema input:checked + span { background: var(--amber-soft); border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+.ub-thema input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ub-frei { margin: -.2rem 0 0; }
+.ub-los { width: 100%; }
+#ub-status.bad { color: var(--bad); }
+.ub-gemerkt { margin-top: 1rem; padding: 1rem; border-radius: 16px; background: var(--amber-soft); border: 1px solid var(--gold-2); }
+.ub-gemerkt[hidden] { display: none; }
+.ub-gemerkt p { margin: 0 0 .7rem; }
+#ub-ergebnis { scroll-margin-top: 1rem; }
+.ub-tag { margin-top: 1rem; }
+.ub-tag h3 { margin: 0 0 .3rem; }
+.ub-tag p { margin: 0 0 .5rem; }
+.ub-liste { list-style: none; margin: .9rem 0 1rem; padding: 0; display: grid; gap: .65rem; }
+.ub-paket, .ub-offen { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; width: 100%; padding: .95rem 1rem; border-radius: 18px; text-align: left; }
+.ub-paket { color: #f4efe3; border: 1px solid rgba(227, 197, 131, .45); background: radial-gradient(90% 150% at 100% 0%, rgba(64, 140, 112, .42), transparent 62%), linear-gradient(160deg, var(--brand-800), var(--brand-900)); }
+.ub-offen { grid-template-columns: auto minmax(0, 1fr); align-items: start; border: 1px solid var(--amber); background: var(--card); animation: ub-auf .45s var(--ease) both; }
+.ub-offen:focus { outline: none; }
+.ub-schleife { font-size: 1.9rem; line-height: 1; }
+.ub-text { display: grid; gap: .2rem; min-width: 0; overflow-wrap: anywhere; }
+.ub-text > small { font-size: .8rem; font-weight: 600; }
+.ub-text > strong { font-family: var(--serif); font-size: 1.16rem; font-weight: 500; line-height: 1.25; }
+.ub-text p { margin: .3rem 0 0; font-size: .94rem; line-height: 1.5; }
+.ub-wann { font-size: .85rem; }
+.ub-paket .ub-text > small, .ub-tipp { color: var(--gold); }
+.ub-paket .ub-wann { color: rgba(244, 239, 227, .8); }
+.ub-offen .ub-text > small, .ub-offen .ub-wann { color: var(--muted); }
+.ub-warn { margin-top: .2rem; font-size: .82rem; line-height: 1.4; color: #ffd9a0; }
+.ub-tipp { font-size: .85rem; font-weight: 700; }
+.ub-pause { padding: .1rem 1rem; font-size: .92rem; color: var(--muted); }
+.ub-fahrt { width: 100%; }
+.ub-rucksack { margin: 1rem 0; }
+.ub-knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.ub-knoepfe > :only-child, .ub-knoepfe > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@keyframes ub-auf { from { opacity: 0; transform: rotateX(-35deg) scale(.97); } }
+@media (min-width: 640px) { .ub-themen { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ub-thema > span { grid-template-columns: minmax(0, 1fr); row-gap: .25rem; padding: .9rem; } .ub-thema b { grid-row: auto; } }
+@media (max-width: 420px) { .ub-tipp { grid-column: 2; margin-top: -.5rem; } .ub-paket { grid-template-columns: auto minmax(0, 1fr); } }
+@media (max-width: 330px) { .ub-themen, .ub-knoepfe { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .ub-offen { animation: none; } }
+/* Beschriftungen in Formularen sind sonst klein und in Großbuchstaben. */
+.ub-thema, .ub-thema * { text-transform: none; letter-spacing: 0; }
+.ub-thema strong { font-weight: 700; }
+.ub-thema small { font-weight: 500; }
+.ub-tag h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text); }
+.ub-text .meta { padding: 0; margin: 0; }
+.ub-text .meta a:first-child { margin-left: 0; padding-left: 0; }

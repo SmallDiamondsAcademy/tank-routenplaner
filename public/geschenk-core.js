@@ -4,6 +4,8 @@
 // (öffentliche Orte). Der Inhalt eines Links kann von jedem stammen, deshalb wird beim Lesen alles geprüft.
 import { ARTEN, DAUER } from './genuss-core.js';
 import { REGIONEN } from './regionen.js';
+import { THEMEN, gueltigeThemen } from './ueberraschung-core.js';
+import { ostersonntag } from './hof-maerkte.js';
 
 export const NAME_MAX = 40;
 export const GRUSS_MAX = 300;
@@ -13,12 +15,20 @@ const MAX_LINK = 6000;
 export const ANLAESSE = {
   weihnachten: { label: 'Weihnachten', icon: '🎄', titel: 'Frohe Weihnachten' },
   geburtstag: { label: 'Geburtstag', icon: '🎂', titel: 'Alles Gute zum Geburtstag' },
+  valentinstag: { label: 'Valentinstag', icon: '🌹', titel: 'Alles Liebe zum Valentinstag' },
+  muttertag: { label: 'Muttertag', icon: '💐', titel: 'Alles Liebe zum Muttertag' },
+  vatertag: { label: 'Vatertag', icon: '🧭', titel: 'Alles Gute zum Vatertag' },
+  jahrestag: { label: 'Jahrestag', icon: '💞', titel: 'Auf uns' },
   einfachso: { label: 'Einfach so', icon: '💛', titel: 'Eine kleine Freude für dich' },
 };
 
 export const GRUESSE = {
   weihnachten: 'Dieses Jahr schenke ich dir Zeit. Wir fahren zusammen raus, schauen bei den Höfen vorbei und machen uns einen schönen Tag.',
   geburtstag: 'Zu deinem Geburtstag schenke ich dir einen gemeinsamen Tag. Such dir aus, wann wir losfahren.',
+  valentinstag: 'Zum Valentinstag schenke ich dir einen Tag nur für uns zwei. Handy weg, Sonnenbrille auf, und los.',
+  muttertag: 'Danke für alles, Mama. Ich schenke dir einen ganzen Tag mit mir. Du musst dich um nichts kümmern.',
+  vatertag: 'Danke für alles, Papa. Ich schenke dir einen Ausflug mit mir. Such dir aus, wann wir losfahren.',
+  jahrestag: 'So viele schöne Tage liegen hinter uns. Hier kommt der nächste, nur für uns.',
   einfachso: 'Wir haben lange nichts mehr zusammen unternommen. Such dir einen Tag aus, ich freue mich auf dich.',
 };
 
@@ -46,6 +56,9 @@ export function pruefeGeschenk(g) {
     anlass: Object.hasOwn(ANLAESSE, g.anlass) ? g.anlass : 'einfachso',
     dauer: Object.hasOwn(DAUER, g.dauer) ? g.dauer : 'tag',
     gegend: zeile(g.gegend, 60),
+    // Überraschungstag: Themen, und ob die Stopps bis zur Fahrt verdeckt bleiben.
+    ...(gueltigeThemen(g.themen).length ? { themen: gueltigeThemen(g.themen) } : {}),
+    ...(g.geheim ? { geheim: true } : {}),
     tage,
   };
 }
@@ -54,7 +67,8 @@ export function pruefeGeschenk(g) {
 export function packe(geschenk) {
   const g = pruefeGeschenk(geschenk);
   if (!g) return '';
-  const kurz = [1, g.von, g.fuer, g.gruss, g.anlass, g.dauer, g.gegend, g.tage.map((t) => t.map((s) => [s.id, s.name, s.art, s.lat, s.lng]))];
+  const kurz = [1, g.von, g.fuer, g.gruss, g.anlass, g.dauer, g.gegend, g.tage.map((t) => t.map((s) => [s.id, s.name, s.art, s.lat, s.lng])),
+    ...(g.themen || g.geheim ? [g.themen || [], g.geheim ? 1 : 0] : [])];
   const bytes = new TextEncoder().encode(JSON.stringify(kurz));
   return `${btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}0`;
 }
@@ -67,9 +81,9 @@ export function entpacke(code) {
     const roh = atob(c.slice(0, -1).replace(/-/g, '+').replace(/_/g, '/'));
     const kurz = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(roh, (x) => x.charCodeAt(0))));
     if (!Array.isArray(kurz) || kurz[0] !== 1) return null;
-    const [, von, fuer, gruss, anlass, dauer, gegend, tage] = kurz;
+    const [, von, fuer, gruss, anlass, dauer, gegend, tage, themen, geheim] = kurz;
     return pruefeGeschenk({
-      von, fuer, gruss, anlass, dauer, gegend,
+      von, fuer, gruss, anlass, dauer, gegend, themen, geheim: geheim === 1,
       tage: Array.isArray(tage) ? tage.map((t) => (Array.isArray(t) ? t.map((s) => (Array.isArray(s) ? { id: s[0], name: s[1], art: s[2], lat: s[3], lng: s[4] } : null)) : [])) : [],
     });
   } catch {
@@ -105,12 +119,15 @@ export function gegendVon(stopps, regionen = REGIONEN) {
 }
 
 /** Geplante Genussroute → Geschenk. Der Startort wird bewusst nicht übernommen. */
-export function ausTour({ start, tage, dauer }, { von, fuer, gruss, anlass } = {}) {
+export function ausTour({ start, tage, dauer, themen }, { von, fuer, gruss, anlass, geheim } = {}) {
   const stopps = tage.map((t) => t.stopps.map((s) => ({ id: s.item.id, name: s.item.name, art: s.typ === 'hof' ? 'hof' : s.item.art, lat: s.item.lat, lng: s.item.lng })));
   const alle = stopps.flat();
   if (!alle.length) return null;
-  return pruefeGeschenk({ von, fuer, gruss, anlass, dauer, gegend: start?.region ? start.label : gegendVon(alle), tage: stopps });
+  return pruefeGeschenk({ von, fuer, gruss, anlass, dauer, gegend: start?.region ? start.label : gegendVon(alle), tage: stopps, themen, geheim });
 }
+
+/** „Romantik und Genuss“ */
+export const themenText = (g) => (g.themen || []).map((id) => THEMEN[id].label).join(', ').replace(/, ([^,]*)$/, ' und $1');
 
 /** Frische Daten (Öffnungszeiten, Specials, Kontakt) zu den Stopps suchen; sonst bleibt, was im Link steht. */
 export function mitFrischenDaten(stopps, { hoflaeden = [], ziele = [] } = {}) {
@@ -121,9 +138,29 @@ export function mitFrischenDaten(stopps, { hoflaeden = [], ziele = [] } = {}) {
   });
 }
 
+/** Muttertag (zweiter Sonntag im Mai) und Vatertag (Christi Himmelfahrt), dazu Valentinstag. */
+export function festtage(jahr) {
+  const mai = new Date(jahr, 4, 1).getDay();
+  const ostern = ostersonntag(jahr);
+  return {
+    valentinstag: new Date(jahr, 1, 14),
+    muttertag: new Date(jahr, 4, 1 + ((7 - mai) % 7) + 7),
+    vatertag: new Date(ostern.getFullYear(), ostern.getMonth(), ostern.getDate() + 39),
+  };
+}
+
+/** Steht einer dieser Tage in den nächsten drei Wochen an? → { id, datum, tage } */
+export function baldAnlass(d = new Date()) {
+  const heute = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  return Object.entries(festtage(d.getFullYear()))
+    .map(([id, datum]) => ({ id, datum, tage: Math.round((datum - heute) / 86400000) }))
+    .filter((x) => x.tage >= 0 && x.tage <= 21)
+    .sort((a, b) => a.tage - b.tage)[0] || null;
+}
+
 export function anlassHeute(d = new Date()) {
   const weihnachten = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
-  return weihnachten ? 'weihnachten' : 'einfachso';
+  return weihnachten ? 'weihnachten' : baldAnlass(d)?.id || 'einfachso';
 }
 
 const DAUER_TEXT = { halb: 'ein halber Tag', tag: 'ein ganzer Tag', wochenende: 'ein Wochenende' };

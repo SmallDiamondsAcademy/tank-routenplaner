@@ -1,7 +1,8 @@
-// Startseite: Gruß, „Wie kann ich dich heute unterstützen?“ und fünf Wünsche, die direkt an die richtige Stelle führen.
+// Startseite: Gruß, „Wie kann ich dich heute unterstützen?“ und sechs Wünsche, die direkt an die richtige Stelle führen.
 // Was man zuletzt gemacht hat, steht beim nächsten Mal groß an erster Stelle. Gemerkt wird das nur auf diesem Gerät.
 import { leseName, tagesgruss } from './spitzname.js';
 import { istSchneezeit } from './schnee-core.js';
+import { ANLAESSE, baldAnlass } from './geschenk-core.js';
 import { BEREICHE, bereichAus } from './teilen-bereiche.js';
 
 export const ZULETZT_KEY = 'tankplaner-vorhaben';
@@ -9,6 +10,7 @@ export const ZULETZT_KEY = 'tankplaner-vorhaben';
 /** Wohin jeder Wunsch führt: Reiter und Stelle darin. */
 export const VORHABEN = {
   tanken: { tab: 'route' },
+  ueberraschung: { tab: 'einkauf', ereignis: 'tankplaner:ueberraschung' },
   hof: { tab: 'einkauf', ziel: '#tour' },
   markt: { tab: 'einkauf', ziel: '#markt' },
   ausflug: { tab: 'einkauf', ereignis: 'tankplaner:ausflug' },
@@ -58,6 +60,8 @@ function init() {
 
   const zeige = () => {
     document.querySelector('#start-gruss').textContent = startGruss(leseName());
+    const bald = baldAnlass();
+    if (bald) document.querySelector('#start-schenken').textContent = bald.tage ? `Am ${bald.datum.getDate()}.${bald.datum.getMonth() + 1}. ist ${ANLAESSE[bald.id].label}` : `Heute ist ${ANLAESSE[bald.id].label}`;
     const zuletzt = lies();
     el.classList.toggle('kennt-dich', Object.hasOwn(VORHABEN, zuletzt ?? ''));
     reihenfolge(zuletzt).forEach((id, i) => {
@@ -88,7 +92,7 @@ function init() {
 
   // Auch wer über die Reiter geht, soll sein Vorhaben beim nächsten Mal vorn finden.
   document.addEventListener('submit', (e) => {
-    const id = { plan: 'tanken', 'tour-form': 'hof', 'markt-form': 'markt' }[e.target.id];
+    const id = { plan: 'tanken', 'tour-form': 'hof', 'markt-form': 'markt', 'ub-form': 'ueberraschung' }[e.target.id];
     const geteilt = id === 'tanken' && !document.querySelector('#shared-hint').hidden;
     if (id && !geteilt) merke(id);
     if (e.target.id === 'genuss-form') merke(document.querySelector('#genuss-schenk-modus').hidden ? 'ausflug' : 'verschenken');

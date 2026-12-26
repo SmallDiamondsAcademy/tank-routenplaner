@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="/spezial.css">
   <link rel="stylesheet" href="/geschenk.css">
   <link rel="stylesheet" href="/start.css">
+  <link rel="stylesheet" href="/ueberraschung.css">
   <link rel="stylesheet" href="/strecken.css">
   <link rel="stylesheet" href="/einfuehrung.css">
 </head>
@@ -117,6 +118,13 @@
             <button type="submit" class="vh-weiter" aria-label="Weiter zur Route"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </form>
         </li>
+        <li class="vorhaben" data-vorhaben="ueberraschung">
+          <button type="button" class="vh-knopf" data-los="ueberraschung">
+            <svg class="vh-bild" aria-hidden="true" viewBox="0 0 64 64"><circle class="g" cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="23"/><path d="M32 5v6M32 53v6M5 32h6M53 32h6"/><path class="a" d="M41 23l-5.500 13.500L23 41l5.500-13.500z"/></svg>
+            <span class="vh-text"><small class="vh-zuletzt">Wie beim letzten Mal</small><strong>Lass dich leiten</strong><span>Ich zeige dir die schönsten Orte, als Überraschung</span></span>
+            <svg class="vh-pfeil" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </li>
         <li class="vorhaben" data-vorhaben="hof">
           <button type="button" class="vh-knopf" data-los="hof">
             <svg class="vh-bild" aria-hidden="true" viewBox="0 0 64 64"><circle class="g" cx="48" cy="16" r="6"/><path d="M8 54V32l17-14 17 14v22M4 35l21-17 21 17M4 54h56"/><path d="M19 54V41h12v13M19 41l12 13M31 41L19 54"/><path class="a" d="M52 54V40M52 46c-5 0-6-4-6-6 4 0 6 2 6 6zM52 42c5 0 6-4 6-6-4 0-6 2-6 6z"/></svg>
@@ -141,7 +149,7 @@
         <li class="vorhaben" data-vorhaben="verschenken">
           <button type="button" class="vh-knopf" data-los="verschenken">
             <svg class="vh-bild" aria-hidden="true" viewBox="0 0 64 64"><path class="g" d="M10 24h44v9H10z"/><path d="M10 24h44v9H10zM14 33v21h36V33"/><path class="a" d="M32 24v30M32 24c-4-12-16-14-16-7 0 5 8 7 16 7zM32 24c4-12 16-14 16-7 0 5-8 7-16 7z"/></svg>
-            <span class="vh-text"><small class="vh-zuletzt">Wie beim letzten Mal</small><strong>Ich möchte Zeit verschenken</strong><span>Ein Ausflug als Geschenkkarte</span></span>
+            <span class="vh-text"><small class="vh-zuletzt">Wie beim letzten Mal</small><strong>Ich möchte Zeit verschenken</strong><span id="start-schenken">Ein Ausflug als Geschenkkarte</span></span>
             <svg class="vh-pfeil" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </li>
@@ -376,6 +384,7 @@
     </section>
 
     <section id="tab-einkauf" class="panel" hidden>
+      <div id="ueberraschung" class="card tour"></div>
       <div id="markt" class="card tour"></div>
       <div id="genuss" class="card tour genuss"></div>
       <div id="tour" class="card tour"></div>

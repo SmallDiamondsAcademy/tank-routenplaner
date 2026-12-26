@@ -173,7 +173,7 @@ test('Ausflugsziele kommen aus den eigenen Kartendaten, ohne fremden Server', as
   assert.deepEqual(r.fehlt, []);
   assert.deepEqual(r.elements.map((e) => `${e.type}-${e.id}`), ['way-5']);
   const draussen = await zieleImUmkreis([45, 2, 45.2, 2.2], ctx, { hole: nie });
-  assert.deepEqual(draussen.fehlt, ['kultur', 'natur']);
+  assert.deepEqual(draussen.fehlt, ['kultur', 'natur', 'erlebnis']);
 });
 
 test('Geschlossene Ziele werden nicht vorgeschlagen', () => {

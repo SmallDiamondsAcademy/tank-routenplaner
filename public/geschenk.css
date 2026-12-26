@@ -58,6 +58,7 @@
 .gk-schritte li { display: grid; grid-template-columns: 2rem 1fr; gap: .7rem; }
 .gk-schritte b { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #e3c583; color: #f6e7bf; }
 .gk-start .gk-klein { font-size: .85rem; color: #b9b4a6; }
+.gk-stopps small { opacity: .8; }
 .gk-fehlt { text-align: center; }
 .gk-fehlt h1 { font: 500 2rem/1.15 "Fraunces", Georgia, serif; }
 .gk-fehlt em { font-style: normal; color: #e3c583; }
