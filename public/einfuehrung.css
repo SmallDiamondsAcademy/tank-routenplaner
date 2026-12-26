@@ -1,0 +1,95 @@
+/* ---------- „So geht’s“: Übersicht mit Bildern, je Bereich eine Seite, Knopf an jeder Überschrift ---------- */
+.hilfe-offen, .hilfe-offen body { overflow: hidden !important; }
+.hilfe {
+  width: min(27rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: 0; overflow-x: hidden; overscroll-behavior: contain;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); box-shadow: var(--shadow-lg);
+}
+.hilfe.uebersicht { width: min(46rem, calc(100vw - 1.5rem)); background: var(--bg); }
+.hilfe[open] { animation: rise .45s var(--ease) both; }
+.hilfe::backdrop { background: rgba(7, 9, 8, .62); }
+.hilfe h2:focus { outline: none; }
+.hilfe-zu { position: sticky; top: 0; z-index: 3; height: 0; }
+.hilfe-zu button { position: absolute; top: .7rem; right: .7rem; width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(8, 17, 14, .7); color: #fffaf0; font-size: 1.5rem; line-height: 1; }
+.hilfe-zu button:focus-visible, .hilfe-alle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Übersicht */
+.hilfe-kopf {
+  padding: 1.7rem 1.3rem 4.6rem; color: #fffaf0; text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 2px 18px rgba(0, 0, 0, .6);
+  background: linear-gradient(180deg, rgba(8, 17, 14, .76), rgba(8, 17, 14, .5) 55%, rgba(8, 17, 14, .12)), url("/start/sommer.webp") 58% 62% / cover no-repeat, var(--brand-800);
+}
+.winter .hilfe-kopf { background: linear-gradient(180deg, rgba(9, 15, 28, .76), rgba(9, 15, 28, .5) 55%, rgba(9, 15, 28, .12)), url("/start/winter.webp") 58% 62% / cover no-repeat, #1a2740; }
+.hilfe-kopf h2 { margin: 0 2.8rem .45rem 0; font-size: clamp(1.7rem, 7.4vw, 2.4rem); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+.hilfe-kopf h2 em { font-style: normal; color: var(--gold); }
+.hilfe-kopf p { margin: 0; }
+.hilfe-gruppen { position: relative; margin-top: -1.4rem; padding: 1.3rem .9rem .6rem; border-radius: var(--radius) var(--radius) 0 0; background: var(--bg); }
+.hilfe-gruppen h3 { margin: 1.7rem .2rem .7rem; font: 500 1.3rem/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; color: var(--text); }
+.hilfe-gruppen h3:first-child { margin-top: 0; }
+.hilfe-kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.hilfe-kacheln li { display: grid; }
+.hilfe-kachel { display: flex; flex-direction: column; width: 100%; padding: 0; overflow: hidden; text-align: left; border: var(--hair); border-radius: 18px; background: var(--card); color: var(--text); box-shadow: var(--shadow); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+.hilfe-kachel > span { display: grid; gap: .25rem; padding: .75rem .85rem .95rem; }
+.hilfe-kachel strong { font: 500 1.08rem/1.2 var(--serif); letter-spacing: -.01em; overflow-wrap: anywhere; hyphens: auto; }
+.hilfe-kachel small { font-size: .82rem; font-weight: 500; line-height: 1.38; color: var(--muted); }
+@media (hover: hover) { .hilfe-kachel:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--amber) 60%, transparent); } }
+/* Bei ungerader Zahl füllt die erste Kachel die ganze Breite. */
+.hilfe-kacheln li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+li:first-child:nth-last-child(odd) > .hilfe-kachel strong { font-size: 1.4rem; }
+li:first-child:nth-last-child(odd) > .hilfe-kachel small { font-size: .92rem; }
+.hilfe-mehr { margin: 1rem 0 .7rem; text-align: center; font-size: .9rem; }
+.hilfe-mehr a { display: inline-block; padding: .5rem; }
+
+/* Ein Bereich */
+.hilfe-alle { position: absolute; z-index: 2; top: .7rem; left: .7rem; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: .3rem .95rem .3rem .65rem; border-radius: 22px; background: rgba(8, 17, 14, .7); color: #fffaf0; font-size: .88rem; font-weight: 650; }
+.hilfe-alle svg { width: 1.1em; height: 1.1em; }
+.hilfe-bild { background: var(--brand-800); }
+.hilfe-bild .hb { aspect-ratio: 9 / 5; }
+.hilfe-text { padding: 1.3rem 1.3rem .5rem; animation: rise .5s var(--ease) both; }
+.hilfe-text h2 { margin: 0 0 .4rem; font-size: 1.85rem; line-height: 1.12; letter-spacing: -.015em; overflow-wrap: break-word; hyphens: auto; }
+.hilfe-satz { margin: 0; font-size: 1.02rem; color: var(--muted); }
+/* Drei Schritte an einer goldenen Straße */
+.hilfe-schritte { list-style: none; counter-reset: s; margin: 1.3rem 0 1.2rem; padding: 0; }
+.hilfe-schritte li { position: relative; counter-increment: s; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: .9rem; padding-bottom: 1.05rem; }
+.hilfe-schritte li:last-child { padding-bottom: 0; }
+.hilfe-schritte li::before { content: counter(s); position: relative; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--brand-800); color: #f4e3b8; font: 500 1.1rem/1 var(--serif); box-shadow: 0 0 0 2px var(--gold-2), 0 0 0 5px var(--card); }
+.hilfe-schritte li:not(:last-child)::after {
+  content: ""; position: absolute; left: 14px; top: 38px; bottom: 0; width: 10px;
+  background: repeating-linear-gradient(180deg, transparent 0 5px, #fff8df 5px 11px) center / 1.6px 100% no-repeat, linear-gradient(90deg, #c98f22, #ecc45c 30% 70%, #c98f22);
+}
+.hilfe-schritte span { padding-top: .45rem; line-height: 1.45; overflow-wrap: break-word; }
+.hilfe-tipp { margin: 0 0 1.1rem; padding: .85rem 1rem; border-radius: var(--radius-sm); background: var(--amber-soft); font-size: .92rem; line-height: 1.45; }
+.hilfe-tipp strong { display: block; color: var(--amber-text); }
+.hilfe-text .primary { width: 100%; min-height: 52px; }
+
+/* Bilder */
+.hb { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; stroke: none; font-family: var(--sans); }
+.hilfe-kacheln li:first-child:nth-last-child(odd) .hb { aspect-ratio: 5 / 2; }
+.hb text { font-size: 13px; font-weight: 800; text-anchor: middle; }
+.hb-verlaeufe { position: absolute; }
+.hb-h1 { stop-color: #4f9c97; } .hb-h2 { stop-color: #f2cf8d; }
+.hb-fern { fill: #5d9385; } .hb-mittel { fill: #3f7d56; } .hb-nah { fill: #2b6546; } .hb-huegel { fill: #34714c; } .hb-baum { fill: #1d4d3a; }
+.winter .hb-h1 { stop-color: #4a6aa6; } .winter .hb-h2 { stop-color: #f1c6a0; }
+.winter .hb-fern { fill: #8ea5cf; } .winter .hb-mittel { fill: #c3d0ea; } .winter .hb-nah { fill: #e6ecf8; } .winter .hb-huegel { fill: #d5dff2; } .winter .hb-baum { fill: #33536e; }
+
+/* Knopf „So geht’s“ an der Überschrift eines Bereichs */
+.hilfe-knopf { flex: none; display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; margin: -.3rem 0 -.3rem auto; padding: .25rem .8rem .25rem .3rem; border: 1px solid var(--line); border-radius: 20px; background: var(--card-2); color: var(--accent-strong); font: 650 .82rem/1.2 var(--sans); letter-spacing: 0; white-space: nowrap; }
+.hilfe-knopf::before { content: "?"; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--brand-800); color: var(--gold); font: 600 1rem/1 var(--serif); }
+.hilfe-knopf:hover { border-color: var(--amber); }
+.section-title:has(.hilfe-knopf) { display: flex; align-items: center; gap: .6rem; }
+.hilfe-zeile { display: flex; margin: 0 0 .7rem; }
+.hilfe-zeile .hilfe-knopf { margin: 0 0 0 auto; }
+
+@media (max-width: 330px) {
+  .hilfe-kacheln { grid-template-columns: minmax(0, 1fr); }
+  .hilfe-text { padding-inline: 1rem; }
+}
+@media (max-width: 360px) {
+  /* Schmal oder große Schrift: nur das Fragezeichen, der Name steht im aria-label */
+  .hilfe-knopf { width: 40px; justify-content: center; padding: 0; gap: 0; font-size: 0; }
+  .hilfe-knopf::before { font-size: 1.05rem; }
+  h2:has(> .hilfe-knopf) { overflow-wrap: anywhere; hyphens: auto; }
+}
+@media (min-width: 700px) {
+  .hilfe-kopf { padding: 2.4rem 2rem 6rem; }
+  .hilfe-gruppen { padding: 1.8rem 1.6rem .8rem; }
+  .hilfe-kacheln { gap: 1rem; }
+}

@@ -1,6 +1,7 @@
 // Wetterwarnungen im Planer: Glätte, Schnee, Sturm, Nebel, Starkregen, Hitze auf der Strecke,
 // passend zur Uhrzeit, zu der man dort ist. Die Abfahrt lässt sich ändern.
 import { ARTEN, wetterPunkte, punktBei, woWann, tempText } from './wetter-core.js';
+import { hilfeKnopf } from './hilfe-inhalt.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +31,7 @@ export async function showWetter({ route, map }) {
   if (abfahrt && abfahrt <= Date.now()) abfahrt = null;
   el.hidden = false;
   const zeige = (html) => {
-    el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🌦️</span> Wetter auf der Strecke</h2>${html}${wahl()}`;
+    el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🌦️</span> Wetter auf der Strecke ${hilfeKnopf('verkehr')}</h2>${html}${wahl()}`;
     el.querySelector('input').addEventListener('change', (e) => {
       const ms = Date.parse(e.target.value);
       abfahrt = ms > Date.now() ? ms : null;

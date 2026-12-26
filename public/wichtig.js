@@ -1,5 +1,6 @@
 // „Gerade wichtig“ auf der Startseite: der wichtigste Spartipp steht da, die übrigen klappen auf Wunsch auf.
 import { aktuelleTipps } from './wichtig-core.js';
+import { hilfeKnopf } from './hilfe-inhalt.js';
 import { AUTO_KEY, loadAuto } from './auto.js';
 
 const el = document.querySelector('#wichtig');
@@ -38,7 +39,10 @@ function zeige() {
   const kopf = mach('p', 'wichtig-kopf');
   kopf.append(mach('span', '', 'Gerade wichtig'));
   if (erster.frist) kopf.append(mach('span', 'wichtig-frist', erster.frist));
-  el.replaceChildren(kopf, mach('h3', '', erster.titel), mach('p', '', erster.text), quelle(erster.quelle));
+  const fuss = mach('div', 'wichtig-fuss');
+  fuss.innerHTML = hilfeKnopf('wichtig');
+  fuss.prepend(quelle(erster.quelle));
+  el.replaceChildren(kopf, mach('h3', '', erster.titel), mach('p', '', erster.text), fuss);
 
   if (rest.length) {
     const mehr = mach('details', 'wichtig-mehr');
