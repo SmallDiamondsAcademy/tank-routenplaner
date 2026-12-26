@@ -10,7 +10,7 @@ export async function onRequestGet({ request }) {
   const id = new URL(request.url).searchParams.get('t');
   if (!isTile(id)) return error('Ungültige Kachel.');
   try {
-    const { value } = await cached(`tempo:v1:${id}`, TTL, () => fetchTile(id));
+    const { value } = await cached(`tempo:v2:${id}`, TTL, () => fetchTile(id));
     return json({ tile: id, ways: value }, { maxAge: 86400 });
   } catch (err) {
     return handleError(err);

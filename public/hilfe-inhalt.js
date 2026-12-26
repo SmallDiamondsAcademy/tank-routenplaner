@@ -64,7 +64,7 @@ export const BEREICHE = {
     titel: 'Mein Auto', kurz: 'Einmal einstellen, immer passend',
     satz: 'Mit deinen Werten stimmen Tankplan, Füllmenge und Ersparnis.',
     schritte: ['„Mein Auto“ beim Planen aufklappen.', 'Kraftstoff, Tankgröße und Verbrauch eintragen.', 'Das war es. Die App merkt sich alles, nur auf diesem Gerät.'],
-    tipp: 'Verbraucht er unterwegs mehr oder weniger? In der Live-Fahrt einfach den Verbrauch antippen.',
+    tipp: 'Mit Anhänger oder Winterreifen? Beides stellst du hier ein. Verbraucht er unterwegs mehr oder weniger? In der Live-Fahrt einfach den Verbrauch antippen.',
     anker: 'auto', braucht: '#auto', los: { tab: 'route', ziel: '#auto' },
   },
   einkauf: {

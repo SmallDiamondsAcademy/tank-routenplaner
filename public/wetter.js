@@ -59,7 +59,7 @@ export async function showWetter({ route, map }) {
   }
   if (data.partial) teile.push('<p class="meta">Für einen Teil der Strecke fehlen gerade Wetterdaten. Bitte trotzdem aufmerksam sein.</p>');
   if (abfahrt && abfahrt - Date.now() > 24 * 3600000) teile.push('<p class="meta">Amtliche Warnungen kommen meist erst kurz vorher. Schau vor der Abfahrt noch einmal nach.</p>');
-  teile.push(`<p class="meta">Vorhersage, kein Ersatz für den Blick auf die Straße. Amtliche Warnungen nur für Deutschland.
+  teile.push(`<p class="meta">Unverbindliche Empfehlungen aus einer Vorhersage, sie können fehlen oder falsch sein. Wie du fährst, entscheidest du nach Schildern, Straße und Sicht. Amtliche Warnungen nur für Deutschland.
     Quelle: <a href="https://www.dwd.de" target="_blank" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev" target="_blank" rel="noopener">Bright Sky</a>, Daten bearbeitet.</p>`);
   zeige(teile.join(''));
   zeichne(map, data.warnungen, route);
@@ -72,7 +72,7 @@ function eintrag(w, totalKm) {
     <div><strong>${w.stufe === 'gefahr' ? 'Gefahr: ' : ''}${a.name}${w.amtlich ? ' <small class="wetter-amtlich">amtliche Warnung</small>' : ''}</strong>
       <span class="meta">${esc(woWann(w, totalKm))}</span>
       ${w.text ? `<span class="verkehr-text">${esc(w.text)}</span>` : ''}
-      <span class="verkehr-text">${a.tipp}</span></div>
+      <span class="verkehr-text">Empfehlung: ${a.tipp}</span></div>
   </li>`;
 }
 

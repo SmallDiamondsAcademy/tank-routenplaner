@@ -6,6 +6,7 @@ import { setupGenuss } from './genuss.js';
 import { setupMarktsuche } from './marktsuche.js';
 import { setupSpezial } from './spezial.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm } from './auto.js';
+import { ANHAENGER, mitAnhaenger } from './gespann-core.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive, liveActive, resumeLive, losfahren, unlockAudio, RESUME_KEY } from './live.js';
 import { FORM_KEY, FORM_EVENT, formularGueltig } from './update-core.js';
@@ -167,7 +168,7 @@ form.addEventListener('submit', async (e) => {
     setStatus('Berechne Routen …');
     const tripKey = `${start.label}|${end.label}`;
     const avoid = detour.trip === tripKey ? detour.avoid : [];
-    const antwort = await api('/api/route', { start: start.coord, end: end.coord, varianten: true, ...(avoid.length ? { avoid } : {}) });
+    const antwort = mitAnhaenger(await api('/api/route', { start: start.coord, end: end.coord, varianten: true, ...(avoid.length ? { avoid } : {}) }), auto);
     const varianten = antwort.varianten?.length ? antwort.varianten : [antwort];
     const bewertet = bewerteRouten(varianten, { consumption: auto.consumption });
     const index = waehle(bewertet, ladeVorliebe())?.index ?? 0;
@@ -391,7 +392,7 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
     </div>
     <div class="chips">
       <span class="chip">${route.distanceKm.toLocaleString('de-DE')} km</span>
-      <span class="chip" id="chip-dauer">ca. ${formatDuration(route.durationMin)}</span>
+      <span class="chip" id="chip-dauer">ca. ${formatDuration(route.durationMin)}${route.anhaengerZeit ? ' mit Anhänger' : ''}</span>
       <span class="chip chip-stau" id="chip-stau" hidden></span>
       <span class="chip" id="chip-ankunft">Ankunft ca. ${ankunftUhr(route.durationMin)}</span>
       <span class="chip">${FUEL_NAMES[fuel]}</span>
@@ -886,7 +887,8 @@ async function useMyLocation() {
 
 function readAuto() {
   const f = form.elements;
-  return { name: f.autoName.value, fuel: f.fuel.value, tankL: f.tankL.value, consumption: f.consumption.value };
+  return { name: f.autoName.value, fuel: f.fuel.value, tankL: f.tankL.value, consumption: f.consumption.value,
+    anhaenger: f.anhaenger.value, tempo100: f.tempo100.checked, reifenKmh: f.reifenKmh.value };
 }
 
 function storeAuto() {
@@ -902,6 +904,9 @@ function restoreAuto() {
   f.fuel.value = auto.fuel;
   f.tankL.value = auto.tankL;
   f.consumption.value = auto.consumption;
+  f.anhaenger.value = auto.anhaenger || '';
+  f.tempo100.checked = Boolean(auto.tempo100);
+  f.reifenKmh.value = auto.reifenKmh || '';
   // Beim ersten Besuch das Auto aufgeklappt zeigen, damit jeder seine Werte einträgt.
   if (!auto.saved) {
     $('#auto').open = true;
@@ -910,7 +915,7 @@ function restoreAuto() {
 }
 
 function autoLabel(auto) {
-  return [auto.name, FUEL_NAMES[auto.fuel], `${auto.tankL}\u2011l\u2011Tank`, `${auto.consumption.toLocaleString('de-DE')} l/100 km`]
+  return [auto.name, FUEL_NAMES[auto.fuel], `${auto.tankL}\u2011l\u2011Tank`, `${auto.consumption.toLocaleString('de-DE')} l/100 km`, ANHAENGER[auto.anhaenger] ? 'mit Anhänger' : '']
     .filter(Boolean).join(' · ');
 }
 
@@ -920,6 +925,8 @@ function updateAutoInfo() {
   const valid = auto.tankL >= 10 && auto.tankL <= 150 && auto.consumption >= 2 && auto.consumption <= 30;
   const shown = valid ? auto : loadAuto();
   $('#settings-summary').textContent = autoLabel(shown);
+  $('#anhaenger-mehr').hidden = !ANHAENGER[raw.anhaenger];
+  $('#reifen-hint').hidden = !raw.reifenKmh;
   const rangeVal = form.elements.rangeKm.value;
   const fill = fillLiters(shown, rangeVal === '' ? null : Number(rangeVal));
   $('#auto-fill').textContent = !valid

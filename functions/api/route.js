@@ -30,12 +30,12 @@ export async function onRequestPost({ request, env }) {
     const apiKey = requireEnv(env, 'ORS_API_KEY');
     // Auswahl mehrerer Routen (günstigste, schnellste, optimale) für die Planung.
     if (body.varianten === true && !via.length) {
-      const key = `ors-varianten:v1:${start}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}`;
+      const key = `ors-varianten:v2:${start}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}`;
       const { value } = await cached(key, avoid.length ? 900 : 86400, () => routeVariants(start, end, apiKey, fetch, { avoid }));
       // Oben die schnellste wie bisher, damit ältere Teile der App weiter funktionieren.
       return json({ ...value[0], varianten: value });
     }
-    const key = `ors-route:v3:${preference}:${durch.join(',')}:${start}:${via.join(';')}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}${umkreisM ? ':ausflug' : ''}`;
+    const key = `ors-route:v4:${preference}:${durch.join(',')}:${start}:${via.join(';')}:${end}${avoid.length ? `:ohne:${avoid.join(';')}` : ''}${umkreisM ? ':ausflug' : ''}`;
     // Umfahrungen nur 15 Minuten speichern: Staus lösen sich auf.
     const ttl = avoid.length ? 900 : 86400;
     const { value } = await cached(key, ttl, () => route(start, end, apiKey, fetch, { via, avoid, durch, preference, umkreisM }));

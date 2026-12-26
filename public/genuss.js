@@ -14,6 +14,7 @@ import { hoefeMitFesten, festZeile } from './hof-feste.js';
 import { REGIONEN, TEILE } from './regionen.js';
 import { specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { loadAuto } from './auto.js';
+import { mitAnhaenger } from './gespann-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { startGenuss } from './live.js';
 import { kontaktHtml } from './hof-kontakt.js';
@@ -268,7 +269,7 @@ async function mitStrecke(planen, { fest = false } = {}) {
     let route;
     try {
       const start = ergebnis.start.coord;
-      route = await getJson('/api/route', { start, end: start, via: t.stopps.map((s) => [s.item.lng, s.item.lat]), ausflug: true });
+      route = mitAnhaenger(await getJson('/api/route', { start, end: start, via: t.stopps.map((s) => [s.item.lng, s.item.lat]), ausflug: true }), loadAuto());
     } catch (err) {
       const weg = t.stopps[err.punkt];
       if (!weg) return { ...t, route: null }; // ohne echte Strecke bleibt die Schätzung
