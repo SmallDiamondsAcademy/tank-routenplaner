@@ -7,9 +7,6 @@ on:
   schedule:
     - cron: '41 4 5 * *'
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-1ot7vu]
-    paths: ['.github/workflows/ladesaeulen.yml', 'scripts/laden-bauen.mjs', 'lib/ladesaeulen.js']
 
 permissions:
   contents: write
