@@ -1,4 +1,5 @@
 [
+["node-10006626004",45.93684,7.09489,{"name":"Sentier suspendu","website":"https://www.lafouly.ch/fr/activites/faites-le-plein-d-activites/annuaire-des-activites/item/5142-sentier-suspendu","sport":"climbing_adventure"}],
 ["node-10734209144",45.98616,7.22727,{"name":"Pointe de Toules","natural":"peak","wikidata":"Q22433148"}],
 ["node-11536828038",45.94353,7.0366,{"name":"Pointe Morin","natural":"peak","wikidata":"Q22540992","wikipedia":"fr:Pointe Morin"}],
 ["node-11537051164",45.9174,7.37786,{"name":"Pointe d'Ayace","natural":"peak","wikidata":"Q22429134"}],
@@ -68,8 +69,9 @@
 ["node-1725081218",45.99044,7.47652,{"name":"Pointe des Vignettes","natural":"peak","wikidata":"Q22435479"}],
 ["node-1725337237",45.97638,7.02105,{"name":"Grande Fourche","natural":"peak","wikidata":"Q2005695"}],
 ["node-1909485809",45.87553,7.16454,{"name":"Grande Chenalette","natural":"peak","wikidata":"Q22404775"}],
+["node-2001818936",45.86905,7.17041,{"name":"Col du Grand Saint-Bernard","tourism":"attraction","natural":"saddle","wikidata":"Q623424","wikipedia":"fr:Col du Grand-Saint-Bernard"}],
 ["node-26863013",45.93758,7.29922,{"name":"Grand Combin de Grafeneire","natural":"peak","wikidata":"Q15126"}],
-["node-26863486",45.97917,7.40027,{"name":"La Ruinette","natural":"peak","wikidata":"Q669713"}],
+["node-26863486",45.97917,7.40027,{"name":"La Ruinette","natural":"peak","wikidata":"Q669713","man_made":"cross"}],
 ["node-26863729",45.90414,7.3659,{"name":"Mont Gelé","natural":"peak","wikidata":"Q674012","wikipedia":"it:Monte Gelé"}],
 ["node-26863749",45.89194,7.25147,{"name":"Mont Vélan","natural":"peak","wikidata":"Q669860","wikipedia":"it:Monte Vélan"}],
 ["node-279119137",45.91526,7.34422,{"name":"Mont Avril","natural":"peak","wikidata":"Q3180021"}],
@@ -120,7 +122,7 @@
 ["node-5823785433",45.86306,7.2008,{"name":"Pointe de Barasson","natural":"peak","wikidata":"Q7208340"}],
 ["node-6283574818",45.91541,7.12975,{"name":"La Tsavre","natural":"peak","wikidata":"Q6465551"}],
 ["node-663410663",45.96907,7.15189,{"name":"Tour de Bavon","natural":"peak","wikidata":"Q22518570"}],
-["node-666110931",45.89933,7.10202,{"name":"La Dotse","natural":"peak","wikidata":"Q22654088"}],
+["node-666110931",45.89933,7.10202,{"name":"La Dotse","natural":"peak","wikidata":"Q22654088","man_made":"cross"}],
 ["node-687555360",45.86829,7.1331,{"name":"Mont Fourchon","natural":"peak","wikidata":"Q16887788"}],
 ["node-687555361",45.879,7.15735,{"name":"Pointe de Drône","natural":"peak","wikidata":"Q3647316"}],
 ["node-687555362",45.89832,7.14531,{"name":"Monts Telliers","natural":"peak","wikidata":"Q6906549"}],
@@ -153,6 +155,7 @@
 ["relation-11037439",45.88569,7.14227,{"name":"Lacs de Fenêtre","natural":"water","water":"lake","wikidata":"Q15824999"}],
 ["relation-13089704",45.97621,7.35245,{"name":"Lac de Mauvoisin","natural":"water","water":"reservoir","wikidata":"Q595629","wikipedia":"fr:Lac de Mauvoisin"}],
 ["relation-3841858",45.86844,7.16739,{"name":"Lac du Grand Saint-Bernard / Lago del Gran San Bernardo","tourism":"attraction","natural":"water","water":"lake","wikidata":"Q5600028","wikipedia":"it:Lago del Gran San Bernardo"}],
+["way-1102308610",45.94735,7.209,{"name":"Moulin de Valsorey","tourism":"attraction","wikidata":"Q29891949","man_made":"watermill"}],
 ["way-23852671",45.91899,7.19918,{"name":"Lac des Toules","natural":"water","water":"reservoir","wikidata":"Q677909","wikipedia":"fr:Lac des Toules"}],
 ["way-87386068",45.86923,7.1707,{"name":"Musée de l'Hospice du Grand Saint-Bernard","tourism":"museum","wikidata":"Q121080267","website":"https://gsbernard.com/le-musee-de-l-hospice/","opening_hours":"Mo-Su 10:00-18:00"}]
 ]

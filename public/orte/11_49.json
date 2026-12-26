@@ -102,6 +102,7 @@
 ["way-236811194",49.13099,11.20796,{"name":"Mosterei","operator":"Obst- und Gartenbauverein Eysölden e.V.","craft":"juice_bottler","nahe":"Eysölden"}],
 ["way-259104989",49.11085,11.2772,{"name":"Hofladen Altmühltaler Teigwaren","shop":"farm","opening_hours":"Mo-Fr 00:00-18:00, Sa 08:00-14:00","addr:housenumber":"6","addr:city":"Thalmässing","addr:place":"Lohen"}],
 ["way-285298735",49.09058,11.30287,{"name":"Geflügelhof Schmidt","shop":"farm","nahe":"Untermässing"}],
+["way-33754250",49.38528,11.36933,{"name":"Mosthaus","operator":"Gartenbauverein Altdorf","craft":"juice_bottler","website":"https://www.gartenbauverein-altdorf.de","addr:street":"Hagenhausener Straße","addr:housenumber":"49","addr:city":"Altdorf b. Nürnberg"}],
 ["way-354324604",49.23987,11.05428,{"name":"Bärenhof","shop":"farm","addr:street":"Schwabacher Straße","addr:city":"Roth"}],
 ["way-40734566",49.32611,11.32924,{"name":"Demeter-Imkerei Igelhaut","operator":"Stefan Igelhaut","craft":"beekeeper","website":"https://www.stefanigelhaut.de/","phone":"+49 175 3345543","email":"obstbaumpflege.Igelhaut@gmail.com","addr:street":"Nürnberger Straße","addr:housenumber":"39","nahe":"Oberferrieden"}],
 ["way-446546113",49.08735,11.2243,{"name":"Hainmühle GmbH","shop":"farm","description":"Mehl, Backzutaten, Müsli","organic":"yes","nahe":"Thalmässing"}],

@@ -4,6 +4,7 @@
 ["node-12843767704",56.09191,9.75317,{"name":"Rye Nørskov Gods Gårdbutik","shop":"farm","produce":"meat","opening_hours":"Mo-Su 08:00-20:00","website":"https://rye-noerskov.dk/gardbutikken/","nahe":"Ry"}],
 ["node-12955159288",56.36408,9.54088,{"name":"Dalgårdens Vineri","craft":"winery","opening_hours":"\"by appointment only\"","website":"https://dalvin.nu/","phone":"+45 40844736","email":"dalgaardensvin@gmail.com","nahe":"Rødkærsbro"}],
 ["node-12955203229",56.48889,9.82463,{"name":"Glentebjerg Vingård","craft":"winery","website":"https://glentebjerg.dk/","phone":"+45 28624218","nahe":"Sønderbæk"}],
+["node-13074809302",56.14427,9.77821,{"name":"HORN CIDER","craft":"cidery","opening_hours":"\"by appointment\"","website":"https://www.horncider.dk/","phone":"+45 20118344","nahe":"Låsby"}],
 ["node-13078217208",56.2634,9.98015,{"name":"Matrikel 5L","craft":"distillery","product":"gin","website":"https://matrikel5l.dk/","phone":"+45 22800179","nahe":"Folby"}],
 ["node-13509418970",56.26462,9.69685,{"name":"Tvilum Cafe og Gårdbutik","shop":"farm","amenity":"cafe","website":"https://tvilumcafebutik.dk/","phone":"+45 22309265","email":"info@tvilumcafebutik.dk","nahe":"Horn"}],
 ["node-13689674054",56.23728,9.88221,{"name":"MadViking","craft":"winery","website":"https://madviking.dk/","nahe":"Hammel"}],

@@ -6,6 +6,7 @@
 ["node-10894033115",47.63363,11.23274,{"name":"D' Oar vom Stern","amenity":"vending_machine","vending":"food;eggs;noodles","nahe":"Ohlstadt"}],
 ["node-11185999041",47.65844,11.31876,{"name":"Hofladen Kloster Gut Schlehdorf","shop":"farm","opening_hours":"Tu-Fr 14:00-18:00; Sa 10:00-16:00; We off","contact:website":"https://klostergut-schlehdorf.de","nahe":"Schlehdorf"}],
 ["node-11930469469",47.68345,11.19562,{"name":"Hacklhof Naturkost","shop":"farm","organic":"yes","opening_hours":"Mo-Th 08:30-12:30, 14:00-18:00; Fr 08:30-18:00; Sa 08:30-12:30","website":"http://hacklhof-naturkost.de","nahe":"Riedhausen"}],
+["node-12189560843",47.70983,11.4046,{"name":"Loisachtaler Obstpresse","craft":"juicery","nahe":"Benediktbeuern"}],
 ["node-13097062038",47.70417,11.41772,{"name":"Hofladen Ramiwagnerhof","amenity":"vending_machine","vending":"food;eggs;icecream","opening_hours":"24/7","website":"https://www.ramiwagnerhof.de/speisekarte","nahe":"Benediktbeuern"}],
 ["node-13190926862",47.93856,11.40902,{"name":"Burlein-Hof","shop":"farm","organic":"yes","opening_hours":"Fr 09:00-12:30,13:30-17:00","addr:street":"Dorfstraße","addr:housenumber":"17","addr:city":"Icking"}],
 ["node-13767243068",47.65027,11.0139,{"amenity":"vending_machine","vending":"milk;sweets","nahe":"Altenau"}],

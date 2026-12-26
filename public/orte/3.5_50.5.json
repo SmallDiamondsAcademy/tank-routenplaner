@@ -64,7 +64,7 @@
 ["way-168513191",50.71887,3.72507,{"name":"Ferme Dorloû","shop":"farm","organic":"yes","website":"https://www.fermedorlou.be/","phone":"+32 68 44 83 06","email":"wodecq@fermedorlou.be","nahe":"Wodecq"}],
 ["way-169008225",50.5458,3.86936,{"name":"Ferme Raucq","shop":"farm","produce":"cheese","organic":"yes","opening_hours":"Tu-Th 13:00-17:00; Sa 09:00-17:00","addr:street":"Rue d'Herchies","addr:housenumber":"4","addr:city":"Lens"}],
 ["way-184544766",50.90245,3.96576,{"name":"Pluimvee Schouppe","shop":"farm","website":"https://www.pluimveeschouppe.be/","phone":"+32 53 83 28 71","addr:street":"Gotegemstraat","addr:housenumber":"8","nahe":"Mere"}],
-["way-204402281",50.91185,3.50615,{"name":"Wijndomein Feromonto","craft":"winery","website":"https://www.feromonto.be/","phone":"+32(0)473 63 46 48","contact:email":"info@feromonto.be","addr:street":"IJzerbergweg","addr:housenumber":"2","addr:city":"Kruishoutem"}],
+["way-204402281",50.91185,3.50615,{"name":"Wijndomein Feromonto","craft":"winery","website":"https://www.feromonto.be/","phone":"+32 473 63 46 48","contact:email":"info@feromonto.be","addr:street":"IJzerbergweg","addr:housenumber":"2","addr:city":"Kruishoutem"}],
 ["way-250412766",50.55812,3.89156,{"name":"Au fil des saisons","shop":"farm","addr:street":"Rue du Thy","addr:housenumber":"25","addr:city":"Lens"}],
 ["way-413300707",50.68774,3.8581,{"name":"Place d'Ollignies","amenity":"marketplace","description":"Jeu de Balle,\nMarché Hebdomadaire Mercredi Matin\n","opening_hours":"24/7","nahe":"Ollignies"}],
 ["way-439190448",50.7366,3.79053,{"name":"Pom d'Happy","shop":"farm","produce":"fruits","website":"http://www.pomdhappy.biz","contact:phone":"+32 495 92 31 34","nahe":"Ghoy"}],

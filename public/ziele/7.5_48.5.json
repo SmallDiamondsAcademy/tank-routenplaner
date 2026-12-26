@@ -1,4 +1,5 @@
 [
+["node-12766527149",48.54981,7.84004,{"name":"Kartbahn CalaRace","leisure":"sports_centre","website":"https://www.cala-race.com/","opening_hours":"We-Fr 15:00-21:00; Sa 12:00-21:00; Su 12:00-20:00","sport":"karting"}],
 ["node-3264366175",48.57108,7.81988,{"name":"Hanauer Museum","tourism":"museum","website":"https://www.kehl.de/kultur/stadtgeschichte/museum/hanauer+museum"}],
 ["node-414110042",48.56548,7.80968,{"name":"Weißtannenturm","tourism":"viewpoint"}],
 ["node-9867016752",48.54087,7.89471,{"name":"Moscherosch-Ausstellung im Rathaus","tourism":"museum"}],
@@ -15,6 +16,7 @@
 ["way-298454931",48.56384,7.80693,{"name":"Ufo","tourism":"museum","description":"Hier finden ab und zu wechselnde Auststellungen statt"}],
 ["way-35128576",48.55911,7.85125,{"name":"Fort Kinzig","historic":"fort","ruins":"yes","description":"Erbaut 1911-1913"}],
 ["way-390463684",48.62811,7.84806,{"name":"Roßwört","leisure":"nature_reserve","wikidata":"Q62026961"}],
+["way-39772680",48.56914,7.96245,{"name":"Kartbahn Urloffen","leisure":"sports_centre","sport":"karting"}],
 ["way-45570547",48.56529,7.87174,{"name":"Handwerksmuseum","tourism":"museum","website":"https://www.handwerksmuseum-kehl-kork.de/","opening_hours":"Su 14:00-17:00"}],
 ["way-65045213",48.60508,7.91567,{"name":"Jagdschlössle","historic":"castle","castle_type":"manor"}],
 ["way-713891974",48.50797,7.98422,{"name":"Trafo Hiesli","historic":"tower"}],

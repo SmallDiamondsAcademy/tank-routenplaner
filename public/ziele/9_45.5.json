@@ -1,5 +1,7 @@
 [
 ["node-11627163326",45.85985,9.00862,{"name":"Grand Tour Switzerland","tourism":"viewpoint","website":"https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/viaggi-tematici/road-trip/"}],
+["node-12235720239",45.86963,9.00415,{"name":"Grotta alla Cava Scerri Ti 94/2","natural":"cave_entrance","access":"yes","description":"+18, -52","opening_hours":"24/7"}],
+["node-12235720240",45.86954,9.00427,{"name":"Grotta alla Cava Scerri Ti 94/1","natural":"cave_entrance","access":"yes","description":"+18, -52","opening_hours":"24/7"}],
 ["node-12450845465",45.89646,9.04582,{"name":"Museo della Valle di Muggio","tourism":"museum","wikidata":"Q3868364","wikipedia":"it:Museo etnografico della Valle di Muggio","website":"https://www.mevm.ch/"}],
 ["node-1372929980",45.92511,9.01324,{"name":"Motto di Cima","natural":"peak","wikidata":"Q22408472"}],
 ["node-1372930043",45.92707,9.0148,{"name":"Cima di Sassalto","natural":"peak","wikidata":"Q22503777"}],
@@ -15,6 +17,7 @@
 ["node-875592644",45.91267,9.06839,{"name":"Poncione di Cabbio","natural":"peak","wikidata":"Q22548614"}],
 ["way-301708816",45.83693,9.02676,{"name":"m.a.x. museo","tourism":"museum","wikidata":"Q16574566","wikipedia":"it:M.a.x.museo","website":"https://www.maxmuseo.ch","opening_hours":"Th-Su 10:00-12:00,15:00-18:00; Mo off"}],
 ["way-304114479",45.88867,9.04133,{"name":"Dal mulino alla cartiera, esposizione","tourism":"museum","description":"In questo edificio annesso al Mulino di Bruzella è allestita la mostra curata dall'arch. Thomas Meyer \"Dal mulino alla cartiera, una ricerca sull'arte di macina","website":"https://www.mevm.ch/public/index.php/documents/dal-mulino-alla-cartiera"}],
+["way-528545217",45.88888,9.04144,{"name":"Mulino di Bruzella","tourism":"attraction","historic":"watermill","wikidata":"Q29884109","description":"Nel suggestivo fondovalle scolpito dal fiume Breggia si trova il Mulino di Bruzella, antica macina restaurata e funzionante dal 1996. È raggiungibile a piedi in","website":"https://www.mevm.ch/territorio/luoghi/mulini/mulino-di-bruzella/","man_made":"watermill"}],
 ["way-56323419",45.85578,9.01269,{"name":"La Saceba","tourism":"museum","wikipedia":"it:Parco delle gole della Breggia#La Saceba e il Percorso del Cemento","website":"https://www.parcobreggia.ch/node/140"}],
 ["way-68810349",45.99937,9.02102,{"name":"Museo Doganale Svizzero","tourism":"museum","wikidata":"Q1725173","wikipedia":"de:Schweizerisches Zollmuseum","website":"https://www.bazg.admin.ch/bazg/de/home/das-bazg/zollmuseum-in-cantine-di-gandria--lugano.html","opening_hours":"Jun 09-Oct 18: Tu-Su 12:00-16:00"}],
 ["way-93502364",45.79417,9.08589,{"name":"Castello del Baradello","historic":"castle","castle_type":"defensive","wikidata":"Q2967836","wikipedia":"it:Castel Baradello"}]

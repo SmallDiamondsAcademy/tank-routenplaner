@@ -1,5 +1,5 @@
 [
-["node-11055771982",46.98034,16.11083,{"name":"Begehbare Weinflasche mit Weinglas","tourism":"viewpoint"}],
+["node-11055771982",46.98034,16.11083,{"name":"Begehbare Weinflasche mit Weinglas","tourism":"viewpoint","man_made":"tower","tower:type":"observation"}],
 ["node-2378322137",46.91017,16.01369,{"name":"Steinbruch","tourism":"viewpoint"}],
 ["node-3710174411",46.96738,16.00324,{"name":"Grillberg","natural":"peak","wikidata":"Q21861483"}],
 ["node-3710199099",46.91209,16.03712,{"name":"Sandriegel","natural":"peak","wikidata":"Q21861454"}],
@@ -9,9 +9,12 @@
 ["node-4045616047",46.83609,16.03061,{"name":"Sotinski breg (Kugla)","natural":"peak","wikidata":"Q55220992"}],
 ["node-474882790",46.86906,16.11385,{"name":"Dreiländerecke / Hármashatárkő / Tromejnik","tourism":"attraction","historic":"boundary_stone","natural":"peak","wikidata":"Q465430","wikipedia":"de:Dreiländereck (bei Sankt Martin an der Raab)"}],
 ["node-5116687277",46.9982,16.28131,{"name":"Steinergipfel","natural":"peak","wikidata":"Q106641210"}],
+["node-9081656485",46.9756,16.05759,{"name":"Franziskus Tier-Erlebnisbauernhof","tourism":"zoo","website":"https://facebook.com/franziskushof.unterlamm"}],
 ["relation-11050072",46.9495,16.06477,{"name":"Schloss Hohenbrugg","historic":"castle","castle_type":"stately","wikidata":"Q1442276","wikipedia":"de:Schloss Hohenbrugg"}],
-["way-1078149872",46.98265,16.06479,{"name":"Aussichtswarte Unterlamm","tourism":"viewpoint"}],
+["way-1078149872",46.98265,16.06479,{"name":"Aussichtswarte Unterlamm","tourism":"viewpoint","man_made":"tower","tower:type":"observation"}],
 ["way-108822655",46.88259,16.02937,{"name":"Schloss Tabor","historic":"castle","castle_type":"stately","wikidata":"Q21863402","wikipedia":"de:Schloss Tabor"}],
 ["way-108822656",46.92135,16.15509,{"name":"Schloss Batthyány","historic":"castle","castle_type":"stately","wikidata":"Q37773728"}],
+["way-329657898",46.83608,16.0305,{"name":"Sotinski breg","man_made":"tower","tower:type":"observation"}],
+["way-840322650",46.88776,16.0793,{"name":"Naturwinkel Saufuß","tourism":"zoo","wikidata":"Q98609645"}],
 ["way-938130636",46.94574,16.16105,{"name":"Ausstellungsraum Hügelgräberfeld Birich","tourism":"museum"}]
 ]

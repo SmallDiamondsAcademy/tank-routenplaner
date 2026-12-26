@@ -30,7 +30,7 @@
 ["way-172891951",48.53765,14.38803,{"name":"Mühlenmuseum Reichenthal","tourism":"museum","website":"https://www.cusoon.at/muehlenmuseum-reichenthal-hayrl"}],
 ["way-201417954",48.57657,14.03878,{"name":"Kaufmannsmuseum","tourism":"museum","wikidata":"Q84416537"}],
 ["way-317324698",48.58918,14.03645,{"name":"Schloss Lichtenau","historic":"castle","wikidata":"Q2242169","wikipedia":"de:Schloss Lichtenau (Oberösterreich)"}],
-["way-325689565",48.55988,14.26742,{"name":"Sternsteinwarte","tourism":"viewpoint","wikidata":"Q119949637"}],
+["way-325689565",48.55988,14.26742,{"name":"Sternsteinwarte","tourism":"viewpoint","wikidata":"Q119949637","man_made":"tower","tower:type":"observation"}],
 ["way-329514484",48.61545,14.49863,{"name":"Hafnerhaus","tourism":"museum","wikidata":"Q37850122"}],
 ["way-331112268",48.58496,14.47055,{"name":"Pferdeeisenbahn","tourism":"museum","historic":"railway_station","wikidata":"Q84080212","website":"https://www.pferdeeisenbahn.at/"}],
 ["way-579646873",48.5428,14.06067,{"name":"Unterkagererhof","tourism":"museum","website":"https://www.unterkagererhof.at/"}]

@@ -1,4 +1,5 @@
 [
 ["node-14136425286",46.96502,10.54583,{"name":"s'Falbachei","shop":"farm","produce":"eggs","nahe":"Pfunds"}],
-["node-14136438382",46.96783,10.53981,{"shop":"farm","produce":"honey","nahe":"Pfunds"}]
+["node-14136438382",46.96783,10.53981,{"shop":"farm","produce":"honey","nahe":"Pfunds"}],
+["node-8415109105",46.95837,10.51609,{"name":"Obstverarbeitungsanlage Pfunds","craft":"juicery","nahe":"Pfunds"}]
 ]
