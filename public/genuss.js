@@ -9,6 +9,8 @@ import { ARTEN, DAUER, HOF_ARTEN, MIT_ZEITEN, PAUSE_MINUTEN, ausflugTage, fernst
 import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText } from './hof-core.js';
 import { ausHash, entpacke, packe, dauerText, themenText, mitFrischenDaten, umkreis } from './geschenk-core.js';
 import { verschenke } from './geschenk.js';
+import { merkeGeschenk } from './geschenk-merken.js';
+import { installierKasten } from './installieren.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { hoefeMitFesten, festZeile } from './hof-feste.js';
 import { REGIONEN, TEILE } from './regionen.js';
@@ -160,7 +162,7 @@ export function setupGenuss() {
   // Von der Startseite oder Hilfe: Überraschungstag für sich selbst.
   window.addEventListener('tankplaner:ueberraschung', (e) => { if (!e.detail?.schenken) schenkModus(false); });
   if (VERSCHENKEN.includes(startHash)) verschenken();
-  const empfangen = (g) => { schenkModus(false); zeigen(); try { sessionStorage.setItem(GESCHENK_KEY, packe(g)); } catch { /* egal */ } setupEmpfang(g); };
+  const empfangen = (g) => { schenkModus(false); zeigen(); try { sessionStorage.setItem(GESCHENK_KEY, packe(g)); } catch { /* egal */ } merkeGeschenk(g); setupEmpfang(g); };
   const ausLink = ausHash(startHash);
   let gemerkt = null; // nach einem automatischen Update der App: das Geschenk bleibt da
   try { gemerkt = entpacke(sessionStorage.getItem(GESCHENK_KEY)); } catch { /* egal */ }
@@ -444,8 +446,13 @@ function setupEmpfang(g) {
       <button type="button" class="ghost compact" data-geschenk-gps>📍 Mein Standort</button>
       <label>${g.tage.length > 1 ? 'Erster Tag' : 'Tag'} <input type="date" name="datum" required min="${isoTag(new Date())}" value="${samstag}"></label>
       <button type="submit" class="primary">Geschenk einlösen</button>
-    </form>`;
+    </form>
+    <div class="installieren" hidden></div>`;
   box.hidden = false;
+  installierKasten(box.querySelector('.installieren'), {
+    text: 'Leg die Goldroute zu deinen Apps, dann findest du dein Geschenk jederzeit wieder.',
+    iphone: 'Dein Geschenk öffnest du am iPhone weiter über den Link in deiner Nachricht.',
+  });
   const form = box.querySelector('form');
   let gps = null;
   form.elements.start.addEventListener('input', () => { gps = null; });

@@ -104,6 +104,7 @@
 
   <main>
     <section id="tab-start" class="panel" aria-labelledby="start-frage">
+      <section id="start-geschenk" class="start-geschenk" aria-label="Deine Geschenke" hidden></section>
       <aside id="wichtig" class="wichtig" aria-label="Gerade wichtig" hidden></aside>
       <ul class="vorhaben-liste">
         <li class="vorhaben" data-vorhaben="tanken">
@@ -154,6 +155,7 @@
           </button>
         </li>
       </ul>
+      <section id="start-installieren" class="installieren" aria-label="Goldroute als App" hidden></section>
       <p class="start-fuss">Kostenlos · ohne Konto · ohne Werbung</p>
     </section>
 
@@ -756,7 +758,9 @@
   </dialog>
 
   <script type="module" src="/datenschutz-zustimmung.js"></script>
+  <script type="module" src="/installieren.js"></script>
   <script type="module" src="/spitzname.js"></script>
+  <script type="module" src="/geschenk-merken.js"></script>
   <script src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/app.js"></script>
   <script type="module" src="/start.js"></script>

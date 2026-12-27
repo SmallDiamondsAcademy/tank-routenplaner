@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { packe, entpacke, ausHash, ausTour, kartenLink, planLink, nachricht, whatsappLink, mitFrischenDaten, umkreis, gegendVon, skizze, linie, GRUSS_MAX, NAME_MAX, GRUESSE } from '../public/geschenk-core.js';
 import { geschenkAnlass } from '../public/datenschutz-zustimmung.js';
+import { GESCHENKE_KEY, gemerkteGeschenke, merkeGeschenk, vergissGeschenk } from '../public/geschenk-merken.js';
+import { AUSGEBLENDET_KEY, INSTALLIERT_KEY, schritte } from '../public/installieren.js';
 import { karteHtml } from '../public/geschenk-bild.js';
 
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
@@ -92,4 +94,26 @@ test('Öffentlicher Link /#verschenken: neue Nutzer sehen die Erklärseite, ihr 
   assert.ok(geschenkAnlass('#verschenken-los') && geschenkAnlass('#geschenk=abc0'));
   assert.equal(geschenkAnlass('#einkauf'), '');
   assert.ok(lies('sw.js').includes("'/verschenken.html'"));
+});
+
+test('Erhaltene Geschenke: merken, neuestes zuerst, höchstens fünf, entfernen', () => {
+  const m = new Map();
+  const st = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
+  for (let i = 0; i < 7; i++) merkeGeschenk({ ...G, von: `Nr ${i}` }, st);
+  merkeGeschenk({ ...G, von: 'Nr 4' }, st);
+  assert.deepEqual(gemerkteGeschenke(st).map((x) => x.g.von), ['Nr 4', 'Nr 6', 'Nr 5', 'Nr 3', 'Nr 2']);
+  gemerkteGeschenke(st).forEach((x) => vergissGeschenk(x.code, st));
+  assert.equal(m.size, 0);
+  st.setItem(GESCHENKE_KEY, '["kaputt0", 3, null]');
+  assert.deepEqual(gemerkteGeschenke(st), []);
+  assert.ok(geschenkAnlass('', true), 'neu in der App und Geschenk gemerkt: keine Tank-Vorstellung');
+});
+
+test('Startbildschirm: Schritte je Gerät, Geschenkseite ist installierbar', () => {
+  assert.match(schritte('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0)').join(' '), /Safari/);
+  assert.match(schritte('Mozilla/5.0 (Linux; Android 15) Chrome/140').join(' '), /Chrome/);
+  assert.match(schritte('Mozilla/5.0 (iPhone) [FBAN/FBIOS;FBAV/500]').join(' '), /Im Browser öffnen/);
+  assert.match(lies('geschenk.html'), /rel="manifest"/);
+  for (const f of ['installieren.js', 'geschenk-merken.js']) assert.ok(lies('sw.js').includes(`'/${f}'`), f);
+  for (const k of [GESCHENKE_KEY, INSTALLIERT_KEY, AUSGEBLENDET_KEY]) assert.ok(lies('datenschutz.html').includes(k), k);
 });

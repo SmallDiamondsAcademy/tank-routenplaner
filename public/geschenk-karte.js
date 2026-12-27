@@ -1,6 +1,8 @@
 // Seite /geschenk: Paket antippen, auspacken, Karte lesen. Liest nur den Teil hinter dem # und lädt nichts nach.
 import { entpacke, planLink } from './geschenk-core.js';
 import { karteHtml } from './geschenk-bild.js';
+import { merkeGeschenk } from './geschenk-merken.js';
+import { installierKasten } from './installieren.js';
 import { flockenZahl } from './schnee-core.js';
 
 const main = document.querySelector('#geschenk');
@@ -47,10 +49,16 @@ function offen(g) {
   main.innerHTML = `<div class="gk-offen">${karteHtml(g)}
     <div class="gk-knoepfe">
       <a class="gk-knopf" href="${planLink(g)}">Tag aussuchen und planen</a>
+      <div class="gk-installieren" hidden></div>
       <a class="gk-knopf leise" href="/verschenken">Auch Zeit verschenken</a>
     </div>
     <p class="gk-klein">Die Goldroute ist kostenlos und braucht keine Anmeldung. Vor der Fahrt siehst du die aktuellen Öffnungszeiten.</p>
     <p class="gk-klein">Den Gruß hat geschrieben, wer dir den Link geschickt hat. Er steht nur im Link und ist nicht bei uns gespeichert.</p></div>`;
+  installierKasten(main.querySelector('.gk-installieren'), {
+    knopf: 'gk-knopf leise',
+    vorher: () => merkeGeschenk(g), // liegt dann beim ersten Öffnen der App auf der Startseite
+    iphone: 'Dein Geschenk öffnest du weiter über den Link in deiner Nachricht.',
+  });
   const h = main.querySelector('h1');
   h.tabIndex = -1;
   h.focus({ preventScroll: true });
