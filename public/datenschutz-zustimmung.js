@@ -7,6 +7,7 @@
 // Andere Module warten mit `await datenschutzBereit()`, bevor sie von selbst etwas laden (z. B. geteilte Fahrt, Einführung).
 
 import { speichereName } from './spitzname.js';
+import { gemerkteGeschenke } from './geschenk-merken.js';
 
 export const DATENSCHUTZ_KEY = 'tankplaner-datenschutz';
 /** Stand der Datenschutzerklärung. Muss zu „Stand“ in public/datenschutz.html passen. */
@@ -51,9 +52,9 @@ export function nurBestaetigungFehlt(gespeichert) {
 }
 
 /** Wer mit einem Geschenk-Link kommt, sieht statt der Tank-Vorstellung gleich den letzten Schritt mit diesem Satz. */
-export function geschenkAnlass(hash = '') {
+export function geschenkAnlass(hash = '', gemerkt = false) {
   if (hash === '#verschenken-los') return 'Gleich kannst du Zeit verschenken';
-  if (hash.startsWith('#geschenk=')) return 'Gleich geht es zu deinem Geschenk';
+  if (hash.startsWith('#geschenk=') || gemerkt) return 'Gleich geht es zu deinem Geschenk';
   return '';
 }
 
@@ -145,7 +146,7 @@ function init() {
   // der Knopf dort führt mit #verschenken-los zurück in die App.
   if (!gespeichert && location.hash === '#verschenken') { location.replace('/verschenken'); return; }
   const startBeiBestaetigung = nurBestaetigungFehlt(gespeichert);
-  const geschenk = geschenkAnlass(location.hash);
+  const geschenk = geschenkAnlass(location.hash, gemerkteGeschenke().length > 0);
 
   const anzahl = SCHRITTE.length + 1;
   const box = document.createElement('div');

@@ -76,6 +76,24 @@ body[data-ansicht="start"].winter .top {
 .wichtig-tipp { padding: .75rem 0; }
 .wichtig-tipp + .wichtig-tipp { border-top: var(--hair); }
 .wichtig-tipp h4 { margin-bottom: .2rem; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+/* Erhaltenes Geschenk (ganz oben) und „Auf den Startbildschirm“ */
+.start-geschenk { position: relative; z-index: 1; margin: -3.2rem 0 0; padding: 1.05rem 1.15rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--amber); box-shadow: var(--shadow-lg); animation: rise .7s var(--ease) both; }
+.start-geschenk[hidden], .installieren[hidden], .installieren [hidden] { display: none; }
+.start-geschenk:not([hidden]) ~ .wichtig, .start-geschenk:not([hidden]) ~ .vorhaben-liste { margin-top: .9rem; }
+.start-geschenk h3, .installieren h3 { margin: 0 0 .3rem; font-family: var(--serif); font-size: 1.32rem; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-transform: none; color: var(--text); overflow-wrap: anywhere; }
+.start-geschenk p, .installieren p { margin: 0; font-size: .94rem; line-height: 1.5; }
+.sg-zeile + .sg-zeile { margin-top: 1rem; padding-top: 1rem; border-top: var(--hair); }
+.sg-knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+.sg-knoepfe .primary { flex: 1 1 10rem; width: auto; margin: 0; }
+.installieren { position: relative; margin-top: 1.1rem; padding: 1.05rem 1.15rem; border-radius: var(--radius); background: var(--card); border: var(--hair); box-shadow: var(--shadow); }
+.installieren h3 { padding-right: 2.4rem; }
+.installieren .inst-knopf { width: 100%; min-height: 48px; margin-top: .8rem; }
+.installieren .inst-schritte { margin-top: .8rem; }
+.installieren ol { margin: .4rem 0; padding-left: 1.3rem; font-size: .94rem; line-height: 1.5; }
+.installieren li + li { margin-top: .3rem; }
+.installieren .inst-status:not(:empty) { margin-top: .7rem; font-weight: 650; }
+.inst-zu { position: absolute; top: .4rem; right: .4rem; width: 44px; height: 44px; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; }
+.genuss-geschenk .installieren { padding: 1rem 0 0; border: 0; border-top: 1px solid var(--gold-2); border-radius: 0; background: none; box-shadow: none; }
 .start-fuss { margin: 1.3rem 0 .4rem; text-align: center; font-size: .84rem; color: var(--muted); }
 
 #tour, #markt, #genuss, #ueberraschung { scroll-margin-top: 1rem; }
