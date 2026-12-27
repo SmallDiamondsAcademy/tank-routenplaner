@@ -49,7 +49,7 @@ export function erstelleSicherung(storage = globalThis.localStorage, { mitAdmin 
 
 export function dateiName(jetzt = new Date()) {
   const d = jetzt.toISOString().slice(0, 10);
-  return `tankplaner-sicherung-${d}.json`;
+  return `goldroute-sicherung-${d}.json`;
 }
 
 /** Text-Code zum Kopieren: dieselben Daten, kompakt als Base64 (UTF-8-sicher). */

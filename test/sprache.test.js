@@ -38,6 +38,7 @@ test('versteht Befehle', () => {
 
 test('Hilfsfunktionen', () => {
   assert.equal(normalisiere('  Okay, bitte Route planen!  '), 'route planen');
+  assert.equal(normalisiere('Hey Goldroute, Tanken'), 'tanken');
   assert.equal(ortName('den haag'), 'Den Haag');
   assert.equal(ortName('sankt augustin'), 'Sankt Augustin');
   assert.match(bestaetigung(verstehe('von Bochum nach Venlo')), /von Bochum nach Venlo/);

@@ -1,6 +1,6 @@
-# Tank- und Routenplaner
+# Goldroute
 
-Tankplaner, um den Preisen ein Schnippchen zu schlagen.
+Günstig tanken auf der Route und direkt beim Erzeuger einkaufen (früher „Tankplaner“).
 
 Web-App, die für eine frei gewählte Strecke die günstigste Tankstelle findet, den Umweg mit einrechnet und zeigt, ob sich Tanken in den Niederlanden lohnt. Führt die Route in die Niederlande, zeigt sie außerdem, was man dort günstiger einkaufen kann und was nicht.
 
