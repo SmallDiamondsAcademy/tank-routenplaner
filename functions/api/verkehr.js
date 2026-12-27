@@ -35,7 +35,7 @@ export async function onRequestPost({ request, env }) {
   const route = prepareRoute(coords, clampNumber(body.distanceKm, 0, 5000, 0));
   let partial = false;
   const results = await Promise.all(roads.map((road) =>
-    cached(`autobahn:v1:${road}`, ROAD_TTL, () => fetchRoad(road))
+    cached(`autobahn:v2:${road}`, ROAD_TTL, () => fetchRoad(road))
       .then((r) => r.value)
       .catch(() => { partial = true; return null; })));
   if (!results.some(Boolean)) return json({ messages: [], roads, partial: true, unavailable: true, fetchedAt });

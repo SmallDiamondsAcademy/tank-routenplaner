@@ -181,12 +181,14 @@ export function stauMinuten(messages = [], vonKm = 0, bisKm = Infinity) {
     if (ende < vonKm || m.km > bisKm) continue;
     const rest = m.km < vonKm && m.lengthKm > 0 ? (ende - vonKm) / m.lengthKm : 1;
     const min = m.delayMin * rest;
-    if (letzte && m.km < letzte.ende) {
+    // Aneinandergrenzende Staus überlappen durch Rundung oft um 100 m: Das ist noch keine doppelte Meldung.
+    const kurz = letzte && Math.min(m.lengthKm || 0, letzte.ende - letzte.km);
+    if (letzte && Math.min(ende, letzte.ende) - m.km > kurz / 2 - 1e-9 && m.km < letzte.ende - 0.15) {
       if (min > letzte.min) { summe += min - letzte.min; letzte.min = min; }
       letzte.ende = Math.max(letzte.ende, ende);
     } else {
       summe += min;
-      letzte = { ende, min };
+      letzte = { km: m.km, ende, min };
     }
   }
   return Math.round(summe);
