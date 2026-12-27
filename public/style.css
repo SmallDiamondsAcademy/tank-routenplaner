@@ -740,6 +740,8 @@ body.live-on .tabs { display: none; }
 .genuss-knoepfe a.button-link { justify-content: center; border-radius: 14px; text-align: center; }
 .genuss-nr { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--gold); border: 2px solid var(--gold); font: 700 14px/1 var(--sans); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
 .laden-zeile { margin: .45rem 0; padding: .45rem .65rem; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-line); font-size: .9rem; }
+.lade-info { margin: .35rem 0; line-height: 1.5; }
+.lade-info .meta { margin: 0; padding: 0; }
 .laden-schalter { width: fit-content; margin: .5rem 0; }
 .laden-pin { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #1d5a49; font-size: 12px; line-height: 1; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
 .fest-box { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }

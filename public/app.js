@@ -8,7 +8,7 @@ import { setupMarktsuche } from './marktsuche.js';
 import { setupSpezial } from './spezial.js';
 import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm, istElektro, AKKU_GRENZEN, DEFAULT_AKKU } from './auto.js';
 import { setLadenAn, ladenAn } from './laden.js';
-import { ladePrices, ladeplanHtml } from './ladeplan.js';
+import { holeStoppInfos, ladePrices, ladeplanHtml } from './ladeplan.js';
 import { ANHAENGER, mitAnhaenger } from './gespann-core.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive, liveActive, resumeLive, losfahren, unlockAudio, RESUME_KEY } from './live.js';
@@ -241,6 +241,9 @@ async function planeRoute(index) {
   render({ start, end, route, prices, fuel: auto.fuel, auto, fill });
   renderRoutenwahl(prices);
   lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm, inputs: { start: data.start, end: data.end } };
+  if (elektro && prices.ladeplan?.stopps.length) {
+    holeStoppInfos(prices.ladeplan).then((ok) => { if (ok && lastTrip?.prices === prices) renderLadeplan(prices); });
+  }
   renderShare();
   renderMerken();
   $('#shared-hint').hidden = true;

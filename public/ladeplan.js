@@ -1,8 +1,9 @@
 // Ladestopps für E-Autos: holt die Schnelllader entlang der Strecke von unserem eigenen Server und zeigt den Ladeplan.
-// Gerechnet wird auf diesem Gerät. Keine Preise, keine Belegung: Dafür gibt es keine verlässliche freie Quelle.
+// Gerechnet wird auf diesem Gerät. Preise und frei/belegt kommen danach dazu (ladepreise.js).
 import { standorteUm, LADEN_HINWEIS } from './laden.js';
 import { FUSS_M, fussMin, saeuleText } from './laden-core.js';
 import { anDerStrecke, planeLadestopps, WEG_KM } from './ladeplan-core.js';
+import { infoHtml, statusText, preisText, ladeInfos, PREIS_HINWEIS } from './ladepreise.js';
 import { buildTrack, haversineKm } from './live-core.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,6 +38,11 @@ export async function ladePrices({ route, rangeKm, auto }) {
   }
 }
 
+/** Preise und frei/belegt für alle Stopps samt Ausweichsäulen holen, Stopps zuerst. */
+export const holeStoppInfos = (plan) => ladeInfos([...plan.stopps, ...plan.stopps.flatMap((s) => s.ersatz || [])]);
+
+const ersatzInfo = (e) => [statusText(e.info) && `gerade ${statusText(e.info)}`, preisText(e.info)].filter(Boolean).map((t) => `, ${t}`).join('');
+
 export const stoppText = (s) => `von ${s.vonProzent} auf ${s.bisProzent} %, etwa ${s.minuten} Minuten`;
 
 const saeule = (s) => esc(saeuleText({ kw: s.kw, punkte: s.punkte }));
@@ -55,7 +61,7 @@ export function ladeplanHtml(p, hoefe = []) {
   const km = l.reichweiteKm.toLocaleString('de-DE');
   const annahme = p.angenommen
     ? `<p class="meta">Ohne Restreichweite rechnen wir mit 80 % Ladung, das sind etwa ${km} km. Genauer wird es, wenn du oben deine Restreichweite einträgst.</p>` : '';
-  const fuss = `<p class="meta small">Ladezeiten sind geschätzt. Bei Kälte, Wind und hohem Tempo braucht dein Auto mehr. ${LADEN_HINWEIS}</p>`;
+  const fuss = `<p class="meta small">Ladezeiten sind geschätzt. Bei Kälte, Wind und hohem Tempo braucht dein Auto mehr. ${LADEN_HINWEIS} ${PREIS_HINWEIS}</p>`;
   if (l.reicht) {
     return `${kopf}<p class="getankt-ok"><strong>✅ Du kommst ohne Ladestopp an.</strong></p>
       <p>${km} km Reichweite reichen für ${p.routeKm.toLocaleString('de-DE')} km. Am Ziel sind noch etwa ${l.ankunftProzent} % im Akku.</p>${annahme}`;
@@ -70,7 +76,8 @@ export function ladeplanHtml(p, hoefe = []) {
         ${saeule(s)}<br>
         Laden ${stoppText(s)}.
         <a href="${karte(s)}" target="_blank" rel="noopener">Zur Säule</a>
+        ${infoHtml(s, esc)}
         ${hofZeile(s, hoefe)}
-        ${s.ersatz?.length ? `<div class="meta small">Falls belegt: ${s.ersatz.map((e) => `<a href="${karte(e)}" target="_blank" rel="noopener">${esc(e.brand)}</a>, ${e.kw} kW, bei km ${Math.round(e.routeKm)}`).join(' oder ')}.</div>` : ''}
+        ${s.ersatz?.length ? `<div class="meta small">Falls belegt: ${s.ersatz.map((e) => `<a href="${karte(e)}" target="_blank" rel="noopener">${esc(e.brand)}</a>, ${e.kw} kW, bei km ${Math.round(e.routeKm)}${ersatzInfo(e)}`).join(' oder ')}.</div>` : ''}
       </li>`).join('')}</ol>` : ''}${annahme}${fuss}`;
 }

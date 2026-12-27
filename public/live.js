@@ -21,6 +21,7 @@ import {
 } from './getankt.js';
 import { loadAuto, saveAuto, fullRangeKm, AKKU_GRENZEN } from './auto.js';
 import { holeLadeplan, stoppText } from './ladeplan.js';
+import { ladeInfos, nichtsFrei, preisText, statusText } from './ladepreise.js';
 import { saeuleText } from './laden-core.js';
 import { ladeMinuten } from './ladeplan-core.js';
 import { ANHAENGER, laenderNahe, fahrzeugLimit, gespannWarnText, mitAnhaenger } from './gespann-core.js';
@@ -75,7 +76,7 @@ const NOTE_MS = 12000;
 let trip = null; // { route, prices, start, end, fuel, settings }
 let s = null; // Zustand der laufenden Fahrt
 
-// E-Auto: Ladestopps statt Tankstopps, keine Preise. Geplant wird auf dem Gerät (ladeplan.js).
+// E-Auto: Ladestopps statt Tankstopps. Geplant wird auf dem Gerät (ladeplan.js).
 const elektro = () => trip?.fuel === 'elektro';
 
 export function setTrip(t) {
@@ -101,7 +102,7 @@ function elektroStartText(enough, targets) {
   if (enough) return 'Deine Reichweite reicht bis zum Ziel. Die Karte folgt dir und lotst dich direkt hin. Mit dem Knopf „Laden“ suchst du jederzeit einen Schnelllader.';
   if (!targets.length) return 'Die Karte folgt dir und lotst dich mit Abbiegehinweisen zum Ziel. Ein Ladestopp ist noch nicht eingeplant. Mit dem Knopf „Andere Säule“ sucht die App unterwegs neu.';
   return `Die Karte folgt dir und lotst dich ${targets.length > 1 ? `über deine ${targets.length} Ladestopps` : `über den Ladestopp <strong>${esc(targets[0].brand)}</strong>`} zum Ziel.
-    Vor der Säule meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt. Ist sie belegt, tippst du auf „Andere Säule“.`;
+    Vor der Säule meldet sie sich 10 km, 3 km und kurz vor der Ausfahrt. Ist sie belegt, sagt sie Bescheid, soweit der Betreiber es meldet. Dann tippst du auf „Andere Säule“.`;
 }
 
 // ---------- „Unterwegs beim Hof einkaufen“ ----------
@@ -655,6 +656,7 @@ function update(point) {
   s.turnDistKm = s.turn ? Math.max(0, s.turn.km - s.progressKm) : null;
   if (s.turn && pos.offRouteKm <= REROUTE_OFF_KM * 1.5) checkTurn(s.turn);
 
+  if (target && elektro()) pruefeSaeule(target);
   if (target && onRoute) checkStage(target);
   checkRange();
   checkHofStop(point);
@@ -1119,6 +1121,24 @@ async function neueLadestopps(grund) {
   }
 }
 
+// Ab 40 km vor der Säule alle 3 Minuten nachsehen, ob noch etwas frei ist und was der Strom kostet.
+const SAEULE_AB_KM = 40;
+const SAEULE_ALLE_MS = 3 * 60000;
+async function pruefeSaeule(t) {
+  if (s.distKm > SAEULE_AB_KM || Date.now() - (t.infoAt || 0) < SAEULE_ALLE_MS) return;
+  t.infoAt = Date.now();
+  const fahrt = s;
+  if (!(await ladeInfos([t])) || s !== fahrt || s.target !== t) return;
+  // Nur einmal je Säule melden, und erst wenn sie nah genug ist, dass es zählt.
+  if (nichtsFrei(t.info) && s.distKm <= 15 && !t.vollGemeldet) {
+    t.vollGemeldet = true;
+    banner(`${t.brand}: ${statusText(t.info)}. Mit „Andere Säule“ suche ich eine neue.`, 'warn', NOTE_MS);
+    say('An der nächsten Ladesäule ist gerade nichts frei.', 'neues-ziel');
+  }
+  renderPanel();
+}
+const saeuleInfo = (t) => [statusText(t.info), preisText(t.info) && `${preisText(t.info)} ohne Vertrag`].filter(Boolean).join(' · ');
+
 // Die Reichweite reicht, trotzdem laden: Gesucht wird, als käme man nur noch gut 40 km weit. Die Ladezeit rechnet mit dem echten Ladestand.
 async function wunschStopp({ track, auto, rw }) {
   const voll = fullRangeKm(auto);
@@ -1383,9 +1403,10 @@ function checkStage(target) {
   const liters = target.steps > 1 && target.step === 1 ? `nur ${target.liters} Liter` : 'volltanken';
   const priceText = elektro() ? '' : `${target.estimated ? 'ca. ' : ''}${price3(target.price)} €/l`;
   const dort = elektro() ? `Laden ${stoppText(target)}` : '';
+  const info = elektro() && saeuleInfo(target) ? ` ${saeuleInfo(target)}.` : '';
   const texts = elektro() ? {
-    vorschau: [`In ${km1(s.distKm)} km: ${name}, bis ${target.kw} kW. ${dort}.`, `In ${Math.round(s.distKm)} Kilometern laden bei ${name}.`],
-    bald: [`In ${km1(s.distKm)} km abfahren: ${name}, bis ${target.kw} kW.`, `In ${Math.max(1, Math.round(s.distKm))} Kilometern abfahren zur Ladesäule ${name}.`],
+    vorschau: [`In ${km1(s.distKm)} km: ${name}, bis ${target.kw} kW. ${dort}.${info}`, `In ${Math.round(s.distKm)} Kilometern laden bei ${name}.`],
+    bald: [`In ${km1(s.distKm)} km abfahren: ${name}, bis ${target.kw} kW.${info}`, `In ${Math.max(1, Math.round(s.distKm))} Kilometern abfahren zur Ladesäule ${name}.`],
     jetzt: [`Jetzt abfahren: ${name}. ${dort}.`, `Jetzt abfahren zur Ladesäule ${name}. Etwa ${target.minuten} Minuten laden.`],
   } : {
     vorschau: [`In ${km1(s.distKm)} km: ${name}, ${priceText}. Dort ${liters}.`, `In ${Math.round(s.distKm)} Kilometern tanken bei ${name}.`],
@@ -1575,7 +1596,7 @@ function announceTraffic() {
 
 // Spritpreis für die Umweg-Rechnung: Preis des Tankziels, sonst des Tankplans, sonst Richtwert.
 function fuelPrice() {
-  if (elektro()) return 0; // Beim E-Auto zählt für den Umweg nur die Zeit, Ladepreise kennen wir nicht.
+  if (elektro()) return 0; // Beim E-Auto zählt für den Umweg nur die Zeit, der Strom kostet dafür kaum mehr.
   const p = trip?.prices || {};
   return s?.targets?.[0]?.price ?? p.plan?.stops?.[0]?.station?.price ?? p.stations?.[0]?.price ?? p.deAverage?.price ?? 1.75;
 }
@@ -1795,6 +1816,7 @@ function renderPanel() {
         <strong>⚡ ${esc(t.brand)}</strong>
         <span class="meta">${esc(saeuleText({ kw: t.kw, punkte: t.punkte }))}</span>
         <span class="meta">Laden ${t.vonProzent} auf ${t.bisProzent} %, ca. ${t.minuten} min</span>
+        ${saeuleInfo(t) ? `<span class="meta">${saeuleInfo(t)}</span>` : ''}
       </div>
       <div class="live-dist"><strong>${km1(s.distKm)}</strong><span>km</span>${eta != null ? `<small>ca. ${eta} min</small>` : ''}</div>`;
   } else if (t) {
