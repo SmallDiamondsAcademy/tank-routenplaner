@@ -5,6 +5,8 @@ import { packe, entpacke, ausHash, ausTour, kartenLink, planLink, nachricht, wha
 import { geschenkAnlass } from '../public/datenschutz-zustimmung.js';
 import { GESCHENKE_KEY, gemerkteGeschenke, merkeGeschenk, vergissGeschenk } from '../public/geschenk-merken.js';
 import { AUSGEBLENDET_KEY, INSTALLIERT_KEY, schritte } from '../public/installieren.js';
+import { entschluessele, holeGeschenk, istKurz, kennung, linkFuer, neuerCode, verschluessele } from '../public/geschenk-kurz.js';
+import { onRequestGet, onRequestPost } from '../functions/api/geschenk.js';
 import { karteHtml } from '../public/geschenk-bild.js';
 
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
@@ -116,4 +118,41 @@ test('Startbildschirm: Schritte je Gerät, Geschenkseite ist installierbar', () 
   assert.match(lies('geschenk.html'), /rel="manifest"/);
   for (const f of ['installieren.js', 'geschenk-merken.js']) assert.ok(lies('sw.js').includes(`'/${f}'`), f);
   for (const k of [GESCHENKE_KEY, INSTALLIERT_KEY, AUSGEBLENDET_KEY]) assert.ok(lies('datenschutz.html').includes(k), k);
+});
+
+test('Kurzer Link: Server sieht nur Verschlüsseltes, Empfänger bekommt alles zurück', async () => {
+  const m = new Map();
+  const env = { ALARME: { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); } } };
+  const gesendet = [];
+  const server = async (pfad, init = {}) => {
+    gesendet.push(pfad + (init.body || ''));
+    const request = new Request(`https://x.test${pfad}`, { method: init.method, body: init.body, headers: { 'cf-connecting-ip': '1.1.1.1' } });
+    return init.method === 'POST' ? onRequestPost({ request, env }) : onRequestGet({ request, env });
+  };
+  const link = await linkFuer('https://goldroute.smalldiamonds.de', G, server);
+  assert.ok(link.length <= 60, link);
+  const code = new URL(link).hash.slice(1);
+  assert.ok(istKurz(code) && !istKurz(packe(G)));
+  assert.equal(entpacke(code), null, 'kurze und lange Links verwechseln sich nie');
+  assert.deepEqual(await holeGeschenk(code, server), G);
+  assert.ok(!gesendet.join().includes(code), 'der Code geht nie an den Server');
+  assert.doesNotMatch([...m.values()].join(), /Käthe|Jürgen/);
+  assert.equal(await linkFuer('https://goldroute.smalldiamonds.de', G, server), link, 'gleicher Inhalt, gleicher Link');
+  assert.equal(await holeGeschenk(neuerCode(), server), null);
+  assert.equal(await entschluessele(neuerCode(), await verschluessele(code, G)), null);
+  assert.notEqual(await kennung(code), await kennung(neuerCode()));
+  const anders = { ...G, von: 'Ohne Netz' };
+  for (const kaputt of [async () => { throw new Error('offline'); }, async () => new Response('{}', { status: 429 })]) {
+    assert.deepEqual(entpacke(new URL(await linkFuer('https://x.test', anders, kaputt)).hash.slice(1)), anders, 'dann der lange Link');
+  }
+  await assert.rejects(holeGeschenk(code, async () => new Response('{}', { status: 503 })));
+});
+
+test('Kurzer Link: Unsinn wird abgelehnt, das größte Geschenk passt', async () => {
+  const env = { ALARME: { get: async () => null, put: async () => {} } };
+  const sende = (body) => onRequestPost({ env, request: new Request('https://x.test/api/geschenk', { method: 'POST', body: JSON.stringify(body) }) });
+  for (const b of [null, {}, { id: 'x', daten: 'a'.repeat(50) }, { id: 'a'.repeat(22), daten: '<b>'.repeat(50) }, { id: 'a'.repeat(22), daten: 'a'.repeat(8600) }]) assert.equal((await sende(b)).status, 400);
+  const voll = { ...G, gruss: 'ä'.repeat(GRUSS_MAX), tage: [0, 10].map((n) => [...Array(8)].map((_, i) => stopp(n + i, { name: 'Ü'.repeat(80) }))) };
+  const code = neuerCode();
+  assert.equal((await sende({ id: await kennung(code), daten: await verschluessele(code, voll) })).status, 200);
 });
