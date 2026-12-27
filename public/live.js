@@ -8,10 +8,11 @@ import './karte-popup.js';
 import {
   buildTrack, locate, targetsFrom, nextTarget, key, dueStage, rangeNow, rangeStatus,
   etaMitStau, liveZoom, ankunftUhr, zielKarteZeigen, bearing, pointAt, remainingCoords, bestAhead, haversineKm, OFF_ROUTE_KM,
-  turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenTurn,
+  turnText, turnAngle, nextStep, dueTurnCall, formatDistance, spokenDistance, spokenTurn, ohneNamen,
   VOICE_KEY, VOICE_LABELS, voiceLevelFrom, nextVoiceLevel, speaks, rangeForConsumption,
   schaetzeFortschritt, spokenTurnGeschaetzt, hintergrundText,
-  NORDEN_KEY, naechsterWinkel, drehKante, punktHoehe,
+  NORDEN_KEY, naechsterWinkel, drehKante, punktHoehe, kartenKurs,
+  stepsAufStrecke, vorbereitungText, manoeverEndeKm, turnStages,
 } from './live-core.js';
 import { fetchTraffic, verkehrPin, stauLinien } from './verkehr.js';
 import { fetchWetter, wetterPins } from './wetter.js';
@@ -34,6 +35,7 @@ import { stoppsEinordnen } from './genuss-core.js';
 import {
   tileOf, tilesNear, matchWay, limitOf, createWatch, watchStep, OVER_FACTOR, TEMPO_KEY,
 } from './tempo-core.js';
+import { spurHilfe, abfahrtInfo, einordnen } from './spur-core.js';
 import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine,
   stauMinuten, imStau } from './verkehr-core.js';
@@ -223,7 +225,7 @@ export function setupLive() {
   window.addEventListener('hofliste', renderEinkauf);
   window.addEventListener('tankplaner:hoflaeden', renderEinkauf);
   $('#live-ende').addEventListener('click', stop);
-  $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; recenter(); toggleCenter(); dreheKarte(); } });
+  $('#live-mitte').addEventListener('click', () => { if (s) { s.follow = true; toggleCenter(); kartenGroesse(); recenter(); } });
   $('#live-kompass').addEventListener('click', toggleNorden);
   window.addEventListener('resize', () => { if (s) { kartenGroesse(); recenter(); } });
   $('#live-ton').addEventListener('click', cycleVoice);
@@ -279,7 +281,9 @@ async function start(simulate, restore = null, hofVorab = null) {
     idx: null,
     progressKm: 0,
     baseKm: 0, // auf früheren Routen (vor einer Neuberechnung) gefahrene km
-    steps: route.steps || [],
+    steps: stepsAufStrecke(route.steps, track),
+    // Fahrspuren: Straßenstücke unter der Route (je 20 m), aktuelle Empfehlung, Vorbereitung nach dem Abbiegen.
+    wegSpeicher: new Map(), spur: null, einordnen: null, turnIdx: null, vorbereiten: null, angekuendigt: null,
     viaLegs: 0,
     turnFired: new Map(),
     offCount: 0,
@@ -514,8 +518,8 @@ function schaetzTick() {
   const prev = s.steps.slice(0, turn.index).reverse().find((st) => st.type !== 11 && st.type !== 6);
   const stage = dueTurnCall(distKm, s.speedKmh, f, { type: turn.type, gapKm: prev ? turn.km - prev.km : Infinity, level: s.voice });
   if (stage) {
-    fired.add('frueh');
-    if (stage.id === 'jetzt') fired.add('jetzt-g');
+    if (stage.id !== 'jetzt') fired.add(stage.id);
+    else fired.add('jetzt-g');
     const text = spokenTurnGeschaetzt(turn, { stageId: stage.id, distKm, viaLegs: s.viaLegs });
     say(`${text}.`, 'abbiegen', true);
     navigator.vibrate?.(SOUNDS.bald.vibrate);
@@ -624,6 +628,7 @@ function update(point) {
     s.progressKm = Math.max(s.progressKm, pos.routeKm);
   }
   s.offRouteKm = pos.offRouteKm;
+  s.routeKm = pos.routeKm;
   s.point = point;
   s.offCount = pos.offRouteKm > REROUTE_OFF_KM ? s.offCount + 1 : 0;
   if (!s.simulate && !s.navigating && (s.offCount >= 3 || s.needReroute) && s.reroutes < REROUTE_MAX
@@ -654,7 +659,11 @@ function update(point) {
   s.rangeLeftKm = rangeNow(s.startRangeKm, s.baseKm + s.progressKm, s.odometerKm);
   s.turn = nextStep(s.steps, s.progressKm);
   s.turnDistKm = s.turn ? Math.max(0, s.turn.km - s.progressKm) : null;
-  if (s.turn && pos.offRouteKm <= REROUTE_OFF_KM * 1.5) checkTurn(s.turn);
+  spurenUpdate();
+  if (s.turn && pos.offRouteKm <= REROUTE_OFF_KM * 1.5) {
+    checkTurn(s.turn);
+    checkVorbereitung(s.turn);
+  }
 
   if (target && elektro()) pruefeSaeule(target);
   if (target && onRoute) checkStage(target);
@@ -714,7 +723,7 @@ async function loadTile(id) {
     || Date.now() - (t.failedAt.get(id) || 0) < TEMPO_RETRY_MS) return;
   t.loading.add(id);
   try {
-    const res = await fetch(`/api/tempo?t=${encodeURIComponent(id)}`);
+    const res = await fetch(`/api/tempo?t=${encodeURIComponent(id)}&v=3`);
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     if (s?.tempo === t) t.tiles.set(id, data.ways || []);
@@ -733,6 +742,10 @@ function tempoLoad(point, onRoute) {
       const ahead = Math.min(s.track.totalKm, s.progressKm + km);
       ids.push(tileOf(pointAt(s.track, ahead).point));
       if (ahead >= s.track.totalKm) break;
+    }
+    // Die nächsten zwei Manöver: Ist es eine Ausfahrt, was steht auf dem Schild, welche Spur?
+    for (const t of [s.turn, s.turn && nextStep(s.steps, s.turn.km + 0.001)]) {
+      if (t) for (const d of [-0.1, 0.1]) ids.push(...tilesNear(pointAt(s.track, t.km + d).point, 25));
     }
   }
   for (const id of new Set(ids)) loadTile(id);
@@ -932,7 +945,9 @@ function useRoute(route, from, viaLegs) {
   // Bisher gefahrene km festhalten, damit die Restreichweite stimmt.
   s.baseKm += s.progressKm;
   s.track = buildTrack(route.coords, route.distanceKm);
-  s.steps = route.steps || [];
+  s.steps = stepsAufStrecke(route.steps, s.track);
+  s.wegSpeicher = new Map();
+  s.spur = null; s.einordnen = null; s.turnIdx = null; s.vorbereiten = null; s.angekuendigt = null;
   s.viaLegs = viaLegs;
   s.turnFired = new Map();
   s.offCount = 0;
@@ -975,15 +990,65 @@ function checkTurn(turn) {
   const gapKm = prev ? turn.km - prev.km : Infinity;
   const stage = dueTurnCall(s.turnDistKm, s.speedKmh, fired, { type: turn.type, gapKm, level: s.voice });
   if (!stage) return;
-  fired.add('frueh');
-  if (stage.id === 'jetzt') fired.add('jetzt');
-  let text = spokenTurn(turn, { stageId: stage.id, single: stage.single, distKm: s.turnDistKm, viaLegs: s.viaLegs });
+  const schonGenannt = fired.has('frueh');
+  fired.add(stage.id);
+  // Spur dazusagen, wenn sie eingetragen ist. „Rechts einordnen“ genügt einmal.
+  const spur = (s.spur && !s.spur.geradeaus ? s.spur.text : null) || (schonGenannt ? null : s.einordnen);
+  let text = spokenTurn(turn, { stageId: stage.id, single: stage.single, distKm: s.turnDistKm, viaLegs: s.viaLegs, spur, kurz: schonGenannt });
   // Folgt das nächste Manöver dicht darauf, kurz mit ansagen (ohne Straßennamen).
   const after = nextStep(s.steps, turn.km + 0.001);
-  if (stage.id === 'jetzt' && after && after.km - turn.km < 0.2 && after.type !== 10) {
-    text += `, danach ${turnText({ ...after, name: '' }, s.viaLegs).replace(/^./, (ch) => ch.toLowerCase())}`;
+  if (stage.id === 'jetzt' && after && after.km - turn.km < 0.35 && after.type !== 10) {
+    s.angekuendigt = after.index;
+    const m = after.km - turn.km < 0.1 ? '' : `${spokenDistance(after.km - turn.km).replace(/^In/, 'in')} `;
+    text += `, danach ${m}${turnText(ohneNamen(after), s.viaLegs).replace(/^./, (ch) => ch.toLowerCase())}`;
   }
-  say(`${text}.`, 'abbiegen', stage.id === 'jetzt');
+  say(`${text}.`, 'abbiegen', stage.id !== 'frueh');
+}
+
+// Gerade abgebogen oder abgefahren: gleich die nächste Anweisung zur Vorbereitung ansagen, mit Entfernung.
+// Nicht nach einer Neuberechnung (die bleibt still) und nicht bei „Nur Wichtiges“.
+function checkVorbereitung(turn) {
+  if (turn.index !== s.turnIdx) {
+    const vorher = s.turnIdx;
+    s.turnIdx = turn.index;
+    s.vorbereiten = vorher != null && turn.index > vorher && s.angekuendigt !== turn.index
+      ? { index: turn.index, abKm: manoeverEndeKm(s.steps, vorher) } : null;
+  }
+  if (!s.vorbereiten || s.progressKm < s.vorbereiten.abKm) return;
+  s.vorbereiten = null;
+  if (s.voice !== 'normal') return;
+  const text = vorbereitungText(turn, s.turnDistKm, s.speedKmh, s.viaLegs);
+  if (!text) return;
+  // Was gerade gesagt wurde, nicht gleich noch einmal ankündigen.
+  if (!s.turnFired.has(turn.index)) s.turnFired.set(turn.index, new Set());
+  for (const st of turnStages(s.speedKmh)) {
+    if (st.id !== 'jetzt' && s.turnDistKm < st.km * 1.6) s.turnFired.get(turn.index).add(st.id);
+  }
+  say(`${text}.`, 'abbiegen');
+}
+
+// ---------- Fahrspuren und Ausfahrten (OpenStreetMap, gleiche Kacheln wie das Tempolimit) ----------
+
+// Straßen an einem Punkt, oder null, solange dort eine Kachel fehlt.
+function wegeBei(punkt) {
+  const ids = tilesNear(punkt, 25);
+  return ids.every((id) => s.tempo.tiles.has(id)) ? ids.flatMap((id) => s.tempo.tiles.get(id)) : null;
+}
+
+function spurenUpdate() {
+  s.spur = null;
+  s.einordnen = null;
+  if (!s.turn || s.arrived || s.offRouteKm > REROUTE_OFF_KM) return;
+  // Ausfahrt und Schild einmal je Manöver nachschlagen, auch schon für das übernächste.
+  for (const t of [s.turn, nextStep(s.steps, s.turn.km + 0.001)]) {
+    const st = t && s.steps[t.index];
+    if (!st || st.schild) continue;
+    const info = abfahrtInfo(s.track, st, wegeBei, s.wegSpeicher);
+    if (info) s.steps[t.index] = { ...st, ...info, schild: true };
+  }
+  s.turn = { ...s.steps[s.turn.index], index: s.turn.index };
+  s.spur = spurHilfe({ track: s.track, progressKm: s.progressKm, turn: s.turn, wege: wegeBei, speicher: s.wegSpeicher });
+  if (s.turnDistKm <= (s.speedKmh > 80 ? 1.6 : 0.5)) s.einordnen = einordnen(s.track, s.turn, wegeBei, s.wegSpeicher);
 }
 
 // Nach dem Tanken: Reichweite anpassen. Volltanken → Reichweite unbekannt, keine Warnungen mehr.
@@ -1783,10 +1848,7 @@ function banner(text, kind = 'info', ms = 6000) {
 
 // ---------- Anzeige ----------
 
-function renderTurn() {
-  const el = $('#live-turn');
-  const t = s.turn;
-  if (!t || s.arrived) { el.hidden = true; return; }
+function turnIcon(t) {
   const ring = t.type === 7 || t.type === 8;
   const goal = t.type === 10;
   const icon = goal
@@ -1794,9 +1856,43 @@ function renderTurn() {
     : ring
       ? '<path d="M10 22v-5.5a5 5 0 1 1 5-5h6M18.5 9l2.5 2.5-2.5 2.5"/>'
       : '<path d="M12 21V6M6 11l6-6 6 6"/>';
+  const winkel = ring || goal ? 0 : t.abfahrt ? 45 : turnAngle(t.type);
+  return `<svg class="turn-icon" aria-hidden="true" viewBox="0 0 24 24" style="transform: rotate(${winkel}deg)">${icon}</svg>`;
+}
+
+// Pfeile einer Fahrspur wie auf der Straße. Links ist rechts gespiegelt.
+const SPUR_PFEIL = {
+  through: '<path d="M12 22V4M7.5 8.5 12 4l4.5 4.5"/>',
+  slight_right: '<path d="M10 22v-7l7-8M11 6.5h6.5V13"/>',
+  right: '<path d="M9 22v-7a4 4 0 0 1 4-4h7M16 7l4 4-4 4"/>',
+  sharp_right: '<path d="M8 22V8l9 8M17 10v6.5h-6.5"/>',
+  reverse: '<path d="M17 22V9a4.5 4.5 0 0 0-9 0v7M4.5 12.5 8 16l3.5-3.5"/>',
+};
+SPUR_PFEIL.merge_to_right = SPUR_PFEIL.slight_right;
+const pfeilSvg = (d) => (SPUR_PFEIL[d] || `<g transform="matrix(-1 0 0 1 24 0)">${SPUR_PFEIL[d.replace('left', 'right')] || ''}</g>`);
+
+function spurHtml() {
+  const hinweis = s.spur ? s.spur.text : s.einordnen;
+  if (!s.spur) return hinweis ? `<div class="spuren"><span class="spur-text">${esc(hinweis)}</span></div>` : '';
+  const text = s.spur.geradeaus ? `Geradeaus${hinweis ? `: ${hinweis}` : ''}` : hinweis || '';
+  const spuren = s.spur.spuren.map((l) => {
+    const andere = l.pfeile.filter((d) => d !== l.aktiv);
+    return `<i class="spur${l.gut ? ' gut' : ''}">${l.gesperrt ? '<small>Bus</small>' : `<svg viewBox="0 0 24 24">
+      <g class="neben">${andere.map(pfeilSvg).join('')}</g>${l.aktiv ? pfeilSvg(l.aktiv) : ''}</svg>`}</i>`;
+  }).join('');
+  return `<div class="spuren"><span class="spur-reihe" role="img" aria-label="${esc(text || 'Fahrspuren')}">${spuren}</span>${text ? `<span class="spur-text">${esc(text)}</span>` : ''}</div>`;
+}
+
+function renderTurn() {
+  const el = $('#live-turn');
+  const t = s.turn;
+  if (!t || s.arrived) { el.hidden = true; return; }
+  const danach = nextStep(s.steps, t.km + 0.001);
   el.innerHTML = `
-    <svg class="turn-icon" aria-hidden="true" viewBox="0 0 24 24" style="transform: rotate(${ring || goal ? 0 : turnAngle(t.type)}deg)">${icon}</svg>
-    <div class="turn-text"><strong>${formatDistance(s.turnDistKm)}</strong><span>${esc(turnText(t, s.viaLegs))}</span></div>`;
+    <div class="turn-haupt">${turnIcon(t)}
+    <div class="turn-text"><strong>${formatDistance(s.turnDistKm)}</strong><span>${esc(turnText(t, s.viaLegs))}</span></div></div>
+    ${spurHtml()}
+    ${danach ? `<div class="turn-danach"><span>Danach</span>${turnIcon(danach)}<span class="danach-text">${formatDistance(danach.km - t.km)} weiter: ${esc(turnText(danach, s.viaLegs))}</span></div>` : ''}`;
   el.hidden = false;
 }
 
@@ -1933,8 +2029,10 @@ function setupMap() {
   if (!window.L) return;
   const latlngs = s.track.coords.map(([lon, lat]) => [lat, lon]);
   if (!liveMap) {
-    liveMap = L.map('live-map', { zoomControl: false, attributionControl: true });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(liveMap);
+    liveMap = L.map('live-map', { zoomControl: false, attributionControl: true, touchZoom: 'center', scrollWheelZoom: 'center', doubleClickZoom: 'center' });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18, attribution: '© OpenStreetMap', updateWhenIdle: false, updateWhenZooming: false, keepBuffer: 3,
+    }).addTo(liveMap);
     // Wer die Karte verschiebt, will sich umsehen: dann Norden oben, bis „Zentrieren“ gedrückt wird.
     liveMap.on('dragstart', () => { if (s) { s.follow = false; toggleCenter(); dreheKarte(); } });
     // Infofenster (Tankstelle, Stau) aufrecht lesen: solange eins offen ist, steht die Karte nach Norden.
@@ -1952,7 +2050,7 @@ function setupMap() {
   trafficLayer = L.layerGroup().addTo(liveMap);
   detourLayer = L.layerGroup().addTo(liveMap);
   drawStations();
-  drehWinkel = 0; pfeilWinkel = 0; popupOffen = false;
+  drehWinkel = 0; pfeilWinkel = 0; popupOffen = false; kante = 0;
   kartenGroesse();
   setTimeout(() => { liveMap.invalidateSize(); liveMap.setView(latlngs[0], 15); kartenGroesse(); }, 0);
   toggleCenter();
@@ -2021,76 +2119,93 @@ function drawDetour(alt) {
 
 function moveMarker() {
   if (!liveMap || !s.point) return;
-  const ll = [s.point[1], s.point[0]];
+  const jetzt = Date.now();
+  // Bis zum nächsten Standort (meist 1 s) gleiten Karte und Drehung gleichmäßig weiter, statt zu springen.
+  const takt = s.bildAt ? Math.min(1.2, Math.max(0.3, (jetzt - s.bildAt) / 1000)) : 0.3;
+  s.bildAt = jetzt;
+  const bild = wagenPunkt(s.simulate ? 0 : takt);
+  s.bildPunkt = bild.point;
+  s.kurs = bild.kurs;
+  const ll = [bild.point[1], bild.point[0]];
   posMarker.setLatLng(ll);
-  const arrow = posMarker.getElement()?.querySelector('.live-arrow');
-  if (arrow) {
-    pfeilWinkel = naechsterWinkel(pfeilWinkel, s.heading);
-    arrow.style.transform = `rotate(${pfeilWinkel}deg)`;
-    arrow.style.opacity = s.heading == null ? '0' : '1';
-  }
-  if (s.idx != null) drivenLine.setLatLngs(s.track.coords.slice(0, s.idx + 1).map(([lon, lat]) => [lat, lon]).concat([ll]));
-  if (s.follow) recenter();
-  dreheKarte();
+  if (bild.idx != null) drivenLine.setLatLngs(s.track.coords.slice(0, bild.idx + 1).map(([lon, lat]) => [lat, lon]).concat([ll]));
+  $('#live').style.setProperty('--takt', `${takt}s`);
+  kartenGroesse();
+  if (s.follow) recenter(takt);
 }
 
-function recenter() {
+// Wo das Auto gezeichnet wird. Nah an der Route liegt es genau auf der Straße (GPS schwankt um einige Meter),
+// und zwar dort, wo es am Ende der Bewegung (`takt` Sekunden) sein wird. So hinkt die Karte nicht hinterher.
+function wagenPunkt(takt) {
+  const aufRoute = s.idx != null && !s.arrived && s.offRouteKm < 0.03 && Math.abs((s.routeKm ?? 0) - s.progressKm) < 0.05;
+  if (!aufRoute) return { point: s.point, idx: s.idx, kurs: s.heading };
+  const km = s.progressKm;
+  const strasse = bearing(pointAt(s.track, km - 0.005).point, pointAt(s.track, km + 0.015).point);
+  const kurs = km + 0.01 < s.track.totalKm ? kartenKurs(s.heading, strasse) : s.heading;
+  if (kurs !== strasse) return { point: s.point, idx: s.idx, kurs };
+  const voraus = Math.min(0.06, (s.speedKmh * takt) / 3600);
+  const { point, idx } = pointAt(s.track, Math.min(s.track.totalKm, km + voraus));
+  return { point, idx, kurs };
+}
+
+function recenter(takt = 0.3) {
   if (!liveMap || !s?.point) return;
+  const [lon, lat] = s.bildPunkt || s.point;
   // Schneller unterwegs weiter heraus, vor dem Abbiegen nah heran (siehe liveZoom).
   const zoom = liveZoom(s.speedKmh, s.turn && !s.arrived ? s.turnDistKm : null);
-  const ziel = zielPunkt();
-  const size = liveMap.getSize();
-  const px = liveMap.project([s.point[1], s.point[0]], zoom).subtract([ziel.x - size.x / 2, ziel.y - size.y / 2]);
-  liveMap.setView(liveMap.unproject(px, zoom), zoom, { animate: true });
+  // Das Auto steht in der Mitte des Kartenelements (siehe kartenGroesse), darum genügt die Kartenmitte.
+  if (zoom !== liveMap.getZoom()) liveMap.setView([lat, lon], zoom, { animate: true });
+  else liveMap.panTo([lat, lon], { animate: true, duration: takt, easeLinearity: 1, noMoveStart: true });
 }
 
-// Wo der eigene Punkt in der Karte stehen soll (Pixel im Kartenelement). Um genau diesen Punkt
-// dreht sich die Karte, damit das Auto beim Drehen fest an seinem Platz bleibt.
-function zielPunkt() {
-  const el = liveMap.getContainer();
+// Wo das Auto auf dem Bildschirm steht: waagerecht genau in der Mitte, senkrecht mitten in der freien Fläche.
+function wagenPlatz() {
   const live = $('#live').getBoundingClientRect();
-  const top = $('.live-top').getBoundingClientRect().bottom - live.top;
-  const bar = $('.live-bar').getBoundingClientRect().top - live.top;
-  const h = live.height;
-  const y = Math.max(h / 6, Math.min(h * 5 / 6, punktHoehe(top, bar, !nordenOben())));
-  return { x: live.width / 2 - el.offsetLeft, y: y - el.offsetTop };
+  const unten = $('.live-bar').getBoundingClientRect().top - live.top;
+  const oben = $('.live-top').getBoundingClientRect();
+  const hinweis = $('#live-turn');
+  const kante = (hinweis.hidden ? oben.top : hinweis.getBoundingClientRect().bottom) - live.top;
+  return { x: live.width / 2, y: Math.round(punktHoehe(kante, unten, oben.bottom - live.top)), breite: live.width, hoehe: live.height };
 }
 
-// ---------- Karte in Fahrtrichtung drehen (Auto fest, zeigt nach oben) ----------
-// Leaflet kann selbst nicht drehen. Darum dreht sich das ganze Kartenelement per CSS um den eigenen Punkt.
-// Damit dabei keine leeren Ecken entstehen, ist es im Drehmodus ein Quadrat so groß wie die Bildschirm-Diagonale.
+// ---------- Karte in Fahrtrichtung drehen (Auto fest in der Mitte, zeigt nach oben) ----------
+// Leaflet kann selbst nicht drehen. Darum dreht sich das ganze Kartenelement per CSS um seine Mitte, und genau
+// dort steht das Auto. Das Element ist ein Quadrat, das vom Auto aus bis in jede Bildschirmecke reicht, damit
+// beim Drehen nirgends eine leere Fläche bleibt. Das Auto selbst (#live-wagen) liegt fest über der Karte.
 // Preis-Fähnchen und Stau-Zeichen drehen über --gegen zurück und bleiben lesbar.
-let drehWinkel = 0; let pfeilWinkel = 0; let popupOffen = false;
+let drehWinkel = 0; let pfeilWinkel = 0; let popupOffen = false; let kante = 0;
 function nordenOben() {
   try { return localStorage.getItem(NORDEN_KEY) === 'an'; } catch { return false; }
 }
 function kartenGroesse() {
   if (!liveMap) return;
   const el = liveMap.getContainer();
-  const dreht = !nordenOben();
-  el.classList.toggle('dreht', dreht);
-  $('#live').classList.toggle('karte-dreht', dreht);
-  if (dreht) {
-    const live = $('#live').getBoundingClientRect();
-    const d = drehKante(live.width, live.height);
-    Object.assign(el.style, { width: `${d}px`, height: `${d}px`, left: `${(live.width - d) / 2}px`, top: `${(live.height - d) / 2}px` });
-  } else {
-    Object.assign(el.style, { width: '', height: '', left: '', top: '' });
-  }
-  liveMap.invalidateSize({ pan: false });
+  const p = wagenPlatz();
+  if (!p.breite) return;
+  const noetig = drehKante(p.breite, p.hoehe, p.y);
+  const neu = noetig > kante || noetig < kante - 320;
+  if (neu) kante = noetig;
+  Object.assign(el.style, { width: `${kante}px`, height: `${kante}px`, left: `${p.x - kante / 2}px`, top: `${p.y - kante / 2}px` });
+  Object.assign($('#live-wagen').style, { left: `${p.x}px`, top: `${p.y}px` });
+  if (neu) liveMap.invalidateSize({ pan: true, animate: false });
   dreheKarte();
 }
 function dreheKarte() {
   if (!liveMap) return;
-  const el = liveMap.getContainer();
-  const mitDrehen = !!s && !nordenOben() && s.follow && !popupOffen && s.heading != null;
-  drehWinkel = naechsterWinkel(drehWinkel, mitDrehen ? s.heading : 0);
+  const kurs = s?.kurs ?? s?.heading ?? null;
+  const mitDrehen = !!s && !nordenOben() && s.follow && !popupOffen && kurs != null;
+  drehWinkel = naechsterWinkel(drehWinkel, mitDrehen ? kurs : 0);
   if (!mitDrehen && drehWinkel % 360 === 0) drehWinkel = 0;
-  const p = zielPunkt();
-  el.style.transformOrigin = `${p.x}px ${p.y}px`;
+  const el = liveMap.getContainer();
   el.style.transform = `rotate(${-drehWinkel}deg)`;
   el.style.setProperty('--gegen', `${drehWinkel}deg`);
   $('#live-kompass')?.style.setProperty('--nadel', `${-drehWinkel}deg`);
+  // Pfeil: auf der Karte zeigt er den Kurs, über der gedrehten Karte steht er damit gerade nach oben.
+  pfeilWinkel = naechsterWinkel(pfeilWinkel, kurs);
+  const sichtbar = kurs == null ? '0' : '1';
+  const aufKarte = posMarker?.getElement()?.querySelector('.live-arrow');
+  if (aufKarte) Object.assign(aufKarte.style, { transform: `rotate(${pfeilWinkel}deg)`, opacity: sichtbar });
+  Object.assign($('#live-wagen .live-arrow').style, { transform: `rotate(${pfeilWinkel - drehWinkel}deg)`, opacity: sichtbar });
 }
 function toggleNorden() {
   try {
@@ -2115,4 +2230,6 @@ function renderKompass() {
 
 function toggleCenter() {
   $('#live-mitte').hidden = !s || s.follow;
+  // Folgt die Karte dem Auto, steht es fest in der Mitte. Sonst sitzt es als Punkt auf der Karte.
+  $('#live').classList.toggle('folgt', !s || s.follow);
 }
