@@ -213,8 +213,13 @@ export function turnText(step, viaLegs = 0) {
     const names = Array.isArray(viaLegs) ? viaLegs : Array(viaLegs).fill('Tankstelle');
     return step.leg < names.length ? `${names[step.leg]} erreicht` : 'Ziel erreicht';
   }
+  // Ausfahrt von Autobahn oder Schnellstraße (aus OpenStreetMap, siehe spur-core.js): mit dem, was auf dem Schild steht.
+  if (step.abfahrt) {
+    return `Rechts abfahren${step.strasse ? ` auf ${step.strasse}` : ''}${step.richtung ? ` Richtung ${step.richtung}` : ''}`;
+  }
   if (step.type === 7) return `Im Kreisverkehr die ${step.exit || 1}. Ausfahrt nehmen${step.name ? ` auf ${step.name}` : ''}`;
   const base = TURN[step.type] || 'Weiter';
+  if (!step.name && (step.type === 12 || step.type === 13) && (step.richtung || step.strasse)) return `${base} Richtung ${step.richtung || step.strasse}`;
   if (!step.name) return base;
   return step.type === 12 || step.type === 13 || step.type === 6 ? `${base} Richtung ${step.name}` : `${base} auf ${step.name}`;
 }
@@ -235,38 +240,96 @@ export function nextStep(steps, progressKm) {
   return null;
 }
 
-// Ansagen je Manöver: höchstens zweimal, einmal vorher („In 500 Metern …“) und einmal kurz davor („Jetzt …“).
-// Auf der Autobahn früher. Leichte Kurven und Spurhalten („Links halten“) nur einmal kurz davor,
+// Ansagen je Manöver: ab 500 m „Demnächst …“ und kurz davor „Jetzt …“. Bei Autobahntempo sind 500 m nur gut
+// 14 Sekunden, darum dort zusätzlich 1,5 km vorher eine Ankündigung zum Einordnen. Leichte Kurven und Spurhalten („Links halten“) nur einmal kurz davor,
 // außer bei Autobahntempo (dort sind das meist Ausfahrten und Abzweige).
 export function turnStages(speedKmh) {
   const fast = speedKmh > 80;
   return [
-    { id: 'frueh', km: fast ? 1.5 : 0.4 },
-    { id: 'jetzt', km: fast ? 0.3 : 0.1 },
+    ...(fast ? [{ id: 'frueh', km: 1.5 }] : []),
+    { id: 'demnaechst', km: 0.5 },
+    { id: 'jetzt', km: fast ? 0.25 : 0.1 },
   ];
 }
 
 const MINOR_TURNS = new Set([4, 5, 12, 13]);
 
 // Welche Ansage ist für dieses Manöver fällig?
-// `gapKm`: Abstand zum vorigen Manöver. Ist er kürzer als die frühe Ansage, kommt nur „Jetzt …“,
-// sonst folgen zwei Ansagen direkt aufeinander. `level`: Ansagen-Umfang (siehe unten).
+// `gapKm`: Abstand zum vorigen Manöver. Eine Stufe, die in das vorige Manöver fiele, entfällt. Dann gibt es
+// stattdessen die Vorbereitung direkt nach dem Abbiegen (`vorbereitungText`) und „Jetzt …“. `level`: Ansagen-Umfang (siehe unten).
 export function dueTurnCall(distKm, speedKmh, fired = new Set(), { type = 1, gapKm = Infinity, level = 'normal' } = {}) {
   if (level === 'aus') return null;
-  const [early, now] = turnStages(speedKmh);
+  const stages = turnStages(speedKmh);
+  const now = stages[stages.length - 1];
   const fast = speedKmh > 80;
-  const single = level === 'wichtig' || gapKm < early.km + 0.2 || (MINOR_TURNS.has(type) && !fast);
+  const single = level === 'wichtig' || gapKm < 0.7 || (MINOR_TURNS.has(type) && !fast);
   if (distKm <= now.km) return fired.has('jetzt') ? null : { ...now, single };
-  if (distKm <= early.km && !single) return fired.has('frueh') ? null : { ...early, single };
-  return null;
+  if (single) return null;
+  const stage = stages.filter((st) => distKm <= st.km).pop();
+  if (!stage || fired.has(stage.id) || gapKm < stage.km + 0.2) return null;
+  return { ...stage, single };
 }
 
 // Gesprochener Text für ein Manöver. Frühe Ansage mit Entfernung und Straße,
 // „Jetzt“-Ansage knapp ohne Straße, außer es ist die einzige Ansage für dieses Manöver.
-export function spokenTurn(step, { stageId, single = false, distKm = 0, viaLegs = 0 } = {}) {
-  const withName = stageId === 'frueh' || single;
-  const text = turnText(withName ? step : { ...step, name: '' }, viaLegs).replace(/^./, (ch) => ch.toLowerCase());
-  return stageId === 'frueh' ? `${spokenDistance(distKm)} ${text}` : `Jetzt ${text}`;
+// `kurz`: Straße und Richtung wurden schon genannt. `spur`: z. B. „Rechte Spur“, wird angehängt.
+export function spokenTurn(step, { stageId, single = false, distKm = 0, viaLegs = 0, spur = null, kurz = false } = {}) {
+  const withName = (stageId !== 'jetzt' || single) && !kurz;
+  const text = turnText(withName ? step : ohneNamen(step), viaLegs).replace(/^./, (ch) => ch.toLowerCase());
+  const satz = stageId === 'frueh' ? `${spokenDistance(distKm)} ${text}` : `${stageId === 'demnaechst' ? 'Demnächst' : 'Jetzt'} ${text}`;
+  return spur && stageId !== 'jetzt' ? `${satz}. ${spur}` : satz;
+}
+
+export const ohneNamen = (step) => ({ ...step, name: '', strasse: '', richtung: '' });
+
+// Direkt nach einem Manöver: die nächste Anweisung zur Vorbereitung, mit Entfernung.
+// Null, wenn das nächste Manöver so nah ist, dass gleich „Jetzt …“ kommt.
+export function vorbereitungText(step, distKm, speedKmh, viaLegs = 0) {
+  if (!step) return null;
+  const stages = turnStages(speedKmh);
+  if (distKm < stages[stages.length - 1].km + 0.08) return null;
+  const weit = distKm >= 9.5 ? Math.round(distKm) : Math.round(distKm * 10) / 10;
+  if (step.type === 10) {
+    const ziel = turnText(step, viaLegs) === 'Ziel erreicht' ? 'zum Ziel' : 'zum nächsten Stopp';
+    return distKm < 0.95 ? `Noch ${spokenDistance(distKm).slice(3).replace('Metern', 'Meter')} bis ${ziel}`
+      : `Noch ${weit.toLocaleString('de-DE')} Kilometer bis ${ziel}`;
+  }
+  const text = turnText(step, viaLegs).replace(/^./, (ch) => ch.toLowerCase());
+  if (distKm < 2) return `${spokenDistance(distKm)} ${text}`;
+  return `Der Straße ${weit.toLocaleString('de-DE')} Kilometer folgen, danach ${text}`;
+}
+
+// Ab welchem Streckenkilometer ist das Manöver geschafft? Im Kreisverkehr erst nach der Ausfahrt.
+export function manoeverEndeKm(steps, index) {
+  const st = steps[index];
+  const folge = steps[index + 1];
+  if (st.type === 7 && folge && folge.type !== 10 && folge.km - st.km < 0.4) return folge.km + 0.03;
+  return st.km + 0.05;
+}
+
+// Manöver genau auf die gezeichnete Strecke legen. Die Kilometer aus dem Routendienst und die der (bei langen
+// Fahrten ausgedünnten) Linie laufen sonst auseinander, und „500 m“ wären dann keine 500 m.
+export function stepsAufStrecke(steps, track) {
+  const { coords, cum, totalKm } = track;
+  const spiel = Math.max(0.5, totalKm * 0.01);
+  let min = 0;
+  return (steps || []).map((st) => {
+    if (!st.at) return st;
+    let best = null;
+    for (let i = 0; i < coords.length - 1; i++) {
+      if (cum[i + 1] < Math.max(min, st.km - spiel)) continue;
+      if (cum[i] > st.km + spiel) break;
+      const r = project(st.at, coords[i], coords[i + 1]);
+      const km = cum[i] + r.t * (cum[i + 1] - cum[i]);
+      if (km < min) continue;
+      // Kommt die Route zweimal an derselben Stelle vorbei, gewinnt die, die zum angegebenen Kilometer passt.
+      const score = r.distKm + Math.abs(km - st.km) * 0.02;
+      if (!best || score < best.score) best = { km, score, distKm: r.distKm };
+    }
+    if (!best || best.distKm > 0.05) { min = Math.max(min, Math.min(st.km, totalKm)); return st; }
+    min = best.km;
+    return { ...st, km: Math.round(best.km * 1000) / 1000 };
+  });
 }
 
 // ---------- Ansagen-Umfang: Normal / Nur Wichtiges / Aus ----------
@@ -362,14 +425,27 @@ export function naechsterWinkel(aktuell, ziel) {
   return aktuell + diff;
 }
 
-// Kantenlänge der quadratischen, gedrehten Karte: so groß wie die Bildschirm-Diagonale,
+// Kantenlänge der quadratischen, gedrehten Karte mit dem Auto (Höhe `y` auf dem Bildschirm) in der Mitte,
 // damit beim Drehen nie eine leere Ecke sichtbar wird.
-export function drehKante(breite, hoehe) {
-  return Math.ceil(Math.hypot(breite, hoehe)) + 2;
+// Die Karte dreht sich um das Auto. Darum zählt der Weg vom Auto bis zur entferntesten Bildschirmecke,
+// nicht die Bildschirmmitte. In 64er-Schritten, damit sie nicht bei jeder Kleinigkeit neu gebaut wird.
+export function drehKante(breite, hoehe, y = hoehe / 2) {
+  const radius = Math.hypot(breite / 2, Math.max(y, hoehe - y));
+  return Math.ceil((2 * radius + 8) / 64) * 64;
 }
 
-// Wo der eigene Punkt auf dem Bildschirm stehen soll (y in Pixeln): zwischen Infokarte oben und Leiste unten.
-// Mit Fahrtrichtung oben weiter unten, damit man mehr von der Straße vor sich sieht.
-export function punktHoehe(oben, unten, gedreht) {
-  return gedreht ? oben + (unten - oben) * 0.68 : (oben + unten) / 2;
+// Wo das Auto auf dem Bildschirm stehen soll (y in Pixeln): mitten in der freien Fläche zwischen Abbiegehinweis
+// (`oben`) und Leiste (`unten`). `belegt`: Unterkante weiterer Karten, die gerade eingeblendet sind. Das Auto
+// rückt nur tiefer, wenn sie es sonst verdecken würden.
+export function punktHoehe(oben, unten, belegt = oben) {
+  return Math.min(Math.max((oben + unten) / 2, belegt + 36), Math.max(oben, unten - 40));
+}
+
+// Kurs für die Karte: auf der Route die Richtung der Straße (ruhig), sonst der GPS-Kurs.
+// Weicht das GPS stark ab (gewendet, falsch abgebogen), gilt das GPS.
+export function kartenKurs(gps, strasse) {
+  if (strasse == null) return gps;
+  if (gps == null) return strasse;
+  const diff = Math.abs(((strasse - gps + 540) % 360) - 180);
+  return diff <= 50 ? strasse : gps;
 }

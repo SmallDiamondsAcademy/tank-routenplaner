@@ -128,14 +128,17 @@ test('nextStep: überspringt Start und Geradeaus', () => {
   assert.equal(nextStep(undefined, 0), null);
 });
 
-test('dueTurnCall: höchstens zwei Ansagen je Manöver, jede nur einmal', () => {
+test('dueTurnCall: ab 500 m „demnächst“, auf der Autobahn zusätzlich 1,5 km vorher, jede nur einmal', () => {
+  assert.equal(dueTurnCall(0.6, 40), null);
+  assert.equal(dueTurnCall(0.5, 40).id, 'demnaechst');
+  assert.equal(dueTurnCall(0.5, 120, new Set(['frueh'])).id, 'demnaechst');
   assert.equal(dueTurnCall(1.2, 120).id, 'frueh');
   assert.equal(dueTurnCall(1.2, 40), null);
-  assert.equal(dueTurnCall(0.3, 40).id, 'frueh');
+  assert.equal(dueTurnCall(0.3, 40).id, 'demnaechst');
   assert.equal(dueTurnCall(0.25, 120).id, 'jetzt');
   assert.equal(dueTurnCall(0.05, 30).id, 'jetzt');
   assert.equal(dueTurnCall(0.25, 120, new Set(['frueh', 'jetzt'])), null);
-  assert.equal(dueTurnCall(0.3, 40, new Set(['frueh'])), null);
+  assert.equal(dueTurnCall(0.3, 40, new Set(['demnaechst'])), null);
 });
 
 test('dueTurnCall: nur „Jetzt“ bei dichten Manövern, leichten Kurven in der Stadt und „Nur Wichtiges“', () => {
