@@ -6,7 +6,7 @@ import { geschenkAnlass } from '../public/datenschutz-zustimmung.js';
 import { GESCHENKE_KEY, gemerkteGeschenke, merkeGeschenk, vergissGeschenk } from '../public/geschenk-merken.js';
 import { AUSGEBLENDET_KEY, INSTALLIERT_KEY, schritte } from '../public/installieren.js';
 import { entschluessele, holeGeschenk, istKurz, kennung, linkFuer, neuerCode, verschluessele } from '../public/geschenk-kurz.js';
-import { onRequestGet, onRequestPost } from '../functions/api/geschenk.js';
+import { GILT_TAGE, onRequestGet, onRequestPost } from '../functions/api/geschenk.js';
 import { karteHtml } from '../public/geschenk-bild.js';
 
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
@@ -122,7 +122,8 @@ test('Startbildschirm: Schritte je Gerät, Geschenkseite ist installierbar', () 
 
 test('Kurzer Link: Server sieht nur Verschlüsseltes, Empfänger bekommt alles zurück', async () => {
   const m = new Map();
-  const env = { ALARME: { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); } } };
+  const env = { ALARME: { get: async (k) => m.get(k) ?? null, put: async (k, v, o) => { m.set(k, v); if (k.startsWith('geschenk:')) ttl = o.expirationTtl; } } };
+  let ttl;
   const gesendet = [];
   const server = async (pfad, init = {}) => {
     gesendet.push(pfad + (init.body || ''));
@@ -137,6 +138,9 @@ test('Kurzer Link: Server sieht nur Verschlüsseltes, Empfänger bekommt alles z
   assert.deepEqual(await holeGeschenk(code, server), G);
   assert.ok(!gesendet.join().includes(code), 'der Code geht nie an den Server');
   assert.doesNotMatch([...m.values()].join(), /Käthe|Jürgen/);
+  assert.equal(ttl, 92 * 86400);
+  assert.equal(GILT_TAGE, 92, 'drei Monate, wie in App und Datenschutz steht');
+  assert.match(lies('datenschutz.html'), /nach 3 Monaten automatisch gelöscht/);
   assert.equal(await linkFuer('https://goldroute.smalldiamonds.de', G, server), link, 'gleicher Inhalt, gleicher Link');
   assert.equal(await holeGeschenk(neuerCode(), server), null);
   assert.equal(await entschluessele(neuerCode(), await verschluessele(code, G)), null);
