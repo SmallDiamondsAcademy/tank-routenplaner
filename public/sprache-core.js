@@ -49,8 +49,8 @@ export function normalisiere(text) {
     .replace(/[.,!?;:„“"»«]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  // Höflichkeit und Füllwörter vorne abschneiden („bitte“, „okay“, „hey tankplaner“ …)
-  t = t.replace(/^((bitte|okay|ok|hey|hallo|äh|ähm|also|tankplaner|tank planer)\s+)+/, '');
+  // Höflichkeit und Füllwörter vorne abschneiden („bitte“, „okay“, „hey goldroute“ …)
+  t = t.replace(/^((bitte|okay|ok|hey|hallo|äh|ähm|also|goldroute|gold route|tankplaner|tank planer)\s+)+/, '');
   t = t.replace(/\s+bitte$/, '');
   return t;
 }
