@@ -1,10 +1,11 @@
 // „Goldroute teilen“: Adresse und Text zum Weiterempfehlen der App (nicht einer Fahrt, das macht share.js).
 // Die Links tragen keine Kennung und keinen Zähler, nichts über den Absender. Aus einem Bereich heraus geteilt steht
 // nur der Bereich dabei (teilen-bereiche.js), damit das passende Vorschaubild erscheint.
+import { HAUPTADRESSE } from './adresse.js';
 
 // Wunsch-Adresse zuerst. Lädt sie nicht, wird die Ersatz-Adresse geteilt. Zu jeder Adresse gehört ein fertiger
 // QR-Code; test/empfehlen.test.js prüft, dass Adresse und Code zusammenpassen.
-export const APP_URL = { url: 'https://goldroute.smalldiamonds.de/', qr: '/icons/qr-goldroute.svg' };
+export const APP_URL = { url: `${HAUPTADRESSE}/`, qr: '/icons/qr-goldroute.svg' };
 export const ERSATZ_URL = { url: 'https://tank-routenplaner.pages.dev/', qr: '/icons/qr-ersatz.svg' };
 
 export const TITEL = 'Goldroute: Günstig tanken. Direkt vom Hof.';
