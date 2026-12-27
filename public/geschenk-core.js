@@ -1,6 +1,6 @@
 // „Zeit verschenken“: eine Genussroute als Geschenkkarte. Rechenteil ohne DOM, damit testbar.
-// Alles steht im Link hinter dem #. Diesen Teil schickt ein Browser nie an einen Server: Namen und Gruß sehen
-// nur die Leute, die den Link haben. Der Startort des Schenkenden kommt nie hinein, nur die Stopps
+// Alles steht im Link hinter dem #, oder verschlüsselt auf dem Server mit dem Schlüssel hinter dem # (geschenk-kurz.js).
+// Diesen Teil schickt ein Browser nie an einen Server: Namen und Gruß sehen nur die Leute, die den Link haben. Der Startort des Schenkenden kommt nie hinein, nur die Stopps
 // (öffentliche Orte). Der Inhalt eines Links kann von jedem stammen, deshalb wird beim Lesen alles geprüft.
 import { ARTEN, DAUER } from './genuss-core.js';
 import { REGIONEN } from './regionen.js';
@@ -168,8 +168,7 @@ export const dauerText = (g) => DAUER_TEXT[g.dauer] || DAUER_TEXT.tag;
 
 /** Nachricht für WhatsApp & Co.: verrät noch nicht, wohin es geht. */
 export function nachricht(g, url) {
-  const a = ANLAESSE[g.anlass];
-  return `🎁 ${g.fuer ? `${g.fuer}, ich` : 'Ich'} habe ein Geschenk für dich. ${a.titel}!\n\nTipp zum Auspacken auf den Link:\n${url}${g.von ? `\n\n${g.von}` : ''}`;
+  return `🎁 ${g.fuer ? `${g.fuer}, ein` : 'Ein'} Geschenk für dich${g.von ? ` von ${g.von}` : ''}. Zum Auspacken antippen:\n${url}`;
 }
 export const whatsappLink = (t) => `https://wa.me/?text=${encodeURIComponent(t)}`;
 export const mailLink = (t) => `mailto:?subject=${encodeURIComponent('Ein Geschenk für dich 🎁')}&body=${encodeURIComponent(t)}`;

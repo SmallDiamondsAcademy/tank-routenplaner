@@ -1,5 +1,6 @@
-// Seite /geschenk: Paket antippen, auspacken, Karte lesen. Liest nur den Teil hinter dem # und lädt nichts nach.
+// Seite /geschenk: Paket antippen, auspacken, Karte lesen. Lange Links enthalten alles selbst, zu kurzen holt sie das verschlüsselte Geschenk.
 import { entpacke, planLink } from './geschenk-core.js';
+import { holeGeschenk, istKurz } from './geschenk-kurz.js';
 import { karteHtml } from './geschenk-bild.js';
 import { merkeGeschenk } from './geschenk-merken.js';
 import { installierKasten } from './installieren.js';
@@ -21,9 +22,29 @@ const PAKET = `<svg class="gk-paket" viewBox="0 0 240 230" aria-hidden="true">
     <path d="M114 70C96 66 76 58 78 47s24-6 36 23zM126 70c18-4 38-12 36-23s-24-6-36 23z" fill="#8a6a2a" opacity=".55"/><rect x="108" y="62" width="24" height="20" rx="7" fill="url(#gk-gold)" stroke="#b98f45"/></g>
 </svg>`;
 
-function zeige() {
-  const g = entpacke(location.hash.slice(1));
+const hinweis = (titel, text, knopf) => { main.innerHTML = `<div class="gk-fehlt"><h1>${titel}</h1><p>${text}</p>${knopf}</div>`; };
+
+async function zeige() {
+  const code = location.hash.slice(1);
   document.querySelector('.gk-schnee').hidden = true;
+  let g = null;
+  if (istKurz(code)) {
+    main.innerHTML = `<div class="gk-zu gk-laedt" role="status">${PAKET}<span class="gk-absender">Dein Geschenk kommt …</span></div>`;
+    try {
+      g = await holeGeschenk(code);
+    } catch {
+      if (code !== location.hash.slice(1)) return;
+      hinweis('Gerade <em>kein Netz.</em>', 'Dein Geschenk ist noch da. Versuch es gleich noch einmal.', '<button type="button" class="gk-knopf">Noch einmal</button>');
+      main.querySelector('button').addEventListener('click', zeige);
+      return;
+    }
+    if (code !== location.hash.slice(1)) return; // inzwischen ein anderes Geschenk geöffnet
+    if (!g) {
+      hinweis('Hier liegt <em>kein Geschenk.</em>', 'Ganz frisch verschickt? Dann versuch es in einer Minute noch einmal. Sonst ist der Link nicht vollständig oder älter als ein Jahr.', '<button type="button" class="gk-knopf">Noch einmal</button>');
+      main.querySelector('button').addEventListener('click', zeige);
+      return;
+    }
+  } else g = entpacke(code);
   if (!g) {
     main.innerHTML = `<div class="gk-fehlt">
       <h1>Hier liegt <em>kein Geschenk.</em></h1>
@@ -53,7 +74,7 @@ function offen(g) {
       <a class="gk-knopf leise" href="/verschenken">Auch Zeit verschenken</a>
     </div>
     <p class="gk-klein">Die Goldroute ist kostenlos und braucht keine Anmeldung. Vor der Fahrt siehst du die aktuellen Öffnungszeiten.</p>
-    <p class="gk-klein">Den Gruß hat geschrieben, wer dir den Link geschickt hat. Er steht nur im Link und ist nicht bei uns gespeichert.</p></div>`;
+    <p class="gk-klein">Den Gruß hat geschrieben, wer dir den Link geschickt hat. Lesen kann ihn nur, wer den Link hat, auch wir nicht.</p></div>`;
   installierKasten(main.querySelector('.gk-installieren'), {
     knopf: 'gk-knopf leise',
     vorher: () => merkeGeschenk(g), // liegt dann beim ersten Öffnen der App auf der Startseite

@@ -14,7 +14,7 @@ test('Links nach außen nehmen die Hauptadresse, Vorschauen bleiben bei sich', (
 
 test('Teilen, Verschenken und Hof-Links gehen nicht an der Hauptadresse vorbei', () => {
   assert.ok(lies('app.js').includes('buildShareUrl(hauptadresse(location.origin)'));
-  assert.ok(lies('geschenk.js').includes('kartenLink(hauptadresse(location.origin)'));
+  assert.ok(lies('geschenk.js').includes('linkFuer(hauptadresse(location.origin)'));
   assert.ok(!/\$\{location\.origin\}(?:\$\{hofPfad|\/hof)|einbauCode\(location\.origin/.test(lies('hof-eintragen.js')));
 });
 
