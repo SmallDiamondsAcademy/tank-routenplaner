@@ -40,7 +40,7 @@ const lageMeldung = (text, fehler = false) => {
 };
 
 function linkAusSchluessel(s) {
-  return `${location.origin}/hof-eintragen.html#b=${s}`;
+  return `${hauptadresse(location.origin)}/hof-eintragen.html#b=${s}`;
 }
 
 function gemerkt() {
