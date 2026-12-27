@@ -46,7 +46,7 @@ function baue() {
       <button type="button" class="ghost gs-kopieren">Link kopieren</button>
     </div>
     <p class="meta gs-status" role="status" aria-live="polite"></p>
-    <p class="meta">Dein Startort steht nicht auf der Karte. Das Geschenk liegt verschlüsselt bei uns, damit der Link kurz bleibt. Lesen kann es nur, wer den Link hat.</p>
+    <p class="meta">Dein Startort steht nicht auf der Karte. Das Geschenk liegt verschlüsselt bei uns, damit der Link kurz bleibt. Lesen kann es nur, wer den Link hat. Der Link gilt 3 Monate.</p>
     <h3 class="gs-vorschau-titel">So sieht die Karte aus</h3>
     <div class="gs-vorschau"></div>
   </div>`;

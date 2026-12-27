@@ -40,7 +40,7 @@ async function zeige() {
     }
     if (code !== location.hash.slice(1)) return; // inzwischen ein anderes Geschenk geöffnet
     if (!g) {
-      hinweis('Hier liegt <em>kein Geschenk.</em>', 'Ganz frisch verschickt? Dann versuch es in einer Minute noch einmal. Sonst ist der Link nicht vollständig oder älter als ein Jahr.', '<button type="button" class="gk-knopf">Noch einmal</button>');
+      hinweis('Dieses Geschenk ist <em>abgelaufen</em> oder existiert nicht mehr.', 'Geschenke gelten 3 Monate. Bitte einfach um ein neues, das geht ganz schnell.</p><p class="gk-klein">Gerade erst bekommen? Prüfe, ob der Link vollständig ist, und versuch es in einer Minute noch einmal.', '<div class="gk-knoepfe"><button type="button" class="gk-knopf">Noch einmal versuchen</button><a class="gk-knopf leise" href="/">Zur Goldroute</a></div>');
       main.querySelector('button').addEventListener('click', zeige);
       return;
     }
@@ -74,7 +74,7 @@ function offen(g) {
       <a class="gk-knopf leise" href="/verschenken">Auch Zeit verschenken</a>
     </div>
     <p class="gk-klein">Die Goldroute ist kostenlos und braucht keine Anmeldung. Vor der Fahrt siehst du die aktuellen Öffnungszeiten.</p>
-    <p class="gk-klein">Den Gruß hat geschrieben, wer dir den Link geschickt hat. Lesen kann ihn nur, wer den Link hat, auch wir nicht.</p></div>`;
+    <p class="gk-klein">Den Gruß hat geschrieben, wer dir den Link geschickt hat. Lesen kann ihn nur, wer den Link hat, auch wir nicht.</p>${istKurz(location.hash.slice(1)) ? '<p class="gk-klein">Der Link gilt 3 Monate. Öffnest du dein Geschenk in der App, bleibt es dort, bis du es entfernst.</p>' : ''}</div>`;
   installierKasten(main.querySelector('.gk-installieren'), {
     knopf: 'gk-knopf leise',
     vorher: () => merkeGeschenk(g), // liegt dann beim ersten Öffnen der App auf der Startseite

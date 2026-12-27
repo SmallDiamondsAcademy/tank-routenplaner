@@ -7,7 +7,7 @@ import { fail } from './alarm/index.js';
 // und kommt hier nie an (public/geschenk-kurz.js). Speicher: KV "geschenk:<Kennung>", verfällt von selbst.
 const ID = /^[\w-]{22}$/;
 const DATEN = /^[\w-]{40,8500}$/;
-export const GILT_TAGE = 400;
+export const GILT_TAGE = 92; // drei Monate, danach schickt man einfach ein neues
 const PRO_ANSCHLUSS = 30;
 const GESAMT = 150; // drei Schreibvorgänge je Geschenk, KV erlaubt 1.000 am Tag. Darüber verschickt die App den langen Link.
 const key = (id) => `geschenk:${id}`;
@@ -31,7 +31,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const id = new URL(request.url).searchParams.get('id') || '';
     const daten = ID.test(id) ? await kv(env).get(key(id)) : null;
-    return daten ? json({ daten }) : error('Dieses Geschenk gibt es nicht mehr.', 404);
+    return daten ? json({ daten }) : error('Dieses Geschenk ist abgelaufen oder existiert nicht mehr.', 404);
   } catch (err) {
     return fail(err);
   }
