@@ -76,5 +76,5 @@ export function ladenHtml(o) {
   return `<div class="meta small">⚡ Keine Ladesäule in Laufweite bekannt.${schnell ? ` ${schnell}` : ''}</div>`;
 }
 
-export const LADEN_HINWEIS = 'Ladesäulen: Bundesnetzagentur.de (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, zusammengefasst), außerhalb Deutschlands OpenStreetMap. Ob eine Säule frei ist und was der Strom kostet, zeigt die App des Anbieters.';
-export const ladenHinweisHtml = () => (ladenAn() ? `<p class="meta small">⚡ ${LADEN_HINWEIS}</p>` : '');
+export const LADEN_HINWEIS = 'Ladesäulen: Bundesnetzagentur.de (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, zusammengefasst), außerhalb Deutschlands OpenStreetMap.';
+export const ladenHinweisHtml = () => (ladenAn() ? `<p class="meta small">⚡ ${LADEN_HINWEIS} Ob eine Säule frei ist und was der Strom kostet, zeigt die App des Anbieters.</p>` : '');
