@@ -35,7 +35,7 @@ import { stoppsEinordnen } from './genuss-core.js';
 import {
   tileOf, tilesNear, matchWay, limitOf, createWatch, watchStep, OVER_FACTOR, TEMPO_KEY,
 } from './tempo-core.js';
-import { spurHilfe, abfahrtInfo, einordnen } from './spur-core.js';
+import { spurHilfe, abfahrtInfo, einordnen, schildFuerMich } from './spur-core.js';
 import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine,
   stauMinuten, imStau } from './verkehr-core.js';
@@ -743,9 +743,10 @@ function tempoLoad(point, onRoute) {
       ids.push(tileOf(pointAt(s.track, ahead).point));
       if (ahead >= s.track.totalKm) break;
     }
-    // Die nächsten zwei Manöver: Ist es eine Ausfahrt, was steht auf dem Schild, welche Spur?
-    for (const t of [s.turn, s.turn && nextStep(s.steps, s.turn.km + 0.001)]) {
-      if (t) for (const d of [-0.1, 0.1]) ids.push(...tilesNear(pointAt(s.track, t.km + d).point, 25));
+    // Die nächsten drei Manöver: Ist es eine Ausfahrt, was steht auf dem Schild, welche Spur?
+    let t = s.turn;
+    for (let i = 0; t && i < 3; i++, t = nextStep(s.steps, t.km + 0.001)) {
+      for (const d of [-0.1, 0.1]) ids.push(...tilesNear(pointAt(s.track, t.km + d).point, 25));
     }
   }
   for (const id of new Set(ids)) loadTile(id);
@@ -1039,15 +1040,22 @@ function spurenUpdate() {
   s.spur = null;
   s.einordnen = null;
   if (!s.turn || s.arrived || s.offRouteKm > REROUTE_OFF_KM) return;
-  // Ausfahrt und Schild einmal je Manöver nachschlagen, auch schon für das übernächste.
-  for (const t of [s.turn, nextStep(s.steps, s.turn.km + 0.001)]) {
+  // Ausfahrt und Schild einmal je Manöver nachschlagen, auch schon für die beiden danach.
+  const naechste = [s.turn];
+  while (naechste.length < 3 && naechste.at(-1)) naechste.push(nextStep(s.steps, naechste.at(-1).km + 0.001));
+  for (const t of naechste) {
     const st = t && s.steps[t.index];
     if (!st || st.schild) continue;
     const info = abfahrtInfo(s.track, st, wegeBei, s.wegSpeicher);
     if (info) s.steps[t.index] = { ...st, ...info, schild: true };
   }
+  for (let i = 0; i < 2; i++) {
+    const [a, b] = [naechste[i], naechste[i + 1]].map((t) => t && s.steps[t.index]);
+    if (a?.schild && b?.schild && !a.geprueft) s.steps[naechste[i].index] = { ...schildFuerMich(a, b), geprueft: true };
+  }
   s.turn = { ...s.steps[s.turn.index], index: s.turn.index };
-  s.spur = spurHilfe({ track: s.track, progressKm: s.progressKm, turn: s.turn, wege: wegeBei, speicher: s.wegSpeicher });
+  const imKreis = s.steps.some((st, i) => st.type === 7 && s.progressKm > st.km - 0.02 && s.progressKm < manoeverEndeKm(s.steps, i));
+  s.spur = spurHilfe({ track: s.track, progressKm: s.progressKm, turn: s.turn, wege: wegeBei, speicher: s.wegSpeicher, imKreis });
   if (s.turnDistKm <= (s.speedKmh > 80 ? 1.6 : 0.5)) s.einordnen = einordnen(s.track, s.turn, wegeBei, s.wegSpeicher);
 }
 
@@ -1878,7 +1886,7 @@ function spurHtml() {
   const spuren = s.spur.spuren.map((l) => {
     const andere = l.pfeile.filter((d) => d !== l.aktiv);
     return `<i class="spur${l.gut ? ' gut' : ''}">${l.gesperrt ? '<small>Bus</small>' : `<svg viewBox="0 0 24 24">
-      <g class="neben">${andere.map(pfeilSvg).join('')}</g>${l.aktiv ? pfeilSvg(l.aktiv) : ''}</svg>`}</i>`;
+      <g class="neben">${andere.map(pfeilSvg).join('')}</g>${l.aktiv ? pfeilSvg(l.aktiv) : l.pfeile.length ? '' : '<path d="M12 19V6"/>'}</svg>`}</i>`;
   }).join('');
   return `<div class="spuren"><span class="spur-reihe" role="img" aria-label="${esc(text || 'Fahrspuren')}">${spuren}</span>${text ? `<span class="spur-text">${esc(text)}</span>` : ''}</div>`;
 }

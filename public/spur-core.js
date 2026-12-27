@@ -93,6 +93,7 @@ export function wegBei(track, km, wege, speicher) {
 
 const AUTOBAHN = /^(motorway|trunk)$/;
 const RECHTS = new Set([1, 3, 5, 13]);
+const alle = (t) => (t ? String(t).split(/[;|]/).map((x) => x.trim()).filter(Boolean) : []);
 const erste = (t) => (t ? String(t).split(/[;|]/)[0].trim() : '');
 
 // Was OpenStreetMap über ein Manöver weiß: Ist es eine Ausfahrt, und was steht auf dem Schild?
@@ -114,16 +115,25 @@ export function abfahrtInfo(track, step, wege, speicher) {
     // Links führt fast nie eine Ausfahrt ab, dort gabelt sich die Autobahn: Es bleibt bei „Links halten“.
     const abfahrt = link && AUTOBAHN.test(davor.way.h) && RECHTS.has(step.type) ? 'rechts' : null;
     if (!link && !AUTOBAHN.test(w.way.h)) return {};
-    return { abfahrt, strasse: erste(w.way.dr), richtung: erste(w.way.d) };
+    return { abfahrt, strasse: erste(w.way.dr), richtung: erste(w.way.d), ziele: alle(w.way.d), strassen: alle(w.way.dr) };
   }
   return {};
+}
+
+// Teilt sich die Ausfahrt gleich wieder, gilt das erste Ziel auf dem Schild oft nicht für mich (Autobahnkreuz:
+// „A 3 Richtung Köln“, ich bleibe aber links Richtung Venlo). Dann nennen, wohin es wirklich geht, falls es auf dem
+// ersten Schild steht, sonst nur „Rechts abfahren“.
+export function schildFuerMich(step, folge) {
+  if (!folge || folge.km - step.km > 1 || !(folge.richtung || folge.strasse)) return step;
+  const passt = (liste, wert) => (wert && liste?.includes(wert) ? wert : '');
+  return { ...step, richtung: passt(step.ziele, folge.richtung), strasse: passt(step.strassen, folge.strasse) };
 }
 
 /**
  * Fahrspuren, die jetzt zählen: vor dem nächsten Manöver, sonst geradeaus durch eine Kreuzung oder an einer Ausfahrt vorbei.
  * Liefert { spuren, text, geradeaus, abKm } oder null.
  */
-export function spurHilfe({ track, progressKm, turn, wege, speicher }) {
+export function spurHilfe({ track, progressKm, turn, wege, speicher, imKreis = false }) {
   const bei = (km) => wegBei(track, km, wege, speicher);
   const distKm = turn ? turn.km - progressKm : Infinity;
   if (turn && turn.type !== 10 && turn.type !== 7 && turn.type !== 8 && distKm <= 2) {
@@ -131,6 +141,7 @@ export function spurHilfe({ track, progressKm, turn, wege, speicher }) {
     if (vor) return vor;
     if (distKm <= 0.5) return null;
   }
+  if (imKreis) return null; // im Kreisverkehr sagen die Pfeile nichts über „geradeaus“
   return spurenGeradeaus({ track, progressKm, turn, bei });
 }
 

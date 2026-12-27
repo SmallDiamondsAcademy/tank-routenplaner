@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spurenAus, spurWahl, spurText, spurHilfe, abfahrtInfo, einordnen } from '../public/spur-core.js';
+import { spurenAus, spurWahl, spurText, spurHilfe, abfahrtInfo, einordnen, schildFuerMich } from '../public/spur-core.js';
 import { compactWays, spurTags } from '../lib/tempo.js';
 import { thinGenau } from '../lib/ors.js';
 import { buildTrack, turnText, spokenTurn, vorbereitungText, manoeverEndeKm, stepsAufStrecke } from '../public/live-core.js';
@@ -48,7 +48,7 @@ const steps = stepsAufStrecke([{ type: 11, km: 0, at: [7, 51] }, { type: 13, km:
 test('Ausfahrt erkennen, Schild und Spur', () => {
   assert.ok(Math.abs(steps[1].km - ab.cum[2]) < 0.01, 'Manöver liegt genau auf der Strecke');
   const info = abfahrtInfo(ab, steps[1], wege, new Map());
-  assert.deepEqual(info, { abfahrt: 'rechts', strasse: 'A 40', richtung: 'Venlo' });
+  assert.deepEqual(info, { abfahrt: 'rechts', strasse: 'A 40', richtung: 'Venlo', ziele: ['Venlo', 'Straelen'], strassen: ['A 40'] });
   const turn = { ...steps[1], ...info };
   assert.equal(turnText(turn), 'Rechts abfahren auf A 40 Richtung Venlo');
   assert.equal(spokenTurn(turn, { stageId: 'demnaechst', spur: 'Rechte Spur', kurz: true }), 'Demnächst rechts abfahren. Rechte Spur');
@@ -57,6 +57,13 @@ test('Ausfahrt erkennen, Schild und Spur', () => {
   assert.equal(h.text, 'Rechte Spur');
   assert.equal(h.geradeaus, false);
   assert.equal(einordnen(ab, turn, wege, new Map()), 'Rechts einordnen');
+});
+
+test('Autobahnkreuz: Schild nur nennen, wenn es für den eigenen Weg gilt', () => {
+  const st = { type: 13, km: 5, name: '', abfahrt: 'rechts', strasse: 'A 3', richtung: 'Köln', ziele: ['Köln', 'Venlo'], strassen: ['A 3'] };
+  assert.equal(turnText(schildFuerMich(st, { km: 5.25, richtung: 'Venlo', strasse: 'A 40' })), 'Rechts abfahren Richtung Venlo');
+  assert.equal(turnText(schildFuerMich(st, { km: 5.25, richtung: 'Moers' })), 'Rechts abfahren');
+  assert.equal(turnText(schildFuerMich(st, { km: 9, richtung: 'Moers' })), 'Rechts abfahren auf A 3 Richtung Köln');
 });
 
 test('An der Ausfahrt vorbei: Spuren geradeaus', () => {
