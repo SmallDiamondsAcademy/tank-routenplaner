@@ -286,3 +286,12 @@ test('unbestimmte Störung: Unfall oder langsamer Verkehr statt „Stau“', () 
   assert.equal(langsam.what, 'Langsamer Verkehr');
   assert.equal(significant(langsam), false, 'ohne gemeldete Verzögerung keine Umleitung suchen');
 });
+
+test('stauMinuten: aneinandergrenzende Staus zählen beide (echter Fall A 1, 27.12.2026)', () => {
+  const ms = [
+    { km: 111.6, lengthKm: 2.3, delayMin: 12 }, { km: 113.8, lengthKm: 3.4, delayMin: 16 },
+    { km: 190, lengthKm: 2.8, delayMin: 6 }, { km: 192.7, lengthKm: 3.1, delayMin: 3 }, { km: 214, lengthKm: 4.1, delayMin: 3 },
+  ];
+  assert.equal(stauMinuten(ms), 40);
+  assert.equal(stauMinuten([{ km: 10, lengthKm: 8, delayMin: 11 }, { km: 10, lengthKm: 3, delayMin: 5 }, { km: 14, lengthKm: 4, delayMin: 7 }]), 11, 'Sammelmeldung über Einzelstaus nicht doppelt');
+});
