@@ -266,3 +266,23 @@ test('autobahnenAnRoute: findet Autobahnen ohne Namen in den Abbiegehinweisen', 
   assert.ok(Object.keys(AUTOBAHNEN).length >= 80);
   assert.ok(autobahnenAnRoute(koelnHamburg, AUTOBAHNEN).includes('A1'));
 });
+
+test('matchRoute: Stau der Gegenfahrbahn erkennt die Laufrichtung der Linie', () => {
+  const rueck = [...ROUTE].reverse();
+  // Zielort liegt seitlich, die Richtung nach dem Ort allein wäre nicht eindeutig (echter Fall: A 1 vor Bremen).
+  const w = slim(warning({ source: 'inrix', subtitle: 'Osnabrück -> Bremen' }));
+  const places = { Bremen: [7.2, 51.6] };
+  assert.equal(matchRoute([w], prepareRoute(ROUTE, 28), places).length, 1);
+  assert.equal(matchRoute([w], prepareRoute(rueck, 28), places).length, 0);
+  const beide = slim(warning({ source: 'inrix', subtitle: 'beide Richtungen' }));
+  assert.equal(matchRoute([beide], prepareRoute(rueck, 28)).length, 1);
+});
+
+test('unbestimmte Störung: Unfall oder langsamer Verkehr statt „Stau“', () => {
+  const r = prepareRoute(ROUTE, 28);
+  const art = (over) => matchRoute([slim(warning({ abnormalTrafficType: 'UNSPECIFIED_ABNORMAL_TRAFFIC', ...over }))], r)[0];
+  assert.equal(art({ description: ['- Unfall', '- Fahrstreifen gesperrt'] }).what, 'Unfall');
+  const langsam = art({ description: [], delayTimeValue: undefined, averageSpeed: '40' });
+  assert.equal(langsam.what, 'Langsamer Verkehr');
+  assert.equal(significant(langsam), false, 'ohne gemeldete Verzögerung keine Umleitung suchen');
+});
