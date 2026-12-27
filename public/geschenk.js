@@ -2,6 +2,7 @@
 // und das Planen eines geschenkten Ausflugs ab dem eigenen Start.
 import { ANLAESSE, GRUESSE, GRUSS_MAX, NAME_MAX, anlassHeute, ausTour, kartenLink, mailLink, nachricht, whatsappLink } from './geschenk-core.js';
 import { karteHtml } from './geschenk-bild.js';
+import { hauptadresse } from './adresse.js';
 import { leseName } from './spitzname.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -72,7 +73,7 @@ function geschenk() {
 
 function text() {
   const g = geschenk();
-  return nachricht(g, kartenLink(location.origin, g));
+  return nachricht(g, kartenLink(hauptadresse(location.origin), g));
 }
 
 function frisch() {

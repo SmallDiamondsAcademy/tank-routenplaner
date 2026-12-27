@@ -10,6 +10,7 @@ import { loadAuto, saveAuto, normalizeAuto, fillLiters, fullRangeKm, istElektro,
 import { setLadenAn, ladenAn } from './laden.js';
 import { holeStoppInfos, ladePrices, ladeplanHtml } from './ladeplan.js';
 import { ANHAENGER, mitAnhaenger } from './gespann-core.js';
+import { hauptadresse } from './adresse.js';
 import { buildShareUrl, parseShareParams, shareText } from './share.js';
 import { setTrip, setupLive, liveActive, resumeLive, losfahren, unlockAudio, RESUME_KEY } from './live.js';
 import { FORM_KEY, FORM_EVENT, formularGueltig } from './update-core.js';
@@ -686,7 +687,7 @@ function tripShareData() {
   const t = lastTrip;
   // Startort aus dem GPS-Standort nur mit ausdrücklicher Zustimmung mitschicken.
   const withStart = !t.start.fromGps || $('#share-gps-check').checked;
-  const url = buildShareUrl(location.origin, {
+  const url = buildShareUrl(hauptadresse(location.origin), {
     start: withStart ? t.start.label : '',
     end: t.end.label,
     rangeKm: t.rangeKm,

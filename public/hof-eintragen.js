@@ -4,6 +4,7 @@
 // Dieses Gerät merkt sich den Link zusätzlich, damit der Hof ohne Suchen zurückkommt.
 import { PRODUKTE } from './hof-produkte.js';
 import { sortimentAusCsv, vorlageCsv, pruefeSortiment, KATEGORIE_HILFE, MAX_ZEILEN } from './hof-tabelle.js';
+import { hauptadresse } from './adresse.js';
 import { hofPfad, einbauCode } from './hof-seite-core.js';
 import { SPECIALS_MAX, TITEL_MAX, TEXT_MAX, EINHEIT_MAX, heute } from './hof-specials.js';
 import { TAGE, TAG_NAMEN, planAus, wocheAus } from './oeffnung-core.js';
@@ -39,7 +40,7 @@ const lageMeldung = (text, fehler = false) => {
 };
 
 function linkAusSchluessel(s) {
-  return `${location.origin}/hof-eintragen.html#b=${s}`;
+  return `${hauptadresse(location.origin)}/hof-eintragen.html#b=${s}`;
 }
 
 function gemerkt() {
@@ -710,7 +711,7 @@ function bestaetigungBox(hof) {
     return `<div class="hof-seite-box"><h4>✓ Bestätigter Erzeuger</h4>
       <p class="meta">Alle sehen das Häkchen an deinem Eintrag. Änderst du den Namen, den Ort, den Karteneintrag oder die Lage um mehr als einen Kilometer, musst du dich neu bestätigen.</p></div>`;
   }
-  const code = `<a href="${location.origin}${hofPfad({ id: hof.id, name: hof.daten.name })}">Finde uns auf Goldroute</a>`;
+  const code = `<a href="${hauptadresse(location.origin)}${hofPfad({ id: hof.id, name: hof.daten.name })}">Finde uns auf Goldroute</a>`;
   return `<div class="hof-seite-box" id="bestaetigen">
       <h4>Hol dir das Häkchen „Bestätigter Erzeuger“</h4>
       <p class="meta">Bis dahin steht an deinem Eintrag „noch nicht bestätigt“${hof.daten.osm ? ', und der alte Karteneintrag bleibt daneben stehen' : ''}. So kann sich niemand als dein Betrieb ausgeben.</p>
@@ -783,7 +784,7 @@ function druckAnfrageHtml(hof) {
 
 function hofSeiteBox(hof) {
   if (hof.status === 'abgelehnt') return '';
-  const url = `${location.origin}${hofPfad({ id: hof.id, name: hof.daten.name })}`;
+  const url = `${hauptadresse(location.origin)}${hofPfad({ id: hof.id, name: hof.daten.name })}`;
   const druck = `<h4>🖨 Dein QR-Code zum Ausdrucken</h4>
       <p class="meta">Fertige Vorlagen mit deinem eigenen QR-Code. Kunden scannen ihn und sehen deine aktuellen Preise und Specials.
         Öffnen, dann „Drucken“ oder „Als PDF sichern“.${hof.status === 'pruefung' ? ' Du kannst schon jetzt drucken: Solange wir schauen, zeigt der Code „Hier entsteht gerade eine Erzeuger-Seite“.' : ''}</p>
@@ -812,7 +813,7 @@ function hofSeiteBox(hof) {
         <summary>Auf deiner eigenen Webseite einbauen</summary>
         <p class="meta">Hast du schon eine Webseite? Kopier diesen Code dorthin, wo deine Produkte stehen sollen (bei WordPress, Jimdo, Wix & Co. als „HTML“- oder „Code“-Baustein).
           Dann zeigt deine Webseite immer deine aktuelle Preisliste und deine Specials. Pflegen musst du nur noch hier.</p>
-        <textarea class="hof-einbau-code" readonly rows="5" aria-label="Einbau-Code">${esc(einbauCode(location.origin, { id: hof.id, name: hof.daten.name }))}</textarea>
+        <textarea class="hof-einbau-code" readonly rows="5" aria-label="Einbau-Code">${esc(einbauCode(hauptadresse(location.origin), { id: hof.id, name: hof.daten.name }))}</textarea>
         <div class="row">
           <button type="button" class="ghost compact" data-einbau-kopieren>Code kopieren</button>
           <a class="ghost compact button" href="${esc(url)}/einbetten" target="_blank" rel="noopener">Vorschau</a>
