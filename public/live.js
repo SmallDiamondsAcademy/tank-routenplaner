@@ -1816,7 +1816,7 @@ function renderPanel() {
         <strong>⚡ ${esc(t.brand)}</strong>
         <span class="meta">${esc(saeuleText({ kw: t.kw, punkte: t.punkte }))}</span>
         <span class="meta">Laden ${t.vonProzent} auf ${t.bisProzent} %, ca. ${t.minuten} min</span>
-        ${saeuleInfo(t) ? `<span class="meta">${saeuleInfo(t)}</span>` : ''}
+        ${saeuleInfo(t) ? `<span class="meta lade-live">${saeuleInfo(t)}</span>` : ''}
       </div>
       <div class="live-dist"><strong>${km1(s.distKm)}</strong><span>km</span>${eta != null ? `<small>ca. ${eta} min</small>` : ''}</div>`;
   } else if (t) {
