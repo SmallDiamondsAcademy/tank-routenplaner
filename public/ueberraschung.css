@@ -44,7 +44,7 @@
 @keyframes ub-auf { from { opacity: 0; transform: rotateX(-35deg) scale(.97); } }
 @media (min-width: 640px) { .ub-themen { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ub-thema > span { grid-template-columns: minmax(0, 1fr); row-gap: .25rem; padding: .9rem; } .ub-thema b { grid-row: auto; } }
 @media (max-width: 420px) { .ub-tipp { grid-column: 2; margin-top: -.5rem; } .ub-paket { grid-template-columns: auto minmax(0, 1fr); } }
-@media (max-width: 330px) { .ub-themen, .ub-knoepfe { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 350px) { .ub-themen, .ub-knoepfe { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .ub-offen { animation: none; } }
 /* Beschriftungen in Formularen sind sonst klein und in Großbuchstaben. */
 .ub-thema, .ub-thema * { text-transform: none; letter-spacing: 0; }
