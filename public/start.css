@@ -101,7 +101,7 @@ body[data-ansicht="start"].winter .top {
 
 @media (max-width: 699px) and (max-height: 700px) { .start-kopf { padding-top: 4.4rem; } }
 @media (max-width: 340px) { .start-kopf { padding-top: 2.2rem; } }
-@media (max-width: 330px) {
+@media (max-width: 350px) {
   .vorhaben-liste { grid-template-columns: minmax(0, 1fr); }
   .vorhaben:not(:first-child) .vh-knopf { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
   .vorhaben:first-child .vh-knopf { gap: .8rem; padding-inline: .9rem; }
