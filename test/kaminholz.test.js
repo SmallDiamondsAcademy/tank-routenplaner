@@ -62,3 +62,11 @@ test('Kaminholz kommt nur auf Wunsch: eingeplant mit Einkaufsliste, sonst kein T
   const tag = { start: [7.25, 51.48], datum: '2027-01-09', now: new Date(2027, 0, 8, 12) };
   assert.ok(!planeTag({ ...tag, hoefe: [h] }).stopps.some((s) => s.item.id === h.id));
 });
+
+test('Viele nahe Hofläden verdrängen den Brennholz-Betrieb nicht', () => {
+  const els = Array.from({ length: 150 }, (_, i) => ({ type: 'node', id: i, lat: 51.48, lon: 7.2 + i / 10000, tags: { shop: 'farm', name: `Hof ${i}` } }));
+  els.push({ type: 'node', id: 999, lat: 51.5, lon: 7.25, tags: { shop: 'firewood', name: 'Brennholz Müller' } });
+  const out = parseHoflaeden(els, ...strecke);
+  assert.equal(out.length, 101);
+  assert.ok(out.some((h) => h.name === 'Brennholz Müller'));
+});
