@@ -84,7 +84,7 @@ test('Zahlungsarten aus OpenStreetMap', () => {
   assert.equal(t({ cash: 'yes', credit_cards: 'no' }), 'Bargeld', 'Girocard kann noch gehen');
   assert.equal(t({ cash: 'yes', debit_cards: 'yes', contactless: 'yes' }), 'Bargeld, Girocard');
   assert.equal(t({ cash: 'no', cards: 'yes' }), 'Karte, kein Bargeld');
-  assert.equal(t({ coins: 'yes', notes: 'no' }), 'Bargeld · nur Münzen');
+  assert.equal(t({ coins: 'yes', notes: 'no' }), 'Bargeld · keine Scheine');
   assert.equal(t({ cash: 'no' }), 'Kein Bargeld');
 });
 
