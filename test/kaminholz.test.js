@@ -22,7 +22,7 @@ test('Brennholz-Betriebe werden erkannt, Baumärkte, Straßen und Tankstellen ni
     { office: 'company', name: 'Brennholzhandel Alt' }, { craft: 'sawmill', product: 'firewood', name: 'Sägewerk' }, { shop: 'farm', produce: 'firewood' },
     { shop: 'farm', name: 'Forstbetrieb Grieb', description: 'Brennholzverkauf' }]) assert.equal(artAus(t), 'holz', JSON.stringify(t));
   for (const t of [{ shop: 'doityourself', name: 'Kaminholz und mehr' }, { highway: 'residential', name: 'Brennholzweg' }, { amenity: 'fuel', shop: 'convenience', product: 'firewood' },
-    { shop: 'fuel', name: 'Heizöl Meyer' }, { name: 'Brennholzplatz' }, { shop: 'yes', name: 'Brennholz AG', brand: 'Kette' }]) assert.equal(artAus(t), null, JSON.stringify(t));
+    { shop: 'fuel', name: 'Heizöl Meyer' }, { name: 'Brennholzplatz' }, { craft: 'metal_construction', product: 'möbel;Brennholzlager', name: 'Metallbau' }, { shop: 'wood', name: 'Brennholzlager' }, { office: 'company', name: 'Brennholz-Technik Alt' }, { shop: 'yes', name: 'Brennholz AG', brand: 'Kette' }]) assert.equal(artAus(t), null, JSON.stringify(t));
   assert.equal(artAus({ shop: 'farm', description: 'Kartoffeln, Brennholz, Eier', name: 'Hof A' }), 'hofladen');
   assert.equal(artAus({ shop: 'farm', name: 'Hofladen Boeswirth Brennholz' }), 'hofladen');
   assert.equal(artAus({ shop: 'farm', name: 'Hof B', produce: 'Galloway in Mischpaketen, jeden Freitag Zopf, Brennholz in Varianten' }), 'hofladen');
