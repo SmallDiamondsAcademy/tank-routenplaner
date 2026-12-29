@@ -24,8 +24,6 @@
 ["node-13504709238",51.07758,12.88381,{"name":"Abschnittsbefestigung auf dem Ziegenberg","historic":"castle","castle_type":"hillfort","access":"yes"}],
 ["node-13904006639",51.21205,12.74536,{"name":"Blick zur Schiffsmühle","tourism":"viewpoint"}],
 ["node-1396295107",51.29574,12.74566,{"name":"Weinberg","natural":"peak","wikidata":"Q31289405"}],
-["node-14496913993",51.35074,12.8936,{"name":"Wasserburg Hexenschloss","historic":"castle","castle_type":"defensive","access":"yes"}],
-["node-14496929989",51.12912,12.81432,{"name":"Burg Vogelherd","historic":"castle","castle_type":"defensive","access":"yes"}],
 ["node-1450117917",51.27808,12.85311,{"name":"Gakenberg","natural":"peak","wikidata":"Q30731380"}],
 ["node-1450117919",51.27665,12.89102,{"name":"Kapellenberg","natural":"peak","wikidata":"Q30633789"}],
 ["node-1450117928",51.33587,12.75786,{"name":"Läuseberg","natural":"peak","wikidata":"Q31319473"}],

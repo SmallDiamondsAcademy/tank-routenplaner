@@ -148,7 +148,7 @@
 ["way-241829679",50.46332,4.86132,{"name":"Musée des Arts Décoratifs","tourism":"museum","wikidata":"Q733790","wikipedia":"fr:Hôtel de Groesbeeck - de Croix","opening_hours":"Tu-Su 10:00-18:00; PH,Mo off"}],
 ["way-244162699",50.4837,4.75788,{"name":"Château des Fosses","historic":"castle","castle_type":"stately"}],
 ["way-264994581",50.46281,4.83549,{"name":"Computer Museum NAM-IP","tourism":"museum","wikidata":"Q60022344","wikipedia":"nl:NAM-IP","contact:website":"https://www.nam-ip.be/","opening_hours":"Tu-Sa 10:00-17:00"}],
-["way-279472376",50.46218,4.86809,{"name":"Halle al'Chair","tourism":"museum","historic":"yes","wikidata":"Q3126073","wikipedia":"fr:Halle al'Chair"}],
+["way-279472376",50.46218,4.86809,{"name":"Halle al'Chair","tourism":"museum","historic":"yes","wikidata":"Q3126073","wikipedia":"fr:Halle al'Chair","opening_hours":"Mo-Su,PH 09:30-18:00"}],
 ["way-280027541",50.48936,4.70426,{"name":"Château de Spy","historic":"castle"}],
 ["way-280570958",50.17206,4.60163,{"name":"Château de Merlemont","historic":"castle","castle_type":"stately","description":"Château d'origine médiévale mais dont l'essentiel appartient au déb. du XVIIe s."}],
 ["way-282047866",50.49589,4.81931,{"name":"Château-Ferme de la Falize","historic":"castle","castle_type":"stately"}],

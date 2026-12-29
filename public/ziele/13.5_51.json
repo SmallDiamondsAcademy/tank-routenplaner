@@ -379,7 +379,7 @@
 ["way-30651836",51.06413,13.79772,{"name":"Lingnerschloss","historic":"castle","castle_type":"stately","wikidata":"Q1826549","wikipedia":"de:Lingnerschloss","website":"http://www.lingnerschloss.de"}],
 ["way-307455490",51.11548,13.55697,{"name":"Schloss Gauernitz","historic":"castle","castle_type":"stately","wikidata":"Q49368651"}],
 ["way-30890576",51.11913,13.61518,{"name":"Haus Wettinhöhe","historic":"castle","castle_type":"manor"}],
-["way-30892701",51.26268,13.89494,{"name":"Modellbauprojekt \"Via Regia\"","tourism":"museum","website":"via-regia-modellbau-koenigsbrueck.de","opening_hours":"Mo-Fr 10:00-16:00; Su 13:30-16:30"}],
+["way-30892701",51.26268,13.89494,{"name":"Modellbauprojekt \"Via Regia\"","tourism":"museum","website":"https://www.viaregia-architekturmodelle.de/","opening_hours":"Mo-Fr 10:00-16:00; Su 13:30-16:30"}],
 ["way-30976609",51.05689,13.72095,{"name":"Schulmuseum","tourism":"museum","wikidata":"Q1369362","wikipedia":"de:Schulmuseum Dresden","contact:website":"http://www.schulmuseum-dresden.de","opening_hours":"Th 14:00-18:00 || \"nach Vereinbarung\""}],
 ["way-313932805",51.17169,13.58301,{"name":"Wartturm","tourism":"attraction","historic":"yes","access":"yes","description":"Der Turm ist bereits beim Bau eingestürzt. Übrig blieb nur der 6 m hohe Sockel.","man_made":"tower","tower:type":"observation"}],
 ["way-31666752",51.02377,13.70372,{"name":"Hoher Stein","tourism":"viewpoint","access":"yes","wikipedia":"de:Hoher Stein (Dresden)#Aussichtsturm","opening_hours":"Th-Su,PH 10:00-18:00; Mo-We 10:00-18:00 \"Schlüssel bei Familie Rieß Coschützer Straße 45 gegen Pfand von 10€\"","man_made":"tower","tower:type":"observation"}],

@@ -14,7 +14,7 @@
 ["node-13473436597",55.38452,11.88524,{"name":"Hænger På Træerne","craft":"cidery","nahe":"Farendløse"}],
 ["node-13525209384",55.48132,11.88491,{"name":"Vinkelgaard Gårdbutik","shop":"farm","product":"eggs;vegetables","website":"https://www.visitvinkelgaard.dk/","phone":"+45 31317846","nahe":"Vigersted"}],
 ["node-13593503435",55.23665,11.50846,{"name":"Tornemark Plantage","craft":"winery","website":"https://www.tornemark.vin/","nahe":"Tornemark"}],
-["node-13724967263",55.10405,11.94073,{"name":"Stalddørssalg af æg","shop":"farm","product":"eggs","opening_hours":"Mo-Su 09:00-20:00","nahe":"Bårse"}],
+["node-13724967263",55.10405,11.94073,{"name":"Stalddørssalg af æg","shop":"farm","product":"eggs","opening_hours":"Mo-Su 09:00-20:00","payment:cash":"yes","nahe":"Bårse"}],
 ["node-13734463517",55.04922,11.8529,{"shop":"farm","product":"eggs","nahe":"Klarskov"}],
 ["node-4334772604",55.458,11.79363,{"name":"Sjællands Bilauktion","amenity":"marketplace","website":"https://bilauktion.dk/","nahe":"Ringsted"}],
 ["node-4421271215",55.47819,11.68238,{"name":"Bakkegården","shop":"farm","phone":"+45 57844046","nahe":"Gyrstinge"}],

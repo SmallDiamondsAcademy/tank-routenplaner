@@ -55,8 +55,8 @@
 ["way-179626322",47.14867,10.55344,{"name":"JP Feindestillerie Kössler Christoph","craft":"distillery","addr:city":"Stanz bei Landeck"}],
 ["way-195921198",47.31252,10.86585,{"name":"Bienenstand Lechleitner","craft":"beekeeper","nahe":"Nassereith"}],
 ["way-521044348",47.39422,10.90992,{"shop":"farm","description":"Selbstbedienung","organic":"yes","nahe":"Ehrwald"}],
-["way-796281878",47.26689,10.76373,{"name":"Hofladen Holzknecht Bauernhof","operator":"Susanne Holzknecht","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","website":"https://www.facebook.com/HolzknechtBauernhofTarrenz/","phone":"+43 650 2647388","email":"holzknechtbauernhof@gmx.at","addr:street":"Putzengasse","addr:city":"Tarrenz"}],
-["way-850610144",47.30712,10.85232,{"name":"Hartl's Hofladen","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","nahe":"Nassereith"}],
+["way-796281878",47.26689,10.76373,{"name":"Hofladen Holzknecht Bauernhof","operator":"Susanne Holzknecht","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","website":"https://www.facebook.com/HolzknechtBauernhofTarrenz/","phone":"+43 650 2647388","email":"holzknechtbauernhof@gmx.at","addr:street":"Putzengasse","addr:city":"Tarrenz","payment:cash":"yes"}],
+["way-850610144",47.30712,10.85232,{"name":"Hartl's Hofladen","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","payment:cash":"yes","nahe":"Nassereith"}],
 ["way-877609417",47.14851,10.56895,{"amenity":"vending_machine","vending":"milk","nahe":"Landeck"}],
 ["way-962624066",47.25611,10.88425,{"operator":"Christl’s Hof","shop":"farm","nahe":"Haiming"}],
 ["way-962629328",47.2563,10.88522,{"shop":"farm","nahe":"Haiming"}]

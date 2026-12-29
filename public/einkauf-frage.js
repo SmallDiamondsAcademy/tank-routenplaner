@@ -65,7 +65,7 @@ const heuteMarkt = (m, now) => [m.oeffnungszeiten, ...(m.haendler || []).map((h)
 
 function offenText(hof, ankunft) {
   if (hof.art === 'markt') return ', dann ist Markt';
-  if (offenJetzt(hof.oeffnungszeiten, ankunft) === true) return ', dann offen';
+  if (offenJetzt(hof, ankunft) === true) return ', dann offen';
   return hof.art === 'automat' ? ' · Automat, meist rund um die Uhr' : ' · Öffnungszeiten unbekannt, besser vorher nachfragen';
 }
 

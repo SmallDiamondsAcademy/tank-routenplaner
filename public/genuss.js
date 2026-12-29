@@ -493,7 +493,7 @@ function offenSchild(s) {
 }
 
 export function zeitenZeile(it, datum) {
-  const amTag = zeitenAm(it.oeffnungszeiten, datum);
+  const amTag = zeitenAm(it, datum);
   const alle = zeitenText(it);
   const tag = WOCHENTAG[new Date(`${datum}T12:00:00`).getDay()];
   if (amTag) return `<div class="meta"><strong>${tag}: ${esc(amTag)}</strong>${alle && amTag !== 'rund um die Uhr' ? ` <span class="small">(${esc(alle)})</span>` : ''}</div>`;
@@ -561,7 +561,7 @@ function vorschlaegeHtml(i) {
     <ul>${liste.map((v) => {
       const it = v.item;
       const hof = v.typ === 'hof';
-      const zeit = zeitenAm(it.oeffnungszeiten, datum);
+      const zeit = zeitenAm(it, datum);
       const link = it.website ? `<a href="${esc(it.website)}" target="_blank" rel="noopener">Webseite</a>` : (!hof && wikiLink(it)) || kartenLinkHtml(it);
       return `<li><div><strong>${hof ? artIcon(it) : ARTEN[it.art]?.icon || '📍'} ${hof ? hofName(it) : esc(it.name)}</strong>
         <div class="meta">${[esc(hof ? artName(it) : it.was || ARTEN[it.art]?.label), hof && esc(ortText(it)), zeit ? `offen: ${esc(zeit)}` : (hof || MIT_ZEITEN.has(it.art)) && 'Zeiten nicht bekannt', ladenAn() && it.laden?.fuss && '⚡ Laden zu Fuß erreichbar', link].filter(Boolean).join(' · ')}</div></div>
@@ -644,7 +644,7 @@ function onResultClick(e) {
     label: ergebnis.start.label,
     route: t.route,
     simulate: Boolean(probe),
-    stopps: t.stopps.map((s) => ({ id: s.item.id, name: s.item.name, typ: s.typ, art: s.item.art, lat: s.item.lat, lng: s.item.lng, angebot: s.item.produkte?.map((p) => p.id) })),
+    stopps: t.stopps.map((s) => ({ id: s.item.id, name: s.item.name, typ: s.typ, art: s.item.art, lat: s.item.lat, lng: s.item.lng, angebot: s.item.produkte?.map((p) => p.id), zahlung: s.item.zahlung })),
   });
 }
 

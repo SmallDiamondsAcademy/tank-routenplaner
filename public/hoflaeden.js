@@ -312,7 +312,7 @@ function planHtml({ stopps, fehlt }) {
 
 function hofCard(h, liste) {
   const where = [h.adresse, ortText(h)].filter(Boolean).map(esc).join(', ');
-  const offen = offenJetzt(h.oeffnungszeiten);
+  const offen = offenJetzt(h);
   const hits = new Set(treffer(h, liste));
   const chips = h.produkte.length
     ? h.produkte.map((p) => {

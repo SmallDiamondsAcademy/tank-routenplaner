@@ -85,7 +85,7 @@
 ["way-276417744",52.70915,5.29878,{"name":"Vogelhoeksmolen","wikidata":"Q1953525","wikipedia":"nl:Vogelhoeksmolen","description":"poldermolen","man_made":"windmill"}],
 ["way-276596390",52.72493,5.15039,{"name":"De Hoop","wikidata":"Q2142071","wikipedia":"nl:De Hoop (Wervershoof)","description":"korenmolen","man_made":"windmill"}],
 ["way-277269146",52.77235,5.09946,{"name":"De Herder","wikidata":"Q2264633","wikipedia":"nl:De Herder (Medemblik)","description":"korenmolen","opening_hours":"Th-Su 11:00-17:00","man_made":"windmill"}],
-["way-280068739",52.51081,5.05776,{"name":"Zuidpoldermolen","wikidata":"Q2067013","wikipedia":"nl:Zuidpoldermolen","description":"Poldermolen","man_made":"windmill"}],
+["way-280068739",52.51081,5.05776,{"name":"Zuidpoldermolen","wikidata":"Q2067013","wikipedia":"nl:Zuidpoldermolen","description":"poldermolen","man_made":"windmill"}],
 ["way-287041109",52.52249,5.43647,{"name":"Bataviawerf","tourism":"attraction","wikidata":"Q3430167","wikipedia":"nl:Bataviawerf","website":"https://www.batavialand.nl"}],
 ["way-289223151",52.52244,5.43702,{"name":"Batavialand","tourism":"museum","website":"https://www.batavialand.nl","opening_hours":"Tu-Su 10:00-17:00"}],
 ["way-293111384",52.9726,5.46491,{"name":"De Snip","wikidata":"Q4832547","wikipedia":"nl:De Snip (molen)","description":"poldermolen","website":"https://molenstichtingswf.nl/molens/de-snip/","man_made":"windmill"}],

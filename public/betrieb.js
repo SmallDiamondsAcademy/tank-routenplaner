@@ -7,6 +7,8 @@ import { STATUS_TEXT } from './wuensche.js';
 import { KATEGORIE_TEXT } from './wuensche-core.js';
 import { PRODUKTE } from './hof-produkte.js';
 import { specialZeile } from './hof-specials.js';
+import { ausnahmeZeile } from './ausnahmen.js';
+import { zahlungText, zahlungVomHof } from './zahlung.js';
 import { festZeile } from './hof-feste.js';
 import { oeffnungDeutsch } from './hof-core.js';
 import { hofPfad } from './hof-seite-core.js';
@@ -219,6 +221,8 @@ function hofDaten(d, titel = '') {
     ['Produkte', (d.produkte || []).map(produktName).join(', ')],
     ['Außerdem', d.mehr],
     ['Geöffnet', [oeffnungDeutsch(d.oeffnungsplan || ''), d.oeffnungszeiten].filter(Boolean).join(' · ')],
+    ['Sonderzeiten', (d.ausnahmen || []).map(ausnahmeZeile).join(' · ')],
+    ['Bezahlen', zahlungText({ zahlung: zahlungVomHof(d) })],
     ['Wochenmärkte', (d.maerkte || []).map(marktZeile).join(' · ')],
     ['Webseite', d.website],
     ['Facebook', d.facebook],

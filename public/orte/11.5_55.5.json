@@ -36,7 +36,7 @@
 ["node-14276917133",55.86485,11.55555,{"name":"Gyldengaard","craft":"winery","website":"https://gyldengaard.dk/","nahe":"Vig"}],
 ["node-2608822059",55.83748,11.6454,{"name":"Sidinge Gårdbutik","shop":"farm","produce":"fruits;mustard;juice;oil;marmelade","website":"https://sidinge.dk/gardbutik/","phone":"+45 59 32 82 06","contact:email":"sidinge@sidinge.dk","nahe":"Egebjerg"}],
 ["node-3765165687",55.97818,11.87565,{"name":"Kik-forbi Gårdbutik","shop":"farm","opening_hours":"Apr-Sep Th-Fr 11:00-18:00; Sa 10:00-16:00 \"season approximate\"","phone":"+45 46902662","nahe":"Hundested"}],
-["node-4228502454",55.57516,11.65713,{"name":"Kiselgården Gårdbutik","shop":"farm","organic":"yes","opening_hours":"10:00-18:00","website":"https://kiselgaarden.dk/gaardbutik/","nahe":"Ugerløse"}],
+["node-4228502454",55.57516,11.65713,{"name":"Kiselgården Gårdbutik","shop":"farm","organic":"yes","opening_hours":"10:00-18:00","website":"https://kiselgaarden.dk/gaardbutik/","payment:cash":"yes","payment:credit_cards":"no","nahe":"Ugerløse"}],
 ["node-4421256948",55.71046,11.87115,{"name":"Stensbølgård","shop":"farm","produce":"organic;beef;vegetables","website":"http://stensbolgaard.dk/","phone":"+45 42967125","nahe":"Kyndeløse Sydmark"}],
 ["node-4421281160",55.79574,11.51836,{"name":"Godsets Vin","shop":"alcohol","craft":"winery","website":"https://www.godset.dk/vin/","nahe":"Grevinge"}],
 ["node-5094194821",55.58115,11.98639,{"name":"Søbjerggaard","shop":"farm","produce":"meat;fruit","opening_hours":"We 15:00-18:00; Sa 09:30-13:00","phone":"+45 31103910","nahe":"Allerslev"}],

@@ -7,7 +7,7 @@
 ["node-13808155808",52.97674,11.09512,{"name":"Hofladen","shop":"farm","nahe":"Lübeln"}],
 ["node-1500643146",52.60553,11.29491,{"name":"Imkerei Mühe","operator":"Dr.med.vet. Hanno Mühe","craft":"beekeeper","contact:phone":"+49 39085 380","addr:street":"Hauptstraße","addr:housenumber":"4","addr:city":"Gardelegen"}],
 ["node-3606569195",52.99882,11.01656,{"name":"Solawi Marlin","operator":"Hofgemeinschaft Marlin GbR","shop":"farm","organic":"only","website":"https://solawi-marlin.de","phone":"+49 5849 6139847","email":"solawi-marlin@posteo.de","addr:street":"Marlin","addr:housenumber":"9","addr:city":"Waddeweitz"}],
-["node-5810288253",52.85651,11.15039,{"operator":"Güldenpfening & Wollert GbR","amenity":"vending_machine","vending":"milk","nahe":"Neustadt"}],
+["node-5810288253",52.85651,11.15039,{"operator":"Güldenpfening & Wollert GbR","amenity":"vending_machine","vending":"milk","payment:cash":"yes","payment:coins":"yes","nahe":"Neustadt"}],
 ["node-7844583210",52.96374,11.16544,{"name":"Eierautomat","amenity":"vending_machine","vending":"eggs;meat","nahe":"Lüchow"}],
 ["node-8587263540",52.94529,11.01539,{"operator":"Biohof Zeetze  - Henning Schulz","amenity":"vending_machine","vending":"potatoes","organic":"only","opening_hours":"24/7","nahe":"Zeetze"}],
 ["node-8991429181",52.97647,11.16472,{"operator":"Hof Altrogge","amenity":"vending_machine","vending":"eggs","nahe":"Tarmitz"}]

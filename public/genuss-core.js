@@ -104,7 +104,7 @@ export function hofWert(h, datum, von = 600, bis = 1080) {
   const fest = festeAnTagen(h, [datum])[0] || null;
   if (fest) return { punkte: punkte + 8, gruende: [`🎪 ${fest.titel}`, ...gruende], fest };
   const tag = zeitpunkt(datum, '12:00');
-  const f = fensterAm(h.oeffnungszeiten, tag);
+  const f = fensterAm(h, tag);
   const automat = h.art === 'automat';
   if (automat) punkte -= 1.5;
   if (f && !(istFeiertag(tag) && !f.sicher)) {
@@ -129,7 +129,7 @@ export function zielWert(z, interessen, datum = null) {
   let wert = 2 + (z.bekannt || 0) + ({ burg: 0.5, aussicht: 1, wasser: 0.5 }[z.art] || 0) + (z.bonus || 0) + ladenBonus(z);
   if (MIT_ZEITEN.has(z.art) && datum) {
     const tag = zeitpunkt(datum, '12:00');
-    const zu = amTagZu(z.oeffnungszeiten, datum);
+    const zu = amTagZu(z, datum);
     if (zu === true) return null;
     // Eingetragene Zeiten vergessen bei Minigolf und Kletterwald oft die Winterpause: lieber zuerst etwas Drinnen.
     const winter = z.saison && [10, 11, 0, 1, 2].includes(tag.getMonth());
@@ -184,7 +184,7 @@ function vorbereiten(start, stopps, datum, faktor) {
     bleib: stopps.map(aufenthalt),
     fenster: stopps.map((s) => {
       if (s.fest) return null;
-      const f = fensterAm(s.item.oeffnungszeiten, tag);
+      const f = fensterAm(s.item, tag);
       return f && (f.sicher || !f.zeiten.length) ? f.zeiten : null;
     }),
     draussen: stopps.map((s) => s.typ === 'ziel' && draussen(s.item)),

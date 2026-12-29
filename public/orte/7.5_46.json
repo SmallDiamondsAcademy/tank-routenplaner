@@ -11,7 +11,7 @@
 ["node-9783901700",46.31855,7.63311,{"name":"Vin d'oeuvre","craft":"winery","website":"https://www.vindoeuvre.ch","phone":"+41 27 473 38 38","email":"info@vindoeuvre.ch","nahe":"Leuk"}],
 ["node-9856537972",46.31272,7.82379,{"name":"Germanus","craft":"winery","website":"https://www.germanus.ch","nahe":"Sankt German"}],
 ["node-9856537977",46.31283,7.82357,{"name":"Salzgeber","craft":"winery","website":"https://www.salzgeber-weine.ch/","nahe":"Sankt German"}],
-["node-9883206350",46.48947,7.66336,{"amenity":"vending_machine","vending":"cheese;soft_drinks","nahe":"Kandersteg"}],
+["node-9883206350",46.48947,7.66336,{"amenity":"vending_machine","vending":"cheese;soft_drinks","payment:cash":"yes","nahe":"Kandersteg"}],
 ["node-9957351292",46.29277,7.54556,{"name":"Cave du Séminaire","craft":"winery","nahe":"Sierre"}],
 ["way-1009059197",46.31029,7.57653,{"name":"Fernand Cina","craft":"winery","opening_hours":"Mo-Fr 09:00-12:00, 13:30-17:00; Sa 09:00-14:00","nahe":"Salgesch"}],
 ["way-297870011",46.30496,7.72958,{"name":"Diroso","craft":"winery","website":"https://www.diroso.ch","phone":"+41 27 932 33 03","email":"info@diroso.ch","addr:street":"Kantonsstrasse","addr:housenumber":"81","addr:city":"Turtmann"}],

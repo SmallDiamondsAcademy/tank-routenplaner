@@ -35,6 +35,6 @@
 ["node-9392533484",55.65181,11.35576,{"name":"Astrup Gods Gårdbutik","shop":"farm","product":"game_meat","nahe":"Bjergsted"}],
 ["node-9549613380",55.51318,11.18267,{"name":"Gårdbutikken Mindegård","shop":"farm","nahe":"Kirke Helsinge"}],
 ["node-9660412391",55.95592,11.42218,{"name":"Ørnberg vin","shop":"alcohol","craft":"winery","opening_hours":"\"when wines available and not sold out\"","website":"https://www.oernbergvin.dk/","phone":"+45 28777796","nahe":"Havnebyen"}],
-["way-442026098",55.7755,11.41667,{"name":"Oddersbjerg Grøntsager","shop":"farm","nahe":"Hørve"}],
+["way-442026098",55.7755,11.41667,{"name":"Oddersbjerg Grøntsager","shop":"farm","payment:cash":"yes","nahe":"Hørve"}],
 ["way-485329104",55.78401,11.40187,{"name":"Vejrhøj Vingård","shop":"craft","craft":"winery","website":"https://vejrhoj.dk/","nahe":"Fårevejle Kirkeby"}]
 ]

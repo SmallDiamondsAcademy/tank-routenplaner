@@ -234,7 +234,7 @@
 ["way-87646762",48.36738,10.89794,{"name":"Weberhaus","tourism":"attraction","wikidata":"Q1726207","wikipedia":"de:Weberhaus (Augsburg)"}],
 ["way-88285140",48.36902,10.90408,{"name":"Fuggerei","tourism":"attraction","wikidata":"Q835406","wikipedia":"de:Fuggerei","website":"https://www.fugger.de/","opening_hours":"Oct-Mar 09:00-18:00; Apr-Sep 08:00-20:00"}],
 ["way-88427254",48.34197,10.8719,{"name":"Gögginger Römerturm","historic":"tower","wikidata":"Q1748108","wikipedia":"de:Römerturm (Augsburg)","tower:type":"defensive"}],
-["way-89091156",48.0493,10.87951,{"name":"Neues Stadtmuseum","tourism":"museum","website":"https://museum-landsberg.de/de/museen/stadtmuseum/"}],
+["way-89091156",48.0493,10.87951,{"name":"Neues Stadtmuseum","tourism":"museum","website":"https://museum-landsberg.de/de/museen/stadtmuseum/","opening_hours":"We-Su 10:00-18:00"}],
 ["way-91612416",48.28319,10.62382,{"name":"Schloss Elmischwang","historic":"castle","castle_type":"stately","wikidata":"Q2240820","wikipedia":"de:Schloss Elmischwang"}],
 ["way-91660404",48.3125,10.72727,{"name":"Museums-Verwaltung","tourism":"museum"}],
 ["way-91660416",48.31238,10.72659,{"name":"Kloster Oberschönenfeld","tourism":"attraction","wikidata":"Q1446656","wikipedia":"de:Kloster Oberschönenfeld","website":"http://www.abtei-oberschoenenfeld.de/","amenity":"monastery"}],

@@ -2,7 +2,7 @@
 ["node-11226591819",50.85063,9.11615,{"name":"Landhof Urbach","amenity":"vending_machine","vending":"meat;eggs","nahe":"Neustadt (Hessen)"}],
 ["node-11494823490",50.99687,9.41326,{"operator":"Reiner Spruck;Anja Spruck","shop":"farm","produce":"meat","opening_hours":"Mo,We,Fr 09:00-18:00; Sa 08:00-13:00","nahe":"Waßmuthshausen"}],
 ["node-12372855273",50.61103,9.48149,{"shop":"farm","nahe":"Landenhausen"}],
-["node-14276376116",50.91777,9.41738,{"name":"Hofladen Familie Lux Hof Richberg","shop":"farm","opening_hours":"24/7","nahe":"Schwarzenborn"}],
+["node-14276376116",50.91777,9.41738,{"name":"Hofladen Familie Lux Hof Richberg","shop":"farm","opening_hours":"24/7","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Schwarzenborn"}],
 ["node-14432844282",50.60585,9.30187,{"name":"Biohof Ziegenhain","shop":"farm","addr:street":"Vordergasse","addr:housenumber":"2","addr:city":"Dirlammen"}],
 ["node-1472199650",50.86941,9.34311,{"name":"Wochenmarkt Di","amenity":"marketplace","nahe":"Neukirchen"}],
 ["node-1474268893",50.869,9.34364,{"name":"Wochenmarkt Di","amenity":"marketplace","nahe":"Neukirchen"}],

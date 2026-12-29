@@ -13,5 +13,5 @@
 ["node-9301553546",56.28427,10.55477,{"name":"Møllerup Gods","shop":"farm","amenity":"events_venue","website":"https://moellerupgods.dk/","nahe":"Tåstrup"}],
 ["node-9311908883",56.46439,10.86611,{"name":"Hylkegaard","shop":"alcohol","craft":"winery","website":"https://www.hylkegaard.dk/","phone":"+45 40542390","nahe":"Voldby"}],
 ["node-9643937899",56.43601,10.63633,{"name":"Det Lille Gartneri","operator":"Småskala - Baslandvej 6 - 8586 Ørum Djurs","shop":"farm","nahe":"Ramten"}],
-["way-584270025",56.27675,10.5076,{"name":"Kalø Økologi Gårdbutik","operator":"Kalø Økologisk Landbrugsskole","shop":"farm","organic":"only","opening_hours":"08:00-18:00","website":"https://www.facebook.com/Kal%C3%B8-%C3%98kologisk-G%C3%A5rdbutik-190599228123625/","nahe":"Rønde"}]
+["way-584270025",56.27675,10.5076,{"name":"Kalø Økologi Gårdbutik","operator":"Kalø Økologisk Landbrugsskole","shop":"farm","organic":"only","opening_hours":"08:00-18:00","website":"https://www.facebook.com/Kal%C3%B8-%C3%98kologisk-G%C3%A5rdbutik-190599228123625/","payment:cash":"yes","nahe":"Rønde"}]
 ]

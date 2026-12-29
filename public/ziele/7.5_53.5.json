@@ -40,7 +40,6 @@
 ["way-169153368",53.75201,7.56593,{"name":"Vogelwärterhaus","tourism":"museum","opening_hours":"Mo-Su 09:00-19:00","amenity":"ranger_station"}],
 ["way-187397801",53.65875,7.7208,{"name":"Minigolf am Haus des Gastes","leisure":"miniature_golf","sport":"golf"}],
 ["way-222672737",53.6923,7.80228,{"name":"Nationalpark-Haus Carolinensiel","tourism":"museum","website":"https://www.nationalparkhaus-wattenmeer.de/nationalpark-haus-carolinensiel","opening_hours":"Tu-Fr 11:00-17:00; Sa-Su 14:00-18:00"}],
-["way-226661728",53.75027,7.67104,{"name":"Messstation","wikidata":"Q1640262","wikipedia":"de:Hydrographische Messstation Spiekeroog","man_made":"tower","tower:type":"observation"}],
 ["way-232312138",53.64988,7.61243,{"name":"Peldemühle","wikipedia":"de:Peldemühle Esens","man_made":"windmill"}],
 ["way-268836400",53.5691,7.89256,{"name":"Feuerwehr - Museum","tourism":"museum"}],
 ["way-269225608",53.67125,7.91983,{"name":"Wangermeer","natural":"water","water":"lake","wikidata":"Q1409985"}],

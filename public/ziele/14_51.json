@@ -156,7 +156,7 @@
 ["node-3742204400",51.14832,14.12411,{"name":"Schau ins Land","tourism":"viewpoint"}],
 ["node-388208296",51.13131,14.45473,{"name":"Drohmberg","natural":"peak","wikidata":"Q2429599","wikipedia":"en:Thromberg"}],
 ["node-393725318",51.3088,14.10399,{"name":"Teufelsberg","natural":"peak","wikidata":"Q31299638"}],
-["node-394707399",51.01124,14.20782,{"name":"Götzingerturm","tourism":"viewpoint","man_made":"tower","tower:type":"observation"}],
+["node-394707399",51.01124,14.20778,{"name":"Götzingerturm","tourism":"viewpoint","wikidata":"Q131448254","man_made":"tower","tower:type":"observation"}],
 ["node-395273483",51.08005,14.37376,{"name":"Weifaer Höhe","natural":"peak","wikidata":"Q2555244"}],
 ["node-3999708197",51.32412,14.34563,{"name":"Feldherrenhügel","tourism":"viewpoint"}],
 ["node-4051770150",51.2106,14.1009,{"name":"Rehnsdorfer Heimatblick","tourism":"viewpoint"}],

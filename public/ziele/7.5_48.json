@@ -189,7 +189,7 @@
 ["node-917038335",48.07088,7.6209,{"name":"Burg Höhingen","tourism":"attraction","historic":"castle","ruins":"yes","wikidata":"Q768959","wikipedia":"de:Burg Höhingen"}],
 ["node-938867330",48.07674,7.62749,{"name":"Ebnet","tourism":"viewpoint"}],
 ["node-9905842606",48.06756,7.86746,{"name":"Schwarzlichtpark Denzlingen","leisure":"miniature_golf","website":"https://www.schwarzlichtpark.de/"}],
-["relation-1268973",48.00509,7.75832,{"name":"Opfinger See","natural":"water","water":"lake","wikidata":"Q124287320","sport":"swimming"}],
+["relation-1268973",48.00509,7.75827,{"name":"Opfinger See","natural":"water","water":"lake","wikidata":"Q124287320","sport":"swimming"}],
 ["relation-13071928",48.10882,7.68697,{"name":"Scheibenbuck-Bluttenbuck","leisure":"nature_reserve","wikidata":"Q62026936","wikipedia":"de:Scheibenbuck-Bluttenbuck","website":"http://www2.lubw.baden-wuerttemberg.de/public/abt2/dokablage/oac_12/vo/3/3104.htm"}],
 ["relation-1380491",48.33823,7.89457,{"name":"Hohbergsee","natural":"water","water":"lake","wikidata":"Q88952367"}],
 ["relation-15640828",48.14954,7.84036,{"name":"Burg Landeck","historic":"castle","castle_type":"defensive","wikidata":"Q1012818","wikipedia":"de:Burg Landeck (Baden)"}],

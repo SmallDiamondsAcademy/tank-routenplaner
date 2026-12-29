@@ -1,6 +1,6 @@
 // Rechenteil für die Hofläden an der Route (ohne DOM, damit testbar).
 import { aktuelleSpecials, specialZeile } from './hof-specials.js';
-import { statusText } from './oeffnung-core.js';
+import { ausnahmeAm, ausnahmeFenster, ausnahmenText, statusMitAusnahmen } from './ausnahmen.js';
 import { hatAlkohol, istAlkohol } from './hof-arten.js';
 import { ART_WAHL } from './hof-produkte.js';
 import { istFeiertag, marktOffenUm } from './hof-maerkte.js';
@@ -155,6 +155,8 @@ export function sortiere(hoefe, liste) {
   return [...hoefe].sort((a, b) => treffer(b, liste).length - treffer(a, liste).length || (liste.size ? a.detourKm - b.detourKm : a.routeKm - b.routeKm));
 }
 
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 const TAGE_EN = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const TAGE_DE = { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So', PH: 'Feiertag' };
 
@@ -191,7 +193,12 @@ const ZEITRAUM = `${MONAT}(?: \\d{1,2})?(?:-(?:${MONAT}(?: \\d{1,2})?|\\d{1,2}))
 const REGEL = new RegExp(`^(?:(${ZEITRAUM}(?:,${ZEITRAUM})*):?(?:\\s+|$))?(?:(${TAGE_RE}(?:,${TAGE_RE})*):?\\s+)?(off|closed|\\d\\d:\\d\\d-\\d\\d:\\d\\d(?:,\\d\\d:\\d\\d-\\d\\d:\\d\\d)*)$`);
 const MONATE_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+// `oh` = Angabe als Text oder ein ganzer Hof/Ort: Dann gehen seine Betriebsferien und Sonderzeiten vor (`ausnahme: true`).
 export function fensterAm(oh, tag = new Date()) {
+  if (oh && typeof oh === 'object') {
+    const a = ausnahmeAm(oh, tag);
+    return a ? { zeiten: ausnahmeFenster(a), sicher: true, ausnahme: true } : fensterAm(oh.oeffnungszeiten, tag);
+  }
   if (!oh) return null;
   const text = String(oh).trim();
   if (text === '24/7') return { zeiten: [[0, 1440]], sicher: true };
@@ -229,7 +236,7 @@ export function offenJetzt(oh, now = new Date()) {
   if (!f) return null;
   const minute = now.getHours() * 60 + now.getMinutes();
   if (!f.zeiten.some(([von, bis]) => minute >= von && minute < bis)) return false;
-  const halberTag = now.getMonth() === 11 && [24, 31].includes(now.getDate()) && minute >= 13 * 60 && !f.zeiten.some(([a, b]) => a === 0 && b >= 1439);
+  const halberTag = !f.ausnahme && now.getMonth() === 11 && [24, 31].includes(now.getDate()) && minute >= 13 * 60 && !f.zeiten.some(([a, b]) => a === 0 && b >= 1439);
   return f.sicher && !halberTag ? true : null;
 }
 
@@ -277,7 +284,7 @@ export function hofVoraus(hoefe, progressKm, liste, { bisKm = 4, gezeigt = new S
     .find((h) => !gezeigt.has(h.id)
       && h.routeKm >= progressKm + 0.3 && h.routeKm <= progressKm + bisKm
       && treffer(h, liste).length > 0
-      && offenJetzt(h.oeffnungszeiten, now) !== false) || null;
+      && offenJetzt(h, now) !== false) || null;
 }
 
 // ---------- Besondere Höfe (Tipps) ----------
@@ -290,7 +297,7 @@ export const BESONDERS_AB = 4;
 export const TIPP_MAX_UMWEG_MIN = 12;
 
 export function besonderheit(h, now = new Date()) {
-  const offen = offenJetzt(h.oeffnungszeiten, now);
+  const offen = offenJetzt(h, now);
   const sicher = (h.produkte || []).filter((p) => p.sicher).length;
   const sortiment = h.sortiment?.length || 0;
   const mitPreis = (h.sortiment || []).filter((r) => typeof r.preis === 'number').length;
@@ -376,7 +383,7 @@ export function specialVoraus(hoefe, progressKm, { bisKm = 8, gezeigt = new Set(
     .sort((a, b) => a.routeKm - b.routeKm)
     .find((x) => !gezeigt.has(x.id) && x.routeKm >= progressKm + 0.5 && x.routeKm <= progressKm + bisKm
       && (x.detourMin ?? 0) <= SPECIAL_MAX_UMWEG_MIN
-      && offenJetzt(x.oeffnungszeiten, now) !== false
+      && offenJetzt(x, now) !== false
       && aktuelleSpecials(x, now).some(passt));
   return h ? { hof: h, special: aktuelleSpecials(h, now).find(passt) } : null;
 }
@@ -387,7 +394,12 @@ export function specialVoraus(hoefe, progressKm, { bisKm = 8, gezeigt = new Set(
 export const RUND_ANGENOMMEN = '24/7 (bei Automaten üblich, nicht bestätigt)';
 
 // Öffnungszeiten eines Hofs als Text: Wochenplan lesbar, dazu ein Hinweis des Hofs; Freitext unverändert.
-export function zeitenText(h) {
+export function zeitenText(h, now = new Date()) {
+  const sonst = ausnahmenText(h, now);
+  const text = normaleZeiten(h);
+  return sonst ? `${text || 'Zeiten nicht eingetragen'} · ${sonst}` : text;
+}
+function normaleZeiten(h) {
   if (!h?.oeffnungszeiten) return h?.oeffnungHinweis || (h?.rundAngenommen ? RUND_ANGENOMMEN : '');
   if (h.oeffnungFrei) return h.oeffnungszeiten;
   return [oeffnungDeutsch(h.oeffnungszeiten), h.oeffnungHinweis].filter(Boolean).join(' · ');
@@ -408,8 +420,8 @@ export function einkaufUnterwegs(hoefe, liste, { now = new Date(), kmh = 70, max
     if (!treffer(h, liste).length) return false;
     const a = ankunft(h);
     // Erst ankommen, dann einkaufen: bis 10 Minuten nach Ankunft muss noch offen sein.
-    const ok = h.art === 'markt' ? marktOffen(h, a) : offenJetzt(h.oeffnungszeiten, a) !== false
-      && offenJetzt(h.oeffnungszeiten, new Date(a.getTime() + aufenthaltMin * 60000)) !== false;
+    const ok = h.art === 'markt' ? marktOffen(h, a) : offenJetzt(h, a) !== false
+      && offenJetzt(h, new Date(a.getTime() + aufenthaltMin * 60000)) !== false;
     if (!ok) zu.push(h);
     return ok;
   });
@@ -423,10 +435,9 @@ export function einkaufUnterwegs(hoefe, liste, { now = new Date(), kmh = 70, max
 }
 
 // Kleines Schild hinter den Öffnungszeiten: „Jetzt offen · bis 18:00 Uhr“ (grün) oder „Geschlossen · öffnet …“.
-// Nur bei Wochenplänen, die sich sicher lesen lassen; der Text enthält keine HTML-Zeichen.
+// Nur bei Wochenplänen, die sich sicher lesen lassen, und während Betriebsferien oder Sonderzeiten.
 export function statusZeile(h, now = new Date()) {
-  if (!h?.oeffnungszeiten || h.oeffnungFrei) return '';
-  const t = statusText(h.oeffnungszeiten, now);
+  const t = statusMitAusnahmen(h?.oeffnungFrei ? '' : h?.oeffnungszeiten, h?.ausnahmen, now);
   if (!t) return '';
-  return ` <span class="hof-status ${t.startsWith('Jetzt offen') ? 'offen' : 'zu'}">${t}</span>`;
+  return ` <span class="hof-status ${t.startsWith('Jetzt offen') ? 'offen' : 'zu'}">${esc(t)}</span>`;
 }

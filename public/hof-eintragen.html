@@ -176,7 +176,20 @@
           <button type="button" class="ghost compact" data-zeiten="leeren">Alles leeren</button>
         </div>
       </fieldset>
+      <fieldset class="hof-specials" id="hof-ausnahmen-box">
+        <legend>🏖 Betriebsferien und Sonderzeiten <span class="meta">(optional)</span></legend>
+        <p class="meta">Weicht etwas vom Wochenplan ab? Trag Ferien, Winterpause, geschlossene Tage oder andere Uhrzeiten mit Datum ein.
+          Die App plant dich dann in dieser Zeit nicht ein und zeigt es schon 30 Tage vorher an. Nach dem letzten Tag gilt von selbst wieder dein Wochenplan.</p>
+        <div class="hof-special-vorschlaege" id="hof-ausnahme-vorschlaege" aria-label="Vorschläge"></div>
+        <div id="hof-ausnahme-liste"></div>
+      </fieldset>
       <label>Hinweis zu den Öffnungszeiten (optional) <input name="oeffnungszeiten" maxlength="120" placeholder="z. B. Im Winter nur samstags · Automat rund um die Uhr"></label>
+      <fieldset class="hof-specials" id="hof-zahlung-box">
+        <legend>💳 Bezahlen <span class="meta">(optional)</span></legend>
+        <p class="meta">Womit kann man bei dir bezahlen? Kreuz alles an, was geht. Kunden sehen es schon vor der Fahrt und stehen nicht ohne Bargeld da.</p>
+        <div class="hof-checks" id="hof-zahlung"></div>
+        <label>Hinweis zum Bezahlen (optional) <input name="zahlungHinweis" maxlength="80" placeholder="z. B. Karte ab 10 € · Automat nimmt nur Münzen · Kasse des Vertrauens"></label>
+      </fieldset>
       <div class="row">
         <label class="wide">Telefon (optional) <input name="telefon" maxlength="30" inputmode="tel" autocomplete="tel"></label>
         <label class="wide">E-Mail für Kunden (optional, wird angezeigt) <input name="kontaktmail" type="email" maxlength="120" placeholder="info@dein-betrieb.de"></label>

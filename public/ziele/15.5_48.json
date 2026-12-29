@@ -140,7 +140,6 @@
 ["relation-65094",48.24961,15.70506,{"name":"Schloss Wasserburg","historic":"castle","castle_type":"stately","wikidata":"Q2243973","wikipedia":"de:Schloss Wasserburg (St. Pölten)","description":"Wasserschloss, exklusiv für Veranstaltungen zu mieten","website":"https://www.schloss-wasserburg.com/"}],
 ["relation-7168233",48.33675,15.62758,{"name":"Schloss Meidling","historic":"castle","castle_type":"stately","wikidata":"Q37958311","wikipedia":"de:Schloss Meidling"}],
 ["relation-8900229",48.03644,15.97414,{"name":"Basilika und ehem. Benediktinerkloster Klein-Mariazell","historic":"monastery","wikidata":"Q15849264","wikipedia":"de:Kloster Klein-Mariazell","website":"https://www.kleinmariazell.at/","amenity":"place_of_worship"}],
-["way-1043774838",48.1723,15.63067,{"name":"Naturfreunde Kanuclub St. Pölten","leisure":"pitch","website":"https://st-poelten.naturfreunde.at/","sport":"canoe"}],
 ["way-109262982",48.25001,15.54891,{"name":"Schloss Hausenbach","historic":"castle","castle_type":"defensive;stately","wikidata":"Q37947339","wikipedia":"de:Burg Hausenbach","website":"http://www.burgen-austria.com/Archiv.asp?Artikel=Hausenbach"}],
 ["way-109313694",48.37811,15.58044,{"name":"Schloss Baumgarten","historic":"castle","castle_type":"stately","wikidata":"Q38023599","wikipedia":"de:Schloss Baumgarten (Mautern)","website":"http://www.burgen-austria.com/Archiv.asp?Artikel=Baumgarten%20(Mautern)"}],
 ["way-110531093",48.24407,15.77078,{"name":"Andreas Friedens Warte","tourism":"viewpoint","man_made":"tower","tower:type":"observation"}],

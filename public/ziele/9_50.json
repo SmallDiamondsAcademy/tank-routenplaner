@@ -250,7 +250,7 @@
 ["relation-12251529",50.00182,9.0375,{"name":"Speckgraben bei Mainflingen","leisure":"nature_reserve","wikidata":"Q26271309","wikipedia":"de:Speckgraben bei Mainflingen"}],
 ["relation-1752431",50.35001,9.30773,{"name":"Schloss von Isenburg","historic":"castle","castle_type":"stately","description":"isenburg.de"}],
 ["relation-2043695",50.18558,9.14574,{"name":"Schloss Meerholz","historic":"castle","castle_type":"stately","wikidata":"Q1545494"}],
-["relation-2165261",50.25879,9.28621,{"name":"Schloss Wächtersbach","historic":"castle","wikidata":"Q2244286","wikipedia":"de:Schloss Wächtersbach"}],
+["relation-2165261",50.25879,9.28621,{"name":"Schloss Wächtersbach","historic":"castle","castle_type":"stately","access":"yes","wikidata":"Q2244286","wikipedia":"de:Schloss Wächtersbach"}],
 ["relation-2516529",50.20895,9.09114,{"name":"Gründauaue bei Niedergründau","leisure":"nature_reserve","wikidata":"Q61952382","wikipedia":"de:Liste der Naturschutzgebiete im Main-Kinzig-Kreis"}],
 ["relation-3200947",50.33887,9.45508,{"name":"Teufelsloch und Almosenwiese bei Steinau an der Straße","leisure":"nature_reserve","wikidata":"Q47464093","wikipedia":"de:Teufelsloch und Almosenwiese bei Steinau an der Straße"}],
 ["relation-3205290",50.18164,9.17788,{"name":"Hailerer Sonnenberg","leisure":"nature_reserve","wikidata":"Q61952075","wikipedia":"de:Liste der Naturschutzgebiete im Main-Kinzig-Kreis"}],

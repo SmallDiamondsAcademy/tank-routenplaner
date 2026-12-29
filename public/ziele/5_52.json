@@ -318,7 +318,7 @@
 ["way-1498408838",52.12919,5.15828,{"name":"Voordaanse Bos","leisure":"nature_reserve","wikidata":"Q139153623"}],
 ["way-1498411926",52.11473,5.16285,{"name":"Hooge Kampse Plas","leisure":"nature_reserve","wikidata":"Q20950511","wikipedia":"nl:Hooge Kampse Plas","website":"https://www.utrechtslandschap.nl/gebied/natuur/hooge-kampse-plas-en-polder-voordorp"}],
 ["way-1510897491",52.17085,5.44752,{"name":"Midgetgolf De Slag","leisure":"miniature_golf","website":"https://www.sportcafedeslag.nl"}],
-["way-1510897492",52.1709,5.44813,{"name":"De Torteltuin","tourism":"zoo","description":"speel- en kinderboerderij","website":"https://torteltuin-hoevelaken.nl"}],
+["way-1510897492",52.1709,5.44813,{"name":"De Torteltuin","tourism":"zoo","description":"speel- en kinderboerderij","website":"https://torteltuin-hoevelaken.nl","opening_hours":"Tu-Sa 09:00-17:00"}],
 ["way-151205105",52.34028,5.27207,{"name":"Stal","tourism":"zoo"}],
 ["way-1516555894",52.23938,5.12884,{"name":"Hilverbeek","historic":"castle","castle_type":"manor","wikipedia":"nl:Hilverbeek"}],
 ["way-153055591",52.08808,5.17041,{"name":"Werk aan de Hoofddijk","historic":"fort","wikidata":"Q4992444","wikipedia":"nl:Fort Hoofddijk"}],
