@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  parseLimit, conditionalLimit, limitOf, matchWay, createWatch, watchStep, tileOf, warnText,
+  parseLimit, conditionalLimit, limitOf, matchWay, createWatch, watchStep, tileOf, warnText, zeitSchild,
 } from '../public/tempo-core.js';
 import { compactWays, tileBox, tileQuery, isTile, TILE_LAT, TILE_LON } from '../lib/tempo.js';
 import * as core from '../public/tempo-core.js';
@@ -153,4 +153,47 @@ test('tilesNear: Nachbarkachel nur nahe am Rand', () => {
   assert.equal(ids[0], tileOf(rand));
   assert.ok(ids.includes(tileOf([7.2601, 51.4875])));
   assert.equal(ids.length, 2);
+});
+
+test('Zeitangaben: Feiertage, mehrere Zeiten, über Mitternacht, Unbekanntes', () => {
+  const am = (tag, h, m = 0, monat = 11) => new Date(2026, monat, tag, h, m); // 21.12.2026 = Montag
+  assert.equal(conditionalLimit('30 @ (Mo-Fr 07:00-17:00; PH off)', am(21, 10)), 30);
+  assert.equal(conditionalLimit('30 @ (Mo-Fr 07:00-17:00; PH off)', am(25, 10)), null, 'Weihnachten, ein Freitag');
+  assert.equal(conditionalLimit('30 @ (Mo-Fr 07:00-17:00)', am(25, 10)), 30, 'ohne Zusatz auch am Feiertag');
+  assert.equal(conditionalLimit('30 @ (Mo-Fr 07:00-17:00; SH off)', am(21, 10)), 30, 'Ferien unbekannt: vorsichtig');
+  const zwei = '30 @ (Mo-Fr 07:00-17:00, Sa 08:00-12:00)';
+  assert.equal(conditionalLimit(zwei, am(26, 9)), 30);
+  assert.equal(conditionalLimit(zwei, am(26, 13)), null);
+  assert.equal(conditionalLimit('30 @ (Mo,We 07:00-09:00,12:00-14:00)', am(23, 13)), 30);
+  assert.equal(conditionalLimit('30 @ (Mo,We 07:00-09:00,12:00-14:00)', am(22, 13)), null);
+  assert.equal(conditionalLimit('30 @ (Mo-Fr 22:00-06:00)', am(26, 3)), 30, 'Samstag früh gehört zu Freitag');
+  assert.equal(conditionalLimit('30 @ (Mo-Fr 22:00-06:00)', am(21, 3)), null, 'Montag früh gehört zu Sonntag');
+  assert.equal(conditionalLimit('30 @ (Mo-Fr)', am(21, 3)), 30);
+  assert.equal(conditionalLimit('30 @ (sunset-sunrise)', am(21, 3)), null);
+  assert.equal(conditionalLimit('30 @ (Mo-Fr 07:00-17:00 AND children)', am(21, 10)), null);
+});
+
+test('zeitSchild: Zusatzschild wie an der Straße', () => {
+  const w = { m: '50', mc: '30 @ (Mo-Fr 07:00-17:00)' };
+  assert.deepEqual(zeitSchild(w, true, new Date(2026, 11, 21, 10)),
+    { limit: 30, gilt: true, zeilen: ['Mo–Fr', '7–17 h'], lang: 'Montag bis Freitag, 7 bis 17 Uhr' });
+  const abends = zeitSchild(w, true, new Date(2026, 11, 21, 20));
+  assert.equal(abends.gilt, false);
+  assert.equal(abends.limit, 30);
+  // Echte Angabe aus Berlin: nachts 50, sonst 30.
+  const b = { m: '30', mc: '50 @ (0:00-06:00)' };
+  assert.deepEqual(zeitSchild(b, true, new Date(2026, 11, 21, 10)), { limit: 30, gilt: true, zeilen: ['6–24 h'], lang: '6 bis 24 Uhr' });
+  assert.equal(zeitSchild(b, true, new Date(2026, 11, 21, 3)).gilt, false);
+  assert.equal(limitOf(b, true, new Date(2026, 11, 21, 3)), 50);
+  assert.deepEqual(zeitSchild({ m: '100', mc: '130 @ (19:00-06:00)' }, true, new Date(2026, 11, 21, 10)).zeilen, ['6–19 h']);
+  assert.deepEqual(zeitSchild({ m: '50', mc: '30 @ (Mo-Fr 07:30-16:30)' }).zeilen, ['Mo–Fr', '7:30–16:30 h']);
+  assert.deepEqual(zeitSchild({ m: 'none', mc: '130 @ (22:00-06:00)' }).zeilen, ['22–6 h']);
+  // Nur eine Richtung, kein Unterschied, keine Zeit, kein Grundlimit.
+  assert.equal(zeitSchild({ m: '50', mcb: '30 @ (07:00-18:00)' }, true), null);
+  assert.equal(zeitSchild({ m: '50', mcb: '30 @ (07:00-18:00)' }, false).limit, 30);
+  assert.equal(zeitSchild({ m: '30', mc: '30 @ (07:00-20:00)' }), null);
+  assert.equal(zeitSchild({ m: '50', mc: '30 @ wet' }), null);
+  assert.equal(zeitSchild({ mc: '30 @ (07:00-18:00)' }), null);
+  assert.equal(zeitSchild({ m: '50' }), null);
+  assert.equal(zeitSchild(null), null);
 });
