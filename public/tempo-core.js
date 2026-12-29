@@ -2,6 +2,8 @@
 // Bewusst KEINE Blitzer- oder Radarwarnung: Die ist in Deutschland während der Fahrt verboten (§ 23 Abs. 1c StVO).
 // Daten: OpenStreetMap (maxspeed). Ohne Gewähr, die Schilder an der Straße gelten immer vor.
 
+import { istFeiertag } from './hof-maerkte.js';
+
 export const TILE_LAT = 0.015; // muss zu lib/tempo.js passen
 export const TILE_LON = 0.02;
 export const TEMPO_KEY = 'tankplaner-tempo'; // 'aus' = keine Warnung, Schild bleibt sichtbar
@@ -59,48 +61,126 @@ export function parseLimit(raw) {
 }
 
 const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const TAG_KURZ = { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So' };
+const TAG_LANG = { Mo: 'Montag', Tu: 'Dienstag', We: 'Mittwoch', Th: 'Donnerstag', Fr: 'Freitag', Sa: 'Samstag', Su: 'Sonntag' };
+const TAG = '(?:Mo|Tu|We|Th|Fr|Sa|Su)';
+const TAGE_RE = new RegExp(`^(${TAG}(?:-${TAG})?)(?:\\s+(?=\\d)|$)`);
 
-function dayMatches(spec, date) {
-  const today = date.getDay();
-  return spec.split(',').some((part) => {
-    const [a, b] = part.trim().split('-');
-    const from = DAYS.indexOf(a);
-    const to = b ? DAYS.indexOf(b) : from;
-    if (from < 0 || to < 0) return false;
-    return from <= to ? today >= from && today <= to : today >= from || today <= to;
-  });
+// "7:00" → 420 Minuten, "7" → 420, sonst null.
+function minuten(h, m) {
+  const v = Number(h) * 60 + Number(m || 0);
+  return Number(h) <= 24 && Number(m || 0) < 60 && v <= 1440 ? v : null;
 }
 
-function timeMatches(spec, date) {
-  const now = date.getHours() * 60 + date.getMinutes();
-  return spec.split(',').some((part) => {
-    const m = /^(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/.exec(part.trim());
-    if (!m) return false;
-    const from = Number(m[1]) * 60 + Number(m[2]);
-    const to = Number(m[3]) * 60 + Number(m[4]);
-    return from <= to ? now >= from && now < to : now >= from || now < to;
-  });
-}
-
-// "100 @ (06:00-19:00); 80 @ wet" → 100 zwischen 6 und 19 Uhr. Nässe, Lkw, Gewicht usw. bleiben unberücksichtigt
-// (dann gilt das normale Limit). Liefert null, wenn gerade keine Bedingung passt.
-export function conditionalLimit(raw, date = new Date()) {
-  if (!raw) return null;
-  for (const rule of String(raw).split(';')) {
-    const m = /^\s*([^@]+?)\s*@\s*\(?\s*(.+?)\s*\)?\s*$/.exec(rule);
-    if (!m) continue;
-    const limit = parseLimit(m[1]);
-    if (limit == null) continue;
-    const cond = m[2].trim();
-    const dt = /^(?:((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:,(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)\s+)?(\d{1,2}:\d{2}-\d{1,2}:\d{2}(?:,\s*\d{1,2}:\d{2}-\d{1,2}:\d{2})*)$/.exec(cond);
-    const onlyDays = /^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?(?:,(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)$/.exec(cond);
-    if (dt) {
-      if ((!dt[1] || dayMatches(dt[1], date)) && timeMatches(dt[2], date)) return limit;
-    } else if (onlyDays && dayMatches(onlyDays[1], date)) {
-      return limit;
+// Zeitangabe eines Zusatzschilds: "Mo-Fr 07:00-17:00, Sa 08:00-12:00; PH off"
+// → { teile: [{ tage: ['Mo-Fr'], zeiten: [[420, 1020]] }, …], ohneFeiertage: true }.
+// null = keine reine Zeitangabe (Nässe, Lkw, Monate, Sonnenuntergang …), dann zählt die Regel nicht.
+// „SH off“ (nicht in den Schulferien) lassen wir weg: Ferien kennt die App nicht, also gilt vorsichtig das niedrigere Limit.
+function leseZeit(text) {
+  const teile = [];
+  let ohneFeiertage = false;
+  for (const stueck of text.split(';').map((x) => x.trim()).filter(Boolean)) {
+    const aus = /^((?:PH|SH)(?:\s*,\s*(?:PH|SH))*)\s+(?:off|closed)$/.exec(stueck);
+    if (aus) { if (aus[1].includes('PH')) ohneFeiertage = true; continue; }
+    let teil = { tage: [], zeiten: [] };
+    teile.push(teil);
+    for (const roh of stueck.split(',')) {
+      let rest = roh.trim();
+      const tag = TAGE_RE.exec(rest);
+      if (tag) {
+        if (teil.zeiten.length) teile.push(teil = { tage: [], zeiten: [] });
+        teil.tage.push(tag[1]);
+        rest = rest.slice(tag[0].length).trim();
+        if (!rest) continue;
+      }
+      const z = /^(\d{1,2})(?::(\d{2}))?\s*-\s*(\d{1,2})(?::(\d{2}))?$/.exec(rest);
+      const von = z && minuten(z[1], z[2]);
+      const bis = z && minuten(z[3], z[4]);
+      if (von == null || bis == null) return null;
+      teil.zeiten.push([von, bis]);
     }
   }
-  return null;
+  return teile.length ? { teile, ohneFeiertage } : null;
+}
+
+// "30 @ (Mo-Fr 07:00-17:00; PH off); 80 @ wet" → [{ limit: 30, teile, ohneFeiertage }]. Nässe, Lkw, Gewicht usw.
+// bleiben unberücksichtigt (dann gilt das normale Limit).
+export function zeitRegeln(raw) {
+  const out = [];
+  // Strichpunkte trennen Regeln, außer innerhalb der Klammern.
+  for (const rule of String(raw || '').split(/;(?![^(]*\))/)) {
+    const m = /^\s*([^@]+?)\s*@\s*\(?\s*(.+?)\s*\)?\s*$/.exec(rule);
+    const limit = m && parseLimit(m[1]);
+    const zeit = limit != null && m ? leseZeit(m[2]) : null;
+    if (zeit) out.push({ limit, ...zeit });
+  }
+  return out;
+}
+
+function tagPasst(tage, tag) {
+  return !tage.length || tage.some((t) => {
+    const [from, to = from] = t.split('-').map((x) => DAYS.indexOf(x));
+    return from <= to ? tag >= from && tag <= to : tag >= from || tag <= to;
+  });
+}
+
+function regelGilt(regel, date) {
+  const now = date.getHours() * 60 + date.getMinutes();
+  const gestern = new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1);
+  const am = (teil, d) => tagPasst(teil.tage, d.getDay()) && !(regel.ohneFeiertage && istFeiertag(d));
+  return regel.teile.some((teil) => (teil.zeiten.length ? teil.zeiten : [[0, 1440]]).some(([von, bis]) => {
+    if (von < bis) return am(teil, date) && now >= von && now < bis;
+    // Über Mitternacht: Der Teil nach 0 Uhr gehört noch zum Vortag.
+    return (am(teil, date) && now >= von) || (am(teil, gestern) && now < bis);
+  }));
+}
+
+// Limit, das wegen der Uhrzeit gerade gilt, sonst null.
+export function conditionalLimit(raw, date = new Date()) {
+  return zeitRegeln(raw).find((r) => regelGilt(r, date))?.limit ?? null;
+}
+
+// ---------- Zusatzschild mit Uhrzeit ----------
+
+const uhr = (min) => `${Math.floor(min / 60)}${min % 60 ? `:${String(min % 60).padStart(2, '0')}` : ''}`;
+
+function zeitText({ teile }, lang) {
+  const namen = lang ? TAG_LANG : TAG_KURZ;
+  return teile.map(({ tage, zeiten }) => [
+    tage.map((t) => t.split('-').map((x) => namen[x]).join(lang ? ' bis ' : '–')).join(', '),
+    zeiten.length && (lang
+      ? zeiten.map(([v, b]) => `${uhr(v)} bis ${uhr(b)} Uhr`).join(' und ')
+      : `${zeiten.map(([v, b]) => `${uhr(v)}–${uhr(b)}`).join(', ')} h`),
+  ].filter(Boolean));
+}
+
+const strenger = (a, b) => (a === 'none' ? Infinity : a) < (b === 'none' ? Infinity : b);
+
+// Zeitlich begrenztes Limit dieser Straße, so wie es auf dem Zusatzschild steht:
+// { limit: 30, gilt: true|false, zeilen: ['Mo–Fr', '7–17 h'], lang: 'Montag bis Freitag, 7 bis 17 Uhr' } oder null.
+// Steht in der Karte umgekehrt „50 von 0 bis 6 Uhr, sonst 30“, wird daraus „30, 6–24 h“.
+export function zeitSchild(way, forward = true, date = new Date()) {
+  if (!way) return null;
+  const dir = forward ? 'f' : 'b';
+  const sonst = parseLimit(way[`m${dir}`]) ?? parseLimit(way.m) ?? parseLimit(way.z);
+  if (sonst == null || sonst === 'signals') return null;
+  const regeln = [...zeitRegeln(way[`mc${dir}`]), ...zeitRegeln(way.mc)].filter((r) => r.limit !== 'signals' && r.limit !== sonst);
+  const aktiv = regeln.find((r) => regelGilt(r, date));
+  let regel = aktiv || regeln[0];
+  if (!regel) return null;
+  let gilt = Boolean(aktiv);
+  const [teil] = regel.teile;
+  if (strenger(sonst, regel.limit) && regel.teile.length === 1 && !regel.ohneFeiertage && !teil.tage.length && teil.zeiten.length === 1) {
+    const [von, bis] = teil.zeiten[0];
+    regel = { limit: sonst, teile: [{ tage: [], zeiten: [[bis % 1440, von || 1440]] }] };
+    gilt = !gilt;
+  }
+  if (regel.limit === 'none') return null;
+  return {
+    limit: regel.limit, gilt,
+    zeilen: zeitText(regel).flat(),
+    lang: zeitText(regel, true).map((t) => t.join(', ')).join(' und '),
+  };
 }
 
 // Limit eines Wegs in Fahrtrichtung (forward = in Zeichenrichtung des Wegs).

@@ -36,7 +36,7 @@ import { ankunftStand, naeherungText, seiteAn, abseitsText } from './ankunft-cor
 import { ersatzFrage, ersatzSuche, ersatzZu, ersatzOffen, ersatzPhase } from './live-ersatz.js';
 import { stoppsEinordnen } from './genuss-core.js';
 import {
-  tileOf, tilesNear, matchWay, limitOf, createWatch, watchStep, OVER_FACTOR, TEMPO_KEY,
+  tileOf, tilesNear, matchWay, limitOf, zeitSchild, createWatch, watchStep, OVER_FACTOR, TEMPO_KEY,
 } from './tempo-core.js';
 import { spurHilfe, abfahrtInfo, einordnen, schildFuerMich } from './spur-core.js';
 import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, pauseJetzt, pauseSnapshot, pauseSichtbar, setupBerufsfahrer } from './live-pause.js';
@@ -319,7 +319,7 @@ async function start(simulate, restore = null, hofVorab = null) {
     // Tempolimit: geladene Kacheln, Warn-Zustand, Warnung an/aus (Schild bleibt immer sichtbar).
     tempo: {
       tiles: new Map(), loading: new Set(), failedAt: new Map(), watch: createWatch(),
-      on: localStorage.getItem(TEMPO_KEY) !== 'aus', limit: null, way: null, matchAt: 0, over: false,
+      on: localStorage.getItem(TEMPO_KEY) !== 'aus', limit: null, way: null, zeit: null, matchAt: 0, over: false,
       // Anhänger und Reifen aus „Mein Auto“ (gelten für die ganze Fahrt) und was daraus für diese Straße folgt.
       auto: loadAuto(), laender: null, jetzt: null,
     },
@@ -784,10 +784,12 @@ function tempoUpdate(point, onRoute) {
   if (limit != null || autobahn) {
     t.limit = limit;
     t.way = hit.way;
+    t.zeit = zeitSchild(hit.way, hit.forward);
     t.matchAt = now;
   } else if (now - t.matchAt > TEMPO_HOLD_MS) {
     t.limit = null;
     t.way = null;
+    t.zeit = null;
   }
   t.jetzt = fahrzeugLimit(t.limit, t.way, t.auto, laenderNahe(t.laender, point), nassHier());
   // Reifen: Warnung genau ab der eingetragenen Grenze, ohne die üblichen 10 %.
@@ -823,8 +825,21 @@ function renderTempo() {
     : anzeige ? 'Anzeige' : grund === 'reifen' ? `Reifen ${hoechstens}` : '';
   const dazu = grund === 'anhaenger' ? (anzeige ? `, mit Anhänger in der Regel höchstens ${hoechstens}` : ' mit Anhänger')
     : grund === 'reifen' && !anzeige ? `, deine Reifen sind mit ${hoechstens} eingetragen` : '';
+  // Zusatzschild: gilt das zeitliche Limit gerade, stehen die Zeiten unter dem Schild. Sonst zeigt ein kleines Schild,
+  // was hier zu anderen Zeiten gilt. Bestimmt der Anhänger die Zahl, passt die Uhrzeit nicht dazu.
+  const zeit = t.zeit && limit === t.limit ? t.zeit : null;
+  const plakette = $('#live-tempo-zeit');
+  plakette.hidden = !zeit;
+  if (zeit) {
+    plakette.classList.toggle('spaeter', !zeit.gilt);
+    const mini = plakette.querySelector('b');
+    mini.hidden = zeit.gilt;
+    mini.textContent = zeit.limit;
+    plakette.querySelector('span').textContent = zeit.zeilen.join('\n');
+  }
+  const zeitLang = !zeit ? '' : zeit.gilt ? `, gilt ${zeit.lang}` : `. Zu anderer Zeit ${zeit.limit}: ${zeit.lang}`;
   el.setAttribute('aria-label', `${limit === 'none' ? 'Kein Tempolimit'
-    : anzeige ? 'Tempolimit wechselt, bitte die Anzeigen über der Fahrbahn beachten' : `Tempolimit ${limit}`}${dazu}. Warnung ${t.on ? 'an' : 'aus'}. Tippen zum Umschalten.`);
+    : anzeige ? 'Tempolimit wechselt, bitte die Anzeigen über der Fahrbahn beachten' : `Tempolimit ${limit}`}${dazu}${zeitLang}. Warnung ${t.on ? 'an' : 'aus'}. Tippen zum Umschalten.`);
 }
 
 function toggleTempo() {
