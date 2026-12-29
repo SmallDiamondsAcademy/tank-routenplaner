@@ -2000,7 +2000,7 @@ function say(text, kind, urgent = false) {
 function alarm(stageId, text, spoken, kind = 'alarm', voiceKindId = `tank-${stageId}`) {
   const snd = ALARM_STUFEN[stageId];
   if (speaks(s?.voice, voiceKindId)) {
-    klang(stageId);
+    klang(voiceKindId.startsWith('tank-') ? stageId : 'warnung'); // knappe Reichweite klingt warnend
     navigator.vibrate?.(snd.vibrate);
     say(spoken, voiceKindId);
   }
