@@ -12,6 +12,7 @@ import { kontaktHtml } from './hof-kontakt.js';
 import { artName, artIcon, ortText } from './hof-arten.js';
 import { maerkteOrdnen, terminText } from './hof-maerkte.js';
 import { loadAuto } from './auto.js';
+import { startGenuss } from './live.js';
 import { mitAnhaenger } from './gespann-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
@@ -131,6 +132,7 @@ async function plan(form) {
     } catch {
       // Ohne echte Strecke bleibt die Schätzung aus der Luftlinie.
     }
+    tour.route = route;
     const strecke = route ? route.distanceKm : Math.round(tour.km * 10) / 10;
     const minuten = route ? route.durationMin : Math.round((tour.km / 35) * 60);
     const preis = near.sprit?.price;
@@ -238,7 +240,9 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
     ${specialsNaheHtml(alle, tour.stopps.map((s) => s.hof.id), km)}
     ${maerkteNaheHtml(maerkte)}
     <div id="tour-map"></div>
-    <div class="row"><a class="primary compact button-link" href="${gmaps}" target="_blank" rel="noopener">Hoftour in Google Maps öffnen</a></div>
+    <div class="row tour-los">${tour.route ? '<button type="button" class="primary compact" data-tour-live>▶ Live-Fahrt starten</button><button type="button" class="ghost compact" data-tour-probe>Probefahrt ansehen</button>' : ''}
+      <a class="ghost compact button-link" href="${gmaps}" target="_blank" rel="noopener">In Google Maps öffnen</a></div>
+    ${tour.route ? '<p class="meta">Die Live-Fahrt sagt dir, wenn du fast am Hof bist. Gibt es dort etwas nicht, sucht sie mit „Nicht bekommen“ andere Höfe in der Nähe.</p>' : ''}
     <p class="meta">Die App wählt die Läden nach der kürzesten Fahrt, die deine ganze Liste abdeckt${geschaetzt ? '' : ', Strecke von openrouteservice'}.
       ${kosten != null ? `Fahrtkosten mit dem deutschen Durchschnittspreis (${preis.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €/l).` : ''}
       Ladenpreise einzelner Produkte sind in Deutschland nicht öffentlich abrufbar, die vergleicht die App deshalb nicht.
@@ -246,6 +250,21 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
       Läden aus OpenStreetMap.</p>
     ${ladenHinweisHtml()}`;
   out.hidden = false;
+  out.querySelector('[data-tour-live]')?.addEventListener('click', () => {
+    if (!navigator.geolocation) return status('Dein Gerät gibt keinen Standort heraus. Die Probefahrt funktioniert trotzdem.', true);
+    fahre(start, tour, false);
+  });
+  out.querySelector('[data-tour-probe]')?.addEventListener('click', () => fahre(start, tour, true));
+}
+
+// Hoftour als Live-Fahrt: Rundfahrt über alle Höfe, mit Ankunft-Ansage und „Nicht bekommen“.
+function fahre(start, tour, simulate) {
+  startGenuss({
+    start: start.coord, label: start.label, route: tour.route, titel: 'Hoftour', art: 'hoftour', simulate,
+    stopps: tour.stopps.map(({ hof, produkte }) => ({
+      id: hof.id, name: hof.name, typ: 'hof', art: hof.art, lat: hof.lat, lng: hof.lng, produkte, angebot: hof.produkte.map((p) => p.id),
+    })),
+  });
 }
 
 function drawMap(start, tour, route) {

@@ -87,6 +87,7 @@ const IST_HIER = /^(hier|mein(em)? standort|meinem ort|aktuelle(r|n)? (standort|
  *  { typ: 'ansagen', stufe }        – Ansagen normal | wichtig | aus
  *  { typ: 'preise' }                – Live-Fahrt: Preise prüfen
  *  { typ: 'ja', was? } / { typ: 'nein' } – Angebot in der Live-Fahrt annehmen (Hinfahren, Ausweichen) oder ablehnen
+ *  { typ: 'nicht-bekommen' }        – Live-Fahrt: am Hof gab es nichts, andere Höfe suchen
  *  { typ: 'verbrauch', l }          – Verbrauch in l/100 km setzen (l: null = nur nennen bzw. fragen)
  *  { typ: 'hilfe' }                 – Beispiele zeigen
  *  { typ: 'unbekannt', text }
@@ -134,6 +135,8 @@ export function verstehe(text) {
   if (/^(preise\s+(prüfen|aktualisieren|checken|neu laden)|aktuelle preise|neue preise|prüfe (die\s+)?preise)$/.test(t)) return { typ: 'preise' };
   // Pause gegen Müdigkeit: Rastplätze und kleine Cafés voraus zeigen.
   if (/^((eine\s+|ne\s+)?pause( machen| bitte)?|(ich\s+)?(brauche|will|möchte|muss)\s+(eine\s+|ne\s+|mal\s+(eine\s+|ne\s+)?)?pause( machen)?|(ich bin\s+)?(so\s+|sehr\s+|total\s+)?müde|kaffee(pause)?|(einen\s+)?kaffee trinken|wo gibt es (einen\s+)?kaffee|rast(platz)?|rast machen|pausenplatz( suchen)?)$/.test(t)) return { typ: 'pause' };
+  // Am Hof: geschlossen, Betriebsferien, ausverkauft.
+  if (/^((ich hab(e)?\s+)?((es|das|etwas|was)\s+)?nichts?\s+(alles\s+)?bekommen|((der\s+)?(hof(laden)?|laden|automat)\s+)?(hat\s+|ist\s+)?(zu|geschlossen|betriebsferien|ausverkauft|leer)|(einen\s+)?(anderen|anderer|nächsten?|nächster)\s+hof(laden)?(\s+(suchen|finden))?|andere höfe(\s+(suchen|zeigen))?)$/.test(t)) return { typ: 'nicht-bekommen' };
   if (/^(ausweichen|umfahren|ausweichroute( nehmen)?|stau umfahren)$/.test(t)) return { typ: 'ja', was: 'stau' };
   if (/^(ja|ja bitte|okay ja|hinfahren|da hin(fahren)?|dahin(fahren)?|fahr(e)? (da\s*)?hin|anfahren|nehmen|machen)$/.test(t)) return { typ: 'ja' };
   if (/^(nein|nein danke|route behalten|weiterfahren|ignorieren|nicht nötig)$/.test(t)) return { typ: 'nein' };
@@ -221,6 +224,7 @@ export function bestaetigung(b, { elektro = false } = {}) {
     case 'ansagen': return { normal: 'Ansagen an.', wichtig: 'Nur noch Wichtiges.', aus: 'Ansagen aus.' }[b.stufe];
     case 'preise': return 'Ich prüfe die Preise.';
     case 'pause': return 'Ich suche dir einen Platz für eine Pause.';
+    case 'nicht-bekommen': return 'Schade. Ich suche andere Höfe.';
     case 'ja': return b.was === 'stau' ? 'Ich weiche aus.' : 'Okay.';
     case 'nein': return 'Okay, nicht.';
     case 'planen': return 'Ich plane die Route.';

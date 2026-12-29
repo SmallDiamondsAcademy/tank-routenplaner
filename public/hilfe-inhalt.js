@@ -105,7 +105,7 @@ export const BEREICHE = {
   hoftour: {
     titel: 'Hoftour', kurz: 'Ein Einkaufszettel, eine kurze Runde',
     satz: 'Die Goldroute findet die kürzeste Tour durch Hofläden mit dem, was du brauchst.',
-    schritte: ['Auf dem Zettel anhaken, was du brauchst. Ohne Startort geht es an deinem Standort los.', 'Die App verbindet bis zu vier passende Höfe.', 'Hinfahren, einkaufen, freuen.'],
+    schritte: ['Auf dem Zettel anhaken, was du brauchst. Ohne Startort geht es an deinem Standort los.', 'Die App verbindet bis zu vier passende Höfe.', '„Live-Fahrt starten“ antippen. Hat ein Hof zu, sucht „Nicht bekommen“ andere in der Nähe.'],
     tipp: 'Die Fahrtkosten sind mit dem Verbrauch deines Autos gerechnet.',
     anker: 'beutezug', braucht: '#tour', los: { tab: 'einkauf', ziel: '#tour' },
   },

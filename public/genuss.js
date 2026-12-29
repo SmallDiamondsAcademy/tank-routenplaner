@@ -644,7 +644,7 @@ function onResultClick(e) {
     label: ergebnis.start.label,
     route: t.route,
     simulate: Boolean(probe),
-    stopps: t.stopps.map((s) => ({ id: s.item.id, name: s.item.name, typ: s.typ, lat: s.item.lat, lng: s.item.lng })),
+    stopps: t.stopps.map((s) => ({ id: s.item.id, name: s.item.name, typ: s.typ, art: s.item.art, lat: s.item.lat, lng: s.item.lng, angebot: s.item.produkte?.map((p) => p.id) })),
   });
 }
 

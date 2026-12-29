@@ -46,7 +46,9 @@ function project(p, a, b) {
 
 // Wo auf der Route bin ich? Liefert { routeKm, offRouteKm, idx }.
 // `hintIdx` (letzte Position) beschleunigt die Suche und verhindert Sprünge bei Kreuzungen der eigenen Route.
-export function locate(point, track, hintIdx = null) {
+// `hintKm` (bisher gefahrene km): Führt die Route dieselbe Straße hin und zurück, etwa beim Abstecher zum Hof, liegen
+// Hin- und Rückweg übereinander. Dann gilt die Stelle, die zum bisherigen Fortschritt passt, sonst wäre der Hof übersprungen.
+export function locate(point, track, hintIdx = null, hintKm = null) {
   const { coords, cum } = track;
   const n = coords.length;
   const search = (from, to) => {
@@ -63,8 +65,27 @@ export function locate(point, track, hintIdx = null) {
     if (all.distKm < best.distKm) best = all;
   }
   if (n === 1) best = { distKm: haversineKm(point, coords[0]), idx: 0, t: 0 };
+  if (hintKm != null && n > 1 && best.distKm < 0.1) best = passendeStelle(point, track, best, hintIdx ?? 0, hintKm);
   const segKm = n > 1 ? cum[best.idx + 1] - cum[best.idx] : 0;
   return { routeKm: cum[best.idx] + best.t * segKm, offRouteKm: best.distKm, idx: best.idx };
+}
+
+const GLEICHE_STRASSE_KM = 0.025;
+function passendeStelle(point, { coords, cum }, best, hintIdx, hintKm) {
+  const stellen = []; // je Vorbeikommen der Route die nächste Stelle
+  let letzteKm = null;
+  for (let i = Math.max(0, hintIdx - 60); i < Math.min(coords.length - 1, Math.max(hintIdx + 600, best.idx + 2)); i++) {
+    const r = project(point, coords[i], coords[i + 1]);
+    if (r.distKm > best.distKm + GLEICHE_STRASSE_KM) { letzteKm = null; continue; }
+    const km = cum[i] + r.t * (cum[i + 1] - cum[i]);
+    const x = { distKm: r.distKm, idx: i, t: r.t, km };
+    if (letzteKm == null || km - letzteKm > 0.05) stellen.push(x);
+    else if (x.distKm < stellen.at(-1).distKm) stellen[stellen.length - 1] = x;
+    letzteKm = km;
+  }
+  // Rückwärts fährt man selten: Stellen hinter dem Fortschritt zählen dreifach.
+  const weg = (x) => (x.km >= hintKm ? x.km - hintKm : (hintKm - x.km) * 3);
+  return stellen.sort((a, b) => weg(a) - weg(b))[0] || best;
 }
 
 // Ziele der Fahrt aus der Antwort von /api/stations: die Stopps des Tankplans,
@@ -353,7 +374,7 @@ export function nextVoiceLevel(level) {
 const SPOKEN = {
   normal: new Set(['abbiegen', 'tank-vorschau', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau', 'stau-gross', 'ausweichen', 'neues-ziel', 'ankunft', 'tempo', 'pause', 'lenkzeit', 'wetter', 'wetter-gefahr']),
   // Pause gegen Müdigkeit und Lenkzeit gehören zur Sicherheit: auch bei „Nur Wichtiges“.
-  wichtig: new Set(['abbiegen', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau-gross', 'ausweichen', 'neues-ziel', 'tempo', 'pause', 'lenkzeit', 'wetter-gefahr']),
+  wichtig: new Set(['abbiegen', 'tank-bald', 'tank-jetzt', 'reichweite', 'stau-gross', 'ausweichen', 'neues-ziel', 'ankunft', 'tempo', 'pause', 'lenkzeit', 'wetter-gefahr']),
   aus: new Set(),
 };
 export function speaks(level, kind) {

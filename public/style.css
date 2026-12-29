@@ -1127,6 +1127,19 @@ a.ghost.button, a.primary.button { display: inline-flex; align-items: center; ju
 /* ---------- Hofläden in der Live-Fahrt ---------- */
 .live-hof { border-left-color: var(--gold-2, #c9a45c); font-weight: 550; }
 .live-hof strong { font-weight: 750; }
+/* Ankunft beim Hof: „Eingekauft“ oder „Nicht bekommen“ mit anderen Höfen in der Nähe. */
+.live-ersatz { max-height: 52vh; overflow-y: auto; overscroll-behavior: contain; }
+.live-ersatz .live-stau-btns { align-items: center; }
+.live-ersatz .live-stau-btns button { min-height: 48px; }
+.live-ersatz .ersatz-wahl { margin: 0 0 .7rem; }
+.live-ersatz .ersatz-wahl .chip { min-height: 40px; cursor: pointer; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+.live-ersatz .ersatz-wahl .chip.good { background: var(--gold-2, #c9a45c); color: #11201c; border-color: transparent; }
+.ersatz-liste { list-style: none; margin: 0 0 .7rem; padding: 0; display: grid; gap: .7rem; }
+/* Solange es um diesen Hof geht, keine weiteren Hinweise darunter. */
+.live-top:has(#live-ersatz:not([hidden])) > :is(#live-hof:not(#live-ersatz), #live-region) { display: none; }
+.ersatz-liste li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem .7rem; padding-bottom: .7rem; border-bottom: 1px solid rgba(255,255,255,.18); }
+.ersatz-liste .live-stau-btns { flex-direction: column; gap: .1rem; }
+.ersatz-anruf { color: #fff; padding: .5rem .3rem; }
 .live-hof .meta { color: rgba(255,255,255,.8); font-size: .88rem; }
 .hof-pin { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: 17px; line-height: 1;
   background: #fffdf7; border: 2px solid #b9a77a; box-shadow: 0 2px 6px rgba(0,0,0,.25); cursor: pointer; opacity: .85; }

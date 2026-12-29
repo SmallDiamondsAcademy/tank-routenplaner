@@ -26,11 +26,14 @@ import { ladeInfos, nichtsFrei, preisText, statusText } from './ladepreise.js';
 import { saeuleText } from './laden-core.js';
 import { ladeMinuten } from './ladeplan-core.js';
 import { ANHAENGER, laenderNahe, fahrzeugLimit, gespannWarnText, mitAnhaenger } from './gespann-core.js';
-import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe } from './live-hof.js';
+import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe, hofNichtMehr } from './live-hof.js';
 import { artName, artAm, artIcon } from './hof-arten.js';
 import { loadList, einkaufAn, setEinkaufAn, einkaufPlan, hoefeFehler } from './hoflaeden.js';
 import { produkt, istArtWahl } from './hof-produkte.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
+import { treffer } from './hof-core.js';
+import { ankunftStand, naeherungText, seiteAn, abseitsText } from './ankunft-core.js';
+import { ersatzFrage, ersatzSuche, ersatzZu, ersatzOffen, ersatzPhase } from './live-ersatz.js';
 import { stoppsEinordnen } from './genuss-core.js';
 import {
   tileOf, tilesNear, matchWay, limitOf, createWatch, watchStep, OVER_FACTOR, TEMPO_KEY,
@@ -136,6 +139,7 @@ function einkaufVorbereiten() {
   if (!plan?.stopps.length) return;
   trip.genuss = plan.stopps.map(({ hof, produkte }) => ({
     id: hof.id, name: hof.name, typ: 'hof', art: hof.art, lat: hof.lat, lng: hof.lng, kaufen: produktNamen(produkte.filter((id) => !istArtWahl(id))), produkte,
+    angebot: hof.produkte.map((p) => p.id), neu: true, // die geplante Route führt noch nicht zum Hof
   }));
   trip.genussArt = 'einkauf';
 }
@@ -144,7 +148,8 @@ function einkaufVorbereiten() {
 // `stopps`: [{ id, name, typ: 'hof'|'ziel', lat, lng }] in Fahrtreihenfolge. Kein Tankplan, keine Tank-Infos
 // (mit „Tanken“ lässt sich trotzdem jederzeit eine günstige Tankstelle suchen).
 // Überraschungstag: `geheim: { name, text }` am Stopp verdeckt den echten Namen bis zur Ankunft.
-export function startGenuss({ start: from, label = 'Start', route, stopps, titel = 'Genussroute', simulate = false }) {
+// `art: 'hoftour'`: Rundfahrt zum Einkaufen, die Stopps bringen `produkte` (Kennungen von der Einkaufsliste) mit.
+export function startGenuss({ start: from, label = 'Start', route, stopps, titel = 'Genussroute', art = 'genuss', simulate = false }) {
   if (s) stop();
   const auto = loadAuto();
   trip = {
@@ -152,8 +157,11 @@ export function startGenuss({ start: from, label = 'Start', route, stopps, titel
     prices: { stations: [], nlStations: [], reachesDestination: true, getankt: false },
     wahl: { preference: 'fastest' },
     settings: { fuel: auto.fuel, consumption: auto.fuel === 'elektro' ? auto.kwh100 : auto.consumption },
-    genuss: stopps.map(({ id, name, typ, lat, lng, geheim }) => ({ id, name, typ, lat, lng, ...(geheim ? { geheim } : {}) })),
-    genussArt: 'genuss',
+    genuss: stopps.map(({ id, name, typ, art: hofArt, lat, lng, geheim, produkte, angebot }) => ({
+      id, name, typ, art: hofArt, lat, lng, angebot, ...(geheim ? { geheim } : {}),
+      ...(produkte ? { produkte, kaufen: produktNamen(produkte.filter((p) => !istArtWahl(p))) } : {}),
+    })),
+    genussArt: art,
     genussTitel: titel,
   };
   start(simulate);
@@ -243,6 +251,7 @@ export function setupLive() {
     if (s) hofZiel(h);
     else start(false, null, h);
   });
+  window.addEventListener('tankplaner:nicht-bekommen', nichtBekommen);
   window.addEventListener('tankplaner:pause', () => { if (s) pauseJetzt(); });
   setupBerufsfahrer();
   $('#live-stau [data-stau="ja"]')?.addEventListener('click', () => answerDetour(true));
@@ -297,6 +306,8 @@ async function start(simulate, restore = null, hofVorab = null) {
     voice: voiceLevelFrom(localStorage.getItem(VOICE_KEY), localStorage.getItem(SOUND_KEY)),
     avgKmh: route.durationMin > 0 ? (route.distanceKm / route.durationMin) * 60 : 80,
     arrived: false,
+    // Ankunft und Einkauf: angekündigte Halte, letzter Hof, Höfe, die nicht mehr vorgeschlagen werden, neues Ziel.
+    genaehert: new Set(), letzterHof: null, hofWeg: new Set(), zielHof: null, neuesZiel: null, uebersprungen: false, simHalt: 0,
     // Verkehr: gemeldete Staus/Sperrungen, schon angesagte, abgelehnte, und die umfahrenen Stellen.
     avoid: trip.avoid || [],
     // Gewählte Route (günstigste, schnellste, empfohlene): Neuberechnungen bleiben dabei.
@@ -322,7 +333,7 @@ async function start(simulate, restore = null, hofVorab = null) {
     s.genuss = restore?.st?.genuss || stoppsEinordnen(trip.genuss, s.track, locate).map((g) => ({ ...g, erledigt: false }));
     if (s.idx == null) s.idx = 0;
   }
-  if (hofVorab) s.hofStop = { id: hofVorab.id, name: hofVorab.name, art: hofVorab.art, lng: hofVorab.lng, lat: hofVorab.lat, routeKm: locate([hofVorab.lng, hofVorab.lat], track).routeKm };
+  if (hofVorab) s.hofStop = { ...hofHalt(hofVorab), routeKm: locate([hofVorab.lng, hofVorab.lat], track).routeKm };
   unlockAudio();
   document.body.classList.add('live-on');
   window.dispatchEvent(new CustomEvent('tankplaner:live', { detail: true }));
@@ -379,6 +390,7 @@ export function liveRuhig() {
   if (s.turnDistKm != null && s.turnDistKm < 1.5) return false;
   if (s.distKm != null && s.distKm < 4) return false;
   if (s.hofStop && Math.abs((s.hofStop.routeKm ?? 0) - s.progressKm) < 2) return false;
+  if (ersatzOffen()) return false;
   if (!$('#live-stau').hidden || !$('#live-tank').hidden || !$('#live-nachtanken').hidden || !$('#live-verbrauch').hidden || pauseSichtbar()) return false;
   return true;
 }
@@ -400,6 +412,7 @@ export function liveSnapshot(version = null) {
       turnFired: [...s.turnFired].map(([k, v]) => [k, sets(v)]),
       reroutes: s.reroutes, odometerKm: s.odometerKm, lastFix: s.lastFix, heading: s.heading, avgKmh: s.avgKmh,
       arrived: s.arrived, avoid: s.avoid, preference: s.preference, stuetz: s.stuetz, hofStop: s.hofStop || null, genuss: s.genuss || null,
+      letzterHof: s.letzterHof || null, zielHof: s.zielHof || null, hofWeg: sets(s.hofWeg),
       pause: pauseSnapshot(),
       declined: sets(s.topup.declined), topupAt: s.topup.at,
       traffic: { announced: sets(s.traffic.announced), handled: sets(s.traffic.handled), detours: s.traffic.detours },
@@ -420,6 +433,7 @@ function applySnapshot(snap) {
     turnFired: new Map(st.turnFired.map(([k, v]) => [k, new Set(v)])),
     reroutes: st.reroutes, odometerKm: st.odometerKm, lastFix: st.lastFix, heading: st.heading, avgKmh: st.avgKmh,
     arrived: st.arrived, avoid: st.avoid || [], preference: st.preference, stuetz: st.stuetz, hofStop: st.hofStop,
+    letzterHof: st.letzterHof || null, zielHof: st.zielHof || null, hofWeg: new Set(st.hofWeg || []),
     // Route steht schon (mit Abbiegehinweisen): nicht neu bei openrouteservice anfragen.
     navStarted: true,
   });
@@ -462,6 +476,7 @@ function stop() {
   $('#live-tempo').hidden = true;
   $('#live-fahrt').hidden = true;
   hofEnde();
+  ersatzZu();
   regionEnde();
   pauseEnde();
   s = null;
@@ -598,6 +613,11 @@ function startSimulation() {
   s.odometerKm = s.simKm;
   s.simTimer = setInterval(() => {
     if (!s) return;
+    // Am Hof stehen bleiben, damit man die Frage nach dem Einkauf ausprobieren kann (ohne Antwort 15 s).
+    if (ersatzPhase() === 'suche' || s.navigating) return;
+    if (ersatzPhase() === 'frage' && ++s.simHalt < 30) return;
+    if (ersatzOffen()) ersatzZu();
+    s.simHalt = 0;
     let km = s.simKm;
     // Alle 0,5 s im 20-fachen Zeitraffer: 120 km/h auf freier Strecke, vor Abbiegungen langsamer
     // (kleine Schritte, damit die „Jetzt“-Ansage kurz vor dem Abbiegen nicht übersprungen wird).
@@ -613,14 +633,14 @@ function startSimulation() {
     s.odometerKm = s.odometerBase;
     s.lastFix = point;
     update(point);
-    if (km >= s.track.totalKm) clearInterval(s.simTimer);
+    if (km >= s.track.totalKm && !ersatzOffen()) clearInterval(s.simTimer);
   }, 500);
 }
 
 // ---------- Herzstück: bei jeder Position ----------
 
 function update(point) {
-  const pos = locate(point, s.track, s.idx);
+  const pos = locate(point, s.track, s.idx, s.idx == null ? null : s.progressKm);
   const onRoute = pos.offRouteKm <= OFF_ROUTE_KM;
   // Rückwärtssprünge über 1 km nur akzeptieren, wenn man wirklich auf der Route ist (Kreuzungen, GPS-Ausreißer).
   if (onRoute && (pos.routeKm >= s.progressKm - 1 || s.idx == null)) {
@@ -631,7 +651,7 @@ function update(point) {
   s.routeKm = pos.routeKm;
   s.point = point;
   s.offCount = pos.offRouteKm > REROUTE_OFF_KM ? s.offCount + 1 : 0;
-  if (!s.simulate && !s.navigating && (s.offCount >= 3 || s.needReroute) && s.reroutes < REROUTE_MAX
+  if (!s.simulate && !s.navigating && !s.arrived && (s.offCount >= 3 || s.needReroute) && s.reroutes < REROUTE_MAX
     && Date.now() - s.lastReroute > REROUTE_EVERY_MS) {
     s.needReroute = false;
     navigate(point, true);
@@ -668,17 +688,15 @@ function update(point) {
   if (target && elektro()) pruefeSaeule(target);
   if (target && onRoute) checkStage(target);
   checkRange();
+  s.haltNah = false;
   checkHofStop(point);
   checkGenuss(point);
-  if (onRoute && !s.arrived) hofUpdate(s.progressKm);
-  if (!s.arrived) regionUpdate(point, hofListe());
+  checkZiel(point);
+  // Vom Hof weggefahren, ohne zu antworten: Frage ausblenden. Per Sprache geht „Nicht bekommen“ weiterhin.
+  if (ersatzPhase() === 'frage' && s.letzterHof && haversineKm(point, [s.letzterHof.lng, s.letzterHof.lat]) > 1) ersatzZu();
+  if (onRoute && !s.arrived && !ersatzOffen() && !s.haltNah) hofUpdate(s.progressKm);
+  if (!s.arrived && !ersatzOffen() && !s.haltNah) regionUpdate(point, hofListe());
   if (!s.arrived) pauseUpdate({ progressKm: s.progressKm, kmh: s.speedKmh, odometerKm: s.odometerKm, idx: s.idx ?? 0, avgKmh: s.avgKmh });
-  const genussOffen = s.genuss?.some((g) => !g.erledigt);
-  if (!s.arrived && !genussOffen && s.progressKm >= s.track.totalKm - 0.3) {
-    s.arrived = true;
-    banner('Ziel erreicht. Gute Ankunft!', 'ok', 0);
-    say('Ziel erreicht.', 'ankunft');
-  }
   maybeRefresh();
   maybeTopUp();
   maybeTraffic();
@@ -831,8 +849,8 @@ async function navigate(from, isReroute) {
     s.reroutes++;
     banner('Neue Route wird berechnet …', 'info', 4000);
   }
-  const end = s.track.coords[s.track.coords.length - 1];
-  const { via, labels, durch } = viaPoints();
+  const end = s.neuesZiel || s.track.coords[s.track.coords.length - 1];
+  const { via, labels, durch, halte } = viaPoints();
   // Umfahrene Staus weiter meiden, außer ich stehe schon direkt davor oder dahinter.
   const avoid = s.avoid.filter((p) => haversineKm(p, from) > 1.5);
   try {
@@ -844,7 +862,7 @@ async function navigate(from, isReroute) {
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Route konnte nicht berechnet werden.');
     if (!s) return;
-    useRoute(mitAnhaenger(body, loadAuto()), from, labels);
+    useRoute(mitAnhaenger(body, loadAuto()), from, labels, halte);
   } catch (err) {
     if (s && isReroute) banner(`${err.message} Die bisherige Route bleibt.`, 'warn', 6000);
     else if (s && !s.steps.length) banner('Abbiegehinweise sind gerade nicht verfügbar. Karte und Tank-Alarm laufen weiter.', 'warn', 6000);
@@ -858,10 +876,10 @@ function viaPoints() {
   const next = s.targets.find((t) => !s.done.has(key(t)) && !s.visited.has(key(t)));
   const stops = [];
   if (next) stops.push({ at: [next.lng, next.lat], km: next.routeKm, label: elektro() ? 'Ladesäule' : 'Tankstelle' });
-  if (s.hofStop) stops.push({ at: [s.hofStop.lng, s.hofStop.lat], km: s.hofStop.routeKm ?? 0, label: stoppName(s.hofStop) });
+  if (s.hofStop) stops.push({ at: [s.hofStop.lng, s.hofStop.lat], km: s.hofStop.routeKm ?? 0, label: stoppName(s.hofStop), halt: s.hofStop.id });
   // Genussroute: alle noch offenen Stopps (die Route hat höchstens 8 Zwischenziele).
   for (const g of (s.genuss || []).filter((x) => !x.erledigt).slice(0, 8 - stops.length - 1)) {
-    stops.push({ at: [g.lng, g.lat], km: g.routeKm ?? 0, label: g.name });
+    stops.push({ at: [g.lng, g.lat], km: g.routeKm ?? 0, label: g.name, halt: g.id });
   }
   // Stützpunkt der gewählten Alternativroute, solange er noch vor mir liegt.
   if (s.stuetz && s.progressKm > s.stuetz.routeKm - 0.5) s.stuetz = null;
@@ -870,6 +888,7 @@ function viaPoints() {
   return {
     via: stops.map((x) => x.at),
     labels: stops.filter((x) => !x.durch).map((x) => x.label),
+    halte: stops.filter((x) => !x.durch).map((x) => x.halt ?? null),
     durch: stops.map((x, i) => (x.durch ? i : -1)).filter((i) => i >= 0),
   };
 }
@@ -887,44 +906,193 @@ function stoppName(h) {
 // Hof oder Pausenort aus der Navi-Karte oder dem Hinweis als Zwischenstopp einbauen, danach weiter zum Ziel.
 function hofAlsStopp(h) {
   if (!s) return;
-  const from = s.point || pointAt(s.track, s.progressKm).point;
   s.follow = true;
   toggleCenter();
-  s.hofStop = { id: h.id, name: h.name, art: h.art, lng: h.lng, lat: h.lat, routeKm: locate([h.lng, h.lat], s.track).routeKm };
+  s.hofStop = { ...hofHalt(h), routeKm: locate([h.lng, h.lat], s.track).routeKm };
   // Nur ein Zwischenstopp zur Zeit: ein neuer ersetzt den alten.
   if (istPause(h)) hofStopErledigt(); else pauseStopErledigt();
   banner(`${istPause(h) ? '☕' : artIcon(h)} ${h.name} ist als ${istPause(h) ? 'Pause' : 'Zwischenstopp'} eingeplant. Danach geht es weiter zum Ziel.`, 'ok', 6000);
-  const go = () => {
-    if (!s?.hofStop) return;
-    if (s.navigating) { setTimeout(go, 1000); return; }
-    navigate(s.point || from, false);
-  };
-  go();
+  fahreNeu();
 }
 
-// Am Hof angekommen (bis 150 m) oder daran vorbeigefahren: Zwischenstopp abhaken.
+// Route ab hier neu berechnen, sobald keine andere Berechnung mehr läuft.
+function fahreNeu() {
+  if (!s) return;
+  if (s.navigating) { setTimeout(fahreNeu, 1000); return; }
+  navigate(s.point || pointAt(s.track, s.progressKm).point, false);
+}
+
+// Was die Fahrt über einen Hof als Zwischenstopp wissen muss: `produkte` = was davon auf der Einkaufsliste steht.
+// `neu`: Die berechnete Strecke führt noch nicht hin.
+function hofHalt(h) {
+  const produkte = h.produkte ? treffer(h, loadList()) : [];
+  return { id: h.id, name: h.name, art: h.art, lng: h.lng, lat: h.lat, produkte, angebot: (h.produkte || []).map((p) => p.id), neu: true };
+}
+
+// ---------- Ankunft an Hof, Ausflugsziel und Ziel ----------
+
+// Kurz vorher Bescheid geben (Landstraße 500 m, im Ort 250 m) und melden, ob man da ist.
+// `halt`: { key, name, icon, at, routeKm, neu }, ohne Namen das Ziel der Fahrt.
+function naehere(point, halt, maxAbseitsKm = 0.5) {
+  const restKm = halt.routeKm - s.progressKm;
+  const luftKm = haversineKm(point, halt.at);
+  const abbiegenKm = s.turn && s.turn.type !== 10 ? s.turn.km - s.progressKm : null;
+  const stand = ankunftStand({ restKm, luftKm, speedKmh: s.speedKmh, maxAbseitsKm, aufRoute: !halt.neu && s.offRouteKm < 0.1, abbiegenKm });
+  if (!halt.neu && restKm < 1) s.haltNah = true;
+  if (stand === 'nah' && !s.genaehert.has(halt.key)) {
+    // Der letzte Kilometer gehört diesem Hof: andere Hinweise weg.
+    $('#live-hof').hidden = true;
+    $('#live-region').hidden = true;
+    s.genaehert.add(halt.key);
+    const text = naeherungText(halt.name, restKm, seiteAn(s.track, halt.routeKm, halt.at));
+    banner(`${halt.icon} ${text}`, 'ok', 15000);
+    if (speaks(s.voice, 'ankunft')) beep([[784, 0.18, 0.06], [1047, 0.3, 0]]);
+    say(text, 'ankunft');
+  }
+  return { da: stand === 'da', luftKm };
+}
+
+// Ziel der Fahrt. Ist es selbst ein Hof (als Ziel gewählt oder als Ersatz angefahren), kommt danach die Einkaufsfrage.
+function checkZiel(point) {
+  if (s.arrived || s.genuss?.some((g) => !g.erledigt)) return;
+  // Bei einer Rundfahrt liegt der Start auf dem Ziel: erst zählen, wenn die Strecke fast gefahren ist.
+  if (s.track.totalKm - s.progressKm > 0.8 || s.neuesZiel) return;
+  s.zielHof = s.zielHof || zielAlsHof();
+  const hof = s.zielHof;
+  const { da, luftKm } = naehere(point, {
+    key: 'ziel', name: hof?.name || '', icon: hof ? artIcon(hof) : '🏁', at: hof ? [hof.lng, hof.lat] : s.track.coords.at(-1), routeKm: s.track.totalKm,
+  });
+  if (!da && s.progressKm < s.track.totalKm - 0.04) return;
+  s.arrived = true;
+  banner(hof ? `${artIcon(hof)} Ziel erreicht: ${hof.name}.${abseitsText(luftKm)}` : 'Ziel erreicht. Gute Ankunft!', 'ok', 0);
+  say(hof ? `Du bist da: ${hof.name}.` : 'Ziel erreicht.', 'ankunft');
+  if (hof && hof.id !== s.letzterHof?.id) frageEinkauf(hof, '');
+}
+
+function zielAlsHof() {
+  const label = String(trip?.end?.label || '').toLowerCase();
+  const ende = s.track.coords.at(-1);
+  const h = label && hofListe().find((x) => x.name && label.includes(x.name.toLowerCase()) && haversineKm([x.lng, x.lat], ende) < 0.5);
+  return h ? hofHalt(h) : null;
+}
+
+// ---------- „Nicht bekommen“: andere Höfe suchen ----------
+
+function merkeHof(g) {
+  s.letzterHof = { id: g.id, name: g.name, art: g.art, lat: g.lat, lng: g.lng, wunsch: g.produkte || [], angebot: g.angebot || [] };
+  s.hofWeg.add(g.id);
+  hofNichtMehr(g.id);
+}
+
+function frageEinkauf(g, text) {
+  merkeHof(g);
+  ersatzFrage(s.letzterHof, { ...ersatzOptionen(), text });
+}
+
+function ersatzOptionen() {
+  return {
+    lage: () => {
+      const offen = (s.genuss || []).filter((g) => !g.erledigt);
+      const next = offen[0] || s.hofStop;
+      return {
+        point: s.point || pointAt(s.track, s.progressKm).point,
+        weiter: next ? [next.lng, next.lat] : s.track.coords.at(-1),
+        weg: new Set([...s.hofWeg, ...offen.map((g) => g.id), ...(s.hofStop ? [s.hofStop.id] : [])]),
+        geplant: offen.filter((g) => !g.geheim && g.angebot).map((g) => ({ name: g.name, art: g.art, produkte: g.angebot.map((id) => ({ id })) })),
+      };
+    },
+    hin: ersatzAnfahren,
+    gefunden: (liste) => {
+      const n = liste.length;
+      say(n ? `Ich habe ${n === 1 ? 'einen anderen Erzeuger' : `${n} andere Erzeuger`} gefunden. Am besten passt ${liste[0].hof.name}.` : 'Ich habe gerade keinen anderen offenen Hof gefunden.', 'ankunft');
+    },
+    fertig: (eingekauft) => {
+      if (!s) return;
+      if (s.letzterHof) s.letzterHof.eingekauft = eingekauft;
+      if (s.uebersprungen) { s.uebersprungen = false; fahreNeu(); }
+      const next = s.genuss?.find((g) => !g.erledigt);
+      if (!s.arrived) banner(`${eingekauft ? 'Schön, dass es geklappt hat.' : 'Alles klar.'} Weiter ${next ? `zu ${next.name}` : 'zum Ziel'}.`, 'ok', 5000);
+    },
+  };
+}
+
+// Sprachbefehl „Nicht bekommen“. Noch nicht am Hof (z. B. unterwegs angerufen): den nächsten Hof auslassen.
+function nichtBekommen() {
+  if (!s || ersatzPhase() === 'suche') return;
+  const point = s.point || pointAt(s.track, s.progressKm).point;
+  const nah = s.letzterHof && !s.letzterHof.eingekauft && haversineKm(point, [s.letzterHof.lng, s.letzterHof.lat]) < 3;
+  if (!nah && !ersatzOffen()) {
+    const g = s.genuss?.find((x) => !x.erledigt);
+    if (g?.typ === 'hof' && !g.geheim) {
+      g.erledigt = true;
+      merkeHof(g);
+      s.uebersprungen = true;
+    } else if (s.hofStop && !istPause(s.hofStop)) {
+      merkeHof(s.hofStop);
+      s.hofStop = null;
+      hofStopErledigt();
+      s.uebersprungen = true;
+    }
+  }
+  if (!s.letzterHof) { banner('Es ist noch kein Hof eingeplant, für den ich Ersatz suchen könnte.', 'info', 6000); return; }
+  ersatzSuche(s.letzterHof, ersatzOptionen());
+}
+
+function ersatzAnfahren(h, produkte) {
+  if (!s) return;
+  s.uebersprungen = false;
+  const halt = { ...hofHalt(h), produkte, kaufen: produktNamen(produkte.filter((id) => !istArtWahl(id))), typ: 'hof', erledigt: false };
+  s.follow = true;
+  toggleCenter();
+  if (s.arrived) {
+    // Schon am Ziel: Der andere Hof wird das neue Ziel.
+    s.arrived = false;
+    s.neuesZiel = [h.lng, h.lat];
+    s.zielHof = halt;
+    s.genaehert.delete('ziel');
+    trip.end = { label: h.name, coord: [h.lng, h.lat] };
+  } else if (s.genuss) {
+    const i = s.genuss.findIndex((g) => !g.erledigt);
+    s.genuss.splice(i < 0 ? s.genuss.length : i, 0, { ...halt, routeKm: s.progressKm });
+  } else {
+    s.hofStop = { ...halt, routeKm: s.progressKm };
+    pauseStopErledigt();
+  }
+  banner(`${artIcon(h)} Neues Ziel: ${h.name}. Die Route wird berechnet.`, 'ok', 7000);
+  say(`Okay, wir fahren zu ${h.name}.`, 'neues-ziel');
+  fahreNeu();
+}
+
+// Am Hof angekommen oder daran vorbeigefahren: Zwischenstopp abhaken.
 function checkHofStop(point) {
   const h = s.hofStop;
   if (!h) return;
-  const there = haversineKm(point, [h.lng, h.lat]) < 0.15;
+  const { da: there, luftKm } = naehere(point, { key: h.id, name: h.name, icon: istPause(h) ? '☕' : artIcon(h), at: [h.lng, h.lat], routeKm: h.routeKm, neu: h.neu });
   const passed = s.progressKm > h.routeKm + 1;
   if (!there && !passed) return;
   s.hofStop = null;
   if (istPause(h)) {
     pauseStopErledigt();
     if (there) banner(`☕ Du bist da: ${h.name}. Gute Pause! Danach geht es weiter zum Ziel.`, 'ok', 8000);
+    if (there) say(`Du bist da: ${h.name}. Gute Pause!`, 'ankunft');
     return;
   }
   hofStopErledigt();
-  if (there) banner(`${artIcon(h)} Du bist ${artAm(h)} ${h.name}. Danach geht es weiter zum Ziel.`, 'ok', 8000);
+  if (!there) return;
+  $('#live-banner').hidden = true;
+  say(`Du bist da: ${h.name}.`, 'ankunft');
+  frageEinkauf(h, `${artIcon(h)} Du bist ${artAm(h)} ${h.name}.${abseitsText(luftKm)} Danach geht es weiter zum Ziel.`);
 }
 
-// Genussroute: am Stopp angekommen (bis 200 m) oder daran vorbeigefahren → abhaken, nächsten ansagen.
+// Genussroute, Hoftour, Einkauf unterwegs: am Stopp angekommen oder daran vorbeigefahren → abhaken, nächsten ansagen.
 function checkGenuss(point) {
   const g = s.genuss?.find((x) => !x.erledigt);
   if (!g) return;
-  // Überraschungen liegen oft ein Stück neben der Straße: angekommen ist man am nächsten Punkt der Strecke, sonst bliebe sie verdeckt.
-  const there = haversineKm(point, [g.lng, g.lat]) < 0.2 || Boolean(g.geheim && s.progressKm >= (g.routeKm ?? Infinity) - 0.1);
+  // Ausflugsziele liegen oft ein Stück neben der Straße: angekommen ist man am nächsten Punkt der Strecke, sonst bliebe
+  // eine Überraschung verdeckt.
+  const { da: there, luftKm } = naehere(point, {
+    key: g.id, name: g.name, icon: g.geheim ? '🎁' : g.typ === 'hof' ? artIcon(g) : '📍', at: [g.lng, g.lat], routeKm: g.routeKm ?? Infinity, neu: g.neu,
+  }, g.geheim ? 5 : trip?.genussArt === 'genuss' ? 1.6 : 0.5);
   const passed = s.progressKm > (g.routeKm ?? Infinity) + 1;
   if (!there && !passed) return;
   g.erledigt = true;
@@ -935,14 +1103,21 @@ function checkGenuss(point) {
     const einkauf = trip?.genussArt === 'einkauf';
     const weiter = next ? ` Danach geht es weiter zu ${next.name}.` : einkauf ? ' Danach geht es weiter zum Ziel.' : ' Danach geht es zurück zum Start.';
     const kaufen = g.kaufen?.length ? ` Hier gibt es: ${g.kaufen.join(', ')}.` : ' Viel Spaß!';
-    banner(geheim
-      ? `🎁 Überraschung! Du bist da: ${g.name}.${geheim.text ? ` ${geheim.text}` : ' Viel Spaß!'}${weiter}`
-      : `${g.typ === 'hof' ? artIcon(g) : '📍'} Du bist da: ${g.name}.${kaufen}${weiter}`, 'ok', geheim ? 25000 : 10000);
+    const hier = abseitsText(luftKm);
     say(`${geheim ? 'Überraschung! ' : ''}Du bist da: ${g.name}.`, 'ankunft');
+    if (g.typ === 'hof' && !geheim) {
+      $('#live-banner').hidden = true;
+      frageEinkauf(g, `${artIcon(g)} Du bist da: ${g.name}.${hier}${g.kaufen?.length ? kaufen : ''}${weiter}`);
+      return;
+    }
+    banner(geheim
+      ? `🎁 Überraschung! Du bist da: ${g.name}.${geheim.text ? ` ${geheim.text}` : ' Viel Spaß!'}${hier}${weiter}`
+      : `📍 Du bist da: ${g.name}.${hier}${kaufen}${weiter}`, 'ok', geheim ? 25000 : 10000);
+    if (g.typ === 'hof') frageEinkauf(g, '');
   }
 }
 
-function useRoute(route, from, viaLegs) {
+function useRoute(route, from, viaLegs, halte = []) {
   // Bisher gefahrene km festhalten, damit die Restreichweite stimmt.
   s.baseKm += s.progressKm;
   s.track = buildTrack(route.coords, route.distanceKm);
@@ -950,9 +1125,12 @@ function useRoute(route, from, viaLegs) {
   s.wegSpeicher = new Map();
   s.spur = null; s.einordnen = null; s.turnIdx = null; s.vorbereiten = null; s.angekuendigt = null;
   s.viaLegs = viaLegs;
+  s.neuesZiel = null;
+  if (s.hofStop) s.hofStop.neu = false;
+  for (const g of s.genuss || []) g.neu = false;
   s.turnFired = new Map();
   s.offCount = 0;
-  const here = locate(from, s.track);
+  const here = locate(from, s.track, 0, 0); // ich stehe am Anfang der neuen Strecke, auch wenn sie als Rundfahrt hier endet
   s.idx = here.idx;
   s.progressKm = here.routeKm;
   s.fixProgressKm = s.progressKm;
@@ -966,6 +1144,14 @@ function useRoute(route, from, viaLegs) {
     const offen = stoppsEinordnen(s.genuss.filter((g) => !g.erledigt), s.track, locate);
     s.genuss = s.genuss.map((g) => offen.find((o) => o.id === g.id) || g);
   }
+  // Wo die Strecke den Halt erreicht, weiß der Routendienst genauer als die Luftlinie.
+  halte.forEach((id, leg) => {
+    const da = id != null && s.steps.find((st) => st.type === 10 && st.leg === leg);
+    if (!da) return;
+    if (s.hofStop?.id === id) s.hofStop.routeKm = da.km;
+    const g = s.genuss?.find((x) => x.id === id && !x.erledigt);
+    if (g) g.routeKm = da.km;
+  });
   if (s.stuetz) s.stuetz.routeKm = locate(s.stuetz.at, s.track).routeKm;
   if (s.simulate) s.simKm = s.progressKm;
   hofRoute(s.track);
@@ -1018,6 +1204,8 @@ function checkVorbereitung(turn) {
   if (!s.vorbereiten || s.progressKm < s.vorbereiten.abKm) return;
   s.vorbereiten = null;
   if (s.voice !== 'normal') return;
+  // Der Hof oder das Ziel liegt gleich nach dem Abbiegen: Das sagt schon naehere() an, mit Namen und Seite.
+  if (turn.type === 10 && s.turnDistKm < 0.5 && turnText(turn, s.viaLegs) !== 'Tankstelle erreicht') return;
   const text = vorbereitungText(turn, s.turnDistKm, s.speedKmh, s.viaLegs);
   if (!text) return;
   // Was gerade gesagt wurde, nicht gleich noch einmal ankündigen.

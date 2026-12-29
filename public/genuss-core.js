@@ -444,8 +444,9 @@ export function regionenBei(start, km, { now = new Date(), regionen = REGIONEN }
 export function stoppsEinordnen(stopps, track, locate) {
   let idx = 0;
   return stopps.map((s) => {
-    const r = locate([s.lng, s.lat], track, idx);
-    idx = r.idx;
+    // Nur ab dem vorigen Stopp suchen, sonst könnte die Reihenfolge durcheinandergeraten.
+    const r = locate([s.lng, s.lat], { ...track, coords: track.coords.slice(idx), cum: track.cum.slice(idx) });
+    idx = Math.min(idx + r.idx, track.coords.length - 2);
     return { ...s, routeKm: r.routeKm };
   });
 }
