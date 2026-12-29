@@ -45,7 +45,7 @@ export function zahlungAusOsm(t = {}) {
   if (!arten.includes('bar') && (nein('cash') || (nein('coins') && nein('notes')))) ohne.push('bar');
   if (!arten.some((id) => KARTEN.includes(id) || id === 'handy') && (nein('cards') || (nein('credit_cards') && (nein('debit_cards') || nein('girocard'))))) ohne.push('karte');
   if (!arten.length && !ohne.length) return null;
-  const hinweis = ja('coins') && nein('notes') ? 'nur Münzen' : ja('notes') && nein('coins') ? 'nur Scheine' : '';
+  const hinweis = ja('coins') && nein('notes') ? 'keine Scheine' : ja('notes') && nein('coins') ? 'keine Münzen' : '';
   return { arten, ohne, hinweis };
 }
 
