@@ -191,6 +191,7 @@ export async function fuehreAus(text) {
     if (b.typ === 'unbekannt') sage('Das habe ich nicht verstanden.');
     return;
   }
+  if (b.typ === 'nicht-bekommen') throw new Error('Andere Höfe suche ich während der Live-Fahrt. Starte die Fahrt, dann sag „Nicht bekommen“.');
   if (b.typ === 'pause') throw new Error('Pausenvorschläge gibt es während der Live-Fahrt. Starte die Fahrt, dann sag „Pause“.');
   // „Zur Arbeit“, „Nach Hause“, „Lieblingsziel Oma“: ein Lieblingsziel oder eine gemerkte Strecke mit diesem Namen.
   const strecke = b.typ === 'route' && b.ziel && !b.start && !b.startHier ? findeStrecke(ladeStrecken(), b.ziel) : null;
@@ -242,7 +243,7 @@ export async function fuehreAus(text) {
 
 // ---------- Befehle während der Live-Fahrt ----------
 
-const LIVE_BEISPIELE = '„Tanken“, „Getankt, Reichweite 600“, „Voll getankt“, „Pause“, „Verbrauch 5,7“, „Hinfahren“, „Preise prüfen“, „Nur Wichtiges“, „Stumm“, „Fahrt beenden“';
+const LIVE_BEISPIELE = '„Tanken“, „Getankt, Reichweite 600“, „Voll getankt“, „Pause“, „Nicht bekommen“, „Verbrauch 5,7“, „Hinfahren“, „Preise prüfen“, „Nur Wichtiges“, „Stumm“, „Fahrt beenden“';
 
 async function fuehreLiveAus(b, text) {
   const nurPlanung = ['route', 'planen', 'fahrt', 'probe', 'tauschen', 'leeren'];
@@ -266,7 +267,10 @@ async function fuehreLiveAus(b, text) {
     // Pausenvorschlag: „Ja/Hinfahren“ nimmt den ersten Ort, „Nein“ heißt später.
     const pauseKnopf = pause && !tank && b.was !== 'stau'
       ? $(ja ? '#live-pause [data-pause-hin="0"]' : '#live-pause [data-pause="spaeter"]') : null;
-    const knopf = pauseKnopf || ((b.was === 'stau' || (!tank && stau))
+    // Am Hof: „Ja“ heißt eingekauft, „Nein“ nicht bekommen. In der Liste nimmt „Hinfahren“ den ersten Hof.
+    const hofKnopf = b.was !== 'stau' && sichtbar('#live-ersatz')
+      ? $(`#live-ersatz ${ja ? '[data-ersatz="ja"], #live-ersatz [data-ersatz-hin="0"]' : '[data-ersatz="nein"], #live-ersatz [data-ersatz="weiter"]'}`) : null;
+    const knopf = hofKnopf || pauseKnopf || ((b.was === 'stau' || (!tank && stau))
       ? (stau ? $(`#live-stau [data-stau="${ja ? 'ja' : 'nein'}"]`) : null)
       : (tank ? $(`#live-nachtanken [data-nt="${ja ? 'ja' : 'nein'}"]`) : null));
     if (!knopf) {
@@ -291,6 +295,7 @@ async function fuehreLiveAus(b, text) {
       return;
     }
     case 'preise': sage(msg); $('#live-preise').click(); return;
+    case 'nicht-bekommen': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:nicht-bekommen')); return;
     case 'pause': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:pause')); return;
     case 'tanken': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:tanken')); return;
     case 'reichweite': sage(msg); window.dispatchEvent(new CustomEvent('tankplaner:reichweite', { detail: { km: b.km } })); return;

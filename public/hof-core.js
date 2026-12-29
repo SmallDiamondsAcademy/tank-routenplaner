@@ -399,7 +399,7 @@ export function zeitenText(h) {
 // Höchstens drei Halte, vier nur bei einer kurzen Liste mit allen vier Arten (sonst dauert die Suche zu lang).
 // `zuviel` = gäbe es an der Strecke, passt aber nicht mehr in die Halte.
 const alleArten = (liste) => ART_WAHL.every((a) => liste.has(a.id));
-const marktOffen = (m, wann) => [m.oeffnungszeiten, ...(m.haendler || []).map((h) => h.plan)].some((p) => p && marktOffenUm(p, wann));
+export const marktOffen = (m, wann) => [m.oeffnungszeiten, ...(m.haendler || []).map((h) => h.plan)].some((p) => p && marktOffenUm(p, wann));
 export function einkaufUnterwegs(hoefe, liste, { now = new Date(), kmh = 70, maxStopps = liste?.size <= 6 && alleArten(liste) ? 4 : 3, aufenthaltMin = 10 } = {}) {
   if (!liste?.size || !hoefe?.length) return { stopps: [], fehlt: [...(liste || [])], zuviel: [], zu: [] };
   const ankunft = (h) => new Date(now.getTime() + ((h.routeKm || 0) / Math.max(20, kmh)) * 3600e3);

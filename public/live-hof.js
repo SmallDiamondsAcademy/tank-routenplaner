@@ -144,6 +144,11 @@ export function hofZiel(h) {
   goTo(h);
 }
 
+// Diesen Hof in dieser Fahrt nicht mehr von sich aus vorschlagen (war schon dort, oder es gab nichts).
+export function hofNichtMehr(id) {
+  gezeigt.add(id);
+}
+
 // Am Hof angekommen oder vorbei: Zwischenstopp ist erledigt.
 export function hofStopErledigt() {
   stopId = null;

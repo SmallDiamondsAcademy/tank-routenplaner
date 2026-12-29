@@ -236,7 +236,7 @@ function fahre(t) {
   startGenuss({
     start: tour.start.coord, label: tour.start.label, route: t.route, titel: TITEL,
     stopps: t.stopps.map((s, i) => ({
-      id: s.item.id, typ: s.typ, lat: s.item.lat, lng: s.item.lng,
+      id: s.item.id, typ: s.typ, art: s.item.art, angebot: s.item.produkte?.map((p) => p.id), lat: s.item.lat, lng: s.item.lng,
       ...(offen.has(s.item.id) ? { name: s.item.name } : { name: geheimName(i), geheim: { name: s.item.name, text: text(s.item) } }),
     })),
   });
