@@ -5,7 +5,7 @@
 ["node-4056775841",56.12374,12.31171,{"name":"Else Klugs Cafemuseum","tourism":"museum","website":"http://museumns.dk/udstillinger/udstillingsteder-gilleleje/cafe-klugs-cafe/"}],
 ["node-8416470417",56.05021,12.08785,{"name":"Frøbakke","tourism":"viewpoint"}],
 ["node-974012785",56.10675,12.3541,{"name":"Hesbjerg","tourism":"viewpoint","wikidata":"Q23754117"}],
-["relation-14540152",56.36016,12.34387,{"name":"Skånska Kattegatts naturreservat","leisure":"nature_reserve","wikidata":"Q97621220"}],
+["relation-14540152",56.36016,12.34387,{"name":"Skånska Kattegatts naturreservat","leisure":"nature_reserve","wikidata":"Q97621220","wikipedia":"sv:Skånska Kattegatt","website":"https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/bastad-hoganas/skanska-kattegatt.html"}],
 ["relation-4572652",56.03158,12.48234,{"name":"Gurre Sø","natural":"water","water":"lake","wikidata":"Q21286622","wikipedia":"da:Gurre Sø"}],
 ["relation-6531614",56.00083,12.38445,{"name":"Esrum Sø","natural":"water","water":"lake","wikidata":"Q1368515","wikipedia":"da:Esrum Sø"}],
 ["way-109085365",56.08647,12.45326,{"name":"Hornbæk Sø","natural":"water","water":"lake","wikidata":"Q26989421","wikipedia":"da:Hornbæk Sø"}],

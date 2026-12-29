@@ -24,7 +24,7 @@
 ["node-8513200584",50.06633,10.95929,{"name":"Ebensfelder Brauhaus","operator":"Fam. Engelhardt","shop":"beverages","craft":"brewery","website":"http://www.ebensfelder-brauhaus.de/","contact:website":"http://www.ebensfelder-brauhaus.de/","phone":"+49 9573 885","contact:email":"info@ebensfelder-brauhaus.de","addr:street":"Oberer Kellbachdamm","addr:housenumber":"7","addr:city":"Ebensfeld"}],
 ["node-8724549264",50.31948,10.57053,{"name":"Edelbrennerei Gerstner","craft":"distillery","nahe":"Trappstadt"}],
 ["node-8747329435",50.22296,10.80517,{"name":"Hofladen Jöchner","operator":"Familie Jöchner","shop":"farm","opening_hours":"Tu-Fr 07:00-12:00,16:00-18:00, Th 07:00-18:00, Fr 07:00-12:00","phone":"+49 9567 274","nahe":"Gemünda in Oberfranken"}],
-["node-9130136129",50.17951,10.94826,{"name":"Angermüller's Milchtankstelle","operator":"Angermüller","amenity":"vending_machine","vending":"food;milk","nahe":"Großheirath"}],
+["node-9130136129",50.17951,10.94826,{"name":"Angermüller's Milchtankstelle","operator":"Angermüller","amenity":"vending_machine","vending":"food;milk","payment:cash":"yes","nahe":"Großheirath"}],
 ["node-9741725150",50.2246,10.84423,{"amenity":"vending_machine","vending":"food;milk","nahe":"Neundorf"}],
 ["way-171096424",50.00107,10.6136,{"name":"Weingut Martin","craft":"winery","website":"https://www.weingut-max-martin.de/","contact:website":"https://www.weingut-max-martin.de/?content=kontakt","addr:street":"Ziegelanger","addr:housenumber":"6","addr:city":"Zeil am Main"}],
 ["way-23186534",50.0943,10.7937,{"name":"Marktplatz","amenity":"marketplace","nahe":"Ebern"}],

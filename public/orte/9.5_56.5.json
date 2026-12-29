@@ -1,6 +1,6 @@
 [
 ["node-10935337655",56.87486,9.79287,{"name":"Jens Bonderup Kjeldsen","operator":"Småskala - Hjortholmvej 78 - 9530 Støvring","shop":"farm","nahe":"Sørup"}],
-["node-12818575506",56.81494,9.6601,{"name":"Løvegårdens glutenfri webshop","shop":"farm","organic":"yes","website":"https://www.loevegaarden.dk/","phone":"+45 61 67 87 50","nahe":"Sønderup"}],
+["node-12818575506",56.81494,9.6601,{"name":"Løvegårdens glutenfri webshop","shop":"farm","organic":"yes","website":"https://www.loevegaarden.dk/","phone":"+45 61 67 87 50","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Sønderup"}],
 ["node-12870419391",56.53183,9.57124,{"name":"Pøtgaard Fåreost Gårdmejeri","shop":"farm","product":"cheese","website":"https://www.poetgaard.dk/","nahe":"Vammen"}],
 ["node-12922175142",56.73437,9.81614,{"name":"Bregnedalsgaard","shop":"farm","nahe":"Vebbestrup"}],
 ["node-13011851257",56.89432,9.88148,{"name":"Volsted Destilleri","craft":"distillery","website":"https://volsteddistillery.com/","phone":"+45 26285356","nahe":"Volsted"}],

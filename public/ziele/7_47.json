@@ -149,7 +149,7 @@
 ["way-156981200",47.41799,7.07242,{"name":"Porte de Bure","tourism":"attraction","historic":"city_gate","description":"Il s'agit d'une ouverture percée dans les remparts pour faciliter le trafic, malgré son nom qui porte à confusion."}],
 ["way-159858035",47.27512,7.34043,{"name":"Selz Art contemporain","tourism":"museum"}],
 ["way-163124966",47.48549,7.01529,{"name":"Tour de Milandre","historic":"castle","ruins":"yes","castle_type":"fortress","wikidata":"Q29785314"}],
-["way-163895648",47.0635,7.29465,{"name":"Kartbahn Kappelen","highway":"raceway","sport":"motor;karting"}],
+["way-163895648",47.0635,7.29465,{"name":"Fahrzentrum Lyss","highway":"raceway","sport":"motor;karting"}],
 ["way-191558846",47.38753,7.37365,{"name":"Ruine du Château de Soyhières","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q29785370"}],
 ["way-207859634",47.27344,7.3789,{"name":"Valiant Arena","leisure":"ice_rink","sport":"ice_hockey"}],
 ["way-208664350",47.2803,7.37306,{"name":"Château de Moutier","historic":"castle","castle_type":"stately","wikidata":"Q2242490"}],

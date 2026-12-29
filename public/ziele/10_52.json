@@ -120,7 +120,6 @@
 ["way-123743174",52.14427,10.21382,{"name":"Schloss Burgdorf","historic":"castle"}],
 ["way-127598423",52.25264,10.18275,{"name":"Auflandeteich Groß Bülten-Adenstedt","leisure":"nature_reserve","wikidata":"Q759814","wikipedia":"de:Auflandeteich Groß Bülten-Adenstedt (Naturschutzgebiet)","website":"https://www.nlwkn.niedersachsen.de/naturschutz/schutzgebiete/die_einzelnen_naturschutzgebiete/-43671.html"}],
 ["way-134583937",52.02067,10.42204,{"name":"Hausmannsturm","tourism":"viewpoint","historic":"yes","access":"yes","man_made":"tower","tower:type":"observation"}],
-["way-139332924",52.20273,10.42704,{"name":"Kanu-Club Salzgitter","website":"https://www.kanu.de/Vereine-53904.html","sport":"canoe"}],
 ["way-149697589",52.1215,10.28825,{"name":"Bergfried","tourism":"viewpoint","historic":"yes","ruins":"yes","man_made":"tower","tower:type":"defensive"}],
 ["way-176256375",52.06174,10.35783,{"name":"Bismarckturm Salzgitter","tourism":"viewpoint","historic":"yes","wikidata":"Q832836","wikipedia":"de:Bismarckturm (Salzgitter)","man_made":"tower","tower:type":"observation"}],
 ["way-176610978",52.04635,10.37042,{"name":"Tillyhaus","tourism":"museum","description":"Kleine Galerie i. Tillyhaus"}],

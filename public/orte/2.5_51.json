@@ -1,6 +1,6 @@
 [
 ["node-12062861766",51.0298,2.85398,{"name":"'t Vlierbos","operator":"De groene kans VZW","shop":"farm","organic":"yes","website":"https://www.tvlierbos.be/","phone":"+32 51 51 05 72","email":"info@degroenekans.be","addr:street":"Ijzerdijk","addr:housenumber":"45","nahe":"Diksmuide"}],
-["node-12078156960",51.23591,2.96634,{"name":"Bioboerderij Monckenhove","shop":"farm","organic":"only","opening_hours":"Fr-Sa 10:00-12:30,14:00-18:00","website":"https://laatsteveld.be/","phone":"+32 497 34 29 60","addr:street":"Polderstraat","addr:housenumber":"259","addr:city":"Bredene"}],
+["node-12078156960",51.23591,2.96634,{"name":"Bioboerderij Monckenhove","shop":"farm","organic":"only","opening_hours":"Fr-Sa 10:00-12:30,14:00-18:00","website":"https://laatsteveld.be/","phone":"+32 497 34 29 60","addr:street":"Polderstraat","addr:housenumber":"259","addr:city":"Bredene","payment:debit_cards":"yes"}],
 ["node-12370043730",51.15283,2.94892,{"amenity":"vending_machine","vending":"potatoes","nahe":"Gistel"}],
 ["node-1260440508",51.18398,2.90013,{"name":"Codivar","shop":"farm","nahe":"Leffinge"}],
 ["node-1344334486",51.18501,2.80876,{"name":"De Fruitpoort","shop":"farm","addr:street":"Leopoldlaan","addr:housenumber":"190","addr:city":"Middelkerke"}],
@@ -15,7 +15,7 @@
 ["node-8209551880",51.02834,2.58605,{"name":"Kaasboerderij De Moerenaar","shop":"farm","opening_hours":"Apr 01-Sep 30 09:00-18:00; Oct 01-Mar 31 10:00-17:00; Su 10:00-12:00","website":"https://www.demoerenaar.be/","addr:street":"Middenweg","addr:housenumber":"7","nahe":"Houtem"}],
 ["way-1218770846",51.10931,2.76212,{"name":"Zesde Linieplein","amenity":"marketplace","nahe":"Ramskapelle"}],
 ["way-1226737075",51.03382,2.99391,{"name":"Wandel- en pluktuin Handzame","shop":"farm","amenity":"marketplace","contact:phone":"+32 486 79 65 30","contact:email":"antoondepuydt1@gmail.com","addr:street":"Wittehuisstraat","addr:housenumber":"16","addr:city":"Kortemark"}],
-["way-1361448305",51.12248,2.879,{"name":"Kapelleweidehof","shop":"farm","amenity":"ice_cream","opening_hours":"Apr Sa 10:30-17:00; May-Sep Sa 10:30-18:00; May-Sep Su,PH 13:30-18:00","website":"https://www.lekkervanbijons.be/producten/rechtvanbijdeboer/verkooppunten/hoevewinkel/kapelleweidehof","contact:phone":"+32 476 45 66 27","contact:email":"janabulcke@hotmail.com","addr:street":"Diksmuidestraat","addr:housenumber":"110","addr:city":"Middelkerke"}],
+["way-1361448305",51.12248,2.879,{"name":"Kapelleweidehof","shop":"farm","amenity":"ice_cream","opening_hours":"Apr Sa 10:30-17:00; May-Sep Sa 10:30-18:00; May-Sep Su,PH 13:30-18:00","website":"https://www.lekkervanbijons.be/producten/rechtvanbijdeboer/verkooppunten/hoevewinkel/kapelleweidehof","contact:phone":"+32 476 45 66 27","contact:email":"janabulcke@hotmail.com","addr:street":"Diksmuidestraat","addr:housenumber":"110","addr:city":"Middelkerke","payment:cash":"yes"}],
 ["way-34345271",51.23209,2.91773,{"name":"Wapenplein","amenity":"marketplace","nahe":"Oostende"}],
 ["way-413115652",51.08584,2.94285,{"amenity":"marketplace","nahe":"Koekelare"}],
 ["way-779999263",51.12703,2.77071,{"name":"WINEtime","craft":"winery","opening_hours":"Fr, Sa 10:00-18:00; Th 10:00-17:00","website":"https://www.winetime.be","addr:street":"Ambachtstraat","addr:housenumber":"11","addr:city":"Nieuwpoort"}],

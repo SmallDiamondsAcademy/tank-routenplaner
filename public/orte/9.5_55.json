@@ -9,7 +9,7 @@
 ["node-12960173493",55.08861,9.50092,{"name":"Eskeholm","shop":"farm","produce":"eggs","nahe":"Loddenhøj"}],
 ["node-13006557548",55.4367,9.85831,{"name":"Christensminde gårdbutik","shop":"farm","produce":"egg;vegetables","website":"https://www.facebook.com/p/Christensmindes-G%C3%A5rdbutik-100092383523230/","nahe":"Føns"}],
 ["node-13081632223",55.48496,9.91971,{"name":"Egebjerggårdgrønt","shop":"farm","website":"https://egebjerggaardgroent.dk/","phone":"+45 23819212","nahe":"Båring"}],
-["node-14077254204",55.04277,9.70794,{"shop":"farm","opening_hours":"24/7","nahe":"Holm"}],
+["node-14077254204",55.04277,9.70794,{"shop":"farm","opening_hours":"24/7","payment:cash":"yes","nahe":"Holm"}],
 ["node-14124496101",55.33754,9.93756,{"name":"Torup Bakkegård Gårdbutik","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","website":"https://torupbakkegaard.dk/gaardbutikken/","nahe":"Sandager"}],
 ["node-14291903003",55.38564,9.57851,{"name":"Hejls Pluk Selv","shop":"farm","nahe":"Hejls"}],
 ["node-1719188247",55.25886,9.75253,{"name":"Årø Galloway Gårdbutik","shop":"farm","nahe":"Årøsund"}],

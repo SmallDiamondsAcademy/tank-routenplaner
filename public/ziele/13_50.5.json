@@ -29,7 +29,6 @@
 ["node-1434440121",50.86178,13.16786,{"name":"Die Weberei - Museum Oederan","tourism":"museum","website":"https://www.oederan.de/tourismus-kultur/attraktionen-museen/die-weberei-museum-oederan","opening_hours":"Tu-Fr 12:00-17:00; Sa-Su 12:00-17:00"}],
 ["node-14495481324",50.7008,13.17493,{"name":"Museum Kalkwerk Lengefeld","tourism":"museum"}],
 ["node-14506396819",50.70405,13.05051,{"name":"Kleinkältemuseum","tourism":"museum"}],
-["node-14509371052",50.84439,13.40759,{"name":"Wasserburg Lichtenberg (Ringelteich)","historic":"castle","castle_type":"defensive","access":"yes"}],
 ["node-1455510647",50.68678,13.2038,{"name":"Judeichhöhe","tourism":"viewpoint"}],
 ["node-1487250993",50.74529,13.02122,{"name":"Amtsberg","natural":"peak","wikidata":"Q30732771"}],
 ["node-1487659935",50.68808,13.20173,{"name":"Brandhübel","natural":"peak","wikidata":"Q30667039"}],

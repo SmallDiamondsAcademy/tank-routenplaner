@@ -8,7 +8,7 @@
 ["node-1229726679",50.85961,3.70296,{"name":"Molenberg","natural":"peak","wikidata":"Q2433317"}],
 ["node-13683664922",50.59809,3.60646,{"name":"Mahymobiles","tourism":"museum","contact:website":"https://www.mahymobiles.be/","opening_hours":"Apr 02-Jun 30: Th,Sa,Su,PH 10:00-17:00; Jul 01-Aug 30: Th-Mo 10:00-17:00; Sep 01-Sep 30: Th,Sa,Su,PH 10:00-17:00"}],
 ["node-14281121985",50.52063,3.68041,{"name":"Château Duchâteau","historic":"castle","castle_type":"manor"}],
-["node-14490299241",50.89138,3.50022,{"name":"Shoes Or No Shoes","tourism":"museum"}],
+["node-14490299241",50.89138,3.50022,{"name":"Shoes Or No Shoes","tourism":"museum","opening_hours":"Tu,Th 13:30-17:30; PH off"}],
 ["node-1499475561",50.78851,3.68734,{"name":"Kaperij","natural":"peak","wikidata":"Q2236676"}],
 ["node-1499493330",50.76438,3.52805,{"name":"Knokteberg","natural":"peak","wikidata":"Q1881040"}],
 ["node-1499494272",50.77613,3.58819,{"name":"Kuithol","natural":"peak","wikidata":"Q2431782","wikipedia":"nl:Kuithol"}],
