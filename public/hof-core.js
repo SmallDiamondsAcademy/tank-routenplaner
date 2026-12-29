@@ -319,6 +319,7 @@ export function besonderheit(h, now = new Date()) {
 }
 
 function istTipp(h, now) {
+  if (h.art === 'holz') return null; // Kaminholz nur, wenn es auf der Einkaufsliste steht
   if ((h.detourMin ?? 0) > TIPP_MAX_UMWEG_MIN) return null;
   const b = besonderheit(h, now);
   if (b.offen === false || b.punkte < BESONDERS_AB) return null;

@@ -10,6 +10,8 @@ const BY_LABEL = new Map(PRODUKTE.flatMap((p) => [[p.id, p.id], [p.label.toLower
 // So schreiben es Erzeuger auch. „Saft & Wein“ hieß die Kategorie früher, alte Tabellen sollen weiter passen.
 for (const s of ['saft & wein', 'getränke', 'wein', 'bier', 'likör', 'spirituosen', 'schnaps']) BY_LABEL.set(s, 'getraenke');
 
+for (const s of ['holz', 'brennholz', 'feuerholz', 'ofenholz', 'scheitholz']) BY_LABEL.set(s, 'kaminholz');
+
 export const kategorieId = (text) => BY_LABEL.get(String(text ?? '').trim().toLowerCase()) || '';
 
 const zelle = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);

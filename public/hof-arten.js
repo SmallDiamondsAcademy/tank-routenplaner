@@ -5,10 +5,11 @@ export const ARTEN = {
   imkerei: { name: 'Imkerei', am: 'an der Imkerei', icon: '🐝', mehrere: 'Imkereien' },
   manufaktur: { name: 'Manufaktur', am: 'an der Manufaktur', icon: '🏺', mehrere: 'Manufakturen' },
   getraenke: { name: 'Getränke-Erzeuger', am: 'beim Getränke-Erzeuger', icon: '🍷', mehrere: 'Getränke-Erzeuger' },
+  holz: { name: 'Brennholz-Betrieb', am: 'beim Brennholz-Betrieb', icon: '🪵', mehrere: 'Brennholz-Betriebe' },
   markt: { name: 'Wochenmarkt', am: 'am Wochenmarkt', icon: '🥕', mehrere: 'Wochenmärkte' },
 };
 // Was ein Betrieb selbst eintragen kann (Wochenmärkte kommen aus der Karte).
-export const EINTRAG_ARTEN = ['hofladen', 'automat', 'imkerei', 'manufaktur', 'getraenke'];
+export const EINTRAG_ARTEN = ['hofladen', 'automat', 'imkerei', 'manufaktur', 'getraenke', 'holz'];
 const von = (h) => ARTEN[h?.art] || ARTEN.hofladen;
 export const artName = (h) => von(h).name;
 export const artAm = (h) => von(h).am;
@@ -33,3 +34,9 @@ const ausKarte = (h) => h?.art === 'getraenke' && String(h.id || '').startsWith(
 export const hatAlkohol = (h) => ausKarte(h) || [h?.art === 'getraenke' ? h.name : '', h?.beschreibung, ...String(h?.mehr || '').split(/[,;]/),
   ...(h?.sortiment || []).map((r) => r.produkt), ...(h?.specials || []).map((s) => s.titel)].some(istAlkohol);
 export const ALKOHOL_TEXT = 'Wein und Bier ab 16, Likör und Spirituosen ab 18 Jahren. Wer fährt, probiert erst zu Hause.';
+
+// ---------- Kaminholz ----------
+// Brennholz-Betriebe schlägt die App nie von sich aus vor (kein Ausflugsziel, kein Tipp am Steuer), nur wenn Kaminholz auf der Einkaufsliste steht.
+export const hatHolz = (h) => h?.art === 'holz' || (h?.produkte || []).some((p) => (p.id || p) === 'kaminholz');
+// Zahlen: Bayerische Landesanstalt für Wald und Forstwirtschaft, Merkblatt 20 „Scheitholz“; Holzfeuchte nach 1. BImSchV.
+export const HOLZ_TEXT = 'Kaminholz: Frag vorher nach Menge, Abholung und Lieferung. Beim Preisvergleich zählt das Maß: 1 Raummeter (gestapelt) sind rund 1,5 Schüttraummeter (lose geschüttet). In Deutschland darf nur trockenes Holz mit weniger als 25 % Holzfeuchte in den Ofen.';

@@ -370,7 +370,8 @@ function waehle(start, hofKand, zielKand, d, maxHoefe, maxZiele) {
 }
 
 // Erzeuger-Arten, die man sich wünschen kann. Selbst Eingetragenes mit unbekannter Art zählt als Hofladen.
-const passtArt = (h, arten) => !arten || arten.has(HOF_ARTEN.includes(h.art) ? h.art : 'hofladen');
+// Brennholz-Betriebe sind kein Ausflugsziel.
+const passtArt = (h, arten) => h.art !== 'holz' && (!arten || arten.has(HOF_ARTEN.includes(h.art) ? h.art : 'hofladen'));
 export const HOF_ARTEN = ['hofladen', 'automat', 'imkerei', 'manufaktur', 'getraenke'];
 
 // Was an dem Tag sonst noch offen (oder draußen und frei zugänglich) ist: zum Dazunehmen oder Tauschen.

@@ -238,11 +238,14 @@ function vorhandenBinden() {
 
 // ---------- Produkte und Tabelle ----------
 
-// Bei Getränken: Hinweis zum Jugendschutz zeigen und die passende Kategorie gleich ankreuzen.
+// Bei Getränken und Kaminholz: Hinweis (Jugendschutz, Maße) zeigen und die passende Kategorie gleich ankreuzen.
 function artGewaehlt(ankreuzen) {
   const getraenke = form.elements.art.value === 'getraenke';
   $('#hof-getraenke-hinweis').hidden = !getraenke;
   if (getraenke && ankreuzen) kategorieAnkreuzen('getraenke');
+  const holz = form.elements.art.value === 'holz';
+  $('#hof-holz-hinweis').hidden = !holz;
+  if (holz && ankreuzen) kategorieAnkreuzen('kaminholz');
 }
 
 function produkteZeigen(gewaehlt = []) {
