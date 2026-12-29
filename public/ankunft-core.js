@@ -74,8 +74,8 @@ export function ersatzHoefe(hoefe, { point, weiter, wunsch = new Set(), weg = ne
       if (unbekannt && km > UNBEKANNT_KM) return null;
       const an = new Date(now.getTime() + (km / ORTSTEMPO_KMH) * 3600e3);
       const fertig = new Date(an.getTime() + EINKAUF_MIN * 60000);
-      const offen = h.art === 'markt' ? marktOffen(h, an) : offenJetzt(h.oeffnungszeiten, an);
-      if (offen === false || (h.art !== 'markt' && offenJetzt(h.oeffnungszeiten, fertig) === false)) return null;
+      const offen = h.art === 'markt' ? marktOffen(h, an) : offenJetzt(h, an);
+      if (offen === false || (h.art !== 'markt' && offenJetzt(h, fertig) === false)) return null;
       const umwegKm = Math.max(0, km + strasse(at, weiter) - direkt);
       const sicher = produkte.some((id) => id.startsWith('art-') || h.produkte.find((p) => p.id === id)?.sicher);
       // Mehr von der Liste ist einige Kilometer wert, sicher offen ebenso. Nur vermutetes Angebot steht hinten an.

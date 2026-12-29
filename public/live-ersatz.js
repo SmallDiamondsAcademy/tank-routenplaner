@@ -4,6 +4,7 @@ import { ersatzHoefe } from './ankunft-core.js';
 import { produkt } from './hof-produkte.js';
 import { treffer } from './hof-core.js';
 import { artName, artIcon, ortText } from './hof-arten.js';
+import { zahlungText } from './zahlung.js';
 import { telHref } from './hof-kontakt.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -116,7 +117,7 @@ function zeile({ hof: h, produkte, km, offen: auf, sicher, unbekannt }, i) {
   const was = produkte.filter((id) => !id.startsWith('art-')).map(name).join(', ');
   const zeit = auf ? 'offen, wenn du ankommst' : 'Öffnungszeiten unsicher, besser vorher anrufen';
   return `<li><div><strong>${artIcon(h)} ${esc(h.name)}</strong><br>
-      <span class="meta">${artName(h)}${ortText(h) ? ` ${esc(ortText(h))}` : ''} · ca. ${km1(km)} km${unbekannt ? ' · Angebot nicht eingetragen' : was ? ` · ${esc(was)}${sicher ? '' : ' (vermutet)'}` : ''} · ${zeit}</span></div>
+      <span class="meta">${artName(h)}${ortText(h) ? ` ${esc(ortText(h))}` : ''} · ca. ${km1(km)} km${unbekannt ? ' · Angebot nicht eingetragen' : was ? ` · ${esc(was)}${sicher ? '' : ' (vermutet)'}` : ''} · ${zeit}${zahlungText(h) ? ` · Bezahlen: ${esc(zahlungText(h))}` : ''}</span></div>
       <div class="live-stau-btns"><button type="button" class="primary compact" data-ersatz-hin="${i}">Hinfahren</button>
       ${h.telefon ? `<a class="ersatz-anruf" href="${esc(telHref(h.telefon))}">📞 Anrufen</a>` : ''}</div></li>`;
 }

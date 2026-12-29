@@ -8,6 +8,7 @@ import { produkt, istArtWahl } from './hof-produkte.js';
 import { treffer, offenJetzt, oeffnungDeutsch, zeitenText, statusZeile, hofVoraus, besondererVoraus, tippAngebot, specialVoraus } from './hof-core.js';
 import { hoefeDerRoute, maerkteDerRoute, marktHtml, aufMaerktenHtml, loadList, specialBoxHtml, festBoxHtml } from './hoflaeden.js';
 import { preisText, zeitraumText, aktuelleSpecials } from './hof-specials.js';
+import { zahlungText, zahlungHtml, nurBar } from './zahlung.js';
 import { kontaktHtml, telHref } from './hof-kontakt.js';
 import { artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT } from './hof-arten.js';
 import { marktTermin, marktVoraus, terminText } from './hof-maerkte.js';
@@ -211,17 +212,17 @@ export function popupHtml(h, liste = loadList(), now = new Date()) {
       knoepfe: h.id === stopId ? '<p class="meta"><b>Ist als Zwischenstopp eingeplant.</b></p>' : '<button type="button" class="primary compact" data-hof-stopp>Hinfahren</button>' })}</div>`;
   }
   const hits = new Set(treffer(h, liste));
-  const offen = offenJetzt(h.oeffnungszeiten, now);
+  const offen = offenJetzt(h, now);
   const produkte = h.produkte.length
     ? h.produkte.map((p) => { const info = produkt(p.id); return `<span class="chip${hits.has(p.id) ? ' good' : ''}">${info.icon} ${esc(info.label)}${p.sicher ? '' : ' ?'}</span>`; }).join('')
     : '<span class="chip">Angebot nicht eingetragen</span>';
-  const zeiten = zeitenText(h);
+  const zeiten = zeitenText(h, now);
   return `<div class="hof-pop">
       <strong>${esc(h.name)}</strong>
       <div class="meta">${artName(h)}${ortText(h) ? ` · ${esc(ortText(h))}` : ''}${h.bio ? ' · Bio' : ''}${h.eingetragen ? (h.bestaetigt ? ' · ✓ bestätigter Hof' : ' · noch nicht bestätigt') : ''}${offen === true ? ' · <b class="ok">jetzt offen</b>' : offen === false ? ' · <b class="zu">jetzt zu</b>' : ''}</div>
       ${specialBoxHtml(h, now)}${festBoxHtml(h, now)}
       <div class="chips">${produkte}</div>
-      ${zeiten ? `<p class="meta">Geöffnet: ${esc(zeiten)}</p>` : '<p class="meta">Öffnungszeiten nicht eingetragen</p>'}
+      ${zeiten ? `<p class="meta">Geöffnet: ${esc(zeiten)}${h.ausnahmen?.length ? statusZeile(h, now) : ''}</p>` : '<p class="meta">Öffnungszeiten nicht eingetragen</p>'}
       ${kontaktHtml(h)}
       ${aufMaerktenHtml(h)}
       ${hatAlkohol(h) ? `<p class="meta">${ALKOHOL_TEXT}</p>` : ''}
@@ -244,10 +245,10 @@ function showHint(h, liste, distKm) {
   if (!el) return;
   const was = treffer(h, liste).filter((id) => !istArtWahl(id)).map((id) => produkt(id)).filter(Boolean).map((p) => `${p.icon} ${p.label}`).join(', ');
   // Viele Imker verkaufen zu Hause ohne feste Zeiten: dann das dazusagen und, wenn bekannt, das Anrufen anbieten.
-  const offen = offenJetzt(h.oeffnungszeiten);
+  const offen = offenJetzt(h);
   const zeit = offen === true ? 'jetzt offen' : h.oeffnungszeiten || h.rundAngenommen ? '' : 'Öffnungszeiten nicht eingetragen';
   el.innerHTML = `<p><span aria-hidden="true">${artIcon(h)}</span> In ${entfernung(distKm)}: <strong>${esc(h.name)}</strong><br>
-      <span class="meta">${artName(h)} ${was ? ` · hat ${esc(was)}` : ''} · Umweg ca. ${h.detourMin} Min${zeit ? ` · ${zeit}` : ''}</span>
+      <span class="meta">${artName(h)} ${was ? ` · hat ${esc(was)}` : ''} · Umweg ca. ${h.detourMin} Min${zeit ? ` · ${zeit}` : ''}${zahlungText(h) ? `<br>Bezahlen: ${esc(zahlungText(h))}` : ''}</span>
       ${offen !== true && h.telefon ? `<br><a href="${esc(telHref(h.telefon))}">📞 Vorher anrufen</a>` : ''}</p>
     <div class="live-stau-btns">
       <button type="button" class="primary compact" data-hof="ja">Hinfahren</button>
@@ -287,6 +288,7 @@ export function tippHtml({ hof: h, gruende }, distKm) {
       <div class="live-tipp-body">
         ${gruende.length ? `<p class="meta">${esc(gruende.join(' · '))} · Umweg ca. ${h.detourMin} Min</p>` : `<p class="meta">Umweg ca. ${h.detourMin} Min</p>`}
         ${angebot.length ? `<ul>${angebot.map((z) => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}
+        ${zahlungHtml(h)}
         ${h.beschreibung ? `<p class="meta">${esc(h.beschreibung.length > 140 ? `${h.beschreibung.slice(0, 137)}…` : h.beschreibung)}</p>` : ''}
       </div>
     </details>
@@ -318,7 +320,7 @@ export function specialHtml({ hof: h, special: sp }, distKm) {
   return `<div class="live-special">
       <p><span aria-hidden="true">🎁</span> Special in ${entfernung(distKm)}: <strong>${esc(h.name)}</strong><br>
         <span class="live-special-zeile">${esc(sp.titel)}${preis ? ` · ${esc(preis)}` : ''}</span><br>
-        <span class="meta">${esc(zeitraumText(sp))}${sp.text ? ` · ${esc(sp.text.length > 90 ? `${sp.text.slice(0, 87)}…` : sp.text)}` : ''} · Umweg ca. ${h.detourMin} Min</span></p>
+        <span class="meta">${esc(zeitraumText(sp))}${sp.text ? ` · ${esc(sp.text.length > 90 ? `${sp.text.slice(0, 87)}…` : sp.text)}` : ''} · Umweg ca. ${h.detourMin} Min${nurBar(h) ? ' · nur Bargeld' : ''}</span></p>
     </div>
     <div class="live-stau-btns">
       <button type="button" class="primary compact" data-hof="ja">Hinfahren</button>

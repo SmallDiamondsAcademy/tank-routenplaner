@@ -32,6 +32,7 @@ import { loadList, einkaufAn, setEinkaufAn, einkaufPlan, hoefeFehler } from './h
 import { produkt, istArtWahl } from './hof-produkte.js';
 import { regionStart, regionUpdate, regionEnde } from './live-region.js';
 import { treffer } from './hof-core.js';
+import { nurBar, zahlungText } from './zahlung.js';
 import { ankunftStand, naeherungText, seiteAn, abseitsText } from './ankunft-core.js';
 import { ersatzFrage, ersatzSuche, ersatzZu, ersatzOffen, ersatzPhase } from './live-ersatz.js';
 import { stoppsEinordnen } from './genuss-core.js';
@@ -139,7 +140,7 @@ function einkaufVorbereiten() {
   if (!plan?.stopps.length) return;
   trip.genuss = plan.stopps.map(({ hof, produkte }) => ({
     id: hof.id, name: hof.name, typ: 'hof', art: hof.art, lat: hof.lat, lng: hof.lng, kaufen: produktNamen(produkte.filter((id) => !istArtWahl(id))), produkte,
-    angebot: hof.produkte.map((p) => p.id), neu: true, // die geplante Route führt noch nicht zum Hof
+    angebot: hof.produkte.map((p) => p.id), zahlung: hof.zahlung, neu: true, // die geplante Route führt noch nicht zum Hof
   }));
   trip.genussArt = 'einkauf';
 }
@@ -157,8 +158,8 @@ export function startGenuss({ start: from, label = 'Start', route, stopps, titel
     prices: { stations: [], nlStations: [], reachesDestination: true, getankt: false },
     wahl: { preference: 'fastest' },
     settings: { fuel: auto.fuel, consumption: auto.fuel === 'elektro' ? auto.kwh100 : auto.consumption },
-    genuss: stopps.map(({ id, name, typ, art: hofArt, lat, lng, geheim, produkte, angebot }) => ({
-      id, name, typ, art: hofArt, lat, lng, angebot, ...(geheim ? { geheim } : {}),
+    genuss: stopps.map(({ id, name, typ, art: hofArt, lat, lng, geheim, produkte, angebot, zahlung }) => ({
+      id, name, typ, art: hofArt, lat, lng, angebot, zahlung, ...(geheim ? { geheim } : {}),
       ...(produkte ? { produkte, kaufen: produktNamen(produkte.filter((p) => !istArtWahl(p))) } : {}),
     })),
     genussArt: art,
@@ -926,7 +927,7 @@ function hofAlsStopp(h) {
   s.hofStop = { ...hofHalt(h), routeKm: locate([h.lng, h.lat], s.track).routeKm };
   // Nur ein Zwischenstopp zur Zeit: ein neuer ersetzt den alten.
   if (istPause(h)) hofStopErledigt(); else pauseStopErledigt();
-  banner(`${istPause(h) ? '☕' : artIcon(h)} ${h.name} ist als ${istPause(h) ? 'Pause' : 'Zwischenstopp'} eingeplant. Danach geht es weiter zum Ziel.`, 'ok', 6000);
+  banner(`${istPause(h) ? '☕' : artIcon(h)} ${h.name} ist als ${istPause(h) ? 'Pause' : 'Zwischenstopp'} eingeplant.${nurBar(h) ? ' Dort geht nur Bargeld.' : ''} Danach geht es weiter zum Ziel.`, 'ok', 6000);
   fahreNeu();
 }
 
@@ -941,7 +942,7 @@ function fahreNeu() {
 // `neu`: Die berechnete Strecke führt noch nicht hin.
 function hofHalt(h) {
   const produkte = h.produkte ? treffer(h, loadList()) : [];
-  return { id: h.id, name: h.name, art: h.art, lng: h.lng, lat: h.lat, produkte, angebot: (h.produkte || []).map((p) => p.id), neu: true };
+  return { id: h.id, name: h.name, art: h.art, lng: h.lng, lat: h.lat, produkte, angebot: (h.produkte || []).map((p) => p.id), zahlung: h.zahlung, neu: true };
 }
 
 // ---------- Ankunft an Hof, Ausflugsziel und Ziel ----------
@@ -959,7 +960,7 @@ function naehere(point, halt, maxAbseitsKm = 0.5) {
     $('#live-hof').hidden = true;
     $('#live-region').hidden = true;
     s.genaehert.add(halt.key);
-    const text = naeherungText(halt.name, restKm, seiteAn(s.track, halt.routeKm, halt.at));
+    const text = `${naeherungText(halt.name, restKm, seiteAn(s.track, halt.routeKm, halt.at))}${nurBar(halt) ? ' Dort geht nur Bargeld.' : ''}`;
     banner(`${halt.icon} ${text}`, 'ok', 15000);
     if (speaks(s.voice, 'ankunft')) beep([[784, 0.18, 0.06], [1047, 0.3, 0]]);
     say(text, 'ankunft');
@@ -975,7 +976,7 @@ function checkZiel(point) {
   s.zielHof = s.zielHof || zielAlsHof();
   const hof = s.zielHof;
   const { da, luftKm } = naehere(point, {
-    key: 'ziel', name: hof?.name || '', icon: hof ? artIcon(hof) : '🏁', at: hof ? [hof.lng, hof.lat] : s.track.coords.at(-1), routeKm: s.track.totalKm,
+    key: 'ziel', name: hof?.name || '', zahlung: hof?.zahlung, icon: hof ? artIcon(hof) : '🏁', at: hof ? [hof.lng, hof.lat] : s.track.coords.at(-1), routeKm: s.track.totalKm,
   });
   if (!da && s.progressKm < s.track.totalKm - 0.04) return;
   s.arrived = true;
@@ -1001,7 +1002,8 @@ function merkeHof(g) {
 
 function frageEinkauf(g, text) {
   merkeHof(g);
-  ersatzFrage(s.letzterHof, { ...ersatzOptionen(), text });
+  const zahlen = zahlungText(g);
+  ersatzFrage(s.letzterHof, { ...ersatzOptionen(), text: [text, zahlen && `Bezahlen: ${zahlen}.`].filter(Boolean).join(' ') });
 }
 
 function ersatzOptionen() {
@@ -1082,7 +1084,7 @@ function ersatzAnfahren(h, produkte) {
 function checkHofStop(point) {
   const h = s.hofStop;
   if (!h) return;
-  const { da: there, luftKm } = naehere(point, { key: h.id, name: h.name, icon: istPause(h) ? '☕' : artIcon(h), at: [h.lng, h.lat], routeKm: h.routeKm, neu: h.neu });
+  const { da: there, luftKm } = naehere(point, { key: h.id, name: h.name, icon: istPause(h) ? '☕' : artIcon(h), at: [h.lng, h.lat], routeKm: h.routeKm, neu: h.neu, zahlung: h.zahlung });
   const passed = s.progressKm > h.routeKm + 1;
   if (!there && !passed) return;
   s.hofStop = null;
@@ -1106,7 +1108,7 @@ function checkGenuss(point) {
   // Ausflugsziele liegen oft ein Stück neben der Straße: angekommen ist man am nächsten Punkt der Strecke, sonst bliebe
   // eine Überraschung verdeckt.
   const { da: there, luftKm } = naehere(point, {
-    key: g.id, name: g.name, icon: g.geheim ? '🎁' : g.typ === 'hof' ? artIcon(g) : '📍', at: [g.lng, g.lat], routeKm: g.routeKm ?? Infinity, neu: g.neu,
+    key: g.id, name: g.name, icon: g.geheim ? '🎁' : g.typ === 'hof' ? artIcon(g) : '📍', at: [g.lng, g.lat], routeKm: g.routeKm ?? Infinity, neu: g.neu, zahlung: g.geheim ? null : g.zahlung,
   }, g.geheim ? 5 : trip?.genussArt === 'genuss' ? 1.6 : 0.5);
   const passed = s.progressKm > (g.routeKm ?? Infinity) + 1;
   if (!there && !passed) return;

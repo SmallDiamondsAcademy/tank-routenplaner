@@ -50,7 +50,7 @@ const ZEITEN_NOETIG = new Set(['museum', 'tiere', 'action']);
 /** Weiß die App, dass man an dem Tag hineinkommt? Draußen und frei zugänglich zählt als ja. */
 export function sicherOffen(typ, item, datum) {
   if (typ !== 'hof' && !ZEITEN_NOETIG.has(item.art)) return true;
-  return amTagZu(item.oeffnungszeiten, datum) === false;
+  return amTagZu(item, datum) === false;
 }
 
 /**

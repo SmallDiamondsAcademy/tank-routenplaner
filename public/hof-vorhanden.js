@@ -3,6 +3,7 @@
 import { EINTRAG_ARTEN } from './hof-arten.js';
 import { haversineKm } from './live-core.js';
 import { oeffnungDeutsch } from './hof-core.js';
+import { zahlartenAus } from './zahlung.js';
 import { wocheAus, planAus } from './oeffnung-core.js';
 
 export const OSM_ID = /^(node|way|relation)-\d{1,15}$/;
@@ -23,6 +24,8 @@ export function alsFormular(h) {
     oeffnungsplan: plan,
     // Was nicht in den Wochenplan passt („nach Vereinbarung“), kommt lesbar ins Hinweisfeld.
     oeffnungszeiten: plan ? '' : oeffnungDeutsch(h.oeffnungszeiten || '').slice(0, 120),
+    zahlung: zahlartenAus(h.zahlung?.arten),
+    zahlungHinweis: h.zahlung?.hinweis || '',
     website: h.website || '',
     telefon: String(h.telefon || '').slice(0, 30),
     kontaktmail: h.email || '',

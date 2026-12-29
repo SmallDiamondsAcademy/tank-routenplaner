@@ -1,5 +1,7 @@
-// Kontakt eines Hofs: Telefon (antippen = anrufen), E-Mail (antippen = schreiben), Webseite, Facebook und Instagram.
+// Kontakt und Zahlungsarten eines Hofs: Telefon (antippen = anrufen), E-Mail (antippen = schreiben), Webseite, Facebook und Instagram.
 // Läuft im Browser und auf dem Server. Nur öffentliche Betriebsangaben (OpenStreetMap oder vom Hof selbst eingetragen).
+import { zahlungHtml } from './zahlung.js';
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // OSM erlaubt mehrere Angaben, mit Semikolon getrennt; wir nehmen die erste brauchbare.
@@ -82,7 +84,7 @@ export function profilName(netz, url) {
   return /^[a-z0-9.-]+$/i.test(rest) ? rest : 'Facebook';
 }
 
-// Zeile mit Kontakt-Links, '' ohne Angaben.
+// Zahlungsarten und Zeile mit Kontakt-Links, '' ohne Angaben.
 export function kontaktHtml(h) {
   const links = [
     h?.telefon && `<a href="${esc(telHref(h.telefon))}" aria-label="Anrufen: ${esc(h.telefon)}"><span aria-hidden="true">📞</span> ${esc(h.telefon)}</a>`,
@@ -91,5 +93,5 @@ export function kontaktHtml(h) {
     h?.facebook && `<a href="${esc(h.facebook)}" target="_blank" rel="noopener" aria-label="Facebook-Seite von ${esc(h.name || 'diesem Hof')}"><span aria-hidden="true">👍</span> Facebook</a>`,
     h?.instagram && `<a href="${esc(h.instagram)}" target="_blank" rel="noopener" aria-label="Instagram-Profil von ${esc(h.name || 'diesem Hof')}"><span aria-hidden="true">📸</span> Instagram</a>`,
   ].filter(Boolean);
-  return links.length ? `<div class="hof-kontakt">${links.join('')}</div>` : '';
+  return zahlungHtml(h) + (links.length ? `<div class="hof-kontakt">${links.join('')}</div>` : '');
 }

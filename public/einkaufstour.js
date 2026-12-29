@@ -214,7 +214,7 @@ function render({ start, tour, strecke, minuten, kosten, preis, auto, geschaetzt
           ${haendlerHtml(hof)}
           <button type="button" class="ghost compact" data-markt-weg="${esc(hof.id)}">Aus der Tour nehmen</button></li>`;
         }
-        const offen = offenJetzt(hof.oeffnungszeiten);
+        const offen = offenJetzt(hof);
         return `<li>
           <div class="hof-head"><strong>${esc(hof.name)}</strong> <span class="badge good">${artIcon(hof)} ${artName(hof)}</span>
             ${hof.bio ? '<span class="badge good">Bio</span>' : ''}
@@ -262,7 +262,7 @@ function fahre(start, tour, simulate) {
   startGenuss({
     start: start.coord, label: start.label, route: tour.route, titel: 'Hoftour', art: 'hoftour', simulate,
     stopps: tour.stopps.map(({ hof, produkte }) => ({
-      id: hof.id, name: hof.name, typ: 'hof', art: hof.art, lat: hof.lat, lng: hof.lng, produkte, angebot: hof.produkte.map((p) => p.id),
+      id: hof.id, name: hof.name, typ: 'hof', art: hof.art, lat: hof.lat, lng: hof.lng, produkte, angebot: hof.produkte.map((p) => p.id), zahlung: hof.zahlung,
     })),
   });
 }

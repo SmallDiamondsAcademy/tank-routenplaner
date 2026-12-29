@@ -70,7 +70,7 @@ export function zahlungText(h) {
   const z = h?.zahlung;
   if (!z) return '';
   const namen = z.arten.map((id) => NAMEN[id]).filter(Boolean).join(', ');
-  const ohne = [z.ohne.includes('bar') && 'kein Bargeld', z.ohne.includes('karte') && !(z.arten.includes('bar') && z.arten.length > 1) && 'keine Kartenzahlung'].filter(Boolean);
+  const ohne = [z.ohne.includes('bar') && 'kein Bargeld', z.ohne.includes('karte') && 'keine Kartenzahlung'].filter(Boolean);
   const text = nurBar(h) ? 'Nur Bargeld, keine Kartenzahlung' : [namen, ...ohne].filter(Boolean).join(', ');
   const satz = text && text[0].toUpperCase() + text.slice(1);
   return [satz, z.hinweis].filter(Boolean).join(' · ');

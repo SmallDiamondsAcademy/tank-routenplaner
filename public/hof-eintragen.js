@@ -10,6 +10,8 @@ import { SPECIALS_MAX, TITEL_MAX, TEXT_MAX, EINHEIT_MAX, heute } from './hof-spe
 import { TAGE, TAG_NAMEN, planAus, wocheAus } from './oeffnung-core.js';
 import { alsFormular, osmAus, vorhandeneHoefe } from './hof-vorhanden.js';
 import { FESTE_MAX, FEST_TITEL_MAX, FEST_TEXT_MAX, FEST_ZEIT_MAX, plusTage } from './hof-feste.js';
+import { AUSNAHMEN_MAX, GRUND_MAX, nichtVorbei } from './ausnahmen.js';
+import { ZAHLARTEN, zahlartenAus } from './zahlung.js';
 
 import { holeStandortGenau, standortFehlerText } from './geo-hilfe.js';
 import { MAERKTE_MAX, MARKT_NAME_MAX, marktPlan, tageText } from './hof-maerkte.js';
@@ -210,13 +212,14 @@ function uebernehmen(h) {
   osm = d.osm;
   verknuepfungZeigen();
   const f = form.elements;
-  for (const k of ['name', 'strasse', 'ort', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail']) if (!f[k].value.trim()) f[k].value = d[k];
+  for (const k of ['name', 'strasse', 'ort', 'oeffnungszeiten', 'website', 'telefon', 'kontaktmail', 'zahlungHinweis']) if (!f[k].value.trim()) f[k].value = d[k];
   if (!schluessel) {
     f.art.value = d.art;
     artGewaehlt(false);
     if (d.bio) f.bio.checked = true;
   }
   for (const id of schluessel ? [] : d.produkte) kategorieAnkreuzen(id);
+  if (d.zahlung.length && !zahlungGewaehlt().length) zahlungZeigen(d.zahlung);
   if (d.oeffnungsplan && !zeitenPlan()) zeitenZeigen(d.oeffnungsplan);
   if (!lage) setzeLage([d.lat, d.lng]);
   meldung(schluessel ? 'Verknüpft. Bitte noch speichern. Der alte Eintrag verschwindet, sobald dein Betrieb bestätigt ist.' : 'Übernommen. Bitte prüf die Angaben und ergänze, was fehlt.');
@@ -637,6 +640,90 @@ function zeitenBinden() {
   document.querySelector('[data-zeiten="leeren"]').addEventListener('click', () => zeitenZeigen(''));
 }
 
+// ---------- Betriebsferien und Sonderzeiten ----------
+
+const AUSNAHME_VORSCHLAEGE = [
+  { icon: '🏖', text: 'Betriebsferien', grund: 'Betriebsferien', tage: 13 },
+  { icon: '❄️', text: 'Winterpause', grund: 'Winterpause', tage: 60 },
+  { icon: '🚪', text: 'Tag geschlossen', grund: '', tage: 0 },
+  { icon: '🕘', text: 'Andere Uhrzeiten', grund: '', tage: 0, zeiten: ['09:00', '12:00'] },
+];
+let ausnahmen = [];
+
+function ausnahmenLaden(d) {
+  ausnahmen = nichtVorbei(d.ausnahmen).map((a) => ({ ...a, ...(a.zeiten ? { zeiten: [...a.zeiten] } : {}) }));
+  ausnahmenZeigen();
+}
+
+function ausnahmenZeigen() {
+  const box = $('#hof-ausnahme-vorschlaege');
+  box.innerHTML = AUSNAHME_VORSCHLAEGE.map((v, i) => `<button type="button" class="chip" data-ausnahme="${i}">${v.icon} ＋ ${esc(v.text)}</button>`).join('');
+  box.hidden = ausnahmen.length >= AUSNAHMEN_MAX;
+  $('#hof-ausnahme-liste').innerHTML = ausnahmen.map((a, i) => `<div class="hof-special" data-i="${i}" role="group" aria-label="Abweichung ${i + 1}">
+      <div class="row">
+        <label class="wide">Anlass (optional) <input data-feld="grund" maxlength="${GRUND_MAX}" value="${esc(a.grund)}" placeholder="z. B. Betriebsferien, Silvester"></label>
+        <label>Dann ist <select data-feld="art"><option value="zu"${a.zeiten ? '' : ' selected'}>geschlossen</option><option value="offen"${a.zeiten ? ' selected' : ''}>zu anderen Zeiten offen</option></select></label>
+      </div>
+      <div class="row">
+        <label>Erster Tag <input type="date" data-feld="von" value="${esc(a.von)}"></label>
+        <label>Letzter Tag <input type="date" data-feld="bis" value="${esc(a.bis)}"></label>
+        ${a.zeiten ? `<label>Offen von <input type="time" data-feld="ab" value="${esc(a.zeiten[0])}"></label>
+        <label>bis <input type="time" data-feld="ende" value="${esc(a.zeiten[1])}"></label>` : ''}
+      </div>
+      <button type="button" class="ghost compact danger-text" data-ausnahme-weg>Entfernen</button>
+    </div>`).join('');
+}
+
+function ausnahmenBinden() {
+  $('#hof-ausnahme-vorschlaege').addEventListener('click', (e) => {
+    const v = AUSNAHME_VORSCHLAEGE[Number(e.target.closest('[data-ausnahme]')?.dataset.ausnahme)];
+    if (!v || ausnahmen.length >= AUSNAHMEN_MAX) return;
+    const von = heute();
+    ausnahmen.push({ grund: v.grund, von, bis: plusTage(von, v.tage), ...(v.zeiten ? { zeiten: [...v.zeiten] } : {}) });
+    ausnahmenZeigen();
+    $('#hof-ausnahme-liste').lastElementChild.querySelector('[data-feld="von"]').focus();
+  });
+  const box = $('#hof-ausnahme-liste');
+  const von = (e) => ausnahmen[Number(e.target.closest('[data-i]')?.dataset.i)];
+  box.addEventListener('input', (e) => {
+    const a = von(e);
+    const { feld } = e.target.dataset;
+    if (!a || !feld || feld === 'art') return;
+    if (feld === 'ab' || feld === 'ende') a.zeiten[feld === 'ab' ? 0 : 1] = e.target.value;
+    else a[feld] = e.target.value;
+  });
+  box.addEventListener('change', (e) => {
+    const a = von(e);
+    const { feld } = e.target.dataset;
+    if (!a) return;
+    if (feld === 'art') {
+      if (e.target.value === 'offen') a.zeiten = ['09:00', '12:00']; else delete a.zeiten;
+      const i = e.target.closest('[data-i]').dataset.i;
+      ausnahmenZeigen();
+      box.querySelector(`[data-i="${i}"] [data-feld="art"]`).focus();
+    }
+    // Der letzte Tag rückt mit, wenn der erste dahinter liegt.
+    if (feld === 'von' && a.von && a.bis < a.von) {
+      a.bis = a.von;
+      e.target.closest('[data-i]').querySelector('[data-feld="bis"]').value = a.bis;
+    }
+  });
+  box.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-ausnahme-weg]')) return;
+    ausnahmen.splice(Number(e.target.closest('[data-i]').dataset.i), 1);
+    ausnahmenZeigen();
+  });
+}
+
+// ---------- Bezahlen ----------
+
+function zahlungZeigen(gewaehlt = []) {
+  const an = zahlartenAus(gewaehlt);
+  $('#hof-zahlung').innerHTML = ZAHLARTEN.map((z) => `<label class="hof-check"><input type="checkbox" name="zahlung" value="${z.id}" ${an.includes(z.id) ? 'checked' : ''}>
+    <span>${z.icon} ${esc(z.name)}</span></label>`).join('');
+}
+const zahlungGewaehlt = () => [...form.querySelectorAll('input[name="zahlung"]:checked')].map((c) => c.value);
+
 // ---------- Formular ----------
 
 function formularDaten() {
@@ -646,7 +733,7 @@ function formularDaten() {
     strasse: f.strasse.value, plz: f.plz.value, ort: f.ort.value,
     lat: lage?.[0], lng: lage?.[1], osm,
     produkte: [...form.querySelectorAll('input[name="produkte"]:checked')].map((c) => c.value),
-    mehr: f.mehr.value, sortiment, specials, feste, maerkte: maerkteDaten(),
+    mehr: f.mehr.value, sortiment, specials, feste, ausnahmen, maerkte: maerkteDaten(), zahlung: zahlungGewaehlt(), zahlungHinweis: f.zahlungHinweis.value,
     oeffnungszeiten: f.oeffnungszeiten.value, oeffnungsplan: zeitenPlan(), website: f.website.value, facebook: f.facebook.value, instagram: f.instagram.value, telefon: f.telefon.value, kontaktmail: f.kontaktmail.value,
     beschreibung: f.beschreibung.value, email: f.email.value, zustimmung: f.zustimmung.checked, fax: f.fax.value,
   };
@@ -654,7 +741,7 @@ function formularDaten() {
 
 function formularFuellen(d, email) {
   const f = form.elements;
-  for (const k of ['name', 'art', 'strasse', 'plz', 'ort', 'mehr', 'oeffnungszeiten', 'website', 'facebook', 'instagram', 'telefon', 'kontaktmail', 'beschreibung']) f[k].value = d[k] || '';
+  for (const k of ['name', 'art', 'strasse', 'plz', 'ort', 'mehr', 'oeffnungszeiten', 'website', 'facebook', 'instagram', 'telefon', 'kontaktmail', 'beschreibung', 'zahlungHinweis']) f[k].value = d[k] || '';
   f.bio.checked = Boolean(d.bio);
   osm = osmAus(d.osm);
   verknuepfungZeigen();
@@ -663,6 +750,8 @@ function formularFuellen(d, email) {
   produkteZeigen(d.produkte || []);
   artGewaehlt(false);
   zeitenZeigen(d.oeffnungsplan || '');
+  ausnahmenLaden(d);
+  zahlungZeigen(d.zahlung);
   sortiment = (d.sortiment || []).map((r) => ({ ...r }));
   tabelleZeigen();
   specialsZeigen();
@@ -698,7 +787,7 @@ function statusZeigen(hof) {
   hofSeiteBinden(el);
   bestaetigungBinden(el);
   $('#hof-titel').textContent = 'Deinen Eintrag verwalten';
-  $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preise, Saison-Specials, Öffnungszeiten und Kontakt. Speichern genügt, dann sehen es alle.';
+  $('#hof-intro').textContent = 'Hier änderst du deinen Eintrag: Produkte, Preise, Saison-Specials, Öffnungszeiten, Betriebsferien, Zahlungsarten und Kontakt. Speichern genügt, dann sehen es alle.';
   document.querySelector('.hof-schritte').hidden = true;
   $('#hof-senden').textContent = 'Änderungen speichern';
   $('#hof-loeschen').hidden = false;
@@ -922,6 +1011,7 @@ async function absenden(e) {
       specialsZeigen();
       feste = (hof.feste || []).map((f) => ({ ...f, bis: f.bis === f.datum ? '' : f.bis }));
       festeZeigen();
+      ausnahmenLaden(hof.entwurf || hof.daten);
       statusZeigen(hof);
       meldung('');
       fertigZeigen(schluessel, false, hof);
@@ -986,6 +1076,9 @@ function init() {
   maerkteZeigen();
   maerkteBinden();
   zeitenBinden();
+  ausnahmenZeigen();
+  ausnahmenBinden();
+  zahlungZeigen();
   vorhandenBinden();
   karte();
   $('#hof-suchen').addEventListener('click', adresseSuchen);
