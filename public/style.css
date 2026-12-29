@@ -1408,6 +1408,8 @@ main.anleitung .hint { margin-top: .75rem; }
 .hof-special-vorschlaege .chip { cursor: pointer; font: inherit; font-size: .88rem; }
 .hof-special { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; margin: 0 0 .7rem; background: var(--card); }
 .hof-special .row { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+#hof-zahlung { margin-bottom: .8rem; }
+.hof-special > .row + .row, .hof-special > button { margin-top: .5rem; }
 .special-box { margin: .5rem 0; padding: .55rem .7rem; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--gold-2) 55%, transparent);
   background: linear-gradient(135deg, color-mix(in srgb, var(--amber-soft) 90%, transparent), color-mix(in srgb, var(--amber-soft) 40%, transparent)); }
 .special-box ul { list-style: none; margin: 0; padding: 0; }
@@ -1442,7 +1444,7 @@ main.anleitung .hint { margin-top: .75rem; }
 .pause-ort .meta { line-height: 1.3; display: inline-block; }
 
 /* Öffnungs-Schild hinter den Öffnungszeiten (Wochenplan) */
-span.hof-status { display: inline-block; margin-left: .25rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78em; font-weight: 700; white-space: nowrap; }
+span.hof-status { display: inline-block; margin-left: .25rem; padding: .05rem .5rem; border-radius: 999px; font-size: .78em; font-weight: 700; max-width: 100%; }
 span.hof-status.offen { background: color-mix(in srgb, #16a34a 14%, transparent); color: #15803d; }
 span.hof-status.zu { background: var(--bad-soft); color: var(--bad); }
 @media (prefers-color-scheme: dark) { span.hof-status.offen { color: #6ee7a0; } }
