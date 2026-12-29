@@ -5,6 +5,7 @@
 import { createReadStream, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { artAus, ergaenzeZeiten, FELDER, kachel } from '../lib/orte.js';
+import { zahlungAusOsm } from '../public/zahlung.js';
 import { istZiel, ZIEL_FELDER } from '../lib/ausflug.js';
 
 const [ordnerOrte, ordnerZiele, ...dateien] = process.argv.slice(2);
@@ -102,11 +103,12 @@ for (const [, { art, daten }] of [...orte].sort(([a], [b]) => (a < b ? -1 : 1)))
   if (!kacheln.has(k)) kacheln.set(k, []);
   kacheln.get(k).push(daten);
   anzahl[art] = (anzahl[art] || 0) + 1;
-  const m = (mit[art] ||= { zeiten: 0, telefon: 0, email: 0, webseite: 0 });
+  const m = (mit[art] ||= { zeiten: 0, telefon: 0, email: 0, webseite: 0, zahlung: 0 });
   if (tags.opening_hours) m.zeiten++;
   if (tags.phone || tags['contact:phone'] || tags.mobile || tags['contact:mobile']) m.telefon++;
   if (tags.email || tags['contact:email']) m.email++;
   if (tags.website || tags['contact:website']) m.webseite++;
+  if (zahlungAusOsm(tags)) m.zahlung++;
 }
 
 function schreibe(ordner, kacheln, angaben) {
