@@ -44,6 +44,7 @@ import { pauseStart, pauseRoute, pauseUpdate, pauseEnde, pauseStopErledigt, paus
 import { significant, voiceKind, avoidPoints, delaySum, compareRoutes, kostenText, spokenMessage, dueMessages, shortLine,
   stauMinuten, imStau } from './verkehr-core.js';
 import { versionText } from './update-core.js';
+import { spieleKlang } from './glocken.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -799,7 +800,7 @@ function tempoUpdate(point, onRoute) {
   t.over = r.over;
   if (r.warn && t.on && !s.arrived) {
     if (speaks(s.voice, 'tempo')) {
-      beep([[988, 0.14, 0.06], [740, 0.22, 0]]);
+      klang('tempo');
       say(gespannWarnText(t.jetzt), 'tempo');
     }
     navigator.vibrate?.([120, 80, 120]);
@@ -962,7 +963,7 @@ function naehere(point, halt, maxAbseitsKm = 0.5) {
     s.genaehert.add(halt.key);
     const text = `${naeherungText(halt.name, restKm, seiteAn(s.track, halt.routeKm, halt.at))}${nurBar(halt) ? ' Dort geht nur Bargeld.' : ''}`;
     banner(`${halt.icon} ${text}`, 'ok', 15000);
-    if (speaks(s.voice, 'ankunft')) beep([[784, 0.18, 0.06], [1047, 0.3, 0]]);
+    if (speaks(s.voice, 'ankunft')) klang('ankunft');
     say(text, 'ankunft');
   }
   return { da: stand === 'da', luftKm };
@@ -1636,7 +1637,7 @@ function showTopUp(o) {
   box.querySelector('p').textContent = `Günstig nachtanken? ${name}, ${price3(st.price)} €/l, ${cent} ct unter dem Üblichen auf deiner Strecke, in ${km1(Math.max(0, st.routeKm - s.progressKm))} km. `
     + `Mit ${o.liters} l sparst du etwa ${o.savingEur.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}.`;
   box.hidden = false;
-  beep([[880, 0.15, 0.06], [1175, 0.2, 0]]);
+  klang('nachtanken');
   say(`Günstig nachtanken möglich bei ${name}. Spart etwa ${Math.round(o.savingEur)} Euro.`, 'neues-ziel');
   clearTimeout(s.topup.timer);
   s.topup.timer = setTimeout(() => hideTopUp(true), TOPUP_SHOW_MS);
@@ -1847,7 +1848,7 @@ function meldeWetter() {
   if (!w) return;
   gemeldet.set(w.art, { stufe: w.stufe, at: Date.now() });
   const art = wetterAnsageArt(w);
-  if (speaks(s.voice, art)) { beep([[660, 0.15, 0], [520, 0.2, 0.2]]); navigator.vibrate?.([200, 100, 200]); }
+  if (speaks(s.voice, art)) { klang('warnung'); navigator.vibrate?.([200, 100, 200]); }
   const text = wetterAnsage(w, s.progressKm);
   banner(`${ARTEN[w.art].icon} ${text}`, 'warn', 12000);
   say(text, art);
@@ -1866,7 +1867,7 @@ function announceTraffic() {
   // Kleine Meldungen (Baustelle, zähfließend, unter 5 Minuten) nur auf dem Bildschirm, ohne Ton.
   const kind = voiceKind(top);
   const loud = kind && speaks(s.voice, kind);
-  if (loud) { beep([[660, 0.15, 0], [520, 0.2, 0.2]]); navigator.vibrate?.([200, 100, 200]); }
+  if (loud) { klang('warnung'); navigator.vibrate?.([200, 100, 200]); }
   banner(`${top.kind === 'sperrung' ? '⛔' : top.kind === 'stau' ? '🚗' : '⚠️'} ${shortLine(top)} in ${km1(dist)} km${more}`, significant(top) ? 'warn' : 'info', 12000);
   if (loud) say(spokenMessage(top, dist), kind);
   offerDetour();
@@ -1974,28 +1975,15 @@ export function unlockAudio() {
   } catch { /* ohne Ton */ }
 }
 
-function beep(pattern) {
+function klang(name) {
   if (!audioCtx || !s || s.voice === 'aus') return;
-  let t = audioCtx.currentTime + 0.05;
-  for (const [freq, dur, pause] of pattern) {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(t);
-    osc.stop(t + dur + 0.02);
-    t += dur + pause;
-  }
+  spieleKlang(audioCtx, name);
 }
 
-const SOUNDS = {
-  vorschau: { tone: [[880, 0.18, 0.08], [1175, 0.25, 0]], vibrate: [200, 100, 200] },
-  bald: { tone: [[880, 0.2, 0.08], [1175, 0.2, 0.08], [1568, 0.35, 0]], vibrate: [300, 120, 300, 120, 300] },
-  jetzt: { tone: [[1568, 0.25, 0.1], [1568, 0.25, 0.1], [1568, 0.25, 0.1], [2093, 0.5, 0]], vibrate: [500, 150, 500, 150, 800] },
+const ALARM_STUFEN = {
+  vorschau: { vibrate: [200, 100, 200] },
+  bald: { vibrate: [300, 120, 300, 120, 300] },
+  jetzt: { vibrate: [500, 150, 500, 150, 800] },
 };
 
 // Sprechen, wenn der gewählte Ansagen-Umfang diese Art Meldung vorsieht.
@@ -2010,9 +1998,9 @@ function say(text, kind, urgent = false) {
 
 // Tank- und Reichweiten-Alarm. Bei „Nur Wichtiges“ kommt die 10-km-Vorschau nur auf den Bildschirm.
 function alarm(stageId, text, spoken, kind = 'alarm', voiceKindId = `tank-${stageId}`) {
-  const snd = SOUNDS[stageId];
+  const snd = ALARM_STUFEN[stageId];
   if (speaks(s?.voice, voiceKindId)) {
-    beep(snd.tone);
+    klang(stageId);
     navigator.vibrate?.(snd.vibrate);
     say(spoken, voiceKindId);
   }
@@ -2038,7 +2026,7 @@ function cycleVoice() {
   if (s.voice === 'aus') speechSynthesis?.cancel?.();
   renderVoice();
   banner(VOICE_HINTS[s.voice], 'info', 4000);
-  if (s.voice !== 'aus') { unlockAudio(); beep([[1175, 0.15, 0]]); }
+  if (s.voice !== 'aus') { unlockAudio(); klang('an'); }
 }
 
 function renderVoice() {
