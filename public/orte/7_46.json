@@ -13,7 +13,7 @@
 ["node-12311704057",46.1066,7.09566,{"operator":"Fromagerie de Martigny","amenity":"vending_machine","vending":"cheese","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Le Guercet"}],
 ["node-12468645673",46.18819,7.21056,{"name":"Cave Gilbert Devayes","craft":"winery","opening_hours":"Mo-Fr 09:00-12:00, 13:30-17:00; Sa 09:00-12:00","website":"https://www.gilbertdevayes.ch","phone":"+41 27 306 25 96","nahe":"Leytron"}],
 ["node-12855205101",46.34736,7.02518,{"name":"La chèvrerie des Perreten","shop":"farm","nahe":"Leysin"}],
-["node-13204805042",46.46999,7.30524,{"name":"Molkerei Gstaad Kaumlse Grotte","craft":"cheese","website":"https://www.molkerei-gstaad.ch/kaumlsegrotte.html","addr:street":"Bissenstrasse","addr:housenumber":"85a","addr:city":"Gstaad"}],
+["node-13204805042",46.46999,7.30524,{"name":"Molkerei Gstaad Kaumlse Grotte","craft":"cheese","industrial":"warehouse","website":"https://www.molkerei-gstaad.ch/kaumlsegrotte.html","addr:street":"Bissenstrasse","addr:housenumber":"85a","addr:city":"Gstaad"}],
 ["node-13390469031",46.14453,7.11459,{"name":"Cave Gérard Dorsaz","craft":"winery","nahe":"Fully"}],
 ["node-13647362563",46.25341,7.36153,{"name":"Cave au Soleil Levant","craft":"winery","phone":"+41 27 395 24 90","addr:street":"Rue du Stade","addr:housenumber":"54","nahe":"Drône"}],
 ["node-13835528950",46.23757,7.40849,{"name":"bioverger.ch","shop":"farm","opening_hours":"24/7","website":"https://www.bioverger.ch/","nahe":"Bramois"}],

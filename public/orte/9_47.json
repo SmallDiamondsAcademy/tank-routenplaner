@@ -105,6 +105,7 @@
 ["node-7612447149",47.27486,9.16112,{"name":"Raschle's Hoflädeli","operator":"Melchior Raschle","shop":"farm","opening_hours":"Mo-Su 09:00-18:00","payment:cash":"yes","nahe":"Hemberg"}],
 ["node-7761067555",47.4684,9.02475,{"amenity":"vending_machine","vending":"cheese;eggs;potatoes;oil","opening_hours":"24/7","nahe":"Eggfeld"}],
 ["node-7788199191",47.35879,9.28698,{"amenity":"vending_machine","vending":"sausage","nahe":"Waldstatt"}],
+["node-7798377136",47.21984,9.20303,{"name":"Brennholzzentrale Stich","operator":"Forstbetrieb Obertoggenburg AG","man_made":"works","website":"https://foag.ch/","phone":"+41 71 999 38 55","nahe":"Nesslau"}],
 ["node-7950219607",47.42569,9.37519,{"name":"Regioherz","shop":"farm","organic":"yes","opening_hours":"Mo-Fr 09:00-18:30; Sa 09:00-17:00","website":"https://regioherz.ch","phone":"+41 71 548 77 50","email":"info@regioherz.ch","addr:street":"Neugasse","addr:housenumber":"12","addr:city":"St. Gallen","payment:cash":"yes","payment:cards":"yes"}],
 ["node-8005661945",47.00264,9.08669,{"name":"Imkerei Soolergold","shop":"honey","craft":"beekeeper","website":"https://imkerei-soolergold.ch/","email":"info@imkerei-soolergold.ch","addr:street":"Gerbergut","addr:housenumber":"5","nahe":"Sool"}],
 ["node-8158113006",47.22937,9.18578,{"shop":"farm","nahe":"Neu St. Johann"}],

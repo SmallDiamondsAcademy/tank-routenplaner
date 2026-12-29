@@ -56,6 +56,7 @@
 ["node-8593375514",48.5976,10.12774,{"amenity":"vending_machine","vending":"eggs;honey","opening_hours":"24/7","nahe":"Dettingen am Albuch"}],
 ["node-8791523215",48.61212,10.24783,{"name":"Eberhards finest","craft":"distillery","product":"liquor;brandy","website":"https://www.eberhards-finest.de/","addr:city":"Hermaringen"}],
 ["node-8815609810",48.73376,10.01455,{"name":"Regiomat","operator":"Landhotel Wental;Bio-Imkerei Fähnle","amenity":"vending_machine","vending":"food;icecream;drinks;honey;spelt_flour;mead;sweets","nahe":"Bartholomä"}],
+["node-8815609841",48.73404,10.01523,{"amenity":"vending_machine","vending":"firewood","payment:cash":"yes","nahe":"Bartholomä"}],
 ["node-9482223896",48.65581,10.49901,{"name":"Kartoffelhäusle","amenity":"vending_machine","vending":"potatoes","nahe":"Finningen"}],
 ["node-9484696378",48.74845,10.14367,{"name":"Biolandhof Jennewein","operator":"Fam. Jennewein","shop":"farm","organic":"only","addr:street":"Hauptstraße","addr:housenumber":"13","addr:city":"Königsbronn"}],
 ["node-9528057076",48.56388,10.12547,{"operator":"Familie Renner","amenity":"vending_machine","vending":"milk","nahe":"Hausen ob Lontal"}],

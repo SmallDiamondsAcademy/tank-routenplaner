@@ -55,7 +55,7 @@
 ["way-141602659",47.8413,16.06554,{"name":"Egerland","craft":"beekeeper","addr:street":"Wandeckstraße","addr:housenumber":"78","addr:city":"Stollhof"}],
 ["way-156177151",47.96177,16.40001,{"amenity":"marketplace","nahe":"Ebreichsdorf"}],
 ["way-239872476",47.99446,16.28376,{"name":"Horst Preissl und Johannes Neuburger","craft":"beekeeper","website":"http://buckfast-urquell.at/","addr:street":"Hörmgasse","addr:housenumber":"67","addr:city":"Traiskirchen"}],
-["way-248930112",47.97416,16.30175,{"name":"Johanneshof Reinisch","craft":"winery","opening_hours":"Mo-Sa 10:00-18:00","website":"https://www.j-r.at/","phone":"+43 2253 814 23","nahe":"Oeynhausen"}],
+["way-248930112",47.97416,16.30175,{"name":"Johanneshof Reinisch","craft":"winery","landuse":"farmyard","opening_hours":"Mo-Sa 10:00-18:00","website":"https://www.j-r.at/","phone":"+43 2253 814 23","nahe":"Oeynhausen"}],
 ["way-377203582",47.94998,16.4071,{"name":"Hauer der Biobauer","shop":"farm","organic":"yes","website":"https://www.hauerderbiobauer.at/","addr:street":"Hauptstraße","addr:housenumber":"10","addr:city":"Weigelsdorf"}],
 ["way-401485505",47.99372,16.34343,{"name":"Fam. Heilinger","shop":"farm","addr:street":"Dr. Körner-Straße","addr:housenumber":"8","addr:city":"Trumau"}],
 ["way-403190737",47.96198,16.30242,{"name":"Bioweingut Landauer-Gisperg","craft":"winery","website":"https://winzerhof.eu/","phone":"+43 2253 81272","addr:street":"Badner Straße","addr:housenumber":"32","addr:city":"Tattendorf"}],
@@ -64,5 +64,6 @@
 ["way-463396616",47.95561,16.30355,{"name":"Weingut Schödinger","craft":"winery","amenity":"restaurant","website":"https://www.weingutschoedinger.com/","phone":"+43 676 3391605","addr:street":"Pottendorfer Straße","addr:housenumber":"9","addr:city":"Tattendorf"}],
 ["way-463396617",47.96084,16.30156,{"name":"Weinbau Fam. Hietz-Luhn","craft":"winery","phone":"+43 2253 81410","addr:street":"Badner Straße","addr:housenumber":"23","addr:city":"Tattendorf"}],
 ["way-546541777",47.81315,16.24391,{"name":"Marienmarkt","amenity":"marketplace","website":"https://www.marienmarkt.at/","addr:street":"Hauptplatz","addr:housenumber":"36","addr:city":"Wiener Neustadt"}],
-["way-630712592",47.95871,16.30124,{"name":"Weingut Schneider","craft":"winery","website":"https://www.weingut-schneider.co.at/","phone":"+43 664 73046101","addr:street":"Badner Straße","addr:housenumber":"3","addr:city":"Tattendorf"}]
+["way-630712592",47.95871,16.30124,{"name":"Weingut Schneider","craft":"winery","website":"https://www.weingut-schneider.co.at/","phone":"+43 664 73046101","addr:street":"Badner Straße","addr:housenumber":"3","addr:city":"Tattendorf"}],
+["way-794754450",47.92662,16.25135,{"name":"Brennholzhandel Gerhard Gneist","landuse":"commercial","nahe":"Schönau an der Triesting"}]
 ]

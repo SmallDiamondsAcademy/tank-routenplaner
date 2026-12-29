@@ -187,5 +187,5 @@
 ["way-764251864",47.90419,16.8999,{"name":"Weinbau Helmut Bruckner","operator":"Helmut Bruckner","craft":"winery","website":"http://www.bruckner-wein.at","phone":"+43 2173 2750","contact:mobile":"+43 699 1172 7813","contact:email":"office@bruckner-wein.at","addr:street":"Obere Hauptstraße","addr:housenumber":"98","addr:city":"Gols"}],
 ["way-807207083",47.59378,16.63683,{"name":"Weingut Christian Kirnbauer","shop":"wine","addr:street":"Sonnenweg","addr:city":"Deutschkreutz"}],
 ["way-810486499",47.58693,16.55169,{"name":"Weingut Wessely","shop":"wine","addr:street":"Kirchengasse","addr:housenumber":"3","addr:city":"Horitschon"}],
-["way-860292333",47.90315,16.92389,{"name":"Allacher Vinum Pannonia GmbH","shop":"wine","craft":"winery","website":"https://www.allacher.com/","phone":"+43 2173 33800","addr:street":"Salzbergweg","addr:housenumber":"4","addr:city":"Gols"}]
+["way-860292333",47.90315,16.92389,{"name":"Allacher Vinum Pannonia GmbH","shop":"wine","craft":"winery","landuse":"farmyard","website":"https://www.allacher.com/","phone":"+43 2173 33800","addr:street":"Salzbergweg","addr:housenumber":"4","addr:city":"Gols"}]
 ]

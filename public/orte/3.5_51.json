@@ -1,5 +1,6 @@
 [
 ["node-10176875379",51.02575,3.53709,{"operator":"Heyse - Demeyer","amenity":"vending_machine","vending":"fruit","phone":"+32 477 44 49 97","email":"gerda.demeyer@skynet.be","nahe":"Meigem"}],
+["node-10591625726",51.19981,3.77204,{"name":"DC-Wood","shop":"firewood","website":"https://www.dc-wood.be","email":"info@dc-wood.be","addr:street":"Heideveld","addr:housenumber":"8","nahe":"Zelzate"}],
 ["node-10719506086",51.12092,3.58803,{"name":"Hoevewinkel Fruit-land","shop":"farm","website":"https://fruit-land.be/","nahe":"Zomergem"}],
 ["node-10728506657",51.06142,3.7528,{"name":"ElenQVino","craft":"winery","website":"https://elenqvino.be/","nahe":"Sint-Amandsberg"}],
 ["node-10815259054",51.05018,3.72359,{"name":"Bloemenmarkt","amenity":"marketplace","opening_hours":"Sa-Su 07:00-16:00","website":"https://visit.gent.be/nl/agenda/bloemenmarkt","nahe":"Gent"}],

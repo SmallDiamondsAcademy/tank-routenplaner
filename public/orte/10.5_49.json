@@ -44,6 +44,7 @@
 ["node-7477929870",49.3326,10.97491,{"name":"Wagner Hofmolkerei und Geflügelhof","shop":"farm","opening_hours":"Mo-Fr 08:00-18:00; Sa 08:00-13:00","website":"https://www.gefluegelhof-wagner.de/","phone":"+49 9122 81442","email":"info@gefluegelhof-wagner.de","addr:street":"Dorfstraße","addr:housenumber":"2a","addr:city":"Gustenfelden"}],
 ["node-7477929871",49.33449,10.97462,{"name":"Margits Hofladen","shop":"farm","nahe":"Gustenfelden"}],
 ["node-759541133",49.34244,10.88411,{"name":"Hofkäserei Burger","shop":"farm","description":"Nur Milchprodukte","opening_hours":"Fr 09:00-17:00","phone":"+49 9876 493","addr:street":"Zum Flecken","addr:housenumber":"18","addr:city":"Rohr"}],
+["node-7678241753",49.0083,10.61843,{"name":"Brennholzhandel Kreuzer","shop":"firewood","phone":"+49 98327925","email":"info@brehoha.com","addr:street":"Klosterhof","addr:housenumber":"5","addr:city":"Auhausen","payment:cash":"yes","payment:girocard":"yes","payment:paypal":"yes"}],
 ["node-794323299",49.10798,10.72793,{"name":"Bioland Hans Röttenbacher","shop":"farm","nahe":"Unterwurmbach"}],
 ["node-7984925317",49.02703,10.98452,{"name":"Milkbot","amenity":"vending_machine","vending":"milk","nahe":"Weißenburg in Bayern"}],
 ["node-8065898339",49.30906,10.56138,{"amenity":"vending_machine","vending":"eggs","payment:cash":"yes","payment:coins":"yes","payment:notes":"yes","payment:debit_cards":"no","payment:maestro":"no","payment:credit_cards":"no","payment:visa":"no","payment:mastercard":"no","payment:american_express":"no","nahe":"Neuses"}],

@@ -7,6 +7,7 @@
 ["node-12736411321",50.79172,10.91542,{"name":"Schafkäserei Ziegenried","operator":"Landhof \"Am Ziegenried\" GmbH","shop":"farm","description":"Hofladen","organic":"yes","opening_hours":"Tu-Su 10:00-17:00","contact:website":"https://www.landhof-ziegenried.de","addr:street":"Dosdorf","addr:housenumber":"63","addr:city":"Arnstadt"}],
 ["node-12944287065",50.60133,10.59875,{"amenity":"vending_machine","vending":"eggs","payment:cash":"yes","nahe":"Dietzhausen"}],
 ["node-13017490289",50.87672,10.51891,{"operator":"Rüdiger Topf","shop":"farm","opening_hours":"Tu,We,Fr,Sa,Su 11:00-14:00; Mo,Th off","addr:street":"Karl-Kornhaß-Straße","addr:housenumber":"14","addr:city":"Bad Tabarz"}],
+["node-13344547847",50.86472,10.89897,{"name":"Thüringer Kamin- und Brennholz","office":"company","opening_hours":"Mo-Fr 09:00-17:00","website":"https://dein-kaminholz.de","phone":"+493628662799","email":"info@dein-kaminholz.de","addr:street":"Hinter dem Kirchhof","addr:housenumber":"4","addr:city":"Amt Wachsenburg"}],
 ["node-13964810131",50.71152,10.97567,{"name":"Biohof Ross und Rettich","shop":"farm","organic":"yes","nahe":"Bücheloh"}],
 ["node-14214294758",50.93221,10.8862,{"name":"Hofladen","shop":"farm","opening_hours":"Sa 09:00-12:00","addr:street":"Brühl","addr:housenumber":"40","addr:city":"Nesse-Apfelstädt"}],
 ["node-14226003012",50.93591,10.88615,{"name":"Hofladen Kleinrettbach","shop":"farm","opening_hours":"Mo-Fr 09:00-18:00; Sa 08:00-12:00","nahe":"Kleinrettbach"}],
@@ -30,6 +31,7 @@
 ["way-24593352",50.6718,10.97433,{"amenity":"marketplace","nahe":"Langewiesen"}],
 ["way-25264205",50.68721,10.91428,{"name":"Wochenmarkt Ilmenau","operator":"Stadt Ilmenau","amenity":"marketplace","opening_hours":"Jan-Mar,Dec Fr 09:00-15:00; Apr-Nov Tu,Fr 09:00-15:00","nahe":"Ilmenau"}],
 ["way-387890176",50.99897,10.68323,{"name":"Kartoffelsack","shop":"farm","opening_hours":"Mo-Fr 08:30-18:00; 08:30-12:30","website":"https://www.kartoffelsack-warza.de/","phone":"+49 36255 80305","addr:street":"Oberer Goldbacher Weg","addr:housenumber":"2","addr:city":"Nessetal"}],
+["way-542985731",50.58493,10.92823,{"name":"Brennholz Rose","operator":"Tony Rose","shop":"wood","contact:mobile":"+49 175 1666759","addr:street":"Rennsteigstraße","addr:housenumber":"111","addr:city":"Großbreitenbach"}],
 ["way-55178937",50.50984,10.75279,{"name":"Markt","amenity":"marketplace","nahe":"Schleusingen"}],
 ["way-588380910",50.62269,10.99606,{"name":"Mühle Umbreit Werkverkauf","shop":"farm","opening_hours":"Mo-Fr 07:00-16:00","website":"https://www.muehleumbreit.de/","phone":"+49 36783 80218","addr:street":"Porzelstraße","nahe":"Möhrenbach"}],
 ["way-934454432",50.85698,10.56678,{"name":"Honigstube","operator":"A. & B. Herklotz GbR","shop":"farm","opening_hours":"Mo-We 09:00-18:00; Th,Fr 09:00-16:30; Sa 08:30-12:00","addr:street":"Marktstraße","addr:housenumber":"5","addr:city":"Friedrichroda"}]

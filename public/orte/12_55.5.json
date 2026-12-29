@@ -7,6 +7,7 @@
 ["node-13018950419",55.64525,12.39277,{"name":"Fantombryg","shop":"alcohol","craft":"brewery","description":"Beers in bottles with unique labels","website":"https://fantombryg.dk/","phone":"+45 51807081","nahe":"Brøndbyvester"}],
 ["node-13594187319",55.91824,12.46454,{"name":"Leopoldsminde","craft":"winery","nahe":"Ullerød"}],
 ["node-13645574164",55.96316,12.23992,{"name":"Egerødgaard","shop":"farm","product":"apples","opening_hours":"Tu 14:00-18:00","website":"https://www.egerødgaard.dk/","nahe":"Tulstrup"}],
+["node-13649091554",55.76327,12.3673,{"name":"Vangehus Brænde","shop":"fuel","fuel:wood":"yes","opening_hours":"Mo-Fr 09:00-16:00; Sa 09:00-13:00; Su off","website":"https://vangehus.dk/","phone":"+45 28 88 58 51","nahe":"Egebjerg"}],
 ["node-1768128486",55.77976,12.32287,{"name":"Rokkedyssegaard","shop":"farm","product":"berries","website":"https://rokkedysse.dk/","nahe":"Laanshøj"}],
 ["node-1920814960",55.92957,12.30281,{"name":"Torvet","amenity":"marketplace","nahe":"Hillerød"}],
 ["node-3356201313",55.77614,12.23445,{"name":"Møllehøj","shop":"farm","nahe":"Søsum"}],

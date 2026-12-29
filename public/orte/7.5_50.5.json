@@ -42,6 +42,7 @@
 ["way-236696719",50.74481,7.81236,{"name":"Bauernhof Hoffmann","shop":"farm","phone":"+49 2747 3517","email":"bauer-hoffmann@t-online.de","addr:street":"Liebergstraße","addr:housenumber":"42","addr:city":"Gebhardshain"}],
 ["way-322033962",50.94896,7.85028,{"name":"Imkerei","operator":"Anna Niclas","craft":"beekeeper","addr:street":"In der Nordhelle","addr:housenumber":"11","addr:city":"Wenden"}],
 ["way-38857652",50.87357,7.61457,{"name":"Vieh- und Krammarkt","amenity":"marketplace","website":"http://markt.wir-fuer-waldbroel.de/","nahe":"Waldbröl"}],
+["way-474122223",50.52711,7.92102,{"name":"Brennholz","landuse":"industrial","nahe":"Mähren"}],
 ["way-503061718",50.7144,7.5592,{"name":"Imker Ramseger","operator":"Wolfgang Ramseger","craft":"beekeeper","phone":"+49 2686 1519","email":"imkerei-ramseger@t-online.de","addr:street":"Unter den Eichen","addr:housenumber":"10","addr:city":"Weyerbusch"}],
 ["way-97384059",50.63596,7.90024,{"name":"Birkenhof Brennerei","operator":"Birkenhof-Brennerei GmbH","shop":"beverages","craft":"distillery","website":"https://www.birkenhof-brennerei.de/","phone":"+49 2661 982040","contact:email":"info@birkenhof-brennerei.de","addr:street":"Auf dem Birkenhof","addr:housenumber":"1","addr:city":"Nistertal","opening_hours":"Mo-Fr 08:00-12:00,13:00-18:00; Sa 09:00-13:00","zeiten_stand":"2026-12-25"}]
 ]

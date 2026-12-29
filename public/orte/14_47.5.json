@@ -7,5 +7,6 @@
 ["node-6770553571",47.98785,14.12082,{"name":"Bauernmarkt","amenity":"marketplace","opening_hours":"Th 15:00-19:00","addr:street":"Hauptstraße","addr:housenumber":"25","addr:city":"Wartberg an der Krems"}],
 ["node-7432199736",47.57387,14.25028,{"name":"Imkerei Scheucher","craft":"beekeeper","nahe":"Liezen"}],
 ["node-8926790380",47.98725,14.38542,{"name":"Erlebnis Biobauernhof Mörwald","shop":"farm","website":"http://www.naturerlebnisschule.at/","nahe":"Sand"}],
-["node-9669546919",47.98107,14.02091,{"shop":"farm","description":"Most, Zwetschken, Süßmost, Eier","nahe":"Pettenbach"}]
+["node-9669546919",47.98107,14.02091,{"shop":"farm","description":"Most, Zwetschken, Süßmost, Eier","nahe":"Pettenbach"}],
+["way-460215678",47.78461,14.16046,{"name":"Schlader Brennholzhandel","landuse":"commercial","nahe":"Steyrling"}]
 ]

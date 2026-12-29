@@ -51,7 +51,7 @@
 ["way-134866915",49.40468,6.96865,{"name":"Brennerei Spaniol","craft":"distillery","nahe":"Eppelborn"}],
 ["way-1357641863",49.21992,6.99486,{"name":"GS-Vinum","craft":"winery","contact:website":"https://www.gs-vinum.saarland/","nahe":"St. Arnual"}],
 ["way-1481654047",49.32183,6.93893,{"name":"Fröhnwaldhof Bio-Eier","shop":"farm","nahe":"Hilschbach"}],
-["way-203603296",49.30954,6.90696,{"name":"Obst- und Gartenbauverein Etzenhofen e.V. Kelterhaus","craft":"winery","product":"viez","website":"https://ogv-etzenhofen.de/kelterei","email":"info@ogv-etzenhofen.de","addr:street":"Mühlenstraße","addr:housenumber":"15","addr:city":"Püttlingen"}],
+["way-203603296",49.30954,6.90696,{"name":"Obst- und Gartenbauverein Etzenhofen e.V. Kelterhaus","craft":"winery","office":"association","product":"viez","website":"https://ogv-etzenhofen.de/kelterei","email":"info@ogv-etzenhofen.de","addr:street":"Mühlenstraße","addr:housenumber":"15","addr:city":"Püttlingen"}],
 ["way-249477284",49.35956,6.81437,{"name":"Latz Obstplantage","shop":"farm","opening_hours":"Tu-Fr 09:00-13:00; Sa 09:00-13:00","website":"https://www.latz-obstplantage.de/","phone":"+49 6838 82393","email":"mail@latz-obstplantage.de","addr:street":"Lebacher Straße","addr:housenumber":"125","addr:city":"Saarwellingen"}],
 ["way-335576273",49.32281,6.60417,{"name":"Brennerei Tintinger","shop":"alcohol","addr:street":"Im Ecken","addr:housenumber":"4","addr:city":"Wallerfangen"}],
 ["way-355149035",49.38974,6.92704,{"name":"Brennerei Penth","shop":"alcohol","nahe":"Landsweiler"}],

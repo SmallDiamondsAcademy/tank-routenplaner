@@ -27,5 +27,5 @@
 ["node-9284260547",56.37111,9.97868,{"name":"John Engsig","operator":"Småskala - Lindkjærvej 52 - Hadsten","shop":"farm","product":"meat","phone":"+45 40872017","nahe":"Lerbjerg"}],
 ["node-9284338129",56.39909,9.93953,{"name":"Skærvadhus Vingård","craft":"winery","website":"https://skaervadhus.dk/","nahe":"Langå"}],
 ["node-9554704848",56.26039,9.545,{"name":"Holms Bøffer","shop":"farm","product":"beef","phone":"+45 23431207","nahe":"Lemming"}],
-["way-1527622321",56.30219,9.64674,{"name":"Kongensbro Marked","operator":"Motor og Traktorklubben Jylland","amenity":"marketplace","description":"Agricultural marketplace and event venue for vintage tractors.","website":"https://www.mtkj.dk/","nahe":"Grønbæk"}]
+["way-1527622321",56.30219,9.64674,{"name":"Kongensbro Marked","operator":"Motor og Traktorklubben Jylland","industrial":"fairground","landuse":"meadow","amenity":"marketplace","description":"Agricultural marketplace and event venue for vintage tractors.","website":"https://www.mtkj.dk/","nahe":"Grønbæk"}]
 ]

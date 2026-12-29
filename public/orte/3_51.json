@@ -44,7 +44,7 @@
 ["node-8540202065",51.05159,3.40072,{"name":"Melkautomaat Ruiselede","operator":"Leen Goethals","amenity":"vending_machine","vending":"eggs;milk","description":"Bij ons kan je verse weidemelk kopen uit de automaat.","opening_hours":"24/7","phone":"+32 475 50 28 38","email":"goethals.leen@telenet.be","addr:street":"Kraaienbroekdreef","addr:housenumber":"1","payment:coins":"yes","nahe":"Ruiselede"}],
 ["node-8624998690",51.04827,3.40816,{"amenity":"vending_machine","vending":"potatoes","opening_hours":"24/7","payment:cash":"yes","nahe":"Ruiselede"}],
 ["node-8850286838",51.07366,3.02001,{"name":"Melkautomaat","amenity":"vending_machine","vending":"milk","nahe":"Edewalle"}],
-["relation-7112468",51.20115,3.11749,{"operator":"Daniël Verdievel","craft":"beekeeper","nahe":"Varsenare"}],
+["relation-7112468",51.20115,3.11749,{"operator":"Daniël Verdievel","craft":"beekeeper","landuse":"farmyard","nahe":"Varsenare"}],
 ["way-1092175388",51.25575,3.04426,{"name":"Jerseyhoeve De Haan automatenshop","shop":"farm","nahe":"Vlissegem"}],
 ["way-128276058",51.00397,3.16099,{"shop":"farm","nahe":"Lichtervelde"}],
 ["way-29174834",51.20792,3.22831,{"name":"Vismarkt","amenity":"marketplace","addr:street":"Vismarkt","nahe":"Brugge"}],

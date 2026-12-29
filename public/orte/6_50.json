@@ -1,5 +1,6 @@
 [
 ["node-11264497263",50.44974,6.17263,{"name":"Jerseyhof Weywertz","operator":"Harry & Anouk","shop":"farm","organic":"only","opening_hours":"24/7","contact:website":"https://jerseyhofweywertz.be","addr:street":"An der Janskaul","addr:housenumber":"1","addr:city":"Weywertz","payment:cash":"yes"}],
+["node-11474784642",50.41988,6.45744,{"name":"Brennholzverkauf","shop":"yes","nahe":"Schnorrenberg"}],
 ["node-13833188052",50.34745,6.16893,{"operator":"Tömmelhof","amenity":"vending_machine","vending":"meat","opening_hours":"24/7","payment:coins":"no","payment:notes":"no","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Amel"}],
 ["node-13878290997",50.42599,6.20438,{"amenity":"vending_machine","vending":"meat","opening_hours":"24/7","payment:coins":"no","payment:notes":"no","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Bütgenbach"}],
 ["node-13878624669",50.28237,6.12416,{"operator":"Fonk","amenity":"vending_machine","vending":"bread;drinks;eggs;sweets","opening_hours":"24/7","payment:coins":"no","payment:notes":"no","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Sankt Vith"}],

@@ -160,6 +160,8 @@
 ["way-231467737",49.70784,11.14907,{"name":"Brennerei Josef Häfner","craft":"distillery","addr:housenumber":"17","addr:city":"Wiesenthau","addr:place":"Schlaifhausen"}],
 ["way-231467773",49.70769,11.15159,{"name":"Edelbrennerei Kern","craft":"distillery","website":"https://www.edelbrennerei-kern.de","phone":"+49 9199 363","addr:housenumber":"27","addr:city":"Wiesenthau","addr:place":"Schlaifhausen"}],
 ["way-231499915",49.70635,11.15782,{"name":"Brennerei Albin Meixner","craft":"distillery","phone":"+49 9199 350","addr:housenumber":"70","addr:city":"Wiesenthau","addr:place":"Schlaifhausen"}],
+["way-242726550",49.755,11.25997,{"name":"Brennholz Benno Beck","operator":"Benno Beck","craft":"sawmill","website":"https://www.bennobeck-brennholz.de/","phone":"+49 9194 345","nahe":"Morschreuth"}],
+["way-251926182",49.59502,11.09266,{"name":"K&K Brennholz","man_made":"works","website":"https://www.kk-brennholz.de/","phone":"+49 157 54179188","email":"kk-brennholz@t-online.de","addr:street":"Leitenäckerstraße","addr:housenumber":"2","addr:city":"Uttenreuth"}],
 ["way-274258789",49.72991,11.29228,{"name":"Pension Brück","craft":"distillery","website":"https://www.pension-brueck.de/","phone":"+49 9197593","addr:street":"Kleingeseer Weg","addr:housenumber":"69","addr:city":"Egloffstein"}],
 ["way-275823308",49.86487,11.33776,{"name":"Brauerei Schroll","shop":"beer","craft":"brewery","opening_hours":"Mo-Sa 08:00-19:00","nahe":"Nankendorf"}],
 ["way-29282209",49.60671,11.24733,{"name":"Hofladen Geflügelhof Schubert","shop":"farm","website":"https://www.gefluegelhof-schubert.com/","nahe":"Unterrüsselbach"}],

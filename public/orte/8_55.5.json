@@ -1,4 +1,7 @@
 [
+["node-12064233833",55.97498,8.14122,{"shop":"fuel","fuel:firewood":"yes","nahe":"Hvide Sande"}],
+["node-12064233835",55.97496,8.14123,{"shop":"fuel","fuel:firewood":"yes","nahe":"Hvide Sande"}],
+["node-12792024860",55.55735,8.14416,{"shop":"fuel","fuel:firewood":"yes"}],
 ["node-12909399554",55.77411,8.29978,{"name":"Toftegaard Økologi Gårdbutik","shop":"farm","organic":"yes","website":"https://www.toftegaardokologi.dk/","phone":"+45 20916213","email":"toftegaardokologi@gmail.com","nahe":"Nørre Nebel"}],
 ["node-12961418217",55.78996,8.24041,{"name":"Vejbod","shop":"farm","nahe":"Nørre Nebel"}],
 ["node-13073311709",55.81721,8.19465,{"name":"Danish West Coast Gin","craft":"distillery","website":"https://www.facebook.com/p/Danish-west-coast-gin-100064130769440/","nahe":"Nymindegab"}],
@@ -19,6 +22,6 @@
 ["node-9171956948",55.95622,8.39861,{"name":"Juhl & Agger","shop":"farm","website":"https://juhl-agger.dk/","nahe":"Stauning"}],
 ["node-9274491681",55.67554,8.44079,{"name":"Brian Johannesen","shop":"farm","nahe":"Tinghøj"}],
 ["way-363465862",55.59348,8.30376,{"name":"Fjordgård Vin & Vadehav","shop":"alcohol","craft":"winery","opening_hours":"\"by appointment\"","website":"https://www.fjordgaard.dk/","phone":"+45 40174306","nahe":"Billum"}],
-["way-696344919",55.95314,8.40358,{"name":"Stauning Whisky A/S","craft":"distillery","website":"https://www.stauningwhisky.dk/","nahe":"Stauning"}],
+["way-696344919",55.95314,8.40358,{"name":"Stauning Whisky A/S","craft":"distillery","landuse":"industrial","website":"https://www.stauningwhisky.dk/","nahe":"Stauning"}],
 ["way-956268885",55.64176,8.36315,{"name":"Virkelyst Alpacafarm","shop":"farm","website":"https://www.virkelystalpacafarm.dk/","nahe":"Janderup"}]
 ]

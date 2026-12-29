@@ -74,12 +74,12 @@
 ["way-499336720",48.5131,15.62609,{"name":"Weinbau und Heurigenlokal Steinschaden-Stifter","craft":"winery","amenity":"restaurant","website":"https://www.steinschaden-stifter.at/","phone":"+43 664 3819033","email":"steinschaden-stifter@gmx.at","addr:street":"Kellergasse","addr:housenumber":"22","addr:city":"Schiltern"}],
 ["way-510549726",48.63911,15.70668,{"name":"Bauernmarkt Mold","amenity":"marketplace","organic":"yes","website":"https://www.rosenburg-mold.at/Bauernmarkt_Mold","addr:housenumber":"1","addr:city":"Rosenburg-Mold","addr:place":"Mold"}],
 ["way-669664213",48.6473,15.92811,{"name":"Weingut Stockinger","operator":"Stockinger","craft":"winery","addr:street":"Pflasterzeile","addr:housenumber":"17","addr:city":"Roseldorf"}],
-["way-686453702",48.57918,15.64583,{"name":"BIOsain","shop":"farm","website":"https://biosain.at/","phone":"+43 680 321 65 21","nahe":"Thunau am Kamp"}],
+["way-686453702",48.57918,15.64583,{"name":"BIOsain","shop":"farm","landuse":"greenhouse_horticulture","website":"https://biosain.at/","phone":"+43 680 321 65 21","nahe":"Thunau am Kamp"}],
 ["way-703082084",48.76155,15.95146,{"name":"Weingut Bergman","craft":"winery","website":"https://www.windmuehle.at/de/weingut","contact:phone":"+43 664 738 668 75","contact:email":"office@windmuehle.at","nahe":"Retz"}],
-["way-703082087",48.76085,15.95081,{"name":"Weingut Andreas Schnabl","shop":"wine","nahe":"Retz"}],
-["way-703183755",48.76641,15.95298,{"name":"Bioweingut Claudia & Dieter Schnabl","shop":"wine","nahe":"Retz"}],
-["way-703183756",48.75034,15.95725,{"name":"NÖ Landesweingut Retz - Gut Altenberg","shop":"wine","website":"https://www.weinviertel.at/restaurants-gast-und-wirtshaeuser/a-noe-landesweingut-retz","contact:phone":"+43 2942 2202","nahe":"Retz"}],
-["way-703183757",48.76741,15.94973,{"name":"Weingut Familie Schnabl","shop":"wine","nahe":"Retz"}],
-["way-703183758",48.76823,15.94874,{"name":"Weingut Donn","shop":"wine","nahe":"Retz"}],
+["way-703082087",48.76085,15.95081,{"name":"Weingut Andreas Schnabl","shop":"wine","landuse":"farmyard","nahe":"Retz"}],
+["way-703183755",48.76641,15.95298,{"name":"Bioweingut Claudia & Dieter Schnabl","shop":"wine","landuse":"farmyard","nahe":"Retz"}],
+["way-703183756",48.75034,15.95725,{"name":"NÖ Landesweingut Retz - Gut Altenberg","shop":"wine","landuse":"farmyard","website":"https://www.weinviertel.at/restaurants-gast-und-wirtshaeuser/a-noe-landesweingut-retz","contact:phone":"+43 2942 2202","nahe":"Retz"}],
+["way-703183757",48.76741,15.94973,{"name":"Weingut Familie Schnabl","shop":"wine","landuse":"farmyard","nahe":"Retz"}],
+["way-703183758",48.76823,15.94874,{"name":"Weingut Donn","shop":"wine","landuse":"farmyard","nahe":"Retz"}],
 ["way-929741419",48.60005,15.94168,{"shop":"farm","nahe":"Sitzendorf an der Schmida"}]
 ]

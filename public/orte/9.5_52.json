@@ -1,4 +1,5 @@
 [
+["node-10109075449",52.37892,9.87581,{"name":"Brennholz-Friedrich","shop":"trade","opening_hours":"Mo-Fr 08:00-17:00; Sep-Apr Sa 08:00-13:00; PH off","website":"https://www.brennholz-friedrich.de","phone":"+49 511 2606401","email":"info@brennholz-friedrich.de","addr:street":"Lohweg","addr:housenumber":"46E","nahe":"Misburg-Süd"}],
 ["node-10139403739",52.43288,9.80228,{"name":"Hof Gerns","amenity":"vending_machine","vending":"potatoes;eggs","nahe":"Isernhagen-Süd"}],
 ["node-10159395531",52.3177,9.5535,{"shop":"farm","opening_hours":"24/7","nahe":"Leveste"}],
 ["node-1022164723",52.46578,9.89059,{"amenity":"marketplace","opening_hours":"Th 08:00 -13:00","nahe":"Neuwarmbüchen"}],

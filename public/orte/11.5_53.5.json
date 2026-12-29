@@ -14,5 +14,5 @@
 ["way-441880866",53.71138,11.54059,{"name":"Mosterei und Imkerei Ahrensboek","operator":"Dr. Mirko Lunau","craft":"beekeeper","opening_hours":"\"nach Vereinbarung\"","website":"https://mirkolunau.de","phone":"+4915233791570","addr:street":"Dorfstraße","addr:housenumber":"6","addr:city":"Cambs"}],
 ["way-441880878",53.71144,11.54038,{"name":"Mosterei und Imkerei Ahrensboek","shop":"farm","website":"https://mirkolunau.de/","nahe":"Cambs"}],
 ["way-513026783",53.7139,11.98239,{"name":"Biohof-Kröger","operator":"Lutz + Heike Kröger","shop":"farm","organic":"only","website":"http://www.biohof-kroeger.de/","addr:street":"Dorfstraße","addr:housenumber":"16","addr:city":"Mustin"}],
-["way-98003417",53.97537,11.86552,{"name":"Satower Mosterei","operator":"Satower Mosterei – Peters OHG","shop":"beverages","contact:website":"https://www.satower-mosterei.de/","contact:phone":"+49 38295 78206","contact:email":"info@satower-mosterei.de","addr:street":"An der Mosterei","addr:housenumber":"1","addr:city":"Satow"}]
+["way-98003417",53.97537,11.86552,{"name":"Satower Mosterei","operator":"Satower Mosterei – Peters OHG","shop":"beverages","landuse":"commercial","contact:website":"https://www.satower-mosterei.de/","contact:phone":"+49 38295 78206","contact:email":"info@satower-mosterei.de","addr:street":"An der Mosterei","addr:housenumber":"1","addr:city":"Satow"}]
 ]

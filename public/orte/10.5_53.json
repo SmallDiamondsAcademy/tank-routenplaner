@@ -31,6 +31,7 @@
 ["node-7194431224",53.37342,10.55614,{"name":"Lauenburger Wochenmarkt","operator":"Stadt Lauenburg","amenity":"marketplace","opening_hours":"We 07:00-12:30; Sa 07:00-12:30","website":"https://www.lauenburg.de/leben/wochenmarkt/","nahe":"Oberstadt"}],
 ["node-7704970562",53.0641,10.86357,{"shop":"farm","description":"Regionale Fleisch- und Wurstwaren, Wild, Honig, Brot und Saisonales wie Spargel und Kartoffeln.","opening_hours":"08:00-18:00","nahe":"Zernien"}],
 ["node-8018992431",53.49264,10.53528,{"amenity":"vending_machine","vending":"milk","description":"Milchtankstelle","opening_hours":"24/7","payment:cash":"yes","nahe":"Müssen"}],
+["node-8033493631",53.18168,10.69639,{"name":"Grabowski Kaminholz","shop":"firewood","contact:website":"https://www.grabowski-wohnwagen-kaminholz.de/","addr:street":"Am Kirchkamp","addr:housenumber":"15","addr:city":"Dahlenburg"}],
 ["node-8059385748",53.30007,10.65167,{"name":"Bostelmanns Hof","operator":"Katharina Bostelmann","shop":"farm","organic":"only","opening_hours":"Sa 08:00-16:00","website":"https://www.bostelmanns-hof.de","addr:street":"Fraaschweg","addr:housenumber":"3","addr:city":"Neetze"}],
 ["node-8245569750",53.37658,10.54773,{"name":"Friedhofsbüro","shop":"farm","produce":"honey","website":"https://friedhof-lauenburg.de/galerie.html","nahe":"Lauenburg/Elbe"}],
 ["node-8365488431",53.35404,10.81071,{"name":"Ziegenhof Gülzer Geißen","operator":"Rudi Tussing & Uli Korte","shop":"farm","contact:website":"https://www.guelzer-geissen.de/","contact:phone":"+49 38844 23491","nahe":"Gülze"}],

@@ -154,7 +154,7 @@
 ["way-396047342",51.80279,7.00946,{"name":"Fier's Hof","operator":"Maria Fier","shop":"farm","opening_hours":"Tu-Fr 09:00-18:30; Sa 09:00-17:30; Su 09:00-18:30; Mo off","website":"https://www.fiers-hof.de/","phone":"+49 2864 1423","email":"maria-fier@hotmail.de","addr:street":"Kreulkerhok","addr:housenumber":"4","addr:city":"Reken","payment:debit_cards":"yes","payment:credit_cards":"no"}],
 ["way-42268262",51.7936,7.43662,{"name":"Dinkelhof","shop":"farm","description":"Dinkelprodukte und Naturkost nach Hildegard von Bingen","opening_hours":"We,Th 15:00-18:00; Fr 09:00-12:00,15:00-18:00; Sa 10:00-16:00","website":"http://www.der-dinkelhof.de","addr:street":"Elvert","addr:housenumber":"4","addr:city":"Lüdinghausen"}],
 ["way-492190747",51.83258,7.04573,{"amenity":"marketplace","opening_hours":"Fr 13:00-18:00; Tu[3] 07:00-14:00","nahe":"Reken"}],
-["way-501247253",51.87311,7.20543,{"name":"Imkerei Wilpers","craft":"beekeeper","addr:street":"Stripperhook","addr:housenumber":"51a","addr:city":"Coesfeld"}],
+["way-501247253",51.87311,7.20543,{"name":"Imkerei Wilpers","craft":"beekeeper","landuse":"commercial","addr:street":"Stripperhook","addr:housenumber":"51a","addr:city":"Coesfeld"}],
 ["way-55199499",51.53115,7.41422,{"name":"Marktplatz Huckarde","amenity":"marketplace","opening_hours":"Tu, Fr 06:30-13:00","nahe":"Huckarde"}],
 ["way-668497557",51.51876,7.27866,{"name":"Gerther Markt","amenity":"marketplace","nahe":"Gerthe"}],
 ["way-67175819",51.61498,7.3559,{"name":"Bauernstube Hof Niermann","shop":"farm","amenity":"cafe","website":"https://hofniermann.de/","phone":"+49 2309 2155","email":"reservierung@hofniermann.de","addr:street":"Recklinghäuser Straße","addr:housenumber":"191","addr:city":"Waltrop"}],

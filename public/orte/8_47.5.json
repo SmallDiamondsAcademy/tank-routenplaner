@@ -95,6 +95,7 @@
 ["node-8147892643",47.73382,8.39907,{"name":"Eier","shop":"farm","nahe":"Mauchen"}],
 ["node-8225771603",47.95537,8.19805,{"amenity":"vending_machine","vending":"eggs","nahe":"Neustadt"}],
 ["node-8335361076",47.94136,8.20934,{"name":"Hofladen Wilmershof","shop":"farm","description":"Vertrauenskasse. Eier, Eis, Wurst, Bergwachtschorle.","nahe":"Neustadt"}],
+["node-8473783632",47.9068,8.2155,{"name":"Brennholz Löffler","office":"energy_supplier","website":"http://www.loeffler-brennholz.de","phone":"+49 7651 936861","addr:street":"Schützenstraße","addr:housenumber":"36","addr:city":"Titisee-Neustadt"}],
 ["node-8473783653",47.96487,8.18789,{"name":"Hilpertenhof","operator":"Thea und Hubert Fehrenbach","shop":"farm","organic":"yes","opening_hours":"Mo-Sa 14:00-18:00","website":"http://www.hilpertenhof.de","phone":"+49 7651 7449","addr:housenumber":"21","addr:city":"Titisee-Neustadt","addr:place":"Langenordnach"}],
 ["node-8553665796",47.51023,8.37779,{"name":"Feuerholzverkauf","shop":"farm","vending":"firewood","nahe":"Niederweningen"}],
 ["node-8616779794",47.55241,8.05428,{"name":"Emmenegger's Hofladen","operator":"Lukas Emmenegger","shop":"farm","product":"food;meat;bread","opening_hours":"Mo-Su,PH 07:00-21:00","contact:phone":"+41 79 466 54 78","contact:email":"emmen.egger@hotmail.com","addr:street":"Kaisterstrasse","addr:housenumber":"18.2","addr:city":"Laufenburg","payment:cash":"yes"}],
@@ -121,5 +122,6 @@
 ["way-323310893",47.64941,8.12926,{"name":"Marder Edelbrände","craft":"distillery","website":"https://www.marder-edelbraende.de/","addr:street":"Fichtenweg","addr:housenumber":"5","addr:city":"Albbruck","opening_hours":"Tu-Fr 14:00-18:00; Sa 09:00-14:00","zeiten_stand":"2026-12-25"}],
 ["way-328837040",47.60385,8.16346,{"shop":"farm","description":"Eier","organic":"only","nahe":"Dogern"}],
 ["way-376035772",47.56052,8.36299,{"shop":"farm","website":"https://www.bio-ifanghof.ch/","addr:housenumber":"111","addr:city":"Wislikofen","addr:place":"Ifanghof"}],
+["way-395168243",47.9105,8.16365,{"name":"MUTTER metalldesign","operator":"Michael Mutter e.K.","craft":"metal_construction","product":"furniture;machinery;möbel;Hochbeete;pflanzkübel;Brennholzlager;sichtschutz;metallbau","description":"MUTTER solutions ist ausgetattet mit einer eigenen Produktionshalle im tiefen Schwarzwald.  Made in Black Forest ist das Motto und der Antrieb.","opening_hours":"Mo-Fr 08:00-17:00","website":"https://mutter-metalldesign.de","phone":"+49 7651 935417","email":"info@mutter-metalldesign.de","addr:street":"Gewerbestraße","addr:housenumber":"4","addr:city":"Titisee-Neustadt"}],
 ["way-904863843",47.5749,8.03285,{"name":"Kammerer Hofladen","operator":"Bauernhof Kammerer","shop":"farm","opening_hours":"Mo-Fr 09:00-18:00; Sa 08:00-14:00","website":"https://bauernhof-kammerer.de/hofladen","nahe":"Niederhof"}]
 ]

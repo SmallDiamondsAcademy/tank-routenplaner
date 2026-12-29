@@ -39,6 +39,7 @@
 ["node-13273826232",53.51284,9.82207,{"name":"Altländer Mettwurst- & Schinkenräucherei","amenity":"vending_machine","vending":"sausages","opening_hours":"24/7","payment:cash":"yes","nahe":"Neuenfelde"}],
 ["node-13290430250",53.71449,9.90688,{"name":"Fam. Gätjens Honigmanufaktur","craft":"beekeeper","nahe":"Quickborn"}],
 ["node-13404321752",53.87716,9.53245,{"name":"Bienenbox","operator":"Familienimkerei Oliver Grow","shop":"honey","description":"Honigbox zur Eigenentnahme","addr:street":"Im Ring","addr:housenumber":"10","addr:city":"Dägeling","addr:place":"Dägeling","payment:cash":"yes","payment:paypal":"yes"}],
+["node-13644745986",53.8056,9.8825,{"amenity":"vending_machine","vending":"Eggs","nahe":"Langeln"}],
 ["node-13955702925",53.56183,9.92511,{"operator":"Dietze Land- und Forstwirtschaft","amenity":"vending_machine","vending":"eggs","nahe":"Ottensen"}],
 ["node-13960298681",53.61036,9.62951,{"name":"Tante Thea Hetlingen","operator":"Tante Thea GmbH","amenity":"vending_machine","vending":"snacks;drinks;food;water;eggs;coffee;milk","description":"24/7 Automaten-Nahversorgung mit gekühlten Getränken, Snacks und Produkten für unterwegs. Ideal als kurzer Stopp für Radfahrer, Sportler und Familien.","opening_hours":"24/7","website":"https://tantethea.de","addr:street":"Hauptstraße","addr:housenumber":"63","addr:city":"Hetlingen","payment:cash":"yes","payment:coins":"yes","payment:debit_cards":"yes","payment:cards":"yes","payment:contactless":"yes"}],
 ["node-14017068335",53.81754,9.74701,{"shop":"farm","product":"firewood;honey","nahe":"Lutzhorn"}],

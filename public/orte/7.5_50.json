@@ -94,7 +94,7 @@
 ["way-147175373",50.04764,7.79203,{"name":"Weingut Persöhnlich","craft":"winery","website":"https://weingut-persöhnlich.de","phone":"+49 6726 830007","email":"info@weingut-persöhnlich.de","addr:street":"Lorcher Straße","addr:housenumber":"68","addr:city":"Lorch"}],
 ["way-149251840",50.05239,7.78358,{"name":"Weingut Nies","shop":"alcohol","craft":"winery","website":"https://www.weingut-nies.de/","phone":"+49 6726 699","email":"info@weingut-nies.de","addr:street":"Rheinallee","addr:housenumber":"8","addr:city":"Lorch"}],
 ["way-151352712",50.25845,7.64839,{"name":"Weingut Volk","shop":"wine","addr:street":"Koblenzer Straße","addr:housenumber":"6","addr:city":"Spay"}],
-["way-239389993",50.00102,7.94709,{"name":"Weingut Hof Rheinblick","craft":"winery","website":"https://hofrheinblick.de/","addr:street":"Marienthaler Straße","addr:housenumber":"1","addr:city":"Geisenheim"}],
+["way-239389993",50.00102,7.94709,{"name":"Weingut Hof Rheinblick","craft":"winery","landuse":"farmyard","website":"https://hofrheinblick.de/","addr:street":"Marienthaler Straße","addr:housenumber":"1","addr:city":"Geisenheim"}],
 ["way-298300069",50.15303,7.70177,{"name":"Weingut Philipps Mühle","operator":"Familie Philipps","shop":"wine","craft":"winery","contact:website":"http://www.muehle-philipps.de/","contact:phone":"+49 6741 1606","addr:street":"Gründelbach","addr:housenumber":"49","addr:city":"Sankt Goar"}],
 ["way-310534502",50.44265,7.52291,{"name":"Heimbacher Hof","shop":"farm","organic":"yes","nahe":"Block"}],
 ["way-310534504",50.44039,7.51973,{"name":"Hof Meerheck","shop":"farm","nahe":"Block"}],

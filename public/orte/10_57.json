@@ -19,6 +19,6 @@
 ["node-9339143798",57.247,10.0714,{"name":"Hebbelstrup Vingård","craft":"winery","website":"https://www.hebbelstrupvingaard.dk/","nahe":"Hallund"}],
 ["node-9339208732",57.42004,10.13028,{"name":"Gårdbutikken Over Ugilt","shop":"farm","product":"meat","nahe":"Lørslev"}],
 ["node-9339992158",57.47281,10.05186,{"name":"Lykkesholm Æbler","shop":"farm","product":"apples","website":"https://www.xn--lykkesholmbler-9ib.dk/","phone":"+45 24411535","nahe":"Astrup"}],
-["way-1466970379",57.4857,10.21378,{"name":"Sindal Markedsplads","amenity":"marketplace","nahe":"Sindal"}],
-["way-97360924",57.48398,10.21292,{"name":"Sindal Markedsplads","amenity":"marketplace","nahe":"Sindal"}]
+["way-1466970379",57.4857,10.21378,{"name":"Sindal Markedsplads","landuse":"meadow","amenity":"marketplace","nahe":"Sindal"}],
+["way-97360924",57.48398,10.21292,{"name":"Sindal Markedsplads","landuse":"meadow","amenity":"marketplace","nahe":"Sindal"}]
 ]

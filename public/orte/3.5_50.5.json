@@ -31,8 +31,8 @@
 ["node-5967519219",50.57527,3.70888,{"name":"Marie-France Portois","shop":"farm","produce":"fruits","organic":"yes","nahe":"Blicquy"}],
 ["node-6481595969",50.54436,3.56819,{"name":"Ferme Payelle","shop":"farm","addr:street":"Rue du Quesnoy","addr:housenumber":"65","addr:city":"Braffe"}],
 ["node-7132807092",50.52494,3.52752,{"name":"Distillerie Amer Labiau","operator":"Pierre","craft":"distillery","opening_hours":"Mo-Fr 09:00-17:00; Sa 09:00-12:00","addr:street":"Pont de Wiers","addr:housenumber":"6","addr:city":"Wiers"}],
-["node-7298785529",50.63629,3.7624,{"name":"Les Fleurs à couper - Ath","operator":"Les Fleurs à couper","shop":"farm","website":"https://lesfleursacouper.be/nos-champs/fleurs-a-couper-des-collines/ath/","nahe":"Bouvignies"}],
-["node-7298785530",50.57792,3.62074,{"name":"Les Fleurs à couper - Leuze-en-hainaut","operator":"Les Fleurs à couper","shop":"farm","website":"https://lesfleursacouper.be/nos-champs/fleurs-a-couper-des-collines/leuze-en-hainaut/","nahe":"Willaupuis"}],
+["node-7298785529",50.63629,3.7624,{"name":"Les Fleurs à couper - Ath","operator":"Les Fleurs à couper","shop":"farm","landuse":"farmland","website":"https://lesfleursacouper.be/nos-champs/fleurs-a-couper-des-collines/ath/","nahe":"Bouvignies"}],
+["node-7298785530",50.57792,3.62074,{"name":"Les Fleurs à couper - Leuze-en-hainaut","operator":"Les Fleurs à couper","shop":"farm","landuse":"farmland","website":"https://lesfleursacouper.be/nos-champs/fleurs-a-couper-des-collines/leuze-en-hainaut/","nahe":"Willaupuis"}],
 ["node-7507543065",50.50478,3.53617,{"name":"Ferme Depelchin maraichage","shop":"farm","nahe":"Wiers"}],
 ["node-7507543079",50.53285,3.65231,{"name":"La ferme du Bourdon","shop":"farm","addr:street":"Rue de Basècles","addr:housenumber":"64","addr:city":"Wadelincourt"}],
 ["node-7655243304",50.71897,3.72562,{"name":"Ferme Dorlou","operator":"Vander Donckt Freddy","shop":"farm","description":"Camping à la ferme - Accueil champêtre de Wallonie  ","website":"https://www.fermedorlou.be/","phone":"+32 68 44 83 06","email":"wodecq@fermedorlou.be","addr:street":"Vieux Moulin","addr:housenumber":"48","addr:city":"Wodecq"}],
@@ -67,6 +67,6 @@
 ["way-204402281",50.91185,3.50615,{"name":"Wijndomein Feromonto","craft":"winery","website":"https://www.feromonto.be/","phone":"+32 473 63 46 48","contact:email":"info@feromonto.be","addr:street":"IJzerbergweg","addr:housenumber":"2","addr:city":"Kruishoutem"}],
 ["way-250412766",50.55812,3.89156,{"name":"Au fil des saisons","shop":"farm","addr:street":"Rue du Thy","addr:housenumber":"25","addr:city":"Lens"}],
 ["way-413300707",50.68774,3.8581,{"name":"Place d'Ollignies","amenity":"marketplace","description":"Jeu de Balle,\nMarché Hebdomadaire Mercredi Matin\n","opening_hours":"24/7","nahe":"Ollignies"}],
-["way-439190448",50.7366,3.79053,{"name":"Pom d'Happy","shop":"farm","produce":"fruits","website":"http://www.pomdhappy.biz","contact:phone":"+32 495 92 31 34","nahe":"Ghoy"}],
-["way-481231568",50.70086,3.58095,{"name":"Les Fleurs à couper - Saint-Sauveur","operator":"Les Fleurs à couper","shop":"farm","website":"https://lesfleursacouper.be/nos-champs/fleurs-a-couper-des-collines/saint-sauveur/","nahe":"Saint-Sauveur"}]
+["way-439190448",50.7366,3.79053,{"name":"Pom d'Happy","shop":"farm","landuse":"farmyard","produce":"fruits","website":"http://www.pomdhappy.biz","contact:phone":"+32 495 92 31 34","nahe":"Ghoy"}],
+["way-481231568",50.70086,3.58095,{"name":"Les Fleurs à couper - Saint-Sauveur","operator":"Les Fleurs à couper","shop":"farm","landuse":"farmland","website":"https://lesfleursacouper.be/nos-champs/fleurs-a-couper-des-collines/saint-sauveur/","nahe":"Saint-Sauveur"}]
 ]

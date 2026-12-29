@@ -7,6 +7,7 @@
 ["node-13123855259",50.86145,2.73919,{"name":"De Westerbie","craft":"beekeeper","website":"https://www.dewesterbie.be/","nahe":"Poperinge"}],
 ["node-3539923793",50.80501,2.94876,{"name":"'t Dievehof","shop":"farm","nahe":"Hollebeke"}],
 ["node-6833134737",50.78458,2.87778,{"name":"Brouwerij Bartier","shop":"beverages","craft":"brewery","product":"beer","website":"https://www.brouwerijbartier.be/","phone":"+32 57 44 40 34","email":"bartier@skynet.be","addr:street":"Wijtschatestraat","addr:housenumber":"114","addr:city":"Heuvelland"}],
+["node-7555739632",50.84591,2.74465,{"name":"Brandhout Debruyne","office":"company","website":"https://www.brandhout-debruyne.be/","phone":"+32 497 55 92 06","email":"info@brandhout-debruyne.be","addr:street":"Ouderdomseweg","addr:housenumber":"28","addr:city":"Poperinge"}],
 ["way-1119256264",50.9808,2.8873,{"name":"De Boterhoeve","shop":"farm","amenity":"ice_cream","opening_hours":"Mo 14:00-17:30; Tu-Th 10:00-17:30; Fr-Su off","website":"https://deboterhoeve.jouwweb.be/","contact:phone":"+32 474 81 26 74","contact:email":"jolien.boedt@hotmail.com","addr:street":"Woumenstraat","addr:housenumber":"5","addr:city":"Houthulst"}],
 ["way-709203659",50.81281,2.98061,{"name":"Santforde (Gemeentehuis)","amenity":"marketplace","addr:street":"Zandvoordeplaats","addr:housenumber":"36","addr:city":"Zandvoorde-Zonnebeke"}]
 ]

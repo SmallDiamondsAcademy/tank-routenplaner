@@ -58,6 +58,7 @@
 ["node-1365188478",48.26615,16.63255,{"name":"Prenner Beerenkultur","amenity":"marketplace","website":"https://www.prenner.at/","phone":"+43 2248 2223","email":"office@prenner.at","addr:street":"Altes Dorf","addr:housenumber":"43","addr:city":"Markgrafneusiedl"}],
 ["node-13738198134",48.15115,16.66743,{"shop":"farm","nahe":"Mannsdorf an der Donau"}],
 ["node-13896277390",48.46281,16.74122,{"name":"Weinbau Brenner","craft":"winery","nahe":"Spannberg"}],
+["node-14318426686",48.46435,16.74541,{"name":"Brennholz Kaufmann","shop":"fuel","nahe":"Spannberg"}],
 ["node-14318432102",48.47722,16.71406,{"name":"Winzerhof Wiesinger","craft":"winery","nahe":"Erdpreß"}],
 ["node-330521019",48.3701,16.52305,{"name":"Weingut Gerald Gindl","shop":"alcohol","craft":"winery","amenity":"restaurant","website":"https://www.weingut-gindl.at/","phone":"+43 699 12016398","addr:street":"Hauptstraße","addr:housenumber":"55","addr:city":"Obersdorf"}],
 ["node-390040449",48.29563,16.55417,{"name":"Böckl Brände","shop":"alcohol","craft":"distillery","nahe":"Deutsch-Wagram"}],

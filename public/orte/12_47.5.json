@@ -63,7 +63,7 @@
 ["node-7273106505",47.52596,12.07891,{"name":"Lacknerhof","shop":"farm","opening_hours":"06:00-19:00","website":"https://www.lacknerhof.tirol/","phone":"+43 5332 22866","nahe":"Oberlangkampfen"}],
 ["node-7398567187",47.86718,12.19609,{"amenity":"vending_machine","vending":"eggs","nahe":"Baierbach"}],
 ["node-7417148669",47.86417,12.1839,{"name":"Hofkäserei beim Ertl","shop":"farm","product":"cheese","opening_hours":"Th 18:00-19:00; Fr 14:00-16:00","phone":"+49 8036 7578","addr:city":"Stephanskirchen","addr:place":"Schömering"}],
-["node-7443432718",47.50728,12.0411,{"name":"Naturkiste","operator":"Johann Osl","shop":"farm","organic":"yes","opening_hours":"Tu-Fr 08:00-20:00; Sa,Su 07:30-19:00","contact:website":"https://www.naturkiste.at","contact:phone":"+43 5332 56617","nahe":"Angerberg"}],
+["node-7443432718",47.50728,12.0411,{"name":"Naturkiste","operator":"Johann Osl","shop":"farm","office":"company","organic":"yes","opening_hours":"Tu-Fr 08:00-20:00; Sa,Su 07:30-19:00","contact:website":"https://www.naturkiste.at","contact:phone":"+43 5332 56617","nahe":"Angerberg"}],
 ["node-7683549873",47.8099,12.47204,{"name":"Bio am Buchberg","shop":"farm","organic":"only","opening_hours":"Mo,Th 09:00-12:00,14:00-18:00; Fr 09:00-13:00,14:00-18:00; Sa 09:00-14:00","addr:street":"Gerhardt-Westerbuchberg-Weg","addr:housenumber":"1","addr:city":"Übersee"}],
 ["node-7770190702",47.85541,12.18102,{"name":"Hiebl Feldgemüse","shop":"farm","opening_hours":"Mo-Sa 08:00-18:00","contact:phone":"+49 8036 3101","contact:email":"info@feldgemuesehiebl.de","addr:street":"Reikeringer Straße","addr:city":"Stephanskirchen"}],
 ["node-7770211046",47.84981,12.17217,{"shop":"farm","produce":"egg","addr:city":"Stephanskirchen","addr:place":"Sims"}],

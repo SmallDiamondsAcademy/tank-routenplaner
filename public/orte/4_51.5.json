@@ -62,6 +62,6 @@
 ["way-530744966",51.54938,4.07819,{"amenity":"marketplace","opening_hours":"Fr 13:00-16:00; PH off","nahe":"Sint-Maartensdijk"}],
 ["way-530744967",51.53143,4.2203,{"name":"Markt","amenity":"marketplace","opening_hours":"Tu 09:00-12:00","nahe":"Tholen"}],
 ["way-551120871",51.98043,4.39197,{"name":"Melarium","craft":"beekeeper","website":"https://www.imkerverenigingdelft.nl/","phone":"+31 15 369 6366","addr:street":"Melariumpad","addr:housenumber":"11","addr:city":"Delft"}],
-["way-964511555",51.74305,4.1098,{"name":"Kwekerij Van Prooijen","shop":"farm","addr:street":"Boomvliet","addr:housenumber":"9","addr:city":"Dirksland"}],
+["way-964511555",51.74305,4.1098,{"name":"Kwekerij Van Prooijen","shop":"farm","landuse":"farmyard","addr:street":"Boomvliet","addr:housenumber":"9","addr:city":"Dirksland"}],
 ["way-966394713",51.78151,4.48808,{"shop":"farm","nahe":"Westmaas"}]
 ]

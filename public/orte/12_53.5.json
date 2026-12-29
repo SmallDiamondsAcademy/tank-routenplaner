@@ -16,5 +16,5 @@
 ["way-108264130",53.782,12.32538,{"name":"Ausspanne","shop":"farm","amenity":"cafe","organic":"yes","opening_hours":"Sa,Su 12:30-18:30","website":"https://www.ausspanne-ev.de/","addr:street":"Kirchstraße","addr:housenumber":"21","addr:city":"Lalendorf"}],
 ["way-514886804",53.50621,12.26236,{"name":"Hofladen & Café Bauernhof Reichelt","shop":"farm","amenity":"cafe","website":"https://bauernhof-reichelt-plauamsee.de/hofladen/","phone":"+49 38735 45604","email":"info@bauernhof-reichelt-plauamsee.de","nahe":"Plauerhagen"}],
 ["way-520026666",53.81057,12.17134,{"shop":"farm","addr:street":"Schwaaner Chaussee","addr:housenumber":"1","addr:city":"Güstrow"}],
-["way-835756622",53.5048,12.26539,{"name":"Imkerei Bode","craft":"beekeeper","website":"https://www.bienen-bode.de/","phone":"+49 38735 452 25","addr:street":"Rostocker Chaussee","addr:housenumber":"61","addr:city":"Plau am See"}]
+["way-835756622",53.5048,12.26539,{"name":"Imkerei Bode","craft":"beekeeper","landuse":"residential","website":"https://www.bienen-bode.de/","phone":"+49 38735 452 25","addr:street":"Rostocker Chaussee","addr:housenumber":"61","addr:city":"Plau am See"}]
 ]

@@ -45,6 +45,7 @@
 ["node-9010465081",52.44672,5.83742,{"name":"Weekmarkt Elburg","amenity":"marketplace","opening_hours":"Tu 08:00-12:00","nahe":"Elburg"}],
 ["node-9207947044",52.08715,5.51393,{"name":"Eierautomaat Pluimveebedrijf Heintjeskamp","amenity":"vending_machine","vending":"eggs","nahe":"Scherpenzeel"}],
 ["node-9357841305",52.3476,5.61755,{"name":"Zaterdagochtendmarkt","amenity":"marketplace","opening_hours":"Sa 08:30-13:30","nahe":"Harderwijk"}],
+["node-9359093586",52.00548,5.87115,{"name":"Haardhout Wijlhuizen","shop":"trade","nahe":"Oosterbeek"}],
 ["node-9550586507",52.18058,5.61975,{"name":"De Elzenkamp","shop":"farm","organic":"only","opening_hours":"May-Nov: Fr 11:00-17:00, May-Nov: Sa 09:00-13:00; PH off","website":"https://elzenkamp.nl","phone":"+31 6 51899746","email":"info@elzenkamp.nl","addr:street":"Elzenkamperweg","addr:housenumber":"4","addr:city":"Voorthuizen"}],
 ["node-9778838213",52.21542,5.96404,{"name":"Marktplein","amenity":"marketplace","opening_hours":"Tu 09:00-14:00; Sa 08:30-17:00","nahe":"Apeldoorn"}],
 ["node-9920885386",52.18683,5.60753,{"name":"Warenmarkt zaterdag","amenity":"marketplace","opening_hours":"Tu-Th 10:30-22:00; Fr 10:30-23:00; Su-Mo 12:00-22:00","nahe":"Voorthuizen"}],
