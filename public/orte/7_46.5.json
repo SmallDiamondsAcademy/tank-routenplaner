@@ -169,7 +169,7 @@
 ["way-208396393",46.82181,7.30139,{"name":"Käserei Heitenried","shop":"dairy","addr:street":"Äbnet","addr:housenumber":"3","addr:city":"Heitenried"}],
 ["way-209170465",46.76763,7.23984,{"name":"Käserei Rechthalten","shop":"dairy","addr:street":"Freiburgstrasse","addr:housenumber":"10","addr:city":"Rechthalten"}],
 ["way-216473180",46.84755,7.25342,{"name":"Käserei Lanthen","shop":"dairy","opening_hours":"Mo-Tu 17:30-18:30; We 09:00-11:00; Th-Fr 17:30-18:30; Sa 09:00-11:00,17:30-18:30; Su off","website":"https://www.kaeserei-lanthen.ch","phone":"+41 26 496 42 40","email":"markus.sturny@bluewin.ch","addr:street":"Lanthen","addr:housenumber":"1","addr:city":"Schmitten FR"}],
-["way-231595679",46.89941,7.49484,{"shop":"farm","website":"https://www.hofladen.ch/","phone":"+41 31 819 15 83","email":"info@hofladen.ch","nahe":"Belp"}],
+["way-231595679",46.89941,7.49484,{"shop":"farm","landuse":"farmyard","website":"https://www.hofladen.ch/","phone":"+41 31 819 15 83","email":"info@hofladen.ch","nahe":"Belp"}],
 ["way-238533246",46.89139,7.22522,{"name":"Brennerei Marchon GmbH","craft":"distillery","website":"https://www.brennerei-marchon.ch/","addr:street":"Bachtelastrasse","addr:housenumber":"14","addr:city":"Bösingen"}],
 ["way-282055413",46.99538,7.1439,{"name":"Hoflädeli","shop":"farm","organic":"yes","opening_hours":"Mo-Fr 08:00-12:15, 14:00-18:30; Sa 08:00-16:00","website":"https://www.hoflaedeli-loeffel.ch/","phone":"+41 32 313 18 40","addr:street":"Dorfstrasse","addr:housenumber":"11","addr:city":"Müntschemier"}],
 ["way-414184569",46.8223,7.41494,{"name":"Käserei Brügglen","shop":"dairy","website":"https://www.kaeserei-rek.ch/","phone":"+41 31 809 03 29","addr:street":"Brügglenstrasse","addr:housenumber":"32","addr:city":"Rüeggisberg"}],

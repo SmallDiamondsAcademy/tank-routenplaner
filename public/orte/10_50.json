@@ -53,7 +53,7 @@
 ["way-157261734",50.27767,10.17485,{"name":"Lauertaler Imkerei","craft":"beekeeper","addr:street":"Asternweg","addr:housenumber":"11","addr:city":"Burglauer"}],
 ["way-23659142",50.04507,10.23423,{"name":"Markt","amenity":"marketplace","nahe":"Schweinfurt"}],
 ["way-259176057",50.40114,10.00758,{"name":"Marktplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Bischofsheim in der Rhön"}],
-["way-289525396",50.34294,10.01281,{"name":"Fruchtsaftkelterei Söder","shop":"beverages","opening_hours":"Mo-Fr 08:00-12:00,14:00-18:00; Sa 08:00-12:00","contact:website":"https://kelterei-soeder.de/","contact:phone":"+49 9701 264","contact:email":"info@kelterei-soeder.de","addr:street":"Am Kapellchen","addr:housenumber":"1","addr:city":"Sandberg"}],
+["way-289525396",50.34294,10.01281,{"name":"Fruchtsaftkelterei Söder","shop":"beverages","office":"company","opening_hours":"Mo-Fr 08:00-12:00,14:00-18:00; Sa 08:00-12:00","contact:website":"https://kelterei-soeder.de/","contact:phone":"+49 9701 264","contact:email":"info@kelterei-soeder.de","addr:street":"Am Kapellchen","addr:housenumber":"1","addr:city":"Sandberg"}],
 ["way-314165227",50.14041,10.06636,{"name":"Imkerei G. Stöber","craft":"beekeeper","addr:street":"Urbanusweg","addr:housenumber":"2","addr:city":"Ramsthal"}],
 ["way-314299182",50.13968,10.06533,{"name":"Weingut Neder","craft":"winery","addr:street":"Urbanusweg","addr:housenumber":"7","addr:city":"Ramsthal"}],
 ["way-462114255",50.13877,10.06968,{"name":"Keller & Weinlager Weingut Baldauf","shop":"wine","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-16:00","website":"https://www.baldaufwein.de/","phone":"+49 9704 1595","email":"info@baldaufwein.de","addr:street":"Hauptstraße","addr:housenumber":"45","addr:city":"Ramsthal"}],

@@ -20,6 +20,8 @@
 ["node-9988692838",52.15608,11.7281,{"operator":"Güldenpfennig & Wollert GbR","amenity":"vending_machine","vending":"milk","nahe":"Biederitz"}],
 ["way-100062028",52.10451,11.63767,{"name":"Abtshof","craft":"distillery","man_made":"works","website":"https://www.abtshof.de/","phone":"+49 391 405150","addr:street":"Brauereistraße","addr:housenumber":"2","addr:city":"Magdeburg"}],
 ["way-1043757857",52.09909,11.59757,{"name":"Völckes Hofladen","shop":"farm","contact:website":"https://www.voelckes-hofladen.eu/","contact:phone":"+49 391 6200630","addr:street":"Wernigeröder Straße","addr:housenumber":"61","addr:city":"Magdeburg"}],
+["way-1096250462",52.11065,11.78364,{"name":"Kaminholzhandel Wahlitz","shop":"trade","landuse":"retail","contact:website":"https://www.kaminholzhandel-wahlitz.de","contact:phone":"+49 39200 66262","contact:email":"info@kaminholzhandel-wahlitz.de","addr:street":"Gerstenberg","addr:housenumber":"14","addr:city":"Gommern"}],
+["way-1115304856",52.14197,11.83911,{"name":"BBG Wärme und Service Büden","shop":"fuel","landuse":"commercial","fuel:firewood":"yes","contact:website":"https://www.bbg-bueden.de/","contact:phone":"+49 39224 267","contact:email":"mineraloelhandel@t-online.de","addr:street":"Am Bahnhof","addr:housenumber":"12","addr:city":"Möckern"}],
 ["way-1194478267",52.38006,11.98488,{"name":"Marktplatz Parey","amenity":"marketplace","addr:street":"Hauptstraße","addr:housenumber":"12","addr:city":"Elbe-Parey"}],
 ["way-1414062143",52.13159,11.63855,{"name":"Alter Markt","amenity":"marketplace","nahe":"Magdeburg"}]
 ]

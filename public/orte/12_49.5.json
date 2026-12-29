@@ -20,7 +20,7 @@
 ["way-1562568600",49.83603,12.09551,{"name":"Bio Gemüse Simon Rauch","shop":"farm","organic":"only","opening_hours":"Su-Fr 00:00-24:00; PH 00:00-24:00","website":"https://bio-simon.de/","phone":"+491607664207","email":"info@solawi-stoapfalz.de","addr:street":"Stockau","addr:housenumber":"4","addr:city":"Krummennaab","payment:cards":"yes"}],
 ["way-356086738",49.67611,12.16455,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"We 07:00-12:30; Sa 07:00-12:30","nahe":"Weiden in der Oberpfalz"}],
 ["way-536729246",49.72938,12.20076,{"name":"Kriechenbauer","craft":"distillery","addr:street":"Lindenweg","addr:housenumber":"17","nahe":"Störnstein"}],
-["way-638769921",49.59577,12.29504,{"name":"Mosterei Bernhard","craft":"juice_bottler","website":"https://www.streuobsthof-bernhard.de/","contact:phone":"+49 9659 932465","addr:street":"Steinach","addr:housenumber":"3","nahe":"Lerau"}],
+["way-638769921",49.59577,12.29504,{"name":"Mosterei Bernhard","craft":"juice_bottler","landuse":"commercial","website":"https://www.streuobsthof-bernhard.de/","contact:phone":"+49 9659 932465","addr:street":"Steinach","addr:housenumber":"3","nahe":"Lerau"}],
 ["way-894264055",49.85767,12.05286,{"shop":"farm","organic":"yes","opening_hours":"Mo-Su 00:00-24:00","payment:cash":"yes","payment:debit_cards":"no","payment:credit_cards":"no","nahe":"Wetzldorf"}],
 ["way-97667090",49.73767,12.24273,{"name":"Mühlenladen","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-12:00,16:00-18:00","contact:website":"http://gailertsreuther-muehle.de/default.asp?SID=MBLMBM5","contact:phone":"+49 9603 353","addr:housenumber":"5","addr:city":"Floß","addr:place":"Gailertsreuth"}]
 ]

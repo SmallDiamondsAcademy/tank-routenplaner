@@ -21,6 +21,6 @@
 ["node-8762282517",49.34259,12.70026,{"amenity":"vending_machine","vending":"milk","nahe":"Machtesberg"}],
 ["way-260492464",49.12969,12.99711,{"name":"Graßl‘s Hofladen","operator":"Gerlinde Graßl","shop":"farm","opening_hours":"Mo 09:00 - 17:00; Fr 09:00 - 17:00; Sa 09:00 - 12:00","website":"https://www.grassl-arnbruck.de/","phone":"+4999452250","addr:street":"Graf-Arno-Straße","addr:housenumber":"3","addr:city":"Arnbruck"}],
 ["way-371591333",49.19561,12.51733,{"amenity":"marketplace","nahe":"Roding"}],
-["way-374927689",49.22779,12.67862,{"name":"Goldsteig Käsereien Bayerwald GmbH","operator":"GOLDSTEIG Käsereien Bayerwald GmbH","man_made":"works","product":"dairy","website":"https://www.goldsteig.de/","nahe":"Siechen"}],
+["way-374927689",49.22779,12.67862,{"name":"Goldsteig Käsereien Bayerwald GmbH","operator":"GOLDSTEIG Käsereien Bayerwald GmbH","landuse":"industrial","man_made":"works","product":"dairy","website":"https://www.goldsteig.de/","nahe":"Siechen"}],
 ["way-803611269",49.16897,12.87108,{"name":"Anleitner Erlebnis. Brennerei","operator":"Anleitner GmbH","shop":"alcohol","craft":"distillery","product":"wine;breakfast;whisky;gin;likör;rum","website":"https://www.anleitner.de/","phone":"+49 9941 3251","addr:street":"Pfingstreiterstraße","addr:housenumber":"44","addr:city":"Bad Kötzting"}]
 ]

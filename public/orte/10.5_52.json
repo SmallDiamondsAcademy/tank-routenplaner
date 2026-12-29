@@ -6,6 +6,7 @@
 ["node-11073528043",52.2045,10.91702,{"name":"Reinhard Lüer","craft":"beekeeper","phone":"+49 5355 6064","addr:street":"Warberger Straße","addr:housenumber":"5","addr:city":"Frellstedt"}],
 ["node-11208479741",52.41335,10.53074,{"amenity":"vending_machine","vending":"meat","nahe":"Rötgesbüttel"}],
 ["node-11208541674",52.41626,10.53033,{"name":"Gaus","shop":"farm","nahe":"Rötgesbüttel"}],
+["node-11238317356",52.26965,10.57683,{"name":"Frische Bio-Eier","amenity":"vending_machine","vending":"Eggs, Sweets, Drinks","website":"https://klostergut-dibbesdorf.de","payment:girocard":"yes","nahe":"Riddagshausen"}],
 ["node-11342890543",52.49166,10.55246,{"name":"Hofladen","shop":"farm","opening_hours":"Sa,Su 10:00-18:00","nahe":"Gifhorn"}],
 ["node-11449720391",52.29057,10.55589,{"name":"Wochenmarkt Westfalenplatz","amenity":"marketplace","opening_hours":"Tu,Fr 08:00-13:00","nahe":"Querum"}],
 ["node-12161794524",52.19841,10.57807,{"name":"Streuobsthelden","operator":"Tim Fasula","shop":"farm","website":"https://www.streuobsthelden.de/","phone":"+4915734723196","addr:street":"Am Hogrevenkamp","addr:housenumber":"3a","addr:city":"Wolfenbüttel"}],

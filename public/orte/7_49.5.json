@@ -183,6 +183,7 @@
 ["way-1256619961",49.5091,7.3541,{"name":"ZollstockHof Konken Verkauf","shop":"farm","opening_hours":"Mo-Su 08:00-21:00","phone":"+49 6384 993095","addr:street":"Kirchenstraße","addr:housenumber":"2","addr:city":"Konken","payment:cash":"yes","payment:cards":"yes"}],
 ["way-125769028",49.91405,7.06171,{"name":"Weingut Mechtel","shop":"wine","website":"http://www.ferienweingut-mechtel.de","phone":"+49 6531 6733","email":"info@ferienweingut-mechtel.de","addr:street":"St. Briktius-Weg","addr:housenumber":"10","addr:city":"Bernkastel-Kues"}],
 ["way-125769049",49.91436,7.06674,{"name":"Weingüter Wegeler","craft":"winery","addr:street":"Martertal","addr:housenumber":"2A","addr:city":"Bernkastel-Kues"}],
+["way-1274254316",49.53629,7.28963,{"name":"Brennholzhandel Jörg Wahl","landuse":"industrial","nahe":"Reichweiler"}],
 ["way-1292674393",49.51477,7.18689,{"name":"Johannishof","shop":"farm","nahe":"Roschberg"}],
 ["way-139865558",49.76004,7.29533,{"name":"Veitsrodter Prämienmarkt","amenity":"marketplace","nahe":"Veitsrodt"}],
 ["way-144736040",49.9127,7.06892,{"name":"Weingut Wwe. Dr. H. Thanisch, Erben Thanisch","operator":"Sofia Thanisch","craft":"winery","opening_hours":"Mo-Fr 10:00-17:00","website":"https://www.thanisch-vdp.de/","phone":"+49 6531 2282","addr:street":"Saarallee","addr:housenumber":"31","addr:city":"Bernkastel-Kues"}],
@@ -224,5 +225,5 @@
 ["way-907042710",49.98238,7.11746,{"name":"Weingut Felix Wey","craft":"winery","website":"http://www.weingut-felix-wey.de/","phone":"+49 6541 4284","email":"felix.wey@t-online.de","addr:street":"Zum Montroyal","addr:housenumber":"24","addr:city":"Kröv"}],
 ["way-942848004",49.98219,7.1248,{"name":"Weingut Roland Weißgerber","craft":"winery","phone":"+49 6541 1524","addr:street":"Zum Herrenberg","addr:housenumber":"44","addr:city":"Enkirch"}],
 ["way-942848037",49.98193,7.12554,{"name":"Landgasthof Zur Sonne","craft":"winery","amenity":"restaurant","website":"http://www.zur-sonne-enkirch.de/","phone":"+49 6541 1565","email":"info@zur-sonne-enkirch.de","addr:street":"Sonnenstraße","addr:housenumber":"1","addr:city":"Enkirch"}],
-["way-984700800",49.92985,7.05973,{"name":"Kellerei Peter Mertes","operator":"Peter Mertes KG","craft":"winery","man_made":"works","contact:website":"http://www.mertes.de","contact:phone":"+49 6531 55-0","contact:email":"info@mertes.de","nahe":"Graach an der Mosel"}]
+["way-984700800",49.92985,7.05973,{"name":"Kellerei Peter Mertes","operator":"Peter Mertes KG","craft":"winery","landuse":"commercial","man_made":"works","contact:website":"http://www.mertes.de","contact:phone":"+49 6531 55-0","contact:email":"info@mertes.de","nahe":"Graach an der Mosel"}]
 ]

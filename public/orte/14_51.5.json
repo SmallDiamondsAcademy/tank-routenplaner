@@ -24,7 +24,7 @@
 ["node-843358192",51.85598,14.04119,{"name":"Hofladen","shop":"farm","nahe":"Leipe - Lipje"}],
 ["node-9741028728",51.71643,14.32024,{"name":"Drebkauer Frischmilch","amenity":"vending_machine","vending":"milk","nahe":"Groß Gaglow - Gogolow"}],
 ["way-103165647",51.83553,14.14745,{"name":"Festplatz","amenity":"marketplace","opening_hours":"24/7","nahe":"Burg (Spreewald) - Bórkowy (Błota)"}],
-["way-130521280",51.71249,14.04055,{"name":"Gut Ogrosen","shop":"farm","organic":"yes","opening_hours":"Tu 15:00-18:00; Fr 09:00-18:00;Sa 09:00-14:00","website":"https://www.gut-ogrosen.de/","nahe":"Ogrosen - Hogrozna"}],
+["way-130521280",51.71249,14.04055,{"name":"Gut Ogrosen","shop":"farm","landuse":"farmyard","organic":"yes","opening_hours":"Tu 15:00-18:00; Fr 09:00-18:00;Sa 09:00-14:00","website":"https://www.gut-ogrosen.de/","nahe":"Ogrosen - Hogrozna"}],
 ["way-140691168",51.74752,14.25946,{"name":"Geflügelhof Streich","operator":"Max Streich","shop":"farm","opening_hours":"Mo-Fr 14:00-17:00, Sa 09:00-12:00","website":"http://www.geflügelhof-streich.de","phone":"+49 355 287324","contact:mobile":"+49 171 1912135","email":"streich.kolkwitz@t-online.de","addr:street":"Am Geflügelhof","addr:housenumber":"1","addr:city":"Kolkwitz"}],
 ["way-162139127",51.9189,14.01503,{"name":"Spreewaldladen","shop":"farm","organic":"yes","opening_hours":"Mo-Fr 07:30-09:30,16:30-19:00; Sa 07:30-11:00,16:00-19:00; Su 09:00-11:00","nahe":"Alt Zauche - Stara Niwa"}],
 ["way-27580025",51.85856,14.41082,{"name":"Markt","amenity":"marketplace","nahe":"Peitz - Picnjo"}],

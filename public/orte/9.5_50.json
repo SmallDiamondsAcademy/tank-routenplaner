@@ -54,5 +54,6 @@
 ["way-283777844",50.14631,9.9627,{"name":"Weingut Hümmler","craft":"winery","website":"https://www.weingut-huemmler.de/","phone":"+49 9704 7117","addr:street":"Schwarze Gasse","addr:housenumber":"4","addr:city":"Elfershausen"}],
 ["way-370341857",50.45454,9.80655,{"name":"Richter","shop":"farm","nahe":"Hettenhausen"}],
 ["way-401999007",50.04929,9.86492,{"name":"Fischerplatz","amenity":"marketplace","nahe":"Bonnland"}],
+["way-722926269",50.24416,9.73723,{"name":"Brennholz Zeller","landuse":"commercial","description":"Handel, Transport und Zuschnitt von Buche, Eiche und Birke (auch vor Ort)","phone":"+49 9744 9271","nahe":"Weißenbach"}],
 ["way-976775819",50.12301,9.88063,{"name":"Destillerie Jobst","craft":"distillery","product":"liquor","opening_hours":"Mo-Fr 08:30-12:30,14:00-18:00; Sa 09:00-12:30","website":"https://www.destillerie-jobst.de/","phone":"+49 973 278 2878","email":"info@destillerie-jobst.de","addr:street":"Dr.-Georg-Schäfer-Straße","addr:housenumber":"9","addr:city":"Hammelburg"}]
 ]

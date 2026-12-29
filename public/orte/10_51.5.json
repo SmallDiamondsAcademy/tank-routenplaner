@@ -8,6 +8,7 @@
 ["node-13114180421",51.54832,10.16228,{"name":"Hofladen Jung","shop":"farm","opening_hours":"24/7","contact:website":"http://bauernhofjung.de/unsere-produkte/","addr:street":"Siedlerweg","addr:housenumber":"4","addr:city":"Seulingen"}],
 ["node-13114288644",51.54267,10.16155,{"name":"Zapfe","shop":"farm","opening_hours":"Tu-Fr 07:00-13:00,15:00-18:00; Sa 07:00-12:00; PH off","contact:website":"https://www.hofladen-zapfe.de/","contact:phone":"+49 5507 7320","addr:street":"Hauptstraße","addr:housenumber":"27","addr:city":"Seulingen"}],
 ["node-13114288673",51.54155,10.16139,{"name":"Wedekind (GlüXsei)","shop":"farm","contact:website":"https://www.gluexsei.de/","contact:phone":"+4916096334657","addr:street":"Hauptstraße","addr:housenumber":"17","addr:city":"Seulingen"}],
+["node-13208702782",51.56763,10.05641,{"name":"Wloka Brennholz","office":"company","contact:phone":"+49 5507 2854","addr:street":"Hünstollenstraße","addr:housenumber":"56","addr:city":"Waake"}],
 ["node-13581964415",51.77366,10.20631,{"name":"Imkerei Fricke","craft":"beekeeper","nahe":"Badenhausen"}],
 ["node-13599465858",51.53079,10.06358,{"name":"Windels GbR","shop":"farm","description":"Fleisch und Wurstwaren","nahe":"Mackenrode"}],
 ["node-1426976794",51.98637,10.27025,{"name":"Mosterei Burg Lutter","shop":"beverages","website":"http://www.mosterei-burg-lutter.de","email":"info@mosterei-burg-lutter.de","nahe":"Lutter am Barenberge"}],

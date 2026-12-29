@@ -5,7 +5,7 @@
 ["node-12800164324",55.06257,10.62103,{"name":"Svendborgsund Bryghus Butik og Tasting Room","shop":"alcohol","craft":"brewery","opening_hours":"Th 14:00-18:00; Fr 13:00-20:00;Sa 11:00-20:00; Su-We off","website":"https://sundbryg.dk/bryggeri-tasting-room/","phone":"+45 88730717","email":"bo@sundbryg.dk","nahe":"Svendborg"}],
 ["node-12911586558",55.33702,10.52796,{"name":"Akaushi","shop":"farm","product":"meat","nahe":"Davinde"}],
 ["node-13007629047",55.4894,10.63977,{"name":"Svalehøj Highlandcattel","shop":"farm","produce":"beef","nahe":"Mesinge"}],
-["node-13019627800",55.44457,10.5362,{"name":"Nor & Fjord","craft":"winery","website":"https://www.norogfjord.dk/","nahe":"Munkebo"}],
+["node-13019627800",55.44457,10.5362,{"name":"Nor & Fjord","craft":"winery","office":"logistics","website":"https://www.norogfjord.dk/","nahe":"Munkebo"}],
 ["node-13067683111",55.13405,10.66093,{"name":"Østerlund","shop":"farm","product":"meat;soap;marmelade;cheese","opening_hours":"Th 14:00-17:00; Sa 10:00-13:00","phone":"+45 53622026","nahe":"Gudbjerg"}],
 ["node-13067683118",55.28941,10.74968,{"name":"Kogsbølle Landhandel","shop":"farm","product":"eggs;vegetables","nahe":"Kogsbølle"}],
 ["node-13067738434",55.24093,10.70934,{"name":"Frørup Vingård","shop":"alcohol","craft":"winery","website":"https://froerupvingaard.dk/","nahe":"Frørup"}],

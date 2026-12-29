@@ -31,6 +31,7 @@
 ["node-13105332497",49.12243,9.89918,{"operator":"Neber","amenity":"vending_machine","vending":"food;eggs","payment:cash":"yes","nahe":"Großaltdorf"}],
 ["node-13105332498",49.12143,9.90036,{"operator":"Pflanz","amenity":"vending_machine","vending":"eggs;milk","payment:cash":"yes","nahe":"Großaltdorf"}],
 ["node-1313206934",49.14972,9.55601,{"name":"Weingut Keil","shop":"alcohol","website":"https://www.weingut-keil.de/","nahe":"Untersteinbach"}],
+["node-13534166797",49.04628,9.58572,{"name":"Brennholzservice Danner","office":"company","website":"https://www.danner-brennholz.de/","nahe":"Grab"}],
 ["node-13722134180",49.00255,9.50177,{"name":"Wochenmarkt","operator":"Gemeinde Sulzbach an der Murr","amenity":"marketplace","opening_hours":"Sa 08:00-12:00; PH off","nahe":"Sulzbach an der Murr"}],
 ["node-13860969777",49.10839,9.78307,{"name":"Werkverkauf Hohenloher Molkerei","shop":"farm","organic":"only","opening_hours":"Mo-Fr 08:30-18:00, Sa 08:00-12:30","website":"https://www.hohenloher-molkerei.de/regional-einkaufen/hofgut-markt","phone":"+4979194400","nahe":"Hessental"}],
 ["node-13895885028",49.369,9.61521,{"name":"Klosterhof Brennerei","craft":"distillery","nahe":"Gommersdorf"}],

@@ -41,6 +41,7 @@
 ["node-4278011253",53.47085,8.46767,{"amenity":"vending_machine","vending":"milk","nahe":"Großensiel"}],
 ["node-4308352155",53.20094,8.24389,{"name":"Milchtankstelle","operator":"Klockgether","amenity":"vending_machine","vending":"milk","opening_hours":"Mo-Su 06:00-22:00","payment:coins":"yes","nahe":"Wahnbek"}],
 ["node-4686819378",53.09739,8.17148,{"operator":"Familie Freese","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","payment:coins":"yes","payment:notes":"yes","nahe":"Hundsmühlen"}],
+["node-4886619022",53.40838,8.16895,{"name":"Kaminholzhandel Hörmann","shop":"trade","opening_hours":"\"Nach telefonischer Vereinbarung\"","nahe":"Hohenberge"}],
 ["node-5350874821",53.24075,8.24479,{"name":"Rote Hütte","shop":"farm","organic":"yes","nahe":"Loy"}],
 ["node-5472933713",53.25435,8.10723,{"operator":"Landwirtschaft Rothe","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","addr:street":"Feldtange","addr:housenumber":"9","addr:city":"Wiefelstede","payment:coins":"yes"}],
 ["node-6290630469",53.25127,8.19462,{"amenity":"marketplace","organic":"yes","opening_hours":"Fr 07:00-13:00","nahe":"Rastede II"}],

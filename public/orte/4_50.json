@@ -10,6 +10,7 @@
 ["node-11169820722",50.43581,4.16319,{"name":"Marché de Péronnes-Sainte-Marguerite","amenity":"marketplace","opening_hours":"We 12:00-18:00","addr:city":"Péronnes-lez-Binche","addr:place":"Place Sainte-Marguerite"}],
 ["node-11860315561",50.49109,4.43037,{"name":"Ferme Dewaele","shop":"farm","phone":"+32494300587","nahe":"Thiméon"}],
 ["node-12115188301",50.06154,4.49642,{"name":"Savoir Terre","shop":"farm","opening_hours":"Fr-Sa 15:00-19:00","nahe":"Couvin"}],
+["node-12644308202",50.26824,4.45611,{"name":"D.C. BOIS","shop":"fuel","fuel:firewood":"yes","nahe":"Chastrès"}],
 ["node-13021079099",50.43689,4.01077,{"name":"Ferme Quaghebeur-Poivre","shop":"farm","opening_hours":"Tu,Th 09:00-12:00,14:00-17:00; Sa 09:00-12:00","contact:website":"https://hainaut-terredegouts.be/producteur/arthur-quaghebeur-et-christine-poivre/","contact:phone":"+32 65 35 35 36; +32 486 88 42 41","addr:street":"Rue Pierre Hennebert","addr:housenumber":"8","nahe":"Saint-Symphorien"}],
 ["node-13040301208",50.44127,4.0015,{"name":"Delefortrie","shop":"farm","contact:phone":"+32 65 35 20 46","addr:street":"Rue Félix Maigret de Priches","addr:housenumber":"40","nahe":"Saint-Symphorien"}],
 ["node-13572876490",50.3798,4.439,{"name":"Cie Bufalo","craft":"beekeeper","nahe":"Haies"}],

@@ -26,5 +26,5 @@
 ["way-303594517",54.24336,8.86771,{"name":"Kraut und Rüben","shop":"farm","opening_hours":"Th-Mo 10:00-17:00","addr:street":"Dammstraße","addr:housenumber":"19a","addr:city":"Wesselburenerkoog","payment:cash":"yes","payment:debit_cards":"no","payment:credit_cards":"no"}],
 ["way-321367658",54.33075,8.72137,{"name":"Lammspezialitäten Petersen","shop":"farm","description":"Salzwiesenlämmer aus traditioneller Aufzucht","organic":"no","contact:phone":"+49 4862 731","addr:street":"Osterende","addr:housenumber":"8","addr:city":"Tating"}],
 ["way-347968675",54.40255,8.78984,{"operator":"Bauernhof Clausen","shop":"farm","nahe":"Osterhever"}],
-["way-99836973",54.29442,8.7505,{"shop":"farm","nahe":"Vollerwiek"}]
+["way-99836973",54.29442,8.7505,{"shop":"farm","landuse":"farmyard","nahe":"Vollerwiek"}]
 ]

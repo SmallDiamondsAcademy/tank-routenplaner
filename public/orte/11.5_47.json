@@ -33,6 +33,7 @@
 ["node-8128226443",47.38004,11.77187,{"name":"Bertonis Bauernladen","shop":"farm","nahe":"Sankt Margarethen"}],
 ["node-8434862199",47.48198,11.93805,{"name":"Imkerei Fellner","shop":"honey","craft":"beekeeper","nahe":"Breitenbach am Inn"}],
 ["node-8506261586",47.32349,11.64251,{"name":"Brennerei Purnerhof","craft":"distillery","nahe":"Terfens"}],
+["node-8524431402",47.2995,11.8725,{"name":"Brennholz Tirol","office":"company","nahe":"Ried im Zillertal"}],
 ["node-8801835301",47.25825,11.53033,{"shop":"farm","nahe":"Tulfes"}],
 ["node-9116110137",47.30538,11.59159,{"name":"Zimmermann","brand":"bio","operator":"Zimmermann","shop":"farm","organic":"yes","website":"https://www.zimmermann-obstbau.at/","payment:cash":"yes","payment:coins":"yes","payment:debit_cards":"yes","nahe":"Fritzens"}],
 ["node-9388579978",47.29603,11.63115,{"name":"Rossetti","operator":"Anton Rosetti","shop":"alcohol","craft":"distillery","website":"www.rossetti.at","phone":"+43 5224 67510","mobile":"+43 650 2701410","email":"brennerei@rossetti.at","nahe":"Kolsass"}],

@@ -19,6 +19,7 @@
 ["node-1660848915",53.43562,7.09436,{"name":"Drostenplatz - Wochenmarkt Do.","amenity":"marketplace","nahe":"Pewsum"}],
 ["node-1931843964",53.18491,7.26745,{"name":"Wochenmarkt Bunde","amenity":"marketplace","opening_hours":"Tu-Sa 07:00-13:00; We off; Fr off","nahe":"Bunde"}],
 ["node-2172963095",53.22936,7.45498,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"We 07:00-14:00; Sa 07:00-14:00; PH off","nahe":"Leer (Ostfriesland)"}],
+["node-2264314645",53.04091,7.32681,{"name":"Kaminholz ASD","craft":"sawmill","description":"Kaminholzhandel","website":"https://www.holzhof-aschendorf.de/","phone":"+49 162 8209008","addr:street":"Hüntestraße","addr:housenumber":"81","addr:city":"Papenburg"}],
 ["node-2900351230",53.03085,7.05113,{"name":"Buffelfarm Meems","shop":"farm","opening_hours":"We, Fr 13:00-16:00; Sa 10:00-16:00","phone":"+31 6 5519 2698","addr:street":"Kampweg","addr:housenumber":"3","addr:city":"Onstwedde"}],
 ["node-4534551854",53.36815,7.20447,{"name":"HofSpezerei","shop":"farm","opening_hours":"Fr,Sa 09:00-13:00","contact:website":"http://www.kleinburhafe.de","contact:phone":"+49 4942 912965","contact:mobile":"+49 151 11628512","contact:email":"info@kleinburhafe.de","addr:street":"Zwischen Beiden Sielen","addr:housenumber":"23","addr:city":"Emden"}],
 ["node-5806635840",53.35607,7.08899,{"operator":"Hof Familie Rull","amenity":"vending_machine","vending":"milk","nahe":"Twixlum"}],

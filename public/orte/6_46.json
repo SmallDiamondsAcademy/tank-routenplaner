@@ -82,6 +82,6 @@
 ["way-695004024",46.16495,6.09723,{"name":"Union Maraichère de Genève","operator":"Union Maraichère de Genève","shop":"farm","opening_hours":"Mo 14:00-18:00; Tu-Fr 10:00-18:00; Sa 09:00-13:00","addr:street":"Route de Base","addr:housenumber":"45","addr:city":"Perly","payment:cash":"yes"}],
 ["way-717854998",46.16251,6.09485,{"name":"Le Marché des Mattines","amenity":"marketplace","description":"Large choix de fruits et légumes de la région et de saison. Vous trouverez également toute une sélection de produits du terroir.","opening_hours":"Tu-Fr 09:00-12:30,13:30-18:00; Sa 09:00-17:00","website":"https://mattines.ch","phone":"+41789011610","nahe":"Perly-Certoux"}],
 ["way-77854558",46.144,6.13903,{"name":"Ô Champs Paysans","shop":"farm","opening_hours":"We-Fr 14:30-19:00; Sa 09:00-18:00","phone":"+33 450350597","addr:street":"Route de Rozon","addr:housenumber":"350","addr:city":"Collonges-sous-Salève"}],
-["way-82658520",46.2364,6.22305,{"name":"Ferme Biologique La Touvière","shop":"farm","nahe":"Meinier"}],
+["way-82658520",46.2364,6.22305,{"name":"Ferme Biologique La Touvière","shop":"farm","landuse":"farmyard","nahe":"Meinier"}],
 ["way-983690900",46.2822,6.23566,{"amenity":"marketplace","nahe":"Anières"}]
 ]

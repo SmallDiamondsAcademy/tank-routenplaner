@@ -57,7 +57,7 @@
 ["node-9968453180",51.37249,4.8544,{"name":"De Lochtenberg","shop":"farm","amenity":"restaurant","opening_hours":"Mo off; Tu-Su 12:00-23:00","website":"https://delochtenberg.be/","phone":"+32 14 71 58 35","email":"reserveren@delochtenberg.be","addr:street":"Lochtenberg","addr:housenumber":"3c","nahe":"Merksplas"}],
 ["way-1232161327",51.23949,4.98848,{"name":"Wijngaard Netevallei","shop":"beverages","website":"https://www.wijngaardnetevallei.be","addr:street":"Oosteneind","addr:housenumber":"24A","payment:cash":"yes","nahe":"Kasterlee"}],
 ["way-1289744573",51.16811,4.98078,{"name":"'t Geels Bieke","craft":"beekeeper","website":"https://www.geelsbieke.be/","email":"info@geelsbieke.be","addr:street":"Groenhuis","addr:housenumber":"55","nahe":"Holven"}],
-["way-1421919295",51.08722,4.6757,{"operator":"Imkerij Torlinghof BV","craft":"beekeeper","produce":"honey","nahe":"Berlaar-Heikant"}],
+["way-1421919295",51.08722,4.6757,{"operator":"Imkerij Torlinghof BV","craft":"beekeeper","landuse":"apiary","produce":"honey","nahe":"Berlaar-Heikant"}],
 ["way-1516907841",51.13425,4.88354,{"name":"Hoevewinkel","operator":"Illekeshoeve","shop":"farm","nahe":"Oevel"}],
 ["way-279463065",51.32198,4.85324,{"amenity":"marketplace","addr:street":"Boudewijnstraat","addr:housenumber":"18","addr:city":"Beerse"}],
 ["way-359833372",51.04712,4.89869,{"name":"Ten Kapittelberg","craft":"winery","addr:street":"Kapittelbergstraat","addr:housenumber":"4","nahe":"Herselt"}],

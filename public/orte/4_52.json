@@ -70,6 +70,6 @@
 ["node-9863761206",52.00097,4.33157,{"amenity":"marketplace","opening_hours":"We; Fr; Sa","payment:cash":"yes","nahe":"Den Hoorn"}],
 ["relation-307536",52.01168,4.3591,{"name":"Markt","amenity":"marketplace","opening_hours":"24/7","nahe":"Delft"}],
 ["way-266004505",52.1544,4.42785,{"name":"Boerderij Nellensteijn","operator":"fam. Nell","shop":"farm","produce":"cheese (also with herbs), eggs, butter, dairy, icecream","opening_hours":"We-Sa 11:00-17:00","website":"https://www.nellesteijn.nl/","phone":"+31 70 511 3660","email":"nellesteijn@hotmail.com","addr:street":"Maaldrift","addr:housenumber":"6","addr:city":"Wassenaar"}],
-["way-40581479",52.06465,4.29905,{"name":"Haagse Markt","amenity":"marketplace","opening_hours":"Mo, We, Fr, Sa 09:00-17:00","website":"https://www.dehaagsemarkt.nl","nahe":"Laak"}],
+["way-40581479",52.06465,4.29905,{"name":"Haagse Markt","landuse":"retail","amenity":"marketplace","opening_hours":"Mo, We, Fr, Sa 09:00-17:00","website":"https://www.dehaagsemarkt.nl","nahe":"Laak"}],
 ["way-439900254",52.20192,4.41059,{"name":"Markt Katwijk","amenity":"marketplace","opening_hours":"Fr 08:00-17:00","nahe":"Katwijk"}]
 ]

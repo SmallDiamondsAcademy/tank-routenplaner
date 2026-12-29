@@ -27,5 +27,5 @@
 ["way-744746391",50.38434,5.15113,{"name":"Ignace Produits Bio","shop":"farm","organic":"only","website":"http://www.ignace-produits-bio.be/","phone":"+32 476 67 03 83","email":"info@ignace-produits-bio.be","addr:street":"Rue du Gola","addr:housenumber":"8","addr:city":"Flostoy"}],
 ["way-747443099",50.27731,5.23796,{"shop":"farm","nahe":"Sinsin"}],
 ["way-920701380",50.43903,5.24745,{"name":"grain de folie","shop":"farm","addr:street":"Rue de Vyle","addr:housenumber":"9","nahe":"Molu"}],
-["way-96733022",50.32634,5.06956,{"name":"Ferme de Stée","shop":"farm","produce":"egg, milk, ice cream, butter,","opening_hours":"13:00 - 18:30","phone":"+32 498 43 95 44","addr:street":"Rue de Stée","addr:housenumber":"16","addr:city":"Braibant"}]
+["way-96733022",50.32634,5.06956,{"name":"Ferme de Stée","shop":"farm","landuse":"farmyard","produce":"egg, milk, ice cream, butter,","opening_hours":"13:00 - 18:30","phone":"+32 498 43 95 44","addr:street":"Rue de Stée","addr:housenumber":"16","addr:city":"Braibant"}]
 ]

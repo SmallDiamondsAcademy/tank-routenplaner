@@ -80,7 +80,7 @@
 ["way-269346132",48.31578,15.20203,{"name":"Bienenhof Kolm Herbert","craft":"beekeeper","phone":"+432758 3258","addr:street":"Mühlfeldgasse","addr:housenumber":"3","addr:city":"Pöggstall"}],
 ["way-269350209",48.31328,15.20222,{"name":"Gerstbauer Stefan","craft":"beekeeper","phone":"+43 2758 2560","addr:street":"Rogendorferstraße","addr:housenumber":"21","addr:city":"Pöggstall"}],
 ["way-269350843",48.319,15.20456,{"name":"Höllerschmied Ilse","craft":"beekeeper","addr:street":"Loibersdorfer Straße","addr:housenumber":"16","addr:city":"Pöggstall"}],
-["way-342287393",48.36571,15.42119,{"name":"DonauGarten","operator":"Eva Grünberger","shop":"farm","description":"Feine Suppen aus besten Zutaten","organic":"no","website":"https://donaugarten.at/","contact:phone":"+43 676 534 05 80","contact:email":"eg@donaugarten.at","addr:street":"Gärtnerweg","addr:housenumber":"6","addr:city":"Spitz"}],
+["way-342287393",48.36571,15.42119,{"name":"DonauGarten","operator":"Eva Grünberger","shop":"farm","landuse":"farmyard","description":"Feine Suppen aus besten Zutaten","organic":"no","website":"https://donaugarten.at/","contact:phone":"+43 676 534 05 80","contact:email":"eg@donaugarten.at","addr:street":"Gärtnerweg","addr:housenumber":"6","addr:city":"Spitz"}],
 ["way-452259751",48.2445,15.00891,{"name":"Familie Tober Honig","craft":"beekeeper","addr:housenumber":"25","addr:city":"St. Oswald","addr:place":"Fünfling"}],
 ["way-512354132",48.42527,15.3048,{"name":"Destillerie Weidenauer","craft":"distillery","website":"http://www.weidenauer.at","nahe":"Kottes"}],
 ["way-696403106",48.39763,15.46991,{"name":"Marktplatz","amenity":"marketplace","nahe":"Weißenkirchen in der Wachau"}],

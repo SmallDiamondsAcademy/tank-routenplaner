@@ -15,6 +15,7 @@
 ["node-5324631568",50.40801,3.87752,{"amenity":"marketplace","opening_hours":"We 08:00-12:00","nahe":"La Bouverie"}],
 ["node-7905598867",50.38329,3.77739,{"operator":"Ferme Brunin","amenity":"vending_machine","vending":"potatoes","nahe":"Dour"}],
 ["node-7906604117",50.42036,3.74582,{"operator":"ferme Bériot","amenity":"vending_machine","vending":"bread;butter;cheese","nahe":"Thulin"}],
+["node-7962704903",50.46245,3.80956,{"name":"Bio Energie","shop":"fuel","fuel:wood":"yes","phone":"+32 65 62 14 22","addr:street":"Rue Defuisseaux","addr:housenumber":"159B","addr:city":"Tertre"}],
 ["node-8378708709",50.45668,3.95759,{"name":"Les Halles du Manège","amenity":"marketplace","organic":"only","opening_hours":"Mo 10:00-18:30; We-Sa 10:00-18:30; Su 10:00-13:00","contact:website":"http://leshallescooperatives.be","contact:phone":"+32 65 70 05 70","contact:email":"leshalles@farmstore.be","addr:street":"Rue des Droits de l'Homme","addr:housenumber":"2","nahe":"Mons"}],
 ["node-9916468679",50.43652,3.92303,{"name":"La Ruche Qui Dit Oui","amenity":"marketplace","opening_hours":"Sa 10:00-11:30","contact:website":"https://laruchequiditoui.be","contact:phone":"+32 499 18 78 07","nahe":"Cuesmes"}],
 ["way-1016618026",50.32738,3.71678,{"name":"Ruchers du Haut-Pays","craft":"beekeeper","nahe":"La Flamengrie"}],

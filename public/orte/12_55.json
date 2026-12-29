@@ -6,6 +6,7 @@
 ["node-10838061178",55.39208,12.25149,{"name":"Vallø Vinmark","craft":"winery","nahe":"Valløby"}],
 ["node-11849922756",55.0697,12.06477,{"name":"Dansk Jergyu","shop":"farm","website":"https://jergyu.dk/","phone":"+45 23697072","nahe":"Allerslev"}],
 ["node-11849922760",55.10367,12.15061,{"name":"Fru Jensens Vejbod","shop":"farm","description":"Pluk selv og gårdsalg ....fra Jord til Bord."}],
+["node-12504992468",55.02849,12.11604,{"shop":"fuel","fuel:firewood":"yes","phone":"+45 40 14 72 24","nahe":"Viemose"}],
 ["node-12504992855",55.00032,12.13038,{"shop":"farm","product":"honey","nahe":"Gammel Kalvehave"}],
 ["node-12738698094",55.12394,12.12357,{"name":"Skippergården","shop":"farm","product":"apples","website":"https://skippergaarden.com/","phone":"+45 40795257","email":"info@skippergaarden.com","nahe":"Præstø"}],
 ["node-12759581427",55.03552,12.10638,{"name":"Honning","shop":"farm","product":"honey","nahe":"Viemose"}],

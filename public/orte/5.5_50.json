@@ -16,5 +16,5 @@
 ["way-1296442886",50.27497,5.65874,{"amenity":"marketplace","vending":"vegetables;cheese;bread","opening_hours":"Apr-Nov We 15:00-18:00; Dec-Mar off","nahe":"Oster"}],
 ["way-307288001",50.42901,5.9885,{"shop":"farm","product":"meat","organic":"yes","website":"https://www.fermegrodent.eu/","addr:street":"Route de Spa","addr:housenumber":"52","nahe":"Burnenville"}],
 ["way-435884124",50.13532,5.54152,{"name":"La chèvrerie","shop":"farm","organic":"yes","phone":"+32 474 84 98 56","addr:street":"Moulin du Wez","addr:housenumber":"2","addr:city":"La Roche en Ardenne"}],
-["way-591192548",50.193,5.8322,{"name":"Alpagas du Maquis","shop":"farm","website":"https://alpagasdumaquis.be/","nahe":"Montleban"}]
+["way-591192548",50.193,5.8322,{"name":"Alpagas du Maquis","shop":"farm","landuse":"farmyard","website":"https://alpagasdumaquis.be/","nahe":"Montleban"}]
 ]

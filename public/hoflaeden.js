@@ -9,7 +9,7 @@ import { hoefeMitFesten, kommendeFeste, festZeile } from './hof-feste.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { hofPfad } from './hof-seite-core.js';
 import { meldenKnopf } from './hof-melden.js';
-import { ARTEN, artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT } from './hof-arten.js';
+import { ARTEN, artName, artIcon, ortText, hatAlkohol, ALKOHOL_TEXT, hatHolz, HOLZ_TEXT } from './hof-arten.js';
 import { zeitenFrageHtml } from './hof-zeiten.js';
 import { warenHtml } from './markt-waren.js';
 import { maerkteOrdnen, terminText, marktOffenUm, marktPlan, tageText, marktZeile } from './hof-maerkte.js';
@@ -92,7 +92,7 @@ function render() {
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">🧺</span> Hofläden &amp; Erzeuger an deiner Route ${hilfeKnopf('einkauf')}</h2>
     <p class="meta">Direkt beim Bauernhof oder Erzeuger kaufen, das Geld geht in deren Kasse.
-      ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Erzeuger' : 'Erzeuger: Hofläden, Imkereien, Manufakturen, Getränke und Automaten'} bis 3 km neben der Strecke.` : ''}
+      ${hoefe.length ? `${hoefe.length} ${hoefe.length === 1 ? 'Erzeuger' : 'Erzeuger: Hofläden, Imkereien, Manufakturen, Getränke, Kaminholz und Automaten'} bis 3 km neben der Strecke.` : ''}
       ${state.unvollstaendig ? 'Für einen Teil der Strecke war der Kartendienst gerade nicht erreichbar, dort fehlen eventuell Höfe.' : ''}</p>
     ${hoefe.length || state.maerkte.length ? schalterHtml() : ''}
     ${feste.length ? festeRouteHtml(feste) : ''}
@@ -112,7 +112,7 @@ function render() {
       auf die Webseite. Viele Höfe haben saisonal oder nur an bestimmten Tagen offen, Automaten meist rund um die Uhr.
       Fehlt dein Lieblingshof? Jeder kann ihn auf <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">openstreetmap.org</a> eintragen.</p>
     ${ladenHinweisHtml()}
-    <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hofladen, eine Imkerei, eine Manufaktur, einen Hofautomaten oder machst Likör, Wein oder Saft? Erzeuger kostenlos eintragen →</a></p>`;
+    <p class="hof-werben"><a href="/hof-eintragen.html">Du hast einen Hofladen, eine Imkerei, eine Manufaktur, einen Hofautomaten oder verkaufst Likör, Wein, Saft oder Kaminholz? Erzeuger kostenlos eintragen →</a></p>`;
 
   bindListe(el);
   el.querySelector('[data-hof-alle]')?.addEventListener('click', () => {
@@ -340,6 +340,7 @@ function hofCard(h, liste) {
       ${aufMaerktenHtml(h)}
       ${h.sortiment?.length ? sortimentHtml(h.sortiment) : ''}
       ${hatAlkohol(h) ? `<p class="meta small">${ALKOHOL_TEXT}</p>` : ''}
+      ${hatHolz(h) ? `<p class="meta small">${HOLZ_TEXT}</p>` : ''}
       <div class="hof-links">
         <button type="button" class="ghost compact" data-tipp-hin="${esc(h.id)}">Hinfahren</button>
         <a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}" target="_blank" rel="noopener">Navigation</a>

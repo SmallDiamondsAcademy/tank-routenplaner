@@ -17,7 +17,7 @@
 ["node-12354134511",48.02389,14.68745,{"name":"Lebensmittelpunkt","shop":"farm","opening_hours":"Mo-Su 08:00-19:00","website":"https://metzened.wixsite.com/lebensmittelpunkt/standort","contact:mobile":"+43 699 8132 7298","nahe":"Biberbach"}],
 ["node-12401907166",48.04708,14.62258,{"name":"Imkerei Fuchs","shop":"honey","craft":"beekeeper","contact:mobile":"+43 664 9260 661","addr:city":"St. Peter in der Au"}],
 ["node-12401907167",48.0502,14.62431,{"name":"Imkerei Hirtenlehner","shop":"honey","craft":"beekeeper","opening_hours":"\"24h\"","contact:phone":"+43 660 4020 452","addr:city":"St. Peter in der Au"}],
-["node-12719091900",48.03124,14.99349,{"name":"Bioimkerei Wallner","craft":"beekeeper","website":"https://voralpenhonig.at/","contact:phone":"+43 7487 8386","nahe":"Perwarth"}],
+["node-12719091900",48.03124,14.99349,{"name":"Bioimkerei Wallner","craft":"beekeeper","office":"company","website":"https://voralpenhonig.at/","contact:phone":"+43 7487 8386","nahe":"Perwarth"}],
 ["node-13593399228",48.04173,14.56406,{"name":"Stöckl's Schofkas","shop":"farm","opening_hours":"Mo, Sa 08:00-12:00; Tu-Fr 08:00-12:00, 14:00-17:00","website":"http://www.stoeckl-schofkas.at/","contact:phone":"+43 7477 42573","nahe":"Schwaig"}],
 ["node-13758655092",48.10518,14.55044,{"name":"Bauernladen Edhof","shop":"farm","opening_hours":"Mo-Su 05:00-23:00","nahe":"Haag"}],
 ["node-14320740314",48.27248,14.95247,{"name":"Genuss Box","shop":"farm","opening_hours":"Mo-Su 06:00-22:00","addr:housenumber":"26","addr:city":"Waldhausen im Strudengau","addr:place":"26"}],

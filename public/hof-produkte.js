@@ -1,5 +1,8 @@
 import { ARTEN } from './hof-arten.js';
 
+// Kaminholz auf Deutsch, Niederländisch, Dänisch und Französisch.
+export const HOLZ_WORT = /(brenn|kamin|feuer|ofen|scheit|chemin[ée]e)-?holz|(brand|haard|kachel)hout|\bbrænde\b|bois de chauffage/i;
+
 // Grundprodukte, die man direkt beim Erzeuger kaufen kann. Wird im Browser (Einkaufsliste zum Ankreuzen)
 // und auf dem Server (Produkte aus OpenStreetMap erkennen) gleich genutzt.
 //  - osm: Werte aus den OSM-Feldern produce, product und vending (englisch, gelegentlich deutsch)
@@ -40,6 +43,8 @@ export const PRODUKTE = [
     osm: ['flowers', 'cut_flowers', 'plants', 'blumen'], name: /blumen|gärtnerei|gaertnerei/i },
   { id: 'baum', label: 'Tannenbaum', icon: '🎄',
     osm: ['christmas_trees', 'christmas_tree'], name: /tannenbaum|weihnachtsbaum|christbaum/i },
+  { id: 'kaminholz', label: 'Kaminholz', icon: '🪵',
+    osm: ['firewood', 'fire_wood', 'brennholz', 'kaminholz'], name: HOLZ_WORT },
 ];
 
 // Auch die Art des Erzeugers lässt sich auf der Einkaufsliste auswählen („Imkereien“, „Wochenmärkte“). Diese Einträge
@@ -66,6 +71,7 @@ export function produkteAus(tags = {}, art = '') {
     else if (p.id === 'honig' && art === 'imkerei' && !werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: false });
     else if (werte.some((w) => p.osm.includes(w))) out.push({ id: p.id, sicher: true });
     else if (p.id === 'getraenke' && art === 'getraenke') out.push({ id: p.id, sicher: true });
+    else if (p.id === 'kaminholz' && (art === 'holz' || HOLZ_WORT.test(werte.join(' ')))) out.push({ id: p.id, sicher: true });
     else if (p.id === 'mehl' && /(senf|öl|oel)m(ü|ue)hle/i.test(text)) continue; // keine Getreidemühle
     else if (text && p.name.test(text)) out.push({ id: p.id, sicher: false });
   }

@@ -39,6 +39,7 @@
 ["node-9526381344",50.76538,11.23426,{"operator":"Landkulturhof Glücksbringer","amenity":"vending_machine","vending":"eggs;honey;marmelade","payment:cash":"yes","nahe":"Remda"}],
 ["node-9570457756",50.75564,11.34095,{"name":"Hofladen Geflügelhof Teichweiden","operator":"Geflügelhof Teichweiden GmbH","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; Sa 09:00-12:00; Su,PH off","contact:website":"https://www.hofladen-bauernladen.info/adressen/gefluegelhof-hofladen-uhlstaedt-gefluegelhof-teichweiden__37459.php","contact:phone":"+49 3672 413619","addr:street":"Teichweiden","addr:housenumber":"57","addr:city":"Uhlstädt-Kirchhasel"}],
 ["node-9748530947",50.70533,11.22405,{"name":"Gölitzwänder Destillate & Liköre","craft":"distillery","website":"http://gölitzwänder.de/","nahe":"Großgölitz"}],
+["node-9769589608",50.5789,11.20351,{"name":"Landschaftspflege und Holzhandel, Land- und Forstwirtschaftliche Dienstleistungen, Brennholzverkauf","operator":"Uwe Ott","craft":"gardener","phone":"+49 36701 20341","addr:street":"Ortsstraße","addr:housenumber":"59 E","addr:city":"Meura"}],
 ["way-1029636094",50.53191,11.21826,{"amenity":"marketplace","nahe":"Schmiedefeld"}],
 ["way-1040220601",50.56383,11.45495,{"name":"Gänsemarkt","amenity":"marketplace","nahe":"Leutenberg"}],
 ["way-1435859773",50.92878,11.26614,{"operator":"Verwaltung Landgut Weimar Bio GmbH","shop":"farm","product":"dairy","organic":"yes","opening_hours":"24/7","website":"https://www.biolandgut-weimar.de/direktvermarktung/","phone":"+493643849270","payment:cash":"yes","nahe":"Schoppendorf"}],

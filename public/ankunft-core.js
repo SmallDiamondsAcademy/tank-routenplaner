@@ -68,8 +68,8 @@ export function ersatzHoefe(hoefe, { point, weiter, wunsch = new Set(), weg = ne
       const at = [h.lng, h.lat];
       const produkte = treffer(h, wunsch);
       const unbekannt = Boolean(wunsch.size) && !h.produkte.length && ['hofladen', 'automat'].includes(h.art);
-      // Ohne Einkaufsliste nur, was nach Hofladen aussieht: kein Wochenmarkt, keine Winzer und Brennereien.
-      if (wunsch.size ? !produkte.length && !unbekannt : h.art === 'markt' || (h.art === 'getraenke' && hatAlkohol(h))) return null;
+      // Ohne Einkaufsliste nur, was nach Hofladen aussieht: kein Wochenmarkt, keine Winzer und Brennereien, kein Kaminholz.
+      if (wunsch.size ? !produkte.length && !unbekannt : h.art === 'markt' || h.art === 'holz' || (h.art === 'getraenke' && hatAlkohol(h))) return null;
       const km = strasse(point, at);
       if (unbekannt && km > UNBEKANNT_KM) return null;
       const an = new Date(now.getTime() + (km / ORTSTEMPO_KMH) * 3600e3);

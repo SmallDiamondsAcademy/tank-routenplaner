@@ -50,5 +50,5 @@
 ["way-266675766",50.77462,9.51636,{"name":"Erdbeer Kaiser","shop":"farm","addr:street":"Hauptstraße","addr:housenumber":"36","addr:city":"Breitenbach am Herzberg"}],
 ["way-410081303",50.52832,9.70358,{"name":"Milchhof Hügel","shop":"farm","vending":"milk","opening_hours":"24/7","website":"https://xn--milchhof-hgel-5ob.de/","phone":"+49 661 47766","email":"huegelmilch@gmx.de","addr:street":"Zum Geisküppel","addr:housenumber":"2","addr:city":"Fulda","payment:cash":"yes"}],
 ["way-453891892",50.68923,9.6447,{"name":"M. Kraft","shop":"farm","addr:street":"Fuldaer Straße","addr:housenumber":"19","addr:city":"Burghaun"}],
-["way-925823567",50.62398,9.64954,{"name":"Belegstelle Revierförster Biel","craft":"beekeeper","nahe":"Kämmerzell"}]
+["way-925823567",50.62398,9.64954,{"name":"Belegstelle Revierförster Biel","craft":"beekeeper","landuse":"apiary","nahe":"Kämmerzell"}]
 ]

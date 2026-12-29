@@ -39,7 +39,7 @@
 ["node-9181209993",54.06579,9.63453,{"shop":"farm","addr:street":"Dorfstraße","addr:housenumber":"4","addr:city":"Jahrsdorf"}],
 ["node-972091505",54.41135,9.50912,{"name":"Wochenmarkt Kropp","amenity":"marketplace","opening_hours":"Fr 07:00-12:00","nahe":"Kropp"}],
 ["node-973768358",54.47131,9.83638,{"name":"Wochenmarkt Eckernförde","amenity":"marketplace","opening_hours":"We 07:00-13:00; Sa 07:00-13:00","nahe":"Eckernförde"}],
-["way-158670786",54.49372,9.55919,{"name":"Biohof Haithabu","shop":"farm","organic":"only","website":"https://www.biohof-haithabu.de/","addr:street":"Zum Nordtor","addr:housenumber":"1","addr:city":"Busdorf"}],
+["way-158670786",54.49372,9.55919,{"name":"Biohof Haithabu","shop":"farm","landuse":"farmyard","organic":"only","website":"https://www.biohof-haithabu.de/","addr:street":"Zum Nordtor","addr:housenumber":"1","addr:city":"Busdorf"}],
 ["way-165819870",54.36113,9.9957,{"name":"Gut Warleberg","shop":"farm","contact:website":"https://www.warleberg.de","nahe":"Neuwittenbek"}],
 ["way-32956939",54.30061,9.67596,{"name":"Nordmarkhalle","amenity":"marketplace","opening_hours":"Fr 13:00-17:00","website":"https://www.rendsburger-wochenmaerkte.de/","addr:street":"Willy-Brandt-Platz","addr:housenumber":"1","addr:city":"Rendsburg"}],
 ["way-988450116",54.07062,9.80972,{"name":"Hofladen","shop":"farm","nahe":"Bünzen"}]

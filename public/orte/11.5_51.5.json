@@ -6,6 +6,7 @@
 ["node-13605365501",51.63352,11.899,{"name":"Imkerei Erbarth","craft":"beekeeper","addr:street":"Akazienweg","addr:housenumber":"6b","nahe":"Löbejün"}],
 ["node-13721017651",51.56483,11.7661,{"shop":"farm","product":"honey","payment:cash":"only","nahe":"Trebitz"}],
 ["node-13721039871",51.57028,11.7685,{"shop":"farm","product":"eggs","website":"https://www.stadtmission-halle.de/","payment:cash":"only","nahe":"Trebitz"}],
+["node-1413423617",51.78337,11.92797,{"name":"Kaufmann Brennstoffe Mineralöle","operator":"Klaus- Jürgen Kaufmann","shop":"fuel","fuel:firewood":"yes","contact:website":"http://www.brennstoffe-kaufmann.de/index.html","contact:phone":"+49 3496 212532","contact:email":"info@brennstoffe-kaufmann.de","nahe":"Zabitz"}],
 ["node-14191658201",51.51111,11.89747,{"name":"Obst und Gemüse","shop":"farm","opening_hours":"Mo-Fr 08:00-19:00; Sa 08:00-15:00","addr:street":"Stadtforststraße","nahe":"Dölau"}],
 ["node-2445445581",51.79241,11.74276,{"name":"Biosphäre","operator":"Holger Böttger","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-12:00; Su off","contact:email":"bioladen.bernburg@gmail.com","addr:street":"Steinstraße","addr:housenumber":"3D","addr:city":"Bernburg"}],
 ["node-2719418642",51.79453,11.74214,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"Tu 08:00-18:00; Fr 08:00-18:00; PH off","nahe":"Bergstadt"}],
