@@ -28,7 +28,7 @@
 ["node-11266440283",49.87491,5.60066,{"name":"Maison Dion-Robaye","shop":"farm","phone":"+32 63 43 36 54","email":"robaye.nath6311@gmail.com","nahe":"Volaiville"}],
 ["node-13831781573",49.56332,5.83372,{"name":"Marché d'Athus","amenity":"marketplace","opening_hours":"Fr 07:30-12:30","nahe":"Athus"}],
 ["node-14045558974",49.60674,5.66255,{"shop":"farm","opening_hours":"We 09:00-12:00,15:15-18:30; Sa 08:30-12:00","nahe":"Saint-Léger"}],
-["node-14089983828",49.91829,5.56669,{"amenity":"vending_machine","vending":"drinks;food;honey;meat;milk;sweets","opening_hours":"24/7","contact:mobile":"+32473242905","nahe":"Vaux-sur-Sûre"}],
+["node-14089983828",49.91829,5.56669,{"amenity":"vending_machine","vending":"drinks;food;honey;meat;milk;sweets","opening_hours":"24/7","contact:mobile":"+32473242905","payment:coins":"yes","payment:notes":"yes","payment:debit_cards":"no","payment:credit_cards":"no","nahe":"Vaux-sur-Sûre"}],
 ["node-14091282133",49.91044,5.56712,{"operator":"Boucherie Dumont","amenity":"vending_machine","vending":"food;meat","opening_hours":"24/7","nahe":"Vaux-sur-Sûre"}],
 ["node-2033064539",49.72784,5.64534,{"amenity":"marketplace","organic":"yes","opening_hours":"Sa 08:00-12:00","nahe":"Habay-la-Neuve"}],
 ["node-4016822892",49.91067,5.69061,{"shop":"farm","produce":"flour","organic":"yes","website":"https://www.moulindehollange.be","phone":"+32 61 26 68 76","email":"info@moulindehollange.be","nahe":"Hollange"}],
@@ -41,7 +41,7 @@
 ["node-6694931393",49.54953,5.96884,{"name":"Lampecher Gaart","operator":"APEMH","shop":"farm","opening_hours":"Mo-Fr 07:30-18:00, Sa 08:00-12:00","website":"https://www.apemh.lu/les-sites/domaine-de-limpach","phone":"+352 28560830","email":"serre.limpach@apemh.lu","addr:street":"Rue de Soleuvre","addr:housenumber":"88-94","addr:city":"Limpach"}],
 ["node-6723333959",49.55802,5.98241,{"name":"Holstein Bosseler Limpach","shop":"farm","produce":"milk;eggs","organic":"yes","nahe":"Limpach"}],
 ["node-6724035806",49.59518,5.72297,{"name":"Rachecourt Jus","craft":"juicery","website":"https://rachecourt-jus.be/","nahe":"Rachecourt"}],
-["node-6979373551",49.64799,5.95571,{"amenity":"vending_machine","vending":"eggs","nahe":"Wandhaff"}],
+["node-6979373551",49.64799,5.95571,{"amenity":"vending_machine","vending":"eggs","payment:coins":"yes","nahe":"Wandhaff"}],
 ["node-7216214906",49.58381,5.83408,{"name":"Ferme les Bleuets","shop":"farm","website":"https://ferme-les-bleuets.be/","nahe":"Longeau"}],
 ["node-7341312304",49.69073,5.82094,{"name":"L'Abeille Arlonaise","craft":"beekeeper","website":"http://www.abeille-arlonaise.be/","email":"abeillearlonaise@gmail.com","nahe":"Arlon"}],
 ["node-7540836252",49.69185,5.82315,{"name":"Marché Bio","amenity":"marketplace","organic":"yes","opening_hours":"Fr 16:00-19:00","addr:street":"Drève des Espagnols","nahe":"Frassem"}],
@@ -54,8 +54,8 @@
 ["node-9697843117",49.55729,5.73988,{"name":"Ma conserverie","shop":"farm","phone":"+32 484 71 95 49","email":"mariedussart@hotmail.com","nahe":"Halanzy"}],
 ["way-106749249",49.98685,5.70375,{"name":"Marché Couvert","amenity":"marketplace","addr:street":"Rue du Marché Couvert","addr:housenumber":"41-43","nahe":"Bastogne"}],
 ["way-1306851459",49.57626,5.95728,{"name":"Bio-Haff an Dudel","shop":"farm","opening_hours":"Sa 09:30-12:30","website":"https://www.dudelmagie.lu/","addr:street":"Rue de la Croix","addr:city":"Sprinkange"}],
-["way-1570744658",49.68865,5.92203,{"name":"HeckenGeméis","shop":"farm","opening_hours":"24/7","addr:street":"Rue du Neuort","addr:housenumber":"2A","addr:city":"Hobscheid"}],
+["way-1570744658",49.68865,5.92203,{"name":"HeckenGeméis","shop":"farm","opening_hours":"24/7","addr:street":"Rue du Neuort","addr:housenumber":"2A","addr:city":"Hobscheid","payment:cash":"yes"}],
 ["way-376899066",49.68079,5.80507,{"name":"A. Dastroy-Lombat","craft":"beekeeper","opening_hours":"Mo-Fr 18:00-20:00; Sa 10:00-12:30,13:30-17:30","phone":"+32 63 22 50 26","addr:street":"Rue Zénobe Gramme","addr:housenumber":"9","addr:city":"Arlon"}],
 ["way-546907855",49.72306,5.79966,{"name":"Coopérative de la Côte Rouge","shop":"convenience","amenity":"marketplace","opening_hours":"Fr 15:30-18:30, Sa 09:30-12:00","addr:city":"Tontelange"}],
-["way-601798159",49.68163,5.52662,{"name":"Halle de Han","amenity":"marketplace","organic":"yes","opening_hours":"Fr 16:45-20:00","addr:street":"Han","addr:housenumber":"36","addr:city":"Tintigny"}]
+["way-601798159",49.68163,5.52662,{"name":"Halle de Han","amenity":"marketplace","organic":"yes","opening_hours":"Fr 16:45-20:00","addr:street":"Au Ruché du Paquis","addr:housenumber":"36","addr:city":"Tintigny"}]
 ]

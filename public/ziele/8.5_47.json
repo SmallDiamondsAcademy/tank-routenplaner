@@ -443,7 +443,7 @@
 ["node-6904105725",47.35546,8.87886,{"name":"Lochbach-Wasserfall I","waterway":"waterfall"}],
 ["node-691127675",47.38568,8.56688,{"name":"Zürichberg","natural":"peak","wikidata":"Q248667","wikipedia":"de:Zürichberg"}],
 ["node-6925480834",47.42112,8.59426,{"name":"Alpenpanorama","tourism":"viewpoint"}],
-["node-693318547",47.37502,8.54033,{"name":"WOW Museum","tourism":"museum","website":"https://www.wow-museum.ch/","opening_hours":"Mo,We-Th 10:00-20:00; Tu off; Fr 10:00-22:00; Sa 09:00-22:00; Su 09:00-20:00"}],
+["node-693318547",47.37502,8.54033,{"name":"Wow Museum","tourism":"museum","website":"https://www.wow-museum.ch/","opening_hours":"Mo,We-Th 10:00-20:00; Tu off; Fr 10:00-22:00; Sa 09:00-22:00; Su 09:00-20:00"}],
 ["node-6945762012",47.27487,8.66727,{"name":"Beugenbach-Wasserfall II","waterway":"waterfall"}],
 ["node-6967697621",47.22159,8.68479,{"name":"Giessbachfall","waterway":"waterfall","wikidata":"Q97101889","wikipedia":"de:Giessbachfall (Wädenswil)"}],
 ["node-6967729063",47.24127,8.62141,{"name":"Aabach-Wasserfall","waterway":"waterfall","wikidata":"Q31864094"}],

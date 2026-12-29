@@ -129,7 +129,7 @@
 ["node-6612779508",48.60915,10.04761,{"name":"Rundum-Blick","tourism":"viewpoint"}],
 ["node-6737263269",48.83984,10.14192,{"name":"Bärenstein","tourism":"viewpoint"}],
 ["node-6779809986",48.75303,10.1531,{"name":"Geißeck","tourism":"viewpoint"}],
-["node-6855196457",48.67945,10.1552,{"name":"Welt der Sinne","tourism":"museum","website":"http://www.welt-der-sinne.org/","opening_hours":"Mo,Tu,Th,Fr 09:00-12:00,14:00-17:00; We 09:00-12:00; PH off"}],
+["node-6855196457",48.67945,10.1552,{"name":"Welt der Sinne","tourism":"museum","website":"https://www.welt-der-sinne.org/","opening_hours":"Mo,Tu,Th,Fr 09:00-12:00,14:00-17:00; We 09:00-12:00; PH off"}],
 ["node-6920462050",48.7723,10.09196,{"name":"Schmiedestein","tourism":"viewpoint"}],
 ["node-6920462062",48.77708,10.10793,{"name":"Märzenbuckel","tourism":"viewpoint"}],
 ["node-7063919270",48.64144,10.01329,{"name":"Hohberg","natural":"peak","wikidata":"Q30722222"}],

@@ -3,7 +3,7 @@
 ["node-10658251301",49.05575,7.96129,{"name":"Weingut Beck","shop":"wine","craft":"winery","nahe":"Schweigen-Rechtenbach"}],
 ["node-10739804643",49.05102,7.9545,{"name":"Weingut Bernhart","operator":"Gerd Bernhart","craft":"winery","amenity":"restaurant","contact:website":"https://www.weingut-bernhart.de/","contact:phone":"+49 6342 7202","contact:email":"info@weingut-bernhart.de","nahe":"Schweigen-Rechtenbach"}],
 ["node-10754527262",49.05409,7.95837,{"amenity":"vending_machine","vending":"eggs","nahe":"Schweigen-Rechtenbach"}],
-["node-10982670410",49.46845,7.7381,{"operator":"Regiomat","amenity":"vending_machine","vending":"meat","description":"regionale Fleischwaren und Getränke","nahe":"Wiesenthalerhof"}],
+["node-10982670410",49.46845,7.7381,{"operator":"Regiomat","amenity":"vending_machine","vending":"meat","description":"regionale Fleischwaren und Getränke","payment:contactless":"yes","nahe":"Wiesenthalerhof"}],
 ["node-11132976668",49.47814,7.63981,{"amenity":"vending_machine","vending":"meat","nahe":"Weilerbach"}],
 ["node-11197163189",49.44259,7.54473,{"operator":"Metzgerei Braun","amenity":"vending_machine","vending":"eggs;food","description":"Hier gibt's Fleischwaren\n\nhttps://westnordost.de/p/175177.jpg","nahe":"Ramstein"}],
 ["node-11197163191",49.44258,7.5447,{"operator":"Metzgerei Braun","amenity":"vending_machine","vending":"food;eggs","description":"Hier gibt's Kartoffeln, Eier, Öl, u.ä.\nhttps://westnordost.de/p/175177.jpg","nahe":"Ramstein"}],

@@ -9,7 +9,7 @@
 ["node-13887669801",53.85872,12.23162,{"name":"Tuppen un Mus","shop":"farm","opening_hours":"Mo 13:00-18:30; Tu-Fr 10:00-18:30","website":"https://tuppenmus.de","phone":"+49 38454 159997","addr:street":"Rostocker Chaussee","addr:housenumber":"20","nahe":"Kuhs"}],
 ["node-5777711643",53.61997,12.06339,{"name":"Die Dobbertiner","shop":"farm","opening_hours":"Mo-Th 09:00-12:00,13:00-16:00; Tu,Fr 09:00-12:00,13:00-16:30","website":"https://diedobbertiner.de/hofladen-0","nahe":"Dobbertin"}],
 ["node-5901291533",53.76125,12.41023,{"name":"Geflügelhof Raden","shop":"farm","nahe":"Lalendorf"}],
-["node-6543290900",53.97454,12.09974,{"name":"Milchtankstelle","operator":"GGAB Agrarbetrieb Groß Grenz GmbH","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","nahe":"Benitz"}],
+["node-6543290900",53.97454,12.09974,{"name":"Milchtankstelle","operator":"GGAB Agrarbetrieb Groß Grenz GmbH","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","payment:coins":"yes","nahe":"Benitz"}],
 ["node-6992419724",53.93389,12.15024,{"name":"Pastamanufaktur","operator":"Real Food GmbH","shop":"food","opening_hours":"Mo - Fr 09:00-17:00; \"oder nach Vereinbarung\"","contact:website":"https://www.my-realfood.com/","contact:phone":"+49 38 44 80 99 444","nahe":"Niendorf"}],
 ["node-9397068403",53.92894,12.41275,{"name":"Gut Wardow","shop":"farm","contact:website":"https://gutwardow.de","contact:mobile":"+49 171 3109402","contact:email":"info@gut-wardow.de","nahe":"Wardow"}],
 ["node-9552304455",53.71744,12.27703,{"name":"MeckBio","shop":"farm","organic":"yes","addr:street":"Kölln","addr:housenumber":"4","addr:city":"Hoppenrade"}],

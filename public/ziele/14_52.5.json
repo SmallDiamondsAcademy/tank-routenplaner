@@ -115,5 +115,6 @@
 ["way-79716239",52.83443,14.05594,{"name":"Schloss Neuenhagen","historic":"castle","castle_type":"manor","website":"https://www.schloss-neuenhagen.de/"}],
 ["way-80737071",52.78077,14.01964,{"name":"Eulenturm","tourism":"viewpoint","man_made":"tower","tower:type":"observation"}],
 ["way-89180058",52.76957,14.0853,{"name":"Schloss Altranft","historic":"castle","castle_type":"manor","wikidata":"Q1614038","wikipedia":"de:Herrenhaus Altranft"}],
+["way-93053045",52.53535,14.39558,{"name":"Gedenkstätte Seelower Höhen","tourism":"museum","opening_hours":"We-Su 11:00-16:00; PH 11:00-16:00"}],
 ["way-96981402",52.9576,14.0237,{"name":"Springsee","natural":"water","water":"lake","wikidata":"Q32746622"}]
 ]

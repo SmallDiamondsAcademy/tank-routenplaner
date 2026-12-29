@@ -10,7 +10,6 @@
 ["node-1338149596",55.63288,12.40905,{"name":"Middelalderlandsbyen","tourism":"museum","website":"http://www.middelalderlandsbyen.dk/"}],
 ["node-13737888175",55.64351,12.30802,{"name":"Byhistorisk Samling","tourism":"museum"}],
 ["node-13785488816",55.66381,12.47484,{"name":"Mini Golf","leisure":"miniature_golf","website":"https://hvidovrec.dk/minigolf--spil","opening_hours":"Mo-Su 10:00-21:00"}],
-["node-14106154306",55.78545,12.489,{"name":"Classic Car House","tourism":"museum","website":"https://classiccarhouse.dk/en/","opening_hours":"Mo off; Tu-Su 10:00-18:00; Th 10:00-20:00"}],
 ["node-14330742300",55.68559,12.46315,{"name":"BreakoutRoom","leisure":"escape_game","website":"https://breakoutroom.dk/"}],
 ["node-14330796202",55.66033,12.3478,{"name":"Riddlehouse","leisure":"escape_game","website":"https://escaperoom-riddlehouse.dk/"}],
 ["node-14333044255",55.73156,12.08599,{"name":"Bovbjerg","tourism":"viewpoint","natural":"peak"}],
@@ -71,6 +70,7 @@
 ["relation-7540831",55.66749,12.44281,{"name":"Vestvolden","tourism":"attraction","historic":"fort","leisure":"park","wikidata":"Q3375908","wikipedia":"da:Vestvolden","website":"https://befaestningen.dk/besog/vestvolden"}],
 ["relation-9170458",55.79818,12.46244,{"name":"Kollelev Mose","natural":"water","water":"lake","wikidata":"Q41630736"}],
 ["way-1098637106",55.65064,12.07923,{"name":"Museumsøen","tourism":"museum","opening_hours":"Mo-Su 10:00-17:00"}],
+["way-121919845",55.98334,12.31494,{"name":"Lille Gribsø","natural":"water","water":"lake","wikidata":"Q143236931"}],
 ["way-137353103",55.65244,12.42006,{"name":"Brøndbyvester Mølle","wikidata":"Q25375119","man_made":"windmill"}],
 ["way-140745653",55.84123,12.0322,{"name":"Frederikssund Museum","tourism":"museum","wikidata":"Q27531063","wikipedia":"da:Frederikssund Museum","website":"https://frederikssundmuseum.dk/"}],
 ["way-147251961",55.92816,12.29971,{"name":"Folkemuseet","tourism":"museum","wikidata":"Q12316757","wikipedia":"da:Hillerød Bymuseum","website":"https://www.folkemuseet.dk/"}],
@@ -159,7 +159,7 @@
 ["way-844361150",55.69261,12.017,{"name":"Bognæs","natural":"peninsula","leisure":"nature_reserve","wikidata":"Q64220892","wikipedia":"da:Bognæs"}],
 ["way-860807882",55.7067,12.1136,{"name":"Ågerup-Kirkerup Strandpark","leisure":"park","wikidata":"Q105737603","wikipedia":"da:Ågerup-Kirkerup Strandpark","description":"Public access to small park and beach. Also known as Lille Valby Strandpark (Roskilde kommune).","opening_hours":"24/7"}],
 ["way-905319795",55.99778,12.22602,{"name":"Pibe Mølle","tourism":"attraction","wikidata":"Q16324285","wikipedia":"da:Pibe Mølle","man_made":"windmill"}],
-["way-910909286",55.78575,12.48788,{"name":"Classic Car House","tourism":"museum","description":"Museum for klassiske biler","website":"https://www.classiccarhouse.dk/"}],
+["way-910909286",55.78575,12.48788,{"name":"Classic Car House","tourism":"museum","description":"Museum for klassiske biler","website":"https://www.classiccarhouse.dk/","opening_hours":"Mo off; Tu-Su 10:00-18:00; Th 10:00-20:00"}],
 ["way-938791191",55.59851,12.1402,{"name":"Roskilde Racing Center","leisure":"sports_centre","website":"https://www.roskilderacingcenter.dk/","sport":"karting"}],
 ["way-95588007",55.77228,12.32769,{"name":"Hangar 46","tourism":"museum"}]
 ]

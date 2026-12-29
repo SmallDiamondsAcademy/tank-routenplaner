@@ -243,7 +243,7 @@
 ["way-103518865",51.89067,8.70812,{"name":"Schluchten und Moore am oberen Furlbach","leisure":"nature_reserve","wikidata":"Q47109304","wikipedia":"de:Furlbachtal","website":"https://nsg.naturschutzinformationen.nrw.de/nsg/de/fachinfo/gebiete/gesamt/GT-002"}],
 ["way-103518880",51.89643,8.71682,{"name":"Schluchten und Moore am oberen Furlbach","leisure":"nature_reserve","wikidata":"Q1475009","wikipedia":"de:Furlbachtal#Flora und Fauna","website":"https://nsg.naturschutzinformationen.nrw.de/nsg/de/fachinfo/gebiete/gesamt/LIP-018"}],
 ["way-104295508",51.78115,8.82258,{"name":"Burg Lippspringe","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q1012993","wikipedia":"de:Burg Lippspringe"}],
-["way-1047801948",51.92431,8.86873,{"name":"LWL-Museum Hellerlecht Detmold","tourism":"museum","website":"https://www.lwl-museum-hellerlecht.de/"}],
+["way-1047801948",51.92431,8.86873,{"name":"LWL-Museum Hellerlecht Detmold","tourism":"museum","website":"https://www.lwl-museum-hellerlecht.de/","opening_hours":"Tu-Su 09:00-18:00"}],
 ["way-105718704",51.80069,8.69342,{"name":"Apels Teich","leisure":"nature_reserve","wikidata":"Q618166","wikipedia":"de:Apels Teich","website":"https://nsg.naturschutzinformationen.nrw.de/nsg/de/fachinfo/gebiete/gesamt/PB-014"}],
 ["way-105719031",51.79286,8.69142,{"name":"Langenbergteich","leisure":"nature_reserve","wikidata":"Q60199282","website":"https://nsg.naturschutzinformationen.nrw.de/nsg/de/fachinfo/gebiete/gesamt/PB-025"}],
 ["way-105719776",51.92926,8.58826,{"name":"Eichen-Buchenwald Strothbach","natural":"wood","leisure":"nature_reserve","wikidata":"Q1301448","wikipedia":"de:Eichen-Buchenwald Strothbach","website":"https://nsg.naturschutzinformationen.nrw.de/nsg/de/fachinfo/gebiete/gesamt/BI-032"}],

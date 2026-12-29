@@ -1,10 +1,10 @@
 [
-["node-10896290613",53.14222,6.63057,{"shop":"farm","organic":"yes","nahe":"Glimmen"}],
+["node-10896290613",53.14222,6.63057,{"shop":"farm","organic":"yes","payment:cash":"yes","nahe":"Glimmen"}],
 ["node-10964816026",53.17106,6.77759,{"name":"De Ei Halte","brand":"Rustpunt.nu","shop":"farm","website":"https://lekkerder.nl/de-ei-halte","addr:street":"Achterdiep Noordzijde","addr:housenumber":"7","addr:city":"Sappemeer"}],
-["node-11610750775",53.17772,6.53372,{"name":"De kleine Grutterij","shop":"farm","opening_hours":"We,Sa,Su 11:30-17:00","website":"https://www.deonlanderij.nl/","nahe":"Eelderwolde"}],
+["node-11610750775",53.17772,6.53372,{"name":"De kleine Grutterij","shop":"farm","opening_hours":"We,Sa,Su 11:30-17:00","website":"https://www.deonlanderij.nl/","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Eelderwolde"}],
 ["node-12467489980",53.22688,6.56287,{"name":"Ommelander Markt","amenity":"marketplace","website":"https://www.ommelandermarkt.nl","nahe":"Groningen"}],
 ["node-13091954316",53.03175,6.55907,{"name":"Herenboerderij Hof van Rhee","operator":"Vereniging van Herenboerderijen","shop":"farm","description":"Herenboerderij Hof van Rhee is een kleinschalige coöperatieve boerderij in Rhee, Assen, mogelijk gemaakt en gerund door een coöperatie van 250 huishoudens uit Assen en omgeving. De boerderij produceer","organic":"only","website":"https://assen.herenboeren.nl","email":"assen@herenboeren.nl","contact:email":"assen@herenboeren.nl","addr:street":"Doctor Johan Picardtweg","addr:housenumber":"4","addr:city":"Rhee"}],
-["node-13105610941",53.15089,6.5559,{"name":"Melktap Paterswolde","shop":"farm","organic":"yes","addr:street":"Hooiweg","addr:housenumber":"202","nahe":"Paterswolde"}],
+["node-13105610941",53.15089,6.5559,{"name":"Melktap Paterswolde","shop":"farm","organic":"yes","addr:street":"Hooiweg","addr:housenumber":"202","payment:cash":"yes","payment:debit_cards":"no","payment:credit_cards":"no","payment:cards":"no","nahe":"Paterswolde"}],
 ["node-13247383397",53.1333,6.64398,{"shop":"farm","nahe":"Glimmen"}],
 ["node-13907079804",53.01692,6.98369,{"name":"Bij de Boerin","shop":"farm","opening_hours":"Mo-Su 08:00-22:00","email":"bijdeboerin@hotmail.com","addr:street":"Zijdstukkerweg","addr:housenumber":"8","addr:city":"Stadskanaal"}],
 ["node-1710135715",53.09369,6.68723,{"name":"Weekmarkt Zuidlaren","amenity":"marketplace","opening_hours":"Fr 12:00-17:00","nahe":"Zuidlaren"}],

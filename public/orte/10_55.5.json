@@ -7,7 +7,7 @@
 ["node-4047696757",55.89059,10.1244,{"name":"Brandbygegaards butik","shop":"farm","website":"https://lonelandmand.wordpress.com/","nahe":"Gylling"}],
 ["node-4073426751",55.95881,10.20544,{"name":"Fru Møllers Mølleri","shop":"farm","produce":"flour; butter; bread","website":"https://frumollersmolleri.dk/gaardbutik/","phone":"+45 21782760","nahe":"Bjerager"}],
 ["node-4093361300",55.90116,10.05293,{"name":"Øko Ged & Grønt","shop":"farm","description":"Økologisk gedekød, gedeost mm","organic":"yes","opening_hours":"Tu 14:00-16:00, Th 14:00-16:00; Sa 08:00-12:00","website":"https://www.ged-gront.dk/","nahe":"Hundslund"}],
-["node-8551583177",55.94878,10.44679,{"name":"Boden i Byen","operator":"Bo's Firma v/Bo Degn Olesen, Søndenom 7, Tunø","shop":"farm","description":"Grøntsagsbod / Road-side stand selling vegetables","opening_hours":"24/7"}],
+["node-8551583177",55.94878,10.44679,{"name":"Boden i Byen","operator":"Bo's Firma v/Bo Degn Olesen, Søndenom 7, Tunø","shop":"farm","description":"Grøntsagsbod / Road-side stand selling vegetables","opening_hours":"24/7","payment:debit_cards":"no","payment:credit_cards":"no"}],
 ["node-8551583178",55.94936,10.45066,{"name":"Tunø Grønt","operator":"Lise-Lotte & Hans I/S Tunø grønt","shop":"farm","description":"Grøntsagsbod / Road-side stand selling vegetables","opening_hours":"24/7"}],
 ["node-8646922552",55.94922,10.20968,{"name":"Karensminde Frugtplantage","shop":"farm","description":"Gårdbutik og selvpluk","website":"https://www.karensminde-frugt.dk/","nahe":"Bovlstrup"}],
 ["node-8660329219",55.9722,10.00618,{"name":"Assendrup Gårdbutik","shop":"farm","product":"austrich","website":"http://www.assendrup-gaardbutik.dk/","nahe":"Torrild"}],

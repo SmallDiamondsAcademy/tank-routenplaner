@@ -182,7 +182,7 @@
 ["node-671464969",50.30334,9.74412,{"name":"Deutsches Fahrradmuseum","tourism":"museum","wikidata":"Q76627095","website":"https://www.deutsches-fahrradmuseum.de/","opening_hours":"Tu-Fr 09:00-12:00,14:00-17:00; Sa,Su,PH 10:30-17:00"}],
 ["node-671552555",50.38782,9.75461,{"name":"Große Haube","tourism":"viewpoint","natural":"peak","wikidata":"Q832618","wikipedia":"en:Große Haube"}],
 ["node-6764178912",50.09329,9.64829,{"name":"Heimatmuseum","tourism":"museum"}],
-["node-6818445055",50.49807,9.93628,{"name":"Radom","tourism":"viewpoint","description":"Sehr gute Rundumsicht auf der Aussichtsplattform unterhalb der Kuppel des Radoms; keine Panoramatafeln","opening_hours":"May-Oct: 09:00-19:00"}],
+["node-6818445055",50.49807,9.93628,{"name":"Radom","tourism":"viewpoint","description":"Sehr gute Rundumsicht auf der Aussichtsplattform unterhalb der Kuppel des Radoms; keine Panoramatafeln","website":"https://radom-wasserkuppe.de/","opening_hours":"Nov-Mar 08:00-17:00; Apr-Oct 08:00-sunset"}],
 ["node-7020604178",50.36681,9.7226,{"name":"Steiger","natural":"peak","wikidata":"Q31310891"}],
 ["node-7020641380",50.33937,9.7368,{"name":"Sandberg","natural":"peak","wikidata":"Q31338633"}],
 ["node-7110443624",50.34756,9.52265,{"name":"Bergwinkelmuseum","tourism":"museum","wikidata":"Q15052078","wikipedia":"de:Bergwinkelmuseum"}],

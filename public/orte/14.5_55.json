@@ -19,5 +19,5 @@
 ["node-9351158468",55.104,14.92578,{"name":"Sigtemøllevejen Cider & Vin","shop":"alcohol","craft":"brewery","product":"cider","nahe":"Aakirkeby"}],
 ["node-9989883683",55.15803,14.93951,{"name":"Honning Huset","shop":"honey","website":"https://honninghuset.dk/","nahe":"Østerlars"}],
 ["node-9992360049",55.1327,14.77353,{"name":"Hauges Honning","shop":"honey","nahe":"Nyker"}],
-["way-532785235",55.17378,14.94403,{"name":"Lykkelund Gedemejeri","shop":"farm","opening_hours":"Th-Su 14:00-17:00","nahe":"Østerlars"}]
+["way-532785235",55.17378,14.94403,{"name":"Lykkelund Gedemejeri","shop":"farm","opening_hours":"Th-Su 14:00-17:00","payment:contactless":"yes","nahe":"Østerlars"}]
 ]

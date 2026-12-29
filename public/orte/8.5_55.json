@@ -5,10 +5,10 @@
 ["node-13019659225",55.43554,8.9365,{"name":"Hausted Jersey","shop":"farm","produce":"meat","phone":"+45 61275515","nahe":"Føvling"}],
 ["node-13049356234",55.48582,8.68964,{"name":"Engvang","shop":"farm","product":"christmas_trees","nahe":"Bramming"}],
 ["node-13070930078",55.29173,8.68997,{"name":"Vester Vedsted Vingård - Bryghus","craft":"winery","website":"https://www.vvvingaard.dk/","nahe":"Vester Vedsted"}],
-["node-13259358653",55.13402,8.55098,{"shop":"farm","produce":"wood","nahe":"Havneby"}],
-["node-13259358654",55.13204,8.54947,{"shop":"farm","produce":"potato","nahe":"Havneby"}],
-["node-13259358655",55.13166,8.54944,{"shop":"farm","produce":"wood","nahe":"Havneby"}],
-["node-13259358656",55.13117,8.54944,{"shop":"farm","produce":"honey","nahe":"Havneby"}],
+["node-13259358653",55.13402,8.55098,{"shop":"farm","produce":"wood","payment:cash":"yes","nahe":"Havneby"}],
+["node-13259358654",55.13204,8.54947,{"shop":"farm","produce":"potato","payment:cash":"yes","nahe":"Havneby"}],
+["node-13259358655",55.13166,8.54944,{"shop":"farm","produce":"wood","payment:cash":"yes","nahe":"Havneby"}],
+["node-13259358656",55.13117,8.54944,{"shop":"farm","produce":"honey","payment:cash":"yes","nahe":"Havneby"}],
 ["node-13288177693",55.15283,8.54972,{"shop":"farm"}],
 ["node-13513522606",55.43707,8.91331,{"name":"Ribehøj Vingaard","craft":"winery","website":"https://ribehoejvingaard.dk/","phone":"+45 75398532","nahe":"Føvling"}],
 ["node-14096307553",55.1116,8.54989,{"shop":"farm","product":"honey","nahe":"Havneby"}],
@@ -34,6 +34,6 @@
 ["way-137334013",55.30439,8.76858,{"name":"Sydvestjysk Andel","shop":"farm","nahe":"Damhus"}],
 ["way-1451198903",55.39107,8.72881,{"name":"Vinhaven Thrane-Bendorff","craft":"winery","nahe":"Gredstedbro"}],
 ["way-231627644",55.3306,8.77223,{"name":"Ribe Bryghus","shop":"alcohol","craft":"brewery","website":"https://www.ribebryghus.dk/","phone":"+45 40431712","nahe":"Ribe"}],
-["way-359228834",55.15846,8.55171,{"shop":"farm","opening_hours":"24/7"}],
-["way-880803821",55.46049,8.58372,{"name":"Vera & Johannes","shop":"farm","produce":"eggs","description":"Grøntsager, syltesager og håndarbejde.","nahe":"Tjæreborg"}]
+["way-359228834",55.15846,8.55171,{"shop":"farm","opening_hours":"24/7","payment:debit_cards":"no","payment:credit_cards":"no"}],
+["way-880803821",55.46049,8.58372,{"name":"Vera & Johannes","shop":"farm","produce":"eggs","description":"Grøntsager, syltesager og håndarbejde.","payment:cash":"yes","nahe":"Tjæreborg"}]
 ]

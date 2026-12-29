@@ -3,7 +3,7 @@
 ["node-12206762677",50.83829,14.73591,{"operator":"Horst Renger","craft":"beekeeper","phone":"+49 35844 70598","nahe":"Oybin"}],
 ["node-12741862172",50.93701,14.80804,{"name":"Imker Ehrenfried Stöcker","operator":"Ehrenfried Stöcker","craft":"beekeeper","nahe":"Oberseifersdorf"}],
 ["node-13710402563",50.94481,14.80343,{"name":"Oberlausitzer Bauernhof-Eis","operator":"Oberlausitzer Bauernhof-Eis","shop":"farm","opening_hours":"Tu,Th-Fr 14:00-18:00","website":"https://www.oberlausitzer-bauernhofeis.de/hofladen","phone":"+49 3583 514202","addr:street":"Hinterer Weg","addr:city":"Mittelherwigsdorf"}],
-["node-3925071478",50.86922,14.67182,{"operator":"Sell-Hof","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","website":"https://www.sell-hof.de/","phone":"+49 35841 36357","nahe":"Waltersdorf"}],
+["node-3925071478",50.86922,14.67182,{"operator":"Sell-Hof","amenity":"vending_machine","vending":"milk","opening_hours":"24/7","website":"https://www.sell-hof.de/","phone":"+49 35841 36357","payment:coins":"yes","payment:notes":"no","nahe":"Waltersdorf"}],
 ["node-4584164483",50.86926,14.67181,{"name":"Sell-Hof","shop":"farm","organic":"yes","opening_hours":"Tu,Th,Fr 10:00-13:00,14:00-18:00, We,Sa 10:00-12:00; Su,PH off","website":"https://www.sell-hof.de/camping-im-zittauer-gebirge","contact:phone":"+49 35841 36357","addr:street":"Saalendorf","addr:housenumber":"5","addr:city":"Großschönau"}],
 ["node-4880496943",50.91618,14.60764,{"amenity":"marketplace","addr:city":"Varnsdorf"}],
 ["node-5001823397",50.89003,14.74791,{"name":"Imkerei Doris Weber","craft":"beekeeper","addr:street":"Hintere Dorfstraße","addr:housenumber":"1","addr:city":"Bertsdorf-Hörnitz"}],

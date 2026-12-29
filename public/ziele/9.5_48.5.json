@@ -101,6 +101,7 @@
 ["node-278291631",48.59685,9.82663,{"name":"Hungerberg","tourism":"viewpoint"}],
 ["node-279207696",48.93989,9.71112,{"name":"Hagberg","natural":"peak","wikidata":"Q21714621"}],
 ["node-281427412",48.86915,9.58109,{"name":"Forellensprung","waterway":"waterfall","wikidata":"Q1437126"}],
+["node-282407796",48.87669,9.60019,{"name":"Kesselgrotte","tourism":"attraction","natural":"rock_overhang","wikidata":"Q1739801","wikipedia":"de:Kesselgrotte"}],
 ["node-2876011383",48.58105,9.52372,{"name":"Mörikefels","tourism":"viewpoint"}],
 ["node-287768586",48.9391,9.78914,{"name":"Hohen Tannen","natural":"peak","wikidata":"Q30708889"}],
 ["node-287768588",48.9391,9.769,{"name":"Hohenohl","natural":"peak","wikidata":"Q30710713"}],

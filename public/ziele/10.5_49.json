@@ -208,7 +208,6 @@
 ["node-14339016633",49.30251,10.57652,{"name":"Staatsgalerie in der Residenz Ansbach","tourism":"museum","wikidata":"Q51131600","wikipedia":"de:Staatsgalerie in der Residenz Ansbach"}],
 ["node-1454992104",49.06862,10.52611,{"name":"Hesselberg","natural":"peak","wikidata":"Q880238","wikipedia":"de:Hesselberg"}],
 ["node-1596090926",49.44127,10.95615,{"name":"Städtisches Museum Zirndorf","tourism":"museum","wikidata":"Q21035630","wikipedia":"de:Städtisches Museum Zirndorf","website":"https://museum.zirndorf.de/startseite","opening_hours":"Tu-Su 11:00-16:00; PH open"}],
-["node-1610637028",49.38983,10.54678,{"name":"Kanusportclub Ansbach","sport":"canoe"}],
 ["node-1963662321",49.35821,10.70063,{"name":"Schloß Bruckberg","historic":"castle","castle_type":"stately","wikidata":"Q41297259"}],
 ["node-2069160104",49.05314,10.63967,{"name":"Eiselberg","natural":"peak","wikidata":"Q30779821"}],
 ["node-2069748276",49.03851,10.67644,{"name":"Wachtlerberg","natural":"peak","wikidata":"Q20865243"}],
@@ -358,9 +357,7 @@
 ["way-275870264",49.11554,10.61371,{"name":"Großlellenfelder Moor","leisure":"nature_reserve","wikidata":"Q59393431"}],
 ["way-275871350",49.1789,10.68872,{"name":"Heglauer Wasen","leisure":"nature_reserve","wikidata":"Q59393371"}],
 ["way-275873907",49.18019,10.66904,{"name":"Kappelwasen","leisure":"nature_reserve","wikidata":"Q59393387"}],
-["way-27626338",49.09262,10.98855,{"name":"Bahn 2","leisure":"track","attraction":"summer_toboggan","sport":"toboggan"}],
 ["way-276297227",49.09422,10.59251,{"name":"Moosteile am Klarweiher","leisure":"nature_reserve","wikidata":"Q59393378"}],
-["way-27635615",49.09228,10.98826,{"name":"Bahn 1","leisure":"track","attraction":"summer_toboggan","sport":"toboggan"}],
 ["way-276454551",49.02353,10.54804,{"name":"Naßwiesen Lierenfeld","leisure":"nature_reserve","wikidata":"Q59393399"}],
 ["way-276460126",49.30948,10.51531,{"name":"Scheerweihergebiet bei Schalkhausen","leisure":"nature_reserve","wikidata":"Q59420266","wikipedia":"de:Scheerweihergebiet bei Schalkhausen"}],
 ["way-27855049",49.03157,10.9704,{"name":"Römermuseum","tourism":"museum","wikidata":"Q638502","website":"https://www.weissenburg.de/sehenswertes/roemermuseum-2266/","opening_hours":"Mar 15-Nov 15 Mo-Su,PH 10:00-17:00; Nov 16-Dec 30 Mo-Su,PH 10:00-12:30,14:00-17:00; Dec 24-Dec 26 off"}],
@@ -413,10 +410,6 @@
 ["way-751914475",49.2064,10.90319,{"name":"Pflugsmühle Minigolf","leisure":"miniature_golf","website":"https://www.pflugsmuehle.com/minigolf.html","opening_hours":"Apr-Sep: Mo-Fr 14:00+; Apr-Sep: Sa-Su,PH 10:00+; Oct-Mar: off"}],
 ["way-755688732",49.01781,10.7427,{"name":"Benediktinerkloster","historic":"monastery","wikidata":"Q98627714","wikipedia":"de:Kloster Heidenheim"}],
 ["way-830094338",49.05702,10.61381,{"name":"Stockaumühle","historic":"watermill","wikidata":"Q41367760","man_made":"watermill"}],
-["way-92445569",49.09342,10.98904,{"name":"Bahn 1","leisure":"track","attraction":"summer_toboggan","sport":"toboggan"}],
-["way-92445573",49.09265,10.98847,{"name":"Bahn 1","leisure":"track","attraction":"summer_toboggan","sport":"toboggan"}],
-["way-92445574",49.09384,10.98927,{"name":"Bahn 2","leisure":"track","attraction":"summer_toboggan","sport":"toboggan"}],
-["way-92445577",49.09335,10.98915,{"name":"Bahn 2","leisure":"track","attraction":"summer_toboggan","sport":"toboggan"}],
 ["way-95427867",49.4564,10.90894,{"name":"Kletterwald Weiherhof","leisure":"sports_centre","website":"https://www.kletterwald-weiherhof.de/","sport":"climbing_adventure"}],
 ["way-992249320",49.39829,10.60734,{"name":"Fränkischen Feldbahnmuseum","tourism":"museum","website":"https://wordpress.frankenfeldbahn.de"}]
 ]

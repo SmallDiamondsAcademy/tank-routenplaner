@@ -34,6 +34,7 @@
 ["node-12535162587",47.80033,7.6737,{"name":"Schloss","tourism":"viewpoint"}],
 ["node-1262587122",47.62778,7.91091,{"name":"Burg Werrach","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q2175499","wikipedia":"de:Ruine Werrach"}],
 ["node-12692733683",47.99679,7.84735,{"name":"Dokumentationszentrum Nationalsozialismus","tourism":"museum","website":"https://museen.freiburg.de/museen/dzns","opening_hours":"We-Su 10:00-17:00; Tu 10:00-19:00"}],
+["node-12768120899",47.84321,7.7096,{"name":"Burg Sulzburg","historic":"castle","ruins":"yes","castle_type":"defensive","access":"yes","wikidata":"Q965767","wikipedia":"de:Burg Sulzburg (Breisgau)"}],
 ["node-12834713768",47.59457,7.63253,{"name":"Landwirtschaftsmuseum","tourism":"museum","website":"https://www.museen-weil-am-rhein.de/landwirtschaftsmuseum.html","opening_hours":"Apr-Oct Su,PH 14:00-18:00"}],
 ["node-1286737960",47.56706,7.81183,{"name":"Aussichtspunkt auf neues Kraftwerk Rheinfelden","tourism":"viewpoint"}],
 ["node-12876975401",47.89243,7.83424,{"name":"Kohlerhof","tourism":"viewpoint"}],

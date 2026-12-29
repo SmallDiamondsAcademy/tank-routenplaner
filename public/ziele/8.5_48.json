@@ -66,7 +66,7 @@
 ["node-1465800974",48.16748,8.6256,{"name":"Stadtmuseum Rottweil","tourism":"museum","wikidata":"Q76631902","contact:website":"https://www.rottweil.de/de/Kultur+Tourismus/Sehens-+Erlebenswertes/Museen/Stadtmuseum","opening_hours":"Tu-Su 14:00-16:00"}],
 ["node-1493478641",48.03225,8.89363,{"name":"Espachfelsen","tourism":"viewpoint"}],
 ["node-1521310433",48.18372,8.92087,{"name":"Ruine der Burg Hossingen","historic":"ruins","ruins":"castle","wikidata":"Q1012500","wikipedia":"de:Burg Hossingen","opening_hours":"24/7"}],
-["node-1544279230",48.16931,8.62819,{"name":"Lorenzkapelle","tourism":"museum","historic":"chapel","wikidata":"Q107544152","contact:website":"http://www.lorenzkapelle-rottweil.de/","opening_hours":"2020 Jul-Oct Su[1,3] 14:00-16:00"}],
+["node-1544279230",48.16931,8.62819,{"name":"Lorenzkapelle","tourism":"museum","historic":"chapel","wikidata":"Q107544152","contact:website":"http://www.lorenzkapelle-rottweil.de/"}],
 ["node-1546107651",48.16806,8.62798,{"name":"Puppen- und Spielzeugmuseum","tourism":"museum","contact:website":"http://www.puppenmuseum.de/","opening_hours":"We-Fr 10:00-12:30,14:00-17:30; Sa 10:00-12:30; Su 14:00-17:00"}],
 ["node-1570179550",48.18543,8.94471,{"name":"Weichenwang","natural":"peak","wikidata":"Q2554873"}],
 ["node-1651228645",48.44731,8.68834,{"name":"Kugler","tourism":"viewpoint"}],
