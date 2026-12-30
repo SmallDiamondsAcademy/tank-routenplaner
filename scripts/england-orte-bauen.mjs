@@ -1,4 +1,5 @@
-// Baut die Kartendaten für /england: Läden zum gesunden Einkaufen (public/uk/orte/) und Ausflugsziele (public/uk/ziele/).
+// Baut die Kartendaten für /england: Läden zum gesunden Einkaufen (public/uk/orte/), Ausflugsziele (public/uk/ziele/) und
+// Tankstellen (public/uk/tanken/, ohne Preise).
 // Läuft monatlich bei GitHub (.github/workflows/england-karten.yml). Daten © OpenStreetMap-Mitwirkende, ODbL.
 // Aufruf: node scripts/england-orte-bauen.mjs <ordner> <datei.geojsonseq>
 import { createReadStream, mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,6 +11,8 @@ const JE_ART = 40; // höchstens so viele Ziele je Art und Kachel, die bekanntes
 const [ordner, datei] = process.argv.slice(2);
 const orte = new Map();
 const ziele = new Map();
+const tanken = new Map();
+const plz = new Map(); // Postleitzahl-Gebiet („B15“) → Lagen, für die Ortssuche
 
 function mitte(geometry) {
   let [w, s, e, n] = [180, 90, -180, -90];
@@ -27,6 +30,13 @@ for await (const roh of createInterface({ input: createReadStream(datei) })) {
   if (!zeile) continue;
   const f = JSON.parse(zeile);
   const t = f.properties;
+  const gebiet = /^([A-Z]{1,2}\d[A-Z\d]?)\s*\d[A-Z]{2}$/i.exec(String(t['addr:postcode'] || '').trim());
+  if (gebiet) { const o = gebiet[1].toUpperCase(); if (!plz.has(o)) plz.set(o, []); plz.get(o).push(mitte(f.geometry)); }
+  if (t.amenity === 'fuel' && (t.brand || t.name || t.operator) && !/^(private|no)$/.test(t.access || '')) {
+    const [lng, lat] = mitte(f.geometry);
+    lege(tanken, tile(lat, lng), { id: f.id, name: String(t.brand || t.name || t.operator).slice(0, 60), lat, lng });
+    continue;
+  }
   const laden = shopKind(t);
   const ziel = laden ? null : placeKind(t);
   if (!laden && !ziel) continue;
@@ -69,3 +79,7 @@ for (const [k, l] of ziele) {
 }
 schreibe('orte', orte, 1000);
 schreibe('ziele', ziele, 3000);
+schreibe('tanken', tanken, 4000);
+// Mitte (Median) der bekannten Adressen eines Gebiets
+const med = (l) => l.sort((a, b) => a - b)[Math.floor(l.length / 2)];
+writeFileSync(`${ordner}/orte/outcodes.json`, `${JSON.stringify(Object.fromEntries([...plz].sort(([a], [b]) => (a < b ? -1 : 1)).map(([o, l]) => [o, [med(l.map((x) => x[1])), med(l.map((x) => x[0]))]])))}\n`);

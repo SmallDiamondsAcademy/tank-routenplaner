@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pruefsumme, schuetze } from '../lib/england-zugang.js';
-import { kachelnAus, lage, titel } from '../lib/england-sprit.js';
+import { lage, stationsFrom, titel } from '../public/england/fuel-csv.js';
 import { placeKind, shopKind } from '../lib/england.js';
-import { bankHoliday, fromFuelRow, isoDay, rankFuel } from '../public/england/core.js';
+import { bankHoliday, isoDay, nearestFuel, rankFuel } from '../public/england/core.js';
 import { midnight, phase } from '../public/england/newyear.js';
 import { check, decrypt, encrypt, pack, unpack } from '../public/england/surprise-core.js';
 import { onRequestGet, onRequestPut } from '../functions/england/media.js';
@@ -65,14 +65,13 @@ test('England: Mitternacht gilt in London', () => {
 test('England: Spritpreise lesen, auch in Pfund oder Zehntelpence und mit vertauschter Lage', () => {
   const kopf = 'forecourts.node_id,forecourts.trading_name,forecourts.brand_name,forecourts.temporary_closure,forecourts.location.postcode,forecourts.location.latitude,forecourts.location.longitude,forecourts.fuel_price.E5,forecourts.fuel_price.E10,forecourts.fuel_price.B7S';
   const z = (id, lat, lng, e5, e10, b7, zu = 'false') => `${id},"SHELL, HIGH ST",SHELL,${zu},B15 2TT,${lat},${lng},${e5},${e10},${b7}`;
-  const r = kachelnAus([kopf, z('a', 52.47, -1.92, 160, 149.4, 182.9), z('b', -1.93, 52.46, '', 1.499, 1829), z('c', 52.4, -1.9, 160, 150, 180, 'true'), z('d', 0, 0, 1, 1, 1)].join('\r\n'));
-  assert.equal(r.anzahl, 2);
-  const alle = [...r.kacheln.values()].flat().map(fromFuelRow);
+  const alle = stationsFrom([kopf, z('a', 52.47, -1.92, 160, 149.4, 182.9), z('b', -1.93, 52.46, '', 1.499, 1829), z('c', 52.4, -1.9, 160, 150, 180, 'true'), z('d', 0, 0, 1, 1, 1)].join('\r\n'));
+  assert.equal(alle.length, 2);
   assert.deepEqual(alle.find((s) => s.id === 'b').prices, { E10: 149.9, B7: 182.9 });
-  assert.ok(r.outcodes.B15);
+  assert.equal(nearestFuel([{ name: 'BP', offKm: 0.5 }, { name: 'Tesco', offKm: 1 }])[0].name, 'Tesco');
   assert.equal(titel('TESCO EXTRA'), 'Tesco Extra');
   assert.equal(lage(1, 1), null);
-  assert.throws(() => kachelnAus('a,b\n1,2'), /fehlt/);
+  assert.throws(() => stationsFrom('a,b\n1,2'), /fehlt/);
 });
 test('England: günstigste Tankstelle zählt den Umweg mit', () => {
   const s = (id, preis, offKm) => ({ id, name: id, prices: { E10: preis }, offKm, alongKm: 1 });

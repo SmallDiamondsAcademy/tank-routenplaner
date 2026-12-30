@@ -1,6 +1,6 @@
 // Englischer Bereich: Oberfläche. Rechnen in core.js, Daten in data.js. Kein Name im Code: Er kommt mit dem persönlichen Link (hinter dem #).
-import { alongRoute, bankHoliday, chargesOn, dayChoices, FUELS, greeting, hint, hoursOn, isoDay, kindOf, mapsLink, milesText, minutesText, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES } from './core.js';
-import { findPlaces, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
+import { alongRoute, bankHoliday, chargesOn, dayChoices, FUELS, greeting, hint, hoursOn, isoDay, kindOf, mapsLink, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES } from './core.js';
+import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
 import { media, mediaUrl } from './media.js';
 import { left, midnight, phase, show, wakeSound } from './newyear.js';
@@ -199,9 +199,10 @@ df.addEventListener('submit', async (e) => {
     const coords = route?.coords || [a.coord];
     const kmSprit = b ? 3.2 : 8;
     const kmLaden = b ? 4 : 12;
-    const [sprit, laeden] = await Promise.all([near('sprit', coords, kmSprit), kinds.size ? near('orte', coords, kmLaden) : { items: [] }]);
+    const [preise, laeden] = await Promise.all([fuelPrices(), kinds.size ? near('orte', coords, kmLaden) : { items: [] }]);
     const range = df.range.value === '' ? null : Number(df.range.value);
-    const f = rankFuel(alongRoute(sprit.items, coords, kmSprit), { ...car, rangeMiles: range });
+    const f = rankFuel(alongRoute(preise || [], coords, kmSprit), { ...car, rangeMiles: range });
+    const ohne = preise ? [] : nearestFuel(alongRoute((await near('tanken', coords, kmSprit)).items, coords, kmSprit)).slice(0, 6);
     const jetzt = Date.now();
     const tempo = route ? route.durationMin / Math.max(1, route.distanceKm) : 0;
     const l = rankShops(alongRoute(laeden.items, coords, kmLaden), { kinds, arrive: (km) => new Date(jetzt + km * tempo * 60000) }).slice(0, 6);
@@ -210,13 +211,14 @@ df.addEventListener('submit', async (e) => {
     $('#drive-out').innerHTML = `${route ? `<div class="chips"><span class="chip">${milesText(route.distanceKm)}</span><span class="chip">${minutesText(route.durationMin)} without traffic</span></div>` : ''}
       ${erste ? `<div class="win"><p class="eyebrow">Best place to fill up</p><h3>${esc(erste.name)}</h3><p class="big">${erste.price.toFixed(1)}p <small>per litre</small></p>
         <p>${b ? `After ${milesText(erste.alongKm)}, ${milesText(erste.offKm)} off your way.` : `${milesText(erste.offKm)} from ${a.here ? 'you' : esc(a.label)}.`} ${f.saving >= 0.5 ? `You save about <strong>${pounds(f.saving)}</strong> on ${car.litres} litres compared with the average nearby.` : 'Prices are close together here, so any station is fine.'}</p><a class="go" href="${esc(mapsLink([erste]))}" target="_blank" rel="noopener">Take me there</a></div>`
+        : ohne.length ? `<h2 class="section-title">Fuel close to your way</h2><p class="note">I couldn’t get today’s official prices just now, so here are the stations close by. Supermarket pumps are often among the cheaper ones.</p><ul class="list">${ohne.map((s) => `<li><span class="lead-i">⛽</span><div><strong>${esc(s.name)}</strong><p>${b ? `After ${milesText(s.alongKm)} · ` : ''}${milesText(s.offKm)} ${b ? 'off your way' : 'away'}${s.supermarket ? ' · supermarket' : ''}</p></div><a class="nav" href="${esc(mapsLink([s]))}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.name)}">➤</a></li>`).join('')}</ul>`
         : `<p class="msg">${f.outOfRange ? 'None of the stations is safely within your range. Please fill up at the nearest one first.' : `No station with ${esc(FUELS[car.fuel])} close to your way.`}</p>`}
       <div class="map"></div>
       ${rest.length ? `<h2 class="section-title">Other good prices</h2><ul class="list">${rest.slice(0, 4).map(stationHtml).join('')}</ul>` : ''}
-      ${f.list.length ? `<p class="note">Prices as reported by the stations, updated ${new Date(sprit.stand).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}. The price at the pump counts.</p>` : ''}
+      ${f.list.length ? `<p class="note">Official prices as reported by the stations, updated twice a day. The price at the pump counts. Contains public sector information licensed under the Open Government Licence v3.0.</p>` : ''}
       ${kinds.size ? `<h2 class="section-title">Good food on the way</h2>${l.length ? `<ul class="list">${l.map((s) => ladenHtml(s, b)).join('')}</ul>` : '<p class="msg">Nothing open that I know of close to your way. Try more kinds of shops.</p>'}` : ''}
       ${chargesOn(coords).map((c) => `<div class="card"><h2>${esc(c.title)}</h2><p>${esc(c.text)} <a href="${c.url}" target="_blank" rel="noopener">Check your car</a>.</p></div>`).join('')}`;
-    karte($('#drive-out .map'), coords, [...(erste ? [{ ...erste, icon: '⛽', title: erste.name }] : []), ...l.map((s) => ({ ...s, icon: SHOPS[s.kind].icon, title: s.name }))]);
+    karte($('#drive-out .map'), coords, [...(erste ? [erste] : ohne).map((s) => ({ ...s, icon: '⛽', title: s.name })), ...l.map((s) => ({ ...s, icon: SHOPS[s.kind].icon, title: s.name }))]);
   } catch (err) { fehler('#drive-msg', err); } finally { knopf.disabled = false; }
 });
 
