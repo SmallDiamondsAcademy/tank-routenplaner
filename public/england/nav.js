@@ -2,6 +2,8 @@
 // an den Server gehen nur Start und Ziel der Strecke. Wird erst geladen, wenn jemand losfahren möchte.
 import { bearing, buildTrack, drehKante, dueTurnCall, haversineKm, kartenKurs, liveZoom, locate, naechsterWinkel, stepsAufStrecke, turnAngle } from '../live-core.js';
 import { minutesText } from './core.js';
+import { hush, prepare, rest, say } from './voice.js';
+import { carryClip, turnClips } from './voice-core.js';
 import { distText, kindOfTurn, nextTurn, offRoute, restMin, sayDist, sayName, sayTurn, turnText } from './nav-core.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,13 +36,7 @@ export function drive(stops, google) {
   const $ = (s) => el.querySelector(s);
   let [i, route, track, idx, km, gesagt, daneben, planeSeit, laeuft, karte, linie, punkt, letzter, kurs, winkel, laut, watch, wach, zuletzt, versuche, da] = [0, null, null, null, 0, new Set(), 0, 0, false, null, null, null, null, null, 0, true, null, null, -1, 0, false];
 
-  const stimme = () => speechSynthesis.getVoices().find((v) => /^en[-_]GB/i.test(v.lang)) || null;
-  const sag = (text) => {
-    if (!laut || !('speechSynthesis' in window)) return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-GB'; const v = stimme(); if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  };
+  const sag = (clips, text) => { if (laut) say(clips, text); };
   const info = (html) => { const x = $('.nv-info'); x.hidden = !html; x.innerHTML = html || ''; };
   const zweiter = `<a href="${esc(google)}" target="_blank" rel="noopener">Use Google Maps instead</a>`;
   const kopf = (icon, dreh, gross, text) => { $('.nv-top svg').innerHTML = `<g transform="rotate(${dreh} 24 24)">${ICON[icon]}</g>`; $('.nv-top strong').textContent = gross; const p = $('.nv-top p'); if (p.textContent !== text) p.textContent = text; };
@@ -59,10 +55,11 @@ export function drive(stops, google) {
       if (!res.ok || !r?.coords?.length) throw new Error('route');
       route = r; track = buildTrack(r.coords, r.distanceKm);
       route.steps = stepsAufStrecke(r.steps, track);
+      prepare(route.steps);
       idx = null; km = 0; daneben = 0; gesagt = new Set(); zuletzt = -1; da = false;
       zeichne();
       info(neu ? '' : `<p>Road signs always come first. Times don’t include traffic. Please keep this page open while you drive.</p>`);
-      if (!neu) { setTimeout(() => { if (offen && !da) info(''); }, 12000); sag(`Let’s go${ziel().name ? ` to ${sayName(ziel().name)}` : ''}. ${sayDist(r.distanceKm)}, about ${Math.max(1, Math.round(r.durationMin))} minutes.`); }
+      if (!neu) { setTimeout(() => { if (offen && !da) info(''); }, 12000); sag([['talk', 'go']], `Let’s go${ziel().name ? ` to ${sayName(ziel().name)}` : ''}. ${sayDist(r.distanceKm)}, about ${Math.max(1, Math.round(r.durationMin))} minutes.`); }
       zeige();
     } catch {
       if (!offen) return;
@@ -103,9 +100,9 @@ export function drive(stops, google) {
     kopf(kindOfTurn(s), kindOfTurn(s) === 'arrow' ? turnAngle(s.type) : 0, d < 0.015 ? 'Now' : distText(d), turnText(s, ziel().name));
     karteStellen(d);
     // Neu nach einem Abbiegen und lange geradeaus: kurz sagen, wie weit
-    if (zuletzt !== s.index) { const erst = zuletzt < 0; zuletzt = s.index; gesagt = new Set(); if (!erst && d > 2) { sag(`Carry on for ${sayDist(d)}.`); return; } }
+    if (zuletzt !== s.index) { const erst = zuletzt < 0; zuletzt = s.index; gesagt = new Set(); if (!erst && d > 2) { sag(carryClip(d), `Carry on for ${sayDist(d)}.`); return; } }
     const ruf = dueTurnCall(d, letzter.kmh, gesagt, { type: s.type, gapKm: s.gapKm });
-    if (ruf) { gesagt.add(ruf.id); if (ruf.id === 'jetzt') gesagt.add('demnaechst'); sag(sayTurn(s, { stage: ruf.id, distKm: d, ziel: ziel().name, single: ruf.single })); }
+    if (ruf) { gesagt.add(ruf.id); if (ruf.id === 'jetzt') gesagt.add('demnaechst'); sag(turnClips(s, { stage: ruf.id, distKm: d, single: ruf.single }), sayTurn(s, { stage: ruf.id, distKm: d, ziel: ziel().name, single: ruf.single })); }
   }
 
   function angekommen() {
@@ -113,7 +110,7 @@ export function drive(stops, google) {
     const name = ziel().name || 'your destination';
     const weiter = stops[i + 1];
     kopf('flag', 0, 'You’re here', name);
-    sag(`You have arrived at ${sayName(name)}. ${weiter ? 'Enjoy it, and take your time.' : 'Have a lovely time.'}`);
+    sag([['talk', weiter ? 'stop' : 'end']], `You have arrived at ${sayName(name)}. ${weiter ? 'Enjoy it, and take your time.' : 'Have a lovely time.'}`);
     $('.nv-rest').textContent = 'Arrived';
     info(weiter ? `<p>Take all the time you like. When you’re ready:</p><button type="button" class="go" data-weiter>On to ${esc(weiter.name || 'the next stop')}</button>` : '<button type="button" class="go" data-ende>Finish</button>');
   }
@@ -166,7 +163,7 @@ export function drive(stops, google) {
     if (!offen) return;
     offen = false;
     if (watch != null) navigator.geolocation.clearWatch(watch);
-    speechSynthesis?.cancel?.(); wach?.release?.();
+    rest(); wach?.release?.();
     removeEventListener('resize', groesse); removeEventListener('popstate', zurueck); document.removeEventListener('visibilitychange', sichtbar);
     karte?.remove(); el.remove(); delete document.body.dataset.driving; document.documentElement.classList.remove('nv-an');
     if (!vonZurueck && history.state?.nv) history.back();
@@ -176,7 +173,7 @@ export function drive(stops, google) {
     const b = e.target.closest('button');
     if (!b) return;
     if ('ende' in b.dataset) ende();
-    if ('ton' in b.dataset) { laut = !laut; if (!laut) speechSynthesis?.cancel?.(); b.setAttribute('aria-pressed', String(laut)); b.innerHTML = laut ? '🔊<small>Voice on</small>' : '🔇<small>Voice off</small>'; }
+    if ('ton' in b.dataset) { laut = !laut; if (!laut) hush(); b.setAttribute('aria-pressed', String(laut)); b.innerHTML = laut ? '🔊<small>Voice on</small>' : '🔇<small>Voice off</small>'; }
     if ('neu' in b.dataset) { info('<p>Looking for the way …</p>'); plane(); }
     if ('gps' in b.dataset) { info('<p>Finding out where you are …</p>'); gps(); }
     if ('weiter' in b.dataset) { i++; route = null; versuche = 0; info('<p>Looking for the way …</p>'); plane(); }

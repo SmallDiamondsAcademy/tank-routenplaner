@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { pruefsumme, schuetze } from '../lib/england-zugang.js';
 import { lage, stationsFrom, titel } from '../public/england/fuel-csv.js';
 import { placeKind, shopKind } from '../lib/england.js';
@@ -12,6 +12,7 @@ import { onRequestGet, onRequestPut } from '../functions/england/media.js';
 import { deviceOf, fullUrl, stepsHtml } from '../public/england/install.js';
 import { at, BEAT, FINALE, LENGTH, SCENES, sceneAt, score } from '../public/england/score.js';
 import { distText, nextTurn, offRoute, sayDist, sayTurn, turnText } from '../public/england/nav-core.js';
+import { CARRY, carryClip, distKey, needed, roadOf, turnClips } from '../public/england/voice-core.js';
 import { greeting, wish } from '../public/england/core.js';
 import { manifest } from '../lib/england-zugang.js';
 
@@ -156,4 +157,21 @@ test('England: Datenschutz und Impressum auf Englisch, überall verlinkt, nichts
   for (const s of [start, app]) { assert.match(s, /href="\/england\/privacy"/); assert.doesNotMatch(s, /datenschutz\.html|impressum\.html/); }
   assert.equal((await ruf('/england/privacy')).status, 404);
   assert.equal((await ruf('/england/privacy', G)).status, 200);
+});
+test('England: Zu jeder Ansage gibt es eine Aufnahme', async () => {
+  const ordner = new URL('../public/england/voice/', import.meta.url);
+  const dateien = new Set(await readdir(ordner));
+  const pakete = {};
+  const da = async ([p, k]) => (p === 'road' ? dateien.has(`${k}.mp3`) : Boolean((pakete[p] ||= JSON.parse(await readFile(new URL(`${p}.json`, ordner), 'utf8')))[k]));
+  const schritte = [0, 1, 2, 3, 4, 5, 9, 10, 12, 13].map((type) => ({ type, name: 'Portway, A38' })).concat([undefined, 1, 5, 10, 14].map((exit) => ({ type: 7, exit, name: 'M6' })));
+  for (const s of schritte) for (const single of [true, false]) for (const [stage, distKm] of [['jetzt', 0.05], ...[0.01, 0.1, 0.2, 0.3, 0.45, 0.594, 0.6, 0.9, 1.5, 3].map((d) => ['demnaechst', d])]) {
+    for (const c of turnClips(s, { stage, distKm, single })) assert.ok(await da(c), `${c}`);
+  }
+  for (const v of CARRY) assert.ok(await da(['talk', `c${v}`]));
+  for (const k of ['go', 'end', 'stop']) assert.ok(await da(['talk', k]));
+  assert.deepEqual(['Portway, A509', 'Portway, A38', 'A38(M)', 'M6', 'A4146', 'High Street', 'B4100'].map(roadOf), ['', 'A38', 'A38M', 'M6', '', '', '']);
+  assert.deepEqual([0.0914, 0.4572, 0.8047, 1.6].map(distKey), ['y100', 'y500', 'm2', 'm4']);
+  assert.deepEqual(carryClip(19.4), [['talk', 'c48']]);
+  assert.deepEqual(turnClips({ type: 7, exit: 2, name: 'M6' }, { stage: 'frueh', distKm: 0.8 }), [['7-2', 'm2+'], ['road', 'M6']]);
+  assert.deepEqual(needed([{ type: 11, name: 'A38' }, { type: 0, name: 'A38' }, { type: 10 }]), { packs: ['talk', '0', '10'], roads: ['A38'] });
 });

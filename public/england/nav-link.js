@@ -1,5 +1,6 @@
 // Links zum Losfahren: öffnen die eigene Navigation. Lässt sie sich nicht laden, führt der Link zu Google Maps.
 import { mapsLink } from './core.js';
+import { wake } from './voice.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** Attribute für ein <a>. `stops` = [{ lat, lng, name }] */
@@ -10,7 +11,7 @@ document.addEventListener('click', async (e) => {
   if (!a) return;
   e.preventDefault();
   // iPhone: Die Stimme muss direkt beim Tippen einmal anlaufen, sonst bleibt sie stumm.
-  if ('speechSynthesis' in window) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
+  wake();
   try {
     const { drive } = await import('./nav.js');
     drive(JSON.parse(a.dataset.nav).map(([lat, lng, name]) => ({ lat, lng, name })), a.href);
