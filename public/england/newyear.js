@@ -5,11 +5,11 @@ import { read } from './store.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** Mitternacht in London = 0 Uhr UTC im Winter, egal wo das Gerät steht. */
-export const midnight = (now = new Date()) => { const j = now.getUTCFullYear(); return new Date(Date.UTC(now.getUTCMonth() === 0 && now.getUTCDate() <= 3 ? j : j + 1, 0, 1)); };
-/** 'before' (30. und 31. Dezember), 'after' (bis 3. Januar) oder null */
+export const midnight = (now = new Date()) => { const j = now.getUTCFullYear(); return new Date(Date.UTC(now.getUTCMonth() === 0 ? j : j + 1, 0, 1)); };
+/** 'before' (30. und 31. Dezember), 'after' (bis 3. Januar), 'late' (Rest des Januars, damit es niemand verpasst) oder null */
 export function phase(now = new Date()) {
   const h = (now - midnight(now)) / 3600000;
-  return h < 0 && h > -48 ? 'before' : h >= 0 && h < 72 ? 'after' : null;
+  return h < 0 && h > -48 ? 'before' : h >= 0 && h < 72 ? 'after' : h >= 72 && now.getUTCMonth() === 0 ? 'late' : null;
 }
 export const left = (now = new Date()) => { const s = Math.max(0, Math.ceil((midnight(now) - now) / 1000)); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, '0')); };
 
@@ -48,9 +48,8 @@ function knall(nach) {
 
 // ---------- Schau ----------
 let offen = null;
-export async function show() {
+export async function show(name = read().name) {
   if (offen) return;
-  const { name } = read();
   const el = document.createElement('div');
   el.className = 'ny';
   el.setAttribute('role', 'dialog');

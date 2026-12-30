@@ -3,6 +3,7 @@ import { distKm, PLACES, SHOPS } from './core.js';
 import { findPlaces, near } from './data.js';
 import { esc, fill, letterHtml, stopsHtml } from './letter.js';
 import { media, mediaUrl, newId, upload } from './media.js';
+import { show, wakeSound } from './newyear.js';
 import { scene } from './scene.js';
 import { cleanUrl } from './store.js';
 import { check, makeLink, MAX_PICS, MAX_STOPS, OCCASIONS } from './surprise-core.js';
@@ -142,3 +143,4 @@ $('#media').addEventListener('change', async (e) => {
   melde('#media-msg', 'Wird verschlüsselt und hochgeladen …');
   try { await upload(m, m === 'photo' ? await ohneOrt(file) : file, lies().gast); melde('#media-msg', `${WAS[m]} ist jetzt in ihrem Bereich. Es kann eine Minute dauern, bis es erscheint.`); } catch (err) { melde('#media-msg', err.message, true); }
 });
+$('#preview').addEventListener('click', () => { wakeSound(); show(f.to.value.trim()); });
