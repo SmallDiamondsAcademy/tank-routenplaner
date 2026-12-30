@@ -2,6 +2,7 @@
 // Was man zuletzt gemacht hat, steht beim nächsten Mal groß an erster Stelle. Gemerkt wird das nur auf diesem Gerät.
 import { leseName, tagesgruss } from './spitzname.js';
 import { istSchneezeit } from './schnee-core.js';
+import { silvesterGruss } from './silvester-core.js';
 import { ANLAESSE, baldAnlass } from './geschenk-core.js';
 import { BEREICHE, bereichAus } from './teilen-bereiche.js';
 
@@ -58,8 +59,11 @@ function init() {
   const liste = el.querySelector('.vorhaben-liste');
   document.body.classList.toggle('winter', istSchneezeit());
 
-  const zeige = () => {
-    document.querySelector('#start-gruss').textContent = startGruss(leseName());
+  const zeige = (e) => {
+    const d = e?.type === 'tankplaner:neujahr' ? e.detail : new Date();
+    const h = d.getHours();
+    document.querySelector('#start-gruss').textContent = globalThis.goldrouteFest?.istSilvesterzeit(d)
+      ? silvesterGruss(d, leseName(), h < 5 ? 'Hallo' : tagesgruss(h)) : startGruss(leseName());
     const bald = baldAnlass();
     if (bald) document.querySelector('#start-schenken').textContent = bald.tage ? `Am ${bald.datum.getDate()}.${bald.datum.getMonth() + 1}. ist ${ANLAESSE[bald.id].label}` : `Heute ist ${ANLAESSE[bald.id].label}`;
     const zuletzt = lies();
@@ -101,6 +105,7 @@ function init() {
   }, true);
 
   window.addEventListener('spitzname', zeige);
+  window.addEventListener('tankplaner:neujahr', zeige);
   window.addEventListener('tankplaner:tab', (e) => { if (e.detail === 'start') zeige(); });
   zeige();
 

@@ -58,7 +58,9 @@ function male(jetzt) {
   const s = Math.min(ms, 100) / 1000; // nach einer Pause nicht springen
   const kante = kopf.getBoundingClientRect().bottom;
   // Weiß sieht man nur auf dunklem Grund; auf Elfenbein fallen die Flocken in zartem Eisblau.
-  const unten = dunkel.matches ? '#ffffff' : '#8fa9b8';
+  // An Silvester rieselt Goldglitzer statt Schnee.
+  const gold = document.documentElement.classList.contains('silvester');
+  const unten = gold ? '#d3a23f' : dunkel.matches ? '#ffffff' : '#8fa9b8';
   ctx.clearRect(0, 0, breite, hoehe);
   for (let i = 0; i < flocken.length; i += 1) {
     let f = flocken[i];
@@ -67,7 +69,7 @@ function male(jetzt) {
     if (f.y > hoehe + 8) { f = neueFlocke(true); flocken[i] = f; }
     const imKopf = f.y < kante;
     ctx.globalAlpha = imKopf ? f.deckung : f.deckung * 0.6;
-    ctx.fillStyle = imKopf ? '#ffffff' : unten;
+    ctx.fillStyle = !imKopf ? unten : gold ? '#ffe3a0' : '#ffffff';
     ctx.beginPath();
     ctx.arc(f.x + Math.sin(f.phase) * f.schwung, f.y, f.r, 0, Math.PI * 2);
     ctx.fill();
@@ -105,10 +107,13 @@ function setup() {
   const anwenden = () => {
     const an = schneitEs(wahl, wenigerBewegung.matches);
     knopf.setAttribute('aria-pressed', String(an));
-    knopf.title = an ? 'Schnee ausschalten' : 'Schnee einschalten';
+    const was = document.documentElement.classList.contains('silvester') ? 'Feuerwerk und Goldglitzer' : 'Schnee';
+    knopf.title = `${was} ${an ? 'aus' : 'ein'}schalten`;
+    knopf.setAttribute('aria-label', was);
     document.documentElement.classList.toggle('schneit', an);
     if (an && !document.body.classList.contains('live-on')) start();
     else stopp();
+    window.dispatchEvent(new CustomEvent('tankplaner:schnee'));
   };
 
   knopf.hidden = false;

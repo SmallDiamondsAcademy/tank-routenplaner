@@ -42,6 +42,8 @@
   <link rel="stylesheet" href="/ueberraschung.css">
   <link rel="stylesheet" href="/strecken.css">
   <link rel="stylesheet" href="/einfuehrung.css">
+  <link rel="stylesheet" href="/silvester.css">
+  <script src="/festkleid.js"></script>
 </head>
 <body data-ansicht="start">
   <header class="top">
@@ -71,6 +73,12 @@
       </div>
     </div>
     <div class="start-kopf">
+      <div id="silvester" class="sv" role="img" hidden>
+        <p class="sv-titel sv-noch">Countdown bis</p>
+        <strong class="sv-jahr"></strong>
+        <span class="sv-da">Schön, dass wir uns wiedersehen!</span>
+        <div class="sv-uhr"><span><b data-u="tage">0</b><i data-u-tage>Tage</i></span><span><b data-u="std">00</b>Std.</span><span><b data-u="min">00</b>Min.</span><span><b data-u="sek">00</b>Sek.</span></div>
+      </div>
       <p id="start-gruss" class="start-gruss">Schön, dass du da bist.</p>
       <h2 id="start-frage">Wie kann ich dich heute <em>unterstützen?</em></h2>
     </div>
@@ -777,5 +785,6 @@
   <script type="module" src="/betrieb.js"></script>
   <script type="module" src="/einfuehrung.js"></script>
   <script type="module" src="/schnee.js"></script>
+  <script type="module" src="/silvester.js"></script>
 </body>
 </html>
