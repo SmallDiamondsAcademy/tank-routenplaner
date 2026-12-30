@@ -3,7 +3,7 @@ import { kv } from '../../lib/alarm-store.js';
 
 // Foto, Film und Song des geschützten Bereichs. Sie liegen verschlüsselt im KV-Speicher, nie im Repository: Der Schlüssel entsteht im
 // Browser aus dem Zugangscode (public/england/media.js). Lesen darf, wer den Link hat (_middleware.js), ablegen nur der Absender.
-const NAMEN = new Set(['photo', 'film', 'song']);
+const NAMEN = new Set(['photo', 'film', 'song', 'midnight']);
 const BEILAGE = /^g-[a-z0-9]{20}$/; // Bild oder Musik zu einer einzelnen Überraschung
 const MAX = 24 * 1024 * 1024; // ein KV-Wert darf höchstens 25 MB groß sein
 const key = (name) => `england:${name}`;
