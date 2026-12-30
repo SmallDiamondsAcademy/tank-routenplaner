@@ -20,6 +20,7 @@ export function csv(text) {
   return out;
 }
 
+const MAX_TAGE = 45;
 const SORTEN = { E10: 'E10', E5: 'E5', B7: 'B7S', B7P: 'B7P' };
 const klein = new Set(['and', 'of', 'the', 'on', 'at', 'in']);
 /** „TESCO EXTRA, BIRMINGHAM“ → „Tesco Extra, Birmingham“; Kürzel wie BP, MFG, M6 bleiben. */
@@ -38,7 +39,7 @@ export function lage(a, b) {
 }
 
 /** → [{ id, lat, lng, name, postcode, motorway, prices }] */
-export function stationsFrom(text) {
+export function stationsFrom(text, now = Date.now()) {
   const [kopf, ...zeilen] = csv(text);
   const namen = kopf.map((k) => k.trim().toLowerCase());
   const spalte = (...enden) => {
@@ -53,6 +54,10 @@ export function stationsFrom(text) {
   const preis = Object.fromEntries(Object.entries(SORTEN).map(([k, v]) => [k, spalte(`fuel_price.${v.toLowerCase()}`, v.toLowerCase())]));
   if (preis.E10 < 0 || preis.B7 < 0) throw new Error(`Preisspalten fehlen. Vorhanden: ${namen.slice(0, 60).join(', ')}`);
   const wahr = (z, i) => i >= 0 && /^(true|1|yes)$/i.test(z[i] || '');
+  // Manche Preise gelten laut Datei seit Monaten: die stimmen an der Säule nicht mehr.
+  const wann = (v, n) => [spalte(`${n}.${v.toLowerCase()}`)].filter((i) => i >= 0);
+  const zeiten = Object.fromEntries(Object.entries(SORTEN).map(([k, v]) => [k, [...wann(v, 'price_submission_timestamp'), ...wann(v, 'price_change_effective_timestamp')]]));
+  const alt = (z, k) => zeiten[k].some((i) => now - Date.parse(z[i].replace(/\s*\(.*$/, '')) > MAX_TAGE * 864e5);
   const out = [];
   const da = new Set();
   for (const z of zeilen) {
@@ -61,7 +66,7 @@ export function stationsFrom(text) {
     if (!ort || !id || da.has(id) || wahr(z, s.zu) || wahr(z, s.weg)) continue;
     const prices = {};
     // Pence je Liter. Manche Betreiber melden Pfund (1,459) oder Zehntelpence (1459).
-    for (const [k, i] of Object.entries(preis)) { let p = i < 0 ? NaN : Number(z[i]); if (p > 0.8 && p < 3.5) p *= 100; else if (p > 800 && p < 3500) p /= 10; if (p > 80 && p < 350) prices[k] = Math.round(p * 10) / 10; }
+    for (const [k, i] of Object.entries(preis)) { let p = i < 0 ? NaN : Number(z[i]); if (p > 0.8 && p < 3.5) p *= 100; else if (p > 800 && p < 3500) p /= 10; if (p > 80 && p < 350 && !alt(z, k)) prices[k] = Math.round(p * 10) / 10; }
     if (!Object.keys(prices).length) continue;
     da.add(id);
     const marke = titel(z[s.marke] || '');

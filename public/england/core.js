@@ -86,8 +86,10 @@ export function alongRoute(items, coords, maxKm) {
 }
 
 // ---------- Sprit ----------
+/** Bei Costco tankt nur, wer Mitglied ist: kein guter Tipp. */
+const fuerAlle = (s) => !/costco/i.test(s.name);
 /** Ohne Preise (die amtliche Quelle antwortet nur in Großbritannien): Tankstellen nah am Weg, Supermärkte und kleine Umwege zuerst. */
-export const nearestFuel = (stations) => stations.map((s) => ({ ...s, supermarket: /tesco|asda|sainsbury|morrisons|costco/i.test(s.name) })).sort((a, b) => a.offKm - (a.supermarket ? 1 : 0) - (b.offKm - (b.supermarket ? 1 : 0)));
+export const nearestFuel = (stations) => stations.filter(fuerAlle).map((s) => ({ ...s, supermarket: /tesco|asda|sainsbury|morrisons/i.test(s.name) })).sort((a, b) => a.offKm - (a.supermarket ? 1 : 0) - (b.offKm - (b.supermarket ? 1 : 0)));
 
 /**
  * Tankstellen nach echten Kosten: Füllung plus Sprit für den Umweg (hin und zurück, Straße ≈ 1,3 × Luftlinie).
@@ -95,7 +97,7 @@ export const nearestFuel = (stations) => stations.map((s) => ({ ...s, supermarke
  * → { list, average, saving } ; saving = Ersparnis der besten gegenüber dem Durchschnitt, in Pfund.
  */
 export function rankFuel(stations, { fuel = 'E10', litres = 40, mpg = 45, rangeMiles = null } = {}) {
-  const mit = stations.filter((s) => s.prices?.[fuel] > 0);
+  const mit = stations.filter((s) => s.prices?.[fuel] > 0 && fuerAlle(s));
   if (!mit.length) return { list: [], average: null, saving: 0, outOfRange: 0 };
   const average = mit.reduce((n, s) => n + s.prices[fuel], 0) / mit.length;
   const jeKm = LITER_JE_GALLONE / mpg / KM_JE_MEILE;
@@ -130,11 +132,12 @@ export const SEASON = [
 const RANG = { farm: 2, market: 1.5, greengrocer: 1.5, wholefood: 1, fish: 1, honey: 0.5 };
 /** Läden an der Strecke, die besten zuerst: Art, Angaben, offen bei Ankunft, wenig Umweg. Sicher geschlossene fallen heraus. */
 export function rankShops(shops, { kinds = null, arrive = () => new Date() } = {}) {
+  const da = new Set(); // derselbe Laden steht manchmal doppelt in der Karte, und Filialen brauchen nur einen Platz
   return shops.filter((s) => !kinds?.size || kinds.has(s.kind)).map((s) => {
     const when = arrive(s.alongKm);
     const open = openAt(s.hours, when);
     return { ...s, open, when, score: (RANG[s.kind] || 0) + (s.organic ? 1 : 0) + (s.web ? 0.5 : 0) + (open === true ? 2 : 0) - s.offKm * 0.5 };
-  }).filter((s) => s.open !== false).sort((a, b) => b.score - a.score);
+  }).filter((s) => s.open !== false).sort((a, b) => b.score - a.score).filter((s) => { const n = s.name.toLowerCase(); if (da.has(n)) return false; da.add(n); return true; });
 }
 
 // ---------- Zeiten ----------

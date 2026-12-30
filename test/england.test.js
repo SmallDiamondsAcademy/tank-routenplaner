@@ -69,6 +69,9 @@ test('England: Spritpreise lesen, auch in Pfund oder Zehntelpence und mit vertau
   assert.equal(alle.length, 2);
   assert.deepEqual(alle.find((s) => s.id === 'b').prices, { E10: 149.9, B7: 182.9 });
   assert.equal(nearestFuel([{ name: 'BP', offKm: 0.5 }, { name: 'Tesco', offKm: 1 }])[0].name, 'Tesco');
+  const mitZeit = (tag) => stationsFrom(`node_id,trading_name,postcode,latitude,longitude,fuel_price.E10,price_change_effective_timestamp.E10,fuel_price.B7S\nx,A,B1 1AA,52.4,-1.9,128.9,"${tag} 2026 13:36:09 GMT+0000 (Coordinated Universal Time)",170`, Date.UTC(2026, 11, 30))[0].prices;
+  assert.deepEqual(mitZeit('Wed Dec 16'), { E10: 128.9, B7: 170 });
+  assert.deepEqual(mitZeit('Tue Mar 03'), { B7: 170 });
   assert.equal(titel('TESCO EXTRA'), 'Tesco Extra');
   assert.equal(lage(1, 1), null);
   assert.throws(() => stationsFrom('a,b\n1,2'), /fehlt/);
@@ -77,6 +80,7 @@ test('England: günstigste Tankstelle zählt den Umweg mit', () => {
   const s = (id, preis, offKm) => ({ id, name: id, prices: { E10: preis }, offKm, alongKm: 1 });
   const { list } = rankFuel([s('nah', 150, 0.1), s('weit', 149.8, 3)], { fuel: 'E10', litres: 40, mpg: 45 });
   assert.equal(list[0].id, 'nah');
+  assert.equal(rankFuel([s('Costco Leeds', 130, 0), s('nah', 150, 0)]).list.length, 1);
 });
 test('England: Ketten, Privates und Geschlossenes bleiben draußen', () => {
   assert.equal(shopKind({ shop: 'farm', name: 'Hill Farm' }), 'farm');
