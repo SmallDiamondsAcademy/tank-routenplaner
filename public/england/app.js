@@ -4,7 +4,7 @@ import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor
 import { installCard, linkManifest } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
 import { media, mediaUrl } from './media.js';
-import { left, midnight, phase, show, wakeSound } from './newyear.js';
+import { clockHtml, COUNTDOWN, left, midnight, phase, show, wakeSound } from './newyear.js';
 import { light, scene } from './scene.js';
 import { cleanUrl, keep, nameCookie, read, write } from './store.js';
 import { codeFrom, load, locked } from './surprise-core.js';
@@ -103,10 +103,10 @@ function silvester() {
     if (!read().fireworks && read().welcome) { write({ fireworks: true }); show(); }
     return;
   }
-  el.innerHTML = '<div class="win"><p class="eyebrow">New Year’s Eve</p><h3>Something will light up at midnight</h3><div class="clock" role="timer"></div><p>Keep this page open and turn the sound up. Or come back later, it waits for you.</p></div>';
+  el.innerHTML = COUNTDOWN;
   const tick = () => {
     if (phase() !== 'before') { write({ fireworks: true }); silvester(); show(); return; }
-    $('.clock', el).innerHTML = left().map((x, i) => `<span>${x}<small>${['hours', 'minutes', 'seconds'][i]}</small></span>`).join('');
+    $('.clock', el).innerHTML = clockHtml(left());
   };
   tick();
   uhr = setInterval(tick, 1000);

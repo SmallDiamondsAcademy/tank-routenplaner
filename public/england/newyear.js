@@ -17,6 +17,8 @@ export const left = (now = new Date()) => { const s = Math.max(0, Math.ceil((mid
 let ton = null;
 /** Browser erlauben Ton erst nach einem Tippen. Deshalb beim ersten Tippen vorbereiten. */
 export function wakeSound() {
+  // iPhone: sonst schweigt das Feuerwerk, wenn der Stummschalter an der Seite an ist.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* älteres iPhone */ }
   const A = globalThis.AudioContext || globalThis.webkitAudioContext;
   if (!A) return;
   ton ||= new A();
@@ -44,6 +46,27 @@ function knall(nach) {
   o.connect(g).connect(ton.destination); o.start(t); o.stop(t + 0.75);
   spiel('lowpass', 900, 60, laut * 0.9, 1.5, t);
   if (Math.random() < 0.5) for (let i = 0; i < 16; i++) spiel('highpass', 3200, 5200, 0.05 + Math.random() * 0.07, 0.05, t + 0.35 + Math.random() * 1.3); // Knistern
+}
+
+// ---------- Countdown ----------
+export const clockHtml = (zahlen) => zahlen.map((x, i) => `<span>${x}<small>${['hours', 'minutes', 'seconds'][i]}</small></span>`).join('');
+export const COUNTDOWN = '<div class="win"><p class="eyebrow">New Year’s Eve</p><h3>Something will light up at midnight</h3><div class="clock" role="timer"></div><p>Keep this page open and turn the sound up. Or come back later, it waits for you.</p></div>';
+/** Vorschau für den Absender: die letzten zehn Sekunden, dann das Feuerwerk. Merkt sich nichts. Nur nach einem Tippen, sonst bleibt es stumm. */
+export function preview(name) {
+  wakeSound();
+  mediaUrl('photo'); // schon laden, damit das Foto pünktlich da ist
+  const el = document.createElement('div');
+  el.className = 'ny';
+  el.innerHTML = `<div class="ny-in"><div style="text-align:left;width:min(100%,420px)">${COUNTDOWN}</div></div>`;
+  document.body.append(el);
+  const ende = Date.now() + 10000;
+  const tick = () => {
+    const s = Math.ceil((ende - Date.now()) / 1000);
+    if (s <= 0) { clearInterval(uhr); show(name); el.remove(); return; }
+    el.querySelector('.clock').innerHTML = clockHtml(['00', '00', String(s).padStart(2, '0')]);
+  };
+  const uhr = setInterval(tick, 200);
+  tick();
 }
 
 // ---------- Schau ----------

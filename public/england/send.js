@@ -3,7 +3,7 @@ import { distKm, PLACES, SHOPS } from './core.js';
 import { findPlaces, near } from './data.js';
 import { esc, fill, letterHtml, stopsHtml } from './letter.js';
 import { media, mediaUrl, newId, upload } from './media.js';
-import { show, wakeSound } from './newyear.js';
+import { preview } from './newyear.js';
 import { scene } from './scene.js';
 import { cleanUrl } from './store.js';
 import { check, makeLink, MAX_PICS, MAX_STOPS, OCCASIONS } from './surprise-core.js';
@@ -14,9 +14,10 @@ const lies = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
 const merke = (x) => { try { localStorage.setItem(KEY, JSON.stringify({ ...lies(), ...x })); } catch { /* egal */ } };
 cleanUrl();
 // Link: /england/send?k=<Absender>#<Gast-Code>~<für>~<von>. Der Gast-Code kommt in die fertigen Links, damit sie sich überall öffnen.
+let vorschau = false;
 try {
-  const [gast, to = '', from = ''] = decodeURIComponent(location.hash.slice(1)).split('~');
-  if (/^[A-Za-z0-9]{20}$/.test(gast)) { merke({ gast, to, from }); history.replaceState(null, '', location.pathname); }
+  const [gast, to = '', from = '', was = ''] = decodeURIComponent(location.hash.slice(1)).split('~');
+  if (/^[A-Za-z0-9]{20}$/.test(gast)) { merke({ gast, to, from }); vorschau = was === 'preview'; history.replaceState(null, '', location.pathname); }
 } catch { /* unlesbar */ }
 // Damit die Vorschau hier dieselben verschlüsselten Bilder öffnen kann.
 if (lies().gast) try { localStorage.setItem('goldroute-england-code', lies().gast); } catch { /* dann ohne Vorschau */ }
@@ -143,4 +144,12 @@ $('#media').addEventListener('change', async (e) => {
   melde('#media-msg', 'Wird verschlüsselt und hochgeladen …');
   try { await upload(m, m === 'photo' ? await ohneOrt(file) : file, lies().gast); melde('#media-msg', `${WAS[m]} ist jetzt in ihrem Bereich. Es kann eine Minute dauern, bis es erscheint.`); } catch (err) { melde('#media-msg', err.message, true); }
 });
-$('#preview').addEventListener('click', () => { wakeSound(); show(f.to.value.trim()); });
+$('#preview').addEventListener('click', () => preview(f.to.value.trim()));
+// Link mit …~preview: gleich der Startknopf in groß. Ein Tipp muss sein, sonst erlaubt das Handy keinen Ton.
+if (vorschau) {
+  const g = document.createElement('div');
+  g.className = 'gate';
+  g.innerHTML = '<div class="gate-in"><p class="eyebrow" style="color:var(--gold)">Vorschau</p><h1>Mitternacht in England</h1><p>Zehn Sekunden Countdown, dann siehst du genau das, was sie sieht. Mach den Ton an.</p><button type="button" class="go">Starten</button></div>';
+  document.body.append(g);
+  g.querySelector('button').addEventListener('click', () => { g.remove(); preview(f.to.value.trim()); });
+}
