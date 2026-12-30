@@ -70,6 +70,7 @@ export async function stayAwake() {
   try { wach = await navigator.wakeLock.request('screen'); wach.addEventListener('release', () => { wach = null; }); } catch { wach = null; }
 }
 let rauschen;
+let presse; // fängt die Spitzen ab, wenn viele Raketen zugleich platzen, sonst kratzt es im Handylautsprecher
 function knall(nach, staerke = 1) {
   if (!ton || ton.state !== 'running') return;
   if (!rauschen) {
@@ -77,18 +78,24 @@ function knall(nach, staerke = 1) {
     const d = rauschen.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
+  if (!presse) {
+    presse = ton.createDynamicsCompressor();
+    presse.threshold.value = -20; presse.knee.value = 6; presse.ratio.value = 16; presse.attack.value = 0.001; presse.release.value = 0.18;
+    const leiser = ton.createGain(); leiser.gain.value = 0.42; // der Kompressor hebt von selbst an
+    presse.connect(leiser).connect(ton.destination);
+  }
   const t = ton.currentTime + nach;
   const spiel = (typ, f1, f2, laut, dauer, start) => {
     const q = ton.createBufferSource(); const fi = ton.createBiquadFilter(); const g = ton.createGain();
     q.buffer = rauschen; fi.type = typ; fi.frequency.setValueAtTime(f1, start); fi.frequency.exponentialRampToValueAtTime(f2, start + dauer);
     g.gain.setValueAtTime(laut, start); g.gain.exponentialRampToValueAtTime(0.0008, start + dauer);
-    q.connect(fi).connect(g).connect(ton.destination); q.start(start, Math.random()); q.stop(start + dauer);
+    q.connect(fi).connect(g).connect(presse); q.start(start, Math.random()); q.stop(start + dauer);
   };
   const laut = (0.35 + Math.random() * 0.4) * staerke;
   const o = ton.createOscillator(); const g = ton.createGain();
   o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(30, t + 0.5);
   g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.7);
-  o.connect(g).connect(ton.destination); o.start(t); o.stop(t + 0.75);
+  o.connect(g).connect(presse); o.start(t); o.stop(t + 0.75);
   spiel('lowpass', 900, 60, laut * 0.9, 1.5, t);
   if (Math.random() < 0.5) for (let i = 0; i < 16; i++) spiel('highpass', 3200, 5200, (0.05 + Math.random() * 0.07) * staerke, 0.05, t + 0.35 + Math.random() * 1.3); // Knistern
 }
