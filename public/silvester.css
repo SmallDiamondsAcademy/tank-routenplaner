@@ -1,0 +1,76 @@
+/* ---------- Silvesterkleid (30.12. bis 3.1., festkleid.js): Mitternachtsblau statt Smaragd, Gold bleibt ---------- */
+.silvester {
+  --ink: #0b1030; --ink-2: #1a2154;
+  --brand-900: #070a22; --brand-800: #0f1640; --brand-700: #26317a; --brand-600: #333f92; --brand-500: #4854ab;
+  --gold: #f0cf86;
+  --accent: #333e8c; --accent-strong: #1f2867; --accent-soft: #eaebf6; --accent-line: #ccd0e8;
+  --bg: #efedf4; --card: #fffdfa; --card-2: #f6f4f8; --text: #14172c; --muted: #66657a; --line: #dedbe6;
+}
+@media (prefers-color-scheme: dark) {
+  .silvester {
+    --ink: #060920; --ink-2: #131a44;
+    --accent: #e4c67c; --accent-strong: #f1d999; --accent-soft: #1f2147; --accent-line: #3a3c6c;
+    --amber: #e4c67c; --amber-soft: #1f1f3f; --amber-text: #f0cf86;
+    --bg: #080b22; --card: #111638; --card-2: #181e47; --text: #f1edf7; --muted: #a9a8c6; --line: #2b3162;
+  }
+}
+.silvester .top {
+  background:
+    radial-gradient(90% 120% at 85% -10%, rgba(116, 92, 196, .42) 0%, transparent 60%),
+    radial-gradient(70% 90% at 0% 110%, rgba(240, 207, 134, .16) 0%, transparent 60%),
+    linear-gradient(170deg, var(--brand-800) 0%, var(--brand-900) 70%);
+}
+.silvester .vorhaben:first-child, .silvester .ub-paket {
+  background: radial-gradient(90% 150% at 100% 0%, rgba(124, 98, 210, .45), transparent 62%), linear-gradient(160deg, var(--brand-800), var(--brand-900));
+  border-color: rgba(240, 207, 134, .6);
+}
+/* Goldglitzer statt Schneehaube */
+.silvester.schneit .hero-card::before, .silvester.schneit .panel > .card:first-child::before, .silvester.schneit .vorhaben:first-child::before { content: none; }
+
+/* ---------- Startbild: Winternacht, Raketen, Countdown ---------- */
+.silvester .top { --bild-lage: 63% 100%; }
+.silvester body[data-ansicht="start"] .top, .silvester body[data-ansicht="start"].winter .top {
+  background:
+    linear-gradient(180deg, rgba(6, 9, 32, .62) 0%, rgba(6, 9, 32, .12) 26%, rgba(6, 9, 32, 0) 52%, rgba(6, 9, 32, .6) 78%, rgba(6, 9, 32, .78) 100%),
+    url("/start/silvester.webp") var(--bild-lage) / cover no-repeat, #0f1640;
+}
+.feuerwerk { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+body:not([data-ansicht="start"]) .feuerwerk { display: none; }
+.silvester .start-kopf { padding-top: 1.7rem; }
+
+.sv { position: relative; margin: 0 auto 6.6rem; width: fit-content; text-align: center; color: #fff6dd; }
+.sv[hidden] { display: none; }
+.sv p { margin: 0; }
+.sv-titel { font-size: .8rem; font-weight: 650; letter-spacing: .04em; }
+.sv-jahr {
+  display: block; font-family: var(--serif); font-size: clamp(4.2rem, 23vw, 6.4rem); font-weight: 500; line-height: 1; letter-spacing: -.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 50; font-variant-numeric: lining-nums; text-shadow: none;
+  color: transparent; background: linear-gradient(100deg, #c9963c 0%, #f6d98f 22%, #fffbe9 38%, #f0c667 54%, #b98228 76%, #f6d98f 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 14px rgba(255, 190, 80, .45));
+}
+.schneit .sv-jahr { animation: sv-glanz 7s linear infinite; }
+@keyframes sv-glanz { to { background-position: -220% 0; } }
+.sv-uhr { display: flex; justify-content: center; gap: .4rem; margin-top: .55rem; }
+.sv-uhr span { display: grid; min-width: 3.5rem; padding: .4rem .3rem .35rem; border-radius: 12px; background: rgba(8, 12, 40, .66); border: 1px solid rgba(240, 207, 134, .5); font-size: .68rem; font-weight: 600; line-height: 1.25; text-shadow: none; }
+.sv-uhr i { font-style: normal; }
+.sv-uhr b { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: var(--gold); }
+.sv-neu .sv-uhr, .sv:not(.sv-neu) .sv-da, .sv-neu .sv-noch { display: none; }
+.sv-da { display: block; font-family: var(--serif); font-size: 1.25rem; letter-spacing: 0; font-weight: 500; }
+
+/* ---------- Mitternacht ---------- */
+.neujahr { position: fixed; inset: 0; z-index: 2000; display: grid; place-content: center; justify-items: center; gap: 1.6rem; padding: 1.5rem; text-align: center; color: #fff6dd; background: linear-gradient(rgba(5, 8, 30, .35), rgba(5, 8, 30, .2) 45%, rgba(5, 8, 30, .7)), url("/start/silvester.webp") 63% 100% / cover no-repeat #0f1640; animation: fade-in .6s var(--ease) both; }
+.feuerwerk-gross { position: absolute; inset: 0; width: 100%; height: 100%; }
+.neujahr p { position: relative; display: grid; gap: .5rem; margin: 0; }
+.neujahr strong { font: 500 clamp(6rem, 32vw, 13rem)/.95 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -.03em; color: #f9dc94; text-shadow: 0 0 40px rgba(255, 190, 80, .55); }
+.neujahr p { margin-top: -22vh; text-shadow: 0 2px 18px rgba(5, 8, 30, .8); }
+.neujahr span { font: 500 clamp(1.7rem, 7.5vw, 2.8rem)/1.15 var(--serif); }
+.neujahr small { font-size: 1rem; }
+.neujahr .primary { position: relative; }
+
+@media (max-width: 699px) and (max-height: 700px) { .silvester .start-kopf { padding-top: 1rem; } .sv { margin-bottom: 3.6rem; } }
+@media (max-width: 340px) { .silvester .start-kopf { padding-top: 1rem; } .sv { margin-bottom: 3rem; } .sv-uhr span { min-width: 3rem; } }
+@media (min-width: 700px) {
+  .silvester .top { --bild-lage: 50% 56%; }
+  .silvester body[data-ansicht="start"] .top, .silvester body[data-ansicht="start"].winter .top { background-position: 50% 0, var(--bild-lage); }
+  .sv { margin-bottom: 7.5rem; }
+}
