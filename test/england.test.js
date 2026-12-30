@@ -10,6 +10,8 @@ import { onRequestGet, onRequestPut } from '../functions/england/media.js';
 
 import { deviceOf, fullUrl, stepsHtml } from '../public/england/install.js';
 import { at, BEAT, FINALE, LENGTH, SCENES, sceneAt, score } from '../public/england/score.js';
+import { distText, nextTurn, offRoute, sayDist, sayTurn, turnText } from '../public/england/nav-core.js';
+import { greeting, wish } from '../public/england/core.js';
 import { manifest } from '../lib/england-zugang.js';
 
 const G = 'a'.repeat(20);
@@ -122,4 +124,26 @@ test('England: Die Raketen folgen dem Takt, die Bilder kommen in der richtigen R
   for (const x of s.filter((y) => y.t > at(16) && y.t < at(86))) assert.ok(Math.abs(x.t / (BEAT / 2) - Math.round(x.t / (BEAT / 2))) < 1e-6);
   assert.ok(s.filter((x) => x.t >= FINALE && x.t < FINALE + 0.3).length >= 9);
   assert.equal(sceneAt(at(27)), '');
+});
+test('England: Navigation spricht Englisch, in Yards und Meilen, und zählt Ausfahrten', () => {
+  assert.equal(turnText({ type: 7, exit: 2, name: 'Portway, A509' }), 'At the roundabout, take the 2nd exit onto Portway, A509');
+  assert.equal(turnText({ type: 7, exit: 1, name: '' }), 'At the roundabout, take the 1st exit');
+  assert.equal(turnText({ type: 12, name: 'M6' }), 'Keep left for M6');
+  assert.equal(distText(0.4572), '500 yds'); assert.equal(distText(1.609344), '1.0 mi'); assert.equal(distText(48.3), '30 mi');
+  assert.deepEqual([0.09, 0.46, 0.8, 1.6, 2.4, 40].map(sayDist), ['100 yards', '500 yards', 'half a mile', '1 mile', '1 and a half miles', '25 miles']);
+  assert.equal(sayTurn({ type: 0, name: 'H6 Childs Way, A4146' }, { stage: 'demnaechst', distKm: 0.46 }), 'In 500 yards, turn left onto H6 Childs Way, the A 4 1 4 6.');
+  assert.equal(sayTurn({ type: 0, name: 'High Street' }), 'Turn left now.');
+  const steps = [{ type: 11, km: 0 }, { type: 7, km: 1, exit: 2 }, { type: 6, km: 1.1 }, { type: 1, km: 2 }, { type: 10, km: 3 }];
+  assert.equal(nextTurn(steps, 1.08).type, 7); // noch im Kreisverkehr
+  assert.equal(nextTurn(steps, 1.2).type, 1);
+  assert.equal(nextTurn(steps, 2.9).type, 10);
+  assert.ok(offRoute(0.12, 10) && !offRoute(0.05, 10) && !offRoute(0.12, 90));
+});
+test('England: Gruß nach britischer Zeit, Wunsch nur am Silvesterabend', () => {
+  assert.equal(greeting(new Date('2026-12-31T18:00:00Z')), 'Good evening');
+  assert.match(wish(new Date('2026-12-31T18:00:00Z')), /lovely evening with your loved ones/);
+  assert.equal(wish(new Date('2026-12-31T14:00:00Z')), '');
+  assert.equal(wish(new Date('2027-01-01T00:10:00Z')), '');
+  assert.equal(wish(new Date('2026-12-30T20:00:00Z')), '');
+  assert.equal(greeting(new Date('2027-07-01T04:30:00Z')), 'Good morning'); // Sommerzeit
 });

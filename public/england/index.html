@@ -33,7 +33,8 @@
     <section class="panel" id="drive" role="tabpanel" hidden>
       <form class="card" id="drive-form">
         <p class="lead">Cheap fuel and good food, right on your way.</p>
-        <label>From<input name="from" placeholder="Where I am now" autocomplete="off"></label><ul class="suggest" data-for="from"></ul>
+        <div class="here"><p>📍 <strong>Starting from where you are</strong></p><p class="note">Your phone will ask once if that’s all right. Nobody else can see it, and it isn’t saved.</p><button type="button" class="link" data-else>Start somewhere else</button></div>
+        <div class="else" hidden><label>From<input name="from" placeholder="Town, address or postcode" autocomplete="off"></label><ul class="suggest" data-for="from"></ul><button type="button" class="link" data-here>Use where I am instead</button></div>
         <label>To<input name="to" placeholder="Town, address or postcode" autocomplete="off"></label><ul class="suggest" data-for="to"></ul>
         <p class="note">Leave “To” empty to look around you.</p>
         <fieldset class="picks" id="fuels"><legend>Your fuel</legend></fieldset>
@@ -49,7 +50,8 @@
     <section class="panel" id="days" role="tabpanel" hidden>
       <form class="card" id="days-form">
         <p class="lead">Tell me what you feel like. I’ll find the rest.</p>
-        <label>Starting from<input name="from" placeholder="Where I am now" autocomplete="off"></label><ul class="suggest" data-for="from"></ul>
+        <div class="here"><p>📍 <strong>Starting from where you are</strong></p><p class="note">Your phone will ask once if that’s all right. Nobody else can see it, and it isn’t saved.</p><button type="button" class="link" data-else>Start somewhere else</button></div>
+        <div class="else" hidden><label>Starting from<input name="from" placeholder="Town, address or postcode" autocomplete="off"></label><ul class="suggest" data-for="from"></ul><button type="button" class="link" data-here>Use where I am instead</button></div>
         <fieldset class="picks" id="when"><legend>When</legend></fieldset>
         <fieldset class="picks" id="length"><legend>How long</legend><label class="pick"><input type="radio" name="length" value="tag" checked>All day</label><label class="pick"><input type="radio" name="length" value="halb">Half a day</label></fieldset>
         <fieldset class="picks" id="themes"><legend>In the mood for</legend></fieldset>

@@ -188,7 +188,11 @@ export function dayChoices(now = new Date()) {
   for (let n = 2; n <= 8; n++) if ([0, 6].includes(tag(n).getDay())) out.push({ day: iso(tag(n)), label: tag(n).getDay() ? 'Saturday' : 'Sunday' });
   return out.slice(0, 4);
 }
-export const greeting = (d = new Date()) => (d.getHours() < 5 ? 'Good night' : d.getHours() < 12 ? 'Good morning' : d.getHours() < 18 ? 'Good afternoon' : 'Good evening');
+/** Stunde und Tag in Großbritannien, egal wie das Gerät eingestellt ist. */
+const britisch = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, Number(x.value)]));
+export const greeting = (d = new Date()) => { const { hour } = britisch(d); return hour < 5 ? 'Hello' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'; };
+/** Nur am Silvesterabend. */
+export const wish = (d = new Date()) => { const { month, day, hour } = britisch(d); return month === 12 && day === 31 && hour >= 17 ? 'Wishing you a truly lovely evening with your loved ones.' : ''; };
 
 // ---------- Ausflüge ----------
 const alsHof = (s) => ({ id: s.id, name: s.name, art: 'hofladen', lat: s.lat, lng: s.lng, oeffnungszeiten: s.hours || null, website: s.web || null, bio: Boolean(s.organic) });
