@@ -8,7 +8,7 @@ const cards = new Set();
 export const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 export function deviceOf(ua = '', touchMac = false) {
   if (/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly/i.test(ua)) return 'embedded';
-  if (/iPhone|iPod/.test(ua)) return 'iphone';
+  if (/iPhone|iPod/.test(ua)) return !/Safari\//.test(ua) ? 'embedded' : /CriOS|EdgiOS|FxiOS|OPT\/|DuckDuckGo/.test(ua) ? 'iphone-other' : 'iphone';
   if (/iPad/.test(ua) || touchMac) return 'ipad';
   return /Android/.test(ua) ? 'android' : 'desktop';
 }
@@ -38,12 +38,37 @@ const PICS = {
 };
 const STEPS = {
   iphone: [['bar', 'Tap the three dots next to the address, at the bottom of the screen. On an older iPhone, look for the Share symbol instead and skip to step 3.'], ['share', 'Tap <strong>Share</strong>.'], ['add', 'Scroll down a little and tap <strong>Add to Home Screen</strong>.'], ['done', 'Leave everything as it is and tap <strong>Add</strong>.']],
+  'iphone-other': [['share', 'Tap the Share symbol next to the address, or look for <strong>Share</strong> in the menu.'], ['add', 'Scroll down a little and tap <strong>Add to Home Screen</strong>.'], ['done', 'Leave everything as it is and tap <strong>Add</strong>.']],
   ipad: [['share', 'Tap the Share symbol at the top of the screen.'], ['add', 'Scroll down a little and tap <strong>Add to Home Screen</strong>.'], ['done', 'Leave everything as it is and tap <strong>Add</strong>.']],
   android: [['', 'Tap the menu <strong>⋮</strong> at the top right.'], ['', 'Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.'], ['', 'Confirm, and it sits with your other apps.']],
   desktop: [['', 'Click the install symbol at the right end of the address bar.'], ['', 'Or open this page on your phone and tap the same button there.']],
-  embedded: [['', 'Tap the menu <strong>⋯</strong> or <strong>⋮</strong> at the top.'], ['', 'Choose <strong>Open in browser</strong>.'], ['', 'Tap <strong>Add to Home Screen</strong> there again.']],
+  embedded: [['', 'Tap the menu <strong>⋯</strong> or <strong>⋮</strong> at the top.'], ['', 'Choose <strong>Open in browser</strong> or <strong>Open in Safari</strong>.'], ['', 'No such entry? Copy your link below, open Safari and paste it into the address bar.']],
 };
-export const stepsHtml = (art) => `<ol class="how">${STEPS[art].map(([p, t]) => `<li>${p ? PICS[p] : ''}<p>${t}</p></li>`).join('')}</ol>`;
+const isApple = (art) => /^(iphone|ipad)/.test(art);
+/** WhatsApp und Mail öffnen Links manchmal in einem eigenen Fenster, das genau wie Safari aussieht. Deshalb der Hinweis auf den Kompass. */
+const HELP = `<details class="how-help"><summary>I can’t find that</summary><p>If the link opened inside WhatsApp or another app, tap the compass symbol at the bottom right first. That opens Safari, and the steps work there.</p><p>No compass? Copy your link, open Safari and paste it into the address bar.</p>COPY</details>`;
+const COPY = '<button type="button" class="ghost" data-copy>Copy my link</button>';
+export const stepsHtml = (art) => `<ol class="how">${STEPS[art].map(([p, t]) => `<li>${p ? PICS[p] : ''}<p>${t}</p></li>`).join('')}</ol>${isApple(art) ? HELP.replace('COPY', COPY) : art === 'embedded' ? COPY : ''}`;
+/** Die vollständige Adresse in die Adresszeile: So landet auch ohne Manifest der richtige Link auf dem Startbildschirm. */
+const vollAdresse = () => { if (accessCode()) history.replaceState(null, '', fullUrl(accessCode(), read())); };
+function kopierer(el) {
+  el.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
+    const url = location.origin + fullUrl(accessCode(), read());
+    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Copied. Now paste it into Safari'; } catch { prompt('Copy this link:', url); }
+  });
+}
+/** Zeigt gleich nach dem Auspacken die Schritte, bevor etwas eingegeben wird: Die iPhone-App hat ihren eigenen Speicher. */
+export const askFirst = () => !standalone() && !read().installed && (isApple(device()) || device() === 'embedded');
+export function firstSteps(el, weiter) {
+  el.innerHTML = `<div class="gate-in first"><img src="/icons/apple-touch-icon.png" alt="" width="72" height="72"><h1>First, give me a home</h1>
+    <p>Put me on your Home Screen now. Then I’m one tap away, and everything you choose stays there. No link to look for, nothing to type twice.</p>
+    <div class="card">${stepsHtml(device())}</div><p><strong>Done?</strong> Close this page and open <strong>Goldroute</strong> from your Home Screen.</p>
+    <button type="button" class="link">Skip this for now</button></div>`;
+  vollAdresse();
+  kopierer(el);
+  el.scrollTo({ top: 0 });
+  el.querySelector('.link').addEventListener('click', weiter);
+}
 
 /**
  * Karte mit dem Knopf. `small` = nur ein Textlink. `iphonePage` = Seite, auf der die iPhone-Schritte stehen (vom Brief aus),
@@ -52,7 +77,7 @@ export const stepsHtml = (art) => `<ol class="how">${STEPS[art].map(([p, t]) => 
 export function installCard(el, { small = false, iphonePage = '', open = false } = {}) {
   if (standalone() || read().installed) { el.hidden = true; return; }
   const art = device();
-  const apple = art === 'iphone' || art === 'ipad';
+  const apple = isApple(art);
   el.hidden = false;
   el.innerHTML = small ? '<button type="button" class="link" data-inst>Add to Home Screen</button><div data-steps hidden></div><p class="note" role="status"></p>'
     : `<div class="card inst"><img src="/icons/icon-192.png" alt="" width="60" height="60"><div><h2>Keep it close</h2><p class="lead">One tap on your phone and you’re back here.</p></div>
@@ -63,8 +88,8 @@ export function installCard(el, { small = false, iphonePage = '', open = false }
     steps.innerHTML = stepsHtml(art);
     steps.hidden = false;
     if (art === 'android') status.textContent = 'Or look around for half a minute. As soon as your phone is ready, this button does it in one tap.';
-    // Die vollständige Adresse in die Adresszeile: So landet auch ohne Manifest der richtige Link auf dem Startbildschirm.
-    if (apple && accessCode()) history.replaceState(null, '', fullUrl(accessCode(), read()));
+    kopierer(steps);
+    if (apple) vollAdresse();
   };
   const card = {
     ready() { read().installed || installCard(el, { small, iphonePage }); if (!steps.hidden) el.querySelector('[role="status"]').textContent = 'Now it takes just one tap. Try the button again.'; },

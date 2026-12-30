@@ -1,10 +1,10 @@
 // Englischer Bereich: Oberfläche. Rechnen in core.js, Daten in data.js. Kein Name im Code: Er kommt mit dem persönlichen Link (hinter dem #).
 import { alongRoute, bankHoliday, chargesOn, dayChoices, FUELS, greeting, hint, hoursOn, isoDay, kindOf, mapsLink, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES } from './core.js';
 import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
-import { installCard, linkManifest } from './install.js';
+import { askFirst, firstSteps, installCard, linkManifest, standalone } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
 import { media, mediaUrl } from './media.js';
-import { clockHtml, COUNTDOWN, left, midnight, phase, prepareMusic, show, soundButton, soundOn, stayAwake, wakeSound } from './newyear.js';
+import { clockHtml, COUNTDOWN, left, invite, midnight, phase, prepareMusic, show, soundButton, soundOn, stayAwake, wakeSound } from './newyear.js';
 import { light, scene } from './scene.js';
 import { cleanUrl, keep, nameCookie, read, write } from './store.js';
 import { codeFrom, load, locked } from './surprise-core.js';
@@ -20,7 +20,8 @@ function ausLink() {
   try { t = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   if (!t || /^(home|drive|days|gifts|install$|s=)/.test(t)) return;
   const [name, from = ''] = t.split('~').map((x) => x.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40));
-  if (name) { write({ name, from }); history.replaceState(null, '', location.pathname); }
+  // Das Symbol auf dem Startbildschirm bringt den Namen bei jedem Öffnen mit. Ein dort geänderter Name bleibt.
+  if (name) { if (!standalone() || !read().name) write({ name, from }); history.replaceState(null, '', location.pathname); }
 }
 ausLink();
 nameCookie();
@@ -29,6 +30,8 @@ linkManifest();
 function willkommen() {
   const s = read();
   if (s.welcome) return;
+  // Vom Startbildschirm: Der Brief ist schon gelesen, der Name reist im Symbol mit. Also gleich hinein.
+  if (standalone() && s.name) { write({ welcome: true }); zeigeStart(); return; }
   const g = $('#gate');
   g.hidden = false;
   g.innerHTML = `<div class="gate-in"><button type="button" class="envelope" aria-label="Open the envelope">${ENVELOPE}<p class="eyebrow" style="color:var(--gold)">Tap to open</p></button></div>`;
@@ -44,8 +47,8 @@ function willkommen() {
         const n = $('input', g)?.value.trim();
         write({ welcome: true, ...(n ? { name: n } : {}) });
         nameCookie();
-        g.hidden = true;
-        gehe('home');
+        const hinein = () => { g.hidden = true; gehe('home'); };
+        if (askFirst()) firstSteps(g, hinein); else hinein();
       });
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1250);
   });
@@ -100,7 +103,7 @@ function silvester() {
   if (p === 'after' || p === 'late') {
     el.innerHTML = p === 'late' ? '<p style="text-align:center"><button type="button" class="link">See the New Year fireworks again</button></p>' : `<div class="win"><p class="eyebrow">${midnight().getUTCFullYear()}</p><h3>Happy New Year!</h3><p>Turn the sound up.</p><button type="button" class="go">Light the fireworks</button></div>`;
     $('button', el).addEventListener('click', () => { wakeSound(); show(); });
-    if (!read().fireworks && read().welcome) { write({ fireworks: true }); show(); }
+    if (!read().fireworks && read().welcome) { write({ fireworks: true }); invite(); }
     return;
   }
   el.innerHTML = COUNTDOWN;
@@ -110,7 +113,7 @@ function silvester() {
     $('.clock', el).innerHTML = clockHtml(left());
     const rest = midnight() - Date.now();
     if (rest < 20 * 60000 && !document.hidden) stayAwake();
-    if (rest < 3 * 60000 && soundOn()) prepareMusic();
+    if (rest < 3 * 60000 && soundOn()) { prepareMusic(); mediaUrl('photo'); mediaUrl('photo2'); }
   };
   tick();
   uhr = setInterval(tick, 1000);
@@ -180,6 +183,8 @@ const df = $('#drive-form');
 $('#fuels').insertAdjacentHTML('beforeend', Object.entries(FUELS).map(([k, l]) => `<label class="pick"><input type="radio" name="fuel" value="${k}"${k === auto.fuel ? ' checked' : ''}>${l}</label>`).join(''));
 $('#kinds').insertAdjacentHTML('beforeend', Object.entries(SHOPS).map(([k, s]) => `<label class="pick"><input type="checkbox" name="kind" value="${k}"${(read().kinds || ['farm', 'market', 'greengrocer', 'wholefood']).includes(k) ? ' checked' : ''}>${s.icon} ${s.label}</label>`).join(''));
 df.litres.value = auto.litres; df.mpg.value = auto.mpg;
+// Zuletzt eingetippter Start, nur auf diesem Gerät. Leer heißt weiter: von hier.
+for (const f of [df, $('#days-form')]) f.from.value = read().start || '';
 const autoText = () => { $('#car-text').textContent = `${df.litres.value || 40} l · ${df.mpg.value || 45} mpg`; };
 autoText(); df.addEventListener('change', autoText);
 
@@ -208,6 +213,7 @@ df.addEventListener('submit', async (e) => {
     const kmSprit = b ? 3.2 : 8;
     const kmLaden = b ? 4 : 12;
     const [preise, laeden] = await Promise.all([fuelPrices(), kinds.size ? near('orte', coords, kmLaden) : { items: [] }]);
+    if (!a.here) write({ start: df.from.value.trim() });
     const range = df.range.value === '' ? null : Number(df.range.value);
     const f = rankFuel(alongRoute(preise || [], coords, kmSprit), { ...car, rangeMiles: range });
     const ohne = preise ? [] : nearestFuel(alongRoute((await near('tanken', coords, kmSprit)).items, coords, kmSprit)).slice(0, 6);
@@ -245,6 +251,7 @@ async function plane(neu) {
       const start = await ort(tf.from);
       if (!inBritain(start.coord)) throw new Oops('I only know my way around Great Britain. Please choose a place there.');
       const [shops, places] = await Promise.all([near('orte', [start.coord], 36), near('ziele', [start.coord], 36)]);
+      if (!start.here) write({ start: tf.from.value.trim() });
       tour = { start, shops: shops.items, places: places.items };
     }
     const plan = planDay({ start: tour.start.coord, shops: tour.shops, places: tf.querySelector('[value="familie"]').checked ? tour.places.filter((p) => !/Escape room|Karting/.test(p.what)) : tour.places, day: tf.day.value, length: tf.length.value, themes: [...tf.querySelectorAll('[name="theme"]:checked')].map((x) => x.value), seen: read().shown || [] });
