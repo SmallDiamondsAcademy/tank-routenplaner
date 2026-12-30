@@ -53,7 +53,7 @@ export function tilesAround(coords, km) {
 }
 
 // ---------- Postleitzahlen ----------
-/** „b15 2tt“, „SW1A“ → der vordere Teil („B15“) oder null. Die Gegend dazu steht in public/uk/sprit/outcodes.json. */
+/** „b15 2tt“, „SW1A“ → der vordere Teil („B15“) oder null. Die Gegend dazu steht in public/uk/orte/outcodes.json. */
 export function outcode(text) {
   const m = /^([A-Z]{1,2}\d[A-Z\d]?)(?:\s*\d[A-Z]{2})?$/i.exec(String(text).trim());
   return m ? m[1].toUpperCase() : null;
@@ -86,7 +86,8 @@ export function alongRoute(items, coords, maxKm) {
 }
 
 // ---------- Sprit ----------
-export const fromFuelRow = ([id, lat, lng, name, postcode, motorway, prices]) => ({ id, lat, lng, name, postcode, motorway: Boolean(motorway), prices });
+/** Ohne Preise (die amtliche Quelle antwortet nur in Großbritannien): Tankstellen nah am Weg, Supermärkte und kleine Umwege zuerst. */
+export const nearestFuel = (stations) => stations.map((s) => ({ ...s, supermarket: /tesco|asda|sainsbury|morrisons|costco/i.test(s.name) })).sort((a, b) => a.offKm - (a.supermarket ? 1 : 0) - (b.offKm - (b.supermarket ? 1 : 0)));
 
 /**
  * Tankstellen nach echten Kosten: Füllung plus Sprit für den Umweg (hin und zurück, Straße ≈ 1,3 × Luftlinie).

@@ -1,5 +1,6 @@
 // Daten für den englischen Bereich holen: Kacheln aus /uk/, Ortssuche und Route über die eigene API. Läuft im Browser.
-import { fromFuelRow, outcode, tilesAround } from './core.js';
+import { outcode, tilesAround } from './core.js';
+import { stationsFrom } from './fuel-csv.js';
 
 export class Oops extends Error {}
 const kachel = new Map();
@@ -9,18 +10,24 @@ const json = (url) => {
   }
   return kachel.get(url);
 };
-/** `was`: sprit, orte oder ziele → { items, stand } */
+/** `was`: tanken, orte oder ziele → { items, stand } */
 export async function near(was, coords, km) {
   const { kacheln, stand } = await json(`/uk/${was}/index.json`);
   const teile = await Promise.all(tilesAround(coords, km).filter((k) => kacheln[k]).map((k) => json(`/uk/${was}/${k}.json`)));
-  return { items: was === 'sprit' ? teile.flat().map(fromFuelRow) : teile.flat(), stand };
+  return { items: teile.flat(), stand };
 }
+
+let preise;
+/** Alle Tankstellen mit amtlichem Preis; null, wenn die Quelle gerade nicht (oder nicht von hier) antwortet. */
+export const fuelPrices = () => (preise ||= fetch('/england/fuel', { signal: AbortSignal.timeout(20000) })
+  .then(async (r) => { if (!r.ok) throw new Error('keine Preise'); const l = stationsFrom(await r.text()); if (l.length < 1000) throw new Error('zu wenige'); return l; })
+  .catch(() => { preise = null; return null; }));
 
 export async function findPlaces(q) {
   const o = outcode(q);
   if (o) {
     // Postleitzahlen kennt die Ortssuche nur teilweise. Die Gegend aus den eigenen Daten geht immer.
-    const p = (await json('/uk/sprit/outcodes.json'))[o];
+    const p = (await json('/uk/orte/outcodes.json').catch(() => ({})))[o];
     if (p) return [{ label: q.toUpperCase().trim(), coord: [p[1], p[0]] }];
   }
   let res;
