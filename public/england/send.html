@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Überraschung schreiben</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#112620">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/england/england.css">
+</head>
+<body class="en" data-light="dusk" data-tab="gifts">
+  <header class="hero"><div id="scene" style="height:100%"></div><div class="hero-text"><p class="eyebrow">Nur für dich</p><h1>Überraschung schreiben</h1></div></header>
+  <main>
+    <form class="card" id="f">
+      <div class="fields"><label>Für<input name="to" maxlength="40"></label><label>Von<input name="from" maxlength="40"></label></div>
+      <fieldset class="picks" id="occ"><legend>Anlass</legend></fieldset>
+      <label>Deine Nachricht (auf Englisch)<textarea name="msg" maxlength="500"></textarea></label>
+      <fieldset class="picks" id="ideas"><legend>Textidee einsetzen</legend></fieldset>
+      <h2>Bilder und Musik</h2>
+      <p class="lead">Freiwillig: bis zu 4 Bilder, direkt vom Handy. Sie werden auf deinem Gerät verschlüsselt, der Aufnahmeort wird entfernt.</p>
+      <label>Bilder<input type="file" id="pics" accept="image/*" multiple></label>
+      <ul class="list" id="pic-list"></ul>
+      <fieldset class="picks" id="music"><legend>Musik dazu</legend><label class="pick"><input type="radio" name="music" value="" checked>Keine</label><label class="pick"><input type="radio" name="music" value="song">🎵 New Horizon</label><label class="pick"><input type="radio" name="music" value="own">Eigene Datei</label></fieldset>
+      <label id="tune" hidden>Musikdatei (höchstens 24 MB)<input type="file" name="tune" accept="audio/*"></label>
+      <h2>Orte dazu</h2>
+      <p class="lead">Freiwillig: Suche schöne Ziele in ihrer Gegend und tippe an, was mit hinein soll (höchstens 6).</p>
+      <label>In der Nähe von<input name="place" placeholder="London, Birmingham, B15 …" autocomplete="off"></label>
+      <fieldset class="picks" id="kinds"><legend>Was soll es sein?</legend></fieldset>
+      <button type="button" class="ghost" id="search">Orte zeigen</button>
+      <div class="msg" id="search-msg" role="status"></div>
+      <fieldset class="picks" id="found"></fieldset>
+      <ul class="list" id="chosen"></ul>
+      <label class="pick"><input type="checkbox" name="secret" checked>🤫 Orte geheim halten, bis sie dort ist</label>
+      <label>Erst öffnen ab (freiwillig)<input name="opens" type="date"></label>
+      <button class="primary">Überraschung fertig machen</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+    <div id="out"></div>
+    <div class="card" id="media"><h2>Foto, Film und Song</h2><p class="lead">Wird auf deinem Gerät verschlüsselt und erscheint nur in ihrem Bereich. Höchstens 24 MB je Datei. Eine neue Datei ersetzt die alte.</p>
+      <label>Foto zum Feuerwerk<input type="file" accept="image/jpeg,image/png,image/webp" data-m="photo"></label><label style="margin-top:.9rem">Song<input type="file" accept="audio/*" data-m="song"></label><label style="margin-top:.9rem">Film<input type="file" accept="video/mp4" data-m="film"></label>
+      <div class="msg" id="media-msg" role="status"></div></div>
+  </main>
+  <script type="module" src="/england/send.js"></script>
+</body>
+</html>

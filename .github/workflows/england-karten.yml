@@ -1,0 +1,39 @@
+# Holt einmal im Monat Hofläden, Märkte, Gemüseläden und Ausflugsziele in Großbritannien aus OpenStreetMap für den
+# englischen Bereich. Auszug: download.geofabrik.de, Daten © OpenStreetMap-Mitwirkende (ODbL).
+name: Kartendaten England erneuern
+on:
+  schedule:
+    - cron: '41 4 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: england-karten-${{ github.ref }}
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Auszug laden und filtern
+        run: |
+          mkdir -p /tmp/osm && cd /tmp/osm
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 -A 'goldroute-kartendaten' -o land.pbf https://download.geofabrik.de/europe/united-kingdom-latest.osm.pbf
+          osmium tags-filter --no-progress -O -o klein.pbf land.pbf nwr/shop=farm,greengrocer,health_food,organic,food,deli,convenience,seafood,honey nwr/amenity=marketplace \
+            nwr/tourism=viewpoint,museum,attraction,zoo nwr/historic nwr/waterway=waterfall nwr/natural=beach wr/water=lake,reservoir wr/leisure=nature_reserve \
+            nwr/man_made=lighthouse,windmill,watermill,tower nwr/leisure=park,garden,ice_rink,miniature_golf,escape_game,trampoline_park nwr/garden:type=botanical \
+            'nwr/sport=*climbing_adventure*' 'nwr/sport=*karting*' 'nwr/sport=*canoe*' w/aerialway=zip_line
+          rm land.pbf
+          osmium export --no-progress -O -u type_id -f geojsonseq -o uk.geojsonseq klein.pbf
+      - run: node scripts/england-orte-bauen.mjs public/uk /tmp/osm/uk.geojsonseq
+      - name: Speichern
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/uk/orte public/uk/ziele
+          git diff --cached --quiet && exit 0
+          git commit -m 'Kartendaten England aus OpenStreetMap erneuert'
+          git pull --rebase && git push

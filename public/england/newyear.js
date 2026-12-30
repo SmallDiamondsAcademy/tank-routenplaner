@@ -1,0 +1,75 @@
+// Silvester im englischen Bereich: Countdown bis Mitternacht in Großbritannien, dann großes Feuerwerk mit Knall, Foto und Gruß.
+import { feuerwerk } from '../feuerwerk.js';
+import { mediaUrl } from './media.js';
+import { read } from './store.js';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/** Mitternacht in London = 0 Uhr UTC im Winter, egal wo das Gerät steht. */
+export const midnight = (now = new Date()) => { const j = now.getUTCFullYear(); return new Date(Date.UTC(now.getUTCMonth() === 0 && now.getUTCDate() <= 3 ? j : j + 1, 0, 1)); };
+/** 'before' (30. und 31. Dezember), 'after' (bis 3. Januar) oder null */
+export function phase(now = new Date()) {
+  const h = (now - midnight(now)) / 3600000;
+  return h < 0 && h > -48 ? 'before' : h >= 0 && h < 72 ? 'after' : null;
+}
+export const left = (now = new Date()) => { const s = Math.max(0, Math.ceil((midnight(now) - now) / 1000)); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, '0')); };
+
+// ---------- Knall ----------
+let ton = null;
+/** Browser erlauben Ton erst nach einem Tippen. Deshalb beim ersten Tippen vorbereiten. */
+export function wakeSound() {
+  const A = globalThis.AudioContext || globalThis.webkitAudioContext;
+  if (!A) return;
+  ton ||= new A();
+  if (ton.state === 'suspended') ton.resume();
+}
+let rauschen;
+function knall(nach) {
+  if (!ton || ton.state !== 'running') return;
+  if (!rauschen) {
+    rauschen = ton.createBuffer(1, ton.sampleRate * 2.4, ton.sampleRate);
+    const d = rauschen.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const t = ton.currentTime + nach;
+  const spiel = (typ, f1, f2, laut, dauer, start) => {
+    const q = ton.createBufferSource(); const fi = ton.createBiquadFilter(); const g = ton.createGain();
+    q.buffer = rauschen; fi.type = typ; fi.frequency.setValueAtTime(f1, start); fi.frequency.exponentialRampToValueAtTime(f2, start + dauer);
+    g.gain.setValueAtTime(laut, start); g.gain.exponentialRampToValueAtTime(0.0008, start + dauer);
+    q.connect(fi).connect(g).connect(ton.destination); q.start(start, Math.random()); q.stop(start + dauer);
+  };
+  const laut = 0.35 + Math.random() * 0.4;
+  const o = ton.createOscillator(); const g = ton.createGain();
+  o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(30, t + 0.5);
+  g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.7);
+  o.connect(g).connect(ton.destination); o.start(t); o.stop(t + 0.75);
+  spiel('lowpass', 900, 60, laut * 0.9, 1.5, t);
+  if (Math.random() < 0.5) for (let i = 0; i < 16; i++) spiel('highpass', 3200, 5200, 0.05 + Math.random() * 0.07, 0.05, t + 0.35 + Math.random() * 1.3); // Knistern
+}
+
+// ---------- Schau ----------
+let offen = null;
+export async function show() {
+  if (offen) return;
+  const { name } = read();
+  const el = document.createElement('div');
+  el.className = 'ny';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', 'Happy New Year');
+  const jahr = midnight().getUTCFullYear();
+  el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="ny-in"><p class="ny-year">${jahr}</p><h1>Happy New Year${name ? `,<br>${esc(name)}` : ''}!</h1><figure hidden><img alt=""><figcaption>Would the owner of one inner child please come to the toy department? He’s waiting next to the blue dinosaur.</figcaption></figure><button type="button" class="go">Continue</button></div>`;
+  document.body.append(el);
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const von = performance.now();
+  const fw = feuerwerk(el.querySelector('canvas'), {
+    // Erst ein Trommelfeuer, nach einer Minute ruhiger.
+    pause: () => { knall(0.95); return performance.now() - von < 60000 ? 0.1 + Math.random() * 0.4 : 1.2 + Math.random() * 2; },
+    himmel: () => [0.06, 0.5],
+  });
+  const groesse = () => fw.groesse();
+  if (!ruhig) { fw.start(); addEventListener('resize', groesse); el.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) { fw.rakete(e.clientX, Math.min(e.clientY, innerHeight * 0.6)); knall(0.95); } }); }
+  const zu = () => { fw.stopp(); removeEventListener('resize', groesse); el.remove(); offen = null; };
+  offen = zu;
+  el.querySelector('button').addEventListener('click', zu);
+  const bild = await mediaUrl('photo');
+  if (bild && offen === zu) { const f = el.querySelector('figure'); f.querySelector('img').src = bild; f.hidden = false; }
+}

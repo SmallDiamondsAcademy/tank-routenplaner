@@ -1,0 +1,90 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { pruefsumme, schuetze } from '../lib/england-zugang.js';
+import { kachelnAus, lage, titel } from '../lib/england-sprit.js';
+import { placeKind, shopKind } from '../lib/england.js';
+import { bankHoliday, fromFuelRow, isoDay, rankFuel } from '../public/england/core.js';
+import { midnight, phase } from '../public/england/newyear.js';
+import { check, decrypt, encrypt, pack, unpack } from '../public/england/surprise-core.js';
+import { onRequestGet, onRequestPut } from '../functions/england/media.js';
+
+const G = 'a'.repeat(20);
+const A = 'b'.repeat(20);
+const codes = { gast: [await pruefsumme(G)], absender: [await pruefsumme(A)] };
+const ruf = (pfad, cookie = '') => schuetze(new Request(`https://x.test${pfad}`, { headers: cookie ? { cookie: `gr_england=${cookie}` } : {} }), () => new Response('ok'), codes);
+
+test('England: ohne Code gibt es die Seite nicht, mit Code nie für Suchmaschinen', async () => {
+  for (const p of ['/england/', '/england/app.js', '/england/media', '/england/send', `/england/?k=${'c'.repeat(20)}`, '/england/?k=kurz']) {
+    const r = await ruf(p);
+    assert.equal(r.status, 404, p);
+    assert.match(r.headers.get('x-robots-tag'), /noindex/);
+  }
+  const r = await ruf(`/england/?k=${G}`);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('set-cookie'), /gr_england=a+; Path=\/england/);
+  assert.match(r.headers.get('x-robots-tag'), /noindex/);
+  assert.equal((await ruf('/england/app.js', G)).status, 200);
+});
+test('England: verschicken darf nur der Absender', async () => {
+  assert.equal((await ruf(`/england/send?k=${G}`)).status, 404);
+  assert.equal((await ruf('/england/send.js', G)).status, 404);
+  assert.equal((await ruf(`/england/send?k=${A}`)).status, 200);
+});
+test('England: Beilagen ablegen darf nur der Absender, lesen nur unter gültiger Kennung', async () => {
+  const kv = new Map();
+  const env = { ALARME: { put: async (k, v, o) => kv.set(k, [v, o.metadata]), getWithMetadata: async (k) => (kv.has(k) ? { value: new Response(kv.get(k)[0]).body, metadata: kv.get(k)[1] } : { value: null, metadata: null }) } };
+  const id = `g-${'z'.repeat(20)}`;
+  const put = (wer, name) => onRequestPut({ env, data: { wer }, request: new Request(`https://x.test/england/media?name=${name}`, { method: 'PUT', headers: { 'x-typ': 'image/jpeg' }, body: new Uint8Array(200) }) });
+  assert.equal((await put('gast', id)).status, 404);
+  assert.equal((await put('absender', '../alarm')).status, 400);
+  assert.equal((await put('absender', id)).status, 200);
+  const r = await onRequestGet({ env, request: new Request(`https://x.test/england/media?name=${id}`) });
+  assert.equal(r.headers.get('x-typ'), 'image/jpeg');
+  assert.equal((await r.arrayBuffer()).byteLength, 200);
+  assert.deepEqual(await (await onRequestGet({ env, request: new Request('https://x.test/england/media') })).json(), {});
+});
+test('England: Überraschung bleibt mit Bildern und Musik erhalten, Fremdes fällt heraus', async () => {
+  const pic = `g-${'1'.repeat(20)}`;
+  const g = check({ to: 'Kim', msg: 'Hi', pics: [pic, 'https://boese.test/x', '<b>'], music: 'song', stops: [{ name: 'Zoo', kind: 'tiere', lat: 52.4, lng: -1.9 }, { name: 'X', lat: 10, lng: 10 }] });
+  assert.deepEqual(g.pics, [pic]);
+  assert.equal(g.music, 'song');
+  assert.equal(g.stops.length, 1);
+  assert.deepEqual(unpack(pack(g)), g);
+  assert.deepEqual(await decrypt('code', await encrypt('code', g)), g);
+  assert.equal(await decrypt('falsch', await encrypt('code', g)), null);
+  assert.equal(check({ msg: ' ' }), null);
+  assert.ok(check({ pics: [pic] }));
+});
+test('England: Mitternacht gilt in London', () => {
+  assert.equal(midnight(new Date('2026-12-31T23:30:00+01:00')).toISOString(), '2027-01-01T00:00:00.000Z');
+  assert.equal(phase(new Date('2026-12-31T23:59:59Z')), 'before');
+  assert.equal(phase(new Date('2027-01-01T00:00:00Z')), 'after');
+  assert.ok(!phase(new Date('2026-11-01T12:00:00Z')));
+  assert.ok(!phase(new Date('2027-01-20T12:00:00Z')));
+});
+test('England: Spritpreise lesen, auch in Pfund oder Zehntelpence und mit vertauschter Lage', () => {
+  const kopf = 'forecourts.node_id,forecourts.trading_name,forecourts.brand_name,forecourts.temporary_closure,forecourts.location.postcode,forecourts.location.latitude,forecourts.location.longitude,forecourts.fuel_price.E5,forecourts.fuel_price.E10,forecourts.fuel_price.B7S';
+  const z = (id, lat, lng, e5, e10, b7, zu = 'false') => `${id},"SHELL, HIGH ST",SHELL,${zu},B15 2TT,${lat},${lng},${e5},${e10},${b7}`;
+  const r = kachelnAus([kopf, z('a', 52.47, -1.92, 160, 149.4, 182.9), z('b', -1.93, 52.46, '', 1.499, 1829), z('c', 52.4, -1.9, 160, 150, 180, 'true'), z('d', 0, 0, 1, 1, 1)].join('\r\n'));
+  assert.equal(r.anzahl, 2);
+  const alle = [...r.kacheln.values()].flat().map(fromFuelRow);
+  assert.deepEqual(alle.find((s) => s.id === 'b').prices, { E10: 149.9, B7: 182.9 });
+  assert.ok(r.outcodes.B15);
+  assert.equal(titel('TESCO EXTRA'), 'Tesco Extra');
+  assert.equal(lage(1, 1), null);
+  assert.throws(() => kachelnAus('a,b\n1,2'), /fehlt/);
+});
+test('England: günstigste Tankstelle zählt den Umweg mit', () => {
+  const s = (id, preis, offKm) => ({ id, name: id, prices: { E10: preis }, offKm, alongKm: 1 });
+  const { list } = rankFuel([s('nah', 150, 0.1), s('weit', 149.8, 3)], { fuel: 'E10', litres: 40, mpg: 45 });
+  assert.equal(list[0].id, 'nah');
+});
+test('England: Ketten, Privates und Geschlossenes bleiben draußen', () => {
+  assert.equal(shopKind({ shop: 'farm', name: 'Hill Farm' }), 'farm');
+  assert.equal(shopKind({ shop: 'greengrocer', name: 'X', brand: 'X' }), null);
+  assert.equal(shopKind({ amenity: 'marketplace', name: 'Antiques Market' }), null);
+  assert.equal(placeKind({ tourism: 'museum', name: 'M' }).kind, 'museum');
+  assert.equal(placeKind({ historic: 'manor', name: 'Privat' }), null);
+  assert.equal(bankHoliday(new Date(2027, 0, 1, 12)) !== '', true);
+  assert.equal(isoDay(new Date(2027, 0, 1, 12)), '2027-01-01');
+});
