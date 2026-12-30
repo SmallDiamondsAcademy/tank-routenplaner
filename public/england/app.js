@@ -97,8 +97,8 @@ function silvester() {
   const el = $('#ny');
   const p = phase();
   if (!p) return;
-  if (p === 'after') {
-    el.innerHTML = `<div class="win"><p class="eyebrow">${midnight().getUTCFullYear()}</p><h3>Happy New Year!</h3><p>Turn the sound up.</p><button type="button" class="go">Light the fireworks</button></div>`;
+  if (p === 'after' || p === 'late') {
+    el.innerHTML = p === 'late' ? '<p style="text-align:center"><button type="button" class="link">See the New Year fireworks again</button></p>' : `<div class="win"><p class="eyebrow">${midnight().getUTCFullYear()}</p><h3>Happy New Year!</h3><p>Turn the sound up.</p><button type="button" class="go">Light the fireworks</button></div>`;
     $('button', el).addEventListener('click', () => { wakeSound(); show(); });
     if (!read().fireworks && read().welcome) { write({ fireworks: true }); show(); }
     return;

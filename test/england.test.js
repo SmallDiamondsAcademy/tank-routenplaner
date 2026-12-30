@@ -63,7 +63,9 @@ test('England: Mitternacht gilt in London', () => {
   assert.equal(phase(new Date('2026-12-31T23:59:59Z')), 'before');
   assert.equal(phase(new Date('2027-01-01T00:00:00Z')), 'after');
   assert.ok(!phase(new Date('2026-11-01T12:00:00Z')));
-  assert.ok(!phase(new Date('2027-01-20T12:00:00Z')));
+  assert.equal(phase(new Date('2027-01-20T12:00:00Z')), 'late');
+  assert.equal(midnight(new Date('2027-01-20T12:00:00Z')).getUTCFullYear(), 2027);
+  assert.ok(!phase(new Date('2027-02-01T12:00:00Z')));
 });
 test('England: Spritpreise lesen, auch in Pfund oder Zehntelpence und mit vertauschter Lage', () => {
   const kopf = 'forecourts.node_id,forecourts.trading_name,forecourts.brand_name,forecourts.temporary_closure,forecourts.location.postcode,forecourts.location.latitude,forecourts.location.longitude,forecourts.fuel_price.E5,forecourts.fuel_price.E10,forecourts.fuel_price.B7S';
