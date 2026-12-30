@@ -8,6 +8,9 @@ import { midnight, phase } from '../public/england/newyear.js';
 import { check, decrypt, encrypt, pack, unpack } from '../public/england/surprise-core.js';
 import { onRequestGet, onRequestPut } from '../functions/england/media.js';
 
+import { deviceOf, fullUrl, stepsHtml } from '../public/england/install.js';
+import { manifest } from '../lib/england-zugang.js';
+
 const G = 'a'.repeat(20);
 const A = 'b'.repeat(20);
 const codes = { gast: [await pruefsumme(G)], absender: [await pruefsumme(A)] };
@@ -90,4 +93,17 @@ test('England: Ketten, Privates und Geschlossenes bleiben draußen', () => {
   assert.equal(placeKind({ historic: 'manor', name: 'Privat' }), null);
   assert.equal(bankHoliday(new Date(2027, 0, 1, 12)) !== '', true);
   assert.equal(isoDay(new Date(2027, 0, 1, 12)), '2027-01-01');
+});
+test('England: Das Symbol auf dem Startbildschirm öffnet den Bereich mit Zugang und Namen', () => {
+  const m = manifest(G, encodeURIComponent('Kim~Alex'));
+  const u = new URL(m.start_url, 'https://x.test');
+  assert.equal(u.pathname + u.search, `/england/?k=${G}`);
+  assert.equal(decodeURIComponent(u.hash), '#Kim~Alex');
+  assert.equal(m.scope, '/england/');
+  assert.equal(new URL(fullUrl(G, { name: 'Kim', from: 'Alex' }), 'https://x.test').href, u.href);
+  assert.equal(deviceOf('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Safari'), 'iphone');
+  assert.equal(deviceOf('Mozilla/5.0 (Macintosh)', true), 'ipad');
+  assert.equal(deviceOf('Mozilla/5.0 (Linux; Android 16) Chrome'), 'android');
+  assert.equal(deviceOf('iPhone Instagram 300'), 'embedded');
+  assert.match(stepsHtml('iphone'), /Add to Home Screen/);
 });
