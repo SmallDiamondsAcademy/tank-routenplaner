@@ -1,6 +1,7 @@
 // Silvester im englischen Bereich: Countdown bis Mitternacht in Großbritannien, dann großes Feuerwerk mit Knall, Foto und Gruß.
-import { feuerwerk } from '../feuerwerk.js';
 import { mediaUrl } from './media.js';
+import { AUDIO_START, score, sceneAt, VOICE } from './score.js';
+import { sky } from './sky.js';
 import { read } from './store.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -31,25 +32,33 @@ const tonArt = (type) => { try { if (navigator.audioSession) navigator.audioSess
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (ton && offen) { if (document.hidden) ton.suspend(); else ton.resume().catch(() => { /* dann über den Knopf */ }); } });
 
 // ---------- Musik zum Feuerwerk ----------
-const STILLE = 1.7; // so lange ist am Anfang der Aufnahme nichts zu hören
+let stimme;
+/** Die Sprachnachricht über den leisen Schlussakkorden. Ohne Aufnahme oder ohne Ton → null, dann folgt gleich das Schlussbild. */
+const prepareVoice = () => { if (!ton) return null; return (stimme ||= mediaUrl('voice').then(async (url) => (url ? ton.decodeAudioData(await (await fetch(url)).arrayBuffer()) : null)).catch(() => { stimme = null; return null; })); };
 let geladen;
 /** Vor Mitternacht laden und entpacken, damit die Musik auf die Sekunde einsetzt. Ohne Musikdatei bleibt es beim Knallen. */
 export const prepareMusic = () => { if (!ton) return null; return (geladen ||= mediaUrl('midnight').then(async (url) => (url ? ton.decodeAudioData(await (await fetch(url)).arrayBuffer()) : null)).catch(() => { geladen = null; return null; })); };
-function musik() {
+function musik(beimStart) {
   let q = null;
   let g = null;
+  let von = 0;
   let aus = false;
-  const los = async () => {
-    if (q || aus || !soundOn()) return;
-    const stueck = await prepareMusic();
-    if (!stueck || q || aus || !soundOn()) return;
-    q = ton.createBufferSource(); g = ton.createGain();
-    q.buffer = stueck; q.connect(g).connect(ton.destination); q.start(0, STILLE);
-  };
   return {
-    los,
-    spielt: () => Boolean(q),
-    ende() { aus = true; if (!q) return; const t = ton.currentTime; g.gain.setValueAtTime(1, t); g.gain.linearRampToValueAtTime(0, t + 1.6); q.stop(t + 1.7); },
+    async los() {
+      if (q || aus || !soundOn()) return;
+      const stueck = await prepareMusic();
+      if (!stueck || q || aus || !soundOn()) return;
+      q = ton.createBufferSource(); g = ton.createGain();
+      q.buffer = stueck; q.connect(g).connect(ton.destination);
+      von = ton.currentTime + 0.06;
+      q.start(von, AUDIO_START);
+      beimStart();
+    },
+    /** Sekunden seit dem ersten Akkord oder null ohne Musik. Hält an, wenn die Seite im Hintergrund ist. */
+    zeit: () => (q ? ton.currentTime - von - (ton.outputLatency || 0) : null),
+    /** Unter der Stimme bleibt das Klavier nur als leiser Hintergrund. */
+    leiser() { if (q) { g.gain.setValueAtTime(1, ton.currentTime); g.gain.linearRampToValueAtTime(0.28, ton.currentTime + 1.4); } },
+    ende() { aus = true; if (!q) return; const t = ton.currentTime; g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 1.6); q.stop(t + 1.7); q = null; },
   };
 }
 
@@ -98,7 +107,7 @@ export function soundButton(el) {
 /** Vorschau für den Absender: die letzten zehn Sekunden, dann das Feuerwerk. Merkt sich nichts. Nur nach einem Tippen, sonst bleibt es stumm. */
 export function preview(name) {
   wakeSound();
-  mediaUrl('photo'); // schon laden, damit das Foto pünktlich da ist
+  mediaUrl('photo'); mediaUrl('photo2'); // schon laden, damit sie pünktlich da sind
   const el = document.createElement('div');
   el.className = 'ny';
   el.innerHTML = `<div class="ny-in"><div style="text-align:left;width:min(100%,420px)">${COUNTDOWN}</div></div>`;
@@ -116,39 +125,113 @@ export function preview(name) {
 }
 
 // ---------- Schau ----------
+const BILDUNTERSCHRIFT = {
+  his: 'Would the owner of one inner child please come to the toy department? He’s waiting next to the blue dinosaur.',
+  hers: 'Meanwhile, the cat would like to see some identification.',
+  both: 'One dinosaur, one cat and a brand new year.',
+};
+/** Schlussbild: Dinosaurier und Katze sitzen nebeneinander unter dem Mond. Alles steht still. */
+const STILL = `<svg class="ny-still" viewBox="0 0 390 300" aria-hidden="true"><defs><radialGradient id="mond"><stop offset="0" stop-color="#fff3d0" stop-opacity=".45"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient><linearGradient id="huegel" x2="0" y2="1"><stop offset="0" stop-color="#1c3a33"/><stop offset=".55" stop-color="#0d1a24" stop-opacity="0"/></linearGradient></defs>
+  ${Array.from({ length: 46 }, (_, i) => { const z = (k) => { const q = Math.sin((i + 1) * k) * 43758.5; return q - Math.floor(q); }; return `<circle cx="${(z(12.9) * 390).toFixed(1)}" cy="${(z(78.2) * 205).toFixed(1)}" r="${(0.6 + z(37.7) * 1.1).toFixed(2)}" fill="#fff6da" opacity="${(0.3 + z(5.3) * 0.6).toFixed(2)}"/>`; }).join('')}
+  <circle cx="196" cy="112" r="105" fill="url(#mond)"/><circle cx="196" cy="112" r="50" fill="#fbeac0"/><g fill="#e9d39d" opacity=".6"><circle cx="178" cy="98" r="8"/><circle cx="212" cy="124" r="11"/><circle cx="206" cy="86" r="5"/></g>
+  <ellipse cx="195" cy="300" rx="190" ry="62" fill="url(#huegel)"/>
+  <g transform="translate(58 122) scale(.42)" fill="#1d4f8a"><path d="M20 196C62 214 82 160 134 134C178 112 222 128 246 108C266 92 262 40 312 30C362 24 392 54 384 78C378 98 330 90 318 104C302 128 312 166 282 194L284 268L246 268L240 218Q202 230 168 218L164 268L126 268L122 208C84 226 40 230 20 196Z"/><path d="M101 140l8-22 16 16zM135 118l8-22 16 16zM171 108l8-22 16 16zM207 104l8-22 16 16zM237 88l6-24 18 14z"/><circle cx="336" cy="56" r="6" fill="#fff3d0"/></g>
+  <g fill="#c98a4b"><path d="M262 234C246 232 240 196 254 176C258 170 259 166 258 160L256 140L267 149Q273 147 279 149L290 140L288 160C287 166 289 170 292 176C304 196 300 232 286 234Z"/><path d="M288 230C312 236 322 222 312 212" fill="none" stroke="#c98a4b" stroke-width="6" stroke-linecap="round"/><path d="M262 178q11 5 22 0M258 192q15 6 30 0M257 206q16 6 32 0" fill="none" stroke="#8e5a2b" stroke-width="3" stroke-linecap="round"/></g></svg>`;
+/** Erst ein Tippen, dann die Schau: So ist die Musik sicher zu hören, auch wenn die Seite gerade erst geöffnet wurde. */
+export function invite(name = read().name) {
+  if (offen || document.querySelector('.ny')) return;
+  if (soundOn()) { show(name); return; }
+  const el = document.createElement('div');
+  el.className = 'ny';
+  el.innerHTML = `<div class="ny-in"><p class="ny-year">${midnight().getUTCFullYear()}</p><h1>Your midnight is ready${name ? `,<br>${esc(name)}` : ''}</h1><p>Four minutes of fireworks with music. Turn the sound up.</p><button type="button" class="go" data-los>Light the fireworks</button><button type="button" class="ny-spaeter">Not now</button></div>`;
+  document.body.append(el);
+  el.querySelector('[data-los]').addEventListener('click', () => { wakeSound(); el.remove(); show(name); });
+  el.querySelector('.ny-spaeter').addEventListener('click', () => el.remove());
+}
 export async function show(name = read().name) {
   if (offen) return;
+  const jahr = midnight().getUTCFullYear();
   const el = document.createElement('div');
   el.className = 'ny';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-label', 'Happy New Year');
-  const jahr = midnight().getUTCFullYear();
-  el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="ny-in"><p class="ny-year">${jahr}</p><h1>Happy New Year${name ? `,<br>${esc(name)}` : ''}!</h1><figure hidden><img alt=""><figcaption>Would the owner of one inner child please come to the toy department? He’s waiting next to the blue dinosaur.</figcaption></figure><button type="button" class="go" data-zu>Continue</button></div><button type="button" class="go ny-ton" hidden>🔔 Tap for the music</button>`;
+  const rahmen = (n) => `<span class="ny-foto" data-foto="${n}"></span>`;
+  el.innerHTML = `<canvas aria-hidden="true"></canvas>
+    <div class="ny-scene" data-scene="title"><p class="ny-year">${jahr}</p><h1>Happy New Year${name ? `,<br>${esc(name)}` : ''}!</h1></div>
+    <div class="ny-scene" data-scene="his"><figure>${rahmen('photo')}<figcaption>${BILDUNTERSCHRIFT.his}</figcaption></figure></div>
+    <div class="ny-scene" data-scene="hers"><figure class="rechts">${rahmen('photo2')}<figcaption>${BILDUNTERSCHRIFT.hers}</figcaption></figure></div>
+    <div class="ny-scene" data-scene="both"><div class="ny-paar"><figure>${rahmen('photo')}</figure><figure class="rechts">${rahmen('photo2')}</figure></div><p class="ny-satz">${BILDUNTERSCHRIFT.both}</p></div>
+    <div class="ny-scene" data-scene="finale"><p class="ny-year">${jahr}</p><h1>Happy New Year${name ? `,<br>${esc(name)}` : ''}!</h1></div>
+    <div class="ny-scene" data-scene="voice"><span class="ny-welle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p class="ny-satz">A few words for you</p></div>
+    <div class="ny-scene" data-scene="end">${STILL}<p class="ny-satz">Here’s to a calm and happy ${jahr}.</p><button type="button" class="go" data-zu>Continue</button><button type="button" class="ny-spaeter" data-nochmal>Watch it again</button></div>
+    <button type="button" class="ny-skip" data-zu>Skip</button><button type="button" class="go ny-ton" hidden>🔔 Tap for the music</button>`;
   document.body.append(el);
-  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const von = performance.now();
   for (const m of document.querySelectorAll('video, audio')) m.pause();
   tonArt('playback');
   stayAwake();
-  const stueck = musik();
-  stueck.los();
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const himmel = sky(el.querySelector('canvas'), { score: ruhig ? [] : score(), year: jahr, bang: (staerke) => { if (wort !== 'spricht') knall(0, staerke); } });
+  let von = performance.now();
+  // Setzt die Musik erst nach einem Tippen ein, beginnt die Schau mit ihr von vorn.
+  const stueck = musik(() => { von = performance.now(); });
+  const fehlt = new Set();
+  let bild = 0;
+  let szene = null;
+  let wort = ''; // Sprachnachricht: '' noch nicht dran, 'an', 'fertig'
+  let sprich = null;
+  let wortEnde = 0;
+  const sprechen = async () => {
+    wort = 'an';
+    const s = soundOn() ? await prepareVoice() : null;
+    if (offen !== zu) return;
+    if (!s) { wort = 'fertig'; return; }
+    sprich = ton.createBufferSource(); sprich.buffer = s; sprich.connect(ton.destination);
+    sprich.start(ton.currentTime + 1.2);
+    wortEnde = ton.currentTime + 1.2 + s.duration + 1;
+    stueck.leiser();
+    wort = 'spricht';
+  };
+  const male = () => {
+    bild = requestAnimationFrame(male);
+    const t = Math.max(0, stueck.zeit() ?? (performance.now() - von) / 1000);
+    if (!ruhig) himmel.frame(t);
+    let neu = sceneAt(t);
+    if ((neu === 'his' && fehlt.has('photo')) || (neu === 'hers' && fehlt.has('photo2')) || (neu === 'both' && fehlt.size)) neu = '';
+    if (t >= VOICE && !wort) sprechen();
+    if (wort === 'spricht' && ton.currentTime >= wortEnde) wort = 'fertig';
+    if (wort === 'spricht') neu = 'voice'; else if (neu === 'end' && wort !== 'fertig') neu = '';
+    if (neu === szene) return;
+    szene = neu;
+    for (const x of el.querySelectorAll('.ny-scene')) x.classList.toggle('on', x.dataset.scene === neu);
+    if (neu !== 'end') return;
+    // Ab hier steht alles still.
+    el.classList.add('still'); el.querySelector('.ny-skip').hidden = true; cancelAnimationFrame(bild); wach?.release?.();
+  };
   const tonKnopf = el.querySelector('.ny-ton');
-  const pruefe = () => { tonKnopf.hidden = soundOn() || !(globalThis.AudioContext || globalThis.webkitAudioContext); stueck.los(); };
+  const pruefe = () => { tonKnopf.hidden = soundOn() || !(globalThis.AudioContext || globalThis.webkitAudioContext); stueck.los(); prepareVoice(); };
   hoerer.add(pruefe);
   const warte = setTimeout(pruefe, 500);
-  el.addEventListener('click', wakeSound);
-  // Erst kracht es richtig, dann treten die Raketen hinter die Musik zurück.
-  const staerke = () => (stueck.spielt() ? Math.max(0.16, 1 - Math.max(0, performance.now() - von - 5000) / 9000) : 1);
-  const fw = feuerwerk(el.querySelector('canvas'), {
-    // Erst ein Trommelfeuer, nach einer Minute ruhiger.
-    pause: () => { knall(0.95, staerke()); return performance.now() - von < 60000 ? 0.1 + Math.random() * 0.4 : 1.2 + Math.random() * 2; },
-    himmel: () => [0.06, 0.5],
-  });
-  const groesse = () => fw.groesse();
-  if (!ruhig) { fw.start(); addEventListener('resize', groesse); el.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) { fw.rakete(e.clientX, Math.min(e.clientY, innerHeight * 0.6)); knall(0.95, staerke()); } }); }
-  const zu = () => { clearTimeout(warte); hoerer.delete(pruefe); stueck.ende(); setTimeout(() => { if (!offen) tonArt('auto'); }, 2000); wach?.release?.(); fw.stopp(); removeEventListener('resize', groesse); el.remove(); offen = null; };
+  const taste = (e) => { if (e.key === 'Escape') zu(); };
+  function zu() {
+    try { sprich?.stop(); } catch { /* noch nicht begonnen */ }
+    cancelAnimationFrame(bild); clearTimeout(warte); hoerer.delete(pruefe); stueck.ende();
+    removeEventListener('resize', himmel.size); removeEventListener('keydown', taste);
+    setTimeout(() => { if (!offen) tonArt('auto'); }, 2000);
+    wach?.release?.(); el.remove(); offen = null;
+  }
   offen = zu;
-  el.querySelector('[data-zu]').addEventListener('click', zu);
-  const bild = await mediaUrl('photo');
-  if (bild && offen === zu) { const f = el.querySelector('figure'); f.querySelector('img').src = bild; f.hidden = false; }
+  el.addEventListener('click', wakeSound);
+  if (!ruhig) el.addEventListener('pointerdown', (e) => { if (szene !== 'end' && szene !== 'voice' && !e.target.closest('button')) himmel.add(e.clientX, e.clientY); });
+  for (const b of el.querySelectorAll('[data-zu]')) b.addEventListener('click', zu);
+  el.querySelector('[data-nochmal]').addEventListener('click', () => { zu(); show(name); });
+  addEventListener('resize', himmel.size); addEventListener('keydown', taste);
+  himmel.size();
+  stueck.los();
+  bild = requestAnimationFrame(male);
+  for (const n of ['photo', 'photo2']) {
+    mediaUrl(n).then((url) => {
+      if (!url) { fehlt.add(n); return; }
+      for (const x of el.querySelectorAll(`[data-foto="${n}"]`)) { const i = new Image(); i.alt = ''; i.src = url; x.append(i); }
+    });
+  }
 }

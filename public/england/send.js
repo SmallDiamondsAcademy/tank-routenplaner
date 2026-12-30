@@ -124,7 +124,7 @@ f.addEventListener('submit', async (e) => {
 });
 
 // ---------- Foto, Film, Song ----------
-const WAS = { photo: 'Das Foto', song: 'Der Song', film: 'Der Film', midnight: 'Die Musik zum Feuerwerk' };
+const WAS = { photo: 'Dein Foto', photo2: 'Ihr Foto', voice: 'Deine Sprachnachricht', song: 'Der Song', film: 'Der Film', midnight: 'Die Musik zum Feuerwerk' };
 media().then((da) => { const l = Object.keys(WAS).filter((k) => da[k]).map((k) => WAS[k]); if (l.length) melde('#media-msg', `Schon da: ${l.join(', ')}.`); });
 /** Foto neu zeichnen: kleiner, und Aufnahmeort und Gerät verschwinden dabei aus der Datei. */
 async function ohneOrt(file) {
@@ -140,9 +140,9 @@ $('#media').addEventListener('change', async (e) => {
   const file = e.target.files?.[0];
   if (!m || !file) return;
   if (!lies().gast) { melde('#media-msg', 'Öffne diese Seite einmal über deinen vollständigen Link.', true); return; }
-  if (file.size > 23.9 * 1048576 && m !== 'photo') { melde('#media-msg', 'Die Datei ist zu groß (höchstens 24 MB).', true); return; }
+  if (file.size > 23.9 * 1048576 && !m.startsWith('photo')) { melde('#media-msg', 'Die Datei ist zu groß (höchstens 24 MB).', true); return; }
   melde('#media-msg', 'Wird verschlüsselt und hochgeladen …');
-  try { await upload(m, m === 'photo' ? await ohneOrt(file) : file, lies().gast); melde('#media-msg', `${WAS[m]} ist jetzt in ihrem Bereich. Es kann eine Minute dauern, bis es erscheint.`); } catch (err) { melde('#media-msg', err.message, true); }
+  try { await upload(m, m.startsWith('photo') ? await ohneOrt(file) : file, lies().gast); melde('#media-msg', `${WAS[m]} ist jetzt in ihrem Bereich. Es kann eine Minute dauern, bis es erscheint.`); } catch (err) { melde('#media-msg', err.message, true); }
 });
 $('#preview').addEventListener('click', () => preview(f.to.value.trim()));
 // Link mit …~preview: gleich der Startknopf in groß. Ein Tipp muss sein, sonst erlaubt das Handy keinen Ton.

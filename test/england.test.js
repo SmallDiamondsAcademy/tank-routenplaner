@@ -9,6 +9,7 @@ import { check, decrypt, encrypt, pack, unpack } from '../public/england/surpris
 import { onRequestGet, onRequestPut } from '../functions/england/media.js';
 
 import { deviceOf, fullUrl, stepsHtml } from '../public/england/install.js';
+import { at, BEAT, FINALE, LENGTH, SCENES, sceneAt, score } from '../public/england/score.js';
 import { manifest } from '../lib/england-zugang.js';
 
 const G = 'a'.repeat(20);
@@ -103,9 +104,22 @@ test('England: Das Symbol auf dem Startbildschirm öffnet den Bereich mit Zugang
   assert.equal(decodeURIComponent(u.hash), '#Kim~Alex');
   assert.equal(m.scope, '/england/');
   assert.equal(new URL(fullUrl(G, { name: 'Kim', from: 'Alex' }), 'https://x.test').href, u.href);
-  assert.equal(deviceOf('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Safari'), 'iphone');
+  assert.equal(deviceOf('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Version/26.0 Mobile/15E148 Safari/604.1'), 'iphone');
   assert.equal(deviceOf('Mozilla/5.0 (Macintosh)', true), 'ipad');
   assert.equal(deviceOf('Mozilla/5.0 (Linux; Android 16) Chrome'), 'android');
   assert.equal(deviceOf('iPhone Instagram 300'), 'embedded');
+  assert.equal(deviceOf('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148'), 'embedded');
+  assert.equal(deviceOf('Mozilla/5.0 (iPhone) CriOS/140 Mobile/15E148 Safari/604.1'), 'iphone-other');
+  for (const a of ['iphone', 'iphone-other', 'ipad', 'embedded']) assert.match(stepsHtml(a), /data-copy/);
   assert.match(stepsHtml('iphone'), /Add to Home Screen/);
+});
+test('England: Die Raketen folgen dem Takt, die Bilder kommen in der richtigen Reihenfolge, das Finale ist am dichtesten', () => {
+  const s = score();
+  const dichte = (a, b) => s.filter((x) => x.t >= a && x.t < b).length / (b - a);
+  assert.deepEqual(SCENES.map((x) => x[0]), ['title', 'his', 'hers', 'both', 'finale', 'end']);
+  assert.ok(dichte(at(2), at(16)) < dichte(at(16), at(32)) && dichte(at(16), at(32)) < dichte(at(56), at(72)) && dichte(at(56), at(72)) < dichte(at(76), at(88)));
+  assert.ok(s.every((x) => x.x > 0 && x.x < 1 && x.y > 0 && x.y < 0.7 && x.t < LENGTH));
+  for (const x of s.filter((y) => y.t > at(16) && y.t < at(86))) assert.ok(Math.abs(x.t / (BEAT / 2) - Math.round(x.t / (BEAT / 2))) < 1e-6);
+  assert.ok(s.filter((x) => x.t >= FINALE && x.t < FINALE + 0.3).length >= 9);
+  assert.equal(sceneAt(at(27)), '');
 });
