@@ -1,15 +1,15 @@
 // Englischer Bereich: Oberfläche. Rechnen in core.js, Daten in data.js. Kein Name im Code: Er kommt mit dem persönlichen Link (hinter dem #).
 import { alongRoute, bankHoliday, chargesOn, dayChoices, FUELS, greeting, hint, hoursOn, isoDay, kindOf, mapsLink, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES } from './core.js';
 import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
+import { installCard, linkManifest } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
 import { media, mediaUrl } from './media.js';
 import { left, midnight, phase, show, wakeSound } from './newyear.js';
 import { light, scene } from './scene.js';
-import { cleanUrl, keep, read, write } from './store.js';
+import { cleanUrl, keep, nameCookie, read, write } from './store.js';
 import { codeFrom, load, locked } from './surprise-core.js';
 
 const $ = (s, el = document) => el.querySelector(s);
-const JAHR = 365 * 86400;
 const heute = () => isoDay(new Date());
 cleanUrl();
 
@@ -18,13 +18,13 @@ cleanUrl();
 function ausLink() {
   let t = '';
   try { t = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-  if (!t || /^(home|drive|days|gifts|s=)/.test(t)) return;
+  if (!t || /^(home|drive|days|gifts|install$|s=)/.test(t)) return;
   const [name, from = ''] = t.split('~').map((x) => x.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40));
   if (name) { write({ name, from }); history.replaceState(null, '', location.pathname); }
 }
 ausLink();
-const merkeName = () => { const { name, from } = read(); if (name) document.cookie = `gr_name=${encodeURIComponent(from ? `${name}~${from}` : name)}; Path=/england; Max-Age=${JAHR}; Secure; SameSite=Lax`; };
-merkeName();
+nameCookie();
+linkManifest();
 
 function willkommen() {
   const s = read();
@@ -43,7 +43,7 @@ function willkommen() {
       $('.go', g).addEventListener('click', () => {
         const n = $('input', g)?.value.trim();
         write({ welcome: true, ...(n ? { name: n } : {}) });
-        merkeName();
+        nameCookie();
         g.hidden = true;
         gehe('home');
       });
@@ -62,18 +62,19 @@ function gehe(tab, merken = true) {
   for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.go === tab));
   const [k, t, s] = KOPF[tab]();
   $('#kicker').textContent = k; $('#title').innerHTML = t; $('#sub').textContent = s;
+  if (merken) history.replaceState(null, '', `${location.pathname}#${tab}`); // zuerst: die iPhone-Schritte setzen danach die volle Adresse
   if (tab === 'home') zeigeStart();
   if (tab === 'gifts') zeigeGeschenke();
-  if (merken) history.replaceState(null, '', `#${tab}`);
   scrollTo({ top: 0 });
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) gehe(b.dataset.go); });
 
+let anleitung = location.hash === '#install'; // vom Brief aus: gleich die Schritte zeigen
 function zeigeStart() {
   $('#title').innerHTML = KOPF.home()[1];
   const neu = (read().gifts || []).find((x) => !x.opened && !locked(x.gift, heute()));
   $('#home').innerHTML = `${neu ? `<div class="win"><p class="eyebrow">Something arrived</p><h3>A surprise is waiting for you</h3><a class="go" href="/england/surprise#${esc(neu.code)}">Open it</a></div>` : ''}
-    <div id="ny"></div><div id="extras"></div>
+    ${read().installLater ? '' : '<div id="install"></div>'}<div id="ny"></div><div id="extras"></div>
     <div class="tiles">
       <button class="tile" data-go="drive"><span>⛽</span><b><strong>I’m going for a drive</strong><small>The cheapest fuel on your way</small></b><i></i></button>
       <button class="tile" data-go="drive"><span>🥕</span><b><strong>Something fresh and healthy</strong><small>Farm shops, markets and greengrocers</small></b><i></i></button>
@@ -82,7 +83,9 @@ function zeigeStart() {
     </div>
     <div class="card"><h2>In season now</h2><p class="lead">Fresh in ${new Date().toLocaleDateString('en-GB', { month: 'long' })}, and at its best from a farm shop.</p><ul class="season">${SEASON[new Date().getMonth()].map((x) => `<li>${x}</li>`).join('')}</ul></div>
     <div class="card"><h2>Drive for less</h2><ul class="tips"><li>Skip motorway services for fuel. They are usually far dearer than a station just off the junction.</li><li>Ease off a little on the motorway. The faster you go, the more every mile costs.</li><li>Check your tyre pressure once a month, cold.</li><li>Take the roof box off when you don’t need it.</li><li>Most petrol cars since 2011 run on E10, which costs less than E5. <a href="https://www.gov.uk/check-vehicle-e10-petrol" target="_blank" rel="noopener">Check yours</a>.</li></ul></div>
-    <button type="button" class="link" id="name">Change my name</button>`;
+    <button type="button" class="link" id="name">Change my name</button>${read().installLater ? '<div id="install"></div>' : ''}`;
+  installCard($('#install'), { small: Boolean(read().installLater), open: anleitung && Boolean(read().welcome) });
+  if (read().welcome) anleitung = false;
   silvester();
   extras();
 }
@@ -129,7 +132,7 @@ document.addEventListener('pointerdown', wakeSound, { passive: true });
 $('#home').addEventListener('click', (e) => {
   if (e.target.id !== 'name') return;
   const n = prompt('What should I call you?', read().name || '');
-  if (n?.trim()) { write({ name: n.trim().slice(0, 40) }); merkeName(); zeigeStart(); }
+  if (n?.trim()) { write({ name: n.trim().slice(0, 40) }); nameCookie(); zeigeStart(); }
 });
 
 // ---------- Ortsfelder ----------

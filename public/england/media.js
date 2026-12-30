@@ -1,17 +1,16 @@
 // Foto, Film und Song: im Browser ver- und entschlüsseln. Der Schlüssel kommt aus dem Zugangscode des persönlichen Links.
-import { cookie } from './store.js';
+import { accessCode } from './store.js';
 
-const guest = () => { try { return localStorage.getItem('goldroute-england-code') || cookie('gr_england'); } catch { return cookie('gr_england'); } };
 const schluessel = async (code) => crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`goldroute-england-media:${code}`)), 'AES-GCM', false, ['encrypt', 'decrypt']);
 
-export async function seal(bytes, code = guest()) {
+export async function seal(bytes, code = accessCode()) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const inhalt = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await schluessel(code), bytes));
   const out = new Uint8Array(12 + inhalt.length);
   out.set(iv); out.set(inhalt, 12);
   return out;
 }
-export async function unseal(bytes, code = guest()) {
+export async function unseal(bytes, code = accessCode()) {
   const b = new Uint8Array(bytes);
   return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, await schluessel(code), b.slice(12));
 }

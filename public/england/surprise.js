@@ -1,13 +1,15 @@
 // Eine Überraschung auspacken: Umschlag antippen, Brief lesen, Stopps nach und nach aufdecken.
 import { dateText, ENVELOPE, esc, fill, letterHtml, stopsHtml } from './letter.js';
+import { installCard, linkManifest } from './install.js';
 import { mediaUrl } from './media.js';
 import { isoDay } from './core.js';
 import { light, scene } from './scene.js';
-import { change, cleanUrl, keep, read } from './store.js';
+import { change, cleanUrl, keep, nameCookie, read, write } from './store.js';
 import { load, locked } from './surprise-core.js';
 
 const $ = (s) => document.querySelector(s);
 cleanUrl();
+linkManifest();
 document.body.dataset.light = light();
 $('#scene').innerHTML = scene();
 const gate = $('#gate');
@@ -16,7 +18,10 @@ const sage = (titel, text, mehr = heim) => { gate.hidden = false; gate.innerHTML
 
 function zeige(e, spielen = false) {
   gate.hidden = true;
-  $('#out').innerHTML = `${letterHtml(e.gift, 'h1')}<div id="stops">${stopsHtml(e.gift, e.seen)}</div><p style="text-align:center"><a class="link" href="/england/">To my page</a></p>`;
+  $('#out').innerHTML = `${letterHtml(e.gift, 'h1')}<div id="stops">${stopsHtml(e.gift, e.seen)}</div><div id="install"></div><p style="text-align:center"><a class="link" href="/england/">To my page</a></p>`;
+  // Kam der Brief vor dem ersten Besuch, kennt der Bereich den Namen von hier.
+  if (!read().name && e.gift.to) { write({ name: e.gift.to, from: e.gift.from }); nameCookie(); }
+  installCard($('#install'), { small: Boolean(read().installLater), iphonePage: '/england/#install' });
   fill($('#out'), e.gift, mediaUrl, spielen);
 }
 $('#out').addEventListener('click', (ev) => {
