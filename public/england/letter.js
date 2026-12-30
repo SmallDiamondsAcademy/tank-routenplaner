@@ -1,5 +1,6 @@
 // Umschlag und Brief: gemeinsam für den Bereich selbst und die Seite, auf der eine Überraschung aufgeht.
-import { hint, mapsLink, PLACES } from './core.js';
+import { hint, PLACES } from './core.js';
+import { googleLink, navAttrs } from './nav-link.js';
 import { OCCASIONS } from './surprise-core.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -23,8 +24,8 @@ export const stopsHtml = (g, seen = []) => (!g.stops.length ? '' : `<div class="
     const zu = g.secret && !seen.includes(i);
     const p = PLACES[s.kind];
     return `<li><time>${i + 1}</time><div><strong>${zu ? `Surprise ${i + 1}` : `${p.icon} ${esc(s.name)}`}</strong><p${zu ? ' class="mask"' : ''}>${zu ? esc(hint(s.kind, s.name)) : p.label}</p>
-      <p class="links"><a href="${esc(mapsLink([s]))}" target="_blank" rel="noopener">Take me there</a>${zu ? `<button type="button" data-peek="${i}">I’m here, show me</button>` : ''}</p></div></li>`;
-  }).join('')}</ol>${g.stops.length > 1 ? `<a class="go" href="${esc(mapsLink(g.stops))}" target="_blank" rel="noopener">Start the whole route</a>` : ''}<p class="note">Please check opening times before you set off.</p></div>`);
+      <p class="links"><a ${navAttrs([{ ...s, name: zu ? `surprise ${i + 1}` : s.name }])}>Take me there</a>${zu ? `<button type="button" data-peek="${i}">I’m here, show me</button>` : ''}</p></div></li>`;
+  }).join('')}</ol>${g.stops.length > 1 ? `<a class="go" ${navAttrs(g.stops.map((s, i) => ({ ...s, name: g.secret && !seen.includes(i) ? `surprise ${i + 1}` : s.name })))}>Start the whole route</a><p>${googleLink(g.stops)}</p>` : ''}<p class="note">Please check opening times before you set off.</p></div>`);
 /** Bilder und Musik nachladen. `hole(kennung)` liefert eine Adresse oder null. `spielen` = Musik gleich starten (nach einem Tipp). */
 export async function fill(el, g, hole, spielen = false) {
   const m = el.querySelector('[data-music]');

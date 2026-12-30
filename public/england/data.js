@@ -43,7 +43,7 @@ export async function placeFor(q) {
 export const here = () => new Promise((ok, no) => {
   if (!navigator.geolocation) { no(new Oops('Your browser can’t share your location. Please type a place instead.')); return; }
   navigator.geolocation.getCurrentPosition((p) => ok({ label: 'Where you are', coord: [p.coords.longitude, p.coords.latitude], here: true }),
-    () => no(new Oops('I can’t see your location. Allow it for this page, or type a place instead.')), { enableHighAccuracy: false, timeout: 12000, maximumAge: 120000 });
+    () => no(new Oops('I can’t see your location. No problem, just type a place to start from.')), { enableHighAccuracy: false, timeout: 12000, maximumAge: 120000 });
 });
 export async function routeFor(a, b) {
   let res;
