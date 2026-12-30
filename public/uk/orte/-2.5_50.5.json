@@ -1,0 +1,18 @@
+[
+{"id":"a1934773596","name":"Woodbridge Farm Shop","lat":50.90941,"lng":-2.41064,"hours":"sunrise-sunset","web":"https://www.dorsetblue.com/woodbridge-farm","kind":"farm","tel":"+44 1963 23133","town":"Sturminster Newton","organic":true},
+{"id":"a2076666132","name":"Weyfish","lat":50.60731,"lng":-2.45391,"kind":"fish"},
+{"id":"a370430176","name":"Wilkswood Farm Shop","lat":50.61569,"lng":-2.0079,"kind":"farm"},
+{"id":"a647689996","name":"Dorchester Market","lat":50.71016,"lng":-2.43981,"kind":"market"},
+{"id":"a660834562","name":"Gold Hill Organic Farm Shop","lat":50.9191,"lng":-2.24237,"hours":"Th,Fr 10:00-18:00; Sa 10:00-16:00; Su-We off","kind":"farm","tel":"+44 1258 861916","organic":true},
+{"id":"n12643498801","name":"Rawston Farm Butchery and Shop","lat":50.85931,"lng":-2.08842,"web":"https://rawstonfarmbutchery.co.uk/","kind":"farm"},
+{"id":"n13910590217","name":"Primrose Organic Farm Shop & Café","lat":50.97199,"lng":-2.26995,"kind":"farm"},
+{"id":"n1608009200","name":"Stevens Farm Shop and Coffee Parlour","lat":50.70156,"lng":-2.49871,"kind":"farm"},
+{"id":"n4002529202","name":"Holebrooks Fine Food","lat":50.92619,"lng":-2.30484,"kind":"farm","town":"Sturminster Newton"},
+{"id":"n4002529204","name":"Root And Vine","lat":50.92607,"lng":-2.30512,"kind":"greengrocer"},
+{"id":"n4455595059","name":"Market Place","lat":50.85603,"lng":-2.16494,"hours":"Th,Sa","kind":"market"},
+{"id":"w1038333066","name":"Weyfish","lat":50.60731,"lng":-2.45391,"kind":"fish"},
+{"id":"w185215088","name":"Wilkswood Farm Shop","lat":50.61569,"lng":-2.0079,"kind":"farm"},
+{"id":"w323844998","name":"Dorchester Market","lat":50.71016,"lng":-2.43981,"kind":"market"},
+{"id":"w330417281","name":"Gold Hill Organic Farm Shop","lat":50.9191,"lng":-2.24237,"hours":"Th,Fr 10:00-18:00; Sa 10:00-16:00; Su-We off","kind":"farm","tel":"+44 1258 861916","organic":true},
+{"id":"w967386798","name":"Woodbridge Farm Shop","lat":50.90941,"lng":-2.41064,"hours":"sunrise-sunset","web":"https://www.dorsetblue.com/woodbridge-farm","kind":"farm","tel":"+44 1963 23133","town":"Sturminster Newton","organic":true}
+]

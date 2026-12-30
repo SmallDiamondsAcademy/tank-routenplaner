@@ -1,0 +1,22 @@
+[
+{"id":"a2697071148","name":"The Fruit Shop","lat":55.1856,"lng":-1.5096,"kind":"greengrocer","town":"Newbiggin-by-the-Sea"},
+{"id":"a327461720","name":"Elliot's Fruit and Ved","lat":55.0507,"lng":-1.74543,"kind":"greengrocer"},
+{"id":"a465141120","name":"Moorhouse Farm Shop","lat":55.12785,"lng":-1.66737,"hours":"Mo-Sa 09:30-17:30; Su 10:00-16:00; PH closed","web":"https://www.moorhousefarmshop.co.uk/","kind":"farm","tel":"+44 1670 789350","town":"Morpeth"},
+{"id":"a876800708","name":"Hillheads Farm Shop","lat":55.04249,"lng":-1.5584,"web":"https://www.hillheadsfarm.co.uk/","kind":"farm","tel":"+44 191 268 3841","town":"Newcastle upon Tyne"},
+{"id":"n12465478439","name":"Newsham Fruit Stores","lat":55.11176,"lng":-1.53136,"kind":"greengrocer","town":"Blyth"},
+{"id":"n3605839737","name":"J&J","lat":55.33357,"lng":-1.58414,"kind":"fish"},
+{"id":"n3605839738","name":"Quayside Seafood","lat":55.3359,"lng":-1.57961,"kind":"fish"},
+{"id":"n3670602359","name":"The Green Grocer","lat":55.33366,"lng":-1.58393,"kind":"greengrocer"},
+{"id":"n3727390977","name":"Morpeth Health Store","lat":55.16718,"lng":-1.68846,"kind":"wholefood"},
+{"id":"n3727415684","name":"Varley's Fruit Shop","lat":55.16702,"lng":-1.69092,"kind":"greengrocer","town":"Morpeth"},
+{"id":"n3728303598","name":"Price Fruit and Veg","lat":55.16802,"lng":-1.6909,"kind":"greengrocer","town":"Morpeth"},
+{"id":"n4325299394","name":"TJ's Fruiters","lat":55.13128,"lng":-1.59642,"kind":"greengrocer","town":"Bedlington"},
+{"id":"n4335121419","name":"Warkworth Farm Shop","lat":55.31782,"lng":-1.6398,"kind":"farm"},
+{"id":"n4922560284","name":"Brown's of Pegswood","lat":55.18117,"lng":-1.64485,"kind":"greengrocer","town":"Morpeth"},
+{"id":"n7248742935","name":"The Blagdon Farm Shop","lat":55.07936,"lng":-1.66213,"kind":"farm","town":"Newcastle upon Tyne"},
+{"id":"n7314551285","name":"Buston Barns Potatoes","lat":55.36097,"lng":-1.64774,"kind":"farm"},
+{"id":"w1348535574","name":"The Fruit Shop","lat":55.1856,"lng":-1.5096,"kind":"greengrocer","town":"Newbiggin-by-the-Sea"},
+{"id":"w163730860","name":"Elliot's Fruit and Ved","lat":55.0507,"lng":-1.74543,"kind":"greengrocer"},
+{"id":"w232570560","name":"Moorhouse Farm Shop","lat":55.12785,"lng":-1.66737,"hours":"Mo-Sa 09:30-17:30; Su 10:00-16:00; PH closed","web":"https://www.moorhousefarmshop.co.uk/","kind":"farm","tel":"+44 1670 789350","town":"Morpeth"},
+{"id":"w438400354","name":"Hillheads Farm Shop","lat":55.04249,"lng":-1.5584,"web":"https://www.hillheadsfarm.co.uk/","kind":"farm","tel":"+44 191 268 3841","town":"Newcastle upon Tyne"}
+]

@@ -1,0 +1,15 @@
+[
+{"id":"a2139190662","name":"Covered Market","lat":52.60853,"lng":1.72685,"kind":"market"},
+{"id":"a2606082690","name":"Fair Maiden Shellfish","lat":52.82431,"lng":1.52913,"hours":"We 09:00-16:00;Th-Sa 08:00-16:00; Su 09:00-15:00; Mo-Tu closed","kind":"fish","town":"Norwich"},
+{"id":"a707231498","name":"Boundary Farm Shop","lat":52.78224,"lng":1.57757,"kind":"farm"},
+{"id":"n11795639980","name":"Ros's Fruit & Veg","lat":52.60836,"lng":1.72695,"kind":"greengrocer","town":"Great Yarmouth"},
+{"id":"n12629889037","name":"Burdens Wet Fish Limited","lat":52.57109,"lng":1.72837,"kind":"fish","tel":"+44 1493 652640","town":"Great Yarmouth"},
+{"id":"n12629931812","name":"Gomez Fish & Meat","lat":52.57109,"lng":1.72503,"kind":"fish","town":"Great Yarmouth"},
+{"id":"n1900401570","name":"Daily Farm Fresh","lat":52.60693,"lng":1.72875,"kind":"greengrocer","town":"Great Yarmouth"},
+{"id":"n4543476452","name":"The Egg Shed","lat":52.62302,"lng":1.50253,"kind":"farm"},
+{"id":"n5904387757","name":"Acle Hall Farm","lat":52.63541,"lng":1.52465,"kind":"farm"},
+{"id":"n9817256332","name":"Nichols Seafood","lat":52.60866,"lng":1.7269,"kind":"fish","town":"Great Yarmouth"},
+{"id":"w1069595331","name":"Covered Market","lat":52.60853,"lng":1.72685,"kind":"market"},
+{"id":"w1303041345","name":"Fair Maiden Shellfish","lat":52.82431,"lng":1.52913,"hours":"We 09:00-16:00;Th-Sa 08:00-16:00; Su 09:00-15:00; Mo-Tu closed","kind":"fish","town":"Norwich"},
+{"id":"w353615749","name":"Boundary Farm Shop","lat":52.78224,"lng":1.57757,"kind":"farm"}
+]

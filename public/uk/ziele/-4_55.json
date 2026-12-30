@@ -1,0 +1,23 @@
+[
+{"id":"n12539651214","name":"Leadhills Miners Library","lat":55.41708,"lng":-3.76009,"kind":"museum","what":"Museum","fame":1.5},
+{"id":"n12549894530","name":"Crawfordjohn Heritage Venture","lat":55.49525,"lng":-3.77415,"web":"https://www.crawfordjohn.org/","kind":"museum","what":"Museum","fame":2},
+{"id":"n12557127080","name":"Sanquhar Tolbooth Museum","lat":55.36797,"lng":-3.925,"web":"https://www.dgculture.co.uk/venue/sanquhar-tolbooth-museum/","kind":"museum","what":"Museum","fame":2},
+{"id":"n12772861628","name":"Lochrutton View Point","lat":55.04485,"lng":-3.72414,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n2430434936","name":"Bicycle Museum","lat":55.27456,"lng":-3.81044,"kind":"museum","what":"Museum","fame":0},
+{"id":"n247177329","name":"Lindsay Tower - Crawford Castle","lat":55.47469,"lng":-3.65577,"kind":"burg","what":"Castle","fame":3.5},
+{"id":"n4665029578","name":"Met mast","lat":55.45498,"lng":-3.54361,"kind":"aussicht","what":"Viewing tower","fame":0},
+{"id":"n523323647","name":"Old Bridge House Museum","lat":55.06782,"lng":-3.61672,"hours":"Apr-Sep: Mo-Sa 10:00-17:00; Apr-Sep: Su 14:00-17:00","web":"https://www.dgculture.co.uk/venue/old-bridge-house-museum/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"n523346623","name":"Robert Burns Centre","lat":55.06658,"lng":-3.6141,"kind":"museum","what":"Museum","fame":1.5},
+{"id":"w119933546","name":"Museum of Lead Mining","lat":55.39718,"lng":-3.78039,"web":"https://www.leadminingmuseum.co.uk/","kind":"museum","what":"Museum","fame":2},
+{"id":"w1285381047","name":"Dumfries and Galloway Aviation Museum","lat":55.09089,"lng":-3.56868,"kind":"museum","what":"Museum","fame":3},
+{"id":"w175606745","name":"Drumlanrig Castle","lat":55.27408,"lng":-3.80921,"kind":"burg","what":"Castle","fame":3},
+{"id":"w340534811","name":"Sanquhar Castle","lat":55.36197,"lng":-3.91834,"kind":"burg","what":"Castle","fame":3},
+{"id":"w350462788","name":"Crawick Multiverse","lat":55.38221,"lng":-3.93347,"web":"https://www.crawickmultiverse.co.uk/","kind":"park","what":"Park","fame":3.5},
+{"id":"w403366302","name":"Gracefield Arts Centre","lat":55.07409,"lng":-3.60756,"kind":"museum","what":"Museum","fame":3},
+{"id":"w469610504","name":"Clarks Little Ark Petting Zoo","lat":55.37294,"lng":-3.92512,"kind":"tiere","what":"Zoo or wildlife park","fame":0},
+{"id":"w561845252","name":"Morton Castle","lat":55.27447,"lng":-3.74754,"kind":"burg","what":"Castle","fame":3},
+{"id":"w744747480","name":"Ellisland Farm","lat":55.13721,"lng":-3.68055,"web":"https://www.ellislandfarm.co.uk/","kind":"museum","what":"Museum","fame":2},
+{"id":"w746679006","name":"Camera Obscura","lat":55.06541,"lng":-3.61473,"kind":"museum","what":"Museum","fame":0},
+{"id":"w746679007","name":"Dumfries Museum","lat":55.06524,"lng":-3.61458,"hours":"Mar 23-Sep 30 Mo-Sa 10:00-17:00, Su 14:00-17:00; Oct 01-Mar 22 Tu-Sa 10:00-16:00","web":"https://www.dgculture.co.uk/venue/dumfries-museum/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w97949277","name":"Dumfries Ice Bowl","lat":55.07027,"lng":-3.62318,"kind":"action","what":"Ice rink","fame":0}
+]

@@ -1,0 +1,9 @@
+[
+{"id":"a1254000116","name":"The Market Stance","lat":57.07715,"lng":-4.05228,"kind":"market","town":"Kingussie"},
+{"id":"n12804406961","name":"Duncan Fraser","lat":57.47907,"lng":-4.22534,"kind":"fish","town":"Inverness"},
+{"id":"n460032483","name":"Corner on the Square","lat":57.4837,"lng":-4.46004,"kind":"greengrocer"},
+{"id":"n4621557916","name":"The Health Shop","lat":57.47837,"lng":-4.22454,"kind":"wholefood","tel":"+441463233104","town":"Inverness","organic":true},
+{"id":"n476932178","name":"Robertson's The Larder","lat":57.49307,"lng":-4.45317,"web":"https://robertsonsbeauly.com/","kind":"farm"},
+{"id":"n7029194503","name":"Crown Country Larder","lat":57.47619,"lng":-4.21776,"hours":"Tu,Th,Fr 08:30-16:00; We,Sa 08:30-14:00","web":"https://www.facebook.com/CrownCountryLarder","kind":"greengrocer","town":"Inverness"},
+{"id":"w627000058","name":"The Market Stance","lat":57.07715,"lng":-4.05228,"kind":"market","town":"Kingussie"}
+]

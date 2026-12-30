@@ -1,0 +1,23 @@
+[
+{"id":"a2571255630","name":"Foxhall Market","lat":53.81054,"lng":-3.05461,"kind":"market"},
+{"id":"a320918390","name":"Fleetwood Market","lat":53.92397,"lng":-3.00651,"kind":"market","town":"Fleetwood"},
+{"id":"a425730994","name":"Abingdon Street Market","lat":53.8185,"lng":-3.05123,"kind":"market","town":"Blackpool"},
+{"id":"a428829768","name":"Springfield Market","lat":53.82101,"lng":-3.05468,"kind":"market","town":"Blackpool"},
+{"id":"n12750058249","name":"Dockside Fish Shop","lat":53.92027,"lng":-3.01244,"kind":"fish","town":"Fleetwood"},
+{"id":"n3742482467","name":"Stanley Fruit Stores","lat":53.63429,"lng":-3.01357,"kind":"greengrocer","town":"Southport"},
+{"id":"n3742542767","name":"Jennings Greengrocer","lat":53.63359,"lng":-3.01309,"kind":"greengrocer","town":"Southport"},
+{"id":"n3742542770","name":"Hallidays Of Birkdale","lat":53.63372,"lng":-3.01315,"kind":"fish","town":"Southport"},
+{"id":"n3754238702","name":"Fresh Fruit And Veg","lat":53.64473,"lng":-3.00443,"kind":"greengrocer","town":"Southport"},
+{"id":"n3876051593","name":"The Salad Bowl","lat":53.81992,"lng":-3.05058,"kind":"greengrocer","town":"Blackpool"},
+{"id":"n4519258087","name":"The Salad Bowl","lat":53.80378,"lng":-3.03951,"kind":"greengrocer","town":"Blackpool"},
+{"id":"n4537436206","name":"Brabins","lat":53.81467,"lng":-3.05111,"kind":"greengrocer","town":"Blackpool"},
+{"id":"n4563670948","name":"Cassidys Fruit and Veg","lat":53.55713,"lng":-3.06054,"kind":"greengrocer","town":"Formby"},
+{"id":"n4585059117","name":"Fish Plaice","lat":53.8771,"lng":-3.04191,"kind":"fish","town":"Thornton-Cleveleys"},
+{"id":"n4689092204","name":"Take Your Pick","lat":53.92352,"lng":-3.00897,"kind":"greengrocer","town":"Fleetwood"},
+{"id":"n5013950793","name":"The Shrimp Shop","lat":53.92078,"lng":-3.01501,"kind":"fish","town":"Fleetwood"},
+{"id":"n7711105717","name":"Fleetwood Produce","lat":53.87739,"lng":-3.04394,"kind":"greengrocer","town":"Thornton-Cleveleys"},
+{"id":"w1285627815","name":"Foxhall Market","lat":53.81054,"lng":-3.05461,"kind":"market"},
+{"id":"w160459195","name":"Fleetwood Market","lat":53.92397,"lng":-3.00651,"kind":"market","town":"Fleetwood"},
+{"id":"w212865497","name":"Abingdon Street Market","lat":53.8185,"lng":-3.05123,"kind":"market","town":"Blackpool"},
+{"id":"w214414884","name":"Springfield Market","lat":53.82101,"lng":-3.05468,"kind":"market","town":"Blackpool"}
+]

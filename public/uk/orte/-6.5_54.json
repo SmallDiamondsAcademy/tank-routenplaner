@@ -1,0 +1,19 @@
+[
+{"id":"a1493872866","name":"Newry Market","lat":54.17286,"lng":-6.33872,"kind":"market"},
+{"id":"a1493872876","name":"Philip's Fruit","lat":54.17319,"lng":-6.33853,"kind":"greengrocer","town":"Newry"},
+{"id":"a2379749908","name":"Fegan's Farm Shop","lat":54.32414,"lng":-6.2957,"kind":"greengrocer"},
+{"id":"a2405261310","name":"W. Mulligan","lat":54.34992,"lng":-6.26977,"kind":"greengrocer","town":"Banbridge"},
+{"id":"n12926126845","name":"Killeavy Castle Farm Store","lat":54.12274,"lng":-6.40798,"kind":"farm"},
+{"id":"n13253774203","name":"Harvest Health Store","lat":54.17656,"lng":-6.34187,"kind":"wholefood"},
+{"id":"n14476891037","name":"South Armagh Farming Enterprises Limited","lat":54.18203,"lng":-6.4078,"kind":"market","town":"Camlough"},
+{"id":"n1661051162","name":"Ruddel's Farm Shop","lat":54.43173,"lng":-6.29816,"kind":"greengrocer"},
+{"id":"n1974862853","name":"St Vincent de Paul","lat":54.45154,"lng":-6.36143,"kind":"market"},
+{"id":"n1974905532","name":"St Vincent de paul","lat":54.43747,"lng":-6.36351,"kind":"market"},
+{"id":"n4386448112","name":"E.R. Wilson","lat":54.46301,"lng":-6.08319,"kind":"greengrocer","town":"Hillsborough"},
+{"id":"n4506964854","name":"Burkes of Cornascriebe","lat":54.36708,"lng":-6.475,"hours":"Mo-Fr 09:00-17:30; Sa 09:00-12:15; Su off","kind":"farm","tel":"+44 28 3884 0225","town":"Portadown"},
+{"id":"n5343780085","name":"Meigh Farm Shop","lat":54.12287,"lng":-6.38932,"kind":"farm"},
+{"id":"w1189874954","name":"Fegan's Farm Shop","lat":54.32414,"lng":-6.2957,"kind":"greengrocer"},
+{"id":"w1202630655","name":"W. Mulligan","lat":54.34992,"lng":-6.26977,"kind":"greengrocer","town":"Banbridge"},
+{"id":"w746936433","name":"Newry Market","lat":54.17286,"lng":-6.33872,"kind":"market"},
+{"id":"w746936438","name":"Philip's Fruit","lat":54.17319,"lng":-6.33853,"kind":"greengrocer","town":"Newry"}
+]

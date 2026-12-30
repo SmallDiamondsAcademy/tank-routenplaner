@@ -1,0 +1,19 @@
+[
+{"id":"a10901315","name":"Mingary Castle","lat":56.69276,"lng":-6.08006,"kind":"burg","what":"Castle","fame":3.5},
+{"id":"n12959370101","name":"Museum of Crofting Life","lat":56.92155,"lng":-6.14563,"kind":"museum","what":"Museum","fame":0},
+{"id":"n1412492306","name":"Eas Fors","lat":56.5029,"lng":-6.15472,"kind":"wasser","what":"Waterfall","fame":3},
+{"id":"n1433097226","name":"Lower Fall","lat":56.61152,"lng":-6.05046,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n1556301580","name":"Ardmore Point Lighthouse","lat":56.65593,"lng":-6.12854,"kind":"kurios","what":"Lighthouse","fame":1.5},
+{"id":"n1844004050","name":"Corrachadh Mòr Furthest West Point of British Mainland","lat":56.71559,"lng":-6.22807,"kind":"aussicht","what":"Viewpoint","fame":3},
+{"id":"n2121500731","name":"Upper Fall","lat":56.60755,"lng":-6.04929,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n4802301623","name":"Waterfall Viewpoint","lat":56.60827,"lng":-6.04302,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n5251784922","name":"Windy Road","lat":56.54337,"lng":-6.20228,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n7893062017","name":"Mull Museum","lat":56.62323,"lng":-6.06702,"hours":"easter-Oct 31 Mo-Sa 11:00-16:00","web":"http://www.mullmuseum.org.uk/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"n8270748441","name":"Lip na Cloiche Gardens","lat":56.51256,"lng":-6.17445,"kind":"park","what":"Botanical garden","fame":0},
+{"id":"w1299997520","name":"Eigg Lighthouse","lat":56.87092,"lng":-6.12144,"kind":"kurios","what":"Lighthouse","fame":1.5},
+{"id":"w207095141","name":"Old Shop Museum","lat":56.90166,"lng":-6.14195,"kind":"museum","what":"Museum","fame":0},
+{"id":"w241934527","name":"Ardnamurchan Point Lighthouse","lat":56.72709,"lng":-6.22595,"hours":"Mo-Su 11:00-16:00","web":"https://www.ardnamurchanlighthouse.com/","kind":"kurios","what":"Lighthouse","fame":4.5},
+{"id":"w56701696","name":"Tràigh Chlèadail","lat":56.9177,"lng":-6.15999,"kind":"wasser","what":"Beach","fame":1.5},
+{"id":"w666350362","name":"Tobermory Distillery","lat":56.62067,"lng":-6.07017,"web":"https://tobermorydistillery.com/","kind":"kurios","what":"Local gem","fame":4},
+{"id":"w986424727","name":"Rubha nan Gall Lighthouse","lat":56.63867,"lng":-6.06623,"kind":"kurios","what":"Lighthouse","fame":3}
+]

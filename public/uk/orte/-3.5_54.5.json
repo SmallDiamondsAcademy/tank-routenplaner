@@ -1,0 +1,11 @@
+[
+{"id":"a1971531196","name":"Springs Cafe","lat":54.59356,"lng":-3.12259,"kind":"farm"},
+{"id":"a636693558","name":"Ray's Shrimps","lat":54.86734,"lng":-3.38953,"kind":"fish","town":"Silloth"},
+{"id":"n11175178859","name":"North Lakes Healthstore & Clinic","lat":54.66355,"lng":-3.36481,"kind":"wholefood"},
+{"id":"n14142984719","name":"Cragg House Farm Shop","lat":54.54289,"lng":-3.27892,"hours":"24/7","web":"https://www.cragghousefarm.com/","kind":"farm"},
+{"id":"n3595939587","name":"County Fruit Stores","lat":54.66312,"lng":-3.36424,"kind":"greengrocer","tel":"+44 1900 822108","town":"Cockermouth"},
+{"id":"n3595942095","name":"Fyne Fish","lat":54.66298,"lng":-3.36449,"kind":"fish","town":"Cockermouth"},
+{"id":"n3745272236","name":"Ollievander’s Farm Shop","lat":54.66373,"lng":-3.36634,"hours":"Tu-Fr 09:00-16:00; Sa 09:00-14:00","kind":"greengrocer","tel":"+44 1900 550356","town":"Cockermouth"},
+{"id":"w318346779","name":"Ray's Shrimps","lat":54.86734,"lng":-3.38953,"kind":"fish","town":"Silloth"},
+{"id":"w985765598","name":"Springs Cafe","lat":54.59356,"lng":-3.12259,"kind":"farm"}
+]

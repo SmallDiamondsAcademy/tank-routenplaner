@@ -1,0 +1,6 @@
+[
+{"id":"n1837324386","name":"North Coast Visitor Centre","lat":58.59565,"lng":-3.51824,"hours":"Tu-Sa 10:00-17:00","kind":"museum","what":"Museum","fame":2},
+{"id":"n3726901400","name":"Wolfburn Distillery","lat":58.59566,"lng":-3.55065,"web":"https://wolfburn.com/","kind":"kurios","what":"Local gem","fame":4},
+{"id":"n4985685671","name":"Victoria Walk","lat":58.59753,"lng":-3.5265,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"w231059838","name":"East Mill","lat":58.59555,"lng":-3.65882,"kind":"kurios","what":"Watermill","fame":1.5}
+]

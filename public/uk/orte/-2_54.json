@@ -1,0 +1,13 @@
+[
+{"id":"a1507482274","name":"No. 12 Greengrocer","lat":54.22208,"lng":-1.65773,"kind":"greengrocer","town":"Masham"},
+{"id":"a549234194","name":"Mackenzies Farm Shop","lat":54.00562,"lng":-1.74322,"web":"https://mackenziesyorkshirefarmshop.co.uk/","kind":"farm"},
+{"id":"n11947868696","name":"Spring House","lat":54.31242,"lng":-1.53811,"kind":"farm"},
+{"id":"n12475617655","name":"Masham Market","lat":54.22165,"lng":-1.65565,"hours":"We,Sa 09:00-16:00","web":"https://www.mashamparishcouncil.com/masham-market.html","kind":"market","town":"Masham"},
+{"id":"n14269136670","name":"Rock House Farm Shop","lat":54.30061,"lng":-1.67436,"web":"https://rockhousemeats.co.uk/","kind":"farm"},
+{"id":"n4023878200","name":"Neeps & Tatties Greengrocer","lat":54.40334,"lng":-1.73668,"kind":"greengrocer","town":"Richmond"},
+{"id":"n4025733051","name":"Neeps & Tatties","lat":54.4025,"lng":-1.73853,"kind":"greengrocer","town":"Richmond"},
+{"id":"n4025794989","name":"The Wives Kitchen Health Foods","lat":54.4036,"lng":-1.739,"kind":"wholefood","town":"Richmond"},
+{"id":"n4188076895","name":"Regal Fruiterers","lat":54.00194,"lng":-1.53763,"kind":"greengrocer"},
+{"id":"w274617097","name":"Mackenzies Farm Shop","lat":54.00562,"lng":-1.74322,"web":"https://mackenziesyorkshirefarmshop.co.uk/","kind":"farm"},
+{"id":"w753741137","name":"No. 12 Greengrocer","lat":54.22208,"lng":-1.65773,"kind":"greengrocer","town":"Masham"}
+]

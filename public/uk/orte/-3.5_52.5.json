@@ -1,0 +1,17 @@
+[
+{"id":"a1019128302","name":"Derek's Plaice","lat":52.66044,"lng":-3.14691,"kind":"fish","tel":"+44 1938 553040","town":"Welshpool"},
+{"id":"a1987887418","name":"The Spud Hut","lat":52.67903,"lng":-3.30093,"hours":"Mo-Su 07:00-19:00","kind":"greengrocer","organic":true},
+{"id":"a679943192","name":"Welshpool Market","lat":52.66071,"lng":-3.14862,"kind":"market"},
+{"id":"a968428352","name":"Rhug Farm Shop & Restaurant","lat":52.98142,"lng":-3.41196,"kind":"farm","town":"Corwen"},
+{"id":"n10674810326","name":"Down To Earth","lat":52.76628,"lng":-3.27368,"kind":"greengrocer"},
+{"id":"n11226963246","name":"Oswestry Town Market","lat":52.86097,"lng":-3.05431,"hours":"We,Fr,Sa","web":"https://www.oswestrymarket.co.uk/","kind":"market","tel":"+44 1691 680222","town":"Oswestry"},
+{"id":"n11284718809","name":"Cracked Wheat Organics","lat":52.51756,"lng":-3.31705,"kind":"wholefood","town":"Newtown"},
+{"id":"n11737235441","name":"Covent Garden Fruit Market","lat":52.85846,"lng":-3.05463,"kind":"greengrocer","town":"Oswestry"},
+{"id":"n2250834987","name":"Farm Shop","lat":52.79981,"lng":-3.11604,"kind":"farm"},
+{"id":"n5312773966","name":"The Medicine Garden","lat":52.9701,"lng":-3.16913,"kind":"wholefood","town":"Llangollen"},
+{"id":"n5897013807","name":"Llynclys Hall Farm Shop","lat":52.81506,"lng":-3.06045,"web":"https://www.llynclyshall.co.uk/","kind":"farm","town":"Oswestry"},
+{"id":"w339971596","name":"Welshpool Market","lat":52.66071,"lng":-3.14862,"kind":"market"},
+{"id":"w484214176","name":"Rhug Farm Shop & Restaurant","lat":52.98142,"lng":-3.41196,"kind":"farm","town":"Corwen"},
+{"id":"w509564151","name":"Derek's Plaice","lat":52.66044,"lng":-3.14691,"kind":"fish","tel":"+44 1938 553040","town":"Welshpool"},
+{"id":"w993943709","name":"The Spud Hut","lat":52.67903,"lng":-3.30093,"hours":"Mo-Su 07:00-19:00","kind":"greengrocer","organic":true}
+]

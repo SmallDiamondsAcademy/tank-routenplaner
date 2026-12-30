@@ -1,0 +1,17 @@
+[
+{"id":"n4526446518","name":"Seaview Fisheries","lat":55.00935,"lng":-1.43578,"kind":"fish","tel":"+44 191 296 0642","town":"North Shields"},
+{"id":"n4526446542","name":"J R Fisheries Smokehouse","lat":55.01003,"lng":-1.43482,"kind":"fish","town":"North Shields"},
+{"id":"n4526508931","name":"Phils Plaice","lat":55.01026,"lng":-1.43363,"web":"https://philsplaice.com/","kind":"fish","tel":"+44 191 257 1555","town":"North Shields"},
+{"id":"n4526508932","name":"Lindisfarne Seafoods","lat":55.01017,"lng":-1.4337,"kind":"fish","tel":"+44 191 259 2909","town":"North Shields"},
+{"id":"n4526581059","name":"TMT Shellfish Ltd","lat":55.01262,"lng":-1.43386,"kind":"fish","town":"North Shields"},
+{"id":"n4526581064","name":"Coquet Island Shellfish Ltd.","lat":55.01233,"lng":-1.43407,"kind":"fish","town":"North Shields"},
+{"id":"n4685109945","name":"Four Seasons","lat":55.00956,"lng":-1.44797,"kind":"greengrocer","town":"North Shields"},
+{"id":"n4685471752","name":"Meadows Community Gardens Shop","lat":55.00187,"lng":-1.46769,"kind":"greengrocer","town":"North Shields"},
+{"id":"n4778605978","name":"Jamiesons Of Cullercoats","lat":55.03385,"lng":-1.43674,"kind":"greengrocer","town":"North Shields"},
+{"id":"n4820210477","name":"Tom Owens","lat":55.04229,"lng":-1.4459,"hours":"Mo-Sa 09:00-17:00","kind":"greengrocer","town":"Whitley Bay"},
+{"id":"n4830982266","name":"The Eden Valley Farm Shop","lat":55.04347,"lng":-1.45112,"kind":"farm","town":"Whitley Bay"},
+{"id":"n6939122680","name":"Mother Nature Health Shop","lat":55.00886,"lng":-1.4475,"kind":"wholefood","tel":"+44 191 296 3853","town":"North Shields"},
+{"id":"n6939177407","name":"South Gosforth Fruiterers","lat":55.00882,"lng":-1.44755,"kind":"greengrocer","tel":"+44 191 258 6751","town":"North Shields"},
+{"id":"n7437160371","name":"Collingwood Seafood","lat":55.01004,"lng":-1.43375,"kind":"fish","town":"North Shields"},
+{"id":"n9358447468","name":"Tom Owens","lat":55.04228,"lng":-1.44792,"kind":"greengrocer"}
+]

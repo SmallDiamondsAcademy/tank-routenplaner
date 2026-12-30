@@ -1,0 +1,23 @@
+[
+{"id":"a1335732262","name":"The Handy Shop","lat":56.37335,"lng":-3.83395,"web":"https://www.handyshopcrieff.co.uk/","kind":"greengrocer","tel":"+44 1764 652030","town":"Crieff","organic":true},
+{"id":"a210038852","name":"Comrie Croft Reception & Shop","lat":56.38467,"lng":-3.94069,"kind":"farm","town":"Comrie"},
+{"id":"a2980475766","name":"Gloagburn Farm Shop and Cafe","lat":56.39605,"lng":-3.5481,"web":"https://www.gloagburnfarmshop.co.uk/","kind":"farm","tel":"+44 1738 840864","town":"Tibbermore"},
+{"id":"n11133027539","name":"Leadketty Fruit","lat":56.32101,"lng":-3.59147,"kind":"farm","town":"Perth"},
+{"id":"n12549581207","name":"Mama OiShi","lat":56.0071,"lng":-3.78448,"web":"https://www.mama-oishi.co.uk/","kind":"wholefood","tel":"+44 1324 622182","town":"Falkirk"},
+{"id":"n12588628844","name":"The Fresh Fish Place","lat":56.01896,"lng":-3.72379,"kind":"fish","town":"Grangemouth"},
+{"id":"n12588628847","name":"D & H Fruits","lat":56.01894,"lng":-3.72355,"kind":"greengrocer"},
+{"id":"n13027933701","name":"Ginger Roots","lat":56.11617,"lng":-3.93692,"kind":"greengrocer","town":"Stirling"},
+{"id":"n13592122848","name":"Carmuirs Produce","lat":56.00786,"lng":-3.84994,"web":"https://forthvalleyfoodanddrink.org/showcase/carmuirs-farm-shop/","kind":"greengrocer"},
+{"id":"n13728370374","name":"The Fruit Basket","lat":56.02363,"lng":-3.90786,"kind":"greengrocer","town":"Denny"},
+{"id":"n13728468293","name":"Farm Shop","lat":56.00828,"lng":-3.90543,"kind":"farm"},
+{"id":"n14024875295","name":"Auchterarder health foods","lat":56.29611,"lng":-3.70745,"kind":"wholefood"},
+{"id":"n2836192751","name":"Blairmains Farm Shop","lat":56.14629,"lng":-3.88645,"hours":"Mo-Sa 09:00-17:00; Su 09:00-16:00","web":"https://blairmains.com/farm-shop/","kind":"farm","town":"Stirling"},
+{"id":"n4319346752","name":"Muircot Farm Shop & Coffee Shop","lat":56.14261,"lng":-3.7323,"web":"http://www.muircot-farmshop.co.uk/","kind":"farm","town":"Tillicoultry"},
+{"id":"n4465033150","name":"Broadslap Fruit Farm","lat":56.32354,"lng":-3.6241,"web":"https://broadslapfruitfarm.co.uk/","kind":"farm","town":"Dunning"},
+{"id":"n6066140727","name":"Stirling Health Food Store","lat":56.11686,"lng":-3.93823,"hours":"Mo-Sa 09:00-17:30","web":"https://www.stirlinghealthfoodstore.co.uk/","kind":"wholefood","tel":"+44 1786 464903","town":"Stirling"},
+{"id":"n7173763980","name":"The Handy Shop","lat":56.37436,"lng":-3.98764,"kind":"greengrocer","town":"Comrie"},
+{"id":"n8291629406","name":"Fish in Crieff","lat":56.37278,"lng":-3.83724,"kind":"fish","town":"Crieff"},
+{"id":"w105019426","name":"Comrie Croft Reception & Shop","lat":56.38467,"lng":-3.94069,"kind":"farm","town":"Comrie"},
+{"id":"w1490237883","name":"Gloagburn Farm Shop and Cafe","lat":56.39605,"lng":-3.5481,"web":"https://www.gloagburnfarmshop.co.uk/","kind":"farm","tel":"+44 1738 840864","town":"Tibbermore"},
+{"id":"w667866131","name":"The Handy Shop","lat":56.37335,"lng":-3.83395,"web":"https://www.handyshopcrieff.co.uk/","kind":"greengrocer","tel":"+44 1764 652030","town":"Crieff","organic":true}
+]

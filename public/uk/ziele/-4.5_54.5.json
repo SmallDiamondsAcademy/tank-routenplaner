@@ -1,0 +1,14 @@
+[
+{"id":"n2996588940","name":"St. Ninian's Cave","lat":54.69385,"lng":-4.44913,"hours":"\"closed due to conservation works\"","kind":"kurios","what":"Local gem","fame":2.5},
+{"id":"n3016931292","name":"Galloway Wildlife Conservation Park","lat":54.84049,"lng":-4.03539,"web":"http://gallowaywildlife.org.uk/","kind":"tiere","what":"Zoo or wildlife park","fame":0.5},
+{"id":"n552475581","name":"Knockbrex Viewpoint","lat":54.82691,"lng":-4.2137,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n874420656","name":"Museum Newton Stewart","lat":54.95967,"lng":-4.48612,"hours":"Mo-Sa 12:00-16:00","web":"https://sites.google.com/site/newtonstewartmuseum/","kind":"museum","what":"Museum","fame":1},
+{"id":"w369106487","name":"Cardoness Castle","lat":54.87239,"lng":-4.19816,"hours":"Mo-Su 09:30-17:30; Jan-Mar off; Oct-Dec off","web":"https://www.historicenvironment.scot/visit-a-place/places/cardoness-castle/","kind":"burg","what":"Castle","fame":5.5},
+{"id":"w369113116","name":"Carsluith Castle","lat":54.85948,"lng":-4.34666,"web":"http://www.historic-scotland.gov.uk/index/places/propertyresults/propertydetail.htm?PropID=PL_057","kind":"burg","what":"Castle","fame":3.5},
+{"id":"w58617777","name":"Bladnoch Distillery","lat":54.85786,"lng":-4.4649,"web":"https://www.bladnoch.com/","kind":"kurios","what":"Local gem","fame":4},
+{"id":"w591417719","name":"Gem Rock Museum","lat":54.90291,"lng":-4.37662,"web":"https://www.gemrock.net/","kind":"kurios","what":"Local gem","fame":2.5},
+{"id":"w662064410","name":"Tolbooth Art Centre","lat":54.83546,"lng":-4.05579,"hours":"Mo-Sa 11:00-16:00","kind":"museum","what":"Museum","fame":2},
+{"id":"w884073970","name":"Sorbie Tower","lat":54.79413,"lng":-4.41101,"kind":"burg","what":"Castle","fame":3},
+{"id":"w90629597","name":"Stewartry Museum","lat":54.83527,"lng":-4.05154,"kind":"museum","what":"Museum","fame":3},
+{"id":"w90640062","name":"Maclellan's Castle","lat":54.83708,"lng":-4.05306,"hours":"Mo-Su 09:30-17:30; Oct-Mar off","web":"http://www.historic-scotland.gov.uk/index/places/propertyresults/propertyoverview.htm?PropID=PL_204","kind":"burg","what":"Castle","fame":6}
+]

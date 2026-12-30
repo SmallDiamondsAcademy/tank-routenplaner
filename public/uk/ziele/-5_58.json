@@ -1,0 +1,12 @@
+[
+{"id":"a39187501","name":"Loch Shin","lat":58.10091,"lng":-4.58926,"kind":"wasser","what":"Lake","fame":3},
+{"id":"n1781814466","name":"Inchnadamph Bone Caves","lat":58.10819,"lng":-4.94051,"kind":"kurios","what":"Local gem","fame":2},
+{"id":"n1781815027","name":"Allt nan Uamh Waterfall","lat":58.11594,"lng":-4.96226,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n181309140","name":"Eas a' Chùil Àlainn","lat":58.20446,"lng":-4.92856,"kind":"wasser","what":"Waterfall","fame":3},
+{"id":"n2566528752","name":"Eadar A' Chalda Waterfall","lat":58.16898,"lng":-4.99076,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n260271376","name":"Ben Hope","lat":58.41313,"lng":-4.60793,"kind":"aussicht","what":"Viewpoint","fame":3,"info":"Hill of the bay"},
+{"id":"n4971922256","name":"Allt Chranaidh Waterfall","lat":58.21761,"lng":-4.99312,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n5354632924","name":"Eas na Saighe Caime","lat":58.15313,"lng":-4.95108,"kind":"wasser","what":"Waterfall","fame":3},
+{"id":"n6660765060","name":"Calda House","lat":58.16395,"lng":-4.9869,"kind":"burg","what":"Ruins","fame":0.5},
+{"id":"w382292292","name":"Ardvreck Castle","lat":58.16641,"lng":-4.99396,"kind":"burg","what":"Castle","fame":3}
+]

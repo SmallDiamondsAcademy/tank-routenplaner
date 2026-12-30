@@ -1,0 +1,20 @@
+[
+{"id":"a1703794044","name":"The Whitby Catch","lat":54.48822,"lng":-0.61502,"web":"https://www.thewhitbycatch.co.uk/","kind":"fish","town":"Whitby"},
+{"id":"n12337451246","name":"The Dispensary","lat":54.48743,"lng":-0.61737,"hours":"Mo-Sa 10:00-13:00,13:30-17:00","kind":"wholefood","town":"Whitby"},
+{"id":"n13581132064","name":"The Beecham Weigh","lat":54.13452,"lng":-0.79716,"kind":"wholefood"},
+{"id":"n14089935111","name":"Bay Fisheries","lat":54.43172,"lng":-0.53354,"kind":"fish"},
+{"id":"n1855160626","name":"Taylor's","lat":54.24553,"lng":-0.77664,"kind":"greengrocer"},
+{"id":"n2053005827","name":"Castle Howard Farm Shop","lat":54.12034,"lng":-0.9117,"web":"https://www.castlehoward.co.uk/shopping-and-eating/shopping/farm-shop","kind":"farm","town":"York"},
+{"id":"n2406092570","name":"Malton Fisheries","lat":54.13624,"lng":-0.79854,"kind":"fish"},
+{"id":"n4175001900","name":"Moorside Store","lat":54.26988,"lng":-0.93201,"kind":"greengrocer"},
+{"id":"n4175067253","name":"Paleys","lat":54.13499,"lng":-0.79897,"kind":"greengrocer","town":"Malton"},
+{"id":"n4175069830","name":"Dales","lat":54.13616,"lng":-0.79728,"kind":"greengrocer"},
+{"id":"n4711580414","name":"Strawberry fields","lat":54.26146,"lng":-0.86648,"kind":"greengrocer"},
+{"id":"n4883777983","name":"Herb Garden","lat":54.13597,"lng":-0.7971,"kind":"greengrocer"},
+{"id":"n690626531","name":"Fortune's Kippers","lat":54.48943,"lng":-0.61063,"hours":"Mo-Sa 09:00-15:00; Su 09:00-13:00","kind":"fish","town":"Whitby"},
+{"id":"n7137906197","name":"Newfield Organics","lat":54.29606,"lng":-0.96352,"kind":"farm"},
+{"id":"n7932396773","name":"The Whole Hogg","lat":54.17709,"lng":-0.75984,"hours":"Mo-Sa 09:00-17:00; Su 09:00-16:00","kind":"farm"},
+{"id":"n7945599197","name":"Sandgate Seafoods","lat":54.48751,"lng":-0.61253,"kind":"fish","town":"Whitby"},
+{"id":"n7961248172","name":"Trotters","lat":54.17846,"lng":-0.51659,"kind":"farm"},
+{"id":"w851897022","name":"The Whitby Catch","lat":54.48822,"lng":-0.61502,"web":"https://www.thewhitbycatch.co.uk/","kind":"fish","town":"Whitby"}
+]

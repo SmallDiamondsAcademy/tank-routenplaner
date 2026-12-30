@@ -1,0 +1,20 @@
+[
+{"id":"n1028331134","name":"Steall a' Ghreip","lat":57.67684,"lng":-6.25796,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n1028367505","name":"Rha Waterfall","lat":57.59343,"lng":-6.36014,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n1210427904","name":"Lealt Falls","lat":57.56539,"lng":-6.15273,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n1311839951","name":"Storr Lookout Point","lat":57.51121,"lng":-6.17428,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n2891784492","name":"Mealt Falls","lat":57.61129,"lng":-6.17243,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n3042116416","name":"Castle Ewen","lat":57.58268,"lng":-6.32547,"kind":"aussicht","what":"Viewpoint","fame":1.5},
+{"id":"n3442223637","name":"Quiraing Vista","lat":57.62828,"lng":-6.28948,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n4355932905","name":"Tobhta Uachdrach","lat":57.54135,"lng":-6.14462,"kind":"aussicht","what":"Viewpoint","fame":0,"info":"Great view on shore"},
+{"id":"n4426861289","name":"Rubha nam Bràithrean","lat":57.58654,"lng":-6.13912,"kind":"kurios","what":"Local gem","fame":2},
+{"id":"n4866907821","name":"view of the Old Man of Storr","lat":57.50018,"lng":-6.1568,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n5718504422","name":"View of the Faerie Castle peak and path to the Faerie Glen","lat":57.58354,"lng":-6.32542,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n6329583785","name":"Cave Of Gold","lat":57.65998,"lng":-6.40998,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n969948572","name":"Kilt Rock Viewpoint","lat":57.61087,"lng":-6.17201,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"w1012053565","name":"Steinscholl Mill","lat":57.62595,"lng":-6.2085,"kind":"kurios","what":"Watermill","fame":1.5},
+{"id":"w27037391","name":"Loch Mealt","lat":57.60634,"lng":-6.17832,"kind":"wasser","what":"Lake","fame":3},
+{"id":"w293532647","name":"Staffin Dinosaur Museum","lat":57.61225,"lng":-6.17784,"web":"https://www.staffindinosaurmuseum.com/","kind":"museum","what":"Museum","fame":0.5},
+{"id":"w353722849","name":"Duntulm Castle","lat":57.68429,"lng":-6.347,"kind":"burg","what":"Castle","fame":3.5,"info":"no access inside because ground considered unsafe - sug 2013"},
+{"id":"w387796846","name":"Skye Museum of Island Life","lat":57.66027,"lng":-6.36906,"web":"http://www.skyemuseum.co.uk/cottages/","kind":"museum","what":"Museum","fame":3.5}
+]

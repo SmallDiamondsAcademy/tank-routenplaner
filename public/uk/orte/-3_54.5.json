@@ -1,0 +1,15 @@
+[
+{"id":"a1927532294","name":"Julians' Veg","lat":54.92998,"lng":-2.91924,"hours":"Mo-Sa 09:00-18:00; Su 10:00-16:00","kind":"greengrocer"},
+{"id":"a252803452","name":"Penrith Auction Market","lat":54.65346,"lng":-2.76391,"kind":"market"},
+{"id":"n1260834312","name":"Mufishspa","lat":54.89548,"lng":-2.93657,"kind":"fish"},
+{"id":"n1384364036","name":"Carleton Farm Shop","lat":54.65866,"lng":-2.73247,"web":"https://www.lakesandcumbriatoday.co.uk/carleton-farm-shop/","kind":"greengrocer","tel":"+44 1768 210027","town":"Penrith"},
+{"id":"n1651875290","name":"The Fish Cellar","lat":54.66465,"lng":-2.75139,"kind":"fish","town":"Penrith"},
+{"id":"n1653470514","name":"Starfruits","lat":54.66325,"lng":-2.7524,"kind":"greengrocer"},
+{"id":"n1685014125","name":"Monthly Farmers Market","lat":54.66381,"lng":-2.7523,"kind":"market"},
+{"id":"n2663299532","name":"The Fish Cellar","lat":54.65769,"lng":-2.76086,"kind":"fish"},
+{"id":"n3525831147","name":"Country Shop","lat":54.87823,"lng":-2.92641,"kind":"greengrocer","tel":"+44 1228 537465","town":"Carlisle"},
+{"id":"n6569486089","name":"Natures Health Store","lat":54.66382,"lng":-2.75184,"kind":"wholefood","tel":"+44 1768 899262","town":"Penrith"},
+{"id":"n8914765212","name":"Eden Food Hall and Butchers","lat":54.93031,"lng":-2.91912,"kind":"farm"},
+{"id":"w126401726","name":"Penrith Auction Market","lat":54.65346,"lng":-2.76391,"kind":"market"},
+{"id":"w963766147","name":"Julians' Veg","lat":54.92998,"lng":-2.91924,"hours":"Mo-Sa 09:00-18:00; Su 10:00-16:00","kind":"greengrocer"}
+]

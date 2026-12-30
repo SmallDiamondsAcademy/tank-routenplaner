@@ -1,0 +1,22 @@
+[
+{"id":"a2140093","name":"Loch Laggan","lat":56.94369,"lng":-4.48413,"kind":"wasser","what":"Lake","fame":3},
+{"id":"a5832321","name":"Loch Rannoch","lat":56.69083,"lng":-4.31418,"kind":"wasser","what":"Lake","fame":3},
+{"id":"a6606187","name":"Loch Tay","lat":56.52777,"lng":-4.15215,"kind":"wasser","what":"Lake","fame":3},
+{"id":"a6674603","name":"Dunalastair Water","lat":56.70056,"lng":-4.12083,"kind":"wasser","what":"Lake","fame":3},
+{"id":"a8979517","name":"Ardverikie Castle","lat":56.95514,"lng":-4.45472,"web":"https://www.ardverikie.com/","kind":"burg","what":"Castle","fame":3.5},
+{"id":"n1799733975","name":"Falls of Acharn Viewpoint","lat":56.56406,"lng":-4.02466,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n1927270982","name":"Pattack Falls","lat":56.98133,"lng":-4.3604,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n290963280","name":"Craig Varr","lat":56.70594,"lng":-4.1743,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n3037158139","name":"Fortingall Yew","lat":56.59822,"lng":-4.05089,"kind":"kurios","what":"Local gem","fame":3.5},
+{"id":"n3707753952","name":"The Scottish Crannog Centre","lat":56.58182,"lng":-4.02083,"web":"https://crannog.co.uk/","kind":"museum","what":"Museum","fame":2},
+{"id":"n3747355201","name":"Black Rock Viewpoint","lat":56.58737,"lng":-4.01559,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n5920919394","name":"Linn of Pattack","lat":56.96296,"lng":-4.37531,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n609643893","name":"Falls of Keltney","lat":56.62198,"lng":-4.00267,"kind":"wasser","what":"Waterfall","fame":3},
+{"id":"n6715961747","name":"Waterfall on River Tummel","lat":56.70713,"lng":-4.07286,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n6835370987","name":"Cairn","lat":56.98224,"lng":-4.414,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n863230387","name":"Falls of Acharn","lat":56.56401,"lng":-4.02322,"kind":"wasser","what":"Waterfall","fame":3},
+{"id":"w1214927623","name":"Dalwhinnie Distillery","lat":56.94028,"lng":-4.2391,"web":"https://www.malts.com/en-gb/distilleries/dalwhinnie","kind":"kurios","what":"Local gem","fame":4},
+{"id":"w26544274","name":"Loch Errochty","lat":56.76031,"lng":-4.1459,"kind":"wasser","what":"Lake","fame":3},
+{"id":"w4742107","name":"Loch Ericht","lat":56.83038,"lng":-4.36292,"kind":"wasser","what":"Lake","fame":3},
+{"id":"w764101325","name":"Dunalastair House","lat":56.70358,"lng":-4.10782,"kind":"burg","what":"Castle","fame":3.5}
+]

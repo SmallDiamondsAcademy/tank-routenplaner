@@ -1,0 +1,16 @@
+[
+{"id":"a40121039","name":"Corsydd Llangloffan National Nature Reserve","lat":51.94433,"lng":-5.04986,"kind":"natur","what":"Nature reserve","fame":0.5},
+{"id":"a501924680","name":"Marloes Sands","lat":51.71936,"lng":-5.21373,"kind":"wasser","what":"Beach","fame":1.5},
+{"id":"n12150052435","name":"Treasury of the Cathedral","lat":51.88212,"lng":-5.2684,"kind":"museum","what":"Museum","fame":0},
+{"id":"n5260881302","name":"Milford Haven Museum","lat":51.71268,"lng":-5.04016,"hours":"Mo-Sa 10:30-16:00","web":"https://www.milfordhavenmuseum.co.uk/","kind":"museum","what":"Museum","fame":4},
+{"id":"n581188077","name":"Cobbler's Hole","lat":51.68143,"lng":-5.17523,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n6765090695","name":"Vomit Point","lat":51.68582,"lng":-5.1833,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n9577300767","name":"Coastwatch NCI Wooltack Point","lat":51.73674,"lng":-5.24735,"kind":"aussicht","what":"Viewing tower","fame":0},
+{"id":"w1265020213","name":"South Bishop Lighthouse","lat":51.85267,"lng":-5.4119,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"w255030634","name":"Abermawr","lat":51.96972,"lng":-5.08492,"web":"https://www.visitpembrokeshire.com/explore-pembrokeshire/beaches/abermawr","kind":"wasser","what":"Beach","fame":3.5},
+{"id":"w256044379","name":"Freshwater West","lat":51.65884,"lng":-5.06491,"kind":"wasser","what":"Beach","fame":4.5},
+{"id":"w405528878","name":"Skokholm Lighthouse","lat":51.69388,"lng":-5.28697,"kind":"kurios","what":"Lighthouse","fame":1.5},
+{"id":"w454686547","name":"The Rocket Cart House","lat":51.67048,"lng":-5.06848,"kind":"aussicht","what":"Viewing tower","fame":1.5},
+{"id":"w666921474","name":"Broad Haven Beach","lat":51.78162,"lng":-5.10386,"web":"https://www.visitpembrokeshire.com/explore-pembrokeshire/beaches/broad-haven/","kind":"wasser","what":"Beach","fame":2},
+{"id":"w729065164","name":"Whitesands Beach","lat":51.89412,"lng":-5.29815,"kind":"wasser","what":"Beach","fame":1.5}
+]

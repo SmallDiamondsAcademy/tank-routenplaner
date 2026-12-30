@@ -1,0 +1,23 @@
+[
+{"id":"n1061023919","name":"Tattershall Castle","lat":53.10137,"lng":-0.19339,"web":"https://www.nationaltrust.org.uk/tattershall-castle","kind":"museum","what":"Museum","fame":2},
+{"id":"n12563953070","name":"Metheringham Airfield Visitor Centre","lat":53.12187,"lng":-0.35493,"web":"https://www.metheringhamairfield.co.uk/","kind":"museum","what":"Museum","fame":2},
+{"id":"n12809837819","name":"Land Rover Viewing Area","lat":53.21758,"lng":-0.10898,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n1487935278","name":"Cranwell Aviation Heritage Centre","lat":53.01529,"lng":-0.47816,"web":"https://www.heartoflincs.com/things_to_do/cranwell-aviation-heritage-museum/","kind":"museum","what":"Museum","fame":2},
+{"id":"n1630625040","name":"Thorpe Camp","lat":53.12047,"lng":-0.18367,"kind":"museum","what":"Museum","fame":1.5},
+{"id":"n4131550100","name":"Five Mile End","lat":53.23071,"lng":-0.41623,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n4131551091","name":"Great West Wood","lat":53.27344,"lng":-0.33159,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n4265100499","name":"The Bubblecar Museum","lat":53.03573,"lng":-0.12635,"web":"https://www.bubblecarmuseum.co.uk/","kind":"museum","what":"Museum","fame":0.5},
+{"id":"w108868151","name":"Tattershall Castle","lat":53.10135,"lng":-0.19342,"web":"https://www.nationaltrust.org.uk/tattershall-castle","kind":"burg","what":"Castle","fame":5.5},
+{"id":"w109865827","name":"The Cottage Museum","lat":53.15349,"lng":-0.21138,"web":"https://www.cottagemuseum.co.uk/","kind":"museum","what":"Museum","fame":3.5},
+{"id":"w1285032342","name":"Lincolnshire Aviation Heritage Centre","lat":53.13936,"lng":-0.00177,"web":"https://www.lincsaviation.co.uk/","kind":"museum","what":"Museum","fame":0.5},
+{"id":"w1327954630","name":"ARK Wildlife & Dinosaur Park","lat":53.09764,"lng":-0.00125,"web":"https://www.arkwildlifepark.co.uk/","kind":"tiere","what":"Zoo or wildlife park","fame":0.5},
+{"id":"w1342672181","name":"Wolds Wildlife Park","lat":53.21841,"lng":-0.11023,"kind":"tiere","what":"Zoo or wildlife park","fame":0},
+{"id":"w173298096","name":"Sector Operations Room Museum","lat":53.09659,"lng":-0.43826,"kind":"museum","what":"Museum","fame":0},
+{"id":"w187211798","name":"Stable ruins","lat":53.10155,"lng":-0.1939,"kind":"burg","what":"Ruins","fame":1.5},
+{"id":"w206402969","name":"Lincoln Zoo","lat":53.26933,"lng":-0.37892,"hours":"Mo-Su 10:00-16:00; Dec 25 off","web":"https://www.lincolnzoo.co.uk/","kind":"tiere","what":"Zoo or wildlife park","fame":2.5},
+{"id":"w263634156","name":"North Ings Farm Museum","lat":53.05957,"lng":-0.36314,"web":"https://northingsfarmmuseum.co.uk/","kind":"museum","what":"Museum","fame":3.5},
+{"id":"w29489794","name":"Hubbards Hills","lat":53.35816,"lng":-0.02499,"web":"https://www.hubbardshills.co.uk/","kind":"park","what":"Park","fame":3.5},
+{"id":"w327405827","name":"Chequered Flag Karting","lat":53.49951,"lng":-0.07119,"kind":"action","what":"Karting","fame":0},
+{"id":"w545688433","name":"BBMF Visitor Centre","lat":53.09704,"lng":-0.17946,"kind":"museum","what":"Museum","fame":0},
+{"id":"w54682329","name":"Louth Museum","lat":53.36815,"lng":-0.00527,"web":"https://www.louthmuseum.org.uk/","kind":"museum","what":"Museum","fame":2}
+]

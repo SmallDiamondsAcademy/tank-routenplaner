@@ -1,0 +1,16 @@
+[
+{"id":"a1027294608","name":"Carmichael Farm Shop","lat":55.63185,"lng":-3.67173,"hours":"We-Mo 10:00-17:00","web":"https://www.carmichael.co.uk/farm-shop/","kind":"farm"},
+{"id":"a580591482","name":"Market Square","lat":55.86658,"lng":-3.97795,"kind":"market","town":"Airdrie"},
+{"id":"n10778056983","name":"Airdrie Fresh Foods","lat":55.86624,"lng":-3.97945,"hours":"Mo-Sa 09:00-16:00","kind":"greengrocer","town":"Airdrie"},
+{"id":"n10819684244","name":"Wotherspoons Fishmonger","lat":55.86671,"lng":-3.97931,"hours":"Tu-Fr 08:00-16:00; Sa 08:00-13:00","kind":"fish","town":"Airdrie"},
+{"id":"n11064120653","name":"MGW Seafood","lat":55.98078,"lng":-3.73964,"hours":"Mo-Fr 09:00-17:00; Sa 09:00-13:00","kind":"fish","tel":"+44 1324 716616","town":"Falkirk"},
+{"id":"n13588202354","name":"Julians Veg","lat":55.99572,"lng":-3.72105,"kind":"greengrocer"},
+{"id":"n4167596111","name":"Holm Farm","lat":55.70383,"lng":-3.99366,"kind":"farm"},
+{"id":"n4485380692","name":"Overton Farm Shop","lat":55.71645,"lng":-3.88919,"kind":"farm","town":"Carluke"},
+{"id":"n4980468470","name":"The Fishmongers","lat":55.90252,"lng":-3.64132,"kind":"fish"},
+{"id":"n7884022675","name":"Complete Health at The Millstone","lat":55.97617,"lng":-3.60423,"hours":"Tu-Fr 09:00-17:00; Sa 08:00-15:00; Mo, Su closed","kind":"wholefood","town":"Linlithgow"},
+{"id":"n7931639741","name":"The Orchard","lat":55.6245,"lng":-3.52384,"kind":"greengrocer","town":"Biggar"},
+{"id":"n8434460585","name":"Grow Wild Organics","lat":55.98781,"lng":-3.5913,"hours":"Mo,Su off; Tu-Sa 10:00-16:00","web":"https://www.growwild.co.uk/","kind":"farm","town":"Linlithgow","organic":true},
+{"id":"w290295741","name":"Market Square","lat":55.86658,"lng":-3.97795,"kind":"market","town":"Airdrie"},
+{"id":"w513647304","name":"Carmichael Farm Shop","lat":55.63185,"lng":-3.67173,"hours":"We-Mo 10:00-17:00","web":"https://www.carmichael.co.uk/farm-shop/","kind":"farm"}
+]

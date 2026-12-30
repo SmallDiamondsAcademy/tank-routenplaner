@@ -1,0 +1,9 @@
+[
+{"id":"n11895741887","name":"Seal colony observation point","lat":57.78176,"lng":-6.91281,"kind":"aussicht","what":"Viewpoint","fame":0,"info":"A small colony of residential seals can be observed from this point. There is a standalone telescope, but you do not need to use it."},
+{"id":"n12181055039","name":"Eas Tardil Waterfall","lat":57.53482,"lng":-6.50942,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n1501241780","name":"Waternish Point","lat":57.60768,"lng":-6.6341,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"n2429492558","name":"Clò-Mòr","lat":57.85209,"lng":-6.7667,"hours":"Mo-Sa 09:00-17:30","web":"https://www.harristweedandknitwear.co.uk/clo-mor-harris-tweed-exhibition/","kind":"museum","what":"Museum","fame":1},
+{"id":"n388215533","name":"Taigh-solais Eilean Glas","lat":57.85688,"lng":-6.64192,"web":"https://www.nlb.org.uk/lighthouses/eilean-glas/","kind":"kurios","what":"Lighthouse","fame":3.5},
+{"id":"n7835763385","name":"Eagle Observatory","lat":57.97349,"lng":-6.90598,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"w534824296","name":"Ardvourlie Castle","lat":57.99482,"lng":-6.75827,"kind":"burg","what":"Castle","fame":3}
+]

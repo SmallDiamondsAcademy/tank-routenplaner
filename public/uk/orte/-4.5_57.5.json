@@ -1,0 +1,12 @@
+[
+{"id":"a258299852","name":"Spud Hut","lat":57.51366,"lng":-4.3932,"kind":"greengrocer"},
+{"id":"a544913300","name":"Black Isle Berries","lat":57.54266,"lng":-4.32158,"web":"https://www.blackisleberries.co.uk/","kind":"farm"},
+{"id":"n12071748632","name":"Community market","lat":57.88004,"lng":-4.02999,"hours":"We 09:00-12:00","kind":"market"},
+{"id":"n12153816608","name":"Dalmore Farm","lat":57.6906,"lng":-4.24024,"kind":"farm"},
+{"id":"n2003115312","name":"The Storehouse Farm Shop","lat":57.64038,"lng":-4.34771,"kind":"farm"},
+{"id":"n4630871027","name":"Country Garden","lat":57.59522,"lng":-4.42576,"kind":"greengrocer","town":"Dingwall"},
+{"id":"n8979973023","name":"Connage Express","lat":57.55829,"lng":-4.03563,"kind":"farm"},
+{"id":"n8980155567","name":"McLeod Farm Centre","lat":57.57413,"lng":-4.04028,"kind":"farm"},
+{"id":"w129149926","name":"Spud Hut","lat":57.51366,"lng":-4.3932,"kind":"greengrocer"},
+{"id":"w272456650","name":"Black Isle Berries","lat":57.54266,"lng":-4.32158,"web":"https://www.blackisleberries.co.uk/","kind":"farm"}
+]

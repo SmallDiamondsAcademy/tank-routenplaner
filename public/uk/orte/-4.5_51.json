@@ -1,0 +1,22 @@
+[
+{"id":"a15634794","name":"Bideford Pannier Market","lat":51.01693,"lng":-4.20737,"kind":"market"},
+{"id":"a1656188326","name":"Combe Martn Farm Shop","lat":51.20612,"lng":-4.03801,"kind":"farm"},
+{"id":"a2163244946","name":"Normans","lat":51.20815,"lng":-4.12433,"kind":"greengrocer","tel":"+44 1271 863105"},
+{"id":"a2275924618","name":"Pannier Market","lat":51.08054,"lng":-4.05951,"web":"https://www.northdevon.gov.uk/business/barnstaple-pannier-market","kind":"market"},
+{"id":"a2289088766","name":"Wyborn's Farm Shop","lat":51.08032,"lng":-4.05844,"kind":"farm","town":"Barnstaple"},
+{"id":"a2349504308","name":"Nature's Nutrition","lat":51.01925,"lng":-4.20643,"kind":"wholefood","town":"Bideford"},
+{"id":"a2360684022","name":"Marshford Organic Foods","lat":51.04395,"lng":-4.20522,"web":"https://marshford.co.uk/","kind":"wholefood","tel":"+44 1237 477160","organic":true},
+{"id":"a878162296","name":"S&P Fish Shop","lat":51.20943,"lng":-4.11543,"web":"https://www.sandpfish.co.uk/","kind":"fish"},
+{"id":"n11778070927","name":"Kellands Fruit & Veg","lat":51.01837,"lng":-4.2059,"kind":"greengrocer"},
+{"id":"n4613103445","name":"Passmores Fishmongers","lat":51.08039,"lng":-4.05913,"kind":"fish"},
+{"id":"n4623791864","name":"John Patts Fruit Shop","lat":51.10726,"lng":-4.16062,"kind":"greengrocer"},
+{"id":"n4678787681","name":"Indicknowle Cider Farm","lat":51.18098,"lng":-4.01282,"kind":"farm"},
+{"id":"w1081622473","name":"Normans","lat":51.20815,"lng":-4.12433,"kind":"greengrocer","tel":"+44 1271 863105"},
+{"id":"w1137962309","name":"Pannier Market","lat":51.08054,"lng":-4.05951,"web":"https://www.northdevon.gov.uk/business/barnstaple-pannier-market","kind":"market"},
+{"id":"w1144544383","name":"Wyborn's Farm Shop","lat":51.08032,"lng":-4.05844,"kind":"farm","town":"Barnstaple"},
+{"id":"w1174752154","name":"Nature's Nutrition","lat":51.01925,"lng":-4.20643,"kind":"wholefood","town":"Bideford"},
+{"id":"w1180342011","name":"Marshford Organic Foods","lat":51.04395,"lng":-4.20522,"web":"https://marshford.co.uk/","kind":"wholefood","tel":"+44 1237 477160","organic":true},
+{"id":"w439081148","name":"S&P Fish Shop","lat":51.20943,"lng":-4.11543,"web":"https://www.sandpfish.co.uk/","kind":"fish"},
+{"id":"w7817397","name":"Bideford Pannier Market","lat":51.01693,"lng":-4.20737,"kind":"market"},
+{"id":"w828094163","name":"Combe Martn Farm Shop","lat":51.20612,"lng":-4.03801,"kind":"farm"}
+]

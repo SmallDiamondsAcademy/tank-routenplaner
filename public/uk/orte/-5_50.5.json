@@ -1,0 +1,22 @@
+[
+{"id":"a1735595096","name":"Trevone Farm Shop","lat":50.54147,"lng":-4.97326,"kind":"farm"},
+{"id":"a2379995010","name":"Rick Stein's Seafood Bar & Fishmongers","lat":50.53894,"lng":-4.936,"kind":"fish"},
+{"id":"a2407636590","name":"Elixir Health Foods","lat":50.51617,"lng":-4.83867,"kind":"wholefood","town":"Wadebridge"},
+{"id":"a327368112","name":"Cornish Stores","lat":50.68972,"lng":-4.69199,"kind":"greengrocer"},
+{"id":"a610663290","name":"Hallworthy Stockyard","lat":50.66278,"lng":-4.57434,"kind":"market"},
+{"id":"n12492433394","name":"Bude Health Store","lat":50.82948,"lng":-4.54426,"hours":"Mo-Sa 09:00-17:00","kind":"wholefood"},
+{"id":"n12598529437","name":"The Arc Specialty Food Store","lat":50.50551,"lng":-4.88519,"kind":"greengrocer"},
+{"id":"n12898864176","name":"Tintagel Honey Shop","lat":50.66388,"lng":-4.75264,"kind":"honey"},
+{"id":"n13051282024","name":"Kivells","lat":50.66218,"lng":-4.5756,"web":"https://www.kivells.com/","kind":"market","town":"Hallworthy"},
+{"id":"n1542990143","name":"Dennis Knight Fishmonger","lat":50.592,"lng":-4.83227,"kind":"fish"},
+{"id":"n1542991417","name":"Just Shellfish","lat":50.59205,"lng":-4.83235,"kind":"fish","town":"Port Isaac"},
+{"id":"n4429409218","name":"Camel Fish","lat":50.55368,"lng":-4.86261,"kind":"fish"},
+{"id":"n5210933598","name":"Rockfish","lat":50.54985,"lng":-4.90253,"kind":"fish","tel":"+441208862422","town":"Wadebridge"},
+{"id":"n6638194324","name":"Trewithen Farm","lat":50.52674,"lng":-4.97016,"kind":"farm"},
+{"id":"n8887496232","name":"Trelay Farm Shop","lat":50.73846,"lng":-4.5855,"kind":"farm"},
+{"id":"w1189997505","name":"Rick Stein's Seafood Bar & Fishmongers","lat":50.53894,"lng":-4.936,"kind":"fish"},
+{"id":"w1203818295","name":"Elixir Health Foods","lat":50.51617,"lng":-4.83867,"kind":"wholefood","town":"Wadebridge"},
+{"id":"w163684056","name":"Cornish Stores","lat":50.68972,"lng":-4.69199,"kind":"greengrocer"},
+{"id":"w305331645","name":"Hallworthy Stockyard","lat":50.66278,"lng":-4.57434,"kind":"market"},
+{"id":"w867797548","name":"Trevone Farm Shop","lat":50.54147,"lng":-4.97326,"kind":"farm"}
+]

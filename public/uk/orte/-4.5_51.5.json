@@ -1,0 +1,16 @@
+[
+{"id":"a2451309508","name":"Llanelli Indoor Market","lat":51.68153,"lng":-4.16108,"kind":"market"},
+{"id":"a2512245270","name":"Cilgwenyn Bee Farm","lat":51.70859,"lng":-4.10943,"web":"https://www.bees.wales/","kind":"honey","town":"Llanelli"},
+{"id":"a2517707848","name":"Murton Farm Shop","lat":51.58149,"lng":-4.04092,"kind":"farm"},
+{"id":"a888246670","name":"Cwmcerrig Farm Shop","lat":51.80629,"lng":-4.08565,"kind":"farm","town":"Llanelli"},
+{"id":"n11097804543","name":"Cwm Coed y Celyn Farm","lat":51.91684,"lng":-4.13601,"kind":"farm"},
+{"id":"n12469341201","name":"Shepherd's","lat":51.66914,"lng":-4.03857,"kind":"greengrocer"},
+{"id":"n14077845296","name":"Pick your own","lat":51.5672,"lng":-4.21625,"web":"https://www.gowerpickyourown.wales/","kind":"farm"},
+{"id":"n14378288790","name":"The Bee House","lat":51.85767,"lng":-4.30883,"kind":"honey"},
+{"id":"n1689958505","name":"Aardvark Alternatives","lat":51.85649,"lng":-4.30919,"hours":"Mo 10:00-16:00; Tu-Fr 09:30-17:00; Sa 10:00-17:00","web":"https://www.facebook.com/AardvarkAlternatives/","kind":"wholefood","tel":"+44 1267 233445","town":"Carmarthen"},
+{"id":"n817064997","name":"George Chaplin and Sons","lat":51.61802,"lng":-4.0181,"kind":"greengrocer","town":"Swansea"},
+{"id":"w1225654754","name":"Llanelli Indoor Market","lat":51.68153,"lng":-4.16108,"kind":"market"},
+{"id":"w1256122635","name":"Cilgwenyn Bee Farm","lat":51.70859,"lng":-4.10943,"web":"https://www.bees.wales/","kind":"honey","town":"Llanelli"},
+{"id":"w1258853924","name":"Murton Farm Shop","lat":51.58149,"lng":-4.04092,"kind":"farm"},
+{"id":"w444123335","name":"Cwmcerrig Farm Shop","lat":51.80629,"lng":-4.08565,"kind":"farm","town":"Llanelli"}
+]

@@ -1,0 +1,19 @@
+[
+{"id":"n13705933001","name":"Foyle Valley Railway Museum","lat":54.99081,"lng":-7.32092,"kind":"museum","what":"Museum","fame":0},
+{"id":"n14072952701","name":"Derry Girls Filming Spot","lat":54.99608,"lng":-7.33157,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n14076282902","name":"Derry Girls Mural","lat":54.99512,"lng":-7.31934,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n14099375063","name":"Peacemakers Museum","lat":54.99272,"lng":-7.3304,"web":"https://www.peacemakersmuseumderry.com/","kind":"museum","what":"Museum","fame":0.5},
+{"id":"n2286642129","name":"Pigeon Top","lat":54.58549,"lng":-7.42488,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n2567066859","name":"Museum of Free Derry","lat":54.99704,"lng":-7.32576,"hours":"Mo-Sa 10:00-16:00; PH 10:00-16:00","web":"https://museumoffreederry.org/","kind":"museum","what":"Museum","fame":1},
+{"id":"n3349617977","name":"Cathedral view","lat":54.9932,"lng":-7.31975,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n4366872323","name":"Church Bastion","lat":54.99337,"lng":-7.32336,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n4915316038","name":"Ness Waterfall - Highest Waterfall In Northern Ireland","lat":54.9495,"lng":-7.178,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n6063974895","name":"Double Bastion","lat":54.99391,"lng":-7.32586,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n6451556507","name":"Dungeon Waterfall","lat":54.93708,"lng":-7.24491,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"w1065706348","name":"Tower Museum","lat":54.99733,"lng":-7.32073,"hours":"Mo-Su 09:00-17:30","web":"https://towermuseumcollections.com/","kind":"museum","what":"Museum","fame":4},
+{"id":"w1218319454","name":"Ulster American Folk Park","lat":54.66109,"lng":-7.33337,"kind":"museum","what":"Museum","fame":1.5},
+{"id":"w261902332","name":"Gray Printer","lat":54.82547,"lng":-7.46328,"kind":"kurios","what":"Local gem","fame":2},
+{"id":"w334997149","name":"Apprentice Boys of Derry","lat":54.99545,"lng":-7.32398,"kind":"museum","what":"Museum","fame":0},
+{"id":"w675520116","name":"Altinaghree Castle","lat":54.878,"lng":-7.25048,"kind":"burg","what":"Castle","fame":3},
+{"id":"w692791153","name":"Corbylin Waterfall","lat":54.8888,"lng":-7.32386,"kind":"wasser","what":"Waterfall","fame":0}
+]

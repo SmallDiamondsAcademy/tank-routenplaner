@@ -1,0 +1,12 @@
+[
+{"id":"a1024738006","name":"Tyddyn Teg Farm","lat":53.16194,"lng":-4.19591,"web":"https://tyddynteg.com/","kind":"farm","town":"Caernarfon"},
+{"id":"a1921497114","name":"Menai Seafood Company","lat":53.23169,"lng":-4.11067,"kind":"fish","town":"Bangor"},
+{"id":"a2633616698","name":"Bethesda Wholefood Coop","lat":53.17979,"lng":-4.06209,"kind":"wholefood","town":"Bangor"},
+{"id":"n13147567353","name":"Llysiau Menai","lat":53.1992,"lng":-4.22549,"kind":"farm"},
+{"id":"n13546522049","name":"Henbant Permaculture","lat":53.01965,"lng":-4.31748,"hours":"Mo-Su 08:00-20:00","web":"https://www.henbant.org/","kind":"farm","town":"Caernarfon"},
+{"id":"n666972994","name":"Dimensions","lat":53.22726,"lng":-4.13433,"web":"https://druhealth.co.uk/","kind":"wholefood","town":"Bangor","organic":true},
+{"id":"n7243021170","name":"Snowdon Honey Farm and Winery","lat":53.12013,"lng":-4.12644,"hours":"Mo-Su 10:00-16:00","web":"https://www.snowdonhoneyfarmandwinery.co.uk/","kind":"honey","tel":"+441286870218","town":"Caernarfon"},
+{"id":"w1316808349","name":"Bethesda Wholefood Coop","lat":53.17979,"lng":-4.06209,"kind":"wholefood","town":"Bangor"},
+{"id":"w512369003","name":"Tyddyn Teg Farm","lat":53.16194,"lng":-4.19591,"web":"https://tyddynteg.com/","kind":"farm","town":"Caernarfon"},
+{"id":"w960748557","name":"Menai Seafood Company","lat":53.23169,"lng":-4.11067,"kind":"fish","town":"Bangor"}
+]

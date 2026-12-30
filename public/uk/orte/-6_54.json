@@ -1,0 +1,11 @@
+[
+{"id":"a1840468644","name":"Hanlon's","lat":54.32798,"lng":-5.71628,"kind":"greengrocer"},
+{"id":"n10856440418","name":"Finlay's Place","lat":54.47676,"lng":-5.69239,"kind":"farm"},
+{"id":"n11161913955","name":"Meadow Farm Shop","lat":54.37082,"lng":-5.74006,"web":"https://meadowfarmpotatoes.com/farm-shop","kind":"farm"},
+{"id":"n12180577365","name":"Fish and Farm","lat":54.21346,"lng":-5.88862,"kind":"fish"},
+{"id":"n14531946531","name":"Rockhouse","lat":54.42782,"lng":-5.79484,"kind":"farm"},
+{"id":"n1682179243","name":"Hale's","lat":54.21342,"lng":-5.88863,"kind":"greengrocer","town":"Newcastle"},
+{"id":"n2402314100","name":"Ralph's Fish & Chips","lat":54.32725,"lng":-5.71871,"hours":"Mo-Sa 10:30-20:30; Su 15:00-20:30","kind":"fish","tel":"+44 28 4461 6899","town":"Downpatrick"},
+{"id":"n2404268009","name":"John Colgan","lat":54.39569,"lng":-5.76108,"kind":"greengrocer"},
+{"id":"w920234322","name":"Hanlon's","lat":54.32798,"lng":-5.71628,"kind":"greengrocer"}
+]

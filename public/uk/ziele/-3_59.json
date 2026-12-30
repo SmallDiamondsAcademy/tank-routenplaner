@@ -1,0 +1,17 @@
+[
+{"id":"n11930793003","name":"Orientation Table","lat":59.14238,"lng":-2.92759,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n9919574691","name":"Rousay Heritage Centre","lat":59.13059,"lng":-2.98707,"web":"https://www.orkney.gov.uk/our-services/leisure-and-culture/arts-museums-and-heritage/museums-and-visitor-centres/rousay-heritage-centre/","kind":"museum","what":"Museum","fame":0.5},
+{"id":"w1007419937","name":"St Mary's Chapel","lat":59.11975,"lng":-2.97476,"kind":"burg","what":"Ruins","fame":3},
+{"id":"w1160884693","name":"Mae Sand","lat":59.26728,"lng":-2.97744,"kind":"wasser","what":"Beach","fame":1.5},
+{"id":"w199687328","name":"The Kelp Store","lat":59.35074,"lng":-2.88586,"kind":"museum","what":"Museum","fame":0},
+{"id":"w199728816","name":"Eday Heritage & Visitor Centre","lat":59.20029,"lng":-2.76475,"hours":"May-Sep 09:30-15:30","web":"https://www.orkney.com/listings/eday-heritage-centre","kind":"museum","what":"Museum","fame":1},
+{"id":"w200051611","name":"Boloquoy Mill","lat":59.23647,"lng":-2.6573,"kind":"kurios","what":"Watermill","fame":1.5,"info":"watermill, overshot, disused"},
+{"id":"w204252647","name":"Auskerry Lighthouse","lat":59.0259,"lng":-2.57237,"kind":"kurios","what":"Lighthouse","fame":1.5},
+{"id":"w204331943","name":"Cubbie Roo's Castle","lat":59.1198,"lng":-2.97684,"kind":"burg","what":"Castle","fame":3},
+{"id":"w204661302","name":"Balfour Castle","lat":59.03174,"lng":-2.91675,"web":"https://www.balfourcastle.co.uk/","kind":"burg","what":"Castle","fame":3.5},
+{"id":"w204665405","name":"Elwick Mill","lat":59.03626,"lng":-2.89874,"kind":"kurios","what":"Watermill","fame":1.5},
+{"id":"w332116982","name":"The Croft","lat":59.25453,"lng":-2.55133,"kind":"museum","what":"Museum","fame":0},
+{"id":"w332117027","name":"Sanday Heritage Centre","lat":59.25453,"lng":-2.54992,"hours":"Mo-Sa 09:30-17:00; Su 10:00-17:00","kind":"museum","what":"Museum","fame":0.5},
+{"id":"w927832685","name":"Westray Heritage Trust Museum","lat":59.31675,"lng":-2.99074,"hours":"May-Sep Mo-Sa 09:00-12:00,14:00-17:00; May-Sep Su 13:30-17:00; Oct-Apr We 14:00-16:00","web":"https://westrayheritage.co.uk/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w953830768","name":"Rousay Mill","lat":59.16323,"lng":-2.98005,"kind":"kurios","what":"Watermill","fame":1.5,"info":"watermill, overshot, disused"}
+]

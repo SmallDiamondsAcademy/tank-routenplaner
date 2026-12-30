@@ -1,0 +1,17 @@
+[
+{"id":"a2722867252","name":"Cromwell's Castle","lat":49.96221,"lng":-6.3496,"web":"https://www.english-heritage.org.uk/visit/places/cromwells-castle","kind":"burg","what":"Castle","fame":3.5},
+{"id":"a41560375","name":"Peninnis Head Lighthouse","lat":49.90465,"lng":-6.30365,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"n10832978690","name":"Bryhers Pop-up Museum","lat":49.95461,"lng":-6.35186,"kind":"museum","what":"Museum","fame":0},
+{"id":"n1277992799","name":"Pulpit Rock","lat":49.90602,"lng":-6.30074,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n2495627942","name":"The Long Rock","lat":49.93193,"lng":-6.30233,"kind":"kurios","what":"Ancient site","fame":2},
+{"id":"n4466175102","name":"St. Nicholas Priory Ruins","lat":49.94721,"lng":-6.33121,"kind":"kurios","what":"Local gem","fame":3.5},
+{"id":"w1092391270","name":"Arlo Porth","lat":49.91655,"lng":-6.3183,"kind":"wasser","what":"Beach","fame":1.5},
+{"id":"w232605131","name":"Valhalla Museum","lat":49.9466,"lng":-6.33229,"kind":"museum","what":"Museum","fame":3},
+{"id":"w233413389","name":"Telegraph Tower","lat":49.92882,"lng":-6.30366,"kind":"kurios","what":"Local gem","fame":3.5},
+{"id":"w311312411","name":"Round Island Lighthouse","lat":49.97898,"lng":-6.3231,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"w33458853","name":"Porthcressa Beach","lat":49.91332,"lng":-6.31444,"kind":"wasser","what":"Beach","fame":1.5},
+{"id":"w33459062","name":"Tresco Abbey Gardens","lat":49.94822,"lng":-6.33271,"hours":"Mo-Su 10:00-16:00","web":"https://www.tresco.co.uk/what-to-do/abbey-garden","kind":"park","what":"Garden","fame":4.5},
+{"id":"w72499117","name":"Isles of Scilly Museum","lat":49.91474,"lng":-6.31326,"web":"https://www.iosmuseum.org/","kind":"museum","what":"Museum","fame":2},
+{"id":"w72499436","name":"Star Castle","lat":49.9154,"lng":-6.32102,"kind":"burg","what":"Castle","fame":3},
+{"id":"w883614018","name":"St Agnus Lighthouse","lat":49.89251,"lng":-6.34549,"kind":"kurios","what":"Lighthouse","fame":3}
+]

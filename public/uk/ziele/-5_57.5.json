@@ -1,0 +1,23 @@
+[
+{"id":"n10719628683","name":"Eas Torran a' Chompanaich","lat":57.86992,"lng":-4.51334,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n10722476580","name":"Gounb-Eas","lat":57.88785,"lng":-4.55358,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n10724720022","name":"Eas Charrann","lat":57.86251,"lng":-4.59802,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n11222255692","name":"Easan Dubh","lat":57.88056,"lng":-4.72269,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n11223467771","name":"Eas Cnoc na Morrar","lat":57.83571,"lng":-4.69346,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n11820042270","name":"View Rock","lat":57.57989,"lng":-4.57811,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n2154943770","name":"Eas a' Mhuilinn","lat":57.88399,"lng":-4.61375,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n2916633789","name":"Highland Museum of Childhood","lat":57.59002,"lng":-4.53492,"hours":"We-Fr 10:00-15:00; Sa 11:30-15:00","web":"https://www.highlandmuseumofchildhood.org.uk/","kind":"museum","what":"Museum","fame":4},
+{"id":"n3025094129","name":"Falls of Orrin","lat":57.5294,"lng":-4.55927,"kind":"wasser","what":"Waterfall","fame":3},
+{"id":"n388552745","name":"Rogie Falls","lat":57.58918,"lng":-4.6025,"kind":"wasser","what":"Waterfall","fame":3.5},
+{"id":"n4435794756","name":"Achness falls","lat":57.98838,"lng":-4.59282,"kind":"wasser","what":"Waterfall","fame":3.5},
+{"id":"n4469305356","name":"Eas Fionn","lat":57.80617,"lng":-4.97776,"kind":"wasser","what":"Waterfall","fame":3},
+{"id":"n472372220","name":"Black Water Falls","lat":57.63708,"lng":-4.67779,"kind":"wasser","what":"Waterfall","fame":0.5},
+{"id":"n6052894629","name":"Eas Choul","lat":57.80657,"lng":-4.84272,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n9456479780","name":"Loch Glascarnoch view point","lat":57.70048,"lng":-4.81102,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"w1428335269","name":"Fairburn Tower","lat":57.53531,"lng":-4.55822,"web":"https://www.landmarktrust.org.uk/properties/fairburn-tower/","kind":"burg","what":"Castle","fame":3.5},
+{"id":"w190116370","name":"Castle Leod","lat":57.59849,"lng":-4.53496,"web":"https://www.castleleod.org.uk/","kind":"burg","what":"Castle","fame":3.5},
+{"id":"w288122324","name":"The Spa Pump Room","lat":57.58708,"lng":-4.53835,"kind":"museum","what":"Museum","fame":0},
+{"id":"w370182902","name":"The Old Mill","lat":57.5986,"lng":-4.50467,"kind":"kurios","what":"Watermill","fame":1.5},
+{"id":"w4803957","name":"Loch Glascarnoch","lat":57.71126,"lng":-4.828,"kind":"wasser","what":"Lake","fame":3},
+{"id":"w894312360","name":"Ben Wyvis National Nature Reserve","lat":57.66642,"lng":-4.58213,"web":"https://www.nature.scot/enjoying-outdoors/places-visit/nnrs/Ben-Wyvis-national-nature-reserve","kind":"natur","what":"Nature reserve","fame":3.5}
+]

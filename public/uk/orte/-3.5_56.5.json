@@ -1,0 +1,7 @@
+[
+{"id":"a1056945178","name":"High Street Community Shop","lat":56.54533,"lng":-3.26706,"kind":"greengrocer","town":"Blairgowrie"},
+{"id":"a862897970","name":"Grewar's Farm Shop","lat":56.50773,"lng":-3.06796,"web":"http://www.grewar.com/farm-shop.html","kind":"farm","town":"Dundee"},
+{"id":"n11949731890","name":"Blairgowrie Farmers' Market","lat":56.59169,"lng":-3.33712,"hours":"Sa[-1] 09:30+","kind":"market"},
+{"id":"w431448985","name":"Grewar's Farm Shop","lat":56.50773,"lng":-3.06796,"web":"http://www.grewar.com/farm-shop.html","kind":"farm","town":"Dundee"},
+{"id":"w528472589","name":"High Street Community Shop","lat":56.54533,"lng":-3.26706,"kind":"greengrocer","town":"Blairgowrie"}
+]

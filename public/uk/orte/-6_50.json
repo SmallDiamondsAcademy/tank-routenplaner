@@ -1,0 +1,9 @@
+[
+{"id":"a1742324832","name":"St Buryans Farm Shop","lat":50.08214,"lng":-5.63175,"kind":"farm"},
+{"id":"n13104110898","name":"Mousehole Farmers Market","lat":50.08409,"lng":-5.53962,"hours":"We 09:30-13:30","kind":"farm"},
+{"id":"n4423001471","name":"Stones Fruit & Veg","lat":50.12453,"lng":-5.67962,"kind":"greengrocer","town":"Penzance","organic":true},
+{"id":"n4821505272","name":"Farmer's Market","lat":50.07385,"lng":-5.62347,"kind":"market","town":"Penzance"},
+{"id":"n7774166341","name":"An-Chapel-Coth","lat":50.11014,"lng":-5.63043,"kind":"farm"},
+{"id":"n7774166354","name":"Chy An Ryth","lat":50.10943,"lng":-5.62684,"kind":"farm"},
+{"id":"w871162416","name":"St Buryans Farm Shop","lat":50.08214,"lng":-5.63175,"kind":"farm"}
+]

@@ -1,0 +1,7 @@
+[
+{"id":"n4320801645","name":"Rory More's Waterfall","lat":57.44736,"lng":-6.58751,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n4472717697","name":"Viewpoint Neist Point","lat":57.43009,"lng":-6.78289,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"w124283879","name":"Dunvegan Castle","lat":57.44841,"lng":-6.59022,"web":"https://www.dunvegancastle.com/","kind":"burg","what":"Castle","fame":4},
+{"id":"w264881014","name":"Neist Point Lighthouse","lat":57.42339,"lng":-6.78824,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"w362699466","name":"Giant Angus MacAskill Museum","lat":57.43541,"lng":-6.57932,"kind":"museum","what":"Museum","fame":0}
+]

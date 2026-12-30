@@ -1,0 +1,15 @@
+[
+{"id":"a21355279","name":"Llyn Cerrig Bach","lat":53.2597,"lng":-4.54077,"kind":"wasser","what":"Lake","fame":3},
+{"id":"a2486981270","name":"Cartio Môn","lat":53.27503,"lng":-4.50141,"kind":"action","what":"Karting","fame":0},
+{"id":"n12147434248","name":"Holyhead Maritime Museum","lat":53.31675,"lng":-4.63563,"web":"http://www.holyheadmaritimemuseum.co.uk/","kind":"museum","what":"Museum","fame":3.5},
+{"id":"n1390269479","name":"Holyhead Mail Pier Light","lat":53.31421,"lng":-4.61996,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"n14293550701","name":"Paid telescope","lat":53.30609,"lng":-4.69307,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n1556397155","name":"Goleudy'r Moelrhoniaid","lat":53.42118,"lng":-4.60827,"kind":"kurios","what":"Lighthouse","fame":1.5},
+{"id":"n1583337170","name":"Goleudy Ynys Lawd","lat":53.30675,"lng":-4.69956,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"n371745922","name":"Barclodiad y Gawres","lat":53.20728,"lng":-4.50352,"web":"http://cadw.wales.gov.uk/daysout/barclodiad-burial-chamber/?lang=en","kind":"kurios","what":"Ancient site","fame":2.5},
+{"id":"n4599921890","name":"South Stack Lighthouse Viewpoint","lat":53.30475,"lng":-4.69332,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"w367083966","name":"Traeth Crigyll","lat":53.23521,"lng":-4.53651,"kind":"wasser","what":"Beach","fame":1.5},
+{"id":"w367508070","name":"Holyhead Breakwater Lighthouse","lat":53.33092,"lng":-4.61928,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"w493285078","name":"Swtan Heritage Museum","lat":53.37112,"lng":-4.55482,"hours":"Mo-Su 12:00-16:00","web":"https://www.swtan.cymru/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w562963201","name":"Kingsland Windmill","lat":53.29752,"lng":-4.62963,"kind":"kurios","what":"Windmill","fame":1.5}
+]

@@ -1,0 +1,17 @@
+[
+{"id":"a1703625630","name":"Spuds and Berries","lat":53.76448,"lng":-0.94981,"kind":"farm"},
+{"id":"a1772699050","name":"Goole Market Hall","lat":53.70401,"lng":-0.87159,"hours":"Mo-Th 10:00-23:00, Fr,Sa 10:00-24:00, Su 10:00-21:00","kind":"market"},
+{"id":"a2031767284","name":"Crowle Market Place","lat":53.60617,"lng":-0.8333,"hours":"24/7","kind":"market"},
+{"id":"a295819198","name":"The Balloon Tree","lat":53.99055,"lng":-0.93784,"kind":"farm","town":"York"},
+{"id":"a315844654","name":"St Johns Market","lat":53.59124,"lng":-0.64402,"kind":"market"},
+{"id":"a749253800","name":"The Mile Farm Shop","lat":53.94027,"lng":-0.77568,"hours":"Mo - Sa 09:00 - 17:00; Su 10:00 - 12:30","web":"https://www.themilefarmshop.co.uk/","kind":"farm","tel":"+44 1759 305420","town":"York"},
+{"id":"n11800429256","name":"Rowley Produce","lat":53.78033,"lng":-0.52818,"hours":"Mo-Su 09:00-21:00","web":"https://www.facebook.com/RowleyBeefandLamb","kind":"farm","tel":"+44 7946 896504","town":"Cottingham"},
+{"id":"n1243290508","name":"Market Hall","lat":53.70401,"lng":-0.87157,"kind":"market"},
+{"id":"n4190969210","name":"D Gravel & Sons","lat":53.61102,"lng":-0.96224,"kind":"greengrocer","town":"Doncaster"},
+{"id":"w1015883642","name":"Crowle Market Place","lat":53.60617,"lng":-0.8333,"hours":"24/7","kind":"market"},
+{"id":"w147909599","name":"The Balloon Tree","lat":53.99055,"lng":-0.93784,"kind":"farm","town":"York"},
+{"id":"w157922327","name":"St Johns Market","lat":53.59124,"lng":-0.64402,"kind":"market"},
+{"id":"w374626900","name":"The Mile Farm Shop","lat":53.94027,"lng":-0.77568,"hours":"Mo - Sa 09:00 - 17:00; Su 10:00 - 12:30","web":"https://www.themilefarmshop.co.uk/","kind":"farm","tel":"+44 1759 305420","town":"York"},
+{"id":"w851812815","name":"Spuds and Berries","lat":53.76448,"lng":-0.94981,"kind":"farm"},
+{"id":"w886349525","name":"Goole Market Hall","lat":53.70401,"lng":-0.87159,"hours":"Mo-Th 10:00-23:00, Fr,Sa 10:00-24:00, Su 10:00-21:00","kind":"market"}
+]

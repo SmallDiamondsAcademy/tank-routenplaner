@@ -1,0 +1,14 @@
+[
+{"id":"n1363475675","name":"Tolbooth Museum","lat":56.96078,"lng":-2.20208,"hours":"Oct-Mar: Sa,Su 12:30-15:30; Apr-Sep: We-Mo 13:30-16:30","web":"https://www.stonehaventolbooth.co.uk/","kind":"museum","what":"Museum","fame":4},
+{"id":"n2383634730","name":"Mill of Benholm","lat":56.8128,"lng":-2.31826,"web":"https://millofbenholm.scot/","kind":"museum","what":"Museum","fame":3.5},
+{"id":"n4215778662","name":"Den Finella Waterfall","lat":56.78919,"lng":-2.37535,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"w1285393582","name":"Montrose Air Station Museum","lat":56.72622,"lng":-2.46197,"kind":"museum","what":"Museum","fame":3},
+{"id":"w466067379","name":"Maggie Law Maritime Museum","lat":56.82824,"lng":-2.28548,"hours":"Apr-Sep: We-Mo 13:00-16:30;Oct-Mar: Sa,Su 13:00-16:30","kind":"museum","what":"Museum","fame":0.5},
+{"id":"w466071400","name":"The Lifeboat House","lat":56.79447,"lng":-2.33573,"kind":"museum","what":"Museum","fame":0,"info":"Museum , Dynamic Arts and Heritage Venue"},
+{"id":"w466086231","name":"The Grassic Gibbon Centre","lat":56.86876,"lng":-2.32809,"web":"https://www.grassicgibbon.com/","kind":"museum","what":"Museum","fame":0.5},
+{"id":"w466092168","name":"Stonehaven Open Air Pool","lat":56.96976,"lng":-2.20454,"web":"https://www.stonehavenopenairpool.co.uk/","kind":"kurios","what":"Local gem","fame":2.5},
+{"id":"w472956408","name":"Putting Green","lat":56.96758,"lng":-2.20708,"kind":"action","what":"Mini golf","summer":true,"fame":0},
+{"id":"w504422636","name":"Dunnottar Castle","lat":56.94599,"lng":-2.19718,"hours":"Apr-Sep Mo-Su,PH 09:00-18:00; Oct,Mar Mo-Su,PH 10:00-17:00; Nov-Jan Mo-Su,PH 10:00-15:00; Feb Mo-Su,PH 10:00-16:00; Dec 25-26,Jan 01-02 off","web":"https://www.dunnottarcastle.co.uk/","kind":"burg","what":"Castle","fame":4},
+{"id":"w69922248","name":"Montrose Museum","lat":56.71027,"lng":-2.46507,"hours":"Tu-Sa 10:00-17:00","kind":"museum","what":"Museum","fame":3.5},
+{"id":"w701935982","name":"RSPB Fowlsheugh","lat":56.91521,"lng":-2.19897,"web":"https://www.rspb.org.uk/reserves-and-events/reserves-a-z/fowlsheugh/","kind":"natur","what":"Nature reserve","fame":3.5}
+]

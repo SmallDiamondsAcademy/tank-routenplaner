@@ -1,0 +1,5 @@
+[
+{"id":"n2962654539","name":"Belleek Pottery Museum","lat":54.47925,"lng":-8.09328,"hours":"Apr-Oct,Nov-Dec Mo-Sa 10:00-16:00; Apr-Oct Su 12:00-16:00, Jan-Mar off","web":"https://belleekpottery.ie/museum/","kind":"museum","what":"Museum","fame":1},
+{"id":"n5218141319","name":"Roogagh Waterfall","lat":54.41768,"lng":-8.08562,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"w177044600","name":"Belleek Pottery","lat":54.47904,"lng":-8.0923,"hours":"Jan-Feb Mo-Fr 10:00-15:00; Mar-Jun Mo-Fr 09:00-16:00; Mar-Jun Sa 10:00-16:00; Mar-Jun,Jul-Sep Su 12:00-16:00; Jul-Sep Mo-Sa 10:00-16:00; Oct-Dec Mo-Sa 10:00-15:00","web":"https://www.belleek.com/en/Visitors-Centre---Making-Memories-Since-1857/cc-20.aspx","kind":"kurios","what":"Local gem","fame":3}
+]

@@ -1,0 +1,21 @@
+[
+{"id":"a10712711","name":"Hoddom Castle","lat":55.04435,"lng":-3.32275,"web":"https://www.hoddomcastle.co.uk/","kind":"burg","what":"Castle","fame":4},
+{"id":"n11172183007","name":"Gretna Green Experience","lat":55.00527,"lng":-3.06291,"kind":"museum","what":"Museum","fame":0},
+{"id":"n11897347037","name":"Moffat Museum","lat":55.33194,"lng":-3.44387,"kind":"museum","what":"Museum","fame":1.5},
+{"id":"n14108461672","name":"Wolfcleugh Waterfall","lat":55.36944,"lng":-3.05856,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"n2166428755","name":"Devil's Beef Tub","lat":55.39872,"lng":-3.49087,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n2613256707","name":"Grey Mare's Tail (waterfall)","lat":55.42054,"lng":-3.29015,"kind":"aussicht","what":"Viewpoint","fame":0},
+{"id":"n461707562","name":"Grey Mare's Tail (NTS)","lat":55.4212,"lng":-3.29168,"web":"https://www.nts.org.uk/visit/places/grey-mares-tail","kind":"wasser","what":"Waterfall","fame":4,"info":"Within Grey Mare's Tail Nature Reserve, National Trust for Scotland"},
+{"id":"n6834624716","name":"Dob's Linn Waterfall","lat":55.42998,"lng":-3.27066,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"w1033818948","name":"Lockerbie Ice Rink","lat":55.12697,"lng":-3.36044,"kind":"action","what":"Ice rink","fame":0},
+{"id":"w1065570816","name":"Lochhouse Tower","lat":55.31572,"lng":-3.44856,"kind":"burg","what":"Castle","fame":3},
+{"id":"w1266237668","name":"The Arched House","lat":55.05912,"lng":-3.26418,"web":"https://www.nts.org.uk/ThomasCarlylesBirthplace","kind":"museum","what":"Museum","fame":2},
+{"id":"w26139397","name":"Megget Reservoir","lat":55.48408,"lng":-3.281,"kind":"wasser","what":"Lake","fame":3},
+{"id":"w26139404","name":"Fruid Reservoir","lat":55.45826,"lng":-3.43034,"kind":"wasser","what":"Lake","fame":3},
+{"id":"w359195181","name":"Lochmaben Castle","lat":55.11637,"lng":-3.43086,"web":"http://www.historic-scotland.gov.uk/propertyresults/propertydetail.htm?PropID=PL_203","kind":"burg","what":"Castle","fame":4},
+{"id":"w361065093","name":"Comlongon Castle (Hotel)","lat":55.00656,"lng":-3.44085,"web":"https://www.comlongon.com/","kind":"burg","what":"Castle","fame":3.5},
+{"id":"w374844698","name":"Thomas Carlyle's Birthplace","lat":55.05918,"lng":-3.26427,"web":"https://www.nts.org.uk/ThomasCarlylesBirthplace","kind":"museum","what":"Museum","fame":2},
+{"id":"w638213985","name":"Robgill Tower","lat":55.03355,"lng":-3.17821,"kind":"burg","what":"Castle","fame":3},
+{"id":"w88812219","name":"Talla Reservoir","lat":55.48095,"lng":-3.39411,"kind":"wasser","what":"Lake","fame":3},
+{"id":"w896547763","name":"Annandale Distillery","lat":55.00315,"lng":-3.26259,"web":"https://www.annandaledistillery.com/","kind":"kurios","what":"Local gem","fame":4}
+]

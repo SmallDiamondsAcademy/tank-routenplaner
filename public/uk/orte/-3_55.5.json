@@ -1,0 +1,21 @@
+[
+{"id":"a201293192","name":"Purple Plum","lat":55.71992,"lng":-2.74998,"kind":"greengrocer","town":"Lauder"},
+{"id":"a423554392","name":"Belhaven Smokehouse","lat":55.98986,"lng":-2.56769,"hours":"Mo-Fr 09:00-17:00; Sa,Su 10:00-17:00","kind":"farm","tel":"+44 1368 864025"},
+{"id":"n10314607507","name":"Purple Plum","lat":55.63853,"lng":-2.67615,"kind":"greengrocer"},
+{"id":"n12778665869","name":"D.W. Noble","lat":55.61595,"lng":-2.80821,"kind":"fish","tel":"+44 1896 751700","town":"Galashiels"},
+{"id":"n13856205681","name":"The Foraging Goat – Artisan Larder & Greengrocers","lat":55.95553,"lng":-2.77778,"hours":"Mo-Fr 09:00-17:00; Sa 09:00-16:00; Su off; Jan 01 - Mar 30 Mo-Sa 09:00-16:00","web":"https://www.foraginggoat.co.uk/","kind":"greengrocer","town":"Haddington"},
+{"id":"n2206814686","name":"Belhaven Fruit Farm","lat":55.9899,"lng":-2.56165,"kind":"farm"},
+{"id":"n302856861","name":"East Coast Organics","lat":55.92511,"lng":-2.87972,"kind":"farm"},
+{"id":"n3864844591","name":"Haddington Farmers' Market","lat":55.95533,"lng":-2.78045,"hours":"Sa[4]","web":"https://www.haddingtonfarmersmarket.co.uk/","kind":"market"},
+{"id":"n4716819184","name":"The Mart Farm Shop and Cafe","lat":55.98551,"lng":-2.65991,"hours":"Mo-Su 09:00-17:00","kind":"farm","tel":"+44 1620 860010","town":"East Linton"},
+{"id":"n5176299463","name":"W. A. Williamson","lat":55.59805,"lng":-2.72065,"kind":"greengrocer"},
+{"id":"n5179572667","name":"Anderson","lat":55.5972,"lng":-2.71907,"kind":"fish"},
+{"id":"n6775239132","name":"Fish Shop","lat":55.96978,"lng":-2.96417,"kind":"fish","town":"Cockenzie"},
+{"id":"n8129574965","name":"East Coast Organics","lat":55.92781,"lng":-2.87956,"kind":"greengrocer"},
+{"id":"n8796569028","name":"The Veg Shed","lat":55.98515,"lng":-2.73737,"hours":"24/7","web":"https://www.thevegshed.co.uk/","kind":"farm"},
+{"id":"n9717776747","name":"Down to Earth","lat":55.5482,"lng":-2.83958,"kind":"wholefood","town":"Selkirk"},
+{"id":"n9792108843","name":"Neptunes Larder","lat":55.97231,"lng":-2.95303,"kind":"fish","town":"Port Seton"},
+{"id":"n9792108844","name":"J & C Seafood","lat":55.97217,"lng":-2.95296,"kind":"fish","town":"Port Seton"},
+{"id":"w100646596","name":"Purple Plum","lat":55.71992,"lng":-2.74998,"kind":"greengrocer","town":"Lauder"},
+{"id":"w211777196","name":"Belhaven Smokehouse","lat":55.98986,"lng":-2.56769,"hours":"Mo-Fr 09:00-17:00; Sa,Su 10:00-17:00","kind":"farm","tel":"+44 1368 864025"}
+]

@@ -1,0 +1,10 @@
+[
+{"id":"a1376234886","name":"Taste Of The Sea","lat":52.92686,"lng":-4.13177,"hours":"Mo-Sa 08:00-16:30","kind":"fish","town":"Porthmadog"},
+{"id":"a2987406606","name":"Tywyn Monday Market","lat":52.58901,"lng":-4.08275,"hours":"Mo","kind":"market"},
+{"id":"n12729654612","name":"Flame Lily Health Store","lat":52.58623,"lng":-4.09072,"kind":"wholefood","town":"Tywyn"},
+{"id":"n13105536796","name":"Pantri Dysynni","lat":52.58667,"lng":-4.08844,"hours":"Mo 09:00-15:00; Tu-Fr 09:00-17:00; Sa 09:00-15:00","kind":"farm"},
+{"id":"n13130732338","name":"Iechyd","lat":52.88808,"lng":-4.41799,"kind":"wholefood","town":"Pwllheli"},
+{"id":"n4974006280","name":"The Lobster Pot","lat":52.71884,"lng":-4.05223,"hours":"Mo-Su 08:30-16:00+","kind":"fish"},
+{"id":"w1493703303","name":"Tywyn Monday Market","lat":52.58901,"lng":-4.08275,"hours":"Mo","kind":"market"},
+{"id":"w688117443","name":"Taste Of The Sea","lat":52.92686,"lng":-4.13177,"hours":"Mo-Sa 08:00-16:30","kind":"fish","town":"Porthmadog"}
+]

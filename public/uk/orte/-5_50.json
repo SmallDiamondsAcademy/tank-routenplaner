@@ -1,0 +1,21 @@
+[
+{"id":"a1644577832","name":"The Vine","lat":50.47116,"lng":-4.71992,"kind":"greengrocer","town":"Bodmin"},
+{"id":"a2012600596","name":"Moore's Fruit & Vegetables","lat":50.27019,"lng":-4.78823,"hours":"Mo-Sa 09:00-17:00; Su 10:00-14:00","kind":"greengrocer","tel":"+44 1726 843035"},
+{"id":"a2018598016","name":"Megavissey Wet Fish","lat":50.26907,"lng":-4.7867,"kind":"fish","tel":"+44 1726 843839"},
+{"id":"a2409312422","name":"Sweetpea","lat":50.40683,"lng":-4.83375,"kind":"greengrocer"},
+{"id":"a2727220656","name":"Richard's Fruit & Veg","lat":50.34989,"lng":-4.7074,"kind":"greengrocer","town":"St Austell"},
+{"id":"a328867856","name":"Par Market","lat":50.34478,"lng":-4.73696,"hours":"We,Sa,Su 09:00-17:00","web":"https://www.parmarket.co.uk/","kind":"market","tel":"+44 1726 812544","town":"St Austell"},
+{"id":"a338555096","name":"Curgurrell Farm Shop","lat":50.19901,"lng":-4.9663,"kind":"farm"},
+{"id":"a347387912","name":"Lobbs Farm Shop","lat":50.28636,"lng":-4.81407,"hours":"Mo-Sa 09:30-17:00; Su 10:30-16:30","web":"https://www.lobbsfarmshop.com/","kind":"farm"},
+{"id":"n14041338088","name":"Purnell's Greengrocers","lat":50.3377,"lng":-4.79336,"hours":"Mo-Sa 08:30-16:00; Su off","kind":"greengrocer"},
+{"id":"n14137484102","name":"Trevithick Farm Shop","lat":50.31464,"lng":-4.79969,"kind":"farm"},
+{"id":"n1761912325","name":"Lostwithiel Produce Market","lat":50.40897,"lng":-4.66885,"kind":"market"},
+{"id":"w1006300298","name":"Moore's Fruit & Vegetables","lat":50.27019,"lng":-4.78823,"hours":"Mo-Sa 09:00-17:00; Su 10:00-14:00","kind":"greengrocer","tel":"+44 1726 843035"},
+{"id":"w1009299008","name":"Megavissey Wet Fish","lat":50.26907,"lng":-4.7867,"kind":"fish","tel":"+44 1726 843839"},
+{"id":"w1204656211","name":"Sweetpea","lat":50.40683,"lng":-4.83375,"kind":"greengrocer"},
+{"id":"w1363610328","name":"Richard's Fruit & Veg","lat":50.34989,"lng":-4.7074,"kind":"greengrocer","town":"St Austell"},
+{"id":"w164433928","name":"Par Market","lat":50.34478,"lng":-4.73696,"hours":"We,Sa,Su 09:00-17:00","web":"https://www.parmarket.co.uk/","kind":"market","tel":"+44 1726 812544","town":"St Austell"},
+{"id":"w169277548","name":"Curgurrell Farm Shop","lat":50.19901,"lng":-4.9663,"kind":"farm"},
+{"id":"w173693956","name":"Lobbs Farm Shop","lat":50.28636,"lng":-4.81407,"hours":"Mo-Sa 09:30-17:00; Su 10:30-16:30","web":"https://www.lobbsfarmshop.com/","kind":"farm"},
+{"id":"w822288916","name":"The Vine","lat":50.47116,"lng":-4.71992,"kind":"greengrocer","town":"Bodmin"}
+]
