@@ -90,7 +90,7 @@ function zeigeStart() {
   extras();
 }
 
-// ---------- Silvester, Film und Song ----------
+// ---------- Silvester und Film ----------
 let uhr = 0;
 function silvester() {
   clearInterval(uhr);
@@ -114,14 +114,14 @@ function silvester() {
 async function extras() {
   const da = await media();
   const el = $('#extras');
-  if (!el || (!da.film && !da.song)) return;
-  el.innerHTML = `${da.film ? '<div class="card film"><h2>A film for you</h2><div><button type="button" class="primary" data-play="film">Watch the film</button></div></div>' : ''}${da.song ? '<div class="card film"><h2>New Horizon</h2><p class="lead">A song, composed just for you.</p><div><button type="button" class="primary" data-play="song">Listen</button></div></div>' : ''}`;
+  if (!el || !da.film) return;
+  el.innerHTML = '<div class="card film"><h2>A film for you</h2><div><button type="button" class="primary" data-play="film">Watch the film</button></div></div>';
   for (const b of el.querySelectorAll('[data-play]')) {
     b.addEventListener('click', async () => {
       b.disabled = true; b.textContent = 'One moment …';
       const url = await mediaUrl(b.dataset.play);
       if (!url) { b.disabled = false; b.textContent = 'That didn’t load. Try again'; return; }
-      const m = document.createElement(b.dataset.play === 'film' ? 'video' : 'audio');
+      const m = document.createElement('video');
       m.controls = true; m.playsInline = true; m.src = url;
       b.parentElement.replaceChildren(m);
       m.play().catch(() => { /* dann über den Abspielknopf */ });
