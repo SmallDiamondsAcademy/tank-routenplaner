@@ -4,7 +4,7 @@ import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor
 import { installCard, linkManifest } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
 import { media, mediaUrl } from './media.js';
-import { clockHtml, COUNTDOWN, left, midnight, phase, show, wakeSound } from './newyear.js';
+import { clockHtml, COUNTDOWN, left, midnight, phase, prepareMusic, show, soundButton, soundOn, stayAwake, wakeSound } from './newyear.js';
 import { light, scene } from './scene.js';
 import { cleanUrl, keep, nameCookie, read, write } from './store.js';
 import { codeFrom, load, locked } from './surprise-core.js';
@@ -104,9 +104,13 @@ function silvester() {
     return;
   }
   el.innerHTML = COUNTDOWN;
+  soundButton(el);
   const tick = () => {
     if (phase() !== 'before') { write({ fireworks: true }); silvester(); show(); return; }
     $('.clock', el).innerHTML = clockHtml(left());
+    const rest = midnight() - Date.now();
+    if (rest < 20 * 60000 && !document.hidden) stayAwake();
+    if (rest < 3 * 60000 && soundOn()) prepareMusic();
   };
   tick();
   uhr = setInterval(tick, 1000);
@@ -128,7 +132,8 @@ async function extras() {
     });
   }
 }
-document.addEventListener('pointerdown', wakeSound, { passive: true });
+// Nur rund um Silvester, sonst bliebe an anderen Tagen womöglich ihre eigene Musik stehen.
+if (phase()) document.addEventListener('click', wakeSound);
 $('#home').addEventListener('click', (e) => {
   if (e.target.id !== 'name') return;
   const n = prompt('What should I call you?', read().name || '');

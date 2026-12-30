@@ -124,7 +124,7 @@ f.addEventListener('submit', async (e) => {
 });
 
 // ---------- Foto, Film, Song ----------
-const WAS = { photo: 'Das Foto', song: 'Der Song', film: 'Der Film' };
+const WAS = { photo: 'Das Foto', song: 'Der Song', film: 'Der Film', midnight: 'Die Musik zum Feuerwerk' };
 media().then((da) => { const l = Object.keys(WAS).filter((k) => da[k]).map((k) => WAS[k]); if (l.length) melde('#media-msg', `Schon da: ${l.join(', ')}.`); });
 /** Foto neu zeichnen: kleiner, und Aufnahmeort und Gerät verschwinden dabei aus der Datei. */
 async function ohneOrt(file) {
