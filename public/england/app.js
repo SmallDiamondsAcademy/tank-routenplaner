@@ -43,7 +43,7 @@ function willkommen() {
         <p>this little place on the internet is yours. It finds you cheaper fuel, good food along the way and lovely days out.</p><p>And every now and then, a surprise will be waiting for you.</p>
         ${s.from ? `<p style="font:500 1.3rem var(--serif);color:var(--gold)">Made for you by ${esc(s.from)}</p>` : ''}
         ${s.name ? '' : '<label>What should I call you?<input maxlength="40" autocomplete="given-name"></label>'}
-        <button type="button" class="go">Come on in</button><p class="small-print">No sign-up, no ads, no tracking. Nobody can see here where you are or where you go, not even the person who made it. <a href="/datenschutz.html" target="_blank" rel="noopener">Privacy (German)</a></p></div>`;
+        <button type="button" class="go">Come on in</button><p class="small-print">No sign-up, no ads, no tracking. Nobody can see here where you are or where you go, not even the person who made it. <a href="/england/privacy" target="_blank" rel="noopener">Privacy policy</a></p></div>`;
       $('.go', g).addEventListener('click', () => {
         const n = $('input', g)?.value.trim();
         write({ welcome: true, ...(n ? { name: n } : {}) });
