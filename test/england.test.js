@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { pruefsumme, schuetze } from '../lib/england-zugang.js';
 import { lage, stationsFrom, titel } from '../public/england/fuel-csv.js';
 import { placeKind, shopKind } from '../lib/england.js';
@@ -146,4 +147,13 @@ test('England: Gruß nach britischer Zeit, Wunsch nur am Silvesterabend', () => 
   assert.equal(wish(new Date('2027-01-01T00:10:00Z')), '');
   assert.equal(wish(new Date('2026-12-30T20:00:00Z')), '');
   assert.equal(greeting(new Date('2027-07-01T04:30:00Z')), 'Good morning'); // Sommerzeit
+});
+test('England: Datenschutz und Impressum auf Englisch, überall verlinkt, nichts Persönliches der Empfängerin', async () => {
+  const lies = (f) => readFile(new URL(`../public/england/${f}`, import.meta.url), 'utf8');
+  const [seite, start, app] = await Promise.all(['privacy.html', 'index.html', 'app.js'].map(lies));
+  assert.match(seite, /noindex/); assert.match(seite, /id="legal"/);
+  for (const w of ['gr_england', 'gr_name', 'openrouteservice', 'Cloudflare', 'OpenStreetMap Foundation', 'Google Maps', '92 days', 'ico.org.uk']) assert.ok(seite.includes(w), w);
+  for (const s of [start, app]) { assert.match(s, /href="\/england\/privacy"/); assert.doesNotMatch(s, /datenschutz\.html|impressum\.html/); }
+  assert.equal((await ruf('/england/privacy')).status, 404);
+  assert.equal((await ruf('/england/privacy', G)).status, 200);
 });
