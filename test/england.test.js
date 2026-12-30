@@ -77,6 +77,7 @@ test('England: günstigste Tankstelle zählt den Umweg mit', () => {
   const s = (id, preis, offKm) => ({ id, name: id, prices: { E10: preis }, offKm, alongKm: 1 });
   const { list } = rankFuel([s('nah', 150, 0.1), s('weit', 149.8, 3)], { fuel: 'E10', litres: 40, mpg: 45 });
   assert.equal(list[0].id, 'nah');
+  assert.equal(rankFuel([s('Costco Leeds', 130, 0), s('nah', 150, 0)]).list.length, 1);
 });
 test('England: Ketten, Privates und Geschlossenes bleiben draußen', () => {
   assert.equal(shopKind({ shop: 'farm', name: 'Hill Farm' }), 'farm');
