@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Goldroute</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#112620">
+  <meta property="og:title" content="A little place just for you">
+  <meta property="og:description" content="Tap to open.">
+  <link rel="manifest" href="/england/app.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Goldroute">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/england/england.css">
+</head>
+<body class="en" data-tab="home" data-light="day">
+  <div class="gate" id="gate" hidden></div>
+  <header class="hero"><div id="scene"></div><div class="hero-text"><p class="eyebrow" id="kicker">Goldroute</p><h1 id="title">Hello</h1><p id="sub"></p></div></header>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-go="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="tab" role="tab" data-go="drive" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M4 20h11M7 9h5M14 12h2a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 0 3 0V9l-3-3"/></svg>Drive</button>
+    <button class="tab" role="tab" data-go="days" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 18l6-10 4 6 2-3 6 7zM17 7a1.500 1.500 0 1 0 0-.01"/></svg>Days out</button>
+    <button class="tab" role="tab" data-go="gifts" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 7h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 7l9 7 9-7"/></svg>Surprises</button>
+  </nav>
+  <main>
+    <noscript><p class="msg">This page needs JavaScript.</p></noscript>
+    <section class="panel" id="home" role="tabpanel"></section>
+    <section class="panel" id="drive" role="tabpanel" hidden>
+      <form class="card" id="drive-form">
+        <p class="lead">Cheap fuel and good food, right on your way.</p>
+        <label>From<input name="from" placeholder="Where I am now" autocomplete="off"></label><ul class="suggest" data-for="from"></ul>
+        <label>To<input name="to" placeholder="Town, address or postcode" autocomplete="off"></label><ul class="suggest" data-for="to"></ul>
+        <p class="note">Leave “To” empty to look around you.</p>
+        <fieldset class="picks" id="fuels"><legend>Your fuel</legend></fieldset>
+        <details class="settings"><summary>My car <span id="car-text"></span></summary>
+          <div class="fields"><label>Fill up (litres)<input name="litres" type="number" inputmode="numeric" min="5" max="150"></label><label>Miles per gallon<input name="mpg" type="number" inputmode="decimal" min="10" max="120"></label></div>
+          <label>Miles left in the tank<input name="range" type="number" inputmode="numeric" min="0" max="900" placeholder="Optional"></label>
+        </details>
+        <fieldset class="picks" id="kinds"><legend>Good food on the way</legend></fieldset>
+        <button class="primary">Find my stops</button>
+      </form>
+      <div id="drive-msg" class="msg" role="status"></div><div id="drive-out"></div>
+    </section>
+    <section class="panel" id="days" role="tabpanel" hidden>
+      <form class="card" id="days-form">
+        <p class="lead">Tell me what you feel like. I’ll find the rest.</p>
+        <label>Starting from<input name="from" placeholder="Where I am now" autocomplete="off"></label><ul class="suggest" data-for="from"></ul>
+        <fieldset class="picks" id="when"><legend>When</legend></fieldset>
+        <fieldset class="picks" id="length"><legend>How long</legend><label class="pick"><input type="radio" name="length" value="tag" checked>All day</label><label class="pick"><input type="radio" name="length" value="halb">Half a day</label></fieldset>
+        <fieldset class="picks" id="themes"><legend>In the mood for</legend></fieldset>
+        <label class="pick"><input type="checkbox" name="secret">🤫 Keep the stops secret until I get there</label>
+        <button class="primary">Plan my day</button>
+      </form>
+      <div id="days-msg" class="msg" role="status"></div><div id="days-out"></div>
+    </section>
+    <section class="panel" id="gifts" role="tabpanel" hidden></section>
+  </main>
+  <footer>
+    <p id="sources">Fuel prices: Fuel Finder, contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener" target="_blank">Open Government Licence v3.0</a>. Places and map: © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap contributors</a>. Routes: openrouteservice.</p>
+    <p>This page is safe and private. Nobody can see here where you are or where you go. Your location, your car and your surprises stay on this device. To find a place or a route, only the search text and the start and end points are sent to our server and openrouteservice. <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy (German)</a></p>
+  </footer>
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script type="module" src="/england/app.js"></script>
+</body>
+</html>

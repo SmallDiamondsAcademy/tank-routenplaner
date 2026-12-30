@@ -1,0 +1,298 @@
+// Englischer Bereich: Oberfläche. Rechnen in core.js, Daten in data.js. Kein Name im Code: Er kommt mit dem persönlichen Link (hinter dem #).
+import { alongRoute, bankHoliday, chargesOn, dayChoices, FUELS, greeting, hint, hoursOn, isoDay, kindOf, mapsLink, milesText, minutesText, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES } from './core.js';
+import { findPlaces, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
+import { dateText, ENVELOPE, esc } from './letter.js';
+import { media, mediaUrl } from './media.js';
+import { left, midnight, phase, show, wakeSound } from './newyear.js';
+import { light, scene } from './scene.js';
+import { cleanUrl, keep, read, write } from './store.js';
+import { codeFrom, load, locked } from './surprise-core.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const JAHR = 365 * 86400;
+const heute = () => isoDay(new Date());
+cleanUrl();
+
+// ---------- Name und Willkommen ----------
+// Link: /england/?k=…#Name~Absender (Absender darf fehlen)
+function ausLink() {
+  let t = '';
+  try { t = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  if (!t || /^(home|drive|days|gifts|s=)/.test(t)) return;
+  const [name, from = ''] = t.split('~').map((x) => x.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40));
+  if (name) { write({ name, from }); history.replaceState(null, '', location.pathname); }
+}
+ausLink();
+const merkeName = () => { const { name, from } = read(); if (name) document.cookie = `gr_name=${encodeURIComponent(from ? `${name}~${from}` : name)}; Path=/england; Max-Age=${JAHR}; Secure; SameSite=Lax`; };
+merkeName();
+
+function willkommen() {
+  const s = read();
+  if (s.welcome) return;
+  const g = $('#gate');
+  g.hidden = false;
+  g.innerHTML = `<div class="gate-in"><button type="button" class="envelope" aria-label="Open the envelope">${ENVELOPE}<p class="eyebrow" style="color:var(--gold)">Tap to open</p></button></div>`;
+  $('button', g).addEventListener('click', (e) => {
+    e.currentTarget.classList.add('open');
+    setTimeout(() => {
+      g.innerHTML = `<div class="gate-in"><p class="eyebrow" style="color:var(--gold)">Just for you</p><h1>${s.name ? `Hello ${esc(s.name)},` : 'Hello,'}</h1>
+        <p>this little place on the internet is yours. It finds you cheaper fuel, good food along the way and lovely days out.</p><p>And every now and then, a surprise will be waiting for you.</p>
+        ${s.from ? `<p style="font:500 1.3rem var(--serif);color:var(--gold)">Made for you by ${esc(s.from)}</p>` : ''}
+        ${s.name ? '' : '<label>What should I call you?<input maxlength="40" autocomplete="given-name"></label>'}
+        <button type="button" class="go">Come on in</button><p class="small-print">No sign-up, no ads, no tracking. Nobody can see here where you are or where you go, not even the person who made it. <a href="/datenschutz.html" target="_blank" rel="noopener">Privacy (German)</a></p></div>`;
+      $('.go', g).addEventListener('click', () => {
+        const n = $('input', g)?.value.trim();
+        write({ welcome: true, ...(n ? { name: n } : {}) });
+        merkeName();
+        g.hidden = true;
+        gehe('home');
+      });
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1250);
+  });
+}
+
+// ---------- Kopf und Reiter ----------
+const KOPF = {
+  home: () => [new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), `${greeting()}${read().name ? `,<em>${esc(read().name)}</em>` : ''}`, bankHoliday(new Date()) ? `Today is ${bankHoliday(new Date())}.` : 'Where shall we go today?'],
+  drive: () => ['Drive', 'Save on fuel, eat well', ''], days: () => ['Days out', 'A day to remember', ''], gifts: () => ['Surprises', 'Made for you', ''],
+};
+function gehe(tab, merken = true) {
+  document.body.dataset.tab = tab;
+  for (const p of document.querySelectorAll('.panel')) p.hidden = p.id !== tab;
+  for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.go === tab));
+  const [k, t, s] = KOPF[tab]();
+  $('#kicker').textContent = k; $('#title').innerHTML = t; $('#sub').textContent = s;
+  if (tab === 'home') zeigeStart();
+  if (tab === 'gifts') zeigeGeschenke();
+  if (merken) history.replaceState(null, '', `#${tab}`);
+  scrollTo({ top: 0 });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) gehe(b.dataset.go); });
+
+function zeigeStart() {
+  $('#title').innerHTML = KOPF.home()[1];
+  const neu = (read().gifts || []).find((x) => !x.opened && !locked(x.gift, heute()));
+  $('#home').innerHTML = `${neu ? `<div class="win"><p class="eyebrow">Something arrived</p><h3>A surprise is waiting for you</h3><a class="go" href="/england/surprise#${esc(neu.code)}">Open it</a></div>` : ''}
+    <div id="ny"></div><div id="extras"></div>
+    <div class="tiles">
+      <button class="tile" data-go="drive"><span>⛽</span><b><strong>I’m going for a drive</strong><small>The cheapest fuel on your way</small></b><i></i></button>
+      <button class="tile" data-go="drive"><span>🥕</span><b><strong>Something fresh and healthy</strong><small>Farm shops, markets and greengrocers</small></b><i></i></button>
+      <button class="tile" data-go="days"><span>🏰</span><b><strong>Take me somewhere lovely</strong><small>A whole day planned for you</small></b><i></i></button>
+      <button class="tile" data-go="gifts"><span>💌</span><b><strong>My surprises</strong><small>${(read().gifts || []).length ? 'All in one place' : 'They will show up here'}</small></b><i></i></button>
+    </div>
+    <div class="card"><h2>In season now</h2><p class="lead">Fresh in ${new Date().toLocaleDateString('en-GB', { month: 'long' })}, and at its best from a farm shop.</p><ul class="season">${SEASON[new Date().getMonth()].map((x) => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="card"><h2>Drive for less</h2><ul class="tips"><li>Skip motorway services for fuel. They are usually far dearer than a station just off the junction.</li><li>Ease off a little on the motorway. The faster you go, the more every mile costs.</li><li>Check your tyre pressure once a month, cold.</li><li>Take the roof box off when you don’t need it.</li><li>Most petrol cars since 2011 run on E10, which costs less than E5. <a href="https://www.gov.uk/check-vehicle-e10-petrol" target="_blank" rel="noopener">Check yours</a>.</li></ul></div>
+    <button type="button" class="link" id="name">Change my name</button>`;
+  silvester();
+  extras();
+}
+
+// ---------- Silvester, Film und Song ----------
+let uhr = 0;
+function silvester() {
+  clearInterval(uhr);
+  const el = $('#ny');
+  const p = phase();
+  if (!p) return;
+  if (p === 'after') {
+    el.innerHTML = `<div class="win"><p class="eyebrow">${midnight().getUTCFullYear()}</p><h3>Happy New Year!</h3><p>Turn the sound up.</p><button type="button" class="go">Light the fireworks</button></div>`;
+    $('button', el).addEventListener('click', () => { wakeSound(); show(); });
+    if (!read().fireworks && read().welcome) { write({ fireworks: true }); show(); }
+    return;
+  }
+  el.innerHTML = '<div class="win"><p class="eyebrow">New Year’s Eve</p><h3>Something will light up at midnight</h3><div class="clock" role="timer"></div><p>Keep this page open and turn the sound up. Or come back later, it waits for you.</p></div>';
+  const tick = () => {
+    if (phase() !== 'before') { write({ fireworks: true }); silvester(); show(); return; }
+    $('.clock', el).innerHTML = left().map((x, i) => `<span>${x}<small>${['hours', 'minutes', 'seconds'][i]}</small></span>`).join('');
+  };
+  tick();
+  uhr = setInterval(tick, 1000);
+}
+async function extras() {
+  const da = await media();
+  const el = $('#extras');
+  if (!el || (!da.film && !da.song)) return;
+  el.innerHTML = `${da.film ? '<div class="card film"><h2>A film for you</h2><div><button type="button" class="primary" data-play="film">Watch the film</button></div></div>' : ''}${da.song ? '<div class="card film"><h2>New Horizon</h2><p class="lead">A song, composed just for you.</p><div><button type="button" class="primary" data-play="song">Listen</button></div></div>' : ''}`;
+  for (const b of el.querySelectorAll('[data-play]')) {
+    b.addEventListener('click', async () => {
+      b.disabled = true; b.textContent = 'One moment …';
+      const url = await mediaUrl(b.dataset.play);
+      if (!url) { b.disabled = false; b.textContent = 'That didn’t load. Try again'; return; }
+      const m = document.createElement(b.dataset.play === 'film' ? 'video' : 'audio');
+      m.controls = true; m.playsInline = true; m.src = url;
+      b.parentElement.replaceChildren(m);
+      m.play().catch(() => { /* dann über den Abspielknopf */ });
+    });
+  }
+}
+document.addEventListener('pointerdown', wakeSound, { passive: true });
+$('#home').addEventListener('click', (e) => {
+  if (e.target.id !== 'name') return;
+  const n = prompt('What should I call you?', read().name || '');
+  if (n?.trim()) { write({ name: n.trim().slice(0, 40) }); merkeName(); zeigeStart(); }
+});
+
+// ---------- Ortsfelder ----------
+const gewaehlt = new WeakMap();
+function ortsfeld(input) {
+  const liste = $(`.suggest[data-for="${input.name}"]`, input.form);
+  let uhr;
+  input.addEventListener('input', () => {
+    gewaehlt.delete(input);
+    clearTimeout(uhr);
+    liste.innerHTML = '';
+    const q = input.value.trim();
+    if (q.length < 3) return;
+    uhr = setTimeout(async () => {
+      const treffer = await findPlaces(q).catch(() => []);
+      if (input.value.trim() !== q || gewaehlt.has(input)) return;
+      liste.innerHTML = treffer.map((t, i) => `<li><button type="button" data-i="${i}">${esc(t.label)}</button></li>`).join('');
+      for (const b of liste.querySelectorAll('button')) b.addEventListener('click', () => { const t = treffer[b.dataset.i]; input.value = t.label; gewaehlt.set(input, t); liste.innerHTML = ''; });
+    }, 450);
+  });
+}
+for (const i of document.querySelectorAll('input[name="from"], input[name="to"]')) ortsfeld(i);
+const ort = async (input) => { $(`.suggest[data-for="${input.name}"]`, input.form).innerHTML = ''; return input.value.trim() ? gewaehlt.get(input) || placeFor(input.value.trim()) : here(); };
+const melde = (id, text, bad = false) => { const m = $(id); m.textContent = text; m.classList.toggle('bad', bad); };
+const fehler = (id, e) => { if (!(e instanceof Oops)) console.error(e); melde(id, e instanceof Oops ? e.message : 'Something went wrong. Please try again.', true); };
+
+function karte(el, coords, punkte) {
+  if (!window.L) { el.remove(); return; }
+  const m = L.map(el, { scrollWheelZoom: false });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(m);
+  const ll = coords.map(([a, b]) => [b, a]);
+  if (ll.length > 1) { L.polyline(ll, { color: '#fff', weight: 9, opacity: 0.9 }).addTo(m); L.polyline(ll, { color: '#1d5a49', weight: 5 }).addTo(m); } else L.circleMarker(ll[0], { radius: 8, color: '#fff', weight: 3, fillColor: '#112620', fillOpacity: 1 }).addTo(m);
+  for (const p of punkte) L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: `<span class="dot">${p.icon}</span>` }), title: p.title }).addTo(m);
+  m.fitBounds(L.latLngBounds([...ll, ...punkte.map((p) => [p.lat, p.lng])]), { padding: [34, 34], maxZoom: 13 });
+}
+
+// ---------- Drive ----------
+const auto = { fuel: 'E10', litres: 40, mpg: 45, ...read().car };
+const df = $('#drive-form');
+$('#fuels').insertAdjacentHTML('beforeend', Object.entries(FUELS).map(([k, l]) => `<label class="pick"><input type="radio" name="fuel" value="${k}"${k === auto.fuel ? ' checked' : ''}>${l}</label>`).join(''));
+$('#kinds').insertAdjacentHTML('beforeend', Object.entries(SHOPS).map(([k, s]) => `<label class="pick"><input type="checkbox" name="kind" value="${k}"${(read().kinds || ['farm', 'market', 'greengrocer', 'wholefood']).includes(k) ? ' checked' : ''}>${s.icon} ${s.label}</label>`).join(''));
+df.litres.value = auto.litres; df.mpg.value = auto.mpg;
+const autoText = () => { $('#car-text').textContent = `${df.litres.value || 40} l · ${df.mpg.value || 45} mpg`; };
+autoText(); df.addEventListener('change', autoText);
+
+const stationHtml = (s) => `<li><span class="price">${s.price.toFixed(1)}<small>PENCE</small></span><div><strong>${esc(s.name)}</strong><p>${esc(s.postcode)} · ${milesText(s.offKm)} off your way${s.motorway ? ' · motorway services' : ''}</p></div><a class="nav" href="${esc(mapsLink([s]))}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.name)}">➤</a></li>`;
+function ladenHtml(s, strecke) {
+  const zeiten = hoursOn(s.hours, s.when);
+  return `<li><span class="lead-i">${SHOPS[s.kind].icon}</span><div><strong>${esc(s.name)}</strong><p>${SHOPS[s.kind].label}${s.town ? ` · ${esc(s.town)}` : ''} · ${strecke ? `${milesText(s.offKm)} off your way` : `${milesText(s.offKm)} away`}${s.organic ? ' · organic' : ''}</p>
+    <p class="${s.open ? 'ok' : ''}">${s.open ? `${esc(zeiten)} today` : s.hours && !bankHoliday(s.when) ? `Hours: ${esc(s.hours)}` : 'Opening times unknown, best check first'}</p>${s.web ? `<p class="links"><a href="${esc(s.web)}" target="_blank" rel="noopener">Website</a></p>` : ''}</div>
+    <a class="nav" href="${esc(mapsLink([s]))}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.name)}">➤</a></li>`;
+}
+df.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const knopf = $('.primary', df);
+  knopf.disabled = true;
+  $('#drive-out').innerHTML = '';
+  melde('#drive-msg', 'Looking along your way …');
+  try {
+    const car = { fuel: df.fuel.value, litres: Math.min(150, Math.max(5, Number(df.litres.value) || 40)), mpg: Math.min(120, Math.max(10, Number(df.mpg.value) || 45)) };
+    const kinds = new Set([...df.querySelectorAll('[name="kind"]:checked')].map((x) => x.value));
+    write({ car, kinds: [...kinds] });
+    const a = await ort(df.from);
+    const b = df.to.value.trim() ? await ort(df.to) : null;
+    if (![a, b].filter(Boolean).every((p) => inBritain(p.coord))) throw new Oops('I only know my way around Great Britain. Please choose a place there.');
+    const route = b ? await routeFor(a, b) : null;
+    const coords = route?.coords || [a.coord];
+    const kmSprit = b ? 3.2 : 8;
+    const kmLaden = b ? 4 : 12;
+    const [sprit, laeden] = await Promise.all([near('sprit', coords, kmSprit), kinds.size ? near('orte', coords, kmLaden) : { items: [] }]);
+    const range = df.range.value === '' ? null : Number(df.range.value);
+    const f = rankFuel(alongRoute(sprit.items, coords, kmSprit), { ...car, rangeMiles: range });
+    const jetzt = Date.now();
+    const tempo = route ? route.durationMin / Math.max(1, route.distanceKm) : 0;
+    const l = rankShops(alongRoute(laeden.items, coords, kmLaden), { kinds, arrive: (km) => new Date(jetzt + km * tempo * 60000) }).slice(0, 6);
+    const [erste, ...rest] = f.list;
+    melde('#drive-msg', '');
+    $('#drive-out').innerHTML = `${route ? `<div class="chips"><span class="chip">${milesText(route.distanceKm)}</span><span class="chip">${minutesText(route.durationMin)} without traffic</span></div>` : ''}
+      ${erste ? `<div class="win"><p class="eyebrow">Best place to fill up</p><h3>${esc(erste.name)}</h3><p class="big">${erste.price.toFixed(1)}p <small>per litre</small></p>
+        <p>${b ? `After ${milesText(erste.alongKm)}, ${milesText(erste.offKm)} off your way.` : `${milesText(erste.offKm)} from ${a.here ? 'you' : esc(a.label)}.`} ${f.saving >= 0.5 ? `You save about <strong>${pounds(f.saving)}</strong> on ${car.litres} litres compared with the average nearby.` : 'Prices are close together here, so any station is fine.'}</p><a class="go" href="${esc(mapsLink([erste]))}" target="_blank" rel="noopener">Take me there</a></div>`
+        : `<p class="msg">${f.outOfRange ? 'None of the stations is safely within your range. Please fill up at the nearest one first.' : `No station with ${esc(FUELS[car.fuel])} close to your way.`}</p>`}
+      <div class="map"></div>
+      ${rest.length ? `<h2 class="section-title">Other good prices</h2><ul class="list">${rest.slice(0, 4).map(stationHtml).join('')}</ul>` : ''}
+      ${f.list.length ? `<p class="note">Prices as reported by the stations, updated ${new Date(sprit.stand).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}. The price at the pump counts.</p>` : ''}
+      ${kinds.size ? `<h2 class="section-title">Good food on the way</h2>${l.length ? `<ul class="list">${l.map((s) => ladenHtml(s, b)).join('')}</ul>` : '<p class="msg">Nothing open that I know of close to your way. Try more kinds of shops.</p>'}` : ''}
+      ${chargesOn(coords).map((c) => `<div class="card"><h2>${esc(c.title)}</h2><p>${esc(c.text)} <a href="${c.url}" target="_blank" rel="noopener">Check your car</a>.</p></div>`).join('')}`;
+    karte($('#drive-out .map'), coords, [...(erste ? [{ ...erste, icon: '⛽', title: erste.name }] : []), ...l.map((s) => ({ ...s, icon: SHOPS[s.kind].icon, title: s.name }))]);
+  } catch (err) { fehler('#drive-msg', err); } finally { knopf.disabled = false; }
+});
+
+// ---------- Days out ----------
+const tf = $('#days-form');
+$('#when').insertAdjacentHTML('beforeend', dayChoices().map((d, i) => `<label class="pick"><input type="radio" name="day" value="${d.day}"${i ? '' : ' checked'}>${d.label}</label>`).join(''));
+$('#themes').insertAdjacentHTML('beforeend', Object.entries(THEMES).map(([k, t]) => `<label class="pick"><input type="checkbox" name="theme" value="${k}">${t.icon} ${t.label}</label>`).join(''));
+let tour = null;
+async function plane(neu) {
+  const knopf = $('.primary', tf);
+  knopf.disabled = true;
+  melde('#days-msg', 'Putting your day together …');
+  $('#days-out').innerHTML = '';
+  try {
+    if (!neu || !tour) {
+      const start = await ort(tf.from);
+      if (!inBritain(start.coord)) throw new Oops('I only know my way around Great Britain. Please choose a place there.');
+      const [shops, places] = await Promise.all([near('orte', [start.coord], 36), near('ziele', [start.coord], 36)]);
+      tour = { start, shops: shops.items, places: places.items };
+    }
+    const plan = planDay({ start: tour.start.coord, shops: tour.shops, places: tf.querySelector('[value="familie"]').checked ? tour.places.filter((p) => !/Escape room|Karting/.test(p.what)) : tour.places, day: tf.day.value, length: tf.length.value, themes: [...tf.querySelectorAll('[name="theme"]:checked')].map((x) => x.value), seen: read().shown || [] });
+    if (!plan.stopps.length) throw new Oops('I couldn’t find a good day for this. Try another mood, another day or an earlier start.');
+    write({ shown: [...new Set([...plan.stopps.map((s) => s.item.id), ...(read().shown || [])])].slice(0, 80) });
+    tour.plan = plan; tour.secret = tf.secret.checked; tour.offen = new Set();
+    melde('#days-msg', '');
+    zeigeTag();
+    $('#days-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) { fehler('#days-msg', err); } finally { knopf.disabled = false; }
+}
+function zeigeTag() {
+  const { plan, start, secret, offen } = tour;
+  const datum = new Date(`${plan.datum}T12:00:00`);
+  const frei = bankHoliday(datum);
+  const stopps = plan.stopps.map((s) => ({ lat: s.item.lat, lng: s.item.lng }));
+  $('#days-out').innerHTML = `<div class="card"><h2>${datum.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h2><p class="lead">Leave at ${plan.startUhr}, back around ${plan.ende}. About ${milesText(plan.km)}.</p>
+    ${frei ? `<p class="msg">It’s ${frei}. Many places keep different hours, so please check before you go.</p>` : ''}
+    <ol class="day">${plan.stopps.map((s, i) => {
+    const zu = secret && !offen.has(i);
+    const art = kindOf(s);
+    const zeiten = hoursOn(s.item.oeffnungszeiten, datum);
+    return `<li><time>${s.ankunft}</time><div>${s.pauseUm ? '<p>Lunch break before this one</p>' : ''}<strong>${zu ? `Surprise ${i + 1}` : `${PLACES[art].icon} ${esc(s.item.name)}`}</strong>
+      <p${zu ? ' class="mask"' : ''}>${zu ? hint(art, s.item.id) : `${esc(s.item.was || PLACES[art].label)}${s.item.info ? `. ${esc(s.item.info)}` : ''}`}</p>
+      <p>${zeiten ? `${esc(zeiten)}` : ['museum', 'burg', 'tiere', 'action', 'hof'].includes(art) ? 'Opening times unknown, best check first' : ''}</p>
+      <p class="links"><a href="${esc(mapsLink([s.item]))}" target="_blank" rel="noopener">Take me there</a>${zu ? `<button type="button" data-show="${i}">I’m here, show me</button>` : s.item.website ? `<a href="${esc(s.item.website)}" target="_blank" rel="noopener">Website</a>` : ''}</p></div></li>`;
+  }).join('')}</ol><div class="btns"><a class="go" href="${esc(mapsLink(stopps, { back: start.here ? { lat: start.coord[1], lng: start.coord[0] } : null }))}" target="_blank" rel="noopener">Start the route in Google Maps</a><button type="button" class="ghost" id="again">Show me another idea</button></div></div>${secret ? '' : '<div class="map"></div>'}`;
+  if (!secret) karte($('#days-out .map'), [start.coord], plan.stopps.map((s, i) => ({ lat: s.item.lat, lng: s.item.lng, icon: i + 1, title: s.item.name })));
+}
+tf.addEventListener('submit', (e) => { e.preventDefault(); plane(false); });
+$('#days-out').addEventListener('click', (e) => {
+  if (e.target.id === 'again') plane(true);
+  if (e.target.dataset.show) { tour.offen.add(Number(e.target.dataset.show)); zeigeTag(); }
+});
+
+// ---------- Surprises ----------
+function zeigeGeschenke() {
+  const gifts = read().gifts || [];
+  $('#gifts').innerHTML = `${gifts.length ? `<ul class="list">${gifts.map((x) => {
+    const zu = locked(x.gift, heute());
+    return `<li><span class="lead-i">${zu ? '🔒' : x.opened ? '💌' : '✉️'}</span><div><strong>${zu ? 'Not yet' : x.opened ? 'A surprise for you' : 'New: tap to open'}</strong><p>${zu ? `Opens on ${dateText(x.gift.opens)}` : `${x.gift.from ? `From ${esc(x.gift.from)} · ` : ''}${dateText(x.at)}`}</p></div><a class="nav" href="/england/surprise#${esc(x.code)}" aria-label="Open">➤</a></li>`;
+  }).join('')}</ul>` : `<div class="card" style="text-align:center">${ENVELOPE}<h2 style="display:block">Nothing here yet</h2><p class="lead">Surprises arrive by message, when you least expect them. Every one you open is kept here.</p></div>`}
+    <form class="card" id="paste"><label>Got a surprise link?<input name="link" placeholder="Paste it here" autocomplete="off"></label><button class="ghost">Open</button><div class="msg" id="paste-msg" role="status"></div></form>`;
+  $('#paste').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = codeFrom(e.target.link.value);
+    try {
+      const g = code && await load(code);
+      if (!g) { melde('#paste-msg', 'That link doesn’t work. Please copy the whole link.', true); return; }
+      keep(code, g);
+      location.href = `/england/surprise#${code}`;
+    } catch { melde('#paste-msg', 'You seem to be offline. Please try again in a moment.', true); }
+  });
+}
+
+document.body.dataset.light = light();
+$('#scene').style.height = '100%';
+$('#scene').innerHTML = scene();
+const ziel = location.hash.slice(1);
+gehe(Object.hasOwn(KOPF, ziel) ? ziel : 'home', false);
+willkommen();
