@@ -13,7 +13,7 @@ import { deviceOf, fullUrl, stepsHtml } from '../public/england/install.js';
 import { at, BEAT, FINALE, LENGTH, SCENES, sceneAt, score } from '../public/england/score.js';
 import { distText, nextTurn, offRoute, sayDist, sayTurn, turnText } from '../public/england/nav-core.js';
 import { CARRY, carryClip, distKey, needed, roadOf, turnClips } from '../public/england/voice-core.js';
-import { greeting, wish } from '../public/england/core.js';
+import { wish } from '../public/england/core.js';
 import { manifest } from '../lib/england-zugang.js';
 
 const G = 'a'.repeat(20);
@@ -141,13 +141,12 @@ test('England: Navigation spricht Englisch, in Yards und Meilen, und zählt Ausf
   assert.equal(nextTurn(steps, 2.9).type, 10);
   assert.ok(offRoute(0.12, 10) && !offRoute(0.05, 10) && !offRoute(0.12, 90));
 });
-test('England: Gruß nach britischer Zeit, Wunsch nur am Silvesterabend', () => {
-  assert.equal(greeting(new Date('2026-12-31T18:00:00Z')), 'Good evening');
-  assert.match(wish(new Date('2026-12-31T18:00:00Z')), /lovely evening with your loved ones/);
+test('England: Wunsch nur am Silvesterabend, nach britischer Zeit', () => {
+  assert.match(wish(new Date('2026-12-31T18:00:00Z')), /lovely evening with your favourite people/);
+  assert.notEqual(wish(new Date('2026-12-31T16:00:00Z')), '');
   assert.equal(wish(new Date('2026-12-31T14:00:00Z')), '');
   assert.equal(wish(new Date('2027-01-01T00:10:00Z')), '');
   assert.equal(wish(new Date('2026-12-30T20:00:00Z')), '');
-  assert.equal(greeting(new Date('2027-07-01T04:30:00Z')), 'Good morning'); // Sommerzeit
 });
 test('England: Datenschutz und Impressum auf Englisch, überall verlinkt, nichts Persönliches der Empfängerin', async () => {
   const lies = (f) => readFile(new URL(`../public/england/${f}`, import.meta.url), 'utf8');
