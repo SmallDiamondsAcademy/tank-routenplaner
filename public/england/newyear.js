@@ -1,4 +1,5 @@
 // Silvester im englischen Bereich: Countdown bis Mitternacht in Großbritannien, dann großes Feuerwerk mit Knall, Foto und Gruß.
+import { eve, focus } from './eve.js';
 import { mediaUrl } from './media.js';
 import { AUDIO_START, score, sceneAt, VOICE } from './score.js';
 import { sky } from './sky.js';
@@ -102,24 +103,15 @@ function knall(nach, staerke = 1) {
 
 // ---------- Countdown ----------
 export const clockHtml = (zahlen) => zahlen.map((x, i) => `<span>${x}<small>${['hours', 'minutes', 'seconds'][i]}</small></span>`).join('');
-export const COUNTDOWN = '<div class="win"><p class="eyebrow">New Year’s Eve</p><h3>Something will light up at midnight</h3><div class="clock" role="timer"></div><p>Keep this page open and turn the sound up. Or come back later, it waits for you.</p><button type="button" class="go" data-sound>🔔 Turn the sound on</button></div>';
-/** Der Knopf im Countdown: Ein Tipp vor Mitternacht genügt, dann kommt der Ton von allein. */
-export function soundButton(el) {
-  const b = el.querySelector('[data-sound]');
-  const zeige = () => { if (!b.isConnected) { hoerer.delete(zeige); return; } b.textContent = soundOn() ? '✓ Sound is ready' : '🔔 Turn the sound on'; b.classList.toggle('ready', soundOn()); };
-  hoerer.add(zeige);
-  b.addEventListener('click', wakeSound);
-  zeige();
-}
 /** Vorschau für den Absender: die letzten zehn Sekunden, dann das Feuerwerk. Merkt sich nichts. Nur nach einem Tippen, sonst bleibt es stumm. */
 export function preview(name) {
   wakeSound();
   mediaUrl('photo'); mediaUrl('photo2'); // schon laden, damit sie pünktlich da sind
   const el = document.createElement('div');
   el.className = 'ny';
-  el.innerHTML = `<div class="ny-in"><div style="text-align:left;width:min(100%,420px)">${COUNTDOWN}</div></div>`;
+  el.innerHTML = eve(midnight().getUTCFullYear());
+  focus(el, 0);
   document.body.append(el);
-  soundButton(el);
   prepareMusic();
   const ende = Date.now() + 10000;
   const tick = () => {

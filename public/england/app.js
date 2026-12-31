@@ -5,7 +5,8 @@ import { askFirst, firstSteps, installCard, linkManifest, standalone } from './i
 import { dateText, ENVELOPE, esc } from './letter.js';
 import { media, mediaUrl } from './media.js';
 import { googleLink, navAttrs } from './nav-link.js';
-import { clockHtml, COUNTDOWN, left, invite, midnight, phase, prepareMusic, show, soundButton, soundOn, stayAwake, wakeSound } from './newyear.js';
+import { clockHtml, left, invite, midnight, phase, prepareMusic, show, soundOn, stayAwake, wakeSound } from './newyear.js';
+import { eve, focus } from './eve.js';
 import { light, scene } from './scene.js';
 import { cleanUrl, keep, nameCookie, read, write } from './store.js';
 import { codeFrom, load, locked } from './surprise-core.js';
@@ -57,15 +58,16 @@ function willkommen() {
 
 // ---------- Kopf und Reiter ----------
 const KOPF = {
-  home: () => [new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), `Hi${read().name ? ` <em>${esc(read().name)}</em>` : ' there'}`, wish() || (bankHoliday(new Date()) ? `Today is ${bankHoliday(new Date())}.` : 'Where shall we go today?')],
+  home: () => [phase() === 'before' && wish() ? 'New Year’s Eve' : new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), `Hi${read().name ? ` <em>${esc(read().name)}</em>` : ' there'}`, wish() || (bankHoliday(new Date()) ? `Today is ${bankHoliday(new Date())}.` : 'Where shall we go today?')],
   drive: () => ['Drive', 'Save on fuel, eat well', ''], days: () => ['Days out', 'A day to remember', ''], gifts: () => ['Surprises', 'Made for you', ''],
 };
+function kopftext() { const [k, t, s] = KOPF[document.body.dataset.tab](); $('#kicker').textContent = k; $('#title').innerHTML = t; $('#sub').textContent = s; }
 function gehe(tab, merken = true) {
   document.body.dataset.tab = tab;
   for (const p of document.querySelectorAll('.panel')) p.hidden = p.id !== tab;
   for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.go === tab));
-  const [k, t, s] = KOPF[tab]();
-  $('#kicker').textContent = k; $('#title').innerHTML = t; $('#sub').textContent = s;
+  kopftext();
+  kopfbild();
   if (merken) history.replaceState(null, '', `${location.pathname}#${tab}`); // zuerst: die iPhone-Schritte setzen danach die volle Adresse
   if (tab === 'home') zeigeStart();
   if (tab === 'gifts') zeigeGeschenke();
@@ -73,12 +75,18 @@ function gehe(tab, merken = true) {
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) gehe(b.dataset.go); });
 
+const ABOUT = () => `<div class="card about"><p class="eyebrow">What is Goldroute?</p><h2>A feel-good package for your 2027</h2>
+  <p>I first built Goldroute for Germany. The part for England exists because of you. It isn’t public yet, so for now it’s just yours.</p>
+  <p>It’s here for the lovely things: a castle, a garden, a view worth the climb, a farm shop with something good to take home. Tell it how much time you have, and it plans a day out and shows you the way. It finds cheaper fuel, too.</p>
+  <p>And maybe it takes you to corners of your own country you haven’t seen yet. There are more than 10,000 places in it, all over England and beyond.</p>
+  <p>No plan, no rush. Just go whenever you feel like it.</p>${read().from ? `<p class="sign">${esc(read().from)}</p>` : ''}</div>`;
 let anleitung = location.hash === '#install'; // vom Brief aus: gleich die Schritte zeigen
 function zeigeStart() {
   $('#title').innerHTML = KOPF.home()[1];
   const neu = (read().gifts || []).find((x) => !x.opened && !locked(x.gift, heute()));
   $('#home').innerHTML = `${neu ? `<div class="win"><p class="eyebrow">Something arrived</p><h3>A surprise is waiting for you</h3><a class="go" href="/england/surprise#${esc(neu.code)}">Open it</a></div>` : ''}
     ${read().installLater ? '' : '<div id="install"></div>'}<div id="ny"></div><div id="extras"></div>
+    ${ABOUT()}
     <div class="tiles">
       <button class="tile" data-go="drive"><span>⛽</span><b><strong>I’m going for a drive</strong><small>The cheapest fuel on your way</small></b><i></i></button>
       <button class="tile" data-go="drive"><span>🥕</span><b><strong>Something fresh and healthy</strong><small>Farm shops, markets and greengrocers</small></b><i></i></button>
@@ -95,9 +103,18 @@ function zeigeStart() {
 }
 
 // ---------- Silvester und Film ----------
+/** Am Silvesterabend steht auf der Startseite der Countdown im Kopfbild, sonst die Landschaft. */
+function kopfbild() {
+  const art = phase() === 'before' && document.body.dataset.tab === 'home' ? 'eve' : 'scene';
+  if ($('#scene').dataset.art === art) return;
+  $('#scene').dataset.art = art;
+  $('#scene').innerHTML = art === 'eve' ? eve(midnight().getUTCFullYear()) : scene();
+  document.body.toggleAttribute('data-eve', art === 'eve');
+}
 let uhr = 0;
 function silvester() {
   clearInterval(uhr);
+  kopfbild();
   const el = $('#ny');
   const p = phase();
   if (!p) return;
@@ -107,15 +124,13 @@ function silvester() {
     if (!read().fireworks && read().welcome) { write({ fireworks: true }); invite(); }
     return;
   }
-  el.innerHTML = COUNTDOWN;
-  soundButton(el);
   const tick = () => {
     if (phase() !== 'before' && document.body.dataset.driving) { clearInterval(uhr); return; } // beim Fahren kein Feuerwerk, es wartet bis zum Ankommen
-    if (phase() !== 'before') { write({ fireworks: true }); silvester(); show(); return; }
-    $('.clock', el).innerHTML = clockHtml(left());
+    if (phase() !== 'before') { write({ fireworks: true }); kopftext(); silvester(); invite(); return; } // schon einmal getippt: gleich los, sonst ein Tipp, damit die Musik zu hören ist
     const rest = midnight() - Date.now();
+    if ($('#scene .clock')) { $('#scene .clock').innerHTML = clockHtml(left()); focus($('#scene'), rest); }
     if (rest < 20 * 60000 && !document.hidden) stayAwake();
-    if (rest < 3 * 60000 && soundOn()) { prepareMusic(); mediaUrl('photo'); mediaUrl('photo2'); }
+    if (rest < 3 * 60000) { for (const n of ['photo', 'photo2', 'midnight', 'voice']) mediaUrl(n); prepareMusic(); }
   };
   tick();
   uhr = setInterval(tick, 1000);
@@ -138,7 +153,7 @@ async function extras() {
   }
 }
 // Morgens geöffnet, abends wieder da: Der Gruß soll zur Uhrzeit passen.
-document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.tab === 'home') { const [k, t, s] = KOPF.home(); $('#kicker').textContent = k; $('#title').innerHTML = t; $('#sub').textContent = s; } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.tab === 'home') kopftext(); });
 addEventListener('nav-ende', () => { if (phase() === 'after' && !read().fireworks) silvester(); });
 // Nur rund um Silvester, sonst bliebe an anderen Tagen womöglich ihre eigene Musik stehen.
 if (phase()) document.addEventListener('click', wakeSound);
@@ -321,7 +336,6 @@ function zeigeGeschenke() {
 
 document.body.dataset.light = light();
 $('#scene').style.height = '100%';
-$('#scene').innerHTML = scene();
 const ziel = location.hash.slice(1);
 gehe(Object.hasOwn(KOPF, ziel) ? ziel : 'home', false);
 willkommen();

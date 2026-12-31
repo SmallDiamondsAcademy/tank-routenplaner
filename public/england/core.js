@@ -188,10 +188,10 @@ export function dayChoices(now = new Date()) {
   for (let n = 2; n <= 8; n++) if ([0, 6].includes(tag(n).getDay())) out.push({ day: iso(tag(n)), label: tag(n).getDay() ? 'Saturday' : 'Sunday' });
   return out.slice(0, 4);
 }
-/** Stunde und Tag in Großbritannien, egal wie das Gerät eingestellt ist. */
-const britisch = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, Number(x.value)]));
-/** Nur am Silvesterabend. */
-export const wish = (d = new Date()) => { const { month, day, hour } = britisch(d); return month === 12 && day === 31 && hour >= 15 ? 'Have a lovely evening with your favourite people. And peek in here at midnight!' : ''; };
+/** Monat und Tag in Großbritannien, egal wie das Gerät eingestellt ist. */
+const britisch = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', month: 'numeric', day: 'numeric' }).formatToParts(d).map((x) => [x.type, Number(x.value)]));
+/** Nur an Silvester, den ganzen Tag. */
+export const wish = (d = new Date()) => { const { month, day } = britisch(d); return month === 12 && day === 31 ? 'Thanks for 2026.\nNot long, but important.' : ''; };
 
 // ---------- Ausflüge ----------
 const alsHof = (s) => ({ id: s.id, name: s.name, art: 'hofladen', lat: s.lat, lng: s.lng, oeffnungszeiten: s.hours || null, website: s.web || null, bio: Boolean(s.organic) });
