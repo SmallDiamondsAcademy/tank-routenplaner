@@ -1,5 +1,5 @@
 // Englischer Bereich: Oberfläche. Rechnen in core.js, Daten in data.js. Kein Name im Code: Er kommt mit dem persönlichen Link (hinter dem #).
-import { alongRoute, bankHoliday, chargesOn, dayChoices, FUELS, greeting, hint, hoursOn, isoDay, kindOf, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
+import { alongRoute, bankHoliday, chargesOn, dayChoices, FUELS, hint, hoursOn, isoDay, kindOf, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
 import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
 import { askFirst, firstSteps, installCard, linkManifest, standalone } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
@@ -39,7 +39,7 @@ function willkommen() {
   $('button', g).addEventListener('click', (e) => {
     e.currentTarget.classList.add('open');
     setTimeout(() => {
-      g.innerHTML = `<div class="gate-in"><p class="eyebrow" style="color:var(--gold)">Just for you</p><h1>${s.name ? `Hello ${esc(s.name)},` : 'Hello,'}</h1>
+      g.innerHTML = `<div class="gate-in"><p class="eyebrow" style="color:var(--gold)">Just for you</p><h1>${s.name ? `Hi ${esc(s.name)},` : 'Hi there,'}</h1>
         <p>this little place on the internet is yours. It finds you cheaper fuel, good food along the way and lovely days out.</p><p>And every now and then, a surprise will be waiting for you.</p>
         ${s.from ? `<p style="font:500 1.3rem var(--serif);color:var(--gold)">Made for you by ${esc(s.from)}</p>` : ''}
         ${s.name ? '' : '<label>What should I call you?<input maxlength="40" autocomplete="given-name"></label>'}
@@ -57,7 +57,7 @@ function willkommen() {
 
 // ---------- Kopf und Reiter ----------
 const KOPF = {
-  home: () => [new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), `${greeting()}${read().name ? `,<em>${esc(read().name)}</em>` : ''}`, wish() || (bankHoliday(new Date()) ? `Today is ${bankHoliday(new Date())}.` : 'Where shall we go today?')],
+  home: () => [new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), `Hi${read().name ? ` <em>${esc(read().name)}</em>` : ' there'}`, wish() || (bankHoliday(new Date()) ? `Today is ${bankHoliday(new Date())}.` : 'Where shall we go today?')],
   drive: () => ['Drive', 'Save on fuel, eat well', ''], days: () => ['Days out', 'A day to remember', ''], gifts: () => ['Surprises', 'Made for you', ''],
 };
 function gehe(tab, merken = true) {
