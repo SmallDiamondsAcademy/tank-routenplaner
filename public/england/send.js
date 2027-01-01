@@ -32,7 +32,7 @@ const IDEEN = [
 ];
 const ARTEN = { aussicht: 'Aussicht', burg: 'Schloss & Burg', park: 'Park & Garten', wasser: 'Wasser & Strand', natur: 'Natur', museum: 'Museum', kurios: 'Besonderes', tiere: 'Tiere', kinder: 'Für Kinder', hof: 'Hofladen' };
 const f = $('#f');
-$('#scene').innerHTML = scene();
+$('#scene').innerHTML = scene({ at: 'dusk' });
 f.to.value = lies().to || ''; f.from.value = lies().from || '';
 $('#occ').insertAdjacentHTML('beforeend', Object.entries(OCCASIONS).map(([k, o], i) => `<label class="pick"><input type="radio" name="occasion" value="${k}"${i ? '' : ' checked'}>${o.icon} ${LABEL[k]}</label>`).join(''));
 $('#ideas').insertAdjacentHTML('beforeend', IDEEN.map(([l], i) => `<button type="button" class="pick" data-idea="${i}">${l}</button>`).join(''));

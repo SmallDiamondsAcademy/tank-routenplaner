@@ -1,21 +1,20 @@
 /* Eigener englischer Bereich: gleiche Marke (Tinte, Gold, Fraunces), dazu eine Landschaft, die mit der Tageszeit mitgeht. */
-.en { --hero: 400px; --tabbar-h: 70px; --h1b: var(--h1); --rose: #b86f62; padding-bottom: calc(var(--tabbar-h) + 1.4rem + env(safe-area-inset-bottom)); overflow-x: hidden; }
-.en[data-light="dawn"] { --sky-1: #5f7fa6; --sky-2: #e8b9a4; --sky-3: #fbe3bd; --sun: #fff0c4; --h1: #a9b8a0; --h1b: #8ea688; --h2: #7d9d72; --h2b: #5d855b; --h3: #4d7a50; --h3b: #2c5a40; --tree: #2f5b3f; --tree-2: #4a7a4e; --trunk: #4b3b2b; --church: #7f8a80; --sheep: #fff6ea; --cloud: .5; --bird: #4c5a70; --on: #1d2a33; }
-.en[data-light="day"] { --sky-1: #5fa0c8; --sky-2: #a9d2df; --sky-3: #eef3dc; --sun: #fffbe0; --h1: #a6c79d; --h1b: #8fb882; --h2: #7fb067; --h2b: #5f9954; --h3: #4c8b4c; --h3b: #2b6440; --tree: #2d6340; --tree-2: #4e8a50; --trunk: #54412d; --church: #8b958c; --sheep: #fffdf6; --cloud: .85; --bird: #47616e; --on: #17303a; }
-.en[data-light="dusk"] { --sky-1: #2e3d63; --sky-2: #c77f77; --sky-3: #f6c98b; --sun: #ffdf9b; --h1: #77788a; --h1b: #63707a; --h2: #4c6c60; --h2b: #37594d; --h3: #2b5445; --h3b: #16392e; --tree: #1b3f34; --tree-2: #2c5a47; --trunk: #2f261f; --church: #565c6b; --sheep: #f0dcc6; --cloud: .28; --bird: #2f3246; --on: #fff6e4; }
-.en[data-light="night"] { --sky-1: #0a1526; --sky-2: #1b2f4a; --sky-3: #3d5268; --sun: #f7edcf; --h1: #2b4152; --h1b: #243848; --h2: #1c3b3d; --h2b: #163233; --h3: #112f2a; --h3b: #0a1f1b; --tree: #0a231d; --tree-2: #143a30; --trunk: #0d1512; --church: #1b2a38; --sheep: #a9b3b5; --cloud: .07; --bird: transparent; --on: #fdf3da; }
-.scene { width: 100%; height: 100%; display: block; stroke: none; }
-.scene .stars { opacity: 0; } [data-light="night"] .scene .stars { opacity: .9; } [data-light="dusk"] .scene .stars { opacity: .25; }
-.hero { position: relative; height: var(--hero); overflow: hidden; }
+.en { --hero: 400px; --tabbar-h: 70px; --on: #fff8e8; --sky: #6f97ad; --shade: 9 40 66; --rose: #b86f62; padding-bottom: calc(var(--tabbar-h) + 1.4rem + env(safe-area-inset-bottom)); overflow-x: hidden; }
+.en[data-light="dawn"] { --sky: #a58f97; --shade: 74 34 62; } .en[data-light="dusk"] { --sky: #6f7a78; --shade: 62 36 22; } .en[data-light="night"] { --sky: #16324a; --shade: 4 14 30; }
+.scene, .scene img { display: block; width: 100%; height: 100%; } .scene img { object-fit: cover; object-position: 50% 100%; }
+.hero { position: relative; height: var(--hero); overflow: hidden; background: var(--sky); }
+.hero::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: min(70%, 320px); background: radial-gradient(95% 100% at 0 0, rgb(var(--shade) / .6), rgb(var(--shade) / .34) 45%, transparent); pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--bg)); }
-.hero-text { position: absolute; inset: calc(1.5rem + env(safe-area-inset-top)) 1.3rem auto; max-width: 720px; margin: 0 auto; color: var(--on); }
+.hero-text { position: absolute; z-index: 2; text-shadow: 0 1px 14px rgba(6,20,32,.55); inset: calc(1.5rem + env(safe-area-inset-top)) 1.3rem auto; max-width: 720px; margin: 0 auto; color: var(--on); }
 .hero-text .eyebrow { color: inherit; opacity: .82; margin: 0; }
 .hero-text h1 { margin: .35rem 0 .3rem; font-family: var(--serif); font-weight: 500; font-size: clamp(2.05rem, 9vw, 3.1rem); line-height: 1.04; letter-spacing: -.02em; font-variation-settings: "opsz" 120, "SOFT" 70; overflow-wrap: anywhere; }
 .hero-text h1 em { font-style: normal; display: block; }
 .hero-text p:last-child { margin: 0; font-weight: 550; max-width: 24rem; }
+body[data-tab="home"]:not([data-eve]) .hero { --hero: clamp(500px, 68svh, 640px); } body[data-tab="home"] .scene img { object-position: 50% 85%; }
+@media (min-width: 900px) { body[data-tab="home"]:not([data-eve]) .hero { --hero: clamp(500px, 74svh, 760px); } body:not([data-eve]) .hero-text { max-width: 1040px; } body:not([data-eve]) .hero-text h1 em { display: inline; } }
+body:not([data-tab="home"]) .scene img { object-position: 50% 42%; }
 body:not([data-tab="home"]) .hero { --hero: 210px; } body:not([data-tab="home"]) .hero-text h1 { font-size: 1.9rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .cloud { animation: drift 60s ease-in-out infinite alternate; } @keyframes drift { to { transform: translateX(60px); } }
   .panel:not([hidden]) > * { animation: rise .6s var(--ease) both; } .panel > :nth-child(2) { animation-delay: .07s; } .panel > :nth-child(3) { animation-delay: .14s; } .panel > :nth-child(n+4) { animation-delay: .2s; }
 }
 .en main { position: relative; z-index: 1; margin-top: -1.6rem; }
@@ -122,7 +121,7 @@ textarea { font: inherit; font-size: 16px; width: 100%; min-height: 150px; color
 .eve-spark { animation: eve-spark 5s linear infinite; } @keyframes eve-spark { 0% { transform: translateY(26px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
 .eve-next, .eve-glow { animation: eve-next 5s ease-in-out infinite alternate; } @keyframes eve-next { from { opacity: .72; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .eve-burst, .eve-spark, .eve-next, .eve-glow { animation: none; } }
-body[data-eve] .hero { --hero: clamp(545px, calc(100svh - var(--tabbar-h) - env(safe-area-inset-bottom) - 4px), 700px); } body[data-eve] .hero::after { display: none; } .en[data-eve] main { margin-top: 0; } body[data-eve] .hero-text { color: #fff6e0; text-shadow: 0 2px 16px rgba(4,8,18,.75); }
+body[data-eve] .hero { --hero: clamp(545px, calc(100svh - var(--tabbar-h) - env(safe-area-inset-bottom) - 4px), 700px); } body[data-eve] .hero::before, body[data-eve] .hero::after { display: none; } .en[data-eve] main { margin-top: 0; } body[data-eve] .hero-text { color: #fff6e0; text-shadow: 0 2px 16px rgba(4,8,18,.75); }
 body[data-eve] .hero-text p:last-child { font: 500 1.35rem/1.35 var(--serif); max-width: 21rem; color: #f8e2ae; white-space: pre-line; }
 .ny > .eve svg { bottom: max(0px, 50vh - 360px); } .ny > .eve .eve-clock { bottom: calc(max(0px, 50vh - 360px) + 20px); }
 .about .eyebrow { margin: 0; } .about h2 { margin: .3rem 0 .7rem; } .about p:not(.eyebrow) { margin: .7rem 0 0; } .about .sign { font: 500 1.35rem var(--serif); color: var(--accent, #1d5a49); }
