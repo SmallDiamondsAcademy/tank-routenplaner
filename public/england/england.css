@@ -128,3 +128,6 @@ body[data-eve] .hero-text p:last-child { font: 500 1.35rem/1.35 var(--serif); ma
 .ny > .eve svg { bottom: max(0px, 50vh - 360px); } .ny > .eve .eve-clock { bottom: calc(max(0px, 50vh - 360px) + 20px); }
 .about .eyebrow { margin: 0; } .about h2 { margin: .3rem 0 .7rem; } .about p:not(.eyebrow) { margin: .7rem 0 0; } .about .sign { font: 500 1.35rem var(--serif); color: var(--accent, #1d5a49); }
 #kids:not([hidden]) { display: grid; gap: .8rem; justify-items: start; }
+/* Familientag: fällt auf der Startseite zuerst ins Auge */
+.tile.family { margin-bottom: 1rem; border: 1.5px solid var(--amber); }
+#themes[hidden] { display: none; }
