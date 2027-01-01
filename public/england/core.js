@@ -206,7 +206,7 @@ export const freeText = (z) => (kinderInfo(z) && kostenlos(z) ? (z.eintritt === 
 export const alwaysOpen = (z) => Boolean(kinderInfo(z)?.frei);
 // Mit Kindern: nur Ziele, die zum Alter passen. Andere gewählte Stimmungen bleiben daneben möglich.
 function mitKindern(ziele, { ages = [], free = false }, day) {
-  const kinder = kinderZiele(ziele, { alter: ages, gratis: free, datum: day, museum: 'Kids’ museum' });
+  const kinder = kinderZiele(ziele, { alter: ages, gratis: free, datum: day, museum: 'Family museum' });
   return [...kinder, ...ziele.filter((z) => !['kinder', 'tiere', 'action'].includes(z.art) && !kinder.some((k) => k.id === z.id))];
 }
 /** Tagesausflug mit derselben Rechnung wie „Lass dich leiten“. → Plan mit `stopps` (kann leer sein). */

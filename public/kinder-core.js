@@ -28,7 +28,7 @@ const ORTE = {
   Modellbahn: o(3, 99, 90, { drinnen: true }),
   Barfußpfad: o(3, 99, 60, { frei: true, sommer: true }),
   Erlebnispfad: o(4, 99, 75, { frei: true }),
-  Kindermuseum: o(4, 99, 90, { drinnen: true }),
+  Erlebnismuseum: o(4, 99, 90, { drinnen: true }),
   // Tiere und Action aus den übrigen Ausflugszielen
   Tierpark: o(0, 99, 120, { gruppe: 'tiere' }),
   Wildpark: o(1, 99, 120, { gruppe: 'tiere' }),
@@ -54,7 +54,7 @@ const ORTE = {
   'Family park': o(3, 99, 240, { gruppe: 'park' }),
   'Miniature railway': o(1, 11, 45),
   'Family trail': o(3, 99, 75, { frei: true }),
-  'Kids’ museum': o(4, 99, 90, { drinnen: true }),
+  'Family museum': o(4, 99, 90, { drinnen: true }),
   'Zoo or wildlife park': o(0, 99, 150, { gruppe: 'tiere' }),
   'Farm park': o(0, 11, 120, { gruppe: 'tiere' }),
   'Petting farm': o(0, 11, 75, { gruppe: 'tiere' }),
@@ -67,6 +67,8 @@ const ORTE = {
   Canoeing: o(8, 99, 120),
   'Escape room': o(10, 99, 90, { drinnen: true }),
 };
+const GRATIS_BONUS = 5; // mehr als ein bekannter Name (3) und die Streuung beim Würfeln (3) im Mittel ausmachen
+const NAH = 0.08; // Punkte je km Luftlinie, zusätzlich zum Umweg, den die Planung schon zählt
 const KINDER_ARTEN = new Set(['kinder', 'tiere', 'action']);
 /** Angaben zu einem Ort, null bei allem, was nicht zu Kindern, Tieren oder Action gehört. */
 export const kinderInfo = (z) => (KINDER_ARTEN.has(z?.art) && Object.hasOwn(ORTE, z.was ?? '') ? ORTE[z.was] : null);
@@ -100,13 +102,14 @@ export function passtAlter(z, alter = []) {
 }
 
 /** Museen für Kinder zählen hier als Ort für Kinder, mit eigener Bezeichnung. */
-export const alsKinderort = (z, was = 'Kindermuseum') => (z.art === 'museum' && z.kind ? { ...z, art: 'kinder', was } : z);
+export const alsKinderort = (z, was = 'Erlebnismuseum') => (z.art === 'museum' && z.kind ? { ...z, art: 'kinder', was } : z);
 
 /**
  * Ausflugsziele für einen Kindertag aussuchen: nur, was zu Alter und Wetterwunsch passt, mit Zusatzpunkten (`bonus`).
+ * Kostenlose und nahe Ziele kommen zuerst (Carsten, 1.1.2027: für Familien, die aufs Geld schauen).
  * Ohne Wetterwunsch hat in der kalten Jahreszeit Drinnen Vorrang, im Sommer Draußen.
  */
-export function kinderZiele(ziele, { alter = [], wetter = 'egal', gratis = false, datum, museum = 'Kindermuseum' } = {}) {
+export function kinderZiele(ziele, { alter = [], wetter = 'egal', gratis = false, datum, museum = 'Erlebnismuseum' } = {}) {
   const monat = datum ? Number(datum.slice(5, 7)) - 1 : 6;
   const kalt = monat <= 2 || monat >= 10;
   return ziele.map((z) => alsKinderort(z, museum)).filter((z) => {
@@ -115,7 +118,7 @@ export function kinderZiele(ziele, { alter = [], wetter = 'egal', gratis = false
     return wetter === 'egal' || (wetter === 'drinnen') === drinnen;
   }).map((z) => {
     const i = kinderInfo(z);
-    return { ...z, bonus: (z.bonus || 0) + (wetter === 'egal' && Boolean(i.drinnen) === kalt ? 1.5 : 0) };
+    return { ...z, bonus: (z.bonus || 0) + (kostenlos(z) ? GRATIS_BONUS : 0) - (z.entfernungKm || 0) * NAH + (wetter === 'egal' && Boolean(i.drinnen) === kalt ? 1.5 : 0) };
   });
 }
 

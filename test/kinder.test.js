@@ -62,6 +62,14 @@ test('Plan: Kinderort ist dabei, nie zwei Schwimmbäder am Tag, Zeiten zählen',
   assert.equal(planeTag({ start: START, ziele: baeder, datum: SA, now: NOW }).leer, true, 'ohne Wunsch keine Kinderorte');
 });
 
+test('Kostenlose und nahe Ziele kommen zuerst', () => {
+  const ziele = [z('zoo', 'tiere', 'Tierpark', 1, { bekannt: 3.5, entfernungKm: 8 }), z('gehege', 'tiere', 'Wildpark', 2, { eintritt: false, entfernungKm: 8 })];
+  const b = Object.fromEntries(kinderZiele(ziele, { datum: SA }).map((x) => [x.id, x.bonus + x.bekannt]));
+  assert.ok(b.gehege > b.zoo);
+  const [nah, fern] = kinderZiele([z('n', 'kinder', 'Besonderer Spielplatz', 1, { entfernungKm: 2 }), z('f', 'kinder', 'Besonderer Spielplatz', 1, { entfernungKm: 30 })], { datum: SA });
+  assert.ok(nah.bonus > fern.bonus);
+});
+
 test('Packliste passt zu den Zielen', () => {
   assert.ok(packliste([{ typ: 'ziel', item: z('b', 'kinder', 'Schwimmbad', 1) }])[0].includes('Badesachen'));
   assert.equal(packliste([{ typ: 'hof', item: {} }]).length, 1);

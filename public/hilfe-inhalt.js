@@ -97,7 +97,7 @@ export const BEREICHE = {
   },
   kinder: {
     titel: 'Erlebnistag für Kinder', kurz: 'Spielen, staunen, toben',
-    satz: 'Ein Tag, der zum Alter der Kinder und zum Wetter passt.',
+    satz: 'Ein Tag, der zum Alter der Kinder passt. Nahe und kostenlose Ziele kommen zuerst.',
     schritte: ['Alter antippen, auch mehrere. Dazu drinnen oder draußen, Dauer und Tag.', '„Erlebnistag planen“: Ihr seht Orte, Uhrzeiten und was ihr einpacken solltet.', 'Gefällt etwas nicht? „Tauschen“ oder „Andere Idee“. Dann Live-Fahrt starten.'],
     tipp: 'Mit „Als Überraschung für die Kinder“ bleiben die Ziele bis zur Ankunft geheim.',
     anker: 'kinder', braucht: '#kinder', los: { ereignis: 'tankplaner:kinder' },

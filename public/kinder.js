@@ -3,7 +3,7 @@
 // als Überraschung. Gespeichert wird nur auf diesem Gerät: Altersgruppen, Wetter, Dauer, „kostenlos“, Hof-Wunsch und eingetippter Startort.
 import { istSchenken, isoTag, ort, ueberrasche, zeigeTour } from './genuss.js';
 import { KM, auswahlTage, merkeGesehen, ueberraschung } from './ueberraschung-core.js';
-import { ALTER, WETTER, gueltigesAlter, kinderZiele, packliste } from './kinder-core.js';
+import { ALTER, WETTER, gueltigesAlter, kinderZiele, kostenlos, packliste } from './kinder-core.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
 
@@ -23,7 +23,7 @@ export function setupKinder() {
   const radios = (name, werte, an) => Object.entries(werte).map(([id, t]) => `<label class="hof-check"><input type="radio" name="${name}" value="${id}" ${an === id ? 'checked' : ''}> <span>${t}</span></label>`).join('');
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">🎠</span> Erlebnistag für Kinder ${hilfeKnopf('kinder')}</h2>
-    <p class="ub-motto">Spielen, staunen, toben. Ich suche Orte, die Kindern Freude machen, und plane euch den Tag dazu.</p>
+    <p class="ub-motto">Spielen, staunen, toben. Ich suche Orte, die Kindern Freude machen, und plane euch den Tag dazu. Was nah ist und nichts kostet, kommt zuerst.</p>
     <form class="tour-form" id="kinder-form">
       <fieldset class="genuss-wahl"><legend>Wie alt sind die Kinder?</legend>
         ${Object.entries(ALTER).map(([id, a]) => `<label class="hof-check"><input type="checkbox" name="alter" value="${id}" ${alter.has(id) ? 'checked' : ''}> <span>${a.label}</span></label>`).join('')}
@@ -106,7 +106,9 @@ async function plane(geheim) {
     status('');
     if (geheim) return window.dispatchEvent(new CustomEvent('tankplaner:geheim', { detail: tour }));
     const box = el.querySelector('#kinder-ergebnis');
-    box.innerHTML = `<p class="ub-rucksack">🎒 Nehmt mit: ${esc(packliste(stopps).join(', '))}.</p>
+    const orte = stopps.filter((s) => s.typ === 'ziel');
+    const frei = orte.filter((s) => kostenlos(s.item)).length;
+    box.innerHTML = `${frei ? `<p>💛 ${frei === orte.length ? (frei > 1 ? 'Alle Ziele kosten meist keinen Eintritt.' : 'Das Ziel kostet meist keinen Eintritt.') : `${frei} von ${orte.length} Zielen ${frei > 1 ? 'kosten' : 'kostet'} meist keinen Eintritt.`}</p>` : ''}<p class="ub-rucksack">🎒 Nehmt mit: ${esc(packliste(stopps).join(', '))}.</p>
       <p class="meta">Die Altersangaben sind Richtwerte. Mindestalter, Größe und genauen Preis nennt der Anbieter, sieh vor der Fahrt kurz nach.</p>
       <button type="button" class="ghost" data-andere>Andere Idee</button>`;
     box.hidden = false;
