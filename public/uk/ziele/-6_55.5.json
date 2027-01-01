@@ -10,7 +10,7 @@
 {"id":"n2925087573","name":"High Ronachan cup marked stone","lat":55.73025,"lng":-5.59304,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n4932602933","name":"Kilberry Sculptured Stones","lat":55.81707,"lng":-5.65686,"web":"https://www.historicenvironment.scot/visit-a-place/places/kilberry-sculptured-stones/","kind":"kurios","what":"Local gem","fame":4},
 {"id":"w199884255","name":"Kilmory Chapel","lat":55.91397,"lng":-5.67778,"kind":"burg","what":"Ruins","fame":3.5},
-{"id":"w199894161","name":"Castle Sween","lat":55.94793,"lng":-5.66541,"kind":"burg","what":"Castle","fame":5},
+{"id":"w199894161","name":"Castle Sween","lat":55.94793,"lng":-5.66541,"kind":"burg","what":"Castle","fee":"no","fame":5},
 {"id":"w232119717","name":"Saddell Castle","lat":55.52744,"lng":-5.50453,"web":"https://www.landmarktrust.org.uk/search-and-book/properties/saddell-castle-11597/#Overview","kind":"burg","what":"Castle","fame":3.5},
 {"id":"w255812762","name":"Saddell Abbey","lat":55.5319,"lng":-5.5117,"kind":"burg","what":"Ruins","fame":3.5},
 {"id":"w256497415","name":"Torrisdale Castle Estate","lat":55.56881,"lng":-5.50127,"web":"https://www.torrisdalecastle.com/","kind":"burg","what":"Castle","fame":3.5},

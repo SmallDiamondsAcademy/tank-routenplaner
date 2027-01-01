@@ -8,10 +8,14 @@
 {"id":"n1082397225","name":"Fire Tower","lat":57.27863,"lng":-3.81647,"kind":"aussicht","what":"Viewing tower","fame":0},
 {"id":"n11753797637","name":"Aviemore Kart Raceway","lat":57.21003,"lng":-3.81984,"web":"https://aviemorekartraceway.co.uk/","kind":"action","what":"Karting","fame":1},
 {"id":"n2657573438","name":"Falls of Dee","lat":57.07128,"lng":-3.74349,"kind":"wasser","what":"Waterfall","fame":3},
+{"id":"w1303575848","name":"Cairngorm Adventure play area","lat":57.1339,"lng":-3.67147,"web":"https://cairngormmountain.co.uk/","kind":"kinder","what":"Adventure playground","fame":0.5,"info":"flying fox, climb frame, tube slides, more development planned summer 2024"},
 {"id":"w1322308183","name":"Pit Lane","lat":57.2102,"lng":-3.81998,"kind":"action","what":"Karting","fame":0},
 {"id":"w1433305297","name":"Northern Corries SSSI","lat":57.12149,"lng":-3.70534,"kind":"natur","what":"Nature reserve","fame":0.5},
 {"id":"w185367853","name":"Abernethy Outdoor Centre","lat":57.27364,"lng":-3.64641,"web":"https://www.abernethy.org.uk/","kind":"action","what":"Canoeing","summer":true,"fame":0.5},
+{"id":"w255537624","name":"Frank Bruce Sculpture Trail","lat":57.11943,"lng":-3.90714,"kind":"kinder","what":"Family trail","fame":0.5},
 {"id":"w579520457","name":"Highland Wildlife Park","lat":57.11004,"lng":-3.9758,"web":"https://www.highlandwildlifepark.org.uk/","kind":"tiere","what":"Zoo or wildlife park","fame":3.5},
 {"id":"w670699581","name":"Craigellachie National Nature Reserve","lat":57.18935,"lng":-3.85232,"web":"https://www.nature.scot/enjoying-outdoors/places-visit/nnrs/Craigellachie-national-nature-reserve","kind":"natur","what":"Nature reserve","fame":3.5},
-{"id":"w819523736","name":"Grantown Museum","lat":57.33232,"lng":-3.60419,"kind":"museum","what":"Museum","fame":1.5}
+{"id":"w711002113","name":"Grantown East Miniature Railway","lat":57.31577,"lng":-3.59577,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
+{"id":"w819523736","name":"Grantown Museum","lat":57.33232,"lng":-3.60419,"kind":"museum","what":"Museum","fee":"yes","fame":1.5},
+{"id":"w93350877","name":"Landmark Forest Adventure Park","lat":57.27767,"lng":-3.81343,"web":"https://www.landmarkpark.co.uk/","kind":"kinder","what":"Family park","summer":true,"fame":3.5}
 ]

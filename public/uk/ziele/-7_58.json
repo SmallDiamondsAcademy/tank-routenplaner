@@ -1,12 +1,12 @@
 [
 {"id":"n10642826220","name":"Easa Dubh","lat":58.11956,"lng":-6.9651,"kind":"wasser","what":"Waterfall","fame":0},
-{"id":"n1312930134","name":"Iron Age House","lat":58.25534,"lng":-6.88172,"web":"https://berneramuseum.wixsite.com/website/iron-age-house","kind":"museum","what":"Museum","fame":0.5},
-{"id":"n1874801256","name":"Bernera Museum","lat":58.22794,"lng":-6.84186,"hours":"Mo-Fr 12:00-16:00","web":"https://berneramuseum.wixsite.com/website","kind":"museum","what":"Museum","fame":2.5},
-{"id":"n267255872","name":"Gearrannan Blackhouse Village","lat":58.29634,"lng":-6.79173,"hours":"Mo-Sa 11:00-17:30","web":"https://www.gearrannan.com/","kind":"museum","what":"Museum","fame":1},
+{"id":"n1312930134","name":"Iron Age House","lat":58.25534,"lng":-6.88172,"web":"https://berneramuseum.wixsite.com/website/iron-age-house","kind":"museum","what":"Museum","fee":"yes","fame":0.5},
+{"id":"n1874801256","name":"Bernera Museum","lat":58.22794,"lng":-6.84186,"hours":"Mo-Fr 12:00-16:00","web":"https://berneramuseum.wixsite.com/website","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
+{"id":"n267255872","name":"Gearrannan Blackhouse Village","lat":58.29634,"lng":-6.79173,"hours":"Mo-Sa 11:00-17:30","web":"https://www.gearrannan.com/","kind":"museum","what":"Museum","fee":"yes","fame":1},
 {"id":"n7228359281","name":"Tursachan Chalanais","lat":58.19759,"lng":-6.74515,"web":"https://www.calanais.org/visit-us","kind":"kurios","what":"Ancient site","fame":5.5},
-{"id":"n7323313026","name":"Kinloch Historical Society","lat":58.09182,"lng":-6.60599,"hours":"Mo-Sa 10:00-16:00","web":"https://kinlochhistoricalsociety.co.uk/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"n7323313026","name":"Kinloch Historical Society","lat":58.09182,"lng":-6.60599,"hours":"Mo-Sa 10:00-16:00","web":"https://kinlochhistoricalsociety.co.uk/","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
 {"id":"n8017480219","name":"Ravenspoint Museum","lat":58.09191,"lng":-6.51265,"hours":"Mo-Sa 11:00-17:00","web":"https://ravenspoint.net/","kind":"museum","what":"Museum","fame":2.5},
 {"id":"n9431551513","name":"Easan Gascleit","lat":58.07788,"lng":-6.99986,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"w340707117","name":"Dùn Chàrlabhaigh, Broch","lat":58.26961,"lng":-6.79397,"kind":"kurios","what":"Ancient site","fame":3.5},
-{"id":"w910639187","name":"Arnol Blackhouse","lat":58.34894,"lng":-6.59868,"hours":"Mo-Sa 10:00-15:00; Su off","web":"https://www.historicenvironment.scot/visit-a-place/places/the-blackhouse-arnol/","kind":"museum","what":"Museum","fame":4}
+{"id":"w910639187","name":"Arnol Blackhouse","lat":58.34894,"lng":-6.59868,"hours":"Mo-Sa 10:00-15:00; Su off","web":"https://www.historicenvironment.scot/visit-a-place/places/the-blackhouse-arnol/","kind":"museum","what":"Museum","fee":"yes","fame":4}
 ]

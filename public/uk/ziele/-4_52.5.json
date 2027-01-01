@@ -36,6 +36,7 @@
 {"id":"n5026194021","name":"View & Bench","lat":52.76628,"lng":-3.88325,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n5176325421","name":"Ceunant Dylife","lat":52.53167,"lng":-3.66218,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n7781726760","name":"Pistyll y Llyn","lat":52.5316,"lng":-3.83857,"kind":"wasser","what":"Waterfall","fame":0},
+{"id":"w135100626","name":"Railway Adventure Playground","lat":52.63909,"lng":-3.96607,"kind":"kinder","what":"Adventure playground","fame":0},
 {"id":"w138704315","name":"Castell y Bere","lat":52.65815,"lng":-3.97115,"hours":"Mo-Su 10:00-16:00","kind":"burg","what":"Castle","fame":3.5},
 {"id":"w1413832383","name":"Gwarchodfa Natur Genedlaethol Coed y Rhygen","lat":52.91421,"lng":-3.96568,"kind":"natur","what":"Nature reserve","fame":3},
 {"id":"w1414614497","name":"Gwarchodfa Natur Genedlaethol Coed Cymerau","lat":52.96649,"lng":-3.95512,"kind":"natur","what":"Nature reserve","fame":3},
@@ -48,5 +49,5 @@
 {"id":"w4685264","name":"Llyn Conwy","lat":52.99839,"lng":-3.8188,"kind":"wasser","what":"Lake","fame":3},
 {"id":"w516448370","name":"Cors Dyfi Nature Reserve","lat":52.56831,"lng":-3.91813,"kind":"natur","what":"Nature reserve","fame":0.5},
 {"id":"w5184756","name":"Llyn Celyn","lat":52.95112,"lng":-3.6953,"kind":"wasser","what":"Lake","fame":3},
-{"id":"w97893147","name":"Corris Railway Museum","lat":52.65369,"lng":-3.84163,"kind":"museum","what":"Museum","fame":1.5}
+{"id":"w97893147","name":"Corris Railway Museum","lat":52.65369,"lng":-3.84163,"kind":"museum","what":"Museum","kids":true,"fame":1.5}
 ]

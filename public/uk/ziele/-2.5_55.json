@@ -19,7 +19,7 @@
 {"id":"n999694418","name":"Steel Rigg","lat":55.0035,"lng":-2.37881,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"w1102700039","name":"Vercovicium","lat":55.01331,"lng":-2.33027,"kind":"burg","what":"Castle","fame":3.5},
 {"id":"w178192836","name":"Bellingham Heritage Centre","lat":55.14419,"lng":-2.2506,"hours":"Mo-Sa 10:00-16:30; Su 11:00-16:00","web":"https://www.bellingham-heritage.org.uk/","kind":"museum","what":"Museum","fame":2.5},
-{"id":"w180468033","name":"Housesteads Museum","lat":55.01212,"lng":-2.33179,"hours":"Mo-Su 10:00-17:00","web":"https://www.english-heritage.org.uk/visit/places/housesteads-roman-fort-hadrians-wall/things-to-do/museum-and-roman-collection/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w180468033","name":"Housesteads Museum","lat":55.01212,"lng":-2.33179,"hours":"Mo-Su 10:00-17:00","web":"https://www.english-heritage.org.uk/visit/places/housesteads-roman-fort-hadrians-wall/things-to-do/museum-and-roman-collection/","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
 {"id":"w371643013","name":"Chesters Roman Fort Museum","lat":55.02827,"lng":-2.13984,"kind":"museum","what":"Museum","fame":1.5},
 {"id":"w39327323","name":"Harbottle Castle","lat":55.33742,"lng":-2.10815,"kind":"burg","what":"Castle","fame":3},
 {"id":"w683055801","name":"Linhope Spout Waterfall","lat":55.44782,"lng":-2.06699,"kind":"wasser","what":"Waterfall","fame":1.5},

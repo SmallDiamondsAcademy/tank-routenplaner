@@ -1,11 +1,16 @@
 [
+{"id":"n10726810979","name":"Gruffalo","lat":58.20869,"lng":-6.39712,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"n1200100235","name":"Clach an Truiseil","lat":58.39344,"lng":-6.49293,"kind":"kurios","what":"Ancient site","fame":3.5},
+{"id":"n12147596294","name":"Gruffalo Mouse","lat":58.20798,"lng":-6.39739,"kind":"kinder","what":"Family trail","fame":0},
+{"id":"n12147596295","name":"Gruffalo Fox","lat":58.20813,"lng":-6.39746,"kind":"kinder","what":"Family trail","fame":0},
+{"id":"n12147596296","name":"Gruffalo Owl","lat":58.20828,"lng":-6.39757,"kind":"kinder","what":"Family trail","fame":0},
+{"id":"n12147596297","name":"Gruffalo Snake","lat":58.20836,"lng":-6.39748,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"n12148196301","name":"Observatory","lat":58.49523,"lng":-6.24781,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n2164589847","name":"Taigh-solais Rubha an t-Siumpain","lat":58.26088,"lng":-6.13878,"kind":"kurios","what":"Lighthouse","fame":3},
 {"id":"n2423194868","name":"Bridge to nowhere","lat":58.37018,"lng":-6.22326,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n8949352022","name":"Steall Abhainn na Cloich","lat":58.37663,"lng":-6.21462,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"w1223453210","name":"Steinacleit","lat":58.39738,"lng":-6.45792,"kind":"kurios","what":"Ancient site","fame":5},
-{"id":"w382540720","name":"Museum nan Eilean","lat":58.21152,"lng":-6.39514,"hours":"Apr-Sep Tu-Sa 10:00-17:00; Oct-Mar Tu-Sa 13:00-16:00","web":"https://www.cne-siar.gov.uk/leisure-sport-and-culture/museum-nan-eilean/museum-nan-eilean-stornoway/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w382540720","name":"Museum nan Eilean","lat":58.21152,"lng":-6.39514,"hours":"Apr-Sep Tu-Sa 10:00-17:00; Oct-Mar Tu-Sa 13:00-16:00","web":"https://www.cne-siar.gov.uk/leisure-sport-and-culture/museum-nan-eilean/museum-nan-eilean-stornoway/","kind":"museum","what":"Museum","fee":"no","fame":2.5},
 {"id":"w59304725","name":"Caisteal Leòdhais","lat":58.21161,"lng":-6.39433,"web":"https://www.lews-castle.co.uk/","kind":"burg","what":"Castle","fame":3.5},
 {"id":"w659094602","name":"Comunn Eachdraidh Nis","lat":58.47113,"lng":-6.28846,"hours":"Mo-Fr 10:00-16:00","web":"https://cenonline.org/","kind":"museum","what":"Museum","fame":2.5},
 {"id":"w685977023","name":"Taigh-solais Rubha Àirinis","lat":58.19127,"lng":-6.37036,"kind":"kurios","what":"Lighthouse","fame":1.5}

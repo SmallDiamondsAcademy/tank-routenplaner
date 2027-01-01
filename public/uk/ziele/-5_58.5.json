@@ -1,7 +1,7 @@
 [
-{"id":"a26791249","name":"Smoo Cave","lat":58.56383,"lng":-4.72004,"hours":"24/7","kind":"kurios","what":"Local gem","fame":4},
+{"id":"a26791249","name":"Smoo Cave","lat":58.56383,"lng":-4.72004,"hours":"24/7","kind":"kurios","what":"Local gem","fee":"no","fame":4},
 {"id":"n14356411001","name":"Dark water, full of life","lat":58.50361,"lng":-4.54946,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n194470712","name":"Cape Wrath","lat":58.62548,"lng":-4.99916,"web":"https://www.visitcapewrath.com/around-cape-wrath/the-lighthouse/","kind":"kurios","what":"Lighthouse","fame":3.5},
 {"id":"w114102693","name":"Balnakeil Mill","lat":58.57522,"lng":-4.76791,"kind":"kurios","what":"Watermill","fame":1.5},
-{"id":"w998263399","name":"Golden Eagle Zipline","lat":58.54912,"lng":-4.67602,"web":"https://www.durnesszipline.com/","kind":"action","what":"Zip line","summer":true,"fame":0.5}
+{"id":"w998263399","name":"Golden Eagle Zipline","lat":58.54912,"lng":-4.67602,"web":"https://www.durnesszipline.com/","kind":"action","what":"Zip line","summer":true,"fee":"yes","fame":0.5}
 ]

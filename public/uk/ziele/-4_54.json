@@ -1,4 +1,4 @@
 [
-{"id":"n13019516397","name":"West Cumberland Railway Museum","lat":54.49086,"lng":-3.58952,"kind":"museum","what":"Museum","fame":0},
+{"id":"n13019516397","name":"West Cumberland Railway Museum","lat":54.49086,"lng":-3.58952,"kind":"museum","what":"Museum","kids":true,"fee":"no","fame":0},
 {"id":"n3851832019","name":"Old Coastguard look-out","lat":54.49171,"lng":-3.61916,"kind":"aussicht","what":"Viewpoint","fame":0}
 ]

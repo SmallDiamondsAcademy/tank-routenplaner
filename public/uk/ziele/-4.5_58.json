@@ -1,4 +1,4 @@
 [
 {"id":"n13056748145","name":"Eas an Fhèidh","lat":58.19318,"lng":-4.40691,"kind":"wasser","what":"Waterfall","fame":0},
-{"id":"w507757533","name":"Ferrycroft Visitor Centre","lat":58.02167,"lng":-4.40748,"hours":"Apr-Oct: Mo-Su 10:00-16:00","kind":"museum","what":"Museum","fame":0.5}
+{"id":"w507757533","name":"Ferrycroft Visitor Centre","lat":58.02167,"lng":-4.40748,"hours":"Apr-Oct: Mo-Su 10:00-16:00","kind":"museum","what":"Museum","fee":"no","fame":0.5}
 ]

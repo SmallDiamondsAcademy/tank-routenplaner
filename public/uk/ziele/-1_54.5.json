@@ -4,6 +4,8 @@
 {"id":"n13288796151","name":"Scabdale Bower","lat":54.52804,"lng":-0.91379,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n765762777","name":"Staithes Museum","lat":54.55829,"lng":-0.793,"hours":"Mo-Su 10:30-16:30","web":"https://www.staithes-museum.org.uk/","kind":"museum","what":"Museum","fame":2.5},
 {"id":"n7851349980","name":"Skelton in View","lat":54.55938,"lng":-0.98537,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"w245690284","name":"Land of Iron","lat":54.56351,"lng":-0.8999,"hours":"Mo-Sa 10:00-16:00; Th off","web":"https://landofiron.org.uk/","kind":"museum","what":"Museum","fame":2.5},
-{"id":"w877831129","name":"Saltburn Minigolf","lat":54.58635,"lng":-0.97157,"kind":"action","what":"Mini golf","summer":true,"fame":0}
+{"id":"w232234317","name":"Loftus Leisure Centre","lat":54.55843,"lng":-0.8969,"hours":"Mo 09:00-21:00; Tu 07:30-21:00; We 09:00-21:00; Th 07:30-21:00; Fr 09:00-20:00; Sa 08:30-16:00; Su 09:00-13:00","web":"https://www.everyoneactive.com/centre/loftus-leisure-centre/","kind":"kinder","what":"Swimming pool","fame":1},
+{"id":"w245690284","name":"Land of Iron","lat":54.56351,"lng":-0.8999,"hours":"Mo-Sa 10:00-16:00; Th off","web":"https://landofiron.org.uk/","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
+{"id":"w58413565","name":"Saltburn Miniature Railway","lat":54.58182,"lng":-0.96853,"web":"https://www.saltburn-miniature-railway.org.uk/","kind":"kinder","what":"Miniature railway","summer":true,"fame":3.5},
+{"id":"w877831129","name":"Saltburn Minigolf","lat":54.58635,"lng":-0.97157,"kind":"action","what":"Mini golf","summer":true,"fee":"yes","fame":0}
 ]

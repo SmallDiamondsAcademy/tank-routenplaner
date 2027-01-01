@@ -1,17 +1,20 @@
 [
 {"id":"n12965887001","name":"Berriedale Braes","lat":58.18455,"lng":-3.49714,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n1452691999","name":"Laidhay Croft Museum & Tearoom","lat":58.25602,"lng":-3.40918,"hours":"Easter-Sep 30 Mo-Su 10:00-16:00","web":"http://www.laidhay.co.uk/","kind":"museum","what":"Museum","fame":1},
+{"id":"n14100650288","name":"East Caithness Community Facility Pool","lat":58.43623,"lng":-3.10141,"web":"https://www.highlifehighland.com/leisure-centres/east-caithness-community-facility","kind":"kinder","what":"Swimming pool","fame":0.5},
+{"id":"n1452691999","name":"Laidhay Croft Museum & Tearoom","lat":58.25602,"lng":-3.40918,"hours":"Easter-Sep 30 Mo-Su 10:00-16:00","web":"http://www.laidhay.co.uk/","kind":"museum","what":"Museum","fee":"yes","fame":1},
 {"id":"n1553012427","name":"Lybster Harbour Lighthouse","lat":58.2952,"lng":-3.28953,"kind":"kurios","what":"Lighthouse","fame":1.5},
 {"id":"n4808126724","name":"Whaligoe steps","lat":58.34615,"lng":-3.16293,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n6710687504","name":"World's Shortest Street","lat":58.44117,"lng":-3.09416,"kind":"kurios","what":"Local gem","fame":3.5},
 {"id":"n898239162","name":"Noss Head","lat":58.47903,"lng":-3.05101,"kind":"kurios","what":"Lighthouse","fame":3},
+{"id":"w1167920630","name":"The Trinkie Outdoor Swimming Pool","lat":58.42881,"lng":-3.07,"kind":"kinder","what":"Lido","summer":true,"fame":0},
 {"id":"w1299860071","name":"Achingale Mill","lat":58.46289,"lng":-3.30333,"kind":"kurios","what":"Watermill","fame":1.5},
 {"id":"w1458297903","name":"Clyth Ness","lat":58.30948,"lng":-3.21238,"kind":"kurios","what":"Lighthouse","fame":1.5},
-{"id":"w225738179","name":"Clan Gunn Heritage Centre and Museum","lat":58.28119,"lng":-3.36199,"hours":"Mo-Sa 11:00-13:00,14:00-16:00","web":"https://www.clangunnsociety.org/hc/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w225738179","name":"Clan Gunn Heritage Centre and Museum","lat":58.28119,"lng":-3.36199,"hours":"Mo-Sa 11:00-13:00,14:00-16:00","web":"https://www.clangunnsociety.org/hc/","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
 {"id":"w293334418","name":"Ackergil Tower","lat":58.47545,"lng":-3.11136,"kind":"burg","what":"Castle","fame":3},
 {"id":"w361484453","name":"Castle Sinclair Girnigoe","lat":58.47804,"lng":-3.06798,"kind":"burg","what":"Castle","fame":3},
+{"id":"w506461063","name":"North Baths","lat":58.44215,"lng":-3.07726,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w506478633","name":"Dunbeath Castle","lat":58.23503,"lng":-3.4356,"kind":"burg","what":"Castle","fame":3},
-{"id":"w508702461","name":"Wick Heritage Centre","lat":58.43964,"lng":-3.0884,"hours":"Mo-Sa 10:00-15:45; Su 11:00-15:00","web":"https://www.wickheritage.org/index.php","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w508702461","name":"Wick Heritage Centre","lat":58.43964,"lng":-3.0884,"hours":"Mo-Sa 10:00-15:45; Su 11:00-15:00","web":"https://www.wickheritage.org/index.php","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
 {"id":"w529613792","name":"Whaligoe Mill","lat":58.34754,"lng":-3.16108,"kind":"kurios","what":"Watermill","fame":1.5},
 {"id":"w973357491","name":"Dunbeath Heritage Museum","lat":58.2466,"lng":-3.43461,"hours":"Tu,We,Fr 10:00-16:00","web":"https://www.dunbeath-heritage.org.uk/","kind":"museum","what":"Museum","fame":2.5}
 ]

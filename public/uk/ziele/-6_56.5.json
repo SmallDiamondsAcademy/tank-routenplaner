@@ -1,6 +1,6 @@
 [
-{"id":"a10607703","name":"Ardtornish Castle","lat":56.51914,"lng":-5.75362,"kind":"burg","what":"Castle","fame":3.5},
-{"id":"a10607937","name":"Castle Tioram","lat":56.78454,"lng":-5.82907,"kind":"burg","what":"Castle","fame":3.5,"info":"Ruined medieval 13-14th century castle on a tidal island, former seat of Clanranald."},
+{"id":"a10607703","name":"Ardtornish Castle","lat":56.51914,"lng":-5.75362,"kind":"burg","what":"Castle","fee":"no","fame":3.5},
+{"id":"a10607937","name":"Castle Tioram","lat":56.78454,"lng":-5.82907,"kind":"burg","what":"Castle","fee":"no","fame":3.5,"info":"Ruined medieval 13-14th century castle on a tidal island, former seat of Clanranald."},
 {"id":"a10792957","name":"Aros Castle","lat":56.53352,"lng":-5.96508,"kind":"burg","what":"Castle","fame":3.5},
 {"id":"a19673727","name":"Loch Eilt","lat":56.87952,"lng":-5.58739,"kind":"wasser","what":"Lake","fame":3},
 {"id":"a2755701","name":"Loch Mòrar","lat":56.95677,"lng":-5.65785,"kind":"wasser","what":"Lake","fame":3},

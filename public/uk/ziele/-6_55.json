@@ -3,8 +3,9 @@
 {"id":"n530980963","name":"Davaar Lighthouse","lat":55.4281,"lng":-5.54051,"kind":"kurios","what":"Lighthouse","fame":1.5},
 {"id":"w104804585","name":"Burnette Building","lat":55.42377,"lng":-5.60304,"kind":"museum","what":"Museum","fame":1.5},
 {"id":"w104804590","name":"Aucha Lochy","lat":55.44454,"lng":-5.59627,"kind":"wasser","what":"Lake","fame":3},
+{"id":"w104804689","name":"Aqualibrum","lat":55.42669,"lng":-5.60551,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w104804702","name":"Loch Ruan Reservoir","lat":55.44537,"lng":-5.58704,"kind":"wasser","what":"Lake","fame":3},
 {"id":"w104804770","name":"Crosshill Loch","lat":55.41312,"lng":-5.61008,"kind":"wasser","what":"Lake","fame":3},
-{"id":"w104804796","name":"Campbeltown Heritage Centre","lat":55.4233,"lng":-5.6082,"hours":"May-Sep Tu-Fr 11:00-16:00; Jul-Aug Sa[1] 11:00-16:00","web":"https://campbeltownheritagecentre.co.uk/","kind":"museum","what":"Museum","fame":4},
+{"id":"w104804796","name":"Campbeltown Heritage Centre","lat":55.4233,"lng":-5.6082,"hours":"May-Sep Tu-Fr 11:00-16:00; Jul-Aug Sa[1] 11:00-16:00","web":"https://campbeltownheritagecentre.co.uk/","kind":"museum","what":"Museum","fee":"no","fame":4},
 {"id":"w243449826","name":"Mull of Kintyre Lighthouse","lat":55.31045,"lng":-5.8032,"web":"http://lighthousesforsale.co.uk/mull-of-kintyre-lighthouse-buildings/","kind":"kurios","what":"Lighthouse","fame":2}
 ]

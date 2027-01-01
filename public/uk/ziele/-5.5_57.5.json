@@ -10,6 +10,6 @@
 {"id":"n5928566184","name":"Eas Ban","lat":57.74505,"lng":-5.19976,"kind":"wasser","what":"Waterfall","fame":1.5},
 {"id":"n9918156939","name":"Loch Broom View","lat":57.75919,"lng":-5.03465,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"w209435601","name":"Rubha Cadail Lighthouse","lat":57.92523,"lng":-5.22309,"kind":"kurios","what":"Lighthouse","fame":1.5},
-{"id":"w289198121","name":"Ullapool Museum","lat":57.89601,"lng":-5.16202,"hours":"Apr-Oct: Mo-Sa 10:00-17:00; Su closed","web":"https://www.ullapoolmuseum.co.uk/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w289198121","name":"Ullapool Museum","lat":57.89601,"lng":-5.16202,"hours":"Apr-Oct: Mo-Sa 10:00-17:00; Su closed","web":"https://www.ullapoolmuseum.co.uk/","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
 {"id":"w670280025","name":"Corrieshalloch Gorge National Nature Reserve","lat":57.75732,"lng":-5.0232,"web":"https://www.nts.org.uk/visit/places/corrieshalloch-gorge/","kind":"natur","what":"Nature reserve","fame":5.5}
 ]

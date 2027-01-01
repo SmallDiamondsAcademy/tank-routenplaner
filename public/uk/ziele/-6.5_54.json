@@ -4,6 +4,7 @@
 {"id":"n10712364054","name":"Lighthouse Road viewpoint","lat":54.29631,"lng":-6.03802,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n11531360537","name":"Newry and Mourne Museum","lat":54.17304,"lng":-6.33575,"web":"https://www.visitmournemountains.co.uk/museums/newry-and-mourne-museum","kind":"museum","what":"Museum","fame":2},
 {"id":"n12551294237","name":"Barn Museum","lat":54.46466,"lng":-6.38549,"web":"https://www.craigavonhistoricalsociety.org.uk/museum_services.html","kind":"museum","what":"Museum","fame":2},
+{"id":"n14339361973","name":"Playzone","lat":54.16823,"lng":-6.33958,"kind":"kinder","what":"Indoor play","fee":"no","fame":0},
 {"id":"n257445318","name":"Formula Karting","lat":54.16284,"lng":-6.33217,"kind":"action","what":"Karting","fame":0},
 {"id":"n322520675","name":"Green Island Leading Light","lat":54.03265,"lng":-6.0959,"kind":"kurios","what":"Lighthouse","fame":1.5},
 {"id":"n322520691","name":"Haulbowline Lighthouse","lat":54.01993,"lng":-6.079,"kind":"kurios","what":"Lighthouse","fame":3},
@@ -21,5 +22,6 @@
 {"id":"w23499525","name":"Corbet Lough","lat":54.33904,"lng":-6.18546,"kind":"wasser","what":"Lake","fame":3},
 {"id":"w64283622","name":"Narrow Water Castle","lat":54.11467,"lng":-6.28262,"kind":"burg","what":"Castle","fame":3},
 {"id":"w682542307","name":"Moyry Castle","lat":54.07023,"lng":-6.38524,"web":"https://www.communities-ni.gov.uk/heritage-sites/moyry-castle","kind":"burg","what":"Castle","fame":3.5},
+{"id":"w687872226","name":"Craigavon Leisure Centre","lat":54.44652,"lng":-6.36408,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w866351785","name":"Craigavon 5th-scale Model Car Stadium","lat":54.44266,"lng":-6.40987,"kind":"action","what":"Karting","fame":0,"info":"Craigavon model car and bike club. First for 1/5th scale model racing in northern Ireland"}
 ]
