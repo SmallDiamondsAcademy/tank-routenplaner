@@ -95,3 +95,17 @@ test('Eingebunden: Startseite, Offline-Speicher, Datenschutz, kein Hinweis auf d
   assert.ok(lies('index.html').includes('id="kinder"'));
   assert.doesNotMatch(lies('kinder.js') + lies('index.html'), /\/england/);
 });
+
+test('Kinderziele: Einzelteile fallen weg, Bäder heißen richtig', async () => {
+  const { kinderZiel } = await import('../lib/ausflug.js');
+  const was = (t) => kinderZiel(t)?.was ?? null;
+  assert.equal(was({ name: 'Station 16 (Naturerlebnispfad Erlangen)' }), null);
+  assert.equal(was({ name: 'Barfußpfad Ötisheim' }), 'Barfußpfad');
+  assert.equal(was({ name: 'Ungerstraße', leisure: 'playground', wikidata: 'Q1' }), null);
+  assert.equal(was({ name: 'Hallenfreibad Hofstede', leisure: 'sports_centre', sport: 'swimming' }), 'Schwimmbad');
+  assert.equal(was({ name: 'Hallenbad Germering', leisure: 'water_park' }), 'Schwimmbad');
+  assert.equal(was({ name: 'Waldschwimmbad Rastenberg', leisure: 'water_park' }), 'Freibad');
+  assert.equal(was({ name: 'Maximare', leisure: 'water_park' }), 'Erlebnisbad');
+  assert.equal(was({ name: 'Sommerrodelbahn Hirschalm', railway: 'miniature' }), null);
+  assert.equal(was({ name: 'Killesbergbahn', railway: 'miniature' }), 'Parkeisenbahn');
+});
