@@ -105,7 +105,7 @@
 ["node-8476103075",50.52481,4.39515,{"amenity":"vending_machine","vending":"potatoes","nahe":"Luttre"}],
 ["node-8495319556",50.73927,4.41262,{"name":"Zoniën","craft":"beekeeper","addr:street":"Brassinelaan","addr:housenumber":"1","addr:city":"Sint-Genesius-Rode"}],
 ["node-8518341917",50.81437,4.20439,{"amenity":"vending_machine","vending":"potatoes","website":"https://www.hln.be/dilbeek/van-zelfgemaakte-wafels-tot-verse-bloemen-een-route-langs-de-10-origineelste-automaten-in-het-pajottenland~a582230d/181650616/","nahe":"Sint-Gertrudis-Pede"}],
-["node-8540274842",50.80972,4.31499,{"name":"Les Amis de la Vivrière","shop":"farm","amenity":"community_centre","opening_hours":"Th 17:30-19:30","contact:website":"https://la-vivriere.be/","contact:mobile":"+32 487 42 36 62","contact:email":"info@la-vivriere.be","nahe":"Forest - Vorst"}],
+["node-8540274842",50.80975,4.31498,{"name":"Les Amis de la Vivrière","shop":"farm","amenity":"community_centre","opening_hours":"Th 17:30-19:30","contact:website":"https://la-vivriere.be/","contact:mobile":"+32 487 42 36 62","contact:email":"info@la-vivriere.be","nahe":"Forest - Vorst"}],
 ["node-8541876343",50.79993,4.18887,{"name":"Boerenmarkt Gaasbeek","amenity":"marketplace","opening_hours":"Sa 14:30-17:00","website":"https://www.boerenmarkt-gaasbeek.be","nahe":"Gaasbeek"}],
 ["node-8566488058",50.75329,4.17227,{"shop":"farm","product":"dairy","nahe":"Pepingen"}],
 ["node-8734787335",50.73738,4.27005,{"name":"'t Hoeveke","shop":"farm","nahe":"Huizingen"}],

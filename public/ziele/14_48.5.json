@@ -5,6 +5,7 @@
 ["node-2113930578",48.57556,14.03722,{"name":"Webereimuseum","tourism":"museum","wikidata":"Q15850425"}],
 ["node-268780299",48.58756,14.23181,{"name":"Hvězdná","natural":"peak","wikidata":"Q133843494"}],
 ["node-268780483",48.55997,14.26739,{"name":"Sternstein","natural":"peak","wikidata":"Q2345976","wikipedia":"de:Sternstein"}],
+["node-278444854",48.55942,14.48962,{"name":"Freizeitanlage Rainbach i.M","leisure":"water_park"}],
 ["node-3216262119",48.56872,14.09553,{"name":"Drudenstein","tourism":"viewpoint"}],
 ["node-331724123",48.5892,14.45545,{"name":"Dorfberg","natural":"peak","wikidata":"Q21873794"}],
 ["node-3398414106",48.50969,14.1841,{"name":"Schallenberg","natural":"peak","wikidata":"Q21865413"}],
@@ -26,12 +27,17 @@
 ["relation-4650389",48.50189,14.01241,{"name":"Burg Pürnstein","historic":"castle","castle_type":"defensive;stately","wikidata":"Q1013532","wikipedia":"de:Burg Pürnstein"}],
 ["relation-6753167",48.60558,14.0816,{"name":"přírodní rezervace Rožnov","leisure":"nature_reserve","wikidata":"Q20669666"}],
 ["relation-6757046",48.61899,14.06655,{"name":"přírodní rezervace Světlá","leisure":"nature_reserve","wikidata":"Q27463452","website":"https://drusop.nature.cz/ost/chrobjekty/zchru/index.php?frame&SHOW_ONE=1&ID=14131"}],
+["way-110278635",48.50618,14.4985,{"name":"Hallenbad Freistadt","leisure":"sports_centre","access":"yes","sport":"swimming","fee":"yes"}],
 ["way-123877073",48.51922,14.25022,{"name":"Schloss Brunnwald","historic":"castle","castle_type":"stately","wikidata":"Q1492305","wikipedia":"de:Schloss Brunnwald","description":"Waldpädagogik, Forstgarten"}],
+["way-1458236997",48.5059,14.4977,{"name":"Freizeitanlage Moby Dick","leisure":"water_park","sport":"swimming"}],
 ["way-172891951",48.53765,14.38803,{"name":"Mühlenmuseum Reichenthal","tourism":"museum","website":"https://www.cusoon.at/muehlenmuseum-reichenthal-hayrl"}],
 ["way-201417954",48.57657,14.03878,{"name":"Kaufmannsmuseum","tourism":"museum","wikidata":"Q84416537"}],
 ["way-317324698",48.58918,14.03645,{"name":"Schloss Lichtenau","historic":"castle","wikidata":"Q2242169","wikipedia":"de:Schloss Lichtenau (Oberösterreich)"}],
 ["way-325689565",48.55988,14.26742,{"name":"Sternsteinwarte","tourism":"viewpoint","wikidata":"Q119949637","man_made":"tower","tower:type":"observation"}],
 ["way-329514484",48.61545,14.49863,{"name":"Hafnerhaus","tourism":"museum","wikidata":"Q37850122"}],
 ["way-331112268",48.58496,14.47055,{"name":"Pferdeeisenbahn","tourism":"museum","historic":"railway_station","wikidata":"Q84080212","website":"https://www.pferdeeisenbahn.at/"}],
-["way-579646873",48.5428,14.06067,{"name":"Unterkagererhof","tourism":"museum","website":"https://www.unterkagererhof.at/"}]
+["way-579646873",48.5428,14.06067,{"name":"Unterkagererhof","tourism":"museum","website":"https://www.unterkagererhof.at/"}],
+["way-96569176",48.55067,14.22103,{"name":"Freibad Vorderweißenbach","leisure":"water_park"}],
+["way-96575883",48.55672,14.14546,{"name":"Freibad Helfenberg","leisure":"water_park","sport":"swimming"}],
+["way-96584064",48.51733,14.28767,{"name":"Freibad Bad Leonfelden","leisure":"water_park","opening_hours":"\"je nach Saison\""}]
 ]

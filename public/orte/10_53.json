@@ -22,7 +22,7 @@
 ["node-13053918942",53.32711,10.29836,{"name":"Hofmolkerei Kruse GmbH","shop":"farm","opening_hours":"24/7","website":"https://www.hofmolkerei-kruse.de/","phone":"+49 170 5638029","email":"info@hofmolkerei-kruse.de","addr:street":"Rottorfer Straße","addr:housenumber":"10","addr:city":"Radbruch","payment:coins":"yes","payment:notes":"yes","payment:paypal":"yes"}],
 ["node-13326204703",53.2108,10.3667,{"amenity":"vending_machine","vending":"food;eggs","nahe":"Rettmer"}],
 ["node-13346187381",53.345,10.34742,{"name":"Handorfer* Hof","shop":"farm","nahe":"Handorf"}],
-["node-13411630191",53.40945,10.45269,{"name":"Hofhütte","shop":"farm","vending":"eggs;potatoes","nahe":"Grünhof-Tesperhude"}],
+["node-13411630191",53.40945,10.45269,{"name":"Hofhütte","shop":"farm","vending":"eggs;potatoes;beef;vegetables","opening_hours":"24/7","addr:street":"Krukower Weg","addr:housenumber":"50","addr:city":"Geesthacht","payment:cash":"yes","payment:cards":"yes"}],
 ["node-1374188728",53.27479,10.39148,{"name":"Biohofladen","operator":"Johann und Erika Loewe-Stiftung","shop":"farm","opening_hours":"Mo-Fr 08:00-18:00","contact:website":"http://www.loewe-stiftung.de/biohofladen.html","contact:phone":"+49 4131 679025","contact:email":"hofladen@loewe-stiftung.de","nahe":"Ochtmissen"}],
 ["node-1375769234",53.25022,10.4084,{"name":"Lüneburger Wochenmarkt","amenity":"marketplace","opening_hours":"We 07:00-13:00; Sa 08:00-14:00","nahe":"Altstadt"}],
 ["node-14079273947",53.34054,10.15104,{"name":"Hof Benecke","shop":"farm","organic":"no","opening_hours":"Mo-Fr 08:00-18:00; Sa 08:00-15:30","website":"https://www.bloeder-bauer.de/","email":"info@hofbenecke.de","addr:street":"Osterkamp","addr:housenumber":"28","addr:city":"Winsen (Luhe)"}],

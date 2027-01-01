@@ -4,7 +4,7 @@
 ["node-1389779375",57.11286,9.32108,{"name":"Nordbjerg","tourism":"viewpoint"}],
 ["node-14414118104",57.1409,9.02759,{"name":"Lars Moelkar","tourism":"viewpoint","natural":"stone"}],
 ["node-1762335099",57.14734,9.29651,{"name":"Svinklovene","tourism":"viewpoint"}],
-["node-3465732742",57.03309,9.10156,{"name":"Publikumscenter Vejlerne","tourism":"museum","website":"https://www.avjf.dk/avjnf/naturomraader/vejlerne/"}],
+["node-3465732742",57.03309,9.10156,{"name":"Publikumscenter Vejlerne","tourism":"museum","website":"https://www.avjf.dk/avjnf/naturomraader/vejlerne/","fee":"no"}],
 ["node-4888919917",57.0883,9.26597,{"name":"Bryggeri- & egns-museum","tourism":"museum","website":"https://www.fjerritslevmuseum.dk/"}],
 ["node-4932442877",57.13154,9.46308,{"name":"Øster Han Herred Egnssamling","tourism":"museum","website":"https://www.kultunaut.dk/perl/sted/type-nynaut/nr-2070327;https://www.egnssamlingen-tranum.dk/","opening_hours":"Tu,Sa 10:00-15:00"}],
 ["node-8652228558",57.14641,9.02798,{"name":"Harkens Bakke","tourism":"viewpoint","wikidata":"Q12315723","wikipedia":"da:Harkens Bakke og Troldsting"}],
@@ -13,7 +13,7 @@
 ["way-166565154",57.02587,9.00635,{"name":"Johan Skjoldborgs hus","tourism":"museum"}],
 ["way-166568331",57.02458,9.06011,{"name":"Bygholm Mølle","wikidata":"Q15955105","man_made":"windmill"}],
 ["way-212786593",57.06428,9.47997,{"name":"Kokkedal Slot","tourism":"hotel","historic":"castle","wikidata":"Q10547029","wikipedia":"da:Kokkedal Slot (Nordjylland)","website":"https://www.slotshotel.dk/"}],
-["way-212849165",57.10379,9.17046,{"name":"Klim Kalkovn","tourism":"museum","website":"https://hanherred.dk/havogfjord/klimkalkovn/","opening_hours":"May 1-Oct 1"}],
+["way-212849165",57.10379,9.17046,{"name":"Klim Kalkovn","tourism":"museum","website":"https://hanherred.dk/havogfjord/klimkalkovn/","opening_hours":"May 1-Oct 1","fee":"yes"}],
 ["way-212858455",57.05927,9.09708,{"name":"Kraptårnet","leisure":"bird_hide","man_made":"tower","tower:type":"observation"}],
 ["way-395189862",57.14073,9.28281,{"name":"Lyngmøllen","tourism":"attraction","wikidata":"Q12314517","wikipedia":"da:Grønnestrand Vindmølle","man_made":"windmill"}],
 ["way-619285327",57.10497,9.43589,{"name":"Janum Kjøt","tourism":"attraction","natural":"stone","wikidata":"Q12319118","wikipedia":"da:Janum Kjøt","description":"200-250 tons stor vandreblok"}]

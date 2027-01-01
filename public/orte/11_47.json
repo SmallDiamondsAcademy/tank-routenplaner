@@ -32,6 +32,7 @@
 ["node-14233025519",47.20621,11.37904,{"amenity":"vending_machine","vending":"eggs","nahe":"Unterberg"}],
 ["node-14336125998",47.44181,11.26028,{"name":"Bozner Markt","amenity":"marketplace","website":"https://alpenwelt-karwendel.de","nahe":"Mittenwald"}],
 ["node-14341894621",47.10889,11.31344,{"name":"Deniflhof","shop":"farm","produce":"freshcheese;yoghurt;herbs;syrup;firewood","organic":"no","website":"https://www.deniflhof.at","addr:street":"Obergasse","addr:housenumber":"49","addr:city":"Neustift im Stubaital","payment:cash":"yes"}],
+["node-14531475862",47.12598,11.33271,{"name":"Jedelers Hofladen","shop":"farm","nahe":"Kampl"}],
 ["node-1799267036",47.25942,11.42743,{"name":"Milchautomat","operator":"Stecherhof","amenity":"vending_machine","vending":"milk","payment:cash":"yes","payment:coins":"yes","nahe":"Amras"}],
 ["node-1984720563",47.2534,11.40021,{"name":"Klosterladen","shop":"farm","opening_hours":"Mo-Fr 08:00-12:00,14:00-18:00; Sa 08:00-12:00; PH off","nahe":"Wilten"}],
 ["node-1993527266",47.25775,11.21165,{"name":"Wölfl's Hofladen","operator":"Michaela und Wolfgang Gratl","amenity":"marketplace","opening_hours":"Fr 16:00-18:00","nahe":"Ranggen"}],

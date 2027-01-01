@@ -3,7 +3,7 @@
 ["node-10822326161",50.53548,4.86275,{"name":"Ferme de Warichet","shop":"farm","organic":"yes","opening_hours":"Mo-Sa 09:00-18:30","phone":"+32 493 45 65 02","email":"vincentmathieux@gmail.com","contact:email":"vincentmathieux@gmail.com","addr:street":"Rue de Cognelée","addr:housenumber":"9","nahe":"Warisoulx"}],
 ["node-11204693509",50.6744,4.97876,{"shop":"farm","nahe":"Jandrain"}],
 ["node-11277408729",50.785,4.8957,{"name":"Hof Ter Overlaar","shop":"farm","organic":"no","mobile":"+32 479 75 39 17","addr:street":"Lange Grachtstraat","addr:housenumber":"16","addr:city":"Hoegaarden"}],
-["node-11277488905",50.5989,4.93121,{"amenity":"vending_machine","vending":"eggs;potatoes","payment:cash":"yes","payment:coins":"yes","payment:notes":"yes","nahe":"Bolinne"}],
+["node-11277488905",50.5989,4.93121,{"amenity":"vending_machine","vending":"eggs;potatoes","payment:coins":"yes","payment:notes":"yes","nahe":"Bolinne"}],
 ["node-11417562096",50.74607,4.77572,{"name":"L'Espinette Bio","shop":"farm","organic":"yes","nahe":"Piétrebais"}],
 ["node-11601958639",50.76536,4.64958,{"name":"L' Étal de Pécrot","shop":"farm","description":"fruits et légumes","opening_hours":"Mo-Su 08:30-20:00","phone":"+32 489 46 53 05","addr:street":"Leopold Vanmeerbeek","addr:housenumber":"61","nahe":"Pécrot"}],
 ["node-11958879753",50.82426,4.81374,{"operator":"Jens Janssens Fruitautomaten","amenity":"vending_machine","vending":"food;strawberry;fruit","opening_hours":"24/7","payment:cash":"yes","payment:debit_cards":"yes","nahe":"Neervelp"}],

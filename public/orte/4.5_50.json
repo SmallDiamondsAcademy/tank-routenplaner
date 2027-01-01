@@ -16,7 +16,6 @@
 ["node-2264438668",50.40553,4.52034,{"name":"Place du Marché","amenity":"marketplace","opening_hours":"Tu 07:00-13:00","addr:street":"Place du Marché","addr:city":"Châtelet"}],
 ["node-5228804760",50.46992,4.90643,{"name":"Les Jardins de l'Escalier","shop":"farm","produce":"vegetables","description":"Légumes en auto-cueillette","website":"http://www.lesjardinsdelescalier.be/","nahe":"Beez"}],
 ["node-5260089258",50.30456,4.74233,{"name":"Poulailler - Oeufs de plein air","shop":"farm","nahe":"Maredret"}],
-["node-5924557283",50.46672,4.86398,{"name":"Paysans-Artisans","shop":"farm","organic":"yes","opening_hours":"Mo 12:00-18:30; Tu-Fr 10:30-18:30; Sa 09:00-18:30","website":"https://paysans-artisans.be","phone":"+32 81 34 46 70","addr:street":"Rue des Carmes","addr:housenumber":"42","addr:city":"Namur"}],
 ["node-6690408868",50.45538,4.87447,{"name":"Paysans-Artisans","shop":"farm","opening_hours":"Tu,We,Fr 10:30-18:30; Th,Sa 09:00-18:30; Mo 12:00-18:30","nahe":"Jambes"}],
 ["node-7190347629",50.4924,4.85327,{"name":"La ferme de la tour","shop":"farm","organic":"yes","opening_hours":"We-Fr 10:30-18:30; Sa 09:00-17:00","payment:cash":"yes","payment:coins":"yes","payment:notes":"yes","payment:cards":"yes","nahe":"Saint-Marc"}],
 ["node-8223644163",50.49735,4.93669,{"name":"Rucher des 4 vents","shop":"honey","craft":"beekeeper","website":"https://happyculteur.wixsite.com/rucher-des-4-vents","addr:street":"Route de Hannut","addr:housenumber":"284","addr:city":"Boninne"}],
@@ -30,6 +29,7 @@
 ["way-232301831",50.26042,4.51878,{"name":"Coquelet","shop":"farm","description":"lait-beurre-crème","organic":"no","nahe":"Fraire"}],
 ["way-440848614",50.41562,4.51697,{"amenity":"marketplace","addr:street":"Place Wilson","addr:housenumber":"1","addr:city":"Châtelineau"}],
 ["way-446852200",50.41816,4.7903,{"name":"Rucher du Volcan","craft":"beekeeper","addr:street":"Rue du Piroy","addr:housenumber":"68","addr:city":"Malonne"}],
+["way-683606111",50.46671,4.86404,{"name":"Paysans-Artisans","shop":"farm","organic":"yes","opening_hours":"Mo-Fr 10:00-18:30; Sa 09:00-18:30","website":"https://paysans-artisans.be","phone":"+32 81 34 46 70","email":"namur@paysans-artisans.be","addr:street":"Rue des Carmes","addr:housenumber":"40;42","nahe":"Namur"}],
 ["way-689919449",50.18132,4.69306,{"name":"Ferme de Champignol","shop":"farm","addr:street":"Rue de la Brasserie","addr:housenumber":"20","nahe":"Surice"}],
 ["way-695558423",50.25801,4.96941,{"name":"Château Bon Baron","craft":"winery","website":"http://www.fr.chateaubonbaron.be/","phone":"+32 497 70 03 03","nahe":"Sorinnes"}]
 ]

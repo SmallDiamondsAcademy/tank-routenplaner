@@ -1,7 +1,7 @@
 [
 ["node-10032218265",52.98115,13.15416,{"name":"Traudels Hofladen - Obst & Gemüse Wegener","shop":"farm","contact:phone":"+49 3306 203135","addr:street":"Margaretenhof","addr:housenumber":"10","addr:city":"Gransee"}],
 ["node-10538986252",52.57022,13.40658,{"name":"Wochenmarkt Pankow","amenity":"marketplace","opening_hours":"Tu 08:00-14:00; Fr 08:00-16:00; Sa 09:00-17:00","nahe":"Pankow"}],
-["node-10584824405",52.532,13.38734,{"name":"Ökomarkt am Nordbahnhof","amenity":"marketplace","opening_hours":"We 11:00-18:00","addr:street":"Am Nordbahnhof","nahe":"Berlin"}],
+["node-10584824405",52.532,13.38734,{"name":"Ökomarkt am Nordbahnhof","amenity":"marketplace","opening_hours":"We 11:00-18:00","addr:street":"Am Nordbahnhof","nahe":"Mitte"}],
 ["node-10670791122",52.80072,13.48253,{"name":"Klosterfelder Senfmühle","operator":"Monika Trautmann & Reinhard Fell GbR","shop":"farm","opening_hours":"Mo-Th 09:00-15:00; Fr 09:00-14:00","contact:website":"https://klosterfelder-senfmuehle.de/","contact:phone":"+49 3396 574","contact:email":"kontakt@klosterfelder-senfmuehle.de","addr:street":"Zerpenschleuser Straße","addr:housenumber":"34","addr:city":"Wandlitz","payment:cash":"yes","payment:maestro":"yes"}],
 ["node-10966440403",52.62068,13.3591,{"name":"Kräuterhof Lübars","shop":"farm","opening_hours":"Mo-Th 10:00-12:00,13:00-14:30; Fr 10:00-12:00","nahe":"Lübars"}],
 ["node-10979279091",52.55575,13.16383,{"operator":"Schule am Stadtrand / Grundschule am Wasserwerk","shop":"honey","craft":"beekeeper","opening_hours":"We,Fr 11:00-13:00","contact:phone":"+49 30 3083246","nahe":"Falkenhagener Feld"}],

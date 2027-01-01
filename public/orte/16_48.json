@@ -174,7 +174,7 @@
 ["way-25949682",48.21755,16.3769,{"name":"Karmelitermarkt","landuse":"retail","amenity":"marketplace","website":"https://www.wien.gv.at/freizeit/einkaufen/maerkte/lebensmittel/karmelitermarkt.html","nahe":"Leopoldstadt"}],
 ["way-268219376",48.04484,16.27755,{"name":"Weingut Biegler","craft":"winery","website":"http://www.weingut-biegler.at/","phone":"+43 2252 62196","email":"weingut.biegler@kabsi.at","addr:street":"Wienerstraße","addr:housenumber":"16-18","addr:city":"Gumpoldskirchen"}],
 ["way-29276030",48.17675,16.37647,{"name":"Viktor-Adler-Markt","landuse":"retail","amenity":"marketplace","opening_hours":"24/7","website":"https://www.wien.gv.at/freizeit/einkaufen/maerkte/lebensmittel/viktor-adler-markt.html","nahe":"Favoriten"}],
-["way-29320733",48.19835,16.36258,{"name":"Naschmarkt","amenity":"marketplace","nahe":"Wieden"}],
+["way-29320733",48.19835,16.36258,{"name":"Naschmarkt","amenity":"marketplace","website":"https://www.naschmarkt-vienna.com/","nahe":"Wieden"}],
 ["way-30995666",48.20271,16.39079,{"name":"Rochusmarkt","amenity":"marketplace","opening_hours":"Mo-Fr 06:00-19:30; Sa 06:00-17:00","website":"https://www.wien.gv.at/freizeit/einkaufen/maerkte/lebensmittel/rochusmarkt.html","nahe":"Landstraße"}],
 ["way-31832296",48.30234,16.40715,{"name":"Biohof N°5","operator":"Alexandra und Oliver Kaminek","shop":"farm","craft":"winery","opening_hours":"Tu 08:00-12:00, Fr 08:00-16:00, Sa 08:00-12:00; PH off","website":"https://wein.nummer5.at/ab-hof-verkauf/","phone":"+43660 21 996 31","addr:street":"Stammersdorfer Straße","addr:housenumber":"5","addr:city":"Wien"}],
 ["way-32841583",48.14731,16.17486,{"name":"Annahof","shop":"farm","organic":"yes","opening_hours":"Fr 09:00-18:00, Sa 09:00-13:00","nahe":"Laab im Walde"}],

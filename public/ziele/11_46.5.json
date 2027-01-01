@@ -1,6 +1,7 @@
 [
 ["node-1022947505",46.97969,11.07589,{"name":"Warenkarseitenspitze","natural":"peak","wikidata":"Q110303047"}],
 ["node-1027908529",46.9789,11.06404,{"name":"Hoher Nebelkogel","natural":"peak","wikidata":"Q1623921","wikipedia":"de:Hoher Nebelkogel"}],
+["node-10955434332",46.96699,11.0071,{"name":"Schwimmbad Riders In","leisure":"swimming_pool","access":"customers"}],
 ["node-11050973834",46.95687,11.0106,{"name":"Zielbereich Mountaincarttrecke/Rodelbahn","highway":"trailhead"}],
 ["node-11073228869",46.97656,11.10914,{"name":"Großer Isidor","natural":"peak","wikidata":"Q120975489"}],
 ["node-12457444366",46.87877,11.08882,{"name":"Äußere Schwenzerspitze","natural":"peak","wikidata":"Q31636337"}],
@@ -55,7 +56,7 @@
 ["node-338473511",46.99143,11.46046,{"name":"Kreuzjoch - Monte Croce","natural":"peak","wikidata":"Q21868702"}],
 ["node-410930695",46.96431,11.1538,{"name":"Zuckerhütl","natural":"peak","wikidata":"Q227875","wikipedia":"de:Zuckerhütl"}],
 ["node-411349841",46.96846,11.10862,{"name":"Schussgrubenkogel","natural":"peak","wikidata":"Q2252467","wikipedia":"de:Schußgrubenkogel"}],
-["node-4246197751",46.90975,11.05331,{"name":"Motorcycle Museum","tourism":"museum","wikidata":"Q66335196","wikipedia":"de:Top Mountain Motorcycle Museum","website":"https://www.crosspoint.tirol/","opening_hours":"Mo-Su 10:00-17:00"}],
+["node-4246197751",46.90975,11.05331,{"name":"Motorcycle Museum","tourism":"museum","wikidata":"Q66335196","wikipedia":"de:Top Mountain Motorcycle Museum","website":"https://www.crosspoint.tirol/","opening_hours":"Mo-Su 10:00-17:00","fee":"yes"}],
 ["node-471610086",46.99661,11.2467,{"name":"Innere Wetterspitze","natural":"peak","wikidata":"Q1664012","wikipedia":"de:Innere Wetterspitze"}],
 ["node-474425700",46.9727,11.43241,{"name":"Hoher Lorenzenberg - Monte San Lorenzo","natural":"peak","wikidata":"Q21873149"}],
 ["node-474425707",46.98354,11.3003,{"name":"Weißwandspitze - Parete Bianca","natural":"peak","wikidata":"Q2557370","wikipedia":"de:Weißwandspitze"}],
@@ -87,7 +88,8 @@
 ["node-9397521099",46.93931,11.01631,{"name":"Hoher Nachtberg","natural":"peak","wikidata":"Q1821739","wikipedia":"nl:Hoher Nachtberg"}],
 ["way-122431709",46.97215,11.06907,{"name":"Unterer Seekarsee","natural":"water","water":"lake","wikidata":"Q21865714"}],
 ["way-127050430",46.97653,11.21892,{"name":"Freiger See","natural":"water","water":"lake","wikidata":"Q71545905","wikipedia":"de:Freiger See"}],
-["way-156185060",46.90513,11.09732,{"name":"Passmuseum","tourism":"museum"}],
+["way-156185060",46.90513,11.09732,{"name":"Passmuseum","tourism":"museum","fee":"no"}],
+["way-75516972",46.9693,11.01113,{"name":"Freizeit Arena Sölden","leisure":"water_park","website":"https://www.freizeit-soelden.com/","opening_hours":"Mo-Su 11:00-21:00","sport":"swimming"}],
 ["way-84526429",46.94315,11.07422,{"name":"Wannenkarsee","natural":"water","water":"lake","wikidata":"Q21863850","wikipedia":"sv:Wannenkarsee"}],
 ["way-862768256",46.90409,11.09781,{"name":"Transit","tourism":"museum"}],
 ["way-88531610",46.97992,11.04807,{"name":"Unterer Laubkarsee","natural":"water","water":"lake","wikidata":"Q106973122"}]
