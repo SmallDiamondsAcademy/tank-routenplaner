@@ -28,8 +28,8 @@ export const THEMES = {
   bildung: { label: 'Culture', icon: '🏛️' }, familie: { label: 'Fun with kids', icon: '🎈' }, action: { label: 'Adventure', icon: '🧗' }, kurios: { label: 'Quirky', icon: '✨' },
 };
 
-// Altersgruppen wie in kinder-core.js, nur gefragt, wenn „Fun with kids“ gewählt ist.
-export const AGES = { klein: 'Up to 3', kita: '4 to 6', grund: '7 to 10', gross: '11 and up' };
+// Knopf für den Familientag. Altersgruppen wie in kinder-core.js; gezeigt wird nur, was für beide passt.
+export const FAMILY = { label: 'A day for my family', line: 'Fun for everyone, free places first', icon: '🎈', ages: ['kita', 'grund'] };
 
 const R = Math.PI / 180;
 /** Luftlinie in km, Punkte als [lng, lat]. */

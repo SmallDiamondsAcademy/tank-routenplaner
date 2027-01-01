@@ -1,5 +1,5 @@
 // Englischer Bereich: Oberfläche. Rechnen in core.js, Daten in data.js. Kein Name im Code: Er kommt mit dem persönlichen Link (hinter dem #).
-import { AGES, alongRoute, alwaysOpen, bankHoliday, chargesOn, dayChoices, FUELS, freeText, hint, hoursOn, isoDay, kindOf, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
+import { alongRoute, alwaysOpen, bankHoliday, chargesOn, dayChoices, FAMILY, FUELS, freeText, hint, hoursOn, isoDay, kindOf, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
 import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
 import { askFirst, firstSteps, installCard, linkManifest, standalone } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
@@ -57,18 +57,21 @@ function willkommen() {
 }
 
 // ---------- Kopf und Reiter ----------
+let familie = false; // Familientag: derselbe Planer wie „Days out“, aber ohne Frage nach der Stimmung
 const KOPF = {
   home: () => [phase() === 'before' && wish() ? 'New Year’s Eve' : new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), `Hi${read().name ? ` <em>${esc(read().name)}</em>` : ' there'}`, wish() || (bankHoliday(new Date()) ? `Today is ${bankHoliday(new Date())}.` : 'Where shall we go today?')],
-  drive: () => ['Drive', 'Save on fuel, eat well', ''], days: () => ['Days out', 'A day to remember', ''], gifts: () => ['Surprises', 'Made for you', ''],
+  drive: () => ['Drive', 'Save on fuel, eat well', ''], days: () => (familie ? ['Family day', FAMILY.label, FAMILY.line] : ['Days out', 'A day to remember', '']), gifts: () => ['Surprises', 'Made for you', ''],
 };
 function kopftext() { const [k, t, s] = KOPF[document.body.dataset.tab](); $('#kicker').textContent = k; $('#title').innerHTML = t; $('#sub').textContent = s; }
-function gehe(tab, merken = true) {
+function gehe(wohin, merken = true) {
+  const tab = wohin === 'family' ? 'days' : wohin;
+  if (tab === 'days') familientag(wohin === 'family');
   document.body.dataset.tab = tab;
   for (const p of document.querySelectorAll('.panel')) p.hidden = p.id !== tab;
   for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.go === tab));
   kopftext();
   kopfbild();
-  if (merken) history.replaceState(null, '', `${location.pathname}#${tab}`); // zuerst: die iPhone-Schritte setzen danach die volle Adresse
+  if (merken) history.replaceState(null, '', `${location.pathname}#${wohin}`); // zuerst: die iPhone-Schritte setzen danach die volle Adresse
   if (tab === 'home') zeigeStart();
   if (tab === 'gifts') zeigeGeschenke();
   scrollTo({ top: 0 });
@@ -86,6 +89,7 @@ function zeigeStart() {
   const neu = (read().gifts || []).find((x) => !x.opened && !locked(x.gift, heute()));
   $('#home').innerHTML = `${neu ? `<div class="win"><p class="eyebrow">Something arrived</p><h3>A surprise is waiting for you</h3><a class="go" href="/england/surprise#${esc(neu.code)}">Open it</a></div>` : ''}
     ${read().installLater ? '' : '<div id="install"></div>'}<div id="ny"></div><div id="extras"></div>
+    <button class="tile family" data-go="family"><span>${FAMILY.icon}</span><b><strong>${FAMILY.label}</strong><small>${FAMILY.line}</small></b><i></i></button>
     ${ABOUT()}
     <div class="tiles">
       <button class="tile" data-go="drive"><span>⛽</span><b><strong>I’m going for a drive</strong><small>The cheapest fuel on your way</small></b><i></i></button>
@@ -267,11 +271,22 @@ df.addEventListener('submit', async (e) => {
 const tf = $('#days-form');
 $('#when').insertAdjacentHTML('beforeend', dayChoices().map((d, i) => `<label class="pick"><input type="radio" name="day" value="${d.day}"${i ? '' : ' checked'}>${d.label}</label>`).join(''));
 $('#themes').insertAdjacentHTML('beforeend', Object.entries(THEMES).map(([k, t]) => `<label class="pick"><input type="checkbox" name="theme" value="${k}">${t.icon} ${t.label}</label>`).join(''));
-$('#ages').insertAdjacentHTML('beforeend', Object.entries(AGES).map(([k, t]) => `<label class="pick"><input type="checkbox" name="age" value="${k}">${t}</label>`).join(''));
 const mitKids = () => tf.querySelector('[value="familie"]').checked;
 const zeigeKids = () => { $('#kids').hidden = !mitKids(); };
 tf.addEventListener('change', zeigeKids);
 zeigeKids();
+function familientag(an) {
+  if (an === familie) return;
+  familie = an;
+  for (const x of tf.querySelectorAll('[name="theme"]')) x.checked = an && x.value === 'familie';
+  $('#themes').hidden = an;
+  $('.lead', tf).textContent = an ? 'Pick a day, and I’ll find the fun.' : 'Tell me what you feel like. I’ll find the rest.';
+  $('.primary', tf).textContent = an ? 'Plan our day' : 'Plan my day';
+  melde('#days-msg', '');
+  $('#days-out').innerHTML = '';
+  tour = null;
+  zeigeKids();
+}
 let tour = null;
 async function plane(neu) {
   const knopf = $('.primary', tf);
@@ -285,7 +300,7 @@ async function plane(neu) {
       const [shops, places] = await Promise.all([near('orte', [start.coord], 36), near('ziele', [start.coord], 36)]);
       tour = { start, shops: shops.items, places: places.items };
     }
-    const plan = planDay({ start: tour.start.coord, shops: tour.shops, places: tour.places, kids: { ages: [...tf.querySelectorAll('[name="age"]:checked')].map((x) => x.value), free: tf.free.checked }, day: tf.day.value, length: tf.length.value, themes: [...tf.querySelectorAll('[name="theme"]:checked')].map((x) => x.value), seen: read().shown || [] });
+    const plan = planDay({ start: tour.start.coord, shops: tour.shops, places: tour.places, kids: { ages: FAMILY.ages, free: tf.free.checked }, day: tf.day.value, length: tf.length.value, themes: [...tf.querySelectorAll('[name="theme"]:checked')].map((x) => x.value), seen: read().shown || [] });
     if (!plan.stopps.length) throw new Oops('I couldn’t find a good day for this. Try another mood, another day or an earlier start.');
     write({ shown: [...new Set([...plan.stopps.map((s) => s.item.id), ...(read().shown || [])])].slice(0, 80) });
     tour.plan = plan; tour.secret = tf.secret.checked; tour.offen = new Set();
@@ -342,5 +357,5 @@ function zeigeGeschenke() {
 document.body.dataset.light = light();
 $('#scene').style.height = '100%';
 const ziel = location.hash.slice(1);
-gehe(Object.hasOwn(KOPF, ziel) ? ziel : 'home', false);
+gehe(ziel === 'family' || Object.hasOwn(KOPF, ziel) ? ziel : 'home', false);
 willkommen();
