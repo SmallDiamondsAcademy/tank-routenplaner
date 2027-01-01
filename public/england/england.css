@@ -130,4 +130,4 @@ body[data-eve] .hero-text p:last-child { font: 500 1.35rem/1.35 var(--serif); ma
 /* Familientag: fällt auf der Startseite zuerst ins Auge */
 .tile.family em { display: inline-block; margin-bottom: .25rem; padding: .1rem .6rem; border-radius: 999px; background: var(--ink); color: var(--gold); font: 700 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .tile.family { margin-bottom: 1rem; border: 1.5px solid var(--amber); }
-#themes[hidden] { display: none; }
+#themes[hidden], #fun[hidden] { display: none; }

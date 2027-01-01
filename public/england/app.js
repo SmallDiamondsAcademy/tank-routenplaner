@@ -1,5 +1,5 @@
 // Englischer Bereich: Oberfläche. Rechnen in core.js, Daten in data.js. Kein Name im Code: Er kommt mit dem persönlichen Link (hinter dem #).
-import { alongRoute, alwaysOpen, bankHoliday, chargesOn, dayChoices, FAMILY, FUELS, freeText, hint, hoursOn, isoDay, kindOf, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
+import { alongRoute, alwaysOpen, bankHoliday, chargesOn, dayChoices, FAMILY, FUELS, FUN, freeText, hint, hoursOn, isoDay, kindOf, milesText, minutesText, missingFun, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
 import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
 import { askFirst, firstSteps, installCard, linkManifest, standalone } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
@@ -79,11 +79,11 @@ function gehe(wohin, merken = true) {
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) gehe(b.dataset.go); });
 
-const ABOUT = () => `<div class="card about"><p class="eyebrow">What is Goldroute?</p><h2>A feel-good package for your 2027</h2>
-  <p>I first built Goldroute for Germany. The part for England exists because of you. It isn’t public yet, so for now it’s just yours.</p>
-  <p>It’s here for the lovely things: a castle, a garden, a view worth the climb, a farm shop with something good to take home. Tell it how much time you have, and it plans a day out and shows you the way. It finds cheaper fuel, too.</p>
-  <p>And maybe it takes you to corners of your own country you haven’t seen yet. There are more than 10,000 places in it, all over England and beyond.</p>
-  <p>No plan, no rush. Just go whenever you feel like it.</p>${read().from ? `<p class="sign">${esc(read().from)}</p>` : ''}</div>`;
+const ABOUT = () => `<div class="card about"><p class="eyebrow">What is Goldroute?</p><h2>Your personal co-pilot</h2>
+  <p>Think of it as a co-pilot who works just for you. You say how much time you have, and it comes up with the ideas: a castle, a garden, a view worth the climb, a farm shop with something good to take home. Then it shows you the way and finds you cheaper fuel, too.</p>
+  <p><strong>New on board: the family day.</strong> Tell it what everyone fancies, big and small. Animals, splashing about, climbing, trains? It picks the places that fit and turns them into one day you’ll all remember. It goes for free places wherever it can.</p>
+  <p>It knows more than 10,000 places, all over England and beyond. I built this part because of you. It isn’t public yet, so for now it’s just yours.</p>
+  <p>No plan, no rush. Your co-pilot is ready whenever you are.</p>${read().from ? `<p class="sign">${esc(read().from)}</p>` : ''}</div>`;
 let anleitung = location.hash === '#install'; // vom Brief aus: gleich die Schritte zeigen
 function zeigeStart() {
   $('#title').innerHTML = KOPF.home()[1];
@@ -254,6 +254,7 @@ df.addEventListener('submit', async (e) => {
 const tf = $('#days-form');
 $('#when').insertAdjacentHTML('beforeend', dayChoices().map((d, i) => `<label class="pick"><input type="radio" name="day" value="${d.day}"${i ? '' : ' checked'}>${d.label}</label>`).join(''));
 $('#themes').insertAdjacentHTML('beforeend', Object.entries(THEMES).map(([k, t]) => `<label class="pick"><input type="checkbox" name="theme" value="${k}">${t.icon} ${t.label}</label>`).join(''));
+$('#fun').insertAdjacentHTML('beforeend', Object.entries(FUN).map(([k, t]) => `<label class="pick"><input type="checkbox" name="fun" value="${k}">${t.icon} ${t.label}</label>`).join(''));
 const mitKids = () => tf.querySelector('[value="familie"]').checked;
 const zeigeKids = () => { $('#kids').hidden = !mitKids(); };
 tf.addEventListener('change', zeigeKids);
@@ -263,6 +264,7 @@ function familientag(an) {
   familie = an;
   for (const x of tf.querySelectorAll('[name="theme"]')) x.checked = an && x.value === 'familie';
   $('#themes').hidden = an;
+  $('#fun').hidden = !an;
   $('.lead', tf).textContent = an ? 'Pick a day, and I’ll find the fun.' : 'Tell me what you feel like. I’ll find the rest.';
   $('.primary', tf).textContent = an ? 'Plan our day' : 'Plan my day';
   melde('#days-msg', '');
@@ -283,10 +285,11 @@ async function plane(neu) {
       const [shops, places] = await Promise.all([near('orte', [start.coord], 36), near('ziele', [start.coord], 36)]);
       tour = { start, shops: shops.items, places: places.items };
     }
-    const plan = planDay({ start: tour.start.coord, shops: tour.shops, places: tour.places, kids: { ages: FAMILY.ages, free: tf.free.checked }, day: tf.day.value, length: tf.length.value, themes: [...tf.querySelectorAll('[name="theme"]:checked')].map((x) => x.value), seen: read().shown || [] });
+    const fun = familie ? [...tf.querySelectorAll('[name="fun"]:checked')].map((x) => x.value) : [];
+    const plan = planDay({ start: tour.start.coord, shops: tour.shops, places: tour.places, kids: { ages: FAMILY.ages, free: tf.free.checked, fun }, day: tf.day.value, length: tf.length.value, themes: [...tf.querySelectorAll('[name="theme"]:checked')].map((x) => x.value), seen: read().shown || [] });
     if (!plan.stopps.length) throw new Oops('I couldn’t find a good day for this. Try another mood, another day or an earlier start.');
     write({ shown: [...new Set([...plan.stopps.map((s) => s.item.id), ...(read().shown || [])])].slice(0, 80) });
-    tour.plan = plan; tour.secret = tf.secret.checked; tour.offen = new Set();
+    tour.plan = plan; tour.fehlt = missingFun(fun, plan.stopps); tour.secret = tf.secret.checked; tour.offen = new Set();
     melde('#days-msg', '');
     zeigeTag();
     $('#days-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -299,6 +302,7 @@ function zeigeTag() {
   const stopps = plan.stopps.map((s, i) => ({ lat: s.item.lat, lng: s.item.lng, name: secret && !offen.has(i) ? `surprise ${i + 1}` : s.item.name }));
   if (start.here) stopps.push({ lat: start.coord[1], lng: start.coord[0], name: 'where you started' });
   $('#days-out').innerHTML = `<div class="card"><h2>${datum.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h2><p class="lead">Leave at ${plan.startUhr}, back around ${plan.ende}. About ${milesText(plan.km)}.</p>
+    ${tour.fehlt.length ? `<p class="msg">I couldn’t fit in ${tour.fehlt.map((x) => `“${x}”`).join(' and ')} this time.${tf.free.checked ? ' It may work if you allow places that charge.' : ' Another day might do it.'}</p>` : ''}
     ${frei ? `<p class="msg">It’s ${frei}. Many places keep different hours, so please check before you go.</p>` : ''}
     <ol class="day">${plan.stopps.map((s, i) => {
     const zu = secret && !offen.has(i);

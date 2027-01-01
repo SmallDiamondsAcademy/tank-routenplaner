@@ -58,7 +58,7 @@ export function sicherOffen(typ, item, datum) {
  * Erst nur mit Orten, die sicher offen sind; fehlt dann ein gewünschtes Thema, auch mit unbekannten Zeiten.
  * Passt das Thema neben den anderen Stopps nicht in die Zeit, hat es Vorrang: nur Orte, die dazugehören, ohne Hof.
  */
-export function ueberraschung({ start, hoefe = [], ziele = [], datum, dauer = 'tag', themen = [], gesehen = [], ausschluss = new Set(), rng = Math.random, now = new Date() }) {
+export function ueberraschung({ start, hoefe = [], ziele = [], datum, dauer = 'tag', themen = [], gesehen = [], wuensche = [], ausschluss = new Set(), rng = Math.random, now = new Date() }) {
   const ids = gueltigeThemen(themen);
   const { vorliebe, interessen, hofArten, mix } = mische(ids, dauer);
   const alt = new Set(gesehen);
@@ -80,7 +80,8 @@ export function ueberraschung({ start, hoefe = [], ziele = [], datum, dauer = 't
         if (nurKern && !ids.length) continue;
         const p = plan(faktor, streng, nurKern);
         if (!p.stopps.length) continue;
-        const fehlt = ohneTreffer(ids, p.stopps).length;
+        // wuensche: je Wunsch die passenden Sorten (`was`). Fehlt einer, sind auch Orte mit unbekannten Zeiten recht.
+        const fehlt = ohneTreffer(ids, p.stopps).length + wuensche.filter((w) => !p.stopps.some((s) => w.includes(s.item.was))).length;
         if (!best || fehlt < best.fehlt) best = { p, fehlt };
         if (!fehlt) break;
       }
