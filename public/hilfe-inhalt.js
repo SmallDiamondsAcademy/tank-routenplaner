@@ -95,6 +95,13 @@ export const BEREICHE = {
     tipp: 'Zu neugierig? Tippe ein Päckchen an, dann zeigt es sich sofort.',
     anker: 'ueberraschung', braucht: '#ueberraschung', los: { ereignis: 'tankplaner:ueberraschung' },
   },
+  kinder: {
+    titel: 'Erlebnistag für Kinder', kurz: 'Spielen, staunen, toben',
+    satz: 'Ein Tag, der zum Alter der Kinder und zum Wetter passt.',
+    schritte: ['Alter antippen, auch mehrere. Dazu drinnen oder draußen, Dauer und Tag.', '„Erlebnistag planen“: Ihr seht Orte, Uhrzeiten und was ihr einpacken solltet.', 'Gefällt etwas nicht? „Tauschen“ oder „Andere Idee“. Dann Live-Fahrt starten.'],
+    tipp: 'Mit „Als Überraschung für die Kinder“ bleiben die Ziele bis zur Ankunft geheim.',
+    anker: 'kinder', braucht: '#kinder', los: { ereignis: 'tankplaner:kinder' },
+  },
   verschenken: {
     titel: 'Zeit verschenken', kurz: 'Ein Ausflug als Geschenkkarte',
     satz: 'Verschenk einen gemeinsamen Tag statt noch eines Päckchens.',
@@ -153,7 +160,7 @@ export const BEREICHE = {
 /** Reihenfolge und Gruppen in der Übersicht. */
 export const GRUPPEN = [
   { titel: 'Unterwegs', bereiche: ['tanken', 'live', 'strecken', 'verkehr', 'ampel', 'wichtig', 'alarm', 'holland', 'auto'] },
-  { titel: 'Direkt vom Erzeuger', bereiche: ['einkauf', 'markt', 'ueberraschung', 'genuss', 'verschenken', 'hoftour', 'regional'] },
+  { titel: 'Direkt vom Erzeuger', bereiche: ['einkauf', 'markt', 'ueberraschung', 'kinder', 'genuss', 'verschenken', 'hoftour', 'regional'] },
   { titel: 'Rund um die App', bereiche: ['ersparnis', 'wuensche', 'app', 'sicherung'] },
 ];
 

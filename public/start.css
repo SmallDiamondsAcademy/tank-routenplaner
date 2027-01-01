@@ -1,4 +1,4 @@
-/* ---------- Startseite: Landschaft mit goldener Straße, Gruß, Frage und sechs Wünsche ---------- */
+/* ---------- Startseite: Landschaft mit goldener Straße, Gruß, Frage und sieben Wünsche ---------- */
 .top h1 a { color: inherit; text-decoration: none; }
 .brand img[data-zum-start] { cursor: pointer; }
 .zum-start { display: inline-flex; align-items: center; gap: .3rem; margin-top: .1rem; padding: .3rem .4rem .3rem 0; font-size: .82rem; font-weight: 600; color: var(--gold); text-decoration: none; }

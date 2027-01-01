@@ -48,7 +48,8 @@ for await (const roh of createInterface({ input: createReadStream(datei) })) {
   if (laden) {
     lege(orte, tile(lat, lng), ohneLeere({ ...basis, kind: laden, tel: String(t.phone || t['contact:phone'] || '').slice(0, 40), town: String(t['addr:city'] || t['addr:village'] || '').slice(0, 40), organic: /^(yes|only)$/.test(t.organic || '') }));
   } else {
-    lege(ziele, tile(lat, lng), ohneLeere({ ...basis, ...ziel, fame: fame(t), info: String(t.description || '').slice(0, 160) }));
+    const fee = { no: 'no', donation: 'no', yes: 'yes' }[t.fee];
+    lege(ziele, tile(lat, lng), ohneLeere({ ...basis, ...ziel, fee, fame: fame(t), info: String(t.description || '').slice(0, 160) }));
   }
 }
 

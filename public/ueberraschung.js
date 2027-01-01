@@ -227,6 +227,7 @@ function klick(e) {
   else if ('schenken' in b.dataset) verschenke(tour);
   else if ('alles' in b.dataset) {
     el.querySelector('#ub-ergebnis').hidden = true;
+    tour.bereich = null;
     zeigeTour(tour);
   }
 }

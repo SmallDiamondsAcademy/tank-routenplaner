@@ -5,6 +5,7 @@ export const BEREICHE = {
   hof: { wunsch: 'hof' },
   markt: { wunsch: 'markt' },
   ausflug: { wunsch: 'ausflug' },
+  kinder: { wunsch: 'kinder' },
   unterwegs: { wunsch: 'tanken' },
 };
 

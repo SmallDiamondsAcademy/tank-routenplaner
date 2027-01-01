@@ -5,7 +5,7 @@
 // Fertige Ausflüge kann man als Geschenkkarte verschicken (geschenk.js), geschenkte ab dem eigenen Start planen.
 // Gespeichert wird nur auf diesem Gerät: eingetippter Startort, Dauer, Tag und Interessen (nie der GPS-Standort).
 import { ARTEN as ERZEUGER, artIcon, artName, ortText } from './hof-arten.js';
-import { ARTEN, DAUER, HOF_ARTEN, MIT_ZEITEN, PAUSE_MINUTEN, ausflugTage, fernster, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
+import { ARTEN, DAUER, HOF_ARTEN, PAUSE_MINUTEN, ausflugTage, brauchtZeiten, fernster, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
 import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText } from './hof-core.js';
 import { ausHash, entpacke, packe, dauerText, themenText, mitFrischenDaten, umkreis } from './geschenk-core.js';
 import { verschenke } from './geschenk.js';
@@ -25,6 +25,7 @@ import { hofPfad } from './hof-seite-core.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
 import { ergaenzeLaden, ladenHinweisHtml, ladenHtml, ladenAn, schalterHtml } from './laden.js';
 import { saeuleText } from './laden-core.js';
+import { preisText } from './kinder-core.js';
 
 export const GENUSS_KEY = 'tankplaner-genuss';
 const GESCHENK_KEY = 'tankplaner-geschenk'; // sessionStorage: nur bis der Tab zugeht
@@ -245,6 +246,7 @@ async function plan(form) {
   if (dauer !== 'wochenende' && wann === 'datum' && !(f.datum.value >= isoTag(new Date()))) return status('Wähle ein Datum ab heute.', true);
   saveSaved({ start: gpsStart ? '' : f.start.value.trim(), region: f.region.value === STANDORT ? '' : f.region.value, dauer, wann, interessen: [...interessen], hofArten: [...hofArten] });
   await arbeite(async () => {
+    platziere(null);
     $('#genuss-result').hidden = true;
     status('Suche den Startort …');
     const start = await startOrt(form);
@@ -383,16 +385,18 @@ function aendere(i, art, id) {
 // ---------- Überraschungstag (Fenster „Lass dich leiten“ in ueberraschung.js) ----------
 
 // Rechnet einen Überraschungstag durch. `waehle(data)` liefert planen(faktor) aus den Orten der Gegend. → Tour wie `ergebnis`.
-export async function ueberrasche({ start, datum, dauer, km, themen, waehle, melde }) {
+// Für den Kindertag: `filter` sucht die Ziele aus, `waehlbar` sagt, was beim Tauschen in Frage kommt, `ort` den Bereich.
+export async function ueberrasche({ start, datum, dauer, km, themen, waehle, melde, filter = (z) => z, waehlbar = {}, ort: bereich = null }) {
   let tour = null;
   await exklusiv(async () => {
     $('#genuss-result').hidden = true;
     melde('Ich schaue mich in der Gegend um …');
     const auto = loadAuto();
     const data = await getJson(`/api/genuss?lat=${start.coord[1]}&lon=${start.coord[0]}&km=${km}&fuel=${auto.fuel}`);
+    data.ziele = filter(data.ziele || []);
     await ergaenzeLaden(data.hoflaeden, data.ziele);
     const raus = new Set();
-    ergebnis = { start, um: start.coord, tage: [{ stopps: [], datum }], auto, sprit: data.sprit, alle: data.hoflaeden || [], ziele: data.ziele || [], fehlt: data.fehlt || [], dauer, interessen: null, hofArten: null, raus, themen, geheim: true };
+    ergebnis = { start, um: start.coord, tage: [{ stopps: [], datum }], auto, sprit: data.sprit, alle: data.hoflaeden || [], ziele: data.ziele || [], fehlt: data.fehlt || [], dauer, interessen: null, hofArten: null, ...waehlbar, raus, themen, bereich, geheim: true };
     melde('Ich packe deine Überraschung …');
     ergebnis.tage[0] = await mitStrecke(waehle({ hoefe: ergebnis.alle, ziele: ergebnis.ziele, ausschluss: raus }));
     tour = ergebnis;
@@ -470,6 +474,7 @@ function setupEmpfang(g) {
     if (!text) return status('Gib einen Startort ein oder nimm deinen Standort.', true);
     const tag1 = form.elements.datum.value;
     arbeite(async () => {
+      platziere(null);
       $('#genuss-result').hidden = true;
       const tour = await planeGeschenk(g, gps || await ort(text), tag1);
       status('');
@@ -543,10 +548,11 @@ function stoppHtml(s, tag, datum) {
   return `${pause}<li class="genuss-stopp genuss-ziel">
     <div class="genuss-zeit">${esc(s.ankunft)}</div>
     <div>
-      <div class="hof-head"><strong>${a.icon} ${esc(it.name)}</strong> <span class="badge">${esc(it.was || a.label)}</span> ${offenSchild(s)}</div>
+      <div class="hof-head"><strong>${a.icon} ${esc(it.name)}</strong> <span class="badge">${esc(it.was || a.label)}</span> ${offenSchild(s)} ${preisText(it) ? `<span class="badge">${preisText(it)}</span>` : ''}</div>
       ${it.wissen ? `<div class="meta">${esc(it.wissen)}</div>` : it.beschreibung ? `<div class="meta">${esc(it.beschreibung)}</div>` : ''}
-      ${zeitenZeile(it, datum) || (it.art === 'burg' ? '<div class="meta">Von außen ansehen. Ob man hineinkommt, bitte vorher prüfen.</div>' : MIT_ZEITEN.has(it.art) ? '<div class="meta">Öffnungszeiten nicht bekannt, bitte vorher prüfen.</div>' : '')}
+      ${zeitenZeile(it, datum) || (it.art === 'burg' ? '<div class="meta">Von außen ansehen. Ob man hineinkommt, bitte vorher prüfen.</div>' : brauchtZeiten(it) ? '<div class="meta">Öffnungszeiten nicht bekannt, bitte vorher prüfen.</div>' : '')}
       ${ladenHtml(it)}
+      ${it.ab || it.wc ? `<div class="meta">${[it.ab && `Ab ${it.ab} Jahren`, it.wc && 'Toilette vorhanden'].filter(Boolean).join(' · ')}</div>` : ''}
       <div class="meta small">ca. ${s.bleibMin} Min${links.length ? ` · ${links.join(' · ')}` : ''}</div>
       ${knoepfe}
     </div></li>`;
@@ -564,12 +570,21 @@ function vorschlaegeHtml(i) {
       const zeit = zeitenAm(it, datum);
       const link = it.website ? `<a href="${esc(it.website)}" target="_blank" rel="noopener">Webseite</a>` : (!hof && wikiLink(it)) || kartenLinkHtml(it);
       return `<li><div><strong>${hof ? artIcon(it) : ARTEN[it.art]?.icon || '📍'} ${hof ? hofName(it) : esc(it.name)}</strong>
-        <div class="meta">${[esc(hof ? artName(it) : it.was || ARTEN[it.art]?.label), hof && esc(ortText(it)), zeit ? `offen: ${esc(zeit)}` : (hof || MIT_ZEITEN.has(it.art)) && 'Zeiten nicht bekannt', ladenAn() && it.laden?.fuss && '⚡ Laden zu Fuß erreichbar', link].filter(Boolean).join(' · ')}</div></div>
+        <div class="meta">${[esc(hof ? artName(it) : it.was || ARTEN[it.art]?.label), hof && esc(ortText(it)), zeit ? `offen: ${esc(zeit)}` : (hof || brauchtZeiten(it)) && 'Zeiten nicht bekannt', !hof && preisText(it), ladenAn() && it.laden?.fuss && '⚡ Laden zu Fuß erreichbar', link].filter(Boolean).join(' · ')}</div></div>
         <button type="button" class="ghost compact" data-aendern="dazu" data-tag="${i}" data-id="${esc(it.id)}" aria-label="${esc(it.name)} dazunehmen">Dazu</button></li>`;
     }).join('')}</ul></details>`;
 }
 
+// Das Ergebnis steht in dem Bereich, aus dem heraus geplant wurde: Genussrouten oder Erlebnistag für Kinder.
+function platziere(bereich) {
+  const ziel = (bereich && document.getElementById(bereich)) || $('#genuss');
+  if ($('#genuss-result').parentElement === ziel) return;
+  ziel.append($('#genuss-status'), $('#genuss-result'));
+  melden('tankplaner:genuss-ort', ziel.id);
+}
+
 function render({ springe = true } = {}) {
+  platziere(ergebnis.bereich);
   const out = $('#genuss-result');
   const { start, um, tage, auto, sprit, alle, fehlt, dauer, geschenk } = ergebnis;
   const d = DAUER[dauer];
@@ -599,7 +614,7 @@ function render({ springe = true } = {}) {
           ${kosten != null ? `<div><span class="big">${eur(kosten)}</span><span class="meta">Sprit</span></div>` : ''}
         </div>
         <p class="tour-home">${esc(t.startUhr)} Start: ${esc(start.label)}</p>
-        ${t.stopps.some((s) => s.typ === 'hof') ? '' : '<p class="meta">In dieser Tour ist kein Hof dabei: An diesem Tag hat keiner sicher offen, oder die Auswahl passt nicht.</p>'}
+        ${t.stopps.some((s) => s.typ === 'hof') || ergebnis.hofArten?.size === 0 ? '' : '<p class="meta">In dieser Tour ist kein Hof dabei: An diesem Tag hat keiner sicher offen, oder die Auswahl passt nicht.</p>'}
         <ol class="genuss-stopps">${t.stopps.map((s) => stoppHtml(s, i, t.datum)).join('')}</ol>
         <p class="tour-home">${esc(t.ende)} zurück: ${esc(start.label)}</p>
         ${vorschlaegeHtml(i)}
@@ -616,7 +631,7 @@ function render({ springe = true } = {}) {
       ${feste.map(({ hof: h, fest: f }) => `<p><strong>${esc(h.name)}</strong> ${h.ort ? `<span class="meta">${esc(h.ort)}</span>` : ''}<br>${esc(festZeile(f))}${f.text ? ` · <span class="meta">${esc(f.text)}</span>` : ''}</p>`).join('')}</div>` : ''}
     <p class="meta">Die Fahrzeiten kommen aus der Strecke, die Aufenthalte sind typische Werte. Höfe und Museen, die bei deiner Ankunft sicher zu haben, plant die App nicht ein, auch an Feiertagen. Öffnungszeiten kleiner Höfe trotzdem bitte vorher prüfen.
       Die App wählt Höfe nach Besonderheit (Hoffest, Saison-Special, eigene Preisliste, Bio) und Ausflugsziele nach Bekanntheit und kurzem Umweg.
-      Keine Handelsketten, keine Freizeitparks.
+      Keine Handelsketten. Freizeitparks und Schwimmbäder kommen nur vor, wenn du „Für Kinder“ wählst.
       ${fehlt.includes('kultur') && fehlt.includes('natur') ? 'Ausflugsziele waren gerade nicht abrufbar, deshalb nur Höfe. ' : fehlt.includes('kultur') || fehlt.includes('natur') ? 'Ein Teil der Ausflugsziele war gerade nicht abrufbar. ' : ''}${fehlt.includes('hoefe') ? 'Hofläden aus OpenStreetMap waren gerade nicht abrufbar. ' : ''}
       Daten aus OpenStreetMap und von Höfen, die sich selbst eingetragen haben.</p>
     ${ladenHinweisHtml()}`;
