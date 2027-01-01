@@ -70,11 +70,12 @@ for (const [k, l] of ziele) {
   const n = {};
   const da = new Set();
   ziele.set(k, l.sort((a, b) => (b.fame || 0) - (a.fame || 0)).filter((z) => {
+    const sorte = z.kind === 'kinder' ? z.what : z.kids ? 'kids-museum' : z.kind; // jede Sorte für Kinder zählt für sich
     const name = `${z.kind}:${z.name.toLowerCase()}`; // Seen und Parks bestehen oft aus vielen Teilen
     if (da.has(name)) return false;
     da.add(name);
-    n[z.kind] = (n[z.kind] || 0) + 1;
-    return n[z.kind] <= JE_ART;
+    n[sorte] = (n[sorte] || 0) + 1;
+    return n[sorte] <= JE_ART;
   }));
 }
 schreibe('orte', orte, 1000);

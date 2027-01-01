@@ -32,6 +32,8 @@ jobs:
               nwr/tourism=viewpoint,museum nwr/historic=castle,fort,monastery,city_gate,tower,ruins nwr/waterway=waterfall wr/water=lake,reservoir wr/leisure=nature_reserve n/natural=peak,cave_entrance n/highway=trailhead \
               nwr/man_made=lighthouse,windmill,watermill,tower nwr/tourism=attraction,zoo nwr/leisure=park,garden,ice_rink,miniature_golf,escape_game,trampoline_park \
               nwr/garden:type=botanical 'nwr/sport=*climbing_adventure*' 'nwr/sport=*karting*' 'nwr/sport=*canoe*' nwr/attraction=summer_toboggan w/aerialway=zip_line \
+              nwr/leisure=playground,indoor_play,water_park 'nwr/sport=*swimming*' nwr/leisure=swimming_pool nwr/tourism=theme_park,aquarium nwr/zoo nwr/amenity=planetarium w/railway=miniature \
+              'nwr/name=*arfuß*' 'nwr/name=*arfuss*' 'nwr/name=*rlebnispfad*' 'nwr/name=*ichtelpfad*' 'nwr/name=*ärchenpfad*' \
               'nwr/product=*firewood*' 'nwr/produce=*firewood*' 'nwr/name=*rennholz*' 'nwr/name=*aminholz*' 'nwr/name=*randhout*' 'nwr/name=*aardhout*'
             rm land.pbf
             osmium export --no-progress -O -u type_id -f geojsonseq -o "$land.geojsonseq" klein.pbf
@@ -45,4 +47,4 @@ jobs:
           git add public/orte public/ziele
           git diff --cached --quiet && exit 0
           git commit -m 'Kartendaten aus OpenStreetMap erneuert'
-          git push
+          git pull --rebase && git push
