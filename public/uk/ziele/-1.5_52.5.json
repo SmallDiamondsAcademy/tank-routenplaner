@@ -62,10 +62,6 @@
 {"id":"n8881037355","name":"South Viewing Platform","lat":52.98725,"lng":-1.08125,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n8944837474","name":"Portland Baths","lat":52.94066,"lng":-1.14187,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"n9439864688","name":"Bennerley Viaduct","lat":52.99003,"lng":-1.29366,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n9834269003","name":"Training Pool","lat":52.94775,"lng":-1.1383,"kind":"kinder","what":"Swimming pool","fame":0},
-{"id":"n9834269004","name":"Indoor Pool","lat":52.94774,"lng":-1.13794,"kind":"kinder","what":"Swimming pool","fame":0},
-{"id":"n9834322361","name":"Learner Pool","lat":52.92292,"lng":-1.14506,"kind":"kinder","what":"Swimming pool","fame":0},
-{"id":"n9834322362","name":"Main Pool","lat":52.92293,"lng":-1.14467,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w102534533","name":"Leicester Leys Leisure Centre","lat":52.66759,"lng":-1.16591,"web":"https://www.leicester.gov.uk/leisure-and-culture/sport-and-leisure/sports-and-leisure-centres/leicester-leys-leisure-centre/","kind":"kinder","what":"Swimming pool","fame":0.5},
 {"id":"w1054876732","name":"Narborough Bog","lat":52.57489,"lng":-1.19149,"kind":"natur","what":"Nature reserve","fame":0.5},
 {"id":"w105957321","name":"Shardlow Heritage Centre","lat":52.86823,"lng":-1.34527,"kind":"museum","what":"Museum","fame":1.5},
@@ -186,7 +182,6 @@
 {"id":"w876389597","name":"Vernon Street Prison (County Gaol)","lat":52.92355,"lng":-1.49136,"kind":"burg","what":"Castle","fame":0.5},
 {"id":"w882013354","name":"New Parks Adventure Playground","lat":52.64121,"lng":-1.1818,"kind":"kinder","what":"Adventure playground","fame":0},
 {"id":"w89673799","name":"Leicester Museum and Art Gallery","lat":52.62895,"lng":-1.12792,"hours":"Mo-Fr 11:00-16:30; Sa,Su 11:00-17:00","web":"https://www.leicestermuseums.org/museum-art-gallery/","kind":"museum","what":"Museum","fee":"no","fame":4},
-{"id":"w96243363","name":"Paddling Pool","lat":52.93304,"lng":-1.14542,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w973511129","name":"Braunstone Adventure Playground","lat":52.62975,"lng":-1.18145,"kind":"kinder","what":"Adventure playground","fame":0},
 {"id":"w98339494","name":"Cotgrave Leisure Centre","lat":52.90865,"lng":-1.03396,"web":"http://www.leisurecentre.com/cotgrave-leisure-centre","kind":"kinder","what":"Swimming pool","fame":0.5}
 ]

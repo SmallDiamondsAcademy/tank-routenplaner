@@ -1,7 +1,6 @@
 [
 {"id":"a17211629","name":"Hastings Country Park","lat":50.86809,"lng":0.6262,"web":"https://www.hastings.gov.uk/community_living/places_spaces_facilities/allotments_parks_beaches/countryside/hcp_nature/","kind":"natur","what":"Nature reserve","fame":3.5},
 {"id":"a26353587","name":"Combe Valley Countryside Park","lat":50.85803,"lng":0.50591,"web":"http://combevalleycountrysidepark.com/","kind":"natur","what":"Nature reserve","fame":1},
-{"id":"a2900659752","name":"Action Water Sports","lat":50.93949,"lng":0.9083,"kind":"kinder","what":"Water park","fame":0},
 {"id":"a38409827","name":"Flatroper's Wood","lat":50.97665,"lng":0.65226,"kind":"natur","what":"Nature reserve","fame":3},
 {"id":"a854110834","name":"Lydd Town Museum","lat":50.94942,"lng":0.90556,"kind":"museum","what":"Museum","fame":1.5},
 {"id":"n1120206649","name":"Hanson ARC Hide","lat":50.93872,"lng":0.93983,"kind":"aussicht","what":"Viewpoint","fame":0},
@@ -56,7 +55,6 @@
 {"id":"w83151732","name":"Blue Reef Aquarium","lat":50.856,"lng":0.59621,"kind":"tiere","what":"Aquarium","fame":3},
 {"id":"w83151764","name":"Hastings Fishermen's Museum","lat":50.85604,"lng":0.59525,"kind":"museum","what":"Museum","fee":"no","fame":3},
 {"id":"w83151779","name":"Hastings Miniature Railway","lat":50.8554,"lng":0.59142,"kind":"kinder","what":"Miniature railway","summer":true,"fame":3},
-{"id":"w836146448","name":"Swimming Pool","lat":50.95866,"lng":0.96247,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w837480366","name":"Ray Parkes Hide","lat":50.92843,"lng":0.76007,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"w911895734","name":"Hastings Museum and Art Gallery","lat":50.85632,"lng":0.5711,"web":"https://www.hmag.org.uk/","kind":"museum","what":"Museum","fame":3.5}
 ]

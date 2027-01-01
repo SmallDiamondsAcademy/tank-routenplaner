@@ -144,7 +144,6 @@
 {"id":"w667548574","name":"Fun Park","lat":53.43252,"lng":-1.3446,"kind":"kinder","what":"Family park","summer":true,"fame":0},
 {"id":"w684871942","name":"Aston-cum-Aughton Leisure Centre","lat":53.36822,"lng":-1.32308,"web":"http://www.aston-cum-aughtonleisurecentre.co.uk/","kind":"kinder","what":"Swimming pool","fame":0.5},
 {"id":"w701308118","name":"Rosehill Victoria Park Railway","lat":53.4707,"lng":-1.3424,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
-{"id":"w711981757","name":"Rollercoaster","lat":53.10867,"lng":-1.06681,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
 {"id":"w72711205","name":"Heeley Swimming Baths","lat":53.35892,"lng":-1.47932,"hours":"Mo 07:00-21:00; Tu-We 07:00-21:30; Th 07:00-21:00; Fr 07:00-21:30; Sa 07:00-17:00; Su 07:00-15:00","kind":"kinder","what":"Swimming pool","fame":0.5},
 {"id":"w746356093","name":"Adventure Playground","lat":53.36564,"lng":-1.47563,"kind":"kinder","what":"Adventure playground","fame":0},
 {"id":"w766643995","name":"Welbeck Abbey","lat":53.26231,"lng":-1.15648,"kind":"kurios","what":"Local gem","fame":3.5},

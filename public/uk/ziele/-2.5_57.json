@@ -30,7 +30,6 @@
 {"id":"n6555005088","name":"Vertigo Aerial Assault Course","lat":57.15137,"lng":-2.07928,"kind":"action","what":"Treetop adventure","summer":true,"fame":0},
 {"id":"n6567878430","name":"Falls of Feugh","lat":57.04488,"lng":-2.49293,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n6574528547","name":"Blairs Museum","lat":57.09887,"lng":-2.19466,"web":"https://www.blairsmuseum.com/visit/blairs-museum/","kind":"museum","what":"Museum","fee":"yes","fame":3.5},
-{"id":"n6741935085","name":"Gruffalo","lat":57.13871,"lng":-2.17864,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"n8829342136","name":"Sculpture Trail","lat":57.13952,"lng":-2.18266,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"w100711705","name":"The Gordon Highlanders Museum","lat":57.13751,"lng":-2.14639,"web":"https://www.gordonhighlanders.com/","kind":"museum","what":"Museum","fee":"yes","fame":3.5},
 {"id":"w1049373242","name":"Innoflate","lat":57.15182,"lng":-2.0789,"hours":"Su-Th 10:00-20:00; Fr-Sa 10:00-21:00","web":"https://innoflate.co.uk/aberdeen/","kind":"action","what":"Trampoline park","fame":1},

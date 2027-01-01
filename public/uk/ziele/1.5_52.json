@@ -31,7 +31,6 @@
 {"id":"w1210055656","name":"Dummy Grid","lat":52.4351,"lng":1.60072,"kind":"action","what":"Karting","fame":0},
 {"id":"w130420759","name":"Ellough Park Raceway","lat":52.43401,"lng":1.60125,"web":"https://www.elloughpark.co.uk/","kind":"action","what":"Karting","fame":0.5},
 {"id":"w130420760","name":"Pit Lane","lat":52.43474,"lng":1.6014,"kind":"action","what":"Karting","fame":0},
-{"id":"w141686731","name":"Chapel Barn Lodges","lat":52.174,"lng":1.57729,"kind":"kinder","what":"Water park","fame":0},
 {"id":"w144168614","name":"Orford Castle","lat":52.09429,"lng":1.53073,"kind":"burg","what":"Castle","fame":4.5},
 {"id":"w150217584","name":"Dunwich Museum","lat":52.27749,"lng":1.63051,"hours":"Mo-Su 11:30-16:30","web":"https://www.dunwichmuseum.org.uk/","kind":"museum","what":"Museum","fee":"no","fame":2.5},
 {"id":"w170088680","name":"The Rig","lat":52.45927,"lng":1.56234,"kind":"kinder","what":"Indoor play","fame":1.5},

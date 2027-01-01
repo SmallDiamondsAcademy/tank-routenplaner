@@ -185,12 +185,5 @@
 {"id":"w93329256","name":"Calder House","lat":55.88944,"lng":-3.48441,"kind":"burg","what":"Castle","fame":3},
 {"id":"w98616658","name":"Old Stockbridge Market Entrance","lat":55.95796,"lng":-3.2072,"kind":"kurios","what":"Local gem","fame":2},
 {"id":"w99497985","name":"Newbattle Abbey","lat":55.88274,"lng":-3.06716,"kind":"kurios","what":"Local gem","fame":2},
-{"id":"w997896675","name":"Almondell Circuit","lat":55.91674,"lng":-3.46903,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
-{"id":"w997896677","name":"Comrie Circuit","lat":55.91637,"lng":-3.46823,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
-{"id":"w997896682","name":"Newliston Circuit","lat":55.91674,"lng":-3.46768,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
-{"id":"w997896686","name":"Blyth Bridge","lat":55.91675,"lng":-3.46733,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
-{"id":"w997896688","name":"Five Sisters Bridge","lat":55.91691,"lng":-3.46694,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
-{"id":"w997896697","name":"Oban Loop","lat":55.91665,"lng":-3.46623,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
-{"id":"w99889822","name":"HMY Britannia","lat":55.98215,"lng":-3.17731,"hours":"Nov-Dec,Jan-Mar 10:00-17:00; Apr-Aug 09:30-18:00; Sep 10:00-18:00; Oct 10:00-17:30","web":"https://www.royalyachtbritannia.co.uk/","kind":"museum","what":"Museum","fee":"yes","fame":4},
-{"id":"w998992772","name":"Roman Camp No.7 Tunnel","lat":55.91623,"lng":-3.46649,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0}
+{"id":"w99889822","name":"HMY Britannia","lat":55.98215,"lng":-3.17731,"hours":"Nov-Dec,Jan-Mar 10:00-17:00; Apr-Aug 09:30-18:00; Sep 10:00-18:00; Oct 10:00-17:30","web":"https://www.royalyachtbritannia.co.uk/","kind":"museum","what":"Museum","fee":"yes","fame":4}
 ]

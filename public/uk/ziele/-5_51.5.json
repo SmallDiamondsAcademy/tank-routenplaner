@@ -1,6 +1,5 @@
 [
 {"id":"a13405707","name":"Manorbier Castle","lat":51.64547,"lng":-4.79966,"kind":"burg","what":"Castle","fame":3},
-{"id":"n12120970801","name":"Vintage Funfair","lat":51.74372,"lng":-4.7321,"kind":"kinder","what":"Family park","summer":true,"fame":0},
 {"id":"n12120970853","name":"Soft Play","lat":51.74362,"lng":-4.73296,"kind":"kinder","what":"Indoor play","fame":0},
 {"id":"n12120995223","name":"Red Panda","lat":51.7453,"lng":-4.73748,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n12120995225","name":"Meerkat","lat":51.74456,"lng":-4.73539,"kind":"aussicht","what":"Viewpoint","fame":0},
@@ -30,7 +29,6 @@
 {"id":"w1355689679","name":"Penrhos Cottage","lat":51.89802,"lng":-4.76077,"web":"https://www.visitpembrokeshire.com/attraction-listing/penrhos-cottage","kind":"museum","what":"Museum","fame":2},
 {"id":"w1465339376","name":"Tŷ Canol National Nature Reserve","lat":51.99694,"lng":-4.77989,"kind":"natur","what":"Nature reserve","fame":0.5},
 {"id":"w1493746576","name":"Broad Haven South","lat":51.60902,"lng":-4.92003,"kind":"wasser","what":"Beach","fame":3},
-{"id":"w168970720","name":"Blue Lagoon","lat":51.78119,"lng":-4.8001,"kind":"kinder","what":"Water park","fame":3},
 {"id":"w187007958","name":"Freshwater East","lat":51.64385,"lng":-4.86134,"kind":"wasser","what":"Beach","fame":3},
 {"id":"w195551073","name":"Narberth Castle","lat":51.79635,"lng":-4.74248,"kind":"burg","what":"Castle","fame":3},
 {"id":"w217817679","name":"Priordy Hwlffordd","lat":51.79819,"lng":-4.96429,"kind":"burg","what":"Ruins","fame":4.5},

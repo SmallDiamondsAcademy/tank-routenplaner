@@ -54,7 +54,6 @@
 {"id":"n8750100726","name":"Mental Health Muesum","lat":53.69742,"lng":-1.49359,"hours":"Tu-Th 13:00-16:00","web":"https://www.southwestyorkshire.nhs.uk/mental-health-museum/home/","kind":"museum","what":"Museum","fee":"no","fame":2.5},
 {"id":"w1029521653","name":"Shake Rattle & Roll","lat":53.69494,"lng":-1.29945,"kind":"kinder","what":"Indoor play","fame":0},
 {"id":"w1065794343","name":"Web Adventure Park","lat":53.99762,"lng":-1.08905,"web":"https://webadventurepark.co.uk/","kind":"kinder","what":"Family park","summer":true,"fame":0.5},
-{"id":"w1102818827","name":"Ramp to Fairy Trail","lat":53.97042,"lng":-1.0728,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"w1117609961","name":"Dandy Mill","lat":53.70181,"lng":-1.2936,"kind":"kurios","what":"Windmill","fame":1.5},
 {"id":"w1125235305","name":"York Castle Museum","lat":53.95518,"lng":-1.0785,"web":"https://www.yorkcastlemuseum.org.uk/","kind":"museum","what":"Museum","fee":"yes","fame":3.5},
 {"id":"w116946923","name":"Pontefract Castle","lat":53.69542,"lng":-1.30399,"hours":"Mo-Fr 08:30-16:30; Sa-Su 09:30-16:30","web":"https://www.wakefield.gov.uk/museums-and-castles/pontefract-castle","kind":"burg","what":"Castle","fame":4},

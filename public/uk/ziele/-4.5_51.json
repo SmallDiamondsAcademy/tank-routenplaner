@@ -19,7 +19,6 @@
 {"id":"w130683969","name":"Rock Pool","lat":51.04082,"lng":-4.24308,"web":"https://www.visitwestwardho.co.uk/Westward-Ho!-Rock-Sea-Pool","kind":"kinder","what":"Swimming pool","fee":"no","fame":3.5,"info":"seawater pool"},
 {"id":"w163929134","name":"Combe Martin Wildlife and Dinosaur Park","lat":51.1887,"lng":-4.00426,"hours":"Mar 25-Nov 03 10:00-17:00","web":"https://cmwdp.co.uk/","kind":"kinder","what":"Family park","summer":true,"fee":"yes","fame":1},
 {"id":"w169586912","name":"Burton at Bideford","lat":51.02127,"lng":-4.20514,"web":"https://www.burtonartgallery.co.uk/","kind":"museum","what":"Museum","fee":"no","fame":2},
-{"id":"w169586913","name":"Paddling Pool","lat":51.02191,"lng":-4.20388,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w169586914","name":"Victoria Park","lat":51.02232,"lng":-4.20444,"kind":"park","what":"Park","fame":3},
 {"id":"w222041176","name":"Torridge Pool","lat":51.03942,"lng":-4.20912,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w234829664","name":"Clovelly Court Gardens","lat":51.00031,"lng":-4.40969,"kind":"park","what":"Garden","fame":0.5},

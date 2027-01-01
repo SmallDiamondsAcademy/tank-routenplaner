@@ -13,7 +13,6 @@
 {"id":"n8465615171","name":"Backburn waterfall","lat":54.88506,"lng":-3.70175,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n9172083318","name":"Threave Garden (NTS)","lat":54.92484,"lng":-3.94868,"kind":"park","what":"Garden","fame":3.5},
 {"id":"n9180377507","name":"Seabird viewpoint","lat":54.51159,"lng":-3.6383,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"w119050052","name":"Swimming Pool","lat":54.94187,"lng":-3.92718,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w149399601","name":"Copeland Pool","lat":54.53672,"lng":-3.55326,"web":"http://www.northcountryleisure.org.uk/copeland/copeland-pool-and-fitness-centre","kind":"kinder","what":"Swimming pool","fame":0.5},
 {"id":"w191555504","name":"New Abbey Corn Mill","lat":54.97997,"lng":-3.62304,"web":"https://www.historicenvironment.scot/visit-a-place/places/new-abbey-corn-mill/overview/","kind":"museum","what":"Museum","fame":2},
 {"id":"w191743471","name":"Sweetheart Abbey","lat":54.98009,"lng":-3.61892,"web":"http://www.historic-scotland.gov.uk/propertyoverview.htm?PropID=pl_283","kind":"kurios","what":"Local gem","fee":"yes","fame":4},

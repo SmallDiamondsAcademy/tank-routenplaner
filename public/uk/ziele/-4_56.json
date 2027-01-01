@@ -39,7 +39,6 @@
 {"id":"w1040506119","name":"Glen's Adventure Park","lat":56.38811,"lng":-3.84209,"kind":"kinder","what":"Adventure playground","fame":0},
 {"id":"w1069928464","name":"Castle Cluggy","lat":56.3886,"lng":-3.88089,"kind":"burg","what":"Castle","fame":3},
 {"id":"w1181093944","name":"Falkirk Wheel mini golf","lat":56.00104,"lng":-3.84291,"kind":"action","what":"Mini golf","summer":true,"fee":"yes","fame":0},
-{"id":"w1190199230","name":"Path through Gruffalo Wood","lat":56.40432,"lng":-3.98573,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"w121591591","name":"Polmaise Colliery Museum","lat":56.10216,"lng":-3.86961,"kind":"museum","what":"Museum","fame":0},
 {"id":"w1278615830","name":"Knock of Crieff","lat":56.38495,"lng":-3.83547,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"w130876038","name":"Cultybraggan Camp","lat":56.35598,"lng":-3.99427,"kind":"kurios","what":"Local gem","fame":3.5},

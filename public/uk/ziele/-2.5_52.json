@@ -25,7 +25,6 @@
 {"id":"n3053244065","name":"The George Marshall Medical Museum","lat":52.19214,"lng":-2.1839,"hours":"Mo-Fr 09:00-17:00","web":"https://medicalmuseum.org.uk/georgemarshallmuseum","kind":"museum","what":"Museum","fee":"no","fame":2.5},
 {"id":"n3504165797","name":"Making Waves Swimming Pool","lat":52.32079,"lng":-2.05836,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"n4814438871","name":"Canal Heritage Room","lat":52.33668,"lng":-2.27913,"kind":"museum","what":"Museum","fame":0},
-{"id":"n4879537705","name":"Climbing Frame","lat":52.3391,"lng":-2.2851,"kind":"kinder","what":"Family park","summer":true,"fame":0},
 {"id":"n4949858156","name":"Toposcope","lat":52.19108,"lng":-2.44482,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n5160249441","name":"Karting Worcester","lat":52.15728,"lng":-2.16162,"kind":"action","what":"Karting","fame":0},
 {"id":"n5636612378","name":"Worcestershire County Museum","lat":52.33921,"lng":-2.24195,"web":"https://www.museumsworcestershire.org.uk/museums/county-museum-hartlebury/","kind":"museum","what":"Museum","fame":3.5},

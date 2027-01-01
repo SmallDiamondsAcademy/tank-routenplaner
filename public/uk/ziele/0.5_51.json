@@ -6,7 +6,6 @@
 {"id":"a6349039","name":"Rochester Castle","lat":51.38999,"lng":0.50153,"web":"https://www.english-heritage.org.uk/visit/places/rochester-castle/","kind":"burg","what":"Castle","fame":5.5,"info":"Rochester Castle, a historic Norman fortress in Kent, England, was built in 1127. Its impressive stone keep exemplifies medieval architecture. The castle played"},
 {"id":"a913618370","name":"The South East Romany Museum","lat":51.1728,"lng":0.51501,"web":"http://www.mardenhistory.org.uk/home/?page_id=1338","kind":"museum","what":"Museum","fame":0.5},
 {"id":"n10731185290","name":"Pressure Point","lat":51.14986,"lng":0.87008,"kind":"action","what":"Escape room","fame":0},
-{"id":"n10972357122","name":"Swimming Pool","lat":51.39583,"lng":0.92021,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"n11165807806","name":"Shades house","lat":51.46609,"lng":0.53139,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n1119285230","name":"Tenterden District Museum","lat":51.06822,"lng":0.68461,"web":"https://tenterdenmuseum.co.uk/","kind":"museum","what":"Museum","fee":"yes","fame":2},
 {"id":"n1119291627","name":"Lashenden Air Warfare Museum","lat":51.15336,"lng":0.64664,"web":"http://www.lashendenairwarfaremuseum.co.uk/","kind":"museum","what":"Museum","fame":3.5},

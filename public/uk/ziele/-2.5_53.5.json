@@ -88,7 +88,6 @@
 {"id":"w4701234","name":"Brushes Clough Reservoir","lat":53.585,"lng":-2.06806,"kind":"wasser","what":"Lake","fame":3},
 {"id":"w4716592","name":"Heaton Park","lat":53.53461,"lng":-2.25421,"hours":"sunrise-sunset","web":"https://www.manchester.gov.uk/heaton-park","kind":"park","what":"Park","fame":4,"info":"Heaton Park is one of the great 18th century landscape parks of North West England and one of the biggest municipal parks in Europe. It was home to the Egerton "},
 {"id":"w4716596","name":"Heaton Park Reservoir","lat":53.54133,"lng":-2.2629,"kind":"wasser","what":"Lake","fame":3},
-{"id":"w486643267","name":"Heaton Park Fair Ground","lat":53.53024,"lng":-2.25921,"kind":"kinder","what":"Family park","summer":true,"fame":0},
 {"id":"w486644268","name":"Western Pleasure Grounds","lat":53.53603,"lng":-2.25656,"kind":"park","what":"Garden","fame":0.5,"info":"In the 1800's this was an area with flower gardens, ponds and two summerhouses where the family could find peace and quiet. It has now been restored to its 18th"},
 {"id":"w486787013","name":"Colonnade from Manchester Town Hall","lat":53.52883,"lng":-2.25755,"kind":"aussicht","what":"Viewpoint","fame":0,"info":"Originally built at the front of the Old Town Hall in King Street in 1824, the Town Hall Colonnade was moved here in 1912."},
 {"id":"w4960751","name":"Crumpsall Park","lat":53.51584,"lng":-2.23382,"kind":"park","what":"Park","fame":3},

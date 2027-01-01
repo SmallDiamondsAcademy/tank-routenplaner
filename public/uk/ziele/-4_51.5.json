@@ -13,7 +13,6 @@
 {"id":"n1172825817","name":"Garth Hill","lat":51.60083,"lng":-3.62841,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n1177754374","name":"Bwlch Mountain","lat":51.64031,"lng":-3.53408,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n11929491670","name":"Escape Games","lat":51.50604,"lng":-3.5775,"kind":"action","what":"Escape room","fame":0},
-{"id":"n12071965814","name":"Spring Valley Watersports centre","lat":51.7283,"lng":-3.66318,"web":"https://springvalleylakes.co.uk/","kind":"kinder","what":"Water park","fame":0.5},
 {"id":"n1332797599","name":"Peregine Ridge","lat":51.68136,"lng":-3.6436,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n14024652701","name":"Swansea Bus Museum & Transport Heritage Centre","lat":51.65474,"lng":-3.90371,"hours":"We, Sa 11:00-15:00","kind":"museum","what":"Museum","kids":true,"fame":0.5},
 {"id":"n14332046595","name":"Breakout Live Swansea","lat":51.6207,"lng":-3.94641,"web":"https://www.breakoutswansea.com/","kind":"action","what":"Escape room","fame":0.5},

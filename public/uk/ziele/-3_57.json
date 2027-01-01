@@ -33,7 +33,6 @@
 {"id":"w196769301","name":"The Bus Collection At Alford","lat":57.23233,"lng":-2.69896,"kind":"museum","what":"Museum","fame":0},
 {"id":"w221846437","name":"Leith Hall","lat":57.35625,"lng":-2.7648,"kind":"burg","what":"Castle","fame":3},
 {"id":"w221850475","name":"Leith Hall Gardens","lat":57.35744,"lng":-2.76726,"kind":"park","what":"Garden","fame":0.5},
-{"id":"w281102797","name":"Swimming Pool","lat":57.44983,"lng":-2.78205,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w390958280","name":"Castle Forbes","lat":57.26115,"lng":-2.62897,"web":"https://www.castle-forbes.com/","kind":"burg","what":"Castle","fame":3.5},
 {"id":"w486040737","name":"Bellfield Amusements","lat":57.05021,"lng":-2.5001,"kind":"kinder","what":"Family park","summer":true,"fame":0},
 {"id":"w5043046","name":"Loch Davan","lat":57.09484,"lng":-2.92236,"kind":"wasser","what":"Lake","fame":3},

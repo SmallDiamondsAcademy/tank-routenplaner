@@ -60,6 +60,5 @@
 {"id":"w623801862","name":"Wilton Windmill","lat":51.353,"lng":-1.60555,"web":"https://wiltonwindmill.co.uk/","kind":"kurios","what":"Windmill","fame":4},
 {"id":"w74851653","name":"Charlton Lakeside Crazy Golf","lat":51.22049,"lng":-1.50541,"kind":"action","what":"Mini golf","summer":true,"fame":0},
 {"id":"w79656972","name":"The Rifles Museum","lat":51.06632,"lng":-1.80013,"web":"https://www.thewardrobe.org.uk/","kind":"museum","what":"Museum","fame":3.5},
-{"id":"w878028421","name":"Thruxton Kart Centre","lat":51.20307,"lng":-1.60952,"kind":"action","what":"Karting","fame":0},
-{"id":"w897494891","name":"Barefoot Signs","lat":51.3442,"lng":-1.9773,"kind":"kinder","what":"Family trail","fame":0}
+{"id":"w878028421","name":"Thruxton Kart Centre","lat":51.20307,"lng":-1.60952,"kind":"action","what":"Karting","fame":0}
 ]

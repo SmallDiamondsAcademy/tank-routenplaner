@@ -24,7 +24,6 @@
 {"id":"n9121438052","name":"Soft Play Area","lat":54.16549,"lng":-0.25379,"kind":"kinder","what":"Indoor play","fame":0},
 {"id":"w1012212342","name":"Scarborough Lighthouse","lat":54.28188,"lng":-0.38993,"kind":"kurios","what":"Lighthouse","fame":3},
 {"id":"w101836220","name":"Scarborough Sea Life Centre","lat":54.30122,"lng":-0.4099,"kind":"tiere","what":"Aquarium","fame":0},
-{"id":"w108134681","name":"Paddling Pool","lat":54.0755,"lng":-0.20039,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w1197154645","name":"Ravenscar WW2 Radar Station","lat":54.39324,"lng":-0.47452,"kind":"burg","what":"Ruins","fame":0.5},
 {"id":"w1239169989","name":"RSPB Bempton Cliffs","lat":54.1475,"lng":-0.16527,"kind":"natur","what":"Nature reserve","fame":0.5},
 {"id":"w138500255","name":"Burton Agnes Hall","lat":54.05361,"lng":-0.31677,"hours":"Mar 23-Nov 03,Nov 16-Dec 23 11:00-17:00","web":"https://www.burtonagnes.com/","kind":"burg","what":"Castle","fee":"yes","fame":4.5},

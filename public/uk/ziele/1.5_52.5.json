@@ -9,8 +9,6 @@
 {"id":"n1494331225","name":"Stubb Mill Raptor Watchpoint","lat":52.74128,"lng":1.60935,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n2295070137","name":"Williamson’s Lookout","lat":52.5862,"lng":1.72819,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n2326738997","name":"Gorleston South Pier Lighthouse","lat":52.57211,"lng":1.7381,"kind":"kurios","what":"Lighthouse","fame":3},
-{"id":"n2408014563","name":"Indoor Pool","lat":52.6361,"lng":1.73805,"kind":"kinder","what":"Swimming pool","fame":0},
-{"id":"n2408062051","name":"Outdoor Pool","lat":52.61826,"lng":1.71793,"kind":"kinder","what":"Lido","summer":true,"fame":0},
 {"id":"n283360904","name":"Museum of the Broads","lat":52.76745,"lng":1.51649,"web":"https://www.museumofthebroads.org.uk/","kind":"museum","what":"Museum","fame":2},
 {"id":"n295229649","name":"St Benet's Abbey","lat":52.68613,"lng":1.5251,"kind":"burg","what":"Ruins","fame":4.5},
 {"id":"n324579172","name":"Horsey Mere","lat":52.74182,"lng":1.63531,"kind":"aussicht","what":"Viewpoint","fame":0},

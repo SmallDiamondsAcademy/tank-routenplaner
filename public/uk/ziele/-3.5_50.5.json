@@ -42,7 +42,6 @@
 {"id":"w104846163","name":"Jurassic Adventure Golf","lat":50.70453,"lng":-3.07295,"hours":"Apr-Sep Fr-Su 11:00-16:00; Apr-Sep PH 11:00-16:00; Apr-Sep SH 10:00-17:00","web":"https://www.ledleisure.co.uk/our-centre/seafield-adventure-golf-tennis-courts-seaton","kind":"action","what":"Mini golf","summer":true,"fee":"yes","fame":1},
 {"id":"w1054348853","name":"Tiverton Castle","lat":50.90626,"lng":-3.4882,"kind":"burg","what":"Castle","fame":3},
 {"id":"w1055054498","name":"Tiverton Museum of Mid Devon Life","lat":50.90136,"lng":-3.48808,"hours":"Jan 02-Dec 21 Tu-Sa 10:00-16:00","web":"https://www.tivertonmuseum.org.uk/","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
-{"id":"w106065150","name":"Indoor Fun Pool","lat":50.61441,"lng":-3.36789,"kind":"kinder","what":"Water park","fame":0},
 {"id":"w1128091084","name":"Peter's Tower","lat":50.64758,"lng":-3.43211,"kind":"kurios","what":"Local gem","fame":2},
 {"id":"w114505171","name":"Clyston Mill","lat":50.76598,"lng":-3.44707,"web":"https://www.nationaltrust.org.uk/clyston-mill","kind":"kurios","what":"Watermill","fame":2.5},
 {"id":"w115448975","name":"LED Exmouth Leisure Centre","lat":50.62101,"lng":-3.41592,"hours":"Mo-Th 06:30-22:00; Fr 06:30-21:00; Sa-Su 08:00-19:00","web":"https://www.ledleisure.co.uk/our-centre/exmouth-leisure-centre","kind":"kinder","what":"Swimming pool","fame":1},
@@ -89,7 +88,6 @@
 {"id":"w659062222","name":"Greendale Farm Trail","lat":50.70321,"lng":-3.40009,"hours":"24/7","kind":"tiere","what":"Farm park","fame":0.5},
 {"id":"w673408907","name":"Cadhay Gardens","lat":50.75819,"lng":-3.29248,"kind":"park","what":"Garden","fame":0.5},
 {"id":"w82224443","name":"Knightshayes","lat":50.92641,"lng":-3.48073,"kind":"burg","what":"Historic house","fame":3},
-{"id":"w833649276","name":"Paddling Pool","lat":50.90285,"lng":-3.49682,"kind":"kinder","what":"Water park","fame":0},
 {"id":"w839361563","name":"Mountbatten Park","lat":50.79864,"lng":-3.20173,"kind":"park","what":"Park","fame":3},
 {"id":"w846459044","name":"Topsham Swimming Pool","lat":50.68464,"lng":-3.46508,"kind":"kinder","what":"Swimming pool","fame":1.5},
 {"id":"w912761965","name":"Budlake Old Post Office","lat":50.7889,"lng":-3.44826,"kind":"museum","what":"Museum","fame":1.5}

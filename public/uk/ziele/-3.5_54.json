@@ -61,7 +61,6 @@
 {"id":"w250010949","name":"Furness Abbey Visitor Centre","lat":54.13713,"lng":-3.19826,"web":"https://www.english-heritage.org.uk/visit/places/furness-abbey/","kind":"museum","what":"Museum","fame":2},
 {"id":"w319327470","name":"Wellbank Pool","lat":54.28511,"lng":-3.38787,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w320496359","name":"Muncaster Castle","lat":54.35464,"lng":-3.3809,"web":"https://www.muncaster.co.uk/","kind":"burg","what":"Castle","fee":"yes","fame":3.5},
-{"id":"w327336509","name":"Little Hoddy","lat":54.19762,"lng":-3.27162,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
 {"id":"w343267061","name":"Dalton Castle","lat":54.15543,"lng":-3.18644,"kind":"burg","what":"Castle","fame":3},
 {"id":"w390434489","name":"Eskdale Mill","lat":54.39914,"lng":-3.2701,"hours":"Apr-Sep Su-Th 10:30-16:30","web":"https://www.eskdalemill.co.uk/","kind":"museum","what":"Museum","fee":"yes","fame":1},
 {"id":"w401487138","name":"Brantwood","lat":54.35353,"lng":-3.05911,"hours":"Every day during summer closed Mon-Tue during winter","web":"https://www.brantwood.org.uk/","kind":"museum","what":"Museum","fee":"yes","fame":4,"info":"Brantwood is the historic home of John Ruskin"},

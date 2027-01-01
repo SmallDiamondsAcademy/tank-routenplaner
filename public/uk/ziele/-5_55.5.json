@@ -5,7 +5,6 @@
 {"id":"a41424177","name":"Old Lighthouse","lat":55.72092,"lng":-4.95802,"kind":"kurios","what":"Lighthouse","fame":1.5},
 {"id":"n10755722922","name":"Skelmorlie Secret Bunker Museum","lat":55.84375,"lng":-4.88327,"hours":"Apr-Sep: Sa-Su 09:00-18:00","web":"https://www.skelmorliesecretbunker.co.uk/","kind":"museum","what":"Museum","fame":1,"info":"This is the only restored Royal Observer Corps underground monitoring post in the West of Scotland, operational during the Cold war until stand-down in Septembe"},
 {"id":"n10936909755","name":"Natural Playground","lat":55.78777,"lng":-4.61686,"kind":"kinder","what":"Adventure playground","fame":0},
-{"id":"n1147205152","name":"Hunters Quay Holiday Village Leisure Centre","lat":55.97285,"lng":-4.92043,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"n12110394268","name":"Calder Mill Waterfall","lat":55.7999,"lng":-4.63608,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n1237053630","name":"Bird Hide","lat":55.99129,"lng":-4.96303,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n13096096081","name":"Greenock Fire Museum & Heritage Centre","lat":55.94821,"lng":-4.75609,"hours":"Su[-1] 12:00-16:00","web":"https://sfbheritagetrust.org/scottish-fire-and-rescue-heritage-museum-greenock/","kind":"museum","what":"Museum","kids":true,"fee":"no","fame":1},

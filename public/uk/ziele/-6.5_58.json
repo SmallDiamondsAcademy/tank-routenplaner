@@ -1,10 +1,5 @@
 [
-{"id":"n10726810979","name":"Gruffalo","lat":58.20869,"lng":-6.39712,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"n1200100235","name":"Clach an Truiseil","lat":58.39344,"lng":-6.49293,"kind":"kurios","what":"Ancient site","fame":3.5},
-{"id":"n12147596294","name":"Gruffalo Mouse","lat":58.20798,"lng":-6.39739,"kind":"kinder","what":"Family trail","fame":0},
-{"id":"n12147596295","name":"Gruffalo Fox","lat":58.20813,"lng":-6.39746,"kind":"kinder","what":"Family trail","fame":0},
-{"id":"n12147596296","name":"Gruffalo Owl","lat":58.20828,"lng":-6.39757,"kind":"kinder","what":"Family trail","fame":0},
-{"id":"n12147596297","name":"Gruffalo Snake","lat":58.20836,"lng":-6.39748,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"n12148196301","name":"Observatory","lat":58.49523,"lng":-6.24781,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n2164589847","name":"Taigh-solais Rubha an t-Siumpain","lat":58.26088,"lng":-6.13878,"kind":"kurios","what":"Lighthouse","fame":3},
 {"id":"n2423194868","name":"Bridge to nowhere","lat":58.37018,"lng":-6.22326,"kind":"aussicht","what":"Viewpoint","fame":0},

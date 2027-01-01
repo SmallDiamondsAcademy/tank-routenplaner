@@ -56,7 +56,6 @@
 {"id":"w1043622666","name":"CTL ALT ESC","lat":51.39171,"lng":1.3891,"kind":"action","what":"Escape room","fame":0},
 {"id":"w107192110","name":"Under 1 Roof","lat":51.26259,"lng":1.03364,"web":"https://www.u1rcanterbury.com/","kind":"kinder","what":"Indoor play","fame":0.5},
 {"id":"w1073493477","name":"Nemo Down","lat":51.12864,"lng":1.2766,"kind":"natur","what":"Nature reserve","fame":3},
-{"id":"w109449183","name":"Paddling Pool","lat":51.35654,"lng":1.44448,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w1111793594","name":"Escape Hunt","lat":51.28537,"lng":1.08672,"hours":"Mo-Su 10:00-22:00","web":"https://escapehunt.com/uk/canterbury","kind":"action","what":"Escape room","fame":1},
 {"id":"w114618483","name":"White Cliffs of Dover","lat":51.13733,"lng":1.36143,"kind":"kurios","what":"Local gem","fame":5},
 {"id":"w114943047","name":"Roman Pharos","lat":51.12836,"lng":1.32301,"kind":"kurios","what":"Lighthouse","fame":3},

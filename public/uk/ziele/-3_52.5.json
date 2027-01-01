@@ -22,7 +22,6 @@
 {"id":"w1174307292","name":"Rednal Karting","lat":52.8394,"lng":-2.94087,"web":"https://www.rednalkarting.co.uk/","kind":"action","what":"Karting","fame":0.5},
 {"id":"w117952835","name":"Church of St Mary the Virgin","lat":52.70871,"lng":-2.75134,"hours":"Mo-Sa 10:00-16:00","kind":"kurios","what":"Local gem","fame":4},
 {"id":"w1211011819","name":"Priory Pool","lat":52.70847,"lng":-2.76083,"kind":"kinder","what":"Swimming pool","fame":0},
-{"id":"w1211011820","name":"Teaching Pool","lat":52.70849,"lng":-2.7605,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w1211011821","name":"Claremont Pool","lat":52.70849,"lng":-2.76017,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w1211011822","name":"Quarry Pool","lat":52.70821,"lng":-2.76024,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w1211017826","name":"Splash Park","lat":52.70868,"lng":-2.76171,"hours":"Apr-Sep 10:30-18:00","kind":"kinder","what":"Water play","summer":true,"fame":0.5},

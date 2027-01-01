@@ -13,7 +13,6 @@
 {"id":"n12083994727","name":"The Meadows Wildlife Park","lat":51.57181,"lng":-3.25337,"web":"https://themeadowswildlifepark.co.uk/","kind":"tiere","what":"Zoo or wildlife park","fame":0.5},
 {"id":"n12215894189","name":"Jelly Totz Play Centre","lat":51.65891,"lng":-3.1765,"hours":"Mo-Su 09:30-17:30","web":"https://www.jellytotzplaycentre.co.uk/book-online","kind":"kinder","what":"Indoor play","fame":1},
 {"id":"n12228046858","name":"Blaenafon Community Museum","lat":51.77316,"lng":-3.08644,"hours":"Mo-Tu 10:00-15:00; We Off; Th Off; Fr 10:00-15:00; Sa 10:00-13:00; Su Off","web":"https://blaenavonmuseum.wixsite.com/website","kind":"museum","what":"Museum","fame":2.5},
-{"id":"n12281133531","name":"Swimming Pool","lat":51.50892,"lng":-3.1605,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"n1232833960","name":"Hanbury Arms Haunted Hotel & Museum","lat":51.69994,"lng":-3.03843,"web":"https://lostentityparanormal.com/","kind":"museum","what":"Museum","fame":2},
 {"id":"n12543673348","name":"Abergavenny Museum","lat":51.81941,"lng":-3.01754,"hours":"Tu,Th-Su 11:00-16:00","web":"https://www.abergavennymuseum.co.uk/","kind":"museum","what":"Museum","fee":"no","fame":2.5},
 {"id":"n12552018885","name":"Brynmawr and District Museum","lat":51.79785,"lng":-3.17399,"web":"https://www.brynmawrmuseum.org.uk/","kind":"museum","what":"Museum","fame":2},

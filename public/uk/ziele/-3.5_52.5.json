@@ -26,7 +26,6 @@
 {"id":"w171642617","name":"Mini Golf","lat":52.85931,"lng":-3.05836,"kind":"action","what":"Mini golf","summer":true,"fame":0},
 {"id":"w185510498","name":"The Flash Leisure Centre","lat":52.66546,"lng":-3.1342,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w198162100","name":"Dolforwyn Castle","lat":52.54648,"lng":-3.25206,"kind":"burg","what":"Castle","fame":3},
-{"id":"w236008743","name":"Swimming Pool","lat":52.85669,"lng":-3.06226,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"w236812205","name":"Tŷ Mawr Country Park","lat":52.96457,"lng":-3.07006,"kind":"park","what":"Park","fame":3},
 {"id":"w250823337","name":"Pontcysyllte Aqueduct","lat":52.97018,"lng":-3.08787,"kind":"kurios","what":"Local gem","fame":3.5},
 {"id":"w303529017","name":"Powis Castle","lat":52.64992,"lng":-3.16088,"kind":"burg","what":"Castle","fame":3},

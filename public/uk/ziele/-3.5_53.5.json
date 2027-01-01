@@ -43,7 +43,6 @@
 {"id":"w460150127","name":"Formby Pool & Gym","lat":53.5555,"lng":-3.06395,"kind":"kinder","what":"Swimming pool","fee":"yes","fame":0},
 {"id":"w469646218","name":"pirate park","lat":53.73842,"lng":-3.00162,"kind":"kinder","what":"Adventure playground","fame":0},
 {"id":"w4699735","name":"Stanley Park","lat":53.81423,"lng":-3.02392,"kind":"park","what":"Park","fame":3},
-{"id":"w567561769","name":"Alice's Wonderland","lat":53.79156,"lng":-3.05548,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
 {"id":"w59539493","name":"Splash!","lat":53.74672,"lng":-3.03021,"kind":"kinder","what":"Water park","fame":0},
 {"id":"w67571125","name":"Lakeside Miniature Railway","lat":53.65025,"lng":-3.01282,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
 {"id":"w936108045","name":"Hangar 42 - Spitfire Visitor Centre","lat":53.77617,"lng":-3.04399,"web":"https://spitfirevisitorcentre.co.uk/","kind":"museum","what":"Museum","kids":true,"fame":0.5},

@@ -73,8 +73,6 @@
 {"id":"n5872168028","name":"Jerry Force Waterfall","lat":54.61813,"lng":-1.88276,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n6689661473","name":"Durham Cathedral Museum","lat":54.77338,"lng":-1.57724,"web":"https://www.durhamcathedral.co.uk/visit-us/museum","kind":"museum","what":"Museum","fee":"yes","fame":2},
 {"id":"n6900470791","name":"Tree Top Adventure Golf","lat":54.95726,"lng":-1.67022,"kind":"action","what":"Mini golf","summer":true,"fame":0},
-{"id":"n6977894339","name":"Gruffalo","lat":54.67492,"lng":-1.86471,"kind":"kinder","what":"Family trail","fame":0},
-{"id":"n6977894342","name":"Gruffalo Child","lat":54.6747,"lng":-1.86365,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"n728795105","name":"Pontburn Linn Waterfall","lat":54.89718,"lng":-1.77376,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n740610200","name":"Railway Museum","lat":54.9769,"lng":-1.81779,"web":"https://wylamparishcouncil.org.uk/local-information/wylam-railway-museum","kind":"museum","what":"Museum","kids":true,"fame":0.5},
 {"id":"n7407634903","name":"Freeman's Quay Pool","lat":54.77956,"lng":-1.57499,"kind":"kinder","what":"Swimming pool","fame":0},

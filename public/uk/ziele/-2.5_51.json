@@ -83,7 +83,6 @@
 {"id":"w3027776","name":"Parade Gardens","lat":51.38155,"lng":-2.35659,"hours":"Apr-Oct Mo-Su 10:00-18:00; Nov-Mar Mo-Su 10:00-15:00","web":"https://www.bathnes.gov.uk/visit-parade-gardens","kind":"park","what":"Park","fee":"yes","fame":4},
 {"id":"w3098992","name":"Royal Crescent","lat":51.38686,"lng":-2.36839,"kind":"kurios","what":"Local gem","fame":3.5,"info":"Street of 30 terraced houses laid out in a sweeping crescent, among the greatest examples of Georgian architecture in the United Kingdom"},
 {"id":"w369291101","name":"Adventure Castle","lat":51.18867,"lng":-2.27677,"kind":"kinder","what":"Adventure playground","fame":0},
-{"id":"w369292461","name":"Subtropical Swimming Paradise","lat":51.18687,"lng":-2.23151,"hours":"Mo-Su 09:00-20:00","kind":"kinder","what":"Water park","fame":0.5},
 {"id":"w371698245","name":"Museum of East Asian Art","lat":51.38642,"lng":-2.36344,"hours":"Tu-Sa 10:00-17:00; Su 12:00-17:00","web":"https://meaa.org.uk/","kind":"museum","what":"Museum","fame":2.5,"info":"Last admission to the museum is at 16:30. Closed on Mondays and Bank Holiday Mondays."},
 {"id":"w373986073","name":"Bath World Heritage Centre","lat":51.38066,"lng":-2.35956,"web":"https://www.bathworldheritage.org.uk/visit-bath-world-heritage-centre","kind":"museum","what":"Museum","fee":"no","fame":0.5},
 {"id":"w377653097","name":"Prior Park","lat":51.36768,"lng":-2.34434,"kind":"park","what":"Garden","fee":"yes","fame":3},

@@ -174,7 +174,6 @@
 {"id":"w4996460","name":"Craighall Reservoir","lat":55.76446,"lng":-4.43807,"kind":"wasser","what":"Lake","fame":3},
 {"id":"w59189242","name":"The Sunlight Cottages","lat":55.87058,"lng":-4.29179,"kind":"kurios","what":"Local gem","fame":2},
 {"id":"w67913106","name":"The Mousdale Fondation","lat":55.9146,"lng":-4.19626,"web":"https://museum.moulsdalefoundation.org/","kind":"museum","what":"Museum","fame":0.5},
-{"id":"w710985603","name":"Elevated track","lat":55.68037,"lng":-4.06924,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
 {"id":"w719946602","name":"Holmwood House","lat":55.80977,"lng":-4.25913,"web":"https://www.nts.org.uk/visit/places/holmwood","kind":"museum","what":"Museum","fame":2,"info":"Classical elegance and architectural tricks distinguish Alexander Greek Thomson's finest domestic creation"},
 {"id":"w72083546","name":"Mugdock Country Park","lat":55.96202,"lng":-4.327,"kind":"park","what":"Park","fame":3},
 {"id":"w728118762","name":"Mauchline Castle","lat":55.51596,"lng":-4.38084,"kind":"burg","what":"Castle","fame":3},

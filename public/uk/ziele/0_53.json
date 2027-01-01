@@ -18,7 +18,6 @@
 {"id":"w121401654","name":"Pleasure Land","lat":53.14354,"lng":0.34639,"kind":"kinder","what":"Family park","summer":true,"fame":0},
 {"id":"w127328704","name":"Queen's Park Miniature Railway","lat":53.33865,"lng":0.26697,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
 {"id":"w127328705","name":"Crazy Golf","lat":53.33845,"lng":0.26752,"kind":"action","what":"Mini golf","summer":true,"fame":0},
-{"id":"w127331492","name":"Mablethorpe Funfair","lat":53.34204,"lng":0.26475,"web":"https://www.mablethorpefunfair.co.uk/","kind":"kinder","what":"Family park","summer":true,"fame":0.5},
 {"id":"w1386015532","name":"Jump Warriors","lat":53.19965,"lng":0.33157,"kind":"action","what":"Trampoline park","fame":0},
 {"id":"w1464023717","name":"Church Farm","lat":53.14702,"lng":0.32641,"kind":"museum","what":"Museum","fame":3},
 {"id":"w147660615","name":"Skegness Aquarium","lat":53.14105,"lng":0.34475,"hours":"Mo-Fr 10:00-16:00; Sa,Su 10:00-17:00","web":"https://skegness-aquarium.uk/","kind":"tiere","what":"Aquarium","fee":"yes","fame":1},

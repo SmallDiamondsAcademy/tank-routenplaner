@@ -8,7 +8,6 @@
 {"id":"n12795795206","name":"The Craggan View Point","lat":57.07018,"lng":-4.1252,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n13041980216","name":"Falls of Phoineis","lat":57.0132,"lng":-4.13023,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n14005229522","name":"Inverness Castle Experience","lat":57.47619,"lng":-4.22552,"hours":"Mo-Su 10:00-17:00","web":"https://invernesscastle.scot/","kind":"museum","what":"Museum","fee":"yes","fame":1},
-{"id":"n1695344736","name":"The Gruffalo","lat":57.48681,"lng":-4.14029,"kind":"kinder","what":"Family trail","fame":0},
 {"id":"n2087514614","name":"Cadha an Fheidh","lat":57.03414,"lng":-4.19427,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n287322253","name":"Inverness Museum & Art Gallery","lat":57.47705,"lng":-4.22552,"hours":"Tu-Sa 10:00-17:00","web":"https://www.highlifehighland.com/inverness-museum-and-art-gallery/","kind":"museum","what":"Museum","fee":"no","fame":4},
 {"id":"n360451170","name":"Inverness Aquadome","lat":57.46388,"lng":-4.23872,"kind":"kinder","what":"Swimming pool","fame":0},
