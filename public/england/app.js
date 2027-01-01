@@ -3,7 +3,7 @@ import { alongRoute, alwaysOpen, bankHoliday, chargesOn, dayChoices, FAMILY, FUE
 import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
 import { askFirst, firstSteps, installCard, linkManifest, standalone } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
-import { media, mediaUrl } from './media.js';
+import { mediaUrl } from './media.js';
 import { googleLink, navAttrs } from './nav-link.js';
 import { clockHtml, left, invite, midnight, phase, prepareMusic, show, soundOn, stayAwake, wakeSound } from './newyear.js';
 import { eve, focus } from './eve.js';
@@ -66,6 +66,7 @@ function kopftext() { const [k, t, s] = KOPF[document.body.dataset.tab](); $('#k
 function gehe(wohin, merken = true) {
   const tab = wohin === 'family' ? 'days' : wohin;
   if (tab === 'days') familientag(wohin === 'family');
+  if (wohin === 'family') write({ familySeen: true }); // danach ohne „New“
   document.body.dataset.tab = tab;
   for (const p of document.querySelectorAll('.panel')) p.hidden = p.id !== tab;
   for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.go === tab));
@@ -88,8 +89,8 @@ function zeigeStart() {
   $('#title').innerHTML = KOPF.home()[1];
   const neu = (read().gifts || []).find((x) => !x.opened && !locked(x.gift, heute()));
   $('#home').innerHTML = `${neu ? `<div class="win"><p class="eyebrow">Something arrived</p><h3>A surprise is waiting for you</h3><a class="go" href="/england/surprise#${esc(neu.code)}">Open it</a></div>` : ''}
-    ${read().installLater ? '' : '<div id="install"></div>'}<div id="ny"></div><div id="extras"></div>
-    <button class="tile family" data-go="family"><span>${FAMILY.icon}</span><b><strong>${FAMILY.label}</strong><small>${FAMILY.line}</small></b><i></i></button>
+    ${read().installLater ? '' : '<div id="install"></div>'}<div id="ny"></div>
+    <button class="tile family" data-go="family"><span>${FAMILY.icon}</span><b>${read().familySeen ? '' : '<em>New</em>'}<strong>${FAMILY.label}</strong><small>${FAMILY.line}</small></b><i></i></button>
     ${ABOUT()}
     <div class="tiles">
       <button class="tile" data-go="drive"><span>⛽</span><b><strong>I’m going for a drive</strong><small>The cheapest fuel on your way</small></b><i></i></button>
@@ -103,10 +104,9 @@ function zeigeStart() {
   installCard($('#install'), { small: Boolean(read().installLater), open: anleitung && Boolean(read().welcome) });
   if (read().welcome) anleitung = false;
   silvester();
-  extras();
 }
 
-// ---------- Silvester und Film ----------
+// ---------- Silvester ----------
 /** Am Silvesterabend steht auf der Startseite der Countdown im Kopfbild, sonst die Landschaft. */
 function kopfbild() {
   const art = phase() === 'before' && document.body.dataset.tab === 'home' ? 'eve' : 'scene';
@@ -138,23 +138,6 @@ function silvester() {
   };
   tick();
   uhr = setInterval(tick, 1000);
-}
-async function extras() {
-  const da = await media();
-  const el = $('#extras');
-  if (!el || !da.film) return;
-  el.innerHTML = '<div class="card film"><h2>A film for you</h2><div><button type="button" class="primary" data-play="film">Watch the film</button></div></div>';
-  for (const b of el.querySelectorAll('[data-play]')) {
-    b.addEventListener('click', async () => {
-      b.disabled = true; b.textContent = 'One moment …';
-      const url = await mediaUrl(b.dataset.play);
-      if (!url) { b.disabled = false; b.textContent = 'That didn’t load. Try again'; return; }
-      const m = document.createElement('video');
-      m.controls = true; m.playsInline = true; m.src = url;
-      b.parentElement.replaceChildren(m);
-      m.play().catch(() => { /* dann über den Abspielknopf */ });
-    });
-  }
 }
 // Morgens geöffnet, abends wieder da: Der Gruß soll zur Uhrzeit passen.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.tab === 'home') kopftext(); });

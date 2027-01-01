@@ -89,7 +89,6 @@ textarea { font: inherit; font-size: 16px; width: 100%; min-height: 150px; color
 .ny-paar { display: flex; gap: .7rem; justify-content: center; width: 100%; } .ny-paar figure { width: min(45vw, 36vh, 300px); padding: .5rem .5rem 1.3rem; } .ny-satz { font: 500 1.25rem/1.35 var(--serif); margin: 1.6rem 0 0; max-width: 19rem; text-shadow: 0 2px 14px #070d18; }
 .ny-skip { position: fixed; right: 1rem; top: calc(.8rem + env(safe-area-inset-top)); z-index: 2; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(240,217,162,.4); background: rgba(7,13,24,.45); color: #f0d9a2; font-weight: 600; } .ny-skip[hidden] { display: none; }
 .clock { display: flex; gap: 1rem; font: 500 2.7rem/1 var(--serif); color: var(--gold); margin: .8rem 0; font-variant-numeric: tabular-nums; } .clock small { display: block; font: 600 .7rem var(--sans); opacity: .75; margin-top: .3rem; }
-.film video { width: 100%; border-radius: 14px; background: #0a110f; display: block; max-height: 78vh; } .film audio { width: 100%; }
 .letter .pic { margin: 0 0 1.1rem; min-height: 8rem; display: grid; place-items: center; border-radius: 14px; overflow: hidden; background: rgba(201, 154, 74, .12); font-size: .9rem }
 .letter .pic img { width: 100%; height: auto; display: block }
 .letter .tune { margin: 0 0 1.1rem }
@@ -129,5 +128,6 @@ body[data-eve] .hero-text p:last-child { font: 500 1.35rem/1.35 var(--serif); ma
 .about .eyebrow { margin: 0; } .about h2 { margin: .3rem 0 .7rem; } .about p:not(.eyebrow) { margin: .7rem 0 0; } .about .sign { font: 500 1.35rem var(--serif); color: var(--accent, #1d5a49); }
 #kids:not([hidden]) { display: grid; gap: .8rem; justify-items: start; }
 /* Familientag: fällt auf der Startseite zuerst ins Auge */
+.tile.family em { display: inline-block; margin-bottom: .25rem; padding: .1rem .6rem; border-radius: 999px; background: var(--ink); color: var(--gold); font: 700 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .tile.family { margin-bottom: 1rem; border: 1.5px solid var(--amber); }
 #themes[hidden] { display: none; }
