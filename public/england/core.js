@@ -1,6 +1,7 @@
 // Goldroute England: Rechenteil ohne DOM, damit testbar. Oberfläche auf Englisch, Kommentare wie im übrigen Projekt auf Deutsch.
 // Alles wird auf dem Gerät gerechnet: Spritpreise, Läden und Ausflugsziele kommen als Kacheln aus public/uk/, der Standort bleibt dort.
 import { ueberraschung } from '../ueberraschung-core.js';
+import { kinderInfo, kinderZiele, kostenlos } from '../kinder-core.js';
 import { fensterAm } from '../hof-core.js';
 import { ostersonntag } from '../hof-maerkte.js';
 
@@ -19,13 +20,16 @@ export const SHOPS = {
 export const PLACES = {
   aussicht: { label: 'Viewpoint', icon: '🏞️' }, burg: { label: 'Castle or historic house', icon: '🏰' }, museum: { label: 'Museum', icon: '🏛️' },
   wasser: { label: 'Water & beach', icon: '🌊' }, natur: { label: 'Nature', icon: '🥾' }, park: { label: 'Park or garden', icon: '🌳' },
-  kurios: { label: 'Something special', icon: '✨' }, tiere: { label: 'Animals', icon: '🦌' }, action: { label: 'Adventure', icon: '🧗' },
+  kurios: { label: 'Something special', icon: '✨' }, tiere: { label: 'Animals', icon: '🦌' }, action: { label: 'Adventure', icon: '🧗' }, kinder: { label: 'For kids', icon: '🎠' },
   hof: { label: 'Farm shop', icon: '🧺' },
 };
 export const THEMES = {
   romantik: { label: 'Romantic', icon: '💛' }, natur: { label: 'Nature', icon: '🌿' }, burgen: { label: 'Castles', icon: '🏰' }, genuss: { label: 'Good food', icon: '🍯' },
   bildung: { label: 'Culture', icon: '🏛️' }, familie: { label: 'Fun with kids', icon: '🎈' }, action: { label: 'Adventure', icon: '🧗' }, kurios: { label: 'Quirky', icon: '✨' },
 };
+
+// Altersgruppen wie in kinder-core.js, nur gefragt, wenn „Fun with kids“ gewählt ist.
+export const AGES = { klein: 'Up to 3', kita: '4 to 6', grund: '7 to 10', gross: '11 and up' };
 
 const R = Math.PI / 180;
 /** Luftlinie in km, Punkte als [lng, lat]. */
@@ -195,12 +199,22 @@ export const wish = (d = new Date()) => { const { month, day } = britisch(d); re
 
 // ---------- Ausflüge ----------
 const alsHof = (s) => ({ id: s.id, name: s.name, art: 'hofladen', lat: s.lat, lng: s.lng, oeffnungszeiten: s.hours || null, website: s.web || null, bio: Boolean(s.organic) });
-const alsZiel = (p) => ({ id: p.id, name: p.name, art: p.kind, lat: p.lat, lng: p.lng, bekannt: p.fame || 0, was: p.what, saison: Boolean(p.summer), oeffnungszeiten: p.hours || null, website: p.web || null, info: p.info || '' });
+const alsZiel = (p) => ({ id: p.id, name: p.name, art: p.kind, lat: p.lat, lng: p.lng, bekannt: p.fame || 0, was: p.what, saison: Boolean(p.summer), oeffnungszeiten: p.hours || null, website: p.web || null, info: p.info || '', kind: Boolean(p.kids), ...(p.fee ? { eintritt: p.fee === 'yes' } : {}) });
+/** „Free“, „Usually free“ oder '' bei allem, was nicht zu den Kinder-Zielen zählt oder etwas kostet. */
+export const freeText = (z) => (kinderInfo(z) && kostenlos(z) ? (z.eintritt === false ? 'Free' : 'Usually free') : '');
+/** Öffnungszeiten nicht nötig: frei zugängliche Spielplätze und Wege. */
+export const alwaysOpen = (z) => Boolean(kinderInfo(z)?.frei);
+// Mit Kindern: nur Ziele, die zum Alter passen. Andere gewählte Stimmungen bleiben daneben möglich.
+function mitKindern(ziele, { ages = [], free = false }, day) {
+  const kinder = kinderZiele(ziele, { alter: ages, gratis: free, datum: day, museum: 'Kids’ museum' });
+  return [...kinder, ...ziele.filter((z) => !['kinder', 'tiere', 'action'].includes(z.art) && !kinder.some((k) => k.id === z.id))];
+}
 /** Tagesausflug mit derselben Rechnung wie „Lass dich leiten“. → Plan mit `stopps` (kann leer sein). */
-export function planDay({ start, shops = [], places = [], day, length = 'tag', themes = [], seen = [], exclude = new Set(), rng = Math.random, now = new Date() }) {
+export function planDay({ start, shops = [], places = [], day, length = 'tag', themes = [], seen = [], exclude = new Set(), kids = {}, rng = Math.random, now = new Date() }) {
+  const ziele = places.map(alsZiel);
   return ueberraschung({
     start, datum: day, dauer: length === 'halb' ? 'halb' : 'tag', themen: themes, gesehen: seen, ausschluss: exclude, rng, now,
-    hoefe: shops.filter((s) => s.kind === 'farm').map(alsHof), ziele: places.map(alsZiel),
+    hoefe: shops.filter((s) => s.kind === 'farm').map(alsHof), ziele: themes.includes('familie') ? mitKindern(ziele, kids, day) : ziele,
   }).planen(1);
 }
 export const kindOf = (s) => (s.typ === 'hof' ? 'hof' : s.item.art);
@@ -210,6 +224,7 @@ const HINTS = {
   museum: ['You will leave a little wiser', 'Something wonderful is waiting indoors'], wasser: ['It glitters, and everything goes quiet', 'You can hear the water here'],
   natur: ['Out of the car and into the green', 'Bring comfortable shoes'], park: ['A stroll that casts a spell', 'Old trees and pretty paths'],
   kurios: ['You do not see this every day', 'Most people drive straight past'], tiere: ['Someone curious will be looking at you', 'Four legs, two wings, a bit of everything'],
+  kinder: ['Tie your laces, here we go', 'Nobody will want to leave'],
   action: ['Your heart will beat a little faster', 'Go on, dare yourself'], hof: ['This one is delicious', 'Bring an appetite'],
 };
 const summe = (s) => [...String(s)].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 9973, 7);

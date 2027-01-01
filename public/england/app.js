@@ -1,5 +1,5 @@
 // Englischer Bereich: Oberfläche. Rechnen in core.js, Daten in data.js. Kein Name im Code: Er kommt mit dem persönlichen Link (hinter dem #).
-import { alongRoute, bankHoliday, chargesOn, dayChoices, FUELS, hint, hoursOn, isoDay, kindOf, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
+import { AGES, alongRoute, alwaysOpen, bankHoliday, chargesOn, dayChoices, FUELS, freeText, hint, hoursOn, isoDay, kindOf, milesText, minutesText, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
 import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
 import { askFirst, firstSteps, installCard, linkManifest, standalone } from './install.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
@@ -267,6 +267,11 @@ df.addEventListener('submit', async (e) => {
 const tf = $('#days-form');
 $('#when').insertAdjacentHTML('beforeend', dayChoices().map((d, i) => `<label class="pick"><input type="radio" name="day" value="${d.day}"${i ? '' : ' checked'}>${d.label}</label>`).join(''));
 $('#themes').insertAdjacentHTML('beforeend', Object.entries(THEMES).map(([k, t]) => `<label class="pick"><input type="checkbox" name="theme" value="${k}">${t.icon} ${t.label}</label>`).join(''));
+$('#ages').insertAdjacentHTML('beforeend', Object.entries(AGES).map(([k, t]) => `<label class="pick"><input type="checkbox" name="age" value="${k}">${t}</label>`).join(''));
+const mitKids = () => tf.querySelector('[value="familie"]').checked;
+const zeigeKids = () => { $('#kids').hidden = !mitKids(); };
+tf.addEventListener('change', zeigeKids);
+zeigeKids();
 let tour = null;
 async function plane(neu) {
   const knopf = $('.primary', tf);
@@ -280,7 +285,7 @@ async function plane(neu) {
       const [shops, places] = await Promise.all([near('orte', [start.coord], 36), near('ziele', [start.coord], 36)]);
       tour = { start, shops: shops.items, places: places.items };
     }
-    const plan = planDay({ start: tour.start.coord, shops: tour.shops, places: tf.querySelector('[value="familie"]').checked ? tour.places.filter((p) => !/Escape room|Karting/.test(p.what)) : tour.places, day: tf.day.value, length: tf.length.value, themes: [...tf.querySelectorAll('[name="theme"]:checked')].map((x) => x.value), seen: read().shown || [] });
+    const plan = planDay({ start: tour.start.coord, shops: tour.shops, places: tour.places, kids: { ages: [...tf.querySelectorAll('[name="age"]:checked')].map((x) => x.value), free: tf.free.checked }, day: tf.day.value, length: tf.length.value, themes: [...tf.querySelectorAll('[name="theme"]:checked')].map((x) => x.value), seen: read().shown || [] });
     if (!plan.stopps.length) throw new Oops('I couldn’t find a good day for this. Try another mood, another day or an earlier start.');
     write({ shown: [...new Set([...plan.stopps.map((s) => s.item.id), ...(read().shown || [])])].slice(0, 80) });
     tour.plan = plan; tour.secret = tf.secret.checked; tour.offen = new Set();
@@ -302,8 +307,8 @@ function zeigeTag() {
     const art = kindOf(s);
     const zeiten = hoursOn(s.item.oeffnungszeiten, datum);
     return `<li><time>${s.ankunft}</time><div>${s.pauseUm ? '<p>Lunch break before this one</p>' : ''}<strong>${zu ? `Surprise ${i + 1}` : `${PLACES[art].icon} ${esc(s.item.name)}`}</strong>
-      <p${zu ? ' class="mask"' : ''}>${zu ? hint(art, s.item.id) : `${esc(s.item.was || PLACES[art].label)}${s.item.info ? `. ${esc(s.item.info)}` : ''}`}</p>
-      <p>${zeiten ? `${esc(zeiten)}` : ['museum', 'burg', 'tiere', 'action', 'hof'].includes(art) ? 'Opening times unknown, best check first' : ''}</p>
+      <p${zu ? ' class="mask"' : ''}>${zu ? hint(art, s.item.id) : `${esc(s.item.was || PLACES[art].label)}${freeText(s.item) ? ` · ${freeText(s.item)}` : ''}${s.item.info ? `. ${esc(s.item.info)}` : ''}`}</p>
+      <p>${zeiten ? `${esc(zeiten)}` : ['museum', 'burg', 'tiere', 'action', 'hof', 'kinder'].includes(art) && !alwaysOpen(s.item) ? 'Opening times unknown, best check first' : ''}</p>
       <p class="links"><a ${navAttrs([{ lat: s.item.lat, lng: s.item.lng, name: zu ? `surprise ${i + 1}` : s.item.name }])}>Take me there</a>${zu ? `<button type="button" data-show="${i}">I’m here, show me</button>` : s.item.website ? `<a href="${esc(s.item.website)}" target="_blank" rel="noopener">Website</a>` : ''}</p></div></li>`;
   }).join('')}</ol><div class="btns"><a class="go" ${navAttrs(stopps)}>Start the route</a><button type="button" class="ghost" id="again">Show me another idea</button><p style="text-align:center">${googleLink(stopps)}</p></div></div>${secret ? '' : '<div class="map"></div>'}`;
   if (!secret) karte($('#days-out .map'), [start.coord], plan.stopps.map((s, i) => ({ lat: s.item.lat, lng: s.item.lng, icon: i + 1, title: s.item.name })));
