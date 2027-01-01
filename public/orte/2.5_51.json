@@ -16,7 +16,7 @@
 ["way-1218770846",51.10931,2.76212,{"name":"Zesde Linieplein","amenity":"marketplace","nahe":"Ramskapelle"}],
 ["way-1226737075",51.03382,2.99391,{"name":"Wandel- en pluktuin Handzame","shop":"farm","amenity":"marketplace","contact:phone":"+32 486 79 65 30","contact:email":"antoondepuydt1@gmail.com","addr:street":"Wittehuisstraat","addr:housenumber":"16","addr:city":"Kortemark"}],
 ["way-1361448305",51.12248,2.879,{"name":"Kapelleweidehof","shop":"farm","amenity":"ice_cream","opening_hours":"Apr Sa 10:30-17:00; May-Sep Sa 10:30-18:00; May-Sep Su,PH 13:30-18:00","website":"https://www.lekkervanbijons.be/producten/rechtvanbijdeboer/verkooppunten/hoevewinkel/kapelleweidehof","contact:phone":"+32 476 45 66 27","contact:email":"janabulcke@hotmail.com","addr:street":"Diksmuidestraat","addr:housenumber":"110","addr:city":"Middelkerke","payment:cash":"yes"}],
-["way-34345271",51.23209,2.91773,{"name":"Wapenplein","amenity":"marketplace","nahe":"Oostende"}],
+["way-34345271",51.23209,2.91773,{"name":"Wapenplein","amenity":"marketplace","opening_hours":"Mo-Su,PH 00:00+","nahe":"Oostende"}],
 ["way-413115652",51.08584,2.94285,{"amenity":"marketplace","nahe":"Koekelare"}],
 ["way-779999263",51.12703,2.77071,{"name":"WINEtime","craft":"winery","opening_hours":"Fr, Sa 10:00-18:00; Th 10:00-17:00","website":"https://www.winetime.be","addr:street":"Ambachtstraat","addr:housenumber":"11","addr:city":"Nieuwpoort"}],
 ["way-856811544",51.09678,2.63352,{"name":"De Fruithoeve","shop":"farm","addr:street":"Ten Bogaerdelaan","addr:housenumber":"13","addr:city":"Koksijde"}],

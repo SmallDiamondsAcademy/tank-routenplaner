@@ -21,11 +21,13 @@ jobs:
       - name: Auszug laden und filtern
         run: |
           mkdir -p /tmp/osm && cd /tmp/osm
-          curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 -A 'goldroute-kartendaten' -o land.pbf https://download.geofabrik.de/europe/united-kingdom-latest.osm.pbf
+          "$GITHUB_WORKSPACE/scripts/karte-laden.sh" united-kingdom
           osmium tags-filter --no-progress -O -o klein.pbf land.pbf nwr/shop=farm,greengrocer,health_food,organic,food,deli,convenience,seafood,honey nwr/amenity=marketplace,fuel \
             nwr/tourism=viewpoint,museum,attraction,zoo nwr/historic nwr/waterway=waterfall nwr/natural=beach wr/water=lake,reservoir wr/leisure=nature_reserve \
             nwr/man_made=lighthouse,windmill,watermill,tower nwr/leisure=park,garden,ice_rink,miniature_golf,escape_game,trampoline_park nwr/garden:type=botanical \
-            'nwr/sport=*climbing_adventure*' 'nwr/sport=*karting*' 'nwr/sport=*canoe*' w/aerialway=zip_line
+            'nwr/sport=*climbing_adventure*' 'nwr/sport=*karting*' 'nwr/sport=*canoe*' w/aerialway=zip_line \
+            nwr/leisure=playground,indoor_play,water_park,swimming_pool 'nwr/sport=*swimming*' nwr/tourism=theme_park,aquarium nwr/zoo nwr/amenity=planetarium w/railway=miniature \
+            'nwr/name=*arefoot*' 'nwr/name=*ruffalo*' 'nwr/name=*iry Trail*'
           rm land.pbf
           osmium export --no-progress -O -u type_id -f geojsonseq -o uk.geojsonseq klein.pbf
       - run: node scripts/england-orte-bauen.mjs public/uk /tmp/osm/uk.geojsonseq

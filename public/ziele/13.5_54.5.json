@@ -8,9 +8,9 @@
 ["node-324342809",54.57296,13.66184,{"name":"Königsstuhl","tourism":"viewpoint"}],
 ["node-346169921",54.58525,13.6119,{"name":"Schwanenstein","tourism":"attraction","natural":"stone","wikidata":"Q2253097","wikipedia":"de:Schwanenstein"}],
 ["node-346176340",54.55595,13.57833,{"name":"Kleiner Königsstuhl","tourism":"viewpoint"}],
-["node-346186825",54.512,13.6416,{"name":"U-Boot H.M.S. Otus","tourism":"museum","website":"https://www.hms-otus.com/","opening_hours":"Jan-Apr: Mo-Su 10:00-16:00; May-Oct: Mo-Su 10:00-18:00; Nov: Mo-Su 10:00-16:00; Dec Mo-Fr 10:00-16:00, Sa,Su off"}],
+["node-346186825",54.512,13.6416,{"name":"U-Boot H.M.S. Otus","tourism":"museum","website":"https://www.hms-otus.com/","opening_hours":"Jan-Apr: Mo-Su 10:00-16:00; May-Oct: Mo-Su 10:00-18:00; Nov: Mo-Su 10:00-16:00; Dec Mo-Fr 10:00-16:00, Sa,Su off","fee":"yes"}],
 ["node-348098427",54.50824,13.63662,{"name":"Sassnitz Westmolenfeuer / Unterfeuer","man_made":"lighthouse"}],
-["node-348553486",54.51465,13.64902,{"name":"Fischerei- und Hafenmuseum","tourism":"museum","opening_hours":"Jun-Oct Mo-Su 11:00-18:00"}],
+["node-348553486",54.51465,13.64902,{"name":"Fischerei- und Hafenmuseum","tourism":"museum","opening_hours":"Jun-Oct Mo-Su 11:00-18:00","fee":"yes"}],
 ["node-3672332505",54.57315,13.61609,{"name":"Grabhügel Magelowberg","tourism":"viewpoint"}],
 ["node-417273110",54.51342,13.64072,{"name":"Sachsenblick","tourism":"viewpoint"}],
 ["node-441119424",54.55307,13.67594,{"name":"Auguste-Viktoria-Sicht","tourism":"viewpoint"}],
@@ -22,10 +22,12 @@
 ["node-83735629",54.55455,13.57644,{"name":"Kreidemuseum","tourism":"museum","website":"https://www.kreidemuseum.de"}],
 ["node-83735718",54.57305,13.66224,{"name":"Königsstuhl","tourism":"attraction","wikidata":"Q315124","wikipedia":"de:Königsstuhl (Rügen)","opening_hours":"24/7"}],
 ["node-9235923030",54.51923,13.62623,{"name":"Lenzberg","natural":"peak","wikidata":"Q31317456"}],
-["way-1307933234",54.55121,13.57181,{"name":"Streichelgehege","tourism":"zoo","opening_hours":"Mo-Su 07:00-19:00"}],
-["way-189181369",54.50893,13.6251,{"name":"Schmetterlingspark","tourism":"zoo","website":"http://schmetterlingspark-sassnitz.eu/","opening_hours":"Apr-Oct: Mo-Su 10:00-17:00; Sa off"}],
+["way-1307933234",54.55121,13.57181,{"name":"Streichelgehege","tourism":"zoo","opening_hours":"Mo-Su 07:00-19:00","zoo":"petting_zoo","fee":"no"}],
+["way-156997586",54.55091,13.56813,{"name":"Erlebniswelt SPLASH","leisure":"water_park","website":"https://splash-ruegen.de/","opening_hours":"Mo-Su 10:00-21:00"}],
+["way-189181369",54.50893,13.6251,{"name":"Schmetterlingspark","tourism":"zoo","website":"http://schmetterlingspark-sassnitz.eu/","opening_hours":"Apr-Oct: Mo-Su 10:00-17:00; Sa off","zoo":"butterfly"}],
 ["way-256202841",54.55709,13.51344,{"name":"Schloss Spyker","historic":"castle","castle_type":"palace","wikidata":"Q458600","wikipedia":"de:Schloss Spycker"}],
 ["way-407302697",54.51853,13.66249,{"name":"Uskam","tourism":"attraction","natural":"stone","wikidata":"Q14912324","wikipedia":"de:Uskam"}],
-["way-45983577",54.5215,13.65507,{"name":"Tierpark Sassnitz","tourism":"zoo","wikidata":"Q593400","wikipedia":"de:Tierpark Sassnitz","website":"https://www.tierpark-sassnitz.de","opening_hours":"Apr-Oct 10:00-18:00,Nov-Mar 11:00-16:00"}],
-["way-511341980",54.50478,13.62459,{"name":"Schloss Dwasieden","historic":"ruins","ruins":"castle","castle_type":"manor","wikidata":"Q1478679","wikipedia":"de:Schloss Dwasieden","website":"https://www.dwasieden.de/"}]
+["way-45983577",54.5215,13.65507,{"name":"Tierpark Sassnitz","tourism":"zoo","wikidata":"Q593400","wikipedia":"de:Tierpark Sassnitz","website":"https://www.tierpark-sassnitz.de","opening_hours":"Apr-Oct 10:00-18:00,Nov-Mar 11:00-16:00","fee":"yes"}],
+["way-511341980",54.50478,13.62459,{"name":"Schloss Dwasieden","historic":"ruins","ruins":"castle","castle_type":"manor","wikidata":"Q1478679","wikipedia":"de:Schloss Dwasieden","website":"https://www.dwasieden.de/"}],
+["way-646417557",54.56396,13.52655,{"name":"Dinosaurierland Rügen","tourism":"theme_park","wikidata":"Q1148373","contact:website":"https://www.dinosaurierland-ruegen.de/cms/","opening_hours":"Mar: 10:00-15:00; Apr-May: 10:00-17:00; Jun-Aug: 10:00-18:00; Sep-Oct: 10:00-17:00; Fr off","fee":"yes"}]
 ]

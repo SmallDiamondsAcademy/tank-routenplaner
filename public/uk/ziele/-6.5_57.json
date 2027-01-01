@@ -20,6 +20,6 @@
 {"id":"w227764291","name":"Fiskavaig Bay","lat":57.32469,"lng":-6.43029,"kind":"wasser","what":"Beach","fame":1.5},
 {"id":"w254035698","name":"Loch an Fhir-bhallaich","lat":57.20589,"lng":-6.2584,"kind":"wasser","what":"Lake","fame":3},
 {"id":"w406644353","name":"Talisker Distillery","lat":57.30191,"lng":-6.35655,"web":"https://www.malts.com/en-row/distilleries/talisker/","kind":"kurios","what":"Local gem","fame":4},
-{"id":"w513577925","name":"Apothecary's Tower","lat":57.41067,"lng":-6.19134,"kind":"aussicht","what":"Viewpoint","fame":0,"info":"View on bay"},
+{"id":"w513577925","name":"Apothecary's Tower","lat":57.41067,"lng":-6.19134,"kind":"aussicht","what":"Viewpoint","fee":"no","fame":0,"info":"View on bay"},
 {"id":"w669330433","name":"Isle of Raasay Distillery","lat":57.35207,"lng":-6.07366,"web":"https://www.rbdistillers.com/","kind":"kurios","what":"Local gem","fame":4}
 ]

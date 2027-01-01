@@ -63,6 +63,7 @@
 ["node-2748542957",51.95024,6.37565,{"name":"De Fruitschuur","shop":"farm","opening_hours":"Tu-Fr 09:00-12:00,13:30-17:30; Sa 09:00-15:30","website":"https://www.fruitschuur.com","addr:street":"Peppelmansdijk","addr:housenumber":"24","addr:city":"Gaanderen"}],
 ["node-2759102022",51.92548,6.29584,{"name":"Sandershof","shop":"farm","product":"meat","opening_hours":"We 16:00-18:30; Sa 11:00-16:00","website":"http://www.sandershof.nl/","addr:street":"Rondweg","addr:housenumber":"1","addr:city":"Etten"}],
 ["node-2853167815",51.92698,6.01357,{"name":"De Groene Schuur","shop":"farm","opening_hours":"Tu,We,Fr 09:30-12:00, 13:00-17:30; Sa 09:30-17:00","website":"https://degroeneschuur.nl","phone":"+31 316 330 718","email":"info@degroeneschuur.nl","addr:street":"Lijkweg","addr:housenumber":"9b","addr:city":"Groessen"}],
+["node-2853502463",51.89763,6.02866,{"name":"Fruitteeltbedrijf van Meekeren","shop":"farm","addr:street":"Ringdam","addr:housenumber":"4","addr:city":"Pannerden"}],
 ["node-3689127627",51.66357,6.45061,{"name":"Kriemhild Mühle","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-18:00; Sa 09:00-16:00","addr:street":"Nordwall","addr:housenumber":"5","addr:city":"Xanten"}],
 ["node-3697230990",51.59729,6.2851,{"name":"Wochenmarkt Winnekendonk","amenity":"marketplace","contact:website":"http://rheinischer-bauernmarkt.de/","nahe":"Winnekendonk"}],
 ["node-390510020",51.70078,6.12292,{"name":"Spargelhof Ophey","operator":"Fam. Ophey","shop":"farm","addr:street":"Triftstraße","addr:housenumber":"191","addr:city":"Goch"}],

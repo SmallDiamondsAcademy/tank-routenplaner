@@ -767,7 +767,7 @@ body.live-on .tabs { display: none; }
 .laden-schalter { width: fit-content; margin: .5rem 0; }
 .laden-pin { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #1d5a49; font-size: 12px; line-height: 1; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
 .fest-box { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
-#genuss-status.bad, #markt-status.bad { color: var(--bad); }
+#genuss-status.bad, #markt-status.bad, #kinder-status.bad { color: var(--bad); }
 
 /* ---------- Wunschbox ---------- */
 .wunsch-intro .eyebrow { margin: 0 0 .2rem; }

@@ -157,5 +157,5 @@
 ["relation-3841858",45.86844,7.16739,{"name":"Lac du Grand Saint-Bernard / Lago del Gran San Bernardo","tourism":"attraction","natural":"water","water":"lake","wikidata":"Q5600028","wikipedia":"it:Lago del Gran San Bernardo"}],
 ["way-1102308610",45.94735,7.209,{"name":"Moulin de Valsorey","tourism":"attraction","wikidata":"Q29891949","man_made":"watermill"}],
 ["way-23852671",45.91899,7.19918,{"name":"Lac des Toules","natural":"water","water":"reservoir","wikidata":"Q677909","wikipedia":"fr:Lac des Toules"}],
-["way-87386068",45.86923,7.1707,{"name":"Musée de l'Hospice du Grand Saint-Bernard","tourism":"museum","wikidata":"Q121080267","website":"https://gsbernard.com/le-musee-de-l-hospice/","opening_hours":"Mo-Su 10:00-18:00"}]
+["way-87386068",45.86923,7.1707,{"name":"Musée de l'Hospice du Grand Saint-Bernard","tourism":"museum","wikidata":"Q121080267","website":"https://gsbernard.com/le-musee-de-l-hospice/","opening_hours":"Mo-Su 10:00-18:00","fee":"yes"}]
 ]

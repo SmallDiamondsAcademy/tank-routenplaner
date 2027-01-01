@@ -52,7 +52,7 @@
 ["node-7416375073",52.8966,9.46006,{"name":"Hofladen Joost","shop":"farm","phone":"+49 173 9108065","nahe":"Hamwiede"}],
 ["node-7522099754",52.63433,9.22952,{"name":"Die Stadtimker","operator":"Die Stadtimker","shop":"honey","description":"Honigverkauf aus lokaler Produktion","opening_hours":"Mo-Su 09:00-18:00","website":"https://diestadtimker.blogspot.com/","phone":"+49 5021 903 3669","email":"diestadtimker@gmail.com","addr:street":"Ziegelkampstraße","addr:housenumber":"44","addr:city":"Nienburg/Weser","payment:cash":"yes"}],
 ["node-7576707823",52.82561,9.35524,{"name":"Lust'mer Hofladen","shop":"farm","organic":"yes","phone":"+49 5165 91256","nahe":"Otersen"}],
-["node-7628101589",52.76029,9.26084,{"name":"Erwin Schäfer Heidelbeerplantage","shop":"farm","contact:website":"www.schaefer-heidelbeeren.de","contact:phone":"+49 4254 1500","contact:email":"info@schaefer-heidelbeeren.de","nahe":"Hämelhausen"}],
+["node-7628101589",52.76029,9.26084,{"name":"Erwin Schäfer Heidelbeerplantage","shop":"farm","contact:phone":"+49 4254 1500","nahe":"Hämelhausen"}],
 ["node-7683712290",52.90707,9.27818,{"name":"Stoffers Hoff","operator":"Elisabeth Fresen","shop":"farm","organic":"only","opening_hours":"Mo-Su 08:00-20:00","website":"https://www.stoffershoff.de/","addr:street":"Im Dicken Ort","addr:housenumber":"22","addr:city":"Verden (Aller)"}],
 ["node-7699099846",52.92607,9.44134,{"name":"Winkelmann´s","shop":"farm","description":"Fleisch;Wurst; Partyservice","contact:phone":"+49 4237 736","nahe":"Groß Heins"}],
 ["node-7724729309",52.85335,9.23573,{"name":"Hof Voigts","shop":"farm","contact:phone":"+49 4234 426","nahe":"Stedorf"}],

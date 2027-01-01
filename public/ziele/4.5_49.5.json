@@ -4,7 +4,7 @@
 ["node-13722575301",49.80233,4.8723,{"name":"La Chafette","tourism":"viewpoint"}],
 ["node-2407685309",49.85826,4.96474,{"name":"Naglemont","tourism":"viewpoint"}],
 ["node-2539520186",49.8457,4.94151,{"name":"Laspote Laviau","tourism":"viewpoint"}],
-["node-3120851598",49.8361,4.9666,{"name":"Ardois'alle","tourism":"museum","website":"https://ardoisalle.be","opening_hours":"Apr-Oct Sa 10:00-16:30; SH 10:30-16:30","man_made":"mineshaft"}],
+["node-3120851598",49.8361,4.9666,{"name":"Ardois'alle","tourism":"museum","website":"https://ardoisalle.be","opening_hours":"Apr-Oct Sa 10:00-16:30; SH 10:30-16:30","man_made":"mineshaft","disused":"yes"}],
 ["node-3722610318",49.86254,4.93187,{"name":"La Grand Rotche","tourism":"viewpoint"}],
 ["node-3912524160",49.85865,4.88087,{"name":"La Cuve","tourism":"viewpoint","tower:type":"observation"}],
 ["node-3912524171",49.86278,4.87965,{"name":"La Croix","tourism":"viewpoint"}],

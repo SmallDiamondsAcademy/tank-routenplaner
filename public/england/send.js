@@ -30,7 +30,7 @@ const IDEEN = [
   ['Irgendwann zusammen', 'This is a place I would love to see with you one day. Until then, go and have a look for both of us, and tell me all about it.'],
   ['Neues Jahr', 'A new year, and so many roads we haven’t seen yet. May yours be full of beautiful places and people who make you laugh.'],
 ];
-const ARTEN = { aussicht: 'Aussicht', burg: 'Schloss & Burg', park: 'Park & Garten', wasser: 'Wasser & Strand', natur: 'Natur', museum: 'Museum', kurios: 'Besonderes', tiere: 'Tiere', hof: 'Hofladen' };
+const ARTEN = { aussicht: 'Aussicht', burg: 'Schloss & Burg', park: 'Park & Garten', wasser: 'Wasser & Strand', natur: 'Natur', museum: 'Museum', kurios: 'Besonderes', tiere: 'Tiere', kinder: 'Für Kinder', hof: 'Hofladen' };
 const f = $('#f');
 $('#scene').innerHTML = scene();
 f.to.value = lies().to || ''; f.from.value = lies().from || '';

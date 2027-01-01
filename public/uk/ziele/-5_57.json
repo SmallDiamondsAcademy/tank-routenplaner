@@ -2,7 +2,7 @@
 {"id":"a17041607","name":"Loch Oich","lat":57.06761,"lng":-4.77431,"kind":"wasser","what":"Lake","fame":3},
 {"id":"a26365935","name":"Loch Lundie","lat":57.09179,"lng":-4.81417,"kind":"wasser","what":"Lake","fame":3},
 {"id":"a8046425","name":"Loch Ness","lat":57.27403,"lng":-4.50156,"kind":"wasser","what":"Lake","fame":3},
-{"id":"n11028301405","name":"Clansman Centre","lat":57.14476,"lng":-4.68009,"hours":"Mo-Su 11:00-16:00","web":"https://www.clansmancentre.uk/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"n11028301405","name":"Clansman Centre","lat":57.14476,"lng":-4.68009,"hours":"Mo-Su 11:00-16:00","web":"https://www.clansmancentre.uk/","kind":"museum","what":"Museum","fee":"no","fame":2.5},
 {"id":"n12815193122","name":"Guisachan Fall","lat":57.28311,"lng":-4.83798,"kind":"wasser","what":"Waterfall","fame":3},
 {"id":"n14022829434","name":"Glengarry Heritage Centre","lat":57.06954,"lng":-4.81189,"kind":"museum","what":"Museum","fame":0},
 {"id":"n1406846958","name":"Plodda Falls","lat":57.27236,"lng":-4.8596,"kind":"wasser","what":"Waterfall","fame":3},

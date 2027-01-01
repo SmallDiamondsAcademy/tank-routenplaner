@@ -9,6 +9,7 @@
 ["node-13241225066",49.41008,6.54548,{"name":"Weinatelier Pierre-Marie","craft":"winery","website":"https://www.pierre-marie.de/","nahe":"Biringen"}],
 ["node-14201463366",49.38597,6.69299,{"operator":"Geflügelhof Braun","amenity":"vending_machine","vending":"eggs","payment:cash":"yes","nahe":"Beckingen"}],
 ["node-14528745912",49.32132,6.90823,{"name":"Honig direkt vom Imker","shop":"honey","opening_hours":"24/7","nahe":"Herchenbach"}],
+["node-14536975812",49.29204,6.70069,{"name":"Salzmann Genussmanufaktur","shop":"spices","nahe":"Felsberg"}],
 ["node-1478087843",49.44983,6.88902,{"amenity":"vending_machine","vending":"raw_milk","opening_hours":"07:00-21:00","payment:coins":"yes","nahe":"Gresaubach"}],
 ["node-1776248763",49.30178,6.9433,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"We 08:00-14:00","nahe":"Riegelsberg"}],
 ["node-2810537764",49.47797,6.90416,{"name":"Zoohandlung Marlene Burger","shop":"farm","nahe":"Limbach"}],

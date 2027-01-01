@@ -69,7 +69,7 @@
 ["node-4713722618",49.80497,9.0099,{"name":"WolfsMilch","operator":"Landwirtschaftsbetrieb Schäfer-Wolf GbR","amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","payment:coins":"yes","nahe":"Dusenbach"}],
 ["node-4789112587",49.93027,9.05377,{"operator":"Milchhof Kraus","amenity":"vending_machine","vending":"milk","nahe":"Ringheim"}],
 ["node-5027155797",49.97611,9.14369,{"name":"Wochenmarkt Aschaffenburg","amenity":"marketplace","opening_hours":"We,Sa 06:00-14:00","website":"http://wochenmarkt-ab.de","nahe":"Aschaffenburg"}],
-["node-5152539540",49.78572,9.18086,{"name":"Weingut Lutz","operator":"Fam. Lutz","shop":"wine","craft":"winery","website":"www.haeckerstubelutz.de","phone":"+49 152 02927911","addr:street":"Ludwigstraße","addr:housenumber":"35","addr:city":"Klingenberg am Main"}],
+["node-5152539540",49.78572,9.18086,{"name":"Weingut Lutz","operator":"Fam. Lutz","shop":"wine","craft":"winery","phone":"+49 152 02927911","addr:street":"Ludwigstraße","addr:housenumber":"35","addr:city":"Klingenberg am Main"}],
 ["node-5281719692",49.71585,9.44567,{"name":"Obst-Baumann","shop":"farm","craft":"distillery","website":"https://www.obst-baumann.de/","nahe":"Sonderriet"}],
 ["node-5285554443",49.53759,9.32878,{"name":"Odenwalddestillerie Scheuermann","craft":"distillery","website":"http://odenwalddestillerie.de","nahe":"Hainstadt"}],
 ["node-5358775163",49.87119,9.18194,{"amenity":"vending_machine","vending":"eggs;potatoes;noodles","description":"Selbstbedienungsschrank mit Eiern, Kartoffeln, Nudeln ...","organic":"only","website":"http://www.sp-biobirkenhof.de/unser-hofladen.html","nahe":"Kleinwallstadt"}],

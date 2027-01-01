@@ -28,6 +28,8 @@
 ["node-1405569098",47.57552,8.40963,{"name":"Weingut Engelhof","shop":"wine","opening_hours":"Mo-Fr 09:00-12:00,14:30-18:00, Sa 09:00-13:00","website":"http://www.engelhof.de/","phone":"+49 7742 7497","email":"engelhof@t-online.de","addr:housenumber":"1","addr:city":"Hohentengen am Hochrhein","addr:place":"Engelhof"}],
 ["node-14093112644",47.64794,8.39174,{"name":"Gromann","craft":"winery","website":"https://www.weingut-gromann.de/","nahe":"Rechberg"}],
 ["node-1426975894",47.92301,8.40134,{"name":"Waldhauser Hoflädele","shop":"farm","opening_hours":"24/7","addr:street":"Hofweg","addr:housenumber":"5","addr:city":"Bräunlingen","payment:cash":"yes"}],
+["node-14535466694",47.51811,8.06077,{"shop":"farm","nahe":"Ittenthal"}],
+["node-14535725182",47.94081,8.06955,{"operator":"Vogtsjockelshof","amenity":"vending_machine","vending":"drinks;food;eggs","nahe":"Breitnau"}],
 ["node-2138952333",47.6396,8.24471,{"name":"Schloßmarkt","operator":"Caritas","amenity":"marketplace","opening_hours":"Fr 08:00-12:30","nahe":"Gurtweil"}],
 ["node-2474276415",47.54043,8.09997,{"name":"Früchtefarm","operator":"Urs und Monika Weiss-Oeschger","shop":"farm","produce":"Kirschen, Zwetschgen, Pflaumen, Pfirsiche, Äpfel, Himbeeren, Brombeeren, Aprikosen, Birnen, Quitten.Süssmost, Konfitüren, Sirup, Dörrobst, Destillate: Kirsch, Cherry, Zwetschgenwasser, Vieille Prune, Williams ...","organic":"no","opening_hours":"24/7","website":"http://www.fruechtefarm.ch/","phone":"+41 62 875 26 48","email":"info@fruechtefarm.ch","addr:street":"Langemattstrasse","addr:housenumber":"2","addr:city":"Sulz AG"}],
 ["node-282992252",47.59415,8.06008,{"name":"Frischmilchautomat","amenity":"vending_machine","vending":"milk","nahe":"Rotzel"}],
@@ -122,6 +124,5 @@
 ["way-323310893",47.64941,8.12926,{"name":"Marder Edelbrände","craft":"distillery","website":"https://www.marder-edelbraende.de/","addr:street":"Fichtenweg","addr:housenumber":"5","addr:city":"Albbruck","opening_hours":"Tu-Fr 14:00-18:00; Sa 09:00-14:00","zeiten_stand":"2026-12-25"}],
 ["way-328837040",47.60385,8.16346,{"shop":"farm","description":"Eier","organic":"only","nahe":"Dogern"}],
 ["way-376035772",47.56052,8.36299,{"shop":"farm","website":"https://www.bio-ifanghof.ch/","addr:housenumber":"111","addr:city":"Wislikofen","addr:place":"Ifanghof"}],
-["way-395168243",47.9105,8.16365,{"name":"MUTTER metalldesign","operator":"Michael Mutter e.K.","craft":"metal_construction","product":"furniture;machinery;möbel;Hochbeete;pflanzkübel;Brennholzlager;sichtschutz;metallbau","description":"MUTTER solutions ist ausgetattet mit einer eigenen Produktionshalle im tiefen Schwarzwald.  Made in Black Forest ist das Motto und der Antrieb.","opening_hours":"Mo-Fr 08:00-17:00","website":"https://mutter-metalldesign.de","phone":"+49 7651 935417","email":"info@mutter-metalldesign.de","addr:street":"Gewerbestraße","addr:housenumber":"4","addr:city":"Titisee-Neustadt"}],
 ["way-904863843",47.5749,8.03285,{"name":"Kammerer Hofladen","operator":"Bauernhof Kammerer","shop":"farm","opening_hours":"Mo-Fr 09:00-18:00; Sa 08:00-14:00","website":"https://bauernhof-kammerer.de/hofladen","nahe":"Niederhof"}]
 ]

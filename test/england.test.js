@@ -175,3 +175,14 @@ test('England: Zu jeder Ansage gibt es eine Aufnahme', async () => {
   assert.deepEqual(turnClips({ type: 7, exit: 2, name: 'M6' }, { stage: 'frueh', distKm: 0.8 }), [['7-2', 'm2+'], ['road', 'M6']]);
   assert.deepEqual(needed([{ type: 11, name: 'A38' }, { type: 0, name: 'A38' }, { type: 10 }]), { packs: ['talk', '0', '10'], roads: ['A38'] });
 });
+
+test('Kinderziele England: Anlagenteile, Hotelbecken und Figuren sind kein Ausflug', async () => {
+  const { placeKind: art } = await import('../lib/england.js');
+  assert.equal(art({ name: 'Training Pool', leisure: 'swimming_pool' }), null);
+  assert.equal(art({ name: 'Amwell Rise Tunnel', railway: 'miniature' }), null);
+  assert.equal(art({ name: 'Barefoot Clinic' }), null);
+  assert.equal(art({ name: 'Olympia Arcade', tourism: 'theme_park' }), null);
+  assert.equal(art({ name: 'Tipton Leisure Centre', leisure: 'sports_centre', sport: 'swimming' }).what, 'Swimming pool');
+  assert.equal(art({ name: 'Brockwell Park Miniature Railway', railway: 'miniature' }).what, 'Miniature railway');
+  assert.equal(art({ name: 'The Gruffalo Trail' }).what, 'Family trail');
+});

@@ -1,6 +1,9 @@
 [
 {"id":"a33713581","name":"Roughan Castle","lat":54.55608,"lng":-6.72848,"kind":"burg","what":"Castle","fame":3},
 {"id":"a35696025","name":"Bellaghy Bawn","lat":54.80565,"lng":-6.5183,"web":"https://discovernorthernireland.com/things-to-do/bellaghy-bawn-p675661","kind":"museum","what":"Museum","fame":0.5},
+{"id":"n13535241851","name":"The Lake Kilrea WaterPark","lat":54.95223,"lng":-6.54962,"web":"https://thelakekilrea.com/","kind":"kinder","what":"Water park","fame":0.5},
+{"id":"n14144573476","name":"Wee Adventurers Play Hub","lat":54.64706,"lng":-6.74729,"web":"https://www.weeadventurers.com/","kind":"kinder","what":"Indoor play","fame":0.5},
+{"id":"n1587392960","name":"Maghera Leisure Centre","lat":54.84719,"lng":-6.67309,"kind":"kinder","what":"Swimming pool","fame":0},
 {"id":"n6419908723","name":"Grillagh Waterfall","lat":54.87165,"lng":-6.67038,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n6421998878","name":"Altkeeran Waterfall","lat":54.8826,"lng":-6.7459,"kind":"wasser","what":"Waterfall","fame":0},
 {"id":"n6467898710","name":"The 7 Arches Mousetrap Bridge Weir","lat":54.81178,"lng":-6.79653,"kind":"wasser","what":"Waterfall","fame":0},

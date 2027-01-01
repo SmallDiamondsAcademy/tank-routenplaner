@@ -16,7 +16,7 @@
 {"id":"n9108635003","name":"Upper Bennan Viewpoint","lat":55.02631,"lng":-4.11215,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n970991415","name":"cairn","lat":55.19435,"lng":-4.24768,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"w1354222966","name":"Baird Institute","lat":55.45432,"lng":-4.26678,"web":"https://eastayrshireleisure.com/culture/the-baird-institute/","kind":"museum","what":"Museum","fame":2},
-{"id":"w166410918","name":"Dumfries House","lat":55.45553,"lng":-4.30807,"web":"https://www.dumfries-house.org.uk/","kind":"kurios","what":"Local gem","fame":4},
+{"id":"w166410918","name":"Dumfries House","lat":55.45553,"lng":-4.30807,"web":"https://www.dumfries-house.org.uk/","kind":"kurios","what":"Local gem","fee":"no","fame":4},
 {"id":"w42324127","name":"Lochinvar","lat":55.14435,"lng":-4.10579,"kind":"wasser","what":"Lake","fame":3},
 {"id":"w700225658","name":"Carsphairn Heritage Centre","lat":55.21357,"lng":-4.26555,"kind":"museum","what":"Museum","fame":0},
 {"id":"w892797544","name":"Barscobe Castle","lat":55.102,"lng":-4.10209,"kind":"burg","what":"Castle","fame":3}

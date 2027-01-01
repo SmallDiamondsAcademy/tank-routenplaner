@@ -137,6 +137,7 @@
 ["way-1327905272",53.57759,9.94315,{"name":"Wochenmarkt Grundstraße","amenity":"marketplace","opening_hours":"Sa 08:30-13:00","contact:website":"https://www.hamburg.de/wochenmarkt-eimsbuettel/3888210/wochenmarkt-grundstrasse/","contact:phone":"+49 40 428013708","nahe":"Eimsbüttel"}],
 ["way-1356659547",53.52768,9.76779,{"name":"Bio Hofladen Lührs","shop":"farm","organic":"only","opening_hours":"sunrise-sunset","addr:street":"Groß Hove","addr:housenumber":"156","addr:city":"Jork","payment:cash":"yes"}],
 ["way-1411639763",53.65695,9.65084,{"shop":"farm","addr:street":"Hauptstraße","addr:city":"Heist","payment:coins":"yes"}],
+["way-158849474",53.76157,9.68263,{"shop":"farm","landuse":"plant_nursery","nahe":"Kölln-Reisiek"}],
 ["way-206172527",53.73546,9.67947,{"name":"Imkerei Peter Hall","craft":"beekeeper","addr:street":"Lerchenstraße","addr:housenumber":"60","addr:city":"Elmshorn"}],
 ["way-207509515",53.69762,9.91129,{"name":"Hofladen Inselmann","operator":"Heinz Inselmann","shop":"farm","opening_hours":"Mo-Sa 09:00-19:00","phone":"+49 4106 2363","addr:street":"Kieler Straße","addr:housenumber":"61","addr:city":"Hasloh","payment:cash":"yes","payment:coins":"yes"}],
 ["way-22899372",53.84063,9.94268,{"name":"Festplatz","amenity":"marketplace","addr:street":"Im Grunde","addr:housenumber":"2 b","addr:city":"Kaltenkirchen"}],

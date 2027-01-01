@@ -8,7 +8,7 @@
 {"id":"n9095014117","name":"Srón Gharbh","lat":56.47716,"lng":-6.10684,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n9254165694","name":"Eagle Watch","lat":56.47275,"lng":-6.15583,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n9764939916","name":"Eas Orain","lat":56.37472,"lng":-6.07959,"kind":"wasser","what":"Waterfall","fame":0},
-{"id":"w171873966","name":"Iona Heritage Centre","lat":56.33215,"lng":-6.39436,"hours":"Mo-Sa 10:00-16:00","web":"http://www.ionaheritage.co.uk/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w171873966","name":"Iona Heritage Centre","lat":56.33215,"lng":-6.39436,"hours":"Mo-Sa 10:00-16:00","web":"http://www.ionaheritage.co.uk/","kind":"museum","what":"Museum","fee":"no","fame":2.5},
 {"id":"w171873973","name":"Iona Abbey Museum","lat":56.3353,"lng":-6.39098,"kind":"museum","what":"Museum","fame":1.5},
 {"id":"w172268379","name":"Colonsay and Oronsay Heritage Centre","lat":56.0826,"lng":-6.2184,"kind":"museum","what":"Museum","fame":0},
 {"id":"w296961922","name":"Oronsay Priory","lat":56.01982,"lng":-6.25453,"kind":"burg","what":"Ruins","fame":3.5},

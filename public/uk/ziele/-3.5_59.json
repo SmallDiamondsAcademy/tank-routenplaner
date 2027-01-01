@@ -1,7 +1,7 @@
 [
 {"id":"a17038893","name":"Earl's Palace","lat":59.13,"lng":-3.3154,"kind":"burg","what":"Castle","fame":3.5},
 {"id":"n12892577759","name":"Skaill Falconry","lat":59.04788,"lng":-3.33568,"kind":"tiere","what":"Zoo or wildlife park","fame":0},
-{"id":"n4894781521","name":"Kirbuster Farm Museum","lat":59.10962,"lng":-3.25398,"web":"https://www.orkneymuseums.co.uk/our-museums/kirbuster-farm-museum/","kind":"museum","what":"Museum","fame":2},
+{"id":"n4894781521","name":"Kirbuster Farm Museum","lat":59.10962,"lng":-3.25398,"web":"https://www.orkneymuseums.co.uk/our-museums/kirbuster-farm-museum/","kind":"museum","what":"Museum","fee":"no","fame":2},
 {"id":"w114127930","name":"Woodwick Mill","lat":59.09904,"lng":-3.0695,"kind":"kurios","what":"Watermill","fame":1.5},
 {"id":"w114131683","name":"Brough of Birsay Lighthouse","lat":59.13684,"lng":-3.33916,"kind":"kurios","what":"Lighthouse","fame":3},
 {"id":"w181002753","name":"Sands of Evie","lat":59.12052,"lng":-3.0953,"kind":"wasser","what":"Beach","fame":3},
@@ -10,7 +10,7 @@
 {"id":"w249805919","name":"Skara Brae","lat":59.04869,"lng":-3.34181,"hours":"Apr-Sep Mo-Su 09:30-17:30; Oct- Mar Mo-Su 09:30-16:30","web":"http://www.historic-scotland.gov.uk/propertyresults/propertyoverview.htm?PropID=PL_244&PropName=Skara%20Brae%20Prehistoric%20Village","kind":"kurios","what":"Ancient site","fame":4.5},
 {"id":"w268713656","name":"Ring of Brodgar","lat":59.00166,"lng":-3.22991,"kind":"kurios","what":"Ancient site","fame":3.5},
 {"id":"w288903644","name":"Kitchener Memorial","lat":59.10637,"lng":-3.35196,"kind":"kurios","what":"Local gem","fame":3.5},
-{"id":"w615769035","name":"Barony Mills","lat":59.12756,"lng":-3.3031,"kind":"kurios","what":"Watermill","fame":2},
+{"id":"w615769035","name":"Barony Mills","lat":59.12756,"lng":-3.3031,"kind":"kurios","what":"Watermill","fee":"no","fame":2},
 {"id":"w758553505","name":"Sabiston Mill","lat":59.07706,"lng":-3.2502,"kind":"kurios","what":"Watermill","fame":1.5,"info":"C19, wheel - low breast-shot, revolving kiln vent"},
 {"id":"w847162245","name":"Russland Mill","lat":59.04922,"lng":-3.22528,"kind":"kurios","what":"Watermill","fame":1.5},
 {"id":"w969251440","name":"Click Mill","lat":59.08719,"lng":-3.17891,"kind":"kurios","what":"Watermill","fame":3}

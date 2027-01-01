@@ -127,3 +127,4 @@ body[data-eve] .hero { --hero: clamp(545px, calc(100svh - var(--tabbar-h) - env(
 body[data-eve] .hero-text p:last-child { font: 500 1.35rem/1.35 var(--serif); max-width: 21rem; color: #f8e2ae; white-space: pre-line; }
 .ny > .eve svg { bottom: max(0px, 50vh - 360px); } .ny > .eve .eve-clock { bottom: calc(max(0px, 50vh - 360px) + 20px); }
 .about .eyebrow { margin: 0; } .about h2 { margin: .3rem 0 .7rem; } .about p:not(.eyebrow) { margin: .7rem 0 0; } .about .sign { font: 500 1.35rem var(--serif); color: var(--accent, #1d5a49); }
+#kids:not([hidden]) { display: grid; gap: .8rem; justify-items: start; }

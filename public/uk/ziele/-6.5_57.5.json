@@ -14,7 +14,7 @@
 {"id":"n969948572","name":"Kilt Rock Viewpoint","lat":57.61087,"lng":-6.17201,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"w1012053565","name":"Steinscholl Mill","lat":57.62595,"lng":-6.2085,"kind":"kurios","what":"Watermill","fame":1.5},
 {"id":"w27037391","name":"Loch Mealt","lat":57.60634,"lng":-6.17832,"kind":"wasser","what":"Lake","fame":3},
-{"id":"w293532647","name":"Staffin Dinosaur Museum","lat":57.61225,"lng":-6.17784,"web":"https://www.staffindinosaurmuseum.com/","kind":"museum","what":"Museum","fame":0.5},
-{"id":"w353722849","name":"Duntulm Castle","lat":57.68429,"lng":-6.347,"kind":"burg","what":"Castle","fame":3.5,"info":"no access inside because ground considered unsafe - sug 2013"},
-{"id":"w387796846","name":"Skye Museum of Island Life","lat":57.66027,"lng":-6.36906,"web":"http://www.skyemuseum.co.uk/cottages/","kind":"museum","what":"Museum","fame":3.5}
+{"id":"w293532647","name":"Staffin Dinosaur Museum","lat":57.61225,"lng":-6.17784,"web":"https://www.staffindinosaurmuseum.com/","kind":"museum","what":"Museum","kids":true,"fee":"yes","fame":0.5},
+{"id":"w353722849","name":"Duntulm Castle","lat":57.68429,"lng":-6.347,"kind":"burg","what":"Castle","fee":"no","fame":3.5,"info":"no access inside because ground considered unsafe - sug 2013"},
+{"id":"w387796846","name":"Skye Museum of Island Life","lat":57.66027,"lng":-6.36906,"web":"http://www.skyemuseum.co.uk/cottages/","kind":"museum","what":"Museum","fee":"yes","fame":3.5}
 ]

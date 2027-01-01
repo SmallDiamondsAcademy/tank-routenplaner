@@ -2,7 +2,7 @@
 // schönsten Orte rund um den Start aus und verrät sie erst unterwegs. Rechenteil ohne DOM, damit testbar.
 // Geplant wird mit derselben Rechnung wie bei den Genussrouten (genuss-core.js); hier kommen Themen, Abwechslung
 // (bei jedem Mal etwas anderes, schon Gezeigtes zuletzt) und die Andeutungen für verdeckte Stopps dazu.
-import { ARTEN, amTagZu, planeTag } from './genuss-core.js';
+import { ARTEN, amTagZu, brauchtZeiten, planeTag } from './genuss-core.js';
 
 const HOF_ALLE = ['hofladen', 'manufaktur', 'imkerei', 'getraenke'];
 
@@ -15,7 +15,7 @@ export const THEMEN = {
   natur: { label: 'Natur', icon: '🌿', text: 'Wald, Wasser, Weite', vorliebe: { natur: 2.5, wasser: 2.5, aussicht: 2, park: 0 }, kern: ['natur', 'wasser', 'aussicht'], hoefe: [1, 1], ziele: [2, 3] },
   burgen: { label: 'Burgen', icon: '🏰', text: 'Wie im Märchen', vorliebe: { burg: 4, aussicht: 0.5, park: 0 }, kern: ['burg'], hoefe: [1, 1], ziele: [2, 3] },
   genuss: { label: 'Genuss', icon: '🍯', text: 'Höfe und Handwerk', vorliebe: { aussicht: 0, park: 0, wasser: 0, burg: 0 }, kern: ['hof'], hoefe: [2, 3], ziele: [1, 1], hofArten: HOF_ALLE },
-  familie: { label: 'Familie', icon: '🦌', text: 'Tiere und Abenteuer', vorliebe: { tiere: 5, action: 2, natur: 0, burg: 0.5, wasser: 0.5 }, kern: ['tiere', 'action'], hoefe: [1, 1], ziele: [1, 2] },
+  familie: { label: 'Familie', icon: '🦌', text: 'Spielen, Tiere, Abenteuer', vorliebe: { kinder: 5, tiere: 5, action: 2, natur: 0, burg: 0.5, wasser: 0.5 }, kern: ['kinder', 'tiere', 'action'], hoefe: [1, 1], ziele: [1, 2] },
   kurios: { label: 'Kurioses', icon: '✨', text: 'Verborgen und besonders', vorliebe: { kurios: 4, aussicht: 0 }, kern: ['kurios'], hoefe: [1, 1], ziele: [2, 3] },
 };
 // Kein Thema gewählt: von allem das Schönste. Tierparks und Action nur auf Wunsch.
@@ -46,10 +46,9 @@ const artVon = (s) => (s.typ === 'hof' ? 'hof' : s.item.art);
 /** Themen, zu denen kein einziger Stopp gehört. */
 export const ohneTreffer = (ids, stopps) => gueltigeThemen(ids).filter((id) => !stopps.some((s) => THEMEN[id].kern.includes(artVon(s))));
 
-const ZEITEN_NOETIG = new Set(['museum', 'tiere', 'action']);
 /** Weiß die App, dass man an dem Tag hineinkommt? Draußen und frei zugänglich zählt als ja. */
 export function sicherOffen(typ, item, datum) {
-  if (typ !== 'hof' && !ZEITEN_NOETIG.has(item.art)) return true;
+  if (typ !== 'hof' && !brauchtZeiten(item)) return true;
   return amTagZu(item, datum) === false;
 }
 
@@ -63,7 +62,7 @@ export function ueberraschung({ start, hoefe = [], ziele = [], datum, dauer = 't
   const ids = gueltigeThemen(themen);
   const { vorliebe, interessen, hofArten, mix } = mische(ids, dauer);
   const alt = new Set(gesehen);
-  const mitBonus = (x, plus) => ({ ...x, bonus: plus + rng() * 3 - (alt.has(x.id) ? 5 : 0) });
+  const mitBonus = (x, plus) => ({ ...x, bonus: (x.bonus || 0) + plus + rng() * 3 - (alt.has(x.id) ? 5 : 0) });
   const h = hoefe.map((x) => mitBonus(x, 0));
   const z = ziele.filter((x) => interessen.has(x.art)).map((x) => mitBonus(x, vorliebe[x.art]));
   const kern = new Set(ids.flatMap((id) => THEMEN[id].kern));
@@ -102,6 +101,7 @@ const ANDEUTUNG = {
   park: ['Ein Spaziergang, der verzaubert', 'Schöne Wege, alte Bäume', 'Hier darf man trödeln'],
   kurios: ['Das sieht man nicht alle Tage', 'Dafür lohnt sich der Umweg', 'Daran fahren die meisten vorbei'],
   tiere: ['Hier wirst du neugierig angeschaut', 'Vier Beine, zwei Flügel, alles dabei', 'Leise sein lohnt sich hier'],
+  kinder: ['Hier wird getobt und gelacht', 'Schuhe fest zubinden, gleich geht es los', 'Hier will keiner so schnell wieder weg'],
   action: ['Hier klopft das Herz schneller', 'Jetzt wird es sportlich', 'Trau dich'],
   hof: ['Hier wird es lecker', 'Frisch und direkt vom Erzeuger', 'Bring Appetit mit'],
 };
@@ -121,7 +121,7 @@ export function einpacken(stopps) {
     hat('natur', 'aussicht', 'park', 'wasser', 'burg') && 'bequeme Schuhe',
     hat('hof') && 'eine Einkaufstasche und etwas Bargeld',
     hat('action') && 'sportliche Kleidung',
-    hat('museum', 'tiere', 'action') && 'Geld für den Eintritt',
+    hat('museum', 'tiere', 'action', 'kinder') && 'Geld für den Eintritt',
   ].filter(Boolean);
 }
 

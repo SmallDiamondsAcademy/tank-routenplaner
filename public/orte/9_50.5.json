@@ -22,5 +22,5 @@
 ["way-185543604",50.9122,9.19396,{"name":"Brauerei Friedrich Haaß KG","shop":"alcohol","craft":"brewery","website":"https://www.schwalmbraeu.de/","addr:street":"Ascheröder Straße","addr:housenumber":"9","addr:city":"Schwalmstadt"}],
 ["way-222694794",50.59263,9.10681,{"shop":"farm","addr:street":"Ober-Ohmener Straße","addr:housenumber":"2","addr:city":"Mücke"}],
 ["way-580584628",50.82069,9.12247,{"amenity":"vending_machine","vending":"milk","nahe":"Gleimenhain"}],
-["way-67390760",50.5144,9.02337,{"name":"Sonnengold","operator":"H. Schmalenberg","craft":"beekeeper","website":"www.sonnengold.info","mobile":"+49 172 6763500","addr:street":"Gartenstraße","addr:housenumber":"15","addr:city":"Laubach"}]
+["way-67390760",50.5144,9.02337,{"name":"Sonnengold","operator":"H. Schmalenberg","craft":"beekeeper","mobile":"+49 172 6763500","addr:street":"Gartenstraße","addr:housenumber":"15","addr:city":"Laubach"}]
 ]

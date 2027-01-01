@@ -1,5 +1,6 @@
 [
-{"id":"n12560130259","name":"Withernsea Lighthouse Museum","lat":53.73092,"lng":0.02877,"web":"https://withernsealighthouse.co.uk/","kind":"museum","what":"Museum","fame":2},
+{"id":"n12560130259","name":"Withernsea Lighthouse Museum","lat":53.73092,"lng":0.02877,"web":"https://withernsealighthouse.co.uk/","kind":"museum","what":"Museum","fee":"yes","fame":2},
 {"id":"n2007172110","name":"RAF Holmpton Bunker","lat":53.68409,"lng":0.06733,"kind":"museum","what":"Museum","fame":3},
+{"id":"w1445782481","name":"Great Withernsea Railway","lat":53.69866,"lng":0.05942,"kind":"kinder","what":"Miniature railway","summer":true,"fame":0},
 {"id":"w360068810","name":"Withernsea Lighthouse","lat":53.73093,"lng":0.02876,"kind":"kurios","what":"Lighthouse","fame":1.5}
 ]

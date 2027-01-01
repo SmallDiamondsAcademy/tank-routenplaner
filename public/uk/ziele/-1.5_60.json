@@ -17,7 +17,7 @@
 {"id":"n1651585087","name":"Earn Stack lookout","lat":60.38489,"lng":-1.45078,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n4876801221","name":"South Ham","lat":60.37363,"lng":-1.46234,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n4876801821","name":"North Ham","lat":60.38035,"lng":-1.45179,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n5890730385","name":"Mousa Ferry Waiting Room Exhibition","lat":60.00637,"lng":-1.22092,"web":"https://www.mousa.co.uk/","kind":"museum","what":"Museum","fame":0.5},
+{"id":"n5890730385","name":"Mousa Ferry Waiting Room Exhibition","lat":60.00637,"lng":-1.22092,"web":"https://www.mousa.co.uk/","kind":"museum","what":"Museum","fee":"no","fame":0.5},
 {"id":"n6111865685","name":"Smugglers Cove","lat":60.10055,"lng":-1.34398,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"w151209407","name":"Bressay Heritage Centre","lat":60.15625,"lng":-1.1209,"hours":"Mo-Tu,Th,Su off; We,Fr-Sa 10:00-16:00","kind":"museum","what":"Museum","fame":2},
 {"id":"w151365977","name":"Bressay Lighthouse","lat":60.11998,"lng":-1.12147,"kind":"kurios","what":"Lighthouse","fame":3,"info":"White tower"},
@@ -25,10 +25,11 @@
 {"id":"w170372345","name":"Scalloway Castle","lat":60.1356,"lng":-1.27403,"kind":"burg","what":"Castle","fame":3},
 {"id":"w181491051","name":"Fort Charlotte","lat":60.15538,"lng":-1.14511,"kind":"burg","what":"Castle","fame":3.5},
 {"id":"w182256979","name":"Scalloway Museum","lat":60.13603,"lng":-1.2736,"hours":"May-Sep; Mo-Fr 11:00-16:00; Su 14:00-16:00","kind":"museum","what":"Museum","fame":0.5},
+{"id":"w202147023","name":"West Mainland Leisure Centre","lat":60.28483,"lng":-1.37676,"web":"https://www.srt.org.uk/centres/west-mainland","kind":"kinder","what":"Swimming pool","fame":0.5},
 {"id":"w202754644","name":"Suther Ness Lighthouse","lat":60.3686,"lng":-1.00282,"kind":"kurios","what":"Lighthouse","fame":1.5},
 {"id":"w297010714","name":"Mill of Girlsta","lat":60.2373,"lng":-1.22397,"kind":"kurios","what":"Watermill","fame":1.5},
 {"id":"w385628941","name":"Bonhoga Gallery and Cafe","lat":60.26017,"lng":-1.2883,"kind":"kurios","what":"Watermill","fame":3},
 {"id":"w385763274","name":"Old Haa Museum","lat":60.49572,"lng":-1.05495,"hours":"Mo-Sa 10:00-16:00; Su 14:00-17:00","web":"https://www.oldhaa.com/","kind":"museum","what":"Museum","fame":4},
-{"id":"w683003128","name":"The Cabin Museum","lat":60.35664,"lng":-1.164,"kind":"museum","what":"Museum","fame":0},
-{"id":"w71005634","name":"Shetland Museum and Archives","lat":60.15783,"lng":-1.14992,"hours":"Mo-Sa 10:00-16:00; Su 12:00-17:00","web":"https://www.shetlandmuseumandarchives.org.uk/","kind":"museum","what":"Museum","fame":4}
+{"id":"w683003128","name":"The Cabin Museum","lat":60.35664,"lng":-1.164,"kind":"museum","what":"Museum","fee":"no","fame":0},
+{"id":"w71005634","name":"Shetland Museum and Archives","lat":60.15783,"lng":-1.14992,"hours":"Mo-Sa 10:00-16:00; Su 12:00-17:00","web":"https://www.shetlandmuseumandarchives.org.uk/","kind":"museum","what":"Museum","fee":"no","fame":4}
 ]

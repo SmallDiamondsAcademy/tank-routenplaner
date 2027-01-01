@@ -48,7 +48,8 @@ for await (const roh of createInterface({ input: createReadStream(datei) })) {
   if (laden) {
     lege(orte, tile(lat, lng), ohneLeere({ ...basis, kind: laden, tel: String(t.phone || t['contact:phone'] || '').slice(0, 40), town: String(t['addr:city'] || t['addr:village'] || '').slice(0, 40), organic: /^(yes|only)$/.test(t.organic || '') }));
   } else {
-    lege(ziele, tile(lat, lng), ohneLeere({ ...basis, ...ziel, fame: fame(t), info: String(t.description || '').slice(0, 160) }));
+    const fee = { no: 'no', donation: 'no', yes: 'yes' }[t.fee];
+    lege(ziele, tile(lat, lng), ohneLeere({ ...basis, ...ziel, fee, fame: fame(t), info: String(t.description || '').slice(0, 160) }));
   }
 }
 
@@ -70,11 +71,12 @@ for (const [k, l] of ziele) {
   const n = {};
   const da = new Set();
   ziele.set(k, l.sort((a, b) => (b.fame || 0) - (a.fame || 0)).filter((z) => {
+    const sorte = z.kind === 'kinder' ? z.what : z.kids ? 'kids-museum' : z.kind; // jede Sorte für Kinder zählt für sich
     const name = `${z.kind}:${z.name.toLowerCase()}`; // Seen und Parks bestehen oft aus vielen Teilen
     if (da.has(name)) return false;
     da.add(name);
-    n[z.kind] = (n[z.kind] || 0) + 1;
-    return n[z.kind] <= JE_ART;
+    n[sorte] = (n[sorte] || 0) + 1;
+    return n[sorte] <= JE_ART;
   }));
 }
 schreibe('orte', orte, 1000);

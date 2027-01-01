@@ -99,6 +99,7 @@
 ["node-307310170",46.98851,12.07706,{"name":"Schwarzerspitz","natural":"peak","wikidata":"Q31672077"}],
 ["node-322923641",46.99485,12.47434,{"name":"Virgener Katarakt","waterway":"waterfall"}],
 ["node-3532438271",46.6896,12.45327,{"name":"Schöntalspitze - Cima di Valbella","natural":"peak","wikidata":"Q21879027"}],
+["node-4594526281",46.91845,12.49915,{"name":"Wasserspielplatz","leisure":"playground","access":"yes"}],
 ["node-467683330",46.9156,12.27526,{"name":"Frattentümpfel","waterway":"waterfall"}],
 ["node-471656063",46.96408,12.13107,{"name":"Dreieckspitze","natural":"peak","wikidata":"Q1257499","wikipedia":"de:Dreieckspitze"}],
 ["node-5145435843",46.9155,12.27547,{"name":"Frattentümpfel","tourism":"viewpoint"}],
@@ -107,7 +108,7 @@
 ["node-554555752",46.78283,12.28452,{"name":"Toblacher Pfannhorn - Corno di Fana","natural":"peak","wikidata":"Q3693774","wikipedia":"it:Corno di Fana"}],
 ["node-5588364721",46.80485,12.39489,{"name":"Grafer Wasserfall","waterway":"waterfall"}],
 ["node-5850724852",46.91458,12.42721,{"name":"Zottener Wasserfall","waterway":"waterfall"}],
-["node-5954805491",46.91635,12.33088,{"name":"Zirbenmuseum","tourism":"museum"}],
+["node-5954805491",46.91635,12.33088,{"name":"Zirbenmuseum","tourism":"museum","fee":"no"}],
 ["node-670813536",46.72167,12.40799,{"name":"Sattel","tourism":"viewpoint"}],
 ["node-719069649",46.8652,12.29185,{"name":"Höllböden - Monte Chiaro","natural":"peak","wikidata":"Q116767101"}],
 ["node-719069676",46.84898,12.42158,{"name":"Hochgrabe","natural":"peak","wikidata":"Q9293180","wikipedia":"de:Hochgrabe"}],
@@ -130,11 +131,14 @@
 ["node-9031501814",46.7491,12.4491,{"name":"Loacker Museum","tourism":"museum","website":"https://www.loacker.com/int/en/experience-loacker/world-of-goodness.html"}],
 ["node-910547550",46.94826,12.27363,{"name":"Seespitze","natural":"peak","wikidata":"Q2265644","wikipedia":"de:Seespitze (Hohe Tauern)"}],
 ["node-914903014",46.97946,12.2954,{"name":"Gösleswand","natural":"peak","wikidata":"Q1559625","wikipedia":"de:Gösleswand"}],
-["node-9807283664",46.99679,12.44395,{"name":"Skulpturenpark Virgen","tourism":"museum","opening_hours":"24/7"}],
+["node-9807283664",46.99679,12.44395,{"name":"Skulpturenpark Virgen","tourism":"museum","opening_hours":"24/7","fee":"no"}],
+["way-121815128",46.74371,12.41207,{"name":"Abenteuerpark Wichtelpark","leisure":"playground","opening_hours":"Mo-Su 09:00-20:00"}],
 ["way-1423076755",46.82851,12.3369,{"name":"Freilichtmuseum Alpines Leben Innervillgraten","tourism":"museum"}],
 ["way-233701773",46.94386,12.17481,{"name":"Sankt-Josef-See","natural":"water","water":"lake","wikidata":"Q115034044"}],
 ["way-26277595",46.89131,12.20591,{"name":"Obersee","natural":"water","water":"lake","wikidata":"Q16832842","wikipedia":"de:Obersee (Osttirol)"}],
 ["way-520345713",46.93665,12.41763,{"name":"FreiRaum Alm","tourism":"viewpoint"}],
 ["way-60058773",46.91741,12.33159,{"name":"Zeitreise Defereggen","tourism":"museum","wikidata":"Q94097028","opening_hours":"Mo-Su 09:00-20:00"}],
-["way-715366691",46.99939,12.43551,{"name":"Eishockeyplatz EC Virgen","leisure":"ice_rink","sport":"ice_skating"}]
+["way-701633474",46.82051,12.4625,{"name":"Barfußweg","leisure":"barefoot","highway":"path"}],
+["way-715366691",46.99939,12.43551,{"name":"Eishockeyplatz EC Virgen","leisure":"ice_rink","sport":"ice_skating"}],
+["way-721276698",46.89139,12.37149,{"name":"Wassermythos Ochsenlacke","tourism":"theme_park","opening_hours":"24/7","fee":"no"}]
 ]

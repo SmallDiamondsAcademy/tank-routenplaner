@@ -42,7 +42,7 @@
 ["way-396211743",48.16375,13.38635,{"name":"Biohof Brenner Fleisch- u. Wurstprodukte","operator":"Maria Brenner","shop":"farm","opening_hours":"Fr 10:00-16:00; Mo-Th,Sa,Su,PH off","website":"https://biohof-brenner.sta.io/","phone":"+43 7754 3338","email":"biohof-brenner@gmx.at","addr:housenumber":"1","addr:city":"Lohnsburg am Kobernaußerwald","addr:place":"Bergham","payment:cash":"yes"}],
 ["way-459393173",48.07182,13.17947,{"name":"Automatischer Bio-Hofladen","shop":"farm","organic":"yes","opening_hours":"24/7","nahe":"Munderfing"}],
 ["way-473770687",48.14802,13.30814,{"name":"Ziegenhof und Käserei Eigelsberg","operator":"Ernst Zollner","shop":"farm","landuse":"farmyard","addr:housenumber":"5","addr:city":"Aspach","addr:place":"Eigelsberg"}],
-["way-529058869",48.02319,13.48081,{"name":"Meisterimkerei Schausberger","operator":"Schausberger Christian","craft":"beekeeper","addr:city":"Pfaffing","addr:place":"Holzpoint"}],
+["way-529058869",48.02319,13.48081,{"name":"Meisterimkerei Schausberger","operator":"Schausberger Christian","craft":"beekeeper","nahe":"Zipf"}],
 ["way-546242062",48.08787,13.1572,{"name":"Alfred Matschl","shop":"farm","description":"Imkermeister","organic":"yes","website":"https://www.matschl.at/","phone":"+43 7742 3697","addr:housenumber":"23","addr:city":"Munderfing","addr:place":"Althöllersberg"}],
 ["way-722703207",48.25346,13.03763,{"name":"Messehalle 1","amenity":"marketplace","nahe":"Braunau am Inn"}],
 ["way-722703208",48.25327,13.03767,{"name":"Messehalle 2","amenity":"marketplace","nahe":"Braunau am Inn"}],

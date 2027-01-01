@@ -2,11 +2,12 @@
 {"id":"a10753815","name":"Loch Sgadabhagh","lat":57.59082,"lng":-7.25544,"kind":"wasser","what":"Lake","fame":3},
 {"id":"a29833789","name":"Loch Beag Bhuirgh","lat":57.71871,"lng":-7.18721,"kind":"wasser","what":"Lake","fame":3},
 {"id":"a29833793","name":"Loch Bhrusda","lat":57.72608,"lng":-7.17998,"kind":"wasser","what":"Lake","fame":3},
-{"id":"n12554091602","name":"Taigh Chearsabhagh Museum and Arts Centre","lat":57.59882,"lng":-7.15909,"hours":"Mo-Sa 10:00-17:00","web":"https://www.taigh-chearsabhagh.org/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"n12554091602","name":"Taigh Chearsabhagh Museum and Arts Centre","lat":57.59882,"lng":-7.15909,"hours":"Mo-Sa 10:00-17:00","web":"https://www.taigh-chearsabhagh.org/","kind":"museum","what":"Museum","fee":"no","fame":2.5},
 {"id":"n3595103000","name":"St Kilda Viewpoint","lat":57.61577,"lng":-7.45007,"web":"https://www.scottish-places.info/features/featurefirst90654.html","kind":"aussicht","what":"Viewpoint","fame":0.5},
 {"id":"n421828028","name":"Bay's Loch Seal Viewing Point","lat":57.71968,"lng":-7.17003,"kind":"aussicht","what":"Viewpoint","fame":0},
 {"id":"n615849847","name":"Pobull Fhinn","lat":57.56444,"lng":-7.28213,"web":"https://canmore.org.uk/site/10237/north-uist-ben-langass-pobull-fhinn","kind":"kurios","what":"Ancient site","fame":4,"info":"Standing Stones, access permitted without fee through gh property of Langass Lodge, make sure to close the gates again after you"},
+{"id":"n7176358449","name":"Cluich @ CKC","lat":57.56177,"lng":-7.37547,"web":"http://www.claddach-kirkibost.org/cluich","kind":"kinder","what":"Indoor play","fee":"yes","fame":0.5},
 {"id":"w1385843233","name":"Dun an Sticir","lat":57.68148,"lng":-7.20777,"kind":"kurios","what":"Ancient site","fame":3.5},
-{"id":"w286662388","name":"Seallam!","lat":57.79317,"lng":-7.05931,"hours":"Mo-Fr 10:00-17:00","web":"https://www.hebridespeople.com/visitor-centre/","kind":"museum","what":"Museum","fame":2.5},
+{"id":"w286662388","name":"Seallam!","lat":57.79317,"lng":-7.05931,"hours":"Mo-Fr 10:00-17:00","web":"https://www.hebridespeople.com/visitor-centre/","kind":"museum","what":"Museum","fee":"yes","fame":2.5},
 {"id":"w716995610","name":"Teampall na Trianaid","lat":57.52028,"lng":-7.32004,"kind":"burg","what":"Ruins","fame":3.5}
 ]

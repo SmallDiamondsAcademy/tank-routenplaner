@@ -8,6 +8,7 @@ import { festeAnTagen } from './hof-feste.js';
 import { heute } from './hof-specials.js';
 import { REGIONEN, jetztDort } from './regionen.js';
 import { ladenBonus } from './laden-core.js';
+import { ausserSaison, kinderInfo } from './kinder-core.js';
 
 export const ARTEN = {
   aussicht: { label: 'Aussicht', icon: '🏞️', minuten: 25 },
@@ -20,6 +21,7 @@ export const ARTEN = {
   // `wunsch`: nur, wenn man es ausdrücklich auswählt.
   tiere: { label: 'Tierpark', icon: '🦌', minuten: 120, wunsch: true },
   action: { label: 'Action', icon: '🧗', minuten: 120, wunsch: true },
+  kinder: { label: 'Für Kinder', icon: '🎠', minuten: 90, wunsch: true },
 };
 
 // Umkreis, Zahl der Höfe und Ausflugsziele, Zeitrahmen und höchste Fahrzeit je Tag (Minuten), mögliche Startzeiten (die erste ist die übliche).
@@ -119,15 +121,16 @@ export function hofWert(h, datum, von = 600, bis = 1080) {
 }
 
 const DRAUSSEN = new Set(['aussicht', 'wasser', 'natur', 'park', 'kurios', 'tiere']);
-const draussen = (z) => DRAUSSEN.has(z.art) || Boolean(z.saison);
+const draussen = (z) => (z.art === 'kinder' ? !kinderInfo(z)?.drinnen : DRAUSSEN.has(z.art) || Boolean(z.saison));
 // Hier steht man ohne Öffnungszeiten vielleicht vor verschlossener Tür.
-export const MIT_ZEITEN = new Set(['museum', 'tiere', 'action']);
+export const brauchtZeiten = (z) => ['museum', 'tiere', 'action'].includes(z.art) || (z.art === 'kinder' && !kinderInfo(z)?.frei);
 
 export function zielWert(z, interessen, datum = null) {
   if (interessen ? !interessen.has(z.art) : ARTEN[z.art]?.wunsch) return null;
   // Aussichtspunkte und Seen haben selten einen eigenen Artikel, lohnen sich aber.
   let wert = 2 + (z.bekannt || 0) + ({ burg: 0.5, aussicht: 1, wasser: 0.5 }[z.art] || 0) + (z.bonus || 0) + ladenBonus(z);
-  if (MIT_ZEITEN.has(z.art) && datum) {
+  if (datum && ausserSaison(z, zeitpunkt(datum, '12:00').getMonth())) return null;
+  if (brauchtZeiten(z) && datum) {
     const tag = zeitpunkt(datum, '12:00');
     const zu = amTagZu(z, datum);
     if (zu === true) return null;
@@ -169,7 +172,7 @@ export function einfuegen(start, reihenfolge, punkt) {
 
 const aufenthalt = (st) => {
   if (st.typ === 'hof') return st.fest ? FEST_MINUTEN : st.item.art === 'automat' ? AUTOMAT_MINUTEN : HOF_MINUTEN;
-  return ARTEN[st.item.art]?.minuten || 45;
+  return (st.item.art === 'kinder' && kinderInfo(st.item)?.minuten) || ARTEN[st.item.art]?.minuten || 45;
 };
 const fahrzeit = (km) => (Math.min(km, 20) / KMH_LAND + Math.max(0, km - 20) / KMH_WEIT) * 60;
 
@@ -328,6 +331,9 @@ function planeAb({ start, hoefe, ziele, datum, d, interessen, hofArten, ausschlu
   return null;
 }
 
+// Zwei Schwimmbäder oder zwei Tierparks an einem Tag sind kein Ausflug.
+const gruppe = (x) => (x.typ === 'hof' ? null : kinderInfo(x.item)?.gruppe);
+
 // Höfe mit dem besten Verhältnis aus Besonderheit und Weg, dann Ausflugsziele mit wenig Umweg und möglichst verschiedener Art.
 function waehle(start, hofKand, zielKand, d, maxHoefe, maxZiele) {
   let auswahl = [];
@@ -356,6 +362,7 @@ function waehle(start, hofKand, zielKand, d, maxHoefe, maxZiele) {
   for (let n = 0; n < ziel; n++) {
     let bestes = null;
     for (const x of zielKand) {
+      if (gruppe(x) && auswahl.some((s) => gruppe(s) === gruppe(x))) continue;
       if (auswahl.some((s) => s.item.id === x.item.id || luftKm(pos(s.item), pos(x.item)) < 0.3)) continue;
       const ins = einfuegen(start, auswahl.map((s) => s.item), pos(x.item));
       if (ins.extraKm > (d.umweg ?? d.km)) continue;
