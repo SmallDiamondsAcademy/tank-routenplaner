@@ -30,6 +30,18 @@ export const THEMES = {
 
 // Knopf für den Familientag. Altersgruppen wie in kinder-core.js; gezeigt wird nur, was für beide passt.
 export const FAMILY = { label: 'A day for my family', line: 'Fun for everyone, free places first', icon: '🎈', ages: ['kita', 'grund'] };
+/** Worauf alle Lust haben: Auswahl beim Familientag → passende Sorten aus kinder-core.js. */
+export const FUN = {
+  animals: { label: 'Animals', icon: '🦌', was: ['Zoo or wildlife park', 'Farm park', 'Petting farm', 'Aquarium'] },
+  play: { label: 'Running and climbing', icon: '🧗', was: ['Adventure playground', 'Family trail', 'Indoor play', 'Trampoline park'] },
+  water: { label: 'Splashing about', icon: '💦', was: ['Swimming pool', 'Water park', 'Lido', 'Water play'] },
+  rides: { label: 'Rides and trains', icon: '🎢', was: ['Family park', 'Miniature railway'] },
+  clever: { label: 'Finding things out', icon: '🔭', was: ['Family museum', 'Planetarium'] },
+  games: { label: 'Games and skating', icon: '⛳', was: ['Mini golf', 'Ice rink'] },
+};
+const WUNSCH = 12; // wiegt mehr als „kostenlos“ und „bekannt“ zusammen: Was alle vorhaben, geht vor
+/** Welche Wünsche kommen im Plan nicht vor? → Liste der Bezeichnungen */
+export const missingFun = (fun, stopps) => fun.filter((f) => !stopps.some((s) => FUN[f].was.includes(s.item.was))).map((f) => FUN[f].label);
 
 const R = Math.PI / 180;
 /** Luftlinie in km, Punkte als [lng, lat]. */
@@ -205,15 +217,16 @@ export const freeText = (z) => (kinderInfo(z) && kostenlos(z) ? (z.eintritt === 
 /** Öffnungszeiten nicht nötig: frei zugängliche Spielplätze und Wege. */
 export const alwaysOpen = (z) => Boolean(kinderInfo(z)?.frei);
 // Mit Kindern: nur Ziele, die zum Alter passen. Andere gewählte Stimmungen bleiben daneben möglich.
-function mitKindern(ziele, { ages = [], free = false }, day) {
-  const kinder = kinderZiele(ziele, { alter: ages, gratis: free, datum: day, museum: 'Family museum' });
+function mitKindern(ziele, { ages = [], free = false, fun = [] }, day) {
+  const gewollt = new Set(fun.flatMap((f) => FUN[f].was));
+  const kinder = kinderZiele(ziele, { alter: ages, gratis: free, datum: day, museum: 'Family museum' }).map((z) => (gewollt.has(z.was) ? { ...z, bonus: z.bonus + WUNSCH } : z));
   return [...kinder, ...ziele.filter((z) => !['kinder', 'tiere', 'action'].includes(z.art) && !kinder.some((k) => k.id === z.id))];
 }
 /** Tagesausflug mit derselben Rechnung wie „Lass dich leiten“. → Plan mit `stopps` (kann leer sein). */
 export function planDay({ start, shops = [], places = [], day, length = 'tag', themes = [], seen = [], exclude = new Set(), kids = {}, rng = Math.random, now = new Date() }) {
   const ziele = places.map(alsZiel);
   return ueberraschung({
-    start, datum: day, dauer: length === 'halb' ? 'halb' : 'tag', themen: themes, gesehen: seen, ausschluss: exclude, rng, now,
+    start, datum: day, dauer: length === 'halb' ? 'halb' : 'tag', themen: themes, gesehen: seen, wuensche: themes.includes('familie') ? (kids.fun || []).map((f) => FUN[f].was) : [], ausschluss: exclude, rng, now,
     hoefe: shops.filter((s) => s.kind === 'farm').map(alsHof), ziele: themes.includes('familie') ? mitKindern(ziele, kids, day) : ziele,
   }).planen(1);
 }
