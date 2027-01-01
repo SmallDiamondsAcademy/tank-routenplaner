@@ -107,12 +107,15 @@ function zeigeStart() {
 }
 
 // ---------- Silvester ----------
-/** Am Silvesterabend steht auf der Startseite der Countdown im Kopfbild, sonst die Landschaft. */
+/** Am Silvesterabend steht auf der Startseite der Countdown im Kopfbild, sonst die Landschaft, passend zur Tageszeit. */
 function kopfbild() {
-  const art = phase() === 'before' && document.body.dataset.tab === 'home' ? 'eve' : 'scene';
+  const start = document.body.dataset.tab === 'home';
+  const at = light();
+  document.body.dataset.light = at;
+  const art = phase() === 'before' && start ? 'eve' : `${at}${start ? '-home' : ''}`;
   if ($('#scene').dataset.art === art) return;
   $('#scene').dataset.art = art;
-  $('#scene').innerHTML = art === 'eve' ? eve(midnight().getUTCFullYear()) : scene();
+  $('#scene').innerHTML = art === 'eve' ? eve(midnight().getUTCFullYear()) : scene({ tall: start, at });
   document.body.toggleAttribute('data-eve', art === 'eve');
 }
 let uhr = 0;
@@ -140,7 +143,7 @@ function silvester() {
   uhr = setInterval(tick, 1000);
 }
 // Morgens geöffnet, abends wieder da: Der Gruß soll zur Uhrzeit passen.
-document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.tab === 'home') kopftext(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.tab === 'home') { kopftext(); kopfbild(); } });
 addEventListener('nav-ende', () => { if (phase() === 'after' && !read().fireworks) silvester(); });
 // Nur rund um Silvester, sonst bliebe an anderen Tagen womöglich ihre eigene Musik stehen.
 if (phase()) document.addEventListener('click', wakeSound);
@@ -341,7 +344,6 @@ function zeigeGeschenke() {
   });
 }
 
-document.body.dataset.light = light();
 $('#scene').style.height = '100%';
 const ziel = location.hash.slice(1);
 gehe(ziel === 'family' || Object.hasOwn(KOPF, ziel) ? ziel : 'home', false);

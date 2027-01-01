@@ -14,6 +14,7 @@ import { at, BEAT, FINALE, LENGTH, SCENES, sceneAt, score } from '../public/engl
 import { distText, nextTurn, offRoute, sayDist, sayTurn, turnText } from '../public/england/nav-core.js';
 import { CARRY, carryClip, distKey, needed, roadOf, turnClips } from '../public/england/voice-core.js';
 import { blurFor, eve } from '../public/england/eve.js';
+import { light, scene } from '../public/england/scene.js';
 import { wish } from '../public/england/core.js';
 import { manifest } from '../lib/england-zugang.js';
 
@@ -33,6 +34,20 @@ test('England: ohne Code gibt es die Seite nicht, mit Code nie für Suchmaschine
   assert.match(r.headers.get('set-cookie'), /gr_england=a+; Path=\/england/);
   assert.match(r.headers.get('x-robots-tag'), /noindex/);
   assert.equal((await ruf('/england/app.js', G)).status, 200);
+});
+test('England: Kopfbilder für jede Tageszeit, nur mit Code, im Browser gemerkt', async () => {
+  for (const [stunde, erwartet] of [[3, 'night'], [7, 'dawn'], [12, 'day'], [18, 'dusk'], [23, 'night']]) {
+    const am = light(new Date(2027, 5, 1, stunde));
+    assert.equal(am, erwartet);
+    const bilder = scene({ tall: true, at: am }).match(/\/england\/img\/[^"]+\.webp/g);
+    assert.equal(bilder.length, 2);
+    for (const b of bilder) {
+      assert.ok((await readFile(new URL(`../public${b}`, import.meta.url))).length < 420_000, b);
+      assert.equal((await ruf(b)).status, 404);
+      assert.match((await ruf(b, G)).headers.get('cache-control'), /^private, max-age=/);
+    }
+  }
+  assert.equal((await ruf('/england/app.js', G)).headers.get('cache-control'), 'private, no-cache');
 });
 test('England: verschicken darf nur der Absender', async () => {
   assert.equal((await ruf(`/england/send?k=${G}`)).status, 404);
