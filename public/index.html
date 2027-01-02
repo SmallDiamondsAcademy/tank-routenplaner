@@ -114,6 +114,7 @@
   <main>
     <section id="tab-start" class="panel" aria-labelledby="start-frage">
       <section id="start-geschenk" class="start-geschenk" aria-label="Deine Geschenke" hidden></section>
+      <aside id="strassen" class="wichtig strassen" aria-label="Straßen gerade" hidden></aside>
       <aside id="wichtig" class="wichtig" aria-label="Gerade wichtig" hidden></aside>
       <ul class="vorhaben-liste">
         <li class="vorhaben" data-vorhaben="tanken">
@@ -293,6 +294,7 @@
       <p id="status" role="status" aria-live="polite"></p>
 
       <section id="result" hidden>
+        <a id="strassen-hinweis" class="strassen-hinweis" href="#wetter" hidden></a>
         <div id="summary" class="card"></div>
         <div id="routenwahl" class="card routenwahl" hidden></div>
         <div id="verkehr" class="card verkehr" hidden></div>
@@ -782,6 +784,7 @@
   <script src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/app.js"></script>
   <script type="module" src="/start.js"></script>
+  <script type="module" src="/strassen.js"></script>
   <script type="module" src="/wichtig.js"></script>
   <script type="module" src="/alarm.js"></script>
   <script type="module" src="/ampel.js"></script>

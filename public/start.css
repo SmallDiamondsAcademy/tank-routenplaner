@@ -76,6 +76,18 @@ body[data-ansicht="start"].winter .top {
 .wichtig-tipp { padding: .75rem 0; }
 .wichtig-tipp + .wichtig-tipp { border-top: var(--hair); }
 .wichtig-tipp h4 { margin-bottom: .2rem; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+/* „Straßen gerade“: nur da, wenn Glätte, Schnee, Nebel, Starkregen oder Sturm gemeldet ist */
+.strassen.gefahr { border-color: var(--bad); }
+.strassen.gefahr .wichtig-kopf { color: var(--bad); }
+.strassen:not([hidden]) ~ .wichtig, .strassen:not([hidden]) ~ .vorhaben-liste { margin-top: .9rem; }
+.strassen h3 + p + p:not(.strassen-tipp) { margin-top: .35rem; font-size: .94rem; line-height: 1.5; }
+.strassen .strassen-tipp { margin-top: .45rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.strassen .strassen-klein { font-size: .8rem; line-height: 1.45; color: var(--muted); }
+.strassen-liste { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .45rem; font-size: .94rem; line-height: 1.45; }
+.strassen-liste li { display: flex; gap: .55rem; }
+.strassen-liste li > :last-child { min-width: 0; overflow-wrap: anywhere; }
+.strassen-knoepfe { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
+.strassen-knoepfe button { min-height: 44px; }
 /* Erhaltenes Geschenk (ganz oben) und „Auf den Startbildschirm“ */
 .start-geschenk { position: relative; z-index: 1; margin: -3.2rem 0 0; padding: 1.05rem 1.15rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--amber); box-shadow: var(--shadow-lg); animation: rise .7s var(--ease) both; }
 .start-geschenk[hidden], .installieren[hidden], .installieren [hidden] { display: none; }
