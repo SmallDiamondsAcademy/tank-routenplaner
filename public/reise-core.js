@@ -167,6 +167,7 @@ export function ideen({ start, ort, tag, lust = LUST_ANFANG, weg = new Set(), of
   };
   for (const z of ort.ziele || []) {
     if (abends && (brauchtZeiten(z) || z.art === 'burg') && !fensterAm(z, t12)?.sicher) continue; // abends ohne bekannte Zeiten: sicher zu
+    if (abends && z.art === 'museum' && /^24\/7$/.test(z.oeffnungszeiten || '')) continue; // Freigelände: nach Feierabend meist dunkel
     dazu('erleben', 'ziel', z, zielWert(z, arten, tag.datum));
   }
   for (const e of ort.einkehr || []) {
