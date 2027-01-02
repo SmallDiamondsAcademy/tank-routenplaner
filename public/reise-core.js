@@ -66,8 +66,8 @@ function ankunftsZeiten(s, datum) {
   const offen = bekannt || (s.typ === 'essen' && f) ? f.zeiten : [[0, 1440]];
   if (s.typ === 'essen') {
     const wann = s.item.was === 'Café' ? [[540, 1080]] : [[690, 825], [1035, 1260]];
-    // Die Küche schließt früher als die Tür.
-    return { zeiten: schnitt(offen.map(([a, b]) => [a, b - (s.item.was === 'Café' ? 30 : 60)]), wann), sicher: bekannt };
+    // Die Küche schließt früher als die Tür, und niemand soll vom Stuhl gefegt werden.
+    return { zeiten: schnitt(offen.map(([a, b]) => [a, b - (s.item.was === 'Café' ? 30 : a >= 900 || b > 1020 ? 90 : 60)]), wann), sicher: bekannt };
   }
   if (s.typ === 'abend' && ['Theater', 'Kino'].includes(s.item.was)) return { zeiten: [[1110, 1215]], sicher: false };
   const min = Math.min(bleibt(s), s.typ === 'abend' ? 90 : 20);
@@ -103,7 +103,7 @@ export function rechneTag({ start, stopps, tag, faktor = 1, now = new Date() }) 
   let best = null;
   startZeiten(tag, now).forEach((startMin, n) => {
     for (const folge of folgen(stopps.length)) {
-      let t = startMin; let hier = 0; let strecke = 0; let fahr = 0; let schlecht = 0; let warten = 0; let satt = -1;
+      let t = startMin; let hier = 0; let strecke = 0; let fahr = 0; let schlecht = 0; let warten = 0; let satt = -1; let spaetDran = 0;
       const halte = [];
       for (const i of folge) {
         const min = fahrzeit(km[hier][i + 1]) * faktor;
@@ -117,6 +117,8 @@ export function rechneTag({ start, stopps, tag, faktor = 1, now = new Date() }) 
         const zu = Boolean(z) && !da;
         if (zu || dunkel) schlecht++;
         warten += an - t;
+        // Abendessen lieber bis Viertel vor acht, zum Hof nicht erst in der Nacht.
+        if (mahl) spaetDran += Math.max(0, an - 1185); else if (stopps[i].typ === 'hof') spaetDran += Math.max(0, an - 1200) * 0.5;
         halte.push({ i, ankunft: an, frei: an - t, offen: zu ? false : zeiten[i].sicher ? true : null, dunkel });
         const bleib = bleibt(stopps[i], an >= 990);
         halte[halte.length - 1].bleib = bleib;
@@ -127,8 +129,8 @@ export function rechneTag({ start, stopps, tag, faktor = 1, now = new Date() }) 
       const heim = fahrzeit(km[hier][0]) * faktor;
       const ende = t + heim;
       const spaet = Math.max(0, ende - (abends ? ZUHAUSE : 22 * 60));
-      const kosten = schlecht * 1000 + spaet * 3 + strecke + warten * 0.25 + (ende - startMin) * 0.03 + n * 4;
-      if (!best || kosten < best.kosten) best = { kosten, halte, km: strecke + km[hier][0], fahrMin: fahr + heim, startMin, ende, spaet, schlecht };
+      const kosten = schlecht * 1000 + spaet * 3 + strecke + warten * 0.25 + spaetDran * 0.4 + (ende - startMin) * 0.03 + n * 4;
+      if (!best || kosten < best.kosten) best = { kosten, halte, km: strecke + km[hier][0], fahrMin: fahr + heim, startMin, ende, spaet, schlecht, spaetDran };
     }
   });
   return {
@@ -136,7 +138,7 @@ export function rechneTag({ start, stopps, tag, faktor = 1, now = new Date() }) 
       const { ankunft: _a, offen: _o, dunkel: _d, freiMin: _f, ...s } = stopps[h.i];
       return { ...s, ankunft: uhrText(h.ankunft), bleibMin: h.bleib, offen: h.offen, ...(h.dunkel ? { dunkel: true } : {}), ...(h.frei >= 20 ? { freiMin: Math.round(h.frei / 5) * 5 } : {}) };
     }),
-    km: Math.round(best.km * 10) / 10, fahrMin: Math.round(best.fahrMin), startUhr: uhrText(best.startMin), ende: uhrText(best.ende), spaet: best.spaet > 0, schlecht: best.schlecht, kosten: best.kosten,
+    km: Math.round(best.km * 10) / 10, fahrMin: Math.round(best.fahrMin), startUhr: uhrText(best.startMin), ende: uhrText(best.ende), spaet: best.spaet > 0, schlecht: best.schlecht, spaetDran: best.spaetDran, kosten: best.kosten,
   };
 }
 
@@ -205,7 +207,7 @@ export function vorschlag({ start, ort, tag, lust = LUST_ANFANG, mit = { essen: 
   const wert = (stopps) => {
     const r = rechne(stopps);
     if (r.schlecht || r.spaet) return -Infinity;
-    return stopps.reduce((n, s) => n + s.punkte, 0) - r.km * KM_GEWICHT * (tag.modus === 'abend' ? 1.6 : 1) - r.stopps.reduce((n, s) => n + (s.freiMin || 0), 0) * 0.02;
+    return stopps.reduce((n, s) => n + s.punkte, 0) - r.km * KM_GEWICHT * (tag.modus === 'abend' ? 1.6 : 1) - r.stopps.reduce((n, s) => n + (s.freiMin || 0), 0) * 0.02 - r.spaetDran * 0.03;
   };
   let basis = [[]];
   if (tag.modus === 'tag') {

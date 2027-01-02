@@ -38,3 +38,4 @@
 .reise-summe { margin-top: 1.2rem; }
 .teil-wahl [data-teil="reise"] { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; align-items: center; gap: .6rem; min-height: 48px; }
 @media (min-width: 700px) { .teil-wahl { grid-template-columns: repeat(7, minmax(0, 1fr)); } .teil-wahl [data-teil="reise"] { grid-column: auto; grid-auto-flow: row; gap: .15rem; } .reise-zeit:not(:has([hidden])) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .reise-zeit:not(:has([hidden])) [data-nur-dienst] { grid-column: auto; } }
+@media (max-width: 479px) { .reise-art { grid-template-columns: minmax(0, 1fr) !important; } }
