@@ -1,0 +1,8 @@
+[
+["node-13811335009",55.19828,-6.60007,{"shop":"farm","nahe":"Ballytober"}],
+["node-253427773",55.20178,-6.52073,{"name":"Old Bushmills Distillery","craft":"distillery","addr:street":"Distillery Road","addr:housenumber":"2","nahe":"Bushmills"}],
+["way-1047844549",55.13348,-6.66342,{"name":"Indoor Market","amenity":"marketplace","nahe":"Coleraine"}],
+["way-177041929",55.20322,-6.51649,{"name":"Old Bushmills Distillery","operator":"Jose Cuervo","craft":"distillery","industrial":"distillery","landuse":"industrial","nahe":"Bushmills"}],
+["way-532303839",55.08479,-6.68307,{"name":"Killure Farm Shop","shop":"farm","nahe":"Macosquin"}],
+["way-605727093",55.06852,-6.51615,{"name":"Castlecroft Square","amenity":"marketplace","nahe":"Ballymoney"}]
+]

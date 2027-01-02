@@ -1,0 +1,13 @@
+[
+["node-2141148449",57.43261,-1.81993,{"name":"Bullers of Buchan","tourism":"attraction","wikidata":"Q4996778","wikipedia":"en:Bullers of Buchan"}],
+["node-301240357",57.47045,-1.77457,{"name":"Buchan Ness lighthouse","wikidata":"Q12034939","man_made":"lighthouse"}],
+["node-5660635421",57.3479,-1.93078,{"name":"Cransdale Vantage Point","tourism":"viewpoint"}],
+["node-7679561768",57.4345,-1.81777,{"name":"Blockie Head Fort","historic":"fort","wikidata":"Q31084142","description":"Three or four ditches are identified as belong to this fort."}],
+["node-8387795642",57.37202,-1.90043,{"name":"Pissing Yad","waterway":"waterfall"}],
+["node-898145460",57.49715,-1.77263,{"name":"Peterhead North","man_made":"lighthouse"}],
+["node-898145520",57.49652,-1.77553,{"name":"Peterhead South","man_made":"lighthouse"}],
+["relation-8813820",57.33293,-1.97849,{"name":"Forvie National Nature Reserve","leisure":"nature_reserve","wikidata":"Q7416916","wikipedia":"en:Forvie National Nature Reserve","website":"https://www.nature.scot/enjoying-outdoors/scotlands-national-nature-reserves/forvie-national-nature-reserve"}],
+["way-105133428",57.35101,-1.9454,{"name":"Forvie National Nature Reserve Visitor Centre","tourism":"museum","fee":"no"}],
+["way-117810520",57.49157,-1.79152,{"name":"Peterhead Prison Museum","tourism":"museum","wikidata":"Q5635245","wikipedia":"en:HM Prison Peterhead","website":"https://peterheadprisonmuseum.com/","opening_hours":"Mo-Su 10:00-16:00","fee":"yes"}],
+["way-243672045",57.41537,-1.83228,{"name":"New Slains Castle","tourism":"attraction","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q779211","wikipedia":"en:New Slains Castle"}]
+]

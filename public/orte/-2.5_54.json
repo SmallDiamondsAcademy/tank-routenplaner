@@ -1,0 +1,5 @@
+[
+["node-13929181691",54.09862,-2.33677,{"name":"The Farmers' Larder Meat Vending Machine","amenity":"vending_machine","vending":"meat","opening_hours":"Mo-Su 08:00-20:00","phone":"+44 1729 823291","nahe":"Lawkland"}],
+["way-124095517",54.30213,-2.19065,{"name":"Hawes Auction Mart","amenity":"marketplace","website":"https://www.hawesmart.co.uk/","phone":"+44 1969 667207","nahe":"Hawes"}],
+["way-361903757",54.11496,-2.3968,{"name":"Growing With Grace","shop":"farm","website":"https://www.growingwithgrace.org.uk/","phone":"+44 15242 51723","addr:city":"Clapham"}]
+]

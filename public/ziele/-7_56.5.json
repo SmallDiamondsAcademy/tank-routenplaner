@@ -1,0 +1,11 @@
+[
+["node-31771275",56.50859,-6.96155,{"name":"Beinn Hogh","natural":"peak","wikidata":"Q40088441"}],
+["relation-5569716",56.5228,-6.82396,{"name":"Loch Riaghain","natural":"water","water":"lake","wikidata":"Q40740758"}],
+["way-1115714513",56.67951,-6.51676,{"name":"Dùn Morbhaidh","historic":"fort","wikidata":"Q5320413","wikipedia":"en:Dùn Morbhaidh"}],
+["way-145558595",56.50018,-6.80765,{"name":"An Iodhlann","tourism":"museum","wikidata":"Q39996794","website":"https://www.aniodhlann.org.uk/"}],
+["way-145560898",56.5009,-6.92359,{"name":"Loch Stànail","natural":"water","water":"lake","wikidata":"Q41298575"}],
+["way-211191247",56.59077,-6.62799,{"name":"Breachacha Castle","historic":"castle","castle_type":"towerhouse"}],
+["way-211191249",56.59161,-6.62958,{"name":"Breachacha House","historic":"castle","castle_type":"manor","wikidata":"Q15116815","wikipedia":"en:Breachacha Castle"}],
+["way-58080102",56.96934,-6.68039,{"name":"Hyskeir Lighthouse","wikidata":"Q15227367","wikipedia":"en:Hyskeir Lighthouse","man_made":"lighthouse"}],
+["way-690252770",56.50881,-6.9686,{"name":"Loch Earblaig","natural":"water","water":"lake","wikidata":"Q41298947"}]
+]

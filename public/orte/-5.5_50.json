@@ -1,0 +1,12 @@
+[
+["node-10140736455",50.19238,-5.08254,{"name":"Dowstall Farm","shop":"farm","description":"Organic, no dig vegetables and a range of items from other Cornish producers so that it’s all fresh, all Cornish and all in one place.","website":"https://www.dowstallfarm.com/","phone":"+44 1326373653","email":"pete@dowstallfarm.com","addr:street":"Bell's Hill","addr:city":"Mylor Bridge"}],
+["node-10984593898",50.36319,-5.05015,{"operator":"Sweet's Dairy","amenity":"vending_machine","vending":"milk;coffee;milkshakes","payment:contactless":"yes","nahe":"St. Newlyn East"}],
+["node-12046076429",50.20474,-5.14893,{"name":"Black and Gold Organic Distillery","craft":"distillery","opening_hours":"Mo-Fr 09:00-17:30","website":"https://blackandgolddistillery.co.uk/","phone":"+441872309270","addr:place":"Ponsanooth"}],
+["node-1765207014",50.26219,-5.0497,{"name":"Farmers Market","amenity":"marketplace","opening_hours":"We 09:00-16:00; Sa 09:00-16:00","nahe":"Truro"}],
+["node-5313698323",50.11184,-5.26863,{"shop":"farm","nahe":"Helston"}],
+["way-1254098990",50.26474,-5.20831,{"name":"Brian Etherington's Meat Co","shop":"farm","nahe":"Scorrier"}],
+["way-657415565",50.21149,-5.48188,{"name":"Drill Hall","amenity":"marketplace","nahe":"St Ives"}],
+["way-662872419",50.06605,-5.23729,{"name":"Seahawk Beekeeping Association","operator":"HMS Seahawk","craft":"beekeeper","nahe":"Garras"}],
+["way-75250158",50.08502,-5.31785,{"name":"Porthleven Harbour Market","amenity":"marketplace","website":"https://porthlevenharbourmarket.co.uk/","nahe":"Porthleven"}],
+["way-839396756",50.16603,-5.09835,{"name":"Bailey's Country Store","shop":"farm","opening_hours":"Mo-Fr 08:00-17:30; Sa 08:00-17:00; Su off","nahe":"Penryn"}]
+]

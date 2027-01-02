@@ -1,0 +1,23 @@
+[
+["node-12965887001",58.18455,-3.49714,{"name":"Berriedale Braes","tourism":"viewpoint"}],
+["node-14100650288",58.43623,-3.10141,{"name":"East Caithness Community Facility Pool","leisure":"swimming_pool","access":"customers","website":"https://www.highlifehighland.com/leisure-centres/east-caithness-community-facility"}],
+["node-1452691999",58.25602,-3.40918,{"name":"Laidhay Croft Museum & Tearoom","tourism":"museum","website":"http://www.laidhay.co.uk/","opening_hours":"Easter-Sep 30 Mo-Su 10:00-16:00","fee":"yes"}],
+["node-1553012427",58.2952,-3.28953,{"name":"Lybster Harbour Lighthouse","wikidata":"Q17827352","man_made":"lighthouse"}],
+["node-17898241",58.43905,-3.07888,{"name":"Wick South","man_made":"lighthouse"}],
+["node-4808126724",58.34615,-3.16293,{"name":"Whaligoe steps","tourism":"viewpoint"}],
+["node-6710687504",58.44117,-3.09416,{"name":"World's Shortest Street","tourism":"attraction","wikidata":"Q2344439","wikipedia":"en:Ebenezer Place, Wick"}],
+["node-898003547",58.43945,-3.08182,{"name":"Wick North","man_made":"lighthouse"}],
+["node-898239162",58.47903,-3.05101,{"name":"Noss Head","wikidata":"Q17567439","wikipedia":"en:Noss Head Lighthouse","man_made":"lighthouse"}],
+["way-1167920630",58.42881,-3.07,{"name":"The Trinkie Outdoor Swimming Pool","leisure":"swimming_pool","access":"yes"}],
+["way-1299860071",58.46289,-3.30333,{"name":"Achingale Mill","wikidata":"Q17569299","man_made":"watermill"}],
+["way-1458297903",58.30948,-3.21238,{"name":"Clyth Ness","wikidata":"Q127262385","man_made":"lighthouse"}],
+["way-225738179",58.28119,-3.36199,{"name":"Clan Gunn Heritage Centre and Museum","tourism":"museum","wikidata":"Q56663295","website":"https://www.clangunnsociety.org/hc/","opening_hours":"Mo-Sa 11:00-13:00,14:00-16:00","fee":"yes"}],
+["way-293334418",58.47545,-3.11136,{"name":"Ackergil Tower","tourism":"hotel","historic":"castle","castle_type":"defensive","wikidata":"Q2968039","wikipedia":"en:Ackergill Tower"}],
+["way-361484453",58.47804,-3.06798,{"name":"Castle Sinclair Girnigoe","historic":"castle","ruins":"castle","castle_type":"defensive","wikidata":"Q489282","wikipedia":"en:Castle Sinclair Girnigoe"}],
+["way-42231295",58.42325,-3.0815,{"name":"Castle of Old Wick","historic":"castle"}],
+["way-506461063",58.44215,-3.07726,{"name":"North Baths","leisure":"swimming_pool","access":"yes"}],
+["way-506478633",58.23503,-3.4356,{"name":"Dunbeath Castle","historic":"castle","castle_type":"stately","wikidata":"Q5314182","wikipedia":"en:Dunbeath Castle"}],
+["way-508702461",58.43964,-3.0884,{"name":"Wick Heritage Centre","tourism":"museum","wikidata":"Q113369957","website":"https://www.wickheritage.org/index.php","opening_hours":"Mo-Sa 10:00-15:45; Su 11:00-15:00","fee":"yes"}],
+["way-529613792",58.34754,-3.16108,{"name":"Whaligoe Mill","wikidata":"Q17830812","man_made":"watermill"}],
+["way-973357491",58.2466,-3.43461,{"name":"Dunbeath Heritage Museum","tourism":"museum","wikidata":"Q113454664","website":"https://www.dunbeath-heritage.org.uk/","opening_hours":"Tu,We,Fr 10:00-16:00"}]
+]

@@ -1,0 +1,9 @@
+[
+["node-11934858116",54.60196,-3.14199,{"operator":"Midtown Milkhouse","amenity":"vending_machine","vending":"milk;milkshake","nahe":"Keswick"}],
+["node-14142984719",54.54289,-3.27892,{"name":"Cragg House Farm Shop","operator":"Cragg House Farm","shop":"farm","opening_hours":"24/7","website":"https://www.cragghousefarm.com/","payment:cards":"only","nahe":"Buttermere"}],
+["node-4187315194",54.60095,-3.13638,{"name":"Lake District Wine","craft":"winery","addr:street":"Packhorse Court","addr:housenumber":"6","addr:city":"Keswick"}],
+["node-9104223956",54.74819,-3.05154,{"name":"Midtown Milkhouse","operator":"Midtown Farm","amenity":"vending_machine","vending":"milk;cheese;eggs;sausages;bacon","opening_hours":"24/7","website":"https://midtownmilkhouse.co.uk/","payment:coins":"yes","payment:contactless":"yes","nahe":"Caldbeck"}],
+["way-292702475",54.67651,-3.24879,{"name":"Lakes Distillery","craft":"distillery","website":"https://www.lakesdistillery.com/","phone":"+44 1768 776916","addr:city":"cumbria"}],
+["way-430106960",54.60187,-3.13835,{"name":"Wild Sheep Distillery","shop":"alcohol","addr:street":"Bank Street","addr:housenumber":"3","addr:city":"Keswick"}],
+["way-985765598",54.59356,-3.12259,{"name":"Springs Cafe","shop":"farm","description":"Small cafe","nahe":"Chestnut Hill"}]
+]

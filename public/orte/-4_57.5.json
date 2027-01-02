@@ -1,0 +1,6 @@
+[
+["relation-23134745",57.52446,-3.60933,{"name":"Dunphail Distillery","operator":"Dunphail Distillery Ltd. (Company No. SC712327)","craft":"distillery","landuse":"industrial","product":"whisky","website":"https://www.dunphaildistillery.com/","addr:city":"Wester Greens"}],
+["way-118651395",57.61402,-3.62072,{"name":"Benromach Distillery","operator":"Gordon & MacPhail","craft":"distillery","landuse":"industrial","contact:website":"http://www.benromach.com","addr:street":"Invererne Road","addr:city":"Forres"}],
+["way-236258052",57.61369,-3.61966,{"name":"Benromach Distillery","shop":"alcohol","opening_hours":"Mo-Sa 09:30-17:00","payment:cash":"yes","nahe":"Forres"}],
+["way-895999161",57.53989,-3.90379,{"name":"Royal Brackla Distillery","operator":"John Dewar & Sons, Ltd.","craft":"distillery","landuse":"industrial","product":"whisky","addr:city":"Cawdor"}]
+]

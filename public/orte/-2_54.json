@@ -1,0 +1,11 @@
+[
+["node-10693859597",54.06368,-1.71782,{"name":"Whitaker's Distillery","shop":"alcohol","craft":"distillery","website":"https://www.whittakersgin.com/","nahe":"Low Laithe"}],
+["node-11947868696",54.31242,-1.53811,{"name":"Spring House","shop":"farm","nahe":"Scruton"}],
+["node-12475617655",54.22165,-1.65565,{"name":"Masham Market","operator":"Masham Parish Council","amenity":"marketplace","opening_hours":"We,Sa 09:00-16:00","website":"https://www.mashamparishcouncil.com/masham-market.html","addr:street":"Market Place","addr:city":"Masham"}],
+["node-14158019697",54.41349,-1.57213,{"name":"Atley Hill Raw Milk","amenity":"vending_machine","vending":"milk","addr:street":"Scorton Road","nahe":"North Cowton"}],
+["node-14269136670",54.30061,-1.67436,{"name":"Rock House Farm Shop","shop":"farm","website":"https://rockhousemeats.co.uk/","nahe":"Newton-le-Willows"}],
+["way-1349105285",54.22394,-1.66413,{"name":"Spirit of Masham Distillery & Gin Experience","operator":"Corks & Cases","craft":"distillery","product":"gin","website":"https://spiritofmasham.co.uk/","addr:street":"Fearby Road","addr:city":"Masham"}],
+["way-274617097",54.00562,-1.74322,{"name":"Mackenzies Farm Shop","shop":"farm","website":"https://mackenziesyorkshirefarmshop.co.uk","nahe":"Blubberhouses"}],
+["way-727437633",54.3081,-1.5679,{"name":"Masons Distillery","craft":"distillery","website":"https://www.masonsofyorkshire.com/","phone":"+441677426467","addr:city":"Northallerton"}],
+["way-829868489",54.30804,-1.82172,{"name":"Taplin & Mageean Spirit Company","craft":"distillery","website":"https://taplinmageean.co.uk/","nahe":"Leyburn"}]
+]

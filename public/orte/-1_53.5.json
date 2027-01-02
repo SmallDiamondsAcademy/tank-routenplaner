@@ -1,0 +1,12 @@
+[
+["node-11800429256",53.78033,-0.52818,{"name":"Rowley Produce","operator":"Alison & Ben","shop":"farm","product":"beef;lamb;pork;","description":"Based at Rowley, we produce sustainable grass fed beef, lamb & new addition rare breed Berkshire pork","opening_hours":"Mo-Su 09:00-21:00","contact:website":"https://www.facebook.com/RowleyBeefandLamb","phone":"+44 7946 896504","contact:email":"alison_woodall@hotmail.co.uk","addr:city":"Cottingham","payment:cash":"yes"}],
+["node-1243290508",53.70401,-0.87157,{"name":"Market Hall","amenity":"marketplace","nahe":"Goole"}],
+["node-6838946843",53.98762,-0.62485,{"amenity":"vending_machine","vending":"eggs","nahe":"Huggate"}],
+["node-8916872640",53.92558,-0.95411,{"name":"Greyleys Jersey Milk","amenity":"vending_machine","vending":"milk;eggs","nahe":"Elvington"}],
+["way-1015883642",53.60617,-0.8333,{"name":"Crowle Market Place","amenity":"marketplace","opening_hours":"24/7","nahe":"Crowle"}],
+["way-147909599",53.99055,-0.93784,{"name":"The Balloon Tree","operator":"The Balloon Tree","shop":"farm","addr:city":"York"}],
+["way-157922327",53.59124,-0.64402,{"name":"St Johns Market","operator":"North Lincolnshire Council","amenity":"marketplace","nahe":"Scunthorpe"}],
+["way-374626900",53.94027,-0.77568,{"name":"The Mile Farm Shop","shop":"farm","opening_hours":"Mo - Sa 09:00 - 17:00; Su 10:00 - 12:30","website":"https://www.themilefarmshop.co.uk/","phone":"+44 1759 305420","addr:street":"The Mile","addr:city":"York"}],
+["way-851812815",53.76448,-0.94981,{"name":"Spuds and Berries","shop":"farm","nahe":"Hemingbrough"}],
+["way-886349525",53.70401,-0.87159,{"name":"Goole Market Hall","amenity":"marketplace","opening_hours":"Mo-Th 10:00-23:00, Fr,Sa 10:00-24:00, Su 10:00-21:00","nahe":"Goole"}]
+]

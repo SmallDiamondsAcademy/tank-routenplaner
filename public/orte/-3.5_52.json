@@ -1,0 +1,10 @@
+[
+["node-2066742706",52.07426,-3.12586,{"name":"Hay Market","amenity":"marketplace","opening_hours":"Th 06:00-17:00","nahe":"Hay on Wye"}],
+["node-2066742709",52.07501,-3.12619,{"name":"Hay Market","amenity":"marketplace","opening_hours":"Th 09:30-17:00","nahe":"Hay on Wye"}],
+["node-3423613156",52.07343,-3.12793,{"name":"The Wobbly Owl","shop":"farm","nahe":"Hay on Wye"}],
+["node-3428758009",52.07438,-3.12581,{"name":"Hay Cheese Market","amenity":"marketplace","website":"https://www.haycheesemarket.org/","nahe":"Hay on Wye"}],
+["node-3522204134",52.07507,-3.12492,{"name":"Hay Distillery","shop":"alcohol","website":"https://studiopottery.co.uk/","nahe":"Hay on Wye"}],
+["way-241672860",52.20329,-3.03137,{"name":"Market Hall","amenity":"marketplace","nahe":"Kington"}],
+["way-307929680",52.02973,-3.20961,{"name":"Old Railway Line Garden Centre","shop":"farm","landuse":"retail","amenity":"cafe","phone":"+44 1497847055","nahe":"Three Cocks"}],
+["way-536832899",52.07438,-3.12539,{"name":"Hay Butter Market","amenity":"marketplace","contact:website":"https://haywarren.org.uk/buttermarket.html","nahe":"Hay on Wye"}]
+]

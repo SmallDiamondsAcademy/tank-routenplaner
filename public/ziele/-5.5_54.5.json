@@ -1,0 +1,11 @@
+[
+["node-11095229251",54.8084,-5.02076,{"name":"Stoneykirk Aviation Museum","tourism":"museum","description":"For opening hours, see website.","website":"http://www.2av8.co.uk/","fee":"yes","toilets":"yes"}],
+["node-8892325400",54.89958,-5.02533,{"name":"Ryan Centre Swimming Pool","leisure":"swimming_pool","website":"https://www.dumgal.gov.uk/article/15720/Ryan-Centre-Swimming-Pool"}],
+["node-8942236615",54.90445,-5.02838,{"name":"Stranraer Museum","tourism":"museum","wikidata":"Q21035627","website":"https://www.dgculture.co.uk/venue/stranraer-museum/","opening_hours":"Tu-Sa 10:00-12:30, 13:30-16:30"}],
+["way-1065572700",54.91963,-5.13571,{"name":"Lochnaw Castle","historic":"castle","wikidata":"Q17571022","wikipedia":"en:Lochnaw Castle"}],
+["way-1197488230",54.99698,-5.14185,{"name":"Corsewall Castle","historic":"ruins","ruins":"castle"}],
+["way-1442553870",54.92261,-5.16381,{"name":"Galdenoch Castle","historic":"ruins","ruins":"castle"}],
+["way-363891197",54.83548,-5.10986,{"name":"Dunskey Castle","historic":"ruins","ruins":"castle","castle_type":"defensive","wikidata":"Q3716308","wikipedia":"en:Dunskey Castle","website":"https://www.visitscotland.com/info/see-do/dunskey-castle-p255821"}],
+["way-365180668",54.86187,-5.14688,{"name":"Killantringan Lighthouse","wikidata":"Q6407284","wikipedia":"en:Killantringan Lighthouse","man_made":"lighthouse"}],
+["way-519543579",54.9044,-5.02599,{"name":"Castle of St John","tourism":"attraction","historic":"castle","castle_type":"tower_house","wikidata":"Q3663082","wikipedia":"en:Castle of St John","tower:type":"defensive"}]
+]

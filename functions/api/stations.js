@@ -9,9 +9,13 @@ import { peek, remember } from '../../lib/cache.js';
 import { isCoord, clampNumber } from '../../lib/validate.js';
 import { cumulativeKm, locateOnRoute, sliceRoute } from '../../lib/route-pos.js';
 import { nlStationsAlong } from '../../lib/nl-stations.js';
-import { markReachable, planTank, countryVerdict, reserveKm, startPrice } from '../../lib/tankplan.js';
+import { gbAverage, inEuro } from '../../lib/gb-price.js';
+import { gbStationsAlong, gbTeil } from '../../lib/gb-stations.js';
+import { inGb } from '../../public/gb-core.js';
+import { markReachable, planTank, countryVerdict, gbVerdict, reserveKm, startPrice } from '../../lib/tankplan.js';
 
-// Body: { coords: [[lon,lat],...], fuel, liters, consumption, distanceKm?, rangeKm? }
+// Body: { coords: [[lon,lat],...], fuel, liters, consumption, distanceKm?, rangeKm?, gbPreise? }
+// gbPreise = echte Preise nahe der Strecke, wenn der Nutzer gerade in Großbritannien ist (public/gb-sprit.js).
 // rangeKm = Restreichweite laut Bordcomputer. Ohne Angabe wird so gerechnet, als reiche der Tank für alles.
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -33,6 +37,13 @@ export async function onRequestPost(context) {
   // Preise nur dort abfragen, wo ein Stopp in Frage kommt: erreichbarer Teil plus Puffer fürs Vortanken.
   const searchCoords = rangeKm == null ? coords : sliceRoute(coords, cum, rangeKm + 150);
 
+  const gb = await ladeGb(searchCoords, coords, cum, { fuel, liters, consumption, live: body.gbPreise, env, request });
+  // Für Strecken, die ganz in Großbritannien liegen, gibt es in Deutschland nichts abzufragen.
+  const festland = gb.teil ? searchCoords.filter((c) => !inGb(c)) : searchCoords;
+  const nurGb = gb.teil > 0 && festland.length < 2;
+  // Auf dem Weg dorthin geht es lange durch Belgien und Frankreich: die wenigen Abfragen nur für den deutschen Teil nutzen.
+  const deTeil = gb.teil ? festland.filter(([lon]) => lon > 5.85) : festland;
+
   // Ohne Tankerkönig-Schlüssel (Freischaltung dauert einige Tage) liefert die App trotzdem
   // Route, NL-Durchschnittspreise und Einkaufstipps, nur ohne Live-Preise für Deutschland.
   const ohneLivePreise = async (extra, maxAge) => {
@@ -45,7 +56,7 @@ export async function onRequestPost(context) {
         fuel,
         liters,
         consumption,
-        ...planning(nlStations, [], { rangeKm, routeKm, liters, consumption }),
+        ...planning(nlStations, [], gb, { rangeKm, routeKm, liters, consumption }),
         dePricesUnavailable: true,
         ...extra,
         deAverage: de,
@@ -57,12 +68,12 @@ export async function onRequestPost(context) {
       { maxAge },
     );
   };
-  if (!env?.TANKERKOENIG_API_KEY) return ohneLivePreise({}, 300);
+  if (!env?.TANKERKOENIG_API_KEY && !nurGb) return ohneLivePreise({}, 300);
 
   try {
-    const apiKey = requireEnv(env, 'TANKERKOENIG_API_KEY');
+    const apiKey = nurGb ? '' : requireEnv(env, 'TANKERKOENIG_API_KEY');
     // Höchstens 3 Abfragen pro Suche, nur auf Knopfdruck und für alle Nutzer geteilt (siehe lib/tk-gebiet.js).
-    const points = mittelpunkte(searchCoords);
+    const points = nurGb || !deTeil.length ? [] : mittelpunkte(deTeil);
     const found = [];
     const times = [];
     let missing = 0;
@@ -72,7 +83,7 @@ export async function onRequestPost(context) {
     for (const p of points) {
       try {
         const { value, cachedAt } = await gebiet(p, apiKey, fetch, darfNeu);
-        found.push(...preiseFuer(naheRoute(value, searchCoords), fuel));
+        found.push(...preiseFuer(naheRoute(value, deTeil), fuel));
         times.push(cachedAt);
       } catch (err) {
         if (/apikey|api-key|key/i.test(err.message)) throw err;
@@ -95,16 +106,17 @@ export async function onRequestPost(context) {
         fuel,
         liters,
         consumption,
-        ...planning(nlStations, stations, { rangeKm, routeKm, liters, consumption }),
-        referencePrice,
-        startPrice: startPrice(stations),
+        ...planning(nlStations, stations, gb, { rangeKm, routeKm, liters, consumption }),
+        referencePrice: referencePrice ?? gb.referencePrice,
+        nurGb,
+        startPrice: startPrice([...stations, ...gb.stations]),
         fetchedAt,
         deLimit,
         dePartial: missing > 0 && missing < points.length,
         deUnavailable: missing > 0 && missing === points.length,
         stations: markReachable(stations, rangeKm ?? Infinity).slice(0, 15),
         nl: { ...nl, price: nlPrice },
-        nlComparison: compareWithNl({ bestDePrice: stations[0]?.price, nlPrice, liters }),
+        nlComparison: nurGb ? null : compareWithNl({ bestDePrice: stations[0]?.price, nlPrice, liters }),
       },
       { maxAge: 0 },
     );
@@ -139,8 +151,32 @@ async function loadNl(searchCoords, coords, cum, { nlPrice, fuel, liters, consum
   }
 }
 
-function planning(nlStations, deStations, { rangeKm, routeKm, liters, consumption }) {
-  const all = [...deStations, ...nlStations];
+// Tankstellen in Großbritannien. Fehler dort sollen die Suche nicht kippen.
+// teil = Zahl der Streckenpunkte drüben, 0 = die Strecke führt nicht hin.
+async function ladeGb(searchCoords, coords, cum, { fuel, liters, consumption, live, env, request }) {
+  const teil = gbTeil(searchCoords);
+  const leer = { teil: teil.length, stations: [], referencePrice: null, info: null };
+  if (teil.length < 2) return { ...leer, teil: 0 };
+  try {
+    const schnitt = await peek('gb-schnitt:v1').then((h) => h?.value) || await gbAverage().then(async (v) => {
+      await remember('gb-schnitt:v1', v, v.grund ? 600 : 21600);
+      return v;
+    });
+    const info = { pence: schnitt.pence[fuel], price: inEuro(schnitt.pence[fuel], schnitt.kurs), date: schnitt.date, kurs: schnitt.kurs, kursDate: schnitt.kursDate, source: schnitt.source, ...(schnitt.grund ? { grund: schnitt.grund } : {}) };
+    try {
+      const found = await gbStationsAlong(teil, { schnitt, fuel, live, env, request });
+      const r = rankStations(found, { coords, liters, consumption });
+      return { ...leer, referencePrice: r.referencePrice, info: { ...info, live: found.length > 0 && !found[0].estimated }, stations: withRoutePos(r.stations, coords, cum) };
+    } catch {
+      return { ...leer, info };
+    }
+  } catch {
+    return leer;
+  }
+}
+
+function planning(nlStations, deStations, gb, { rangeKm, routeKm, liters, consumption }) {
+  const all = [...deStations, ...nlStations, ...gb.stations];
   const range = rangeKm ?? Infinity;
   const opts = { rangeKm: range, liters, consumption };
   return {
@@ -151,5 +187,6 @@ function planning(nlStations, deStations, { rangeKm, routeKm, liters, consumptio
     plan: planTank(all, opts),
     verdict: countryVerdict(all, opts),
     nlStations: markReachable(nlStations, range).slice(0, 10),
+    ...(gb.teil ? { gb: gb.info, gbVerdict: gbVerdict(all, opts), gbStations: markReachable(gb.stations, range).slice(0, 15) } : {}),
   };
 }

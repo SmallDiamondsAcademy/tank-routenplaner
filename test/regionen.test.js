@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { REGIONEN, TEILE, jetztDort, regionBei, regionenDerRoute, hoefeInRegion } from '../public/regionen.js';
+import { inGb } from '../public/gb-core.js';
 import { REGIONS } from '../public/ampel-regionen.js';
 
 const dez = new Date(2026, 11, 21);
@@ -10,7 +11,8 @@ test('Regionen: gültige Daten', () => {
   const ids = new Set();
   for (const r of REGIONEN) {
     assert.ok(!ids.has(r.id), r.id); ids.add(r.id);
-    assert.ok(r.lat > 47 && r.lat < 55.5 && r.lng > 5.5 && r.lng < 15.5, r.id);
+    if (r.teil === 'England') assert.ok(inGb([r.lng, r.lat]), r.id);
+    else assert.ok(r.lat > 47 && r.lat < 55.5 && r.lng > 5.5 && r.lng < 15.5, r.id);
     assert.ok(TEILE.includes(r.teil), r.id);
     assert.ok(r.km > 0 && r.dinge.length, r.id);
     for (const d of r.dinge) assert.ok(!d.monate || d.monate.every((m) => m >= 1 && m <= 12), `${r.id} ${d.text}`);

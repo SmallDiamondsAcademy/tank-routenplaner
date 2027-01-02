@@ -1,0 +1,6 @@
+[
+["node-11947455935",56.71129,-2.46801,{"name":"Montrose Farmers' Market","amenity":"marketplace","opening_hours":"Sa[1] 09:00-13:00; Jan off","nahe":"Montrose"}],
+["node-6839052013",56.89285,-2.38994,{"name":"Castleton Farm Shop & Café","shop":"farm","amenity":"cafe","opening_hours":"Mo-Sa 09:00-17:00; Su 10:00-17:00","contact:website":"https://castletonfarm.co.uk","contact:phone":"+44 1561 321155","contact:email":"shop@castletonfarm.co.uk","addr:city":"Laurencekirk","addr:place":"Castleton Farm"}],
+["node-834443152",56.7409,-2.46221,{"name":"Charleton Farm Shop","shop":"farm","nahe":"Hillside"}],
+["node-8432089120",56.82908,-2.28264,{"name":"Honeyhill Bee Farm","craft":"beekeeper","phone":"+44 7917 810078","email":"ranald.mcbay@sky.com","addr:street":"Queen Street","addr:housenumber":"8","addr:city":"Montrose"}]
+]

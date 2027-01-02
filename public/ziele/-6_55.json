@@ -1,0 +1,17 @@
+[
+["node-523257052",55.37278,-5.77164,{"name":"Cnoc Moy","natural":"peak","wikidata":"Q24639658"}],
+["node-523373212",55.39572,-5.58778,{"name":"Beinn Ghuilean","natural":"peak","wikidata":"Q24643719"}],
+["node-530980938",55.27496,-5.58283,{"name":"Sanda Island Lighthouse","wikidata":"Q26132872","man_made":"lighthouse"}],
+["node-530980963",55.4281,-5.54051,{"name":"Davaar Lighthouse","wikidata":"Q17772261","man_made":"lighthouse"}],
+["node-541474734",55.48573,-5.64736,{"name":"Skeroblin Hill","natural":"peak","wikidata":"Q56667877","man_made":"cairn"}],
+["relation-16818965",55.4914,-5.65109,{"name":"Tangy Loch","natural":"water","water":"lake","wikidata":"Q24679160"}],
+["way-104804585",55.42377,-5.60304,{"name":"Burnette Building","tourism":"museum","wikidata":"Q1030648"}],
+["way-104804590",55.44454,-5.59627,{"name":"Aucha Lochy","natural":"water","water":"reservoir","wikidata":"Q4819373","wikipedia":"en:Aucha Lochy"}],
+["way-104804689",55.42669,-5.60551,{"name":"Aqualibrum","leisure":"sports_centre","sport":"swimming"}],
+["way-104804702",55.44537,-5.58704,{"name":"Loch Ruan Reservoir","natural":"water","water":"reservoir","wikidata":"Q7375779","wikipedia":"en:Knockruan Loch"}],
+["way-104804770",55.41312,-5.61008,{"name":"Crosshill Loch","natural":"water","water":"reservoir","wikidata":"Q5188626","wikipedia":"en:Crosshill Loch"}],
+["way-104804796",55.4233,-5.6082,{"name":"Campbeltown Heritage Centre","tourism":"museum","wikidata":"Q24049463","wikipedia":"en:Campbeltown Heritage Centre","website":"https://campbeltownheritagecentre.co.uk/","opening_hours":"May-Sep Tu-Fr 11:00-16:00; Jul-Aug Sa[1] 11:00-16:00","fee":"no"}],
+["way-243449826",55.31045,-5.8032,{"name":"Mull of Kintyre Lighthouse","tourism":"guest_house","wikidata":"Q1952184","website":"http://lighthousesforsale.co.uk/mull-of-kintyre-lighthouse-buildings/","man_made":"lighthouse"}],
+["way-24522322",55.47505,-5.63596,{"name":"Skeroblin Loch","natural":"water","water":"lake","wikidata":"Q24677208"}],
+["way-288971548",55.30696,-5.64419,{"name":"Dunaverty Castle","historic":"castle","ruins":"yes","wikidata":"Q31095458"}]
+]

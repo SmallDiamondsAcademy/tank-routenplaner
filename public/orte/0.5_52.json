@@ -1,0 +1,15 @@
+[
+["node-11133989761",52.32892,0.99736,{"name":"Sunnyside Farm Shop","shop":"farm","nahe":"Rickinghall"}],
+["node-2016395139",52.47123,0.94888,{"name":"Snetterton Sunday Market","amenity":"marketplace","nahe":"Snetterton"}],
+["node-289107906",52.25246,0.67053,{"name":"Home Farm Shop","shop":"farm","nahe":"Westley"}],
+["node-9082393658",52.41791,0.51797,{"name":"Tina's Country Kitchen","shop":"farm","addr:housenumber":"18","nahe":"Lakenheath"}],
+["way-1087942809",52.33539,0.88259,{"name":"Hillcrest Farm Shop","shop":"farm","opening_hours":"Mo-Th 09:00-17:30; Fr-Sa 08:30-17:30; Su 09:00-16:30","nahe":"Stanton"}],
+["way-168893629",52.4511,0.91561,{"name":"The English Distillery","operator":"The English Whisky Co. Ltd","craft":"distillery","landuse":"commercial","website":"https://www.englishwhisky.co.uk/","addr:street":"Watton Road","addr:city":"Norwich"}],
+["way-216993672",52.18769,0.99509,{"amenity":"marketplace","nahe":"Stowmarket"}],
+["way-289019440",52.23016,0.87352,{"name":"Woolpit Sunday Market","amenity":"marketplace","opening_hours":"Mar-Nov Su 07:00-12:30, Mar-Nov Su 06:30-07:00 open \"sellers only\"","nahe":"Tostock"}],
+["way-53141804",52.44734,0.62393,{"name":"Market Hill","amenity":"marketplace","opening_hours":"Th; Sa","nahe":"Brandon"}],
+["way-534078673",52.41327,0.75073,{"name":"Thetford Market","amenity":"marketplace","opening_hours":"Apr-Sep Tu,Sa 08:30-16:00; Oct-Mar Tu,Sa 08:30-15:30","website":"https://thetfordtowncouncil.gov.uk/visitors/markets/","addr:street":"Market Place","addr:city":"Thetford"}],
+["way-554665677",52.30813,0.8803,{"name":"Farmers' Market","amenity":"marketplace","opening_hours":"Sa 09:00-13:00","addr:street":"Wyken Road","nahe":"Stanton"}],
+["way-660914257",52.45064,0.91502,{"name":"The English Distillery","shop":"alcohol","nahe":"East Harling"}],
+["way-870572632",52.05554,0.50703,{"name":"Baythorne Wines","craft":"winery","nahe":"Wixoe"}]
+]

@@ -1,0 +1,17 @@
+[
+["node-12070452364",50.8119,-2.03353,{"amenity":"vending_machine","vending":"milk","nahe":"Pamphill"}],
+["node-12643498801",50.85931,-2.08842,{"name":"Rawston Farm Butchery and Shop","shop":"farm","website":"https://rawstonfarmbutchery.co.uk","nahe":"Tarrant Rushton"}],
+["node-13910590217",50.97199,-2.26995,{"name":"Primrose Organic Farm Shop & Café","shop":"farm","amenity":"cafe","nahe":"Margaret Marsh"}],
+["node-14059887166",50.69777,-2.49448,{"amenity":"vending_machine","vending":"milk","nahe":"Martinstown"}],
+["node-1608009200",50.70156,-2.49871,{"name":"Stevens Farm Shop and Coffee Parlour","shop":"farm","nahe":"Martinstown"}],
+["node-4002529202",50.92619,-2.30484,{"name":"Holebrooks Fine Food","shop":"farm","addr:street":"Market Place","addr:housenumber":"6","addr:city":"Sturminster Newton"}],
+["node-4455595059",50.85603,-2.16494,{"name":"Market Place","amenity":"marketplace","opening_hours":"Th,Sa","nahe":"Blandford Forum"}],
+["node-9685208711",50.65005,-2.03989,{"name":"The Dorset Cider Farm","shop":"alcohol","craft":"brewery","website":"https://purbeckcidercompany.co.uk/dorset-cider-farm/","nahe":"Corfe Castle"}],
+["way-138098948",50.98725,-2.1794,{"name":"Melbury Vale Winery","craft":"winery","landuse":"vineyard","website":"https://mvwinery.co.uk/","nahe":"Melbury Abbas"}],
+["way-167194642",50.63766,-2.47139,{"shop":"farm","nahe":"Redlands"}],
+["way-185215088",50.61569,-2.0079,{"name":"Wilkswood Farm Shop","shop":"farm","nahe":"Langton Matravers"}],
+["way-323844998",50.71016,-2.43981,{"name":"Dorchester Market","amenity":"marketplace","nahe":"Dorchester"}],
+["way-330417281",50.9191,-2.24237,{"name":"Gold Hill Organic Farm Shop","shop":"farm","organic":"yes","opening_hours":"Th,Fr 10:00-18:00; Sa 10:00-16:00; Su-We off","phone":"+44 1258 861916","addr:street":"Ridgeway Lane","nahe":"Child Okeford"}],
+["way-900372265",50.88374,-2.2166,{"shop":"farm","nahe":"Durweston"}],
+["way-967386798",50.90941,-2.41064,{"name":"Woodbridge Farm Shop","operator":"Woodbridge Farm","shop":"farm","organic":"yes","opening_hours":"sunrise-sunset","website":"https://www.dorsetblue.com/woodbridge-farm","phone":"+44 1963 23133","email":"info@dorsetblue.co.uk","addr:street":"Lower Wood Bridge","addr:housenumber":"1","addr:city":"Sturminster Newton","payment:cash":"yes","payment:credit_cards":"yes"}]
+]

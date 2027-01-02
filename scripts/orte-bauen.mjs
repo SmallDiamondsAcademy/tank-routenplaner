@@ -1,12 +1,19 @@
 // Baut aus OpenStreetMap-Auszügen die Kartendaten der App (public/orte/): Hofläden, Hofautomaten, Imkereien,
 // Manufakturen und Wochenmärkte, dazu die Ausflugsziele der Genussrouten (public/ziele/). Läuft einmal im Monat bei GitHub, siehe .github/workflows/kartendaten.yml.
 // Aufruf: node scripts/orte-bauen.mjs <ordner-orte> <ordner-ziele> <datei.geojsonseq> …
+// Mit GEBIET=gb nur Großbritannien (dazu die Standorte der Tankstellen in public/tanken/), sonst das Festland. Der jeweils andere Teil bleibt, wie er ist.
 // Daten © OpenStreetMap-Mitwirkende, ODbL.
 import { createReadStream, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { artAus, ergaenzeZeiten, FELDER, kachel } from '../lib/orte.js';
 import { zahlungAusOsm } from '../public/zahlung.js';
 import { istZiel, ZIEL_FELDER } from '../lib/ausflug.js';
+import { keinMarktGb } from '../lib/gb.js';
+import { haversineKm } from '../lib/geo.js';
+
+const GB = process.env.GEBIET === 'gb';
+// Westlich von 2° Ost liegt in unserem Gebiet nur Großbritannien.
+const istGbKachel = (k) => Number(k.split('_')[0]) < 2;
 
 const [ordnerOrte, ordnerZiele, ...dateien] = process.argv.slice(2);
 // Wer nicht erscheinen möchte: Kennung hier eintragen, z. B. "node-123".
@@ -21,6 +28,8 @@ const zeiten = existsSync('scripts/orte-zeiten.json') ? JSON.parse(readFileSync(
 const orte = new Map();
 const ziele = new Map();
 const siedlungen = [];
+const tanken = [];
+const raststaetten = [];
 
 // osmium: n123, w123, a246 (Fläche: gerade = Weg × 2, ungerade = Relation × 2 + 1)
 function kennung(id) {
@@ -47,9 +56,18 @@ for (const datei of dateien) {
     const t = f.properties;
     const [lon, lat] = mitte(f.geometry);
     if (/^(city|town|village|suburb)$/.test(t.place || '') && f.geometry.type === 'Point' && t.name) siedlungen.push({ name: t.name, lat, lon });
-    const art = artAus(t);
+    if (GB !== istGbKachel(kachel(lat, lon))) continue;
+    const art = GB && keinMarktGb(t) ? null : artAus(t);
     const id = kennung(f.id);
-    if (istZiel(t, f.id[0] === 'n') && !ausnahmen.has(id)) {
+    if (GB && t.highway === 'services') raststaetten.push([lon, lat]);
+    if (GB && t.amenity === 'fuel') {
+      const name = t.brand || t.name || t.operator;
+      if (name && !/^(private|no)$/.test(t.access || '') && t.hgv !== 'only') {
+        tanken.push([id, lat, lon, String(name).slice(0, 60), [t['addr:postcode'], t['addr:city']].filter(Boolean).join(' ').slice(0, 60)]);
+      }
+      continue;
+    }
+    if (istZiel(t, f.id[0] === 'n', GB) && !ausnahmen.has(id)) {
       const tags = {};
       for (const k of ZIEL_FELDER) if (t[k]) tags[k] = String(t[k]).slice(0, k === 'description' ? 160 : 250);
       ziele.set(id, [id, lat, lon, tags]);
@@ -60,11 +78,11 @@ for (const datei of dateien) {
     orte.set(id, { art, daten: [id, lat, lon, tags] });
   }
 }
-if (orte.size < 5000) throw new Error(`Nur ${orte.size} Orte gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
+if (orte.size < (GB ? 1000 : 5000)) throw new Error(`Nur ${orte.size} Orte gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
 if (ziele.size < 5000) throw new Error(`Nur ${ziele.size} Ausflugsziele gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
 
 // Kommt ein ergänzter Betrieb später auch in OpenStreetMap vor (gleiche Hausnummer, höchstens rund 100 m entfernt), bleibt nur unser Eintrag.
-for (const daten of zusatz) {
+for (const daten of GB ? [] : zusatz) {
   const [id, lat, lon, tags] = daten;
   for (const [k, { art, daten: [, la, lo, t] }] of orte) {
     if (art !== 'markt' && Math.abs(la - lat) < 0.001 && Math.abs(lo - lon) < 0.0015
@@ -111,13 +129,19 @@ for (const [, { art, daten }] of [...orte].sort(([a], [b]) => (a < b ? -1 : 1)))
   if (zahlungAusOsm(tags)) m.zahlung++;
 }
 
-function schreibe(ordner, kacheln, angaben) {
+// Kacheln und Angaben des anderen Gebiets aus dem letzten Lauf behalten.
+function schreibe(ordner, neu, angaben) {
+  const alt = existsSync(`${ordner}/index.json`) ? JSON.parse(readFileSync(`${ordner}/index.json`, 'utf8')) : { kacheln: {} };
+  const kacheln = new Map(neu);
+  for (const [k, zahl] of Object.entries(alt.kacheln)) if (istGbKachel(k) !== GB) kacheln.set(k, zahl ? JSON.parse(readFileSync(`${ordner}/${k}.json`, 'utf8')) : []);
+  const { kacheln: _, gb, ...festland } = alt;
+  const heute = { stand: new Date().toISOString().slice(0, 10), ...angaben };
   rmSync(ordner, { recursive: true, force: true });
   mkdirSync(ordner, { recursive: true });
   for (const [k, liste] of kacheln) if (liste.length) writeFileSync(`${ordner}/${k}.json`, `[\n${liste.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`);
   const sortiert = [...kacheln].sort(([a], [b]) => (a < b ? -1 : 1));
   writeFileSync(`${ordner}/index.json`, `${JSON.stringify({
-    stand: new Date().toISOString().slice(0, 10), quelle: '© OpenStreetMap-Mitwirkende, ODbL', ...angaben,
+    ...(GB ? festland : heute), quelle: '© OpenStreetMap-Mitwirkende, ODbL', ...(GB ? { gb: heute } : gb ? { gb } : {}),
     kacheln: Object.fromEntries(sortiert.map(([k, l]) => [k, l.length])),
   }, null, 1)}\n`);
 }
@@ -130,4 +154,17 @@ for (const [, daten] of [...ziele].sort(([a], [b]) => (a < b ? -1 : 1))) {
 }
 schreibe(ordnerOrte, kacheln, { anzahl, mit });
 schreibe(ordnerZiele, zielKacheln, { anzahl: ziele.size });
+if (GB) {
+  if (tanken.length < 4000) throw new Error(`Nur ${tanken.length} Tankstellen gefunden, da stimmt etwas nicht.`);
+  // Fünftes Feld 1 = an einer Autobahn-Raststätte (dort ist Sprit deutlich teurer).
+  const ordner = ordnerOrte.replace(/orte\/?$/, 'tanken');
+  const k = new Map();
+  for (const [id, lat, lon, name, ort] of tanken.sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const key = kachel(lat, lon);
+    if (!k.has(key)) k.set(key, []);
+    k.get(key).push([id, lat, lon, name, ort, raststaetten.some((p) => haversineKm(p, [lon, lat]) < 0.5) ? 1 : 0]);
+  }
+  schreibe(ordner, k, { anzahl: tanken.length });
+  console.log(`${tanken.length} Tankstellen, ${raststaetten.length} Raststätten`);
+}
 console.log(anzahl, mit, `${ziele.size} Ausflugsziele`, `${kacheln.size} Kacheln`);

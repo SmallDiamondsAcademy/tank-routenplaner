@@ -1,0 +1,9 @@
+[
+["node-14137484102",50.31464,-4.79969,{"name":"Trevithick Farm Shop","shop":"farm","nahe":"London Apprentice"}],
+["node-1761912325",50.40897,-4.66885,{"name":"Lostwithiel Produce Market","amenity":"marketplace","nahe":"Lostwithiel"}],
+["way-105259483",50.47629,-4.78302,{"name":"Camel Valley Vineyard","craft":"winery","website":"https://www.camelvalley.com/","nahe":"Mount Charles"}],
+["way-164433928",50.34478,-4.73696,{"name":"Par Market","amenity":"marketplace","opening_hours":"We,Sa,Su 09:00-17:00","website":"https://www.parmarket.co.uk/","phone":"+44 1726 812544","email":"info@parmarket.co.uk","addr:street":"Par Moor Road","addr:city":"St Austell"}],
+["way-169277548",50.19901,-4.9663,{"name":"Curgurrell Farm Shop","shop":"farm","nahe":"Trewithian"}],
+["way-173693956",50.28636,-4.81407,{"name":"Lobbs Farm Shop","shop":"farm","opening_hours":"Mo-Sa 09:30-17:00; Su 10:30-16:30","website":"https://www.lobbsfarmshop.com/","nahe":"Pentewan"}],
+["way-869068368",50.4948,-4.93781,{"name":"Trevibban Mill","craft":"winery","website":"https://trevibbanmill.com/","phone":"+44 1841 541413","addr:street":"Dark Lane","addr:city":"Nr Padstow, Couchs Mill"}]
+]

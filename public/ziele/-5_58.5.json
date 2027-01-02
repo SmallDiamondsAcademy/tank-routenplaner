@@ -1,0 +1,12 @@
+[
+["node-14356411001",58.50361,-4.54946,{"name":"Dark water, full of life","tourism":"viewpoint"}],
+["node-194470712",58.62548,-4.99916,{"name":"Cape Wrath","wikidata":"Q15207438","wikipedia":"en:Cape Wrath Lighthouse","website":"https://www.visitcapewrath.com/around-cape-wrath/the-lighthouse/","man_made":"lighthouse"}],
+["node-2682004590",58.52436,-4.73219,{"name":"Meall Meadhonach","natural":"peak","wikidata":"Q24639463"}],
+["node-2682004592",58.50939,-4.86421,{"name":"Ghlas-bheinn","natural":"peak","wikidata":"Q24643710"}],
+["node-603249807",58.59773,-4.89391,{"name":"Sgribhis-bheinn","natural":"peak","wikidata":"Q24639279"}],
+["node-603249820",58.51777,-4.9818,{"name":"An Grianan","natural":"peak","wikidata":"Q24659166"}],
+["node-615915770",58.55106,-4.51292,{"name":"Ben Hutig","natural":"peak","wikidata":"Q24641649","man_made":"survey_point"}],
+["relation-13395624",58.56383,-4.72004,{"name":"Smoo Cave","tourism":"attraction","wikidata":"Q947881","wikipedia":"en:Smoo Cave","opening_hours":"24/7","fee":"no"}],
+["way-114102693",58.57522,-4.76791,{"name":"Balnakeil Mill","wikidata":"Q17827576","man_made":"watermill"}],
+["way-998263399",58.54912,-4.67602,{"name":"Golden Eagle Zipline","website":"https://www.durnesszipline.com","aerialway":"zip_line","fee":"yes"}]
+]

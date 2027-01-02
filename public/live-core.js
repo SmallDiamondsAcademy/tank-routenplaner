@@ -96,7 +96,7 @@ export function targetsFrom(prices) {
   if (prices?.plan?.stops?.length) {
     return prices.plan.stops.map((s, i) => ({ ...s.station, liters: s.liters, step: i + 1, steps: prices.plan.stops.length }));
   }
-  const all = [...(prices?.stations || []), ...(prices?.nlStations || [])]
+  const all = [...(prices?.stations || []), ...(prices?.nlStations || []), ...(prices?.gbStations || [])]
     .filter((s) => s.reachable !== false && typeof s.routeKm === 'number')
     .sort((a, b) => a.total - b.total);
   return all.length ? [{ ...all[0], liters: prices.liters, step: 1, steps: 1 }] : [];

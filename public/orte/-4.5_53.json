@@ -1,0 +1,9 @@
+[
+["node-10913157356",53.18467,-4.25985,{"shop":"farm","nahe":"Brynsiencyn"}],
+["node-13147567353",53.1992,-4.22549,{"name":"Llysiau Menai","shop":"farm","nahe":"Y Felinheli"}],
+["node-13546522049",53.01965,-4.31748,{"name":"Henbant Permaculture","operator":"Henbant Permaculture","shop":"farm","opening_hours":"Mo-Su 08:00-20:00","website":"https://www.henbant.org/","contact:email":"matt@henbant.org","addr:street":"Tai'n Lôn","addr:city":"Caernarfon"}],
+["node-7243021170",53.12013,-4.12644,{"name":"Snowdon Honey Farm and Winery","shop":"honey","opening_hours":"Mo-Su 10:00-16:00","website":"https://www.snowdonhoneyfarmandwinery.co.uk/","phone":"+441286870218","addr:street":"Stryd Fawr","addr:city":"Caernarfon","payment:cash":"yes","payment:credit_cards":"yes"}],
+["way-1598152525",53.21577,-4.25286,{"name":"Gwenyn Môn","craft":"beekeeper","addr:city":"Gaerwen","addr:place":"Llanddaniel Fab"}],
+["way-488326607",53.23837,-4.02082,{"name":"Aber Falls Distillery","craft":"distillery","nahe":"Abergwyngregyn"}],
+["way-512369003",53.16194,-4.19591,{"name":"Tyddyn Teg Farm","shop":"farm","website":"https://tyddynteg.com/","addr:street":"Tyddyn Berth, Bethel","addr:city":"Caernarfon"}]
+]

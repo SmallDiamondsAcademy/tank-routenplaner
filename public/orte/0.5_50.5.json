@@ -1,0 +1,10 @@
+[
+["node-13018660396",50.85472,0.55918,{"name":"St Leonards Church Market","amenity":"marketplace","opening_hours":"Sa 08:00-16:00","website":"https://loveamarket.co.uk/","addr:street":"London Road","addr:city":"St Leonards-on-sea"}],
+["node-13261860714",50.95867,0.67847,{"name":"Tillingham Winery","craft":"winery","website":"https://tillingham.com/","nahe":"Peasmarsh"}],
+["node-13926151044",50.88091,0.66165,{"name":"Stonelynk Organics","shop":"farm","organic":"only","opening_hours":"Th-Sa 10:00-13:00","website":"https://www.stonelynkorganics.com/","email":"stonelynkorganics@gmail.com","addr:street":"Battery Hill","addr:city":"Fairlight"}],
+["node-2525513395",50.95248,0.73184,{"name":"Rye Market","amenity":"marketplace","opening_hours":"Th","nahe":"Rye"}],
+["node-8621086861",50.95188,0.73182,{"name":"Rye Farmers' Market","amenity":"marketplace","opening_hours":"We 08:00-12:00","nahe":"Rye"}],
+["way-104975531",50.91658,0.69896,{"name":"Charles Palmer Winery","craft":"winery","landuse":"farmyard","product":"wine","opening_hours":"We-Sa 11:00-17:00; Su 12:00-16:00","website":"https://www.charlespalmer-vineyards.co.uk","phone":"+44 1797 226216","addr:street":"Wickham Rock Lane","addr:city":"Winchelsea"}],
+["way-1491813916",50.99774,0.52674,{"name":"Oastbrook Estate Vineyard","craft":"winery","website":"https://oastbrook.com/","addr:street":"Junction Road","addr:city":"Bodiam"}],
+["way-745791481",50.95535,0.52691,{"name":"Sedlescombe Organic Vineyard","shop":"wine","craft":"winery","website":"https://www.sedlescombeorganic.com/","addr:street":"Hawkhurst Road","addr:city":"Cripps Corner"}]
+]

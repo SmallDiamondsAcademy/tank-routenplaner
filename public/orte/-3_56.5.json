@@ -1,0 +1,21 @@
+[
+["node-11947455928",56.6464,-2.87407,{"name":"Forfar Farmers' Market","amenity":"marketplace","opening_hours":"Sa [2] 09:00-13:00; Jan off","nahe":"Forfar"}],
+["node-11947455936",56.5005,-2.71834,{"name":"Carnoustie Farmers' Market","amenity":"marketplace","opening_hours":"Su[1] 09:00-13:00; Jan off","nahe":"Carnoustie"}],
+["node-11949681007",56.56132,-2.56642,{"name":"Arbroath Farmers' Market","amenity":"marketplace","opening_hours":"Su[-1] 10:00-14:00","nahe":"Cliffburn"}],
+["node-12662799208",56.58672,-2.89436,{"name":"Mill of Inverarity Farm Shop","shop":"farm","addr:street":"Mill Of Inverarity","addr:city":"Forfar","payment:cash":"yes","payment:contactless":"yes"}],
+["node-12821159404",56.50987,-2.72671,{"name":"Carnoustie Farm Shop","shop":"farm","addr:city":"Carnoustie"}],
+["node-13615171555",56.67087,-2.51339,{"name":"Upper Dysart Larder","shop":"farm","addr:street":"Upper Dysart","addr:city":"Montrose"}],
+["node-5732354328",56.66334,-2.86936,{"name":"Dandie Eggs","operator":"Hatton of Carse Farm","shop":"farm","produce":"eggs","description":"Stand on road with honesty box selling free range eggs for £1.70","phone":"+44 1307462475;+44 7956487442","email":"fdandie@ymail.com","addr:city":"Forfar","payment:cash":"yes"}],
+["way-1052842610",56.62591,-2.87967,{"name":"Fresh Eggs & Potatoes","operator":"Craignathro Farms","shop":"farm","nahe":"Kingsmuir"}],
+["way-1254978223",56.7734,-2.50984,{"name":"Sour Power Vinegars","shop":"farm","addr:street":"Waterside Cottages","addr:housenumber":"1","addr:city":"Montrose"}],
+["way-1306373869",56.62047,-2.61241,{"name":"Real Free Range Eggs & Potatoes","shop":"farm","payment:cash":"yes","nahe":"Leysmill"}],
+["way-1316977511",56.75277,-2.69226,{"name":"Drummond Park Farm Shop","shop":"farm","nahe":"Little Brechin"}],
+["way-1330423688",56.6285,-2.83843,{"name":"The Hut at Hillend","shop":"farm","produce":"flowers;eggs","organic":"only","addr:city":"Forfar","addr:place":"Hillend of Burnside","payment:cash":"yes"}],
+["way-1384789961",56.74434,-2.64524,{"name":"The Egg Box","operator":"Tillygloom Farm","shop":"farm","opening_hours":"Mo-Su 08:00-19:00","nahe":"Trinity"}],
+["way-1485122669",56.50585,-2.78923,{"name":"Angus Alchemy","craft":"distillery","addr:street":"Woodhill","addr:city":"Carnoustie"}],
+["way-408075756",56.55536,-2.58345,{"name":"Fish Market","amenity":"marketplace","nahe":"Fit o' the Toon"}],
+["way-411442794",56.66432,-2.52809,{"name":"Arbikie Distillery","craft":"distillery","landuse":"industrial","product":"whisky;gin;vodka","website":"https://www.arbikie.com/","phone":"+44 1241 830770","email":"bookings@arbikie.com","addr:street":"Drumbertnot","addr:city":"Montrose"}],
+["way-411715378",56.73633,-2.65315,{"name":"Glencadam Distillery","operator":"Angus Dundee Distiller plc","craft":"distillery","landuse":"industrial","website":"https://www.glencadamwhisky.com/glen-home","phone":"+44 1356 622217","email":"dfitchett@glencadamdistillery.co.uk","addr:street":"Smithbank Road","addr:city":"Brechin"}],
+["way-552558795",56.85398,-2.583,{"name":"Fettercairn Distillery","operator":"Whyte & Mackay","craft":"distillery","landuse":"industrial","website":"https://www.fettercairnwhisky.com/","addr:city":"Fettercairn"}],
+["way-762552114",56.56942,-2.73179,{"name":"Milton Haugh Farm Shop","shop":"farm","nahe":"Greystone"}]
+]

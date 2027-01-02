@@ -1,0 +1,11 @@
+[
+["node-2206814686",55.9899,-2.56165,{"name":"Belhaven Fruit Farm","shop":"farm","nahe":"West Barns"}],
+["node-302856861",55.92511,-2.87972,{"name":"East Coast Organics","shop":"farm","nahe":"Pencaitland"}],
+["node-3864844591",55.95533,-2.78045,{"name":"Haddington Farmers' Market","landuse":"retail","amenity":"marketplace","opening_hours":"Sa[4]","website":"https://www.haddingtonfarmersmarket.co.uk/","nahe":"Haddington"}],
+["node-4716819184",55.98551,-2.65991,{"name":"The Mart Farm Shop and Cafe","shop":"farm","opening_hours":"Mo-Su 09:00-17:00","phone":"+44 1620 860010","addr:street":"Station Road","addr:city":"East Linton"}],
+["node-4933845122",55.89071,-2.89103,{"name":"Glenkinchie Distillery Shop","operator":"Diageo plc","shop":"alcohol","opening_hours":"Jan-Feb,Nov-Dec: Mo-Su 10:00-16:00; Mar-Oct: Mo-Su 10:00-17:00","contact:website":"https://www.discovering-distilleries.com/glenkinchie/","addr:city":"Pencaitland"}],
+["node-8796569028",55.98515,-2.73737,{"name":"The Veg Shed","shop":"farm","vending":"food","opening_hours":"24/7","website":"https://www.thevegshed.co.uk/","payment:cash":"yes","nahe":"Athelstaneford"}],
+["node-8974705118",55.51265,-2.56938,{"name":"Kelso Gin","craft":"distillery","product":"gin","website":"https://kelsoginco.com/","phone":"+44 1573 226 883","addr:street":"Harestanes","addr:city":"Jedburgh"}],
+["way-211777196",55.98986,-2.56769,{"name":"Belhaven Smokehouse","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; Sa,Su 10:00-17:00","phone":"+44 1368 864025","nahe":"West Barns"}],
+["way-503032643",55.89104,-2.89011,{"name":"Glenkinchie Distillery","operator":"Diageo plc","craft":"distillery","man_made":"works","product":"whisky","contact:website":"https://www.discovering-distilleries.com/glenkinchie/","addr:city":"Pencaitland"}]
+]

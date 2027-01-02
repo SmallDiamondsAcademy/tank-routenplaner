@@ -1,0 +1,22 @@
+[
+["node-11876086671",59.8559,-1.2771,{"name":"End section1/ beginning section 2","tourism":"viewpoint"}],
+["node-11876086672",59.85616,-1.27255,{"name":"End section 2/beginning section 3","tourism":"viewpoint"}],
+["node-11876086673",59.85795,-1.2777,{"name":"Beginning section 1","tourism":"viewpoint"}],
+["node-11876087473",59.87181,-1.27236,{"name":"End section 6/ beginning section 7","tourism":"viewpoint"}],
+["node-11876087474",59.85841,-1.27055,{"name":"End section 3/ beginning section 4","tourism":"viewpoint"}],
+["node-11876090973",59.87438,-1.27734,{"name":"End section 7","tourism":"viewpoint"}],
+["node-11876090974",59.86051,-1.27198,{"name":"Ignore","tourism":"viewpoint"}],
+["node-11876091169",59.86637,-1.27288,{"name":"End section 5/ Beginning section 6","tourism":"viewpoint"}],
+["node-11886685072",59.86191,-1.27223,{"name":"End section 4/ beginning section 5","tourism":"viewpoint"}],
+["node-1585793273",59.99602,-1.24252,{"name":"South Mainland Pool","leisure":"swimming_pool"}],
+["node-1585808894",59.97264,-1.20511,{"name":"Noness","tourism":"viewpoint"}],
+["node-3816884260",59.90239,-1.33856,{"name":"Quendale Mill","tourism":"museum","website":"https://www.quendalemill.co.uk/","opening_hours":"10:00-16:00","fee":"yes"}],
+["node-5761533667",59.86883,-1.29003,{"name":"Jarlshof Prehistoric and Norse Settlement","tourism":"museum","wikidata":"Q1683532","website":"https://www.historicenvironment.scot/visit-a-place/places/jarlshof-prehistoric-and-norse-settlement/","opening_hours":"Apr 01-Sep 30 09:30-12:30,13:30-17:00; Oct 01-Mar 31 Mo,Su off; Oct 01-Mar 31 Tu-Sa 10:00-12:30,13:30-16:00; Dec 25-Jan 06 off; Dec 24 10:00-14:00","fee":"yes"}],
+["node-6518138123",59.99708,-1.1577,{"name":"Mousa Light Station","wikidata":"Q28465891","man_made":"lighthouse"}],
+["relation-20271768",59.86264,-1.30772,{"name":"Tonga, Blockhouse Fort","historic":"fort"}],
+["way-1031708658",59.85895,-1.309,{"name":"Ness of Burgi Fort","historic":"fort","ruins":"yes","wikidata":"Q1969900","wikipedia":"en:Ness of Burgi fort"}],
+["way-173171057",59.90862,-1.30495,{"name":"Loch of Huesbreck","natural":"water","water":"reservoir","wikidata":"Q108929030"}],
+["way-182247209",59.86934,-1.29105,{"name":"Jarlshof","tourism":"attraction","historic":"archaeological_site","leisure":"nature_reserve","wikidata":"Q1683532","wikipedia":"en:Jarlshof","website":"https://www.historicenvironment.scot/visit-a-place/places/jarlshof-prehistoric-and-norse-settlement/","opening_hours":"Apr 01-Sep 30 09:30-12:30,13:30-17:00; Oct 01-Mar 31 Mo,Su off; Oct 01-Mar 31 Tu-Sa 10:00-12:30,13:30-16:00; Dec 25-Jan 06 off; Dec 24 10:00-14:00","fee":"yes"}],
+["way-430409615",59.91473,-1.28918,{"name":"Crofthouse Museum","tourism":"museum","wikidata":"Q113369840","website":"https://www.shetlandmuseumandarchives.org.uk/visit/crofthouse-museum","opening_hours":"Mo-Su 10:00-13:00, 14:00-16:00","fee":"no"}],
+["way-964213919",59.85408,-1.27488,{"name":"Sumburgh Head Lighthouse","wikidata":"Q7637054","wikipedia":"en:Sumburgh Head Lighthouse","man_made":"lighthouse"}]
+]

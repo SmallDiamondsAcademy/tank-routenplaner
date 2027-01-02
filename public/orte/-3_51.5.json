@@ -1,0 +1,19 @@
+[
+["node-10184417259",51.62361,-2.70719,{"name":"Newhall Farm Shop","amenity":"marketplace","opening_hours":"Mo-Sa 09:00-17:00; Su 10:00-16:30","website":"https://en-gb.facebook.com/newhallfarmshopatchepstow/","phone":"+44 1291 626 035","email":"webenquiry@chepstowgardencentre.co.uk","addr:street":"Chepstow Road","addr:city":"Chepstow"}],
+["node-10675029771",51.61325,-2.83599,{"operator":"Castle Farm","amenity":"vending_machine","vending":"milkshake;milk","website":"https://www.castlefarmbishton.co.uk/","nahe":"Llanvaches"}],
+["node-11881539313",51.81175,-2.71542,{"name":"Bees for Development","craft":"beekeeper","addr:street":"Agincourt Street","addr:housenumber":"1","addr:city":"Monmouth"}],
+["node-12121090144",51.60797,-2.52613,{"amenity":"marketplace","nahe":"Thornbury"}],
+["node-12403570640",51.85528,-2.90238,{"name":"White Castle Vineyard","craft":"winery","opening_hours":"Jan-Mar Sa 10:00-17:00; Apr-Sep Fr-Su 10:00-17:00; Oct-Dec Sa 10:00-17:00","website":"https://whitecastlevineyard.com/","phone":"+44 1873 821 443","email":"info@whitecastlevineyard.com","addr:street":"Old Ross Road","addr:city":"Abergavenny"}],
+["node-3307587179",51.58693,-2.56328,{"name":"The Farm Shop","shop":"farm","addr:city":"Bristol"}],
+["node-518753165",51.57423,-2.98564,{"name":"City Market","amenity":"marketplace","opening_hours":"Mo-Fr off; Sa 08:00-15:00; Su 08:00-13:00","phone":"+44 7768 334 477","email":"jon@newportauctions.co.uk","addr:street":"Mill Parade","addr:city":"Newport"}],
+["node-6303198934",51.72144,-2.70337,{"name":"Silver Circle Distillery","craft":"distillery","opening_hours":"Mo-Sa 11:00-18:00","website":"https://silvercircledistillery.com/","addr:street":"Catbrook","addr:city":"Chepstow"}],
+["node-6874316119",51.58897,-2.99617,{"name":"Newport Market","operator":"Loft Co.","amenity":"marketplace","opening_hours":"Mo-Tu 09:00-17:00; We-Sa 09:00-22:00; Su 10:00-17:00","website":"https://newport-market.co.uk/","phone":"+44 2920 710 170","email":"enquiries@newport-market.co.uk","addr:street":"High Street","addr:city":"Newport"}],
+["node-6876208059",51.58484,-2.99277,{"name":"The Market at Kingsway","amenity":"marketplace","opening_hours":"Mo Off; Tu Off; We Off; Th Off; Fr Off; Sa 10:00-15:00; Su 10:00-15:00","website":"https://themarketkingsway.co.uk/","addr:city":"Newport","addr:place":"Kingsway Centre"}],
+["node-8780976933",51.60956,-2.95429,{"name":"Bodega at The Priory","amenity":"marketplace","opening_hours":"Mo-Sa 12:00-22:00; Su 12:00-20:00","website":"https://caerleonfoodmarket.co.uk/","phone":"+44 1633 421 241","email":"enquiries@thepriorycaerleon.co.uk","addr:street":"High Street","addr:city":"Newport"}],
+["node-8780976934",51.63346,-2.98144,{"name":"Farm Shop Ponthir","amenity":"marketplace","opening_hours":"Mo-Fr 09:00-17:30; Sa 09:00-17:00; Su 09:00-13:00","phone":"+44 1633 420 977","email":"farmshop.ponthir@gmail.com","addr:street":"Caerleon Road","addr:city":"Newport"}],
+["way-223601518",51.66115,-2.8839,{"name":"Usk Boarding Kennels and Cattery","shop":"farm","opening_hours":"Mo-Su 08:00-17:30","website":"http://www.uskkennels.com/","phone":"+44 1291 675414","addr:city":"Llantrissant"}],
+["way-229936345",51.87807,-2.79102,{"name":"Skenfrith Community Shop","shop":"farm","amenity":"cafe","nahe":"Skenfrith"}],
+["way-451796711",51.94635,-2.696,{"name":"Windmill Hill Fruits Ltd","operator":"https://www.frozenfruit.co.uk/","shop":"farm","phone":"+44 1989 730229","addr:street":"Harewood End","addr:city":"Hereford"}],
+["way-706060439",51.54538,-2.62067,{"name":"Easter Compton Farm Shop","shop":"farm","addr:city":"Bristol"}],
+["way-885162380",51.56425,-2.50952,{"name":"Old Green Farm Dairy","shop":"farm","produce":"raw milk;yoghurt;cream;butter","description":"Farm Shop selling raw milk and diary produce in threshing barn, dated 1841.","addr:street":"Old Gloucester Road","addr:city":"Eathcott","payment:cash":"yes","payment:debit_cards":"yes"}]
+]
