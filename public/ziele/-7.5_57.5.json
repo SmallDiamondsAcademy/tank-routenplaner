@@ -1,0 +1,18 @@
+[
+["node-12554091602",57.59882,-7.15909,{"name":"Taigh Chearsabhagh Museum and Arts Centre","tourism":"museum","wikidata":"Q59537083","website":"https://www.taigh-chearsabhagh.org/","opening_hours":"Mo-Sa 10:00-17:00","fee":"no"}],
+["node-3595103000",57.61577,-7.45007,{"name":"St Kilda Viewpoint","tourism":"viewpoint","website":"https://www.scottish-places.info/features/featurefirst90654.html"}],
+["node-421828028",57.71968,-7.17003,{"name":"Bay's Loch Seal Viewing Point","tourism":"viewpoint"}],
+["node-5133906803",57.71622,-7.1797,{"name":"Cnoc Bhuirgh","natural":"peak","wikidata":"Q894293"}],
+["node-5140224475",57.73384,-7.16272,{"name":"Beinn Shlèibhe","natural":"peak","wikidata":"Q814804","wikipedia":"de:Beinn Shleibhe"}],
+["node-5233728994",57.58125,-7.35206,{"name":"Uineabhal","natural":"peak","wikidata":"Q1769249"}],
+["node-615849847",57.56444,-7.28213,{"name":"Pobull Fhinn","tourism":"attraction","historic":"archaeological_site","wikidata":"Q1641102","wikipedia":"en:Pobull Fhinn","description":"Standing Stones, access permitted without fee through gh property of Langass Lodge, make sure to close the gates again after you","website":"https://canmore.org.uk/site/10237/north-uist-ben-langass-pobull-fhinn"}],
+["node-7176358449",57.56177,-7.37547,{"name":"Cluich @ CKC","leisure":"indoor_play","website":"http://www.claddach-kirkibost.org/cluich","fee":"yes"}],
+["relation-14916894",57.71871,-7.18721,{"name":"Loch Beag Bhuirgh","natural":"water","water":"lake","wikidata":"Q1867202","wikipedia":"de:Loch Beag Bhuirgh"}],
+["relation-14916896",57.72608,-7.17998,{"name":"Loch Bhrusda","natural":"water","water":"lake","wikidata":"Q1867205","wikipedia":"de:Loch Bhrusda"}],
+["relation-5374772",57.61769,-7.24304,{"name":"Loch Fada","natural":"water","water":"lake","wikidata":"Q24643126"}],
+["relation-5376907",57.59082,-7.25544,{"name":"Loch Sgadabhagh","natural":"water","water":"lake","wikidata":"Q6665011","wikipedia":"en:Loch Sgadabhagh"}],
+["relation-5376908",57.58547,-7.29384,{"name":"Loch nan Eun","natural":"water","water":"lake","wikidata":"Q24645920"}],
+["way-1385843233",57.68148,-7.20777,{"name":"Dun an Sticir","tourism":"attraction","historic":"archaeological_site","ruins":"yes","wikidata":"Q1265220","wikipedia":"en:Dun an Sticir"}],
+["way-286662388",57.79317,-7.05931,{"name":"Seallam!","tourism":"museum","wikidata":"Q113363677","website":"https://www.hebridespeople.com/visitor-centre/","opening_hours":"Mo-Fr 10:00-17:00","fee":"yes"}],
+["way-716995610",57.52028,-7.32004,{"name":"Teampall na Trianaid","tourism":"attraction","historic":"ruins","ruins":"church","wikidata":"Q2684244","wikipedia":"en:Teampull na Trionaid"}]
+]

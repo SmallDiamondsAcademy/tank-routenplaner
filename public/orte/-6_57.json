@@ -1,0 +1,6 @@
+[
+["node-6591189092",57.28287,-5.52675,{"name":"Fairy Tale Distillery","craft":"distillery","contact:website":"http://www.fairytaledistillery.uk/","contact:phone":"+44 7739 533 938","contact:email":"gin@fairytaledistillery.uk","addr:city":"Kyle","addr:place":"Ardelve"}],
+["way-1169320075",57.24123,-5.90609,{"name":"Skye Market Square","amenity":"marketplace","nahe":"Broadford"}],
+["way-1236954411",57.14569,-5.79941,{"name":"Pràban na Linne","craft":"distillery","opening_hours":"Mo-Fr 10:30-17:00","addr:city":"Isle of Skye","addr:place":"Eilean Iarmain"}],
+["way-363992351",57.11349,-5.84906,{"name":"Torabhaig Distillery","operator":"Mossburn Distillers","craft":"distillery","landuse":"industrial","website":"https://www.torabhaig.com/","nahe":"Teang"}]
+]

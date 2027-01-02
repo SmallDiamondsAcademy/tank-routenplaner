@@ -1,0 +1,9 @@
+[
+["node-13434271778",55.3208,-1.56669,{"name":"Hauxley Farm Milk Vending Machine","amenity":"vending_machine","vending":"milk;milkshakes;butter","payment:coins":"yes","payment:cards":"yes","payment:contactless":"yes","nahe":"Amble"}],
+["node-4335121419",55.31782,-1.6398,{"name":"Warkworth Farm Shop","shop":"farm","nahe":"Acklington"}],
+["node-4567995671",55.01859,-1.75645,{"shop":"farm","nahe":"Darras Hall"}],
+["node-7248742935",55.07936,-1.66213,{"name":"The Blagdon Farm Shop","shop":"farm","addr:street":"Milkhope Centre","addr:housenumber":"16-18","addr:city":"Newcastle upon Tyne"}],
+["node-7314551285",55.36097,-1.64774,{"name":"Buston Barns Potatoes","shop":"farm","nahe":"Warkworth"}],
+["way-232570560",55.12785,-1.66737,{"name":"Moorhouse Farm Shop","shop":"farm","landuse":"commercial","opening_hours":"Mo-Sa 09:30-17:30; Su 10:00-16:00; PH closed","website":"https://www.moorhousefarmshop.co.uk/","phone":"+44 1670 789350","addr:street":"Station Road","addr:housenumber":"21","addr:city":"Morpeth"}],
+["way-438400354",55.04249,-1.5584,{"name":"Hillheads Farm Shop","shop":"farm","website":"https://www.hillheadsfarm.co.uk/","phone":"+44 191 268 3841","email":"info@hillheadsfarm.co.uk","addr:street":"Backworth Lane","addr:city":"Newcastle upon Tyne"}]
+]

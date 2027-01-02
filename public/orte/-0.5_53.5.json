@@ -1,0 +1,14 @@
+[
+["node-11339003669",53.84274,-0.43224,{"name":"Saturday Market","operator":"East Riding of Yorkshire Council","amenity":"marketplace","opening_hours":"Sa 09:00 - 16:00","addr:street":"Saturday Market","addr:city":"Beverley"}],
+["node-11339003670",53.84117,-0.42656,{"name":"Wednesday Market","operator":"East Riding of Yorkshire Council","amenity":"marketplace","opening_hours":"We 09:00-16:00","addr:street":"Wednesday Market","addr:city":"Beverley"}],
+["node-3189955600",53.95623,-0.20274,{"name":"Skirlington Sunday Market","amenity":"marketplace","opening_hours":"Su","nahe":"Atwick"}],
+["node-3912891439",53.56306,-0.46767,{"name":"Farm Shop","shop":"farm","nahe":"Wrawby"}],
+["way-1041968871",53.51986,-0.08255,{"name":"Robinsons Farm Shop","shop":"farm","website":"https://robinsonsfarmshop.com/","phone":"+44 1472 823 731","addr:street":"Station Road","addr:city":"Grimsby"}],
+["way-1136149161",53.7423,-0.33412,{"name":"Trinity Market","amenity":"marketplace","nahe":"Old Town"}],
+["way-114817898",53.57157,-0.07305,{"name":"Freeman Street Market","operator":"North East Lincs Council","amenity":"marketplace","opening_hours":"Tu, Fr, Sa 08:00-16:00; We-Th 08:30-14:00","website":"https://www.freemanstreetmarket.co.uk/","phone":"+44 1472 356 518","email":"info@freemanstreetmarket.co.uk","addr:street":"Freeman Street","addr:city":"Grimsby"}],
+["way-158228768",53.55208,-0.49253,{"name":"Brigg Farmers Market","amenity":"marketplace","addr:street":"Market Place","addr:city":"Brigg"}],
+["way-180432856",53.56597,-0.03343,{"name":"Wonderland Market","amenity":"marketplace","addr:street":"North Promenade","addr:city":"Cleethorpes"}],
+["way-303323021",53.99431,-0.45772,{"name":"Rose Cottage Farm Shop","shop":"farm","organic":"yes","opening_hours":"Mo-Sa 08:00-17:00; Su 09:00-16:00","website":"https://rosecottagefoods.co.uk/locations/kelleythorpe/","phone":"+441377257307","addr:city":"Driffield","addr:place":"Kelleythorpe","payment:cash":"yes","payment:apple_pay":"yes","payment:contactless":"yes"}],
+["way-319264040",53.74108,-0.19869,{"amenity":"marketplace","nahe":"Hedon"}],
+["way-319327147",53.59006,-0.20665,{"name":"Fishers Farm Shop","shop":"farm","organic":"yes","addr:street":"Stallingborough Road","addr:city":"Grimsby"}]
+]

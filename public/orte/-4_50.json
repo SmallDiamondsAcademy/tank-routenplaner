@@ -1,0 +1,13 @@
+[
+["node-1924003444",50.46764,-3.64425,{"name":"Farm Shop","amenity":"marketplace","nahe":"Ipplepen"}],
+["node-3122352238",50.46738,-3.52865,{"name":"Indoor market","amenity":"marketplace","nahe":"Torquay"}],
+["node-3728797665",50.2739,-3.65792,{"name":"Stokeley Farm Shop","amenity":"marketplace","nahe":"Torcross"}],
+["node-7042213356",50.39443,-3.51604,{"name":"Scala Hall","amenity":"marketplace","nahe":"Brixham"}],
+["node-8044102604",50.34183,-3.79768,{"name":"South Devon Chilli Farm Shop","shop":"farm","product":"chili","opening_hours":"Th-Sa 10:00-16:00","nahe":"Loddiswell"}],
+["way-151480104",50.46192,-3.73207,{"name":"Ben's Farm Shop","shop":"farm","addr:city":"Staverton"}],
+["way-182001885",50.39492,-3.55134,{"name":"Churston Farm Shop","shop":"farm","website":"http://churstontraditionalfarmshop.org.uk/","nahe":"Churston Ferrers"}],
+["way-188184741",50.45729,-3.58564,{"name":"Occombe Farm Shop & Cafe","shop":"farm","amenity":"cafe","website":"https://www.countryside-trust.org.uk/explore/occombe-farm/","nahe":"Marldon"}],
+["way-323735386",50.48687,-3.77011,{"name":"Strawberry Fields","shop":"farm","amenity":"cafe","opening_hours":"Mo-Su 08:00-20:00","addr:street":"Dartbridge Road","addr:city":"Buckfastleigh"}],
+["way-517794944",50.3517,-3.57966,{"name":"Cornish Rock Distillery / Distillique","craft":"distillery","website":"https://www.distillique.co.uk/","phone":"+44 7428 731657","nahe":"Dartmouth"}],
+["way-899623939",50.4315,-3.68888,{"name":"Ben's Farm Shop","shop":"farm","organic":"yes","addr:street":"High Street","addr:housenumber":"38","addr:city":"Totnes"}]
+]

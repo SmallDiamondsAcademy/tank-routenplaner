@@ -1,0 +1,11 @@
+[
+["node-10049750921",54.31307,-0.47417,{"operator":"Cumboots Dairy Farm","amenity":"vending_machine","vending":"milk;milkshakes;eggs","description":"Milk Vending Machine selling pasteurised whole milk straight from the farm, Udderly Fantastic. With its cream layer and extra creamy taste.  Milkshakes also available, chocolate, salted caramel, banan","website":"https://www.cumbootsdairyfarm.co.uk/","payment:cash":"yes","payment:credit_cards":"yes","nahe":"Scalby"}],
+["node-13596289582",54.25469,-0.46647,{"name":"Betton Farm Shop & Bakery","shop":"farm","nahe":"East Ayton"}],
+["node-4388655480",54.12764,-0.48555,{"name":"Farm Shop","shop":"farm","nahe":"Weaverthorpe"}],
+["node-6428822614",54.30392,-0.4833,{"name":"Tree Top Cider Press","craft":"cider","website":"https://www.treetoppress.co.uk/","phone":"+441723363731","nahe":"Hackness"}],
+["way-1112151027",54.21197,-0.29147,{"name":"Filey Distillery","operator":"Filey Gin","craft":"distillery","product":"gin","website":"https://fileydistillery.co.uk","phone":"+441723671615","addr:street":"West Road","addr:housenumber":"12a","addr:city":"Filey"}],
+["way-1561809220",54.23423,-0.34764,{"name":"RedCliffe Farm Shop","shop":"farm","nahe":"Osgodby"}],
+["way-295655261",54.28374,-0.39653,{"name":"Market Hall and Market Vaults","operator":"Scarborough Borough Council","amenity":"marketplace","nahe":"The Old Town"}],
+["way-382238801",54.17257,-0.30927,{"name":"Spirit of Yorkshire","craft":"distillery","addr:street":"Hunmanby Industrial Estate","nahe":"Hunmanby"}],
+["way-797681956",54.22875,-0.34547,{"name":"Lebberston Sunday Market","amenity":"marketplace","nahe":"Cayton"}]
+]

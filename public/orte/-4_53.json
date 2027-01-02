@@ -1,0 +1,7 @@
+[
+["node-12831660921",53.23271,-3.57211,{"amenity":"vending_machine","vending":"eggs","nahe":"Llanfair Talhaearn"}],
+["node-12986093490",53.26999,-3.79697,{"name":"Llaethdy Plas Isa Dairy","operator":"Llaethdy Plas Isa Dairy","amenity":"vending_machine","vending":"milk;strawberry_milk;chocolate_milk;banana_milk;flapjack","description":"sells an additional 3 flavours of milk that change weekly","opening_hours":"24/7","addr:city":"Llansanffraid Glan Conwy","payment:contactless":"only"}],
+["node-14222152488",53.20654,-3.51157,{"operator":"Bryn Cocyn Farm","shop":"farm","organic":"only","payment:cash":"yes","nahe":"Cefn Berain"}],
+["node-6061911169",53.26222,-3.65708,{"name":"Dolwen Farm Shop","shop":"farm","addr:city":"Abergele","addr:place":"Dolwen"}],
+["way-56197293",53.32205,-3.83352,{"name":"Penderyn Distillery","operator":"Penderyn Distillery","craft":"distillery","website":"https://penderyn.wales/","phone":"+44 1492 701530","addr:street":"Lloyd Street","addr:city":"Llandudno"}]
+]

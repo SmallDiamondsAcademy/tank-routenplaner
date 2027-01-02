@@ -38,6 +38,7 @@ const IMPLICIT = {
   'DE:urban': 50, 'DE:rural': 100, 'DE:motorway': 'none', 'DE:living_street': 7, 'DE:bicycle_road': 30,
   'NL:urban': 50, 'NL:rural': 80, 'NL:motorway': 100, 'NL:trunk': 100, 'NL:living_street': 15, 'NL:zone30': 30, 'NL:zone60': 60,
   'BE:urban': 50, 'BE-VLG:rural': 70, 'BE-WAL:rural': 90, 'BE:motorway': 120,
+  'GB:nsl_single': 97, 'GB:nsl_dual': 113, 'GB:motorway': 113,
   'AT:urban': 50, 'AT:rural': 100, 'AT:motorway': 130,
 };
 

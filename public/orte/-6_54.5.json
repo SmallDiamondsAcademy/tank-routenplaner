@@ -1,0 +1,11 @@
+[
+["node-13623750093",54.61417,-5.90181,{"name":"Titanic Distillers","craft":"distillery","website":"https://www.titanicdistillers.com","addr:street":"Queens Road","addr:city":"Belfast"}],
+["node-14374679409",54.83712,-5.7341,{"name":"Tweeds Fuel","shop":"fuel","fuel:wood":"yes","website":"https://tweeds.co.uk/","addr:street":"Portmuck Road","addr:housenumber":"8a","addr:city":"Mullaghboy"}],
+["node-14382544641",54.62595,-5.90712,{"name":"P&F Group","amenity":"marketplace","nahe":"Lowwood"}],
+["way-1552109474",54.59481,-5.9363,{"name":"Food Market","amenity":"marketplace","nahe":"Weavers Cross"}],
+["way-26342055",54.59589,-5.92202,{"name":"Saint George's Market","operator":"Belfast City Council","amenity":"marketplace","opening_hours":"Fr 08:00-14:00; Sa 09:00-15:00; Su 10:00-16:00","website":"https://www.belfastcity.gov.uk/markets","addr:street":"East Bridge Street","addr:housenumber":"12-20","nahe":"Markets"}],
+["way-492151225",54.70867,-5.99765,{"name":"WJBeattie","shop":"farm","description":"Potato merchant","nahe":"Ballyrobert"}],
+["way-554653965",54.60863,-5.75688,{"name":"McKee's Farm Shop","shop":"farm","addr:street":"Holywood Road","addr:city":"Newtownards"}],
+["way-637224255",54.84883,-5.82154,{"name":"Larne Market Yard","operator":"Mid and East Antrim Borough Council","amenity":"marketplace","addr:street":"Station Road","nahe":"Larne"}],
+["way-745270669",54.80533,-5.83229,{"name":"The Dairy","shop":"farm","nahe":"Glenoe"}]
+]

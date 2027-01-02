@@ -1,0 +1,21 @@
+[
+["node-10875818041",52.1343,-1.31794,{"name":"Forge Farm","shop":"farm","nahe":"Claydon"}],
+["node-11876978196",52.08223,-1.08831,{"name":"Nature Way Farm Shop","operator":"Nature Way Farm","shop":"farm","organic":"yes","opening_hours":"Th 13:00-18:00; Sa 11:00-16:00","website":"https://naturewayfarm.co.uk/farm-shop/","phone":"+441908 314556","email":"food@naturewayfarm.co.uk","addr:street":"Astwell Road","addr:city":"Northampton","payment:cash":"yes","payment:debit_cards":"yes","payment:contactless":"yes"}],
+["node-2694727333",52.43978,-1.49179,{"name":"Indoor Market","amenity":"marketplace","nahe":"Little Heath"}],
+["node-3283049175",52.04034,-1.13026,{"name":"Rachel's Farm Shop","shop":"farm","organic":"yes","addr:street":"Turweston Road","addr:city":"Brackley"}],
+["node-3878660216",52.01883,-1.03275,{"name":"Boycott Farm","shop":"farm","phone":"+44 1280 821286","addr:street":"Welsh Lane","addr:city":"Stowe"}],
+["node-3885842500",52.05426,-1.22219,{"name":"Limes Farm Shop","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00, Su 10:00-17:00","website":"https://www.limesfarm.com/","phone":"+44 1295 711229","addr:street":"Main Road","addr:city":"Kettering"}],
+["node-4809190696",52.13855,-1.15771,{"name":"Moreton Mushrooms","shop":"farm","addr:street":"Upper Green","addr:city":"Daventry"}],
+["node-4842525319",52.0044,-1.14436,{"name":"College Farm Eggs","shop":"farm","addr:street":"Bicester Hill","addr:city":"Brackley"}],
+["node-4872547465",52.3986,-1.19173,{"name":"Manor Farm Shop","shop":"farm","addr:street":"Main Street","addr:city":"Lutterworth"}],
+["node-4896092308",52.25668,-1.16235,{"name":"Daventry Country Markets","amenity":"marketplace","addr:street":"Foundry Place","addr:city":"Daventry"}],
+["node-9911254359",52.05128,-1.36489,{"name":"Saltway Farm Shop","shop":"farm","website":"https://saltwayfarmshop.co.uk/","nahe":"Neithrop"}],
+["way-102852104",52.02672,-1.14911,{"name":"Courtyard Mews","amenity":"marketplace","nahe":"Brackley"}],
+["way-1104432356",52.42901,-1.44656,{"name":"Wood's Mini Market","amenity":"marketplace","opening_hours":"Su 09:46-12:00; Mo 00:00-21:38,22:46-24:00, Tu 22:46-24:00; We 22:46-24:00; Th 22:46-24:00; Fr 22:46-24:00; Sa 09:46-12:00","addr:street":"Woodway Lane","addr:housenumber":"142","addr:city":"Coventry"}],
+["way-146493201",52.42888,-1.33169,{"name":"Malt Kiln Farm","shop":"farm","website":"https://www.maltkilnfarmshop.co.uk/","nahe":"Stretton under Fosse"}],
+["way-190025241",52.13994,-1.00468,{"name":"Linden Barn","shop":"farm","addr:street":"Greens Norton Road","addr:city":"Towcester"}],
+["way-65624184",52.47997,-1.4744,{"name":"Bedworth Market","amenity":"marketplace","nahe":"Mount Pleasant"}],
+["way-704783507",52.03913,-1.35327,{"name":"Wykham Park Farm Shop","shop":"farm","opening_hours":"Mo-Sa 08:30-17:30; Su 10:00-16:00","website":"https://www.wykhampark.co.uk/","phone":"+44 1295 262235","addr:street":"Wykham Lane","payment:cash":"yes","payment:credit_cards":"yes","nahe":"Easington"}],
+["way-906152051",52.06233,-1.3359,{"name":"Banbury Charter and Farmer's Markets","amenity":"marketplace","description":"Banbury Covered Market","website":"https://www.cherwell.gov.uk/markets","email":"streetscene.events@cherwellandsouthnorthants.gov.uk","addr:street":"Market Place","addr:city":"Banbury"}],
+["way-980842747",52.07098,-1.32507,{"name":"Marsh Farm Shop","shop":"farm","website":"https://marshfarmshopbanbury.co.uk","addr:street":"Manor Road","addr:housenumber":"91","nahe":"Grimsbury"}]
+]

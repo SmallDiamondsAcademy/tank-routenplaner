@@ -1,0 +1,19 @@
+[
+["node-10764603346",50.84131,-0.7147,{"name":"Wayside Organics","shop":"farm","addr:street":"Church Lane","addr:city":"Chichester"}],
+["node-12003299413",50.81658,-0.80355,{"name":"Dell Quay PYO 🍓","shop":"farm","addr:street":"Stockbridge Rd, Chichester, Hampshire","addr:housenumber":"Crouchers Farm","nahe":"Apuldram"}],
+["node-4801212621",50.81314,-0.97721,{"name":"Stoke Fruit Farm","shop":"farm","opening_hours":"Mo-Sa 08:30-17:30; Su 09:30-16:00","website":"https://www.stokefruitfarm.co.uk/","phone":"+44 23 9246 3475","addr:street":"Havant Road","addr:housenumber":"77","addr:city":"Hayling Island"}],
+["node-509579791",50.94252,-0.75095,{"name":"Richline Farm Shop","shop":"farm","amenity":"cafe","addr:street":"Hillbarn Lane","addr:city":"Midhurst"}],
+["node-5652424337",50.84601,-0.91985,{"name":"Tuppenny Barn","shop":"farm","office":"charity","organic":"yes","addr:street":"Main Road","addr:city":"Southbourne"}],
+["node-670088160",50.84446,-0.90697,{"name":"Southbourne Farm Shop","shop":"farm","website":"https://www.southbournefarmshop.co.uk/","phone":"+44 1243 377521","addr:street":"Main Road","addr:city":"Southbourne, Emsworth"}],
+["node-7041530490",50.87739,-0.8697,{"name":"Adsdean Farm Shop","shop":"farm","opening_hours":"Tu-Fr 09:00-17:00; Sa 09:00-16:00","website":"https://adsdeanfarm.co.uk","phone":"+44 1243 575212","addr:city":"Chichester","addr:place":"Adsdean Farm"}],
+["node-7042202397",50.86873,-0.86679,{"name":"Grange Farm Shop","shop":"farm","opening_hours":"Tu-Sa 09:00-17:00","website":"https://www.grangefarmshop.com/","addr:street":"Common Road","addr:city":"Funtington, Chichester"}],
+["node-8694952484",50.75108,-0.78226,{"name":"The Old Piggery Farm Shop","shop":"farm","addr:street":"Chichester Road","addr:city":"Chichester"}],
+["node-9721607544",50.84613,-0.93486,{"name":"Vin Wine Merchants","craft":"winery","website":"https://www.vinwinemerchants.com/","addr:street":"Queen Street","addr:housenumber":"6","addr:city":"Emsworth"}],
+["node-9754177283",50.87565,-0.9757,{"name":"Storey Garden","shop":"farm","description":"This produce stand sells Plants & Produce.","opening_hours":"Mo-Fr 10:00-15:00","website":"https://www.hants.gov.uk/thingstodo/countryparks/staunton-country-park/plan-your-visit/storey-gardens","addr:street":"Petersfield road","addr:city":"Havant"}],
+["way-1274853997",50.83595,-0.77257,{"name":"Draper’s Yard","operator":"Draper's Yard Market and Studios","amenity":"marketplace","website":"https://drapers-yard.co.uk/","addr:street":"The Hornet","addr:housenumber":"16","addr:city":"Chichester"}],
+["way-1329151416",50.77498,-0.80231,{"name":"Old Gardens","shop":"farm","addr:street":"Highleigh Road","addr:city":"Chichester"}],
+["way-1466120265",50.8167,-0.58861,{"name":"Ford Open Air Market","amenity":"marketplace","nahe":"Climping"}],
+["way-471102934",50.81082,-0.73699,{"name":"Runcton Farm Shop","shop":"farm","opening_hours":"Mo-Sa 08:30-17:30; Su 10:00-16:00","website":"https://runctonfarmshop.co.uk/","addr:street":"Lagness Road","addr:city":"Chichester"}],
+["way-92977952",50.8174,-0.58055,{"name":"Serving Thyme","shop":"farm","nahe":"Climping"}],
+["way-975310959",50.86435,-0.84916,{"name":"Ashling Park Estate","operator":"Ashling Park Estate Ltd","craft":"winery","website":"https://www.ashlingpark.co.uk/","phone":"+44 1243 967700","addr:city":"Chicester"}]
+]

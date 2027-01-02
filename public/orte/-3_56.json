@@ -1,0 +1,14 @@
+[
+["node-1014621875",56.00091,-2.73034,{"name":"East Fortune Sunday Market","amenity":"marketplace","opening_hours":"Su","nahe":"Athelstaneford"}],
+["node-10178355861",56.33957,-2.79872,{"name":"St Andrews Wine Company","craft":"winery","addr:street":"Bell Street","addr:housenumber":"16","addr:city":"St Andrews"}],
+["node-10745477595",56.19702,-2.79416,{"name":"Ardross Farm Shop","shop":"farm","opening_hours":"Fr-We 09:00-17:30; Th 09:00-20:00","nahe":"St Monans"}],
+["node-11949731889",56.46053,-2.96999,{"name":"Dundee Farmers' Market","amenity":"marketplace","opening_hours":"Sa [3] 09:00-16:00; Jan off","contact:website":"https://dundeesfarmersmarket.wordpress.com/","contact:email":"events@redpepperevents.com","addr:street":"City Square","addr:city":"Dundee"}],
+["node-2951382063",56.05811,-2.72125,{"name":"Why Not?","amenity":"marketplace","nahe":"North Berwick"}],
+["node-5035209121",56.34552,-2.82374,{"name":"Balgove Larder","shop":"farm","nahe":"St Andrews"}],
+["node-6918749874",56.04463,-2.80176,{"name":"Food Market","shop":"farm","nahe":"Dirleton"}],
+["node-8809918442",56.20517,-2.78334,{"name":"Bowhouse Market","shop":"farm","website":"https://www.bowhousefife.com/","nahe":"St Monans"}],
+["way-1245335141",56.49627,-2.79463,{"name":"Balhungie Berries","shop":"farm","addr:city":"Dundee"}],
+["way-471828515",56.45943,-2.98928,{"name":"71 Brewery","operator":"71 Brewing Limited","craft":"distillery","product":"beer","website":"https://71brewing.com","addr:street":"Bellfield Street","addr:housenumber":"36-40","addr:city":"Dundee"}],
+["way-485642544",56.00607,-2.72198,{"name":"Brand Larder Farm Shop","shop":"farm","addr:city":"North Berwick"}],
+["way-894724514",56.28713,-2.64277,{"name":"Kingsbarns Distillery","operator":"The Kingsbarns Company of Distillers Ltd","craft":"distillery","landuse":"industrial","product":"whisky;gin","opening_hours":"Mo-Su 09:30-17:00","website":"https://www.kingsbarnsdistillery.com/","phone":"+44 1333 451300","email":"info@kingsbarnsdistillery.com","addr:street":"East Newhall Farm","addr:city":"Kingsbarns"}]
+]

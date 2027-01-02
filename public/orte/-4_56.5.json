@@ -1,0 +1,6 @@
+[
+["node-13207320563",56.61849,-3.92441,{"name":"Farm Stall","shop":"farm","nahe":"Camserney"}],
+["way-361079023",56.62459,-3.8499,{"name":"Aberfeldy Distillery","operator":"John Dewar & Sons, Ltd.","craft":"distillery","landuse":"industrial","product":"whisky","opening_hours":"Apr-Oct Mo-Sa 10:00-18:00; Su 12:00-16:00","website":"https://www.dewars.com/gl/en/aberfeldydistillery/","addr:city":"Aberfeldy"}],
+["way-372194636",56.70218,-3.69931,{"name":"Edradour Distillery","operator":"Signatory Vintage Scotch Whisky Company","craft":"distillery","landuse":"industrial","product":"whisky","opening_hours":"Mo-Sa 10:00-17:00","website":"https://www.edradour.com/","phone":"+44 1796 472095","email":"info@edradour.com","nahe":"Kinnaird"}],
+["way-678144479",56.69851,-3.72157,{"name":"Blair Athol Distillery","operator":"Diageo","craft":"distillery","landuse":"industrial","product":"whisky","opening_hours":"Mo-Su 10:00-17:00","website":"https://www.discovering-distilleries.com/blairathol/","phone":"+44 1796 482003","addr:street":"Perth Road","addr:city":"Pitlochry"}]
+]

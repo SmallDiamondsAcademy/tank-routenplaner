@@ -1,0 +1,20 @@
+[
+["node-1221596645",51.94505,1.06214,{"amenity":"marketplace","opening_hours":"Sa 07:00-13:00","nahe":"Manningtree"}],
+["node-13150353044",51.97086,1.12871,{"shop":"farm","payment:coins":"yes","payment:notes":"yes","nahe":"Stutton"}],
+["node-13153154293",51.96589,1.12127,{"shop":"farm","produce":"eggs","description":"Eggs","nahe":"Stutton"}],
+["node-421419497",51.82618,1.15801,{"name":"Reedlands Farm Shop","shop":"farm","addr:street":"Holland Road","addr:city":"Little Clacton"}],
+["node-8829300752",51.98959,1.11161,{"name":"Fresh Farm Veg","shop":"farm","produce":"eggs;vegetables","payment:cash":"only","nahe":"Tattingstone"}],
+["node-8925819801",51.77268,1.08849,{"name":"St. Osyth Beach Sunday Market","amenity":"marketplace","website":"https://www.stosythmarket.co.uk","nahe":"Jaywick"}],
+["way-1090596509",51.95289,1.33774,{"name":"Felixstowe Sunday Market","operator":"Mannings Amusements","amenity":"marketplace","opening_hours":"Su 09:00+","website":"https://www.manningsamusements.co.uk/sunday-markets","nahe":"Felixstowe"}],
+["way-1112468421",51.89486,1.10276,{"name":"Wallis’s Farm Shop & Butchers","shop":"farm","opening_hours":"Mo-Sa 08:00-18:00; Su 08:00-13:00","website":"https://www.wallisfarmshopbutchers.co.uk/","phone":"+44 7551 576993","addr:street":"Heath Road","addr:city":"Tendring"}],
+["way-133860663",51.94028,1.03101,{"name":"Fryers Farm Shop","shop":"farm","website":"http://www.fryersfarmshop.com","nahe":"Lawford"}],
+["way-1570131616",51.98175,1.10291,{"name":"Vale Wine","operator":"Vale Farm & Vineyard","craft":"winery","website":"http://www.valewine.co.uk","nahe":"Tattingstone"}],
+["way-179976915",51.80082,1.08638,{"name":"Folly Farm Shop","shop":"farm","addr:street":"Clacton Road","addr:city":"St Osyth"}],
+["way-198763990",51.9374,1.27995,{"name":"Kingsway Plaza","amenity":"marketplace","website":"https://www.kingswayplaza.co.uk/","addr:street":"Kingsway","addr:housenumber":"32-34","addr:city":"Dovercourt"}],
+["way-226351191",51.83807,1.20402,{"name":"Pork Lane Fruit Farm Farm Shop","shop":"farm","addr:street":"Pork Lane","addr:city":"Great Holland"}],
+["way-353010825",51.88136,1.15886,{"name":"Brooklynne Farm Shop","shop":"farm","addr:street":"Chapel Road","addr:city":"Beaumont"}],
+["way-358426686",51.96703,1.35264,{"name":"Great Eastern Square","amenity":"marketplace","opening_hours":"Th","nahe":"Felixstowe"}],
+["way-941353090",51.89788,1.01913,{"name":"Swiss Farm","shop":"farm","opening_hours":"Mo-Su","nahe":"Great Bromley"}],
+["way-971166974",51.86556,1.18509,{"name":"East Coast Distillery","craft":"distillery","addr:city":"Landermere"}],
+["way-99505682",51.85674,1.00092,{"shop":"farm","nahe":"Alresford"}]
+]

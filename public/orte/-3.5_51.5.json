@@ -1,0 +1,20 @@
+[
+["node-11460179700",51.66511,-3.1948,{"name":"Emily's Indoor Shops","amenity":"marketplace","addr:street":"High Street","addr:housenumber":"152-154","addr:city":"Blackwood"}],
+["node-11813667697",51.58318,-3.0093,{"name":"Farmfoods","brand":"Farmfoods","shop":"farm","opening_hours":"Tu-Fr 09:00-16:00; Sa 10:00-15:00","nahe":"Stow Park"}],
+["node-11988061401",51.53007,-3.25759,{"name":"Castle Farm Dairy","amenity":"vending_machine","vending":"milk","nahe":"Tongwynlais"}],
+["node-14174142714",51.82103,-3.01682,{"name":"Chesters wine merchants","craft":"winery","nahe":"Abergavenny"}],
+["node-1863358783",51.52848,-3.36399,{"name":"Arthur Llewellyn Jenkins","amenity":"marketplace","nahe":"Miskin"}],
+["node-4802075200",51.8349,-3.04049,{"name":"Sugarloaf Mountain Vineyard","craft":"winery","website":"https://sugarloafvineyards.co.uk/","phone":"+441873853066","addr:street":"Pentre Lane","addr:city":"Abergavenny"}],
+["node-9241202670",51.57061,-3.0041,{"name":"Spirit of Wales","craft":"distillery","website":"https://www.spiritofwales.com/","phone":"+44 1633 965 035","email":"info@spiritofwales.com","addr:street":"Maesglas Industrial Estate","addr:housenumber":"16a","addr:city":"Newport"}],
+["node-9568741991",51.74527,-3.37836,{"amenity":"marketplace","opening_hours":"Tu,Sa 08:00-16:00","nahe":"Merthyr Tydfil"}],
+["node-9689984515",51.70227,-3.04159,{"name":"Plums & Roses","shop":"farm","opening_hours":"Mo 09:00-14:00; Tu-Sa 09:00-16:00; Su off","website":"https://www.facebook.com/pages/category/Fruit---Vegetable-Store/Plums-Roses-265130601050430/","phone":"+44 7535 741 371","addr:street":"Pontypool Indoor Market","addr:city":"Pontypool"}],
+["way-1035986974",51.60259,-3.34094,{"name":"Pontypridd Indoor Market","amenity":"marketplace","opening_hours":"Mo-We 08:00-17:30; Th-Sa 07:00-16:00","addr:street":"Penuel Lane","addr:city":"Pontypridd"}],
+["way-1202521726",51.65213,-3.02042,{"name":"Cwmbran Marketplace","amenity":"marketplace","opening_hours":"Mo-Sa 09:00-17:30; Su Off","website":"https://www.cwmbrancentre.com/retailers/market-village/","phone":"+44 1633 871 316","addr:street":"The Mall","addr:housenumber":"34","addr:city":"Cwmbran"}],
+["way-1474781478",51.74901,-3.39876,{"name":"Maddy's Farm Shop","shop":"farm","addr:street":"Swansea Road","addr:city":"Merthyr Tydfil"}],
+["way-368980602",51.82206,-3.01775,{"name":"Abergavenny Market","amenity":"marketplace","email":"markets@monmouthshire.gov.uk","addr:street":"Cross Street","addr:housenumber":"Market Hall","addr:city":"Abergavenny"}],
+["way-388574398",51.60222,-3.34109,{"name":"Pontypridd Indoor Market","amenity":"marketplace","nahe":"Pontypridd"}],
+["way-677315621",51.70247,-3.04138,{"name":"Pontypool Indoor Market","operator":"Torfaen County Borough Council","amenity":"marketplace","opening_hours":"Mo 08:00-14:00; Tu-Fr 08:00-17:00; Sa 08:00-16:00; Su off","website":"https://www.torfaen.gov.uk/en/business/markets/marketstalls/pontypool-indoor-market.aspx","phone":"+44 1495 742 757","email":"pontypoolindoormarket@torfaen.gov.uk","addr:street":"Market Street","addr:city":"Pontypool"}],
+["way-687903243",51.53596,-3.33154,{"shop":"farm","nahe":"Creigiau"}],
+["way-713919968",51.94844,-3.39226,{"name":"Brecon Market","amenity":"marketplace","addr:street":"Market Street","addr:housenumber":"4","addr:city":"Brecon"}],
+["way-97322243",51.71304,-3.44253,{"name":"Market Hall","amenity":"marketplace","nahe":"Aberdare"}]
+]

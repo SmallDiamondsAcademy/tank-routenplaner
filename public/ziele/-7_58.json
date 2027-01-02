@@ -1,0 +1,18 @@
+[
+["node-10642826220",58.11956,-6.9651,{"name":"Easa Dubh","waterway":"waterfall"}],
+["node-1312930134",58.25534,-6.88172,{"name":"Iron Age House","tourism":"museum","website":"https://berneramuseum.wixsite.com/website/iron-age-house","fee":"yes"}],
+["node-1874801256",58.22794,-6.84186,{"name":"Bernera Museum","tourism":"museum","wikidata":"Q113363728","website":"https://berneramuseum.wixsite.com/website","opening_hours":"Mo-Fr 12:00-16:00","fee":"yes"}],
+["node-267255872",58.29634,-6.79173,{"name":"Gearrannan Blackhouse Village","tourism":"museum","website":"https://www.gearrannan.com/","opening_hours":"Mo-Sa 11:00-17:30","fee":"yes"}],
+["node-7228359281",58.19759,-6.74515,{"name":"Tursachan Chalanais","tourism":"attraction","historic":"archaeological_site","wikidata":"Q3242938","wikipedia":"en:Callanish Stones","website":"https://www.calanais.org/visit-us"}],
+["node-7323313026",58.09182,-6.60599,{"name":"Kinloch Historical Society","tourism":"museum","wikidata":"Q125556497","website":"https://kinlochhistoricalsociety.co.uk/","opening_hours":"Mo-Sa 10:00-16:00","fee":"yes"}],
+["node-8017480219",58.09191,-6.51265,{"name":"Ravenspoint Museum","tourism":"museum","wikidata":"Q113363685","website":"https://ravenspoint.net/","opening_hours":"Mo-Sa 11:00-17:00"}],
+["node-885430884",58.01361,-6.94606,{"name":"Sròn Uladail","natural":"peak","wikidata":"Q7878664","wikipedia":"en:Uladail"}],
+["node-9431551513",58.07788,-6.99986,{"name":"Easan Gascleit","waterway":"waterfall"}],
+["relation-13274472",58.12214,-6.63045,{"name":"Loch Trealabhal","natural":"water","water":"lake","wikidata":"Q24638000"}],
+["relation-14672144",58.29489,-6.75345,{"name":"Loch Langabhat","natural":"water","water":"lake","wikidata":"Q105121171"}],
+["relation-14888454",58.16389,-6.57648,{"name":"Loch an Acha","natural":"water","water":"lake","wikidata":"Q24677229"}],
+["relation-378037",58.05794,-6.77071,{"name":"Loch Langabhat","natural":"water","water":"lake","wikidata":"Q3777217"}],
+["way-340707117",58.26961,-6.79397,{"name":"Dùn Chàrlabhaigh, Broch","tourism":"attraction","historic":"archaeological_site","ruins":"yes","wikidata":"Q1265209","wikipedia":"en:Dun Carloway"}],
+["way-910639187",58.34894,-6.59868,{"name":"Arnol Blackhouse","tourism":"museum","wikidata":"Q15958279","website":"https://www.historicenvironment.scot/visit-a-place/places/the-blackhouse-arnol/","opening_hours":"Mo-Sa 10:00-15:00; Su off","fee":"yes"}],
+["way-988059499",58.27213,-6.50811,{"name":"Loch Sgarabhat Mhòr","natural":"water","water":"lake","wikidata":"Q24638464"}]
+]

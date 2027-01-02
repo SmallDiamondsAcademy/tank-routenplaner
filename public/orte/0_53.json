@@ -1,0 +1,16 @@
+[
+["node-11812878611",53.38466,0.16187,{"amenity":"vending_machine","vending":"eggs","nahe":"Saltfleetby St Peter"}],
+["node-11895969334",53.04431,0.14746,{"name":"The Clumsy Goat Farm Shop","operator":"Clumsy Goat Farm Shop Ltd","shop":"farm","addr:street":"Holland Lane","addr:city":"Boston","payment:cash":"yes","payment:credit_cards":"yes"}],
+["node-8948115918",53.34211,0.26203,{"name":"Mablethorpe Indoor Market","amenity":"marketplace","nahe":"Mablethorpe"}],
+["node-8971397176",53.262,0.18113,{"name":"Alford Country Market","amenity":"marketplace","addr:street":"Church Street","addr:city":"Alford"}],
+["node-8988615065",53.19238,0.099,{"name":"Partney Valley Farm Shop","shop":"farm","addr:street":"Sausthorpe Road","addr:city":"Spilsby"}],
+["node-8997105649",53.15562,0.29577,{"name":"Winning Post Farm Shop","shop":"farm","addr:street":"Burgh Road West","addr:city":"Skegness"}],
+["node-8999684405",53.17678,0.20799,{"name":"Tastee Farm Shop","shop":"farm","addr:street":"Station Road","addr:city":"Skegness"}],
+["node-8999690239",53.15856,0.2646,{"name":"The Farm Shop","shop":"farm","addr:street":"Skegness Road","addr:city":"Skegness"}],
+["node-905880688",53.19105,0.34616,{"name":"Fantasy Island","amenity":"marketplace","description":"Market","nahe":"Ingoldmells"}],
+["way-1471462997",53.16034,0.25973,{"name":"Burgh Field Carboot","amenity":"marketplace","nahe":"Burgh Le Marsh"}],
+["way-230900004",53.19424,0.33536,{"name":"Ingoldmells Market","amenity":"marketplace","nahe":"Ingoldmells"}],
+["way-5030554",53.14222,0.33865,{"name":"Skegness Town Market","shop":"market","amenity":"marketplace","nahe":"Skegness"}],
+["way-835675505",53.23254,0.05521,{"name":"Ovens Farm Vineyard","craft":"winery","addr:street":"Brinkhill Road","addr:city":"Louth"}],
+["way-965425581",53.4028,0.04187,{"name":"J Shaw & Son","shop":"farm","opening_hours":"Mo-Fr 08:00-17:30; Sa 08:00-16:30","website":"https://www.shawsfruitandveg.co.uk/","phone":"+44 1507 327 395","email":"info@shawsfruitandveg.co.uk","addr:street":"Yarburgh Road","addr:city":"Louth"}]
+]

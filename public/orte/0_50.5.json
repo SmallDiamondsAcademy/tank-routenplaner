@@ -1,0 +1,22 @@
+[
+["node-11049560270",50.8319,0.32495,{"name":"Chilley Farm Shop","shop":"farm","addr:city":"Pevensey","addr:place":"Chilley Farm"}],
+["node-14098653924",50.83057,0.23671,{"name":"Mammoth Boot Fairs","amenity":"marketplace","website":"https://www.mammothbootfairs.co.uk/","phone":"+44 1323 485767","mobile":"+44 7850 254247","addr:street":"A22","addr:city":"Polegate"}],
+["node-2066761763",50.85051,0.11349,{"shop":"farm","nahe":"Firle"}],
+["node-3966485330",50.84051,0.47376,{"name":"Bexhill Farmers' Market","amenity":"marketplace","opening_hours":"Fr 09:00-13:00","contact:website":"https://bexhillmarket.org.uk/","contact:mobile":"+44 7739 796281","contact:email":"info@bexhillmarket.org.uk","addr:street":"Devonshire Square","nahe":"Central"}],
+["node-4178317685",50.7776,0.13478,{"name":"Dymock Farm Shop","shop":"farm","contact:website":"https://www.dymockfarm.com/","addr:street":"Chyngton Lane North","addr:city":"Seaford"}],
+["node-5105706735",50.93601,0.25398,{"name":"Hidden Spring Vineyard","operator":"Hidden Spring Vineyard","craft":"winery","description":"Vineyard in East Sussex making English wines","opening_hours":"Fr 17:00-20:00, Sa-Su 12:00-19:00","website":"https://www.hiddenspring.co.uk/","phone":"+44 1435 813078","email":"info@hiddenspring.co.uk","addr:street":"Vines Cross Road","addr:city":"Horam"}],
+["node-5338908036",50.893,0.1807,{"name":"Golden Cross Cheese Co","craft":"cheese","nahe":"Golden Cross"}],
+["node-5834086432",50.79727,0.1328,{"name":"Rathfinny Wine Estate","shop":"alcohol","craft":"winery","amenity":"restaurant","opening_hours":"We,Th,Su 11:00-18:00; Fr,Sa 11:00-22:30; Mo,Tu off","website":"https://www.rathfinnyestate.com","phone":"+44 1323 870022","email":"tastingroom@rathifnnyestate.com","addr:city":"Alfriston","payment:credit_cards":"yes","payment:visa":"yes","payment:mastercard":"yes","payment:american_express":"yes"}],
+["way-1040314848",50.89619,0.26906,{"name":"Blackstock Estate Farm Shop","brand":"Pricewatch Local;Coop","operator":"Blackstock Farm Company Limited","shop":"farm","organic":"yes","opening_hours":"Mo-Su 07:00-19:00; PH off","website":"https://www.blackstockestate.co.uk/blackstock-farm-shop/","phone":"+44 1323 848 006","email":"venues@blackstockestate.co.uk","addr:street":"Grove Hill","addr:city":"Hellingly"}],
+["way-1185524199",50.96553,0.15977,{"name":"Tickerage","operator":"Anthony Budd Vineyards Limited Liability Partnership","craft":"winery","website":"https://www.tickeragewine.co.uk/","addr:street":"Tickerage Lane","addr:city":"Uckfield"}],
+["way-1192130129",50.90582,0.45428,{"name":"Great Park Farm","shop":"farm","landuse":"farmyard","nahe":"Catsfield"}],
+["way-1204137468",50.91338,0.43391,{"name":"Battle Brewery","shop":"alcohol","craft":"brewery","website":"https://battlebrewery.com","phone":"+44 1424 777700","addr:street":"Woodmans Yard","addr:city":"Battle"}],
+["way-236134533",50.82218,0.28368,{"name":"Sharnfold Farm & Shop","shop":"farm","amenity":"cafe","website":"https://thefamilyparksgroup.co.uk/days-out/sharnfold-farm/","phone":"+44 1323 768490","email":"sharnfoldfarm@thefamilyparksgroup.co.uk","addr:street":"Hailsham Road","nahe":"Stone Cross"}],
+["way-270591883",50.91784,0.48227,{"name":"Market Square","amenity":"marketplace","nahe":"Battle"}],
+["way-313477173",50.84035,0.47143,{"name":"Bexhill Indoor Market","amenity":"marketplace","opening_hours":"\"closed for repairs\"","addr:street":"Western Road","addr:housenumber":"32","addr:city":"Bexhill-on-Sea"}],
+["way-454366792",50.98479,0.04684,{"name":"DennikerFarm Shop","shop":"farm","description":"Butcher, Farm Shop, Delicatessen","opening_hours":"Mo-Sa 08:00-17:00","addr:street":"Ruston Bridge Road","addr:city":"Fletching"}],
+["way-477345272",50.98007,0.04428,{"name":"Old Spot Farm Shop","shop":"farm","website":"https://www.oldspotfarmshop.co.uk/","addr:street":"Goldbridge Road","addr:city":"Piltdown"}],
+["way-571337274",50.86578,0.44665,{"name":"Chestnut Meadow Farm Shop","shop":"farm","opening_hours":"Tu-Sa 09:00-17:00","contact:phone":"+44 1825 732617","contact:email":"team@osborngroup.co.uk","addr:street":"Ninfield Road","addr:city":"Bexhill-on-Sea"}],
+["way-582163777",50.83074,0.24031,{"name":"Baytree Farm Shop","shop":"farm","nahe":"Polegate"}],
+["way-928918934",50.84395,0.40102,{"name":"Julie's Plants","shop":"farm","opening_hours":"Mo 09:00-16:00; We-Sa 09:00-16:00; Su 10:00-16:00","contact:phone":"+44 1424 843571","addr:street":"Barnhorn Road","nahe":"Hooe"}]
+]

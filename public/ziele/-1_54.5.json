@@ -1,0 +1,15 @@
+[
+["node-1206070305",54.50467,-0.93636,{"name":"Freebrough Hill","natural":"peak","wikidata":"Q129904961","wikipedia":"en:Freebrough Hill"}],
+["node-13263946824",54.51668,-0.83564,{"name":"Keld Hole","waterway":"waterfall"}],
+["node-13284825444",54.52006,-0.96108,{"name":"Hissing Scar","waterway":"waterfall"}],
+["node-13288796151",54.52804,-0.91379,{"name":"Scabdale Bower","waterway":"waterfall"}],
+["node-765762777",54.55829,-0.793,{"name":"Staithes Museum","tourism":"museum","wikidata":"Q113119549","website":"https://www.staithes-museum.org.uk/","opening_hours":"Mo-Su 10:30-16:30"}],
+["node-7851349980",54.55938,-0.98537,{"name":"Skelton in View","tourism":"viewpoint"}],
+["way-107429705",54.5013,-0.6923,{"name":"Mulgrave Castle","historic":"castle","wikidata":"Q17540917"}],
+["way-232234317",54.55843,-0.8969,{"name":"Loftus Leisure Centre","leisure":"sports_centre","website":"https://www.everyoneactive.com/centre/loftus-leisure-centre/","opening_hours":"Mo 09:00-21:00; Tu 07:30-21:00; We 09:00-21:00; Th 07:30-21:00; Fr 09:00-20:00; Sa 08:30-16:00; Su 09:00-13:00","sport":"swimming"}],
+["way-245690284",54.56351,-0.8999,{"name":"Land of Iron","tourism":"museum","wikidata":"Q45316025","website":"https://landofiron.org.uk/","opening_hours":"Mo-Sa 10:00-16:00; Th off","fee":"yes"}],
+["way-26162414",54.51512,-0.96495,{"name":"Lockwood Beck Reservoir","natural":"water","water":"reservoir","wikidata":"Q124737763"}],
+["way-58413565",54.58182,-0.96853,{"name":"Saltburn Miniature Railway","wikidata":"Q7406051","wikipedia":"en:Saltburn Miniature Railway","website":"https://www.saltburn-miniature-railway.org.uk/","railway":"miniature"}],
+["way-877831129",54.58635,-0.97157,{"name":"Saltburn Minigolf","leisure":"miniature_golf","fee":"yes"}],
+["way-98611689",54.50211,-0.84728,{"name":"Scaling Dam Reservoir","natural":"water","water":"reservoir","wikidata":"Q66712879"}]
+]

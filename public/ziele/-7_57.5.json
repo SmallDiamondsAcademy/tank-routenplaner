@@ -1,0 +1,12 @@
+[
+["node-11895741887",57.78176,-6.91281,{"name":"Seal colony observation point","tourism":"viewpoint","description":"A small colony of residential seals can be observed from this point. There is a standalone telescope, but you do not need to use it."}],
+["node-12181055039",57.53482,-6.50942,{"name":"Eas Tardil Waterfall","waterway":"waterfall"}],
+["node-1501241780",57.60768,-6.6341,{"name":"Waternish Point","wikidata":"Q16902558","wikipedia":"en:Vaternish Lighthouse","man_made":"lighthouse"}],
+["node-1556319069",57.87261,-6.75388,{"name":"Sgeir Ghlas Lighthouse","man_made":"lighthouse"}],
+["node-2429492558",57.85209,-6.7667,{"name":"Clò-Mòr","tourism":"museum","website":"https://www.harristweedandknitwear.co.uk/clo-mor-harris-tweed-exhibition/","opening_hours":"Mo-Sa 09:00-17:30","fee":"no"}],
+["node-346631603",57.76623,-6.97685,{"name":"Roineabhal","natural":"peak","wikidata":"Q8530064","wikipedia":"en:Roineabhal"}],
+["node-388215533",57.85688,-6.64192,{"name":"Taigh-solais Eilean Glas","wikidata":"Q14544324","wikipedia":"en:Eilean Glas Lighthouse","website":"https://www.nlb.org.uk/lighthouses/eilean-glas/","man_made":"lighthouse"}],
+["node-633549042",57.96373,-6.81255,{"name":"An Cliseam","natural":"peak","wikidata":"Q2319861","wikipedia":"en:Clisham","man_made":"survey_point"}],
+["node-7835763385",57.97349,-6.90598,{"name":"Eagle Observatory","tourism":"viewpoint"}],
+["way-534824296",57.99482,-6.75827,{"name":"Ardvourlie Castle","historic":"castle","castle_type":"manor","wikidata":"Q2968114","wikipedia":"en:Ardvourlie Castle"}]
+]

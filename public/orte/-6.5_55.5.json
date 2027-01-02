@@ -1,0 +1,14 @@
+[
+["node-11262626233",55.63068,-6.18065,{"name":"Islay Wines","craft":"winery","nahe":"Port Ellen"}],
+["relation-14533886",55.63357,-6.19606,{"name":"Port Ellen Distillery","operator":"Diageo","craft":"distillery","landuse":"industrial","nahe":"Port Ellen"}],
+["way-1165491320",55.78187,-6.25337,{"name":"Islay Auction Mart","operator":"United Auctions","landuse":"retail","amenity":"marketplace","website":"https://www.uagroup.co.uk/sales-reports/islay","nahe":"Bridgend"}],
+["way-309753500",55.6406,-6.10824,{"name":"Ardbeg Distillery","operator":"LVMH Moët Hennessy Louis Vuitton","craft":"distillery","landuse":"industrial","website":"https://www.ardbeg.com/","nahe":"Lagavulin"}],
+["way-309854850",55.63551,-6.12621,{"name":"Lagavulin Distillery","operator":"Diageo PLC","craft":"distillery","landuse":"industrial","opening_hours":"Mar,Apr-Sep,Oct 10:00-17:00; Nov-Feb Mo-Sa 10:00-16:00","website":"https://www.malts.com/index.php/en_can/Our-Whiskies/Lagavulin","nahe":"Lagavulin"}],
+["way-309855804",55.62974,-6.15129,{"name":"Laphroaig Distillery","operator":"Beam Suntory","craft":"distillery","landuse":"industrial","opening_hours":"Mar-Oct 09:45-17:00; Nov-Feb Mo-Fr 09:45-16:30","website":"https://www.laphroaig.com/","phone":"+44 1496 302418","nahe":"Lagavulin"}],
+["way-323153098",55.8829,-6.12594,{"name":"Bunnahabhain Distillery","operator":"Distell Group Limited","craft":"distillery","landuse":"industrial","website":"https://bunnahabhain.com","phone":"+44 1496 840646","email":"enquiries@burnstewartdistillers.com","addr:city":"Port Askaig"}],
+["way-365245056",55.75681,-6.29021,{"name":"Bowmore Distillery","operator":"Beam Suntory","craft":"distillery","landuse":"industrial","opening_hours":"Mo-Th,Sa 09:30-17:00; Fr 10:00-17:00; Su off; 2026 Dec 23-2027 Jan 05 off","website":"https://www.bowmore.com/","addr:street":"School Street","addr:city":"Bowmore"}],
+["way-366391920",55.7668,-6.36307,{"name":"Bruichladdich Distillery","operator":"Rémy Cointreau","craft":"distillery","landuse":"industrial","product":"liquor","opening_hours":"Mo-Su 10:00-17:30","website":"https://www.bruichladdich.com/","addr:city":"Bruichladdich"}],
+["way-366403379",55.78668,-6.43016,{"name":"Kilchoman Distillery","craft":"distillery","landuse":"industrial","opening_hours":"Mo-Fr 09:45-17:00; Sa,Su,PH off","website":"https://kilchomandistillery.com/","phone":"+44 1496 850011","addr:street":"B8018","addr:city":"Bruichladdich"}],
+["way-368323766",55.85441,-6.109,{"name":"Caol Ila Distillery","operator":"Diageo PLC","craft":"distillery","landuse":"industrial","website":"https://www.discovering-distilleries.com/caolila/","nahe":"Port Askaig"}],
+["way-699880840",55.86968,-6.11892,{"name":"Ardnahoe Distillery","craft":"distillery","landuse":"industrial","website":"https://ardnahoedistillery.com/","nahe":"Port Askaig"}]
+]

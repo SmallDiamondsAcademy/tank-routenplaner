@@ -1,0 +1,8 @@
+[
+["node-13007182592",57.17316,-3.85222,{"name":"Kinrara Distillery","craft":"distillery","website":"https://www.kinraradistillery.com/","phone":"+44 1479 816362","nahe":"Aviemore"}],
+["node-4195552195",57.32518,-3.53314,{"name":"Balmenach Distillery","craft":"distillery","nahe":"Cromdale"}],
+["node-8951313414",57.17637,-3.81748,{"name":"Rothiemurchus Farm Shop","shop":"farm","description":"A small farm shop and deli which loves food and are passionate about sustainability, ethical farming and low food miles.","opening_hours":"Mo-Su 10:00-16:00","website":"https://rothiemurchus.net/farm-shop-barn/","nahe":"Aviemore"}],
+["way-1065671781",57.20083,-3.82048,{"name":"Cairngorm Brewery","shop":"alcohol","craft":"brewery","product":"beer","opening_hours":"Tu-Fr 11:00-17:00; Sa 10:00-16:00","website":"https://cairngormbrewery.com/","phone":"+44 1479 813303","email":"info@cairngormbrewery.com","addr:street":"Dalfaber Industrial Estate","addr:city":"Aviemore","payment:debit_cards":"yes","payment:credit_cards":"yes"}],
+["way-1215808450",57.31061,-3.63056,{"name":"The Cairn","craft":"distillery","landuse":"industrial","product":"whisky","website":"https://www.thecairndistillery.com","phone":"+44 1479 816543","email":"info@thecairndistillery.com","nahe":"Dulnain Bridge"}],
+["way-41737191",57.20093,-3.8202,{"name":"Cairngorm Brewery","shop":"alcohol","craft":"brewery","product":"beer","opening_hours":"Mo-Fr 11:00-17:00; Sa 10:00-16:00","website":"https://cairngormbrewery.com/","phone":"+44 1479 813303","email":"info@cairngormbrewery.com","addr:street":"Dalfaber Industrial Estate","addr:city":"Aviemore","payment:debit_cards":"yes","payment:credit_cards":"yes"}]
+]

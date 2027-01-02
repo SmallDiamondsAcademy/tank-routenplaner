@@ -1,0 +1,19 @@
+[
+["node-11958391154",53.16679,-3.14334,{"name":"Mold Indoor Market","amenity":"marketplace","addr:street":"Daniel Owen Precinct","addr:housenumber":"12-13","addr:city":"Mold"}],
+["node-12253844001",53.30394,-3.07087,{"name":"Old Oaks Farm","shop":"farm","website":"https://www.oldoaksfarm.co.uk/","nahe":"Clayhill"}],
+["node-12831569985",53.1801,-3.01163,{"name":"Hawarden Farm Shop","operator":"Hawarden Estate","shop":"farm","produce":"cheese;eggs","organic":"yes","website":"https://www.hawardenestate.co.uk/businesses/farm-shop","addr:city":"Deeside"}],
+["node-14061040643",53.11295,-3.11339,{"name":"Swan's Farm Shop","shop":"farm","website":"https://www.swansfarmshop.com/","phone":"+44 1352 770088","addr:city":"Buckley"}],
+["node-443432330",53.34845,-3.1299,{"shop":"farm","nahe":"Thurstaston"}],
+["node-4716924575",53.30023,-3.41414,{"name":"Frankie's Farm Shop","shop":"farm","phone":"+44 1745 270738","addr:street":"High Street","addr:housenumber":"7","addr:city":"Rhyl"}],
+["node-6085937621",53.33777,-3.01375,{"shop":"farm","description":"farm shop and cafe","website":"https://www.claremontfarm.co.uk/","phone":"+44 151 334 1133","addr:street":"Old Clatterbridge Road","addr:housenumber":"Claremont Farm","nahe":"Poulton"}],
+["node-672550312",53.36151,-3.00004,{"name":"New Ferry Village Hall","amenity":"marketplace","nahe":"New Ferry"}],
+["node-84904411",53.33743,-3.01267,{"name":"Claremont Farm Shop","shop":"farm","nahe":"Poulton"}],
+["node-9424206610",53.14178,-3.15193,{"name":"Black Mountain Honey","craft":"beekeeper","website":"https://www.blackmountainhoney.co.uk","addr:street":"Ffordd Y Pentre","addr:city":"Nercwys"}],
+["way-1075808174",53.41894,-3.04402,{"amenity":"marketplace","nahe":"Liscard"}],
+["way-1408619024",53.11295,-3.11338,{"shop":"farm","nahe":"Treuddyn"}],
+["way-194946956",53.17195,-3.05668,{"name":"Lester's Farm Shop","shop":"farm","nahe":"Drury"}],
+["way-249136571",53.30324,-3.23545,{"name":"Solitare","landuse":"retail","amenity":"marketplace","nahe":"Greenfield"}],
+["way-391473545",53.1147,-3.30928,{"name":"Ruthin Market Hall","operator":"Ruthin Artisan Markets","amenity":"marketplace","website":"https://ruthinmarkethall.com","addr:street":"Market Street","addr:city":"Ruthin"}],
+["way-41332439",53.39035,-3.02354,{"name":"Birkenhead Market","operator":"Birkenhead Market","amenity":"marketplace","description":"Market","nahe":"Birkenhead"}],
+["way-57932755",53.29055,-3.0638,{"name":"Market Square","amenity":"marketplace","opening_hours":"Fr 08:00-14:00","nahe":"Neston"}]
+]
