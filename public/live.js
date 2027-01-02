@@ -161,8 +161,8 @@ export function startGenuss({ start: from, label = 'Start', route, stopps, titel
     prices: { stations: [], nlStations: [], reachesDestination: true, getankt: false },
     wahl: { preference: 'fastest' },
     settings: { fuel: auto.fuel, consumption: auto.fuel === 'elektro' ? auto.kwh100 : auto.consumption },
-    genuss: stopps.map(({ id, name, typ, art: hofArt, lat, lng, geheim, produkte, angebot, zahlung }) => ({
-      id, name, typ, art: hofArt, lat, lng, angebot, zahlung, ...(geheim ? { geheim } : {}),
+    genuss: stopps.map(({ id, name, typ, icon, art: hofArt, lat, lng, geheim, produkte, angebot, zahlung }) => ({
+      id, name, typ, ...(icon ? { icon } : {}), art: hofArt, lat, lng, angebot, zahlung, ...(geheim ? { geheim } : {}),
       ...(produkte ? { produkte, kaufen: produktNamen(produkte.filter((p) => !istArtWahl(p))) } : {}),
     })),
     genussArt: art,
@@ -1113,7 +1113,7 @@ function checkGenuss(point) {
   // Ausflugsziele liegen oft ein Stück neben der Straße: angekommen ist man am nächsten Punkt der Strecke, sonst bliebe
   // eine Überraschung verdeckt.
   const { da: there, luftKm } = naehere(point, {
-    key: g.id, name: g.name, icon: g.geheim ? '🎁' : g.typ === 'hof' ? artIcon(g) : '📍', at: [g.lng, g.lat], routeKm: g.routeKm ?? Infinity, neu: g.neu, zahlung: g.geheim ? null : g.zahlung,
+    key: g.id, name: g.name, icon: g.geheim ? '🎁' : g.typ === 'hof' ? artIcon(g) : g.icon || '📍', at: [g.lng, g.lat], routeKm: g.routeKm ?? Infinity, neu: g.neu, zahlung: g.geheim ? null : g.zahlung,
   }, g.geheim ? 5 : trip?.genussArt === 'genuss' ? 1.6 : 0.5);
   const passed = s.progressKm > (g.routeKm ?? Infinity) + 1;
   if (!there && !passed) return;
@@ -1124,7 +1124,7 @@ function checkGenuss(point) {
   if (there) {
     const einkauf = trip?.genussArt === 'einkauf';
     const weiter = next ? ` Danach geht es weiter zu ${next.name}.` : einkauf ? ' Danach geht es weiter zum Ziel.' : ' Danach geht es zurück zum Start.';
-    const kaufen = g.kaufen?.length ? ` Hier gibt es: ${g.kaufen.join(', ')}.` : ' Viel Spaß!';
+    const kaufen = g.kaufen?.length ? ` Hier gibt es: ${g.kaufen.join(', ')}.` : g.typ === 'tanken' ? '' : g.typ === 'essen' ? ' Lass es dir schmecken!' : ' Viel Spaß!';
     const hier = abseitsText(luftKm);
     say(`${geheim ? 'Überraschung! ' : ''}Du bist da: ${g.name}.`, 'ankunft');
     if (g.typ === 'hof' && !geheim) {
@@ -1134,7 +1134,7 @@ function checkGenuss(point) {
     }
     banner(geheim
       ? `🎁 Überraschung! Du bist da: ${g.name}.${geheim.text ? ` ${geheim.text}` : ' Viel Spaß!'}${hier}${weiter}`
-      : `📍 Du bist da: ${g.name}.${hier}${kaufen}${weiter}`, 'ok', geheim ? 25000 : 10000);
+      : `${g.icon || '📍'} Du bist da: ${g.name}.${hier}${kaufen}${weiter}`, 'ok', geheim ? 25000 : 10000);
     if (g.typ === 'hof') frageEinkauf(g, '');
   }
 }

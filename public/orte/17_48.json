@@ -1,6 +1,3 @@
 [
-["node-12959574120",48.15213,17.0496,{"operator":"Syromat","amenity":"vending_machine","vending":"food;cheese","website":"https://www.syromat.sk/","nahe":"Karlova Ves"}],
-["node-7995550733",48.01365,17.10331,{"name":"Weingut Roth","craft":"winery","website":"http://www.rothwein.at/","addr:street":"Obere Hauptstraße","addr:housenumber":"43","addr:city":"Deutsch Jahrndorf"}],
-["way-384976645",48.15324,17.04743,{"amenity":"marketplace","nahe":"Karlova Ves"}],
-["way-68423797",48.11108,17.09939,{"name":"Petržalská tržnica","operator":"TERNO real estate s.r.o.","amenity":"marketplace","opening_hours":"Mo-Su 07:00-21:00","website":"https://www.petrzalskatrznica.sk","addr:street":"Bratská","addr:housenumber":"3506/3","addr:city":"Bratislava"}]
+["node-7995550733",48.01365,17.10331,{"name":"Weingut Roth","craft":"winery","website":"http://www.rothwein.at/","addr:street":"Obere Hauptstraße","addr:housenumber":"43","addr:city":"Deutsch Jahrndorf"}]
 ]

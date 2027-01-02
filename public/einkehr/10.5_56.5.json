@@ -1,0 +1,6 @@
+[
+["node-10743232419",56.52819,10.71049,{"name":"Restaurant Laura Bønnerup Strand","amenity":"restaurant","cuisine":"danish","opening_hours":"17:00-20:00; Mo-Tu off","phone":"+45 61746530"}],
+["node-4289536473",56.52968,10.70882,{"name":"Kattegat","amenity":"restaurant","opening_hours":"Mo-We 17:00-20:30; Th-Su 17:00-21:00","phone":"+45 86386100"}],
+["node-5016090669",56.53379,10.7115,{"name":"Kajkanten","amenity":"restaurant","opening_hours":"Jun-Aug","phone":"+45 51264020"}],
+["node-8088640500",56.51216,10.58957,{"name":"Cafe Fjelle","amenity":"cafe","cuisine":"pancake","opening_hours":"12:00-20:00","website":"https://cafefjelle.dk/","phone":"+45 69896131"}]
+]

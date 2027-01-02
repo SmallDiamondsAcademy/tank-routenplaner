@@ -1,0 +1,5 @@
+[
+["node-2484711624",50.49821,13.03435,{"name":"Pivnice u Andreje","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Sa 10:00-22:00; Su off"}],
+["node-8998677035",50.49953,13.13593,{"name":"Pupíkova Hospudka","amenity":"restaurant","opening_hours":"Mo-Tu off; We-Th 11:00-18:00; Fr-Sa 11:00-22:00; Su 11:00-18:00","outdoor_seating":"yes"}],
+["way-240757620",50.49589,13.03032,{"name":"Pod Lipami","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Su 09:00-22:00","website":"https://pod-lipami.eu","phone":"+420 474 386 197","addr:street":"Pohraniční stráže","addr:housenumber":"806/13","addr:city":"Vejprty"}]
+]

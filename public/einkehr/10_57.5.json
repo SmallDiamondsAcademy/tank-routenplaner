@@ -1,0 +1,6 @@
+[
+["node-12914372812",57.593,10.41385,{"name":"Skaldyrshuset","amenity":"restaurant","cuisine":"seafood","opening_hours":"11:00-17:00;Sa-Su 10:00-16:00","website":"https://skaldyrshuset.dk/","phone":"+45 28456208","outdoor_seating":"yes"}],
+["node-3368928888",57.59402,10.41387,{"name":"Aalbæk Badehotel","amenity":"restaurant","opening_hours":"12:00+","outdoor_seating":"yes"}],
+["node-850868713",57.59309,10.18453,{"name":"Tannishus","amenity":"restaurant","opening_hours":"Mo-Su","website":"https://tannishus.dk/restaurant-tannishus.aspx","phone":"+45 98931482","outdoor_seating":"yes"}],
+["way-500241739",57.58714,10.1873,{"name":"Cafe Fisk","amenity":"restaurant","cuisine":"seafood","opening_hours":"Feb-May We-Su 11:00-20:00; Jun Mo-Su 11:00-20:00; Jul-Aug Mo-Su 11:00-22:00; Sep Mo-Su 11:00-21:00; Oct-Dec Mo-Su 11:00-20:00","phone":"+45 98933494","outdoor_seating":"yes"}]
+]

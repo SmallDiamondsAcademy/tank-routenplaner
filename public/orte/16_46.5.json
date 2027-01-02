@@ -4,12 +4,6 @@
 ["node-5799463880",46.93969,16.00894,{"name":"die Greisslerei","operator":"Sabine Brändle","shop":"farm","phone":"+43 699 81315522","addr:street":"Fürstenfelderstraße","addr:housenumber":"6","addr:city":"Fehring"}],
 ["node-5884564776",46.94858,16.07033,{"name":"Hofladen Heuberger","operator":"Famliie Heuberger","shop":"farm","addr:housenumber":"130","addr:city":"Fehring","addr:place":"Hohenbrugg an der Raab"}],
 ["node-6436480652",46.99958,16.084,{"name":"Edith Hartinger","craft":"beekeeper","contact:phone":"+43 3382 8640","addr:housenumber":"20","addr:city":"Bad Loipersdorf","addr:place":"Stein","payment:cash":"yes","payment:debit_cards":"no","payment:credit_cards":"no","payment:cards":"no"}],
-["way-1349146778",46.77705,16.00491,{"name":"Vina Gjerkeš","operator":"Leon Gjerkeš","craft":"winery","website":"http://www.vina-gjerkes.com","phone":"+386 2 5588620","contact:mobile":"+38641 623125","addr:street":"Fikšinci","addr:housenumber":"49","addr:city":"Rogašovci"}],
-["way-1349146821",46.78995,16.00308,{"name":"Vinotoč Stesl","craft":"winery","amenity":"restaurant","addr:street":"Fikšinci","addr:housenumber":"17","addr:city":"Rogašovci"}],
-["way-243685874",46.95715,16.27386,{"name":"Szentgotthárdi piac","amenity":"marketplace","opening_hours":"Mo-Fr 08:00-17:00; Sa 08:00-14:00","website":"http://www.gotthardmarkt.eu","addr:street":"Füzesi út","addr:housenumber":"1","addr:city":"Szentgotthárd"}],
 ["way-279165219",46.96086,16.03441,{"name":"Kürbishof Koller","operator":"Johann Koller","shop":"farm","opening_hours":"Apr 01-Dec 23: We-Fr 10:00-18:00, Sa 10:00-13:00","website":"https://kuerbisatelier.at/","phone":"+43 3155 3414","email":"info@kuerbishof-koller.at","addr:housenumber":"78","addr:city":"Fehring","addr:place":"Weinberg an der Raab"}],
-["way-355558988",46.66553,16.00076,{"name":"Omega","craft":"winery","addr:street":"Ljutomerska cesta","addr:housenumber":"41","addr:city":"Gornja Radgona"}],
-["way-371954254",46.95656,16.00118,{"name":"Weingut Kapper","craft":"winery","addr:housenumber":"14","addr:city":"Fehring","addr:place":"Brunn"}],
-["way-377821311",46.77732,16.00496,{"name":"Vina Gjerkeš","operator":"Leon Gjerkeš","craft":"winery","website":"http://www.vina-gjerkes.com","phone":"+38625588620","contact:mobile":"+38641623125","nahe":"Fikšinci"}],
-["way-413178588",46.80485,16.01186,{"name":"Vina Maric","craft":"winery","addr:housenumber":"44","addr:city":"Rogašovci","addr:place":"Rogašovci"}]
+["way-371954254",46.95656,16.00118,{"name":"Weingut Kapper","craft":"winery","addr:housenumber":"14","addr:city":"Fehring","addr:place":"Brunn"}]
 ]

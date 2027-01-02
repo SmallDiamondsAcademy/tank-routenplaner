@@ -4,7 +4,7 @@
 ["node-1312200159",51.52331,13.64787,{"name":"Tschischerasche Berge","natural":"peak","wikidata":"Q31296794"}],
 ["node-1312203030",51.51418,13.61832,{"name":"Baatzer Berge","natural":"peak","wikidata":"Q30716905"}],
 ["node-1329776046",51.63969,13.56419,{"name":"Technikmuseum","tourism":"museum"}],
-["node-1329776054",51.63958,13.56263,{"name":"Weißgerbermuseum","tourism":"museum","wikidata":"Q2557214","wikipedia":"de:Weißgerbermuseum","website":"http://www.weissgerbermuseum.de","opening_hours":"Tu-Th 9:00-12:00,14:00-17:00; Fr 10:00-12:00,14:00-16:00; Su 14:00-16:00"}],
+["node-1329776054",51.63958,13.56263,{"name":"Weißgerbermuseum","tourism":"museum","wikidata":"Q2557214","wikipedia":"de:Weißgerbermuseum","website":"http://www.weissgerbermuseum.de","opening_hours":"Tu-Th 09:00-12:00,14:00-17:00; Fr 10:00-12:00,14:00-16:00; Su 14:00-16:00"}],
 ["node-1339088888",51.62957,13.71936,{"name":"Ascheberg","natural":"peak","wikidata":"Q113680131"}],
 ["node-1341918247",51.54796,13.71907,{"name":"Grünhaus","tourism":"viewpoint"}],
 ["node-1382933179",51.79882,13.63228,{"name":"Waldschwimmbad Gehren","leisure":"water_park"}],

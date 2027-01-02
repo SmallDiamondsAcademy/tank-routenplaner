@@ -1,0 +1,9 @@
+[
+["node-1362676111",47.98076,17.0114,{"name":"Café-Restaurant Edlinger","amenity":"restaurant","cuisine":"regional","opening_hours":"Tu-Su 10:00+","website":"http://www.cafe-restaurant-edlinger.at/","phone":"+43 2147 2450","addr:street":"Aurelius Fesslergasse","addr:housenumber":"15","addr:city":"Zurndorf"}],
+["node-13929423005",47.94029,17.0679,{"name":"das Risa","amenity":"restaurant","cuisine":"pizza;regional","opening_hours":"We 08:30-12:00,14:00-18:00","phone":"+43 660 363 64 56","addr:street":"Obere Hauptstraße","addr:housenumber":"9","addr:city":"Nickelsdorf"}],
+["node-447172622",47.98109,17.00675,{"name":"Bäckerei-Cafe-Konditorei Naglreiter","amenity":"cafe","cuisine":"cake","opening_hours":"Mo-Sa 05:00-19:00; Su 07:00-19:00","contact:phone":"+43 2147 20023","outdoor_seating":"yes","addr:street":"Untere Hauptstraße","addr:housenumber":"6","addr:city":"Zurndorf"}],
+["node-7954674300",47.96865,17.02414,{"name":"Gasthaus zum Bahnhof","amenity":"restaurant","opening_hours":"Mo off; Tu-Su 10:30-21:30"}],
+["way-239899694",47.77462,17.01291,{"name":"Seerestaurant Tauber","amenity":"restaurant","cuisine":"regional","opening_hours":"Tu-Su 10:30-22:30","website":"http://www.seerestaurant-tauber.at/","phone":"+43 2176 2180","addr:city":"Andau"}],
+["way-356844595",47.8638,17.02151,{"name":"Kocsis Fogadó","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Su 11:00-21:00","website":"http://kocsisfogado.weebly.com/","phone":"+36 96 704 078","outdoor_seating":"yes","addr:street":"Fő utca","addr:housenumber":"32","addr:city":"Várbalog"}],
+["way-783263258",47.77622,17.02942,{"name":"The Quarter | Weingut Scheiblhofer","amenity":"restaurant","cuisine":"heuriger","opening_hours":"Mo-Fr 16:00-23:00; Sa-Su,PH 11:00-23:00","website":"https://www.thequarter.at/","addr:street":"Langegasse","addr:housenumber":"21","addr:city":"Andau"}]
+]

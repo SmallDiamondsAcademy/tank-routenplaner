@@ -1,0 +1,41 @@
+/* „Urlaub, Dienstreise, Feierabend“ (reise.js) */
+.reise-art { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.reise-art legend { grid-column: 1 / -1; }
+.reise-zeit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.reise-zeit [hidden] { display: none; }
+.reise-zeit [data-nur-dienst] { grid-column: 1 / -1; }
+.reise-zeit input, .reise-zeit select { width: 100%; min-width: 0; }
+#reise .hof-check { min-height: 2.75rem; }
+#reise-status.bad, #reise .meta.bad { color: var(--bad); }
+#reise.rechnet #reise-ergebnis { opacity: .6; }
+#reise-ergebnis { scroll-margin-top: 1rem; margin-top: 1.2rem; padding-top: 1.2rem; border-top: var(--hair); }
+#reise-ergebnis h3, #reise-ergebnis h4 { font-family: var(--serif); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text); overflow-wrap: anywhere; }
+#reise-ergebnis h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
+#reise-ergebnis h4 { margin: 1.1rem 0 .2rem; font-size: 1.08rem; }
+.reise-tage { position: relative; display: flex; gap: .45rem; margin: 0 -.3rem; padding: .3rem; overflow-x: auto; scrollbar-width: none; }
+.reise-tage::-webkit-scrollbar { display: none; }
+.reise-tage button { flex: 1 0 4.1rem; max-width: 6rem; display: grid; justify-items: center; gap: .1rem; min-height: 78px; padding: .5rem .2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card-2); color: var(--text); }
+.reise-tage small { font-size: .78rem; font-weight: 650; color: var(--muted); }
+.reise-tage b { font: 500 1.25rem/1.1 var(--serif); }
+.reise-tage span { font-size: .8rem; line-height: 1.3; white-space: nowrap; }
+.reise-tage button[aria-pressed="true"] { border-color: var(--amber); background: var(--amber-soft); box-shadow: inset 0 0 0 1px var(--amber); }
+.reise-tag { margin-top: 1rem; }
+.reise-kurz { margin: 0 0 .8rem; }
+.reise-karte { height: 240px; }
+.reise-karte[hidden] { display: none; }
+.reise-vor { width: 100%; }
+.reise-tag .ub-knoepfe .primary { grid-column: 1 / -1; }
+.reise-tag .ub-knoepfe > :last-child:nth-child(odd) { grid-column: auto; }
+.reise-sprit { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin: 0 0 1rem; padding: .8rem .9rem; border: 1px solid var(--accent-line); border-radius: 14px; background: var(--accent-soft); }
+.reise-sprit > div { min-width: 0; overflow-wrap: anywhere; }
+.reise-sprit button { flex: none; }
+.reise-ideen { margin-top: 1.6rem; padding-top: 1.2rem; border-top: var(--hair); }
+.reise-ideen ul { list-style: none; margin: 0; padding: 0; }
+.reise-ideen li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .7rem 0; border-bottom: var(--hair); }
+.reise-ideen li > div { min-width: 0; overflow-wrap: anywhere; }
+.reise-ideen li button { flex: none; }
+.reise-ideen .small { margin-top: .6rem; min-height: 44px; }
+.reise-summe { margin-top: 1.2rem; }
+.teil-wahl [data-teil="reise"] { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; align-items: center; gap: .6rem; min-height: 48px; }
+@media (min-width: 700px) { .teil-wahl { grid-template-columns: repeat(7, minmax(0, 1fr)); } .teil-wahl [data-teil="reise"] { grid-column: auto; grid-auto-flow: row; gap: .15rem; } .reise-zeit:not(:has([hidden])) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .reise-zeit:not(:has([hidden])) [data-nur-dienst] { grid-column: auto; } }
+@media (max-width: 479px) { .reise-art { grid-template-columns: minmax(0, 1fr) !important; } }

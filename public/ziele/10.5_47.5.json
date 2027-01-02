@@ -308,7 +308,7 @@
 ["node-988143967",47.59791,10.5959,{"name":"Schrofeneck","natural":"peak","wikidata":"Q138873747"}],
 ["node-988162226",47.61381,10.65544,{"name":"Pertlesbichel","natural":"peak","wikidata":"Q31293369"}],
 ["node-988186753",47.62626,10.72038,{"name":"Scherenberg","natural":"peak","wikidata":"Q31523187"}],
-["node-9917948657",47.61063,10.67174,{"name":"Burgruine Hopfen am See","tourism":"attraction","historic":"castle","castle_type":"defensive","access":"yes","wikidata":"Q1012487","wikipedia":"de:Burg Hopfen"}],
+["node-9917948657",47.61063,10.67174,{"name":"Burgruine Hopfen am See","tourism":"attraction","historic":"castle","castle_type":"defensive","access":"yes","wikidata":"Q1012487","wikipedia":"de:Burg Hopfen","fee":"no"}],
 ["node-9921547347",47.83612,10.82761,{"name":"Kutschenmuseum Schwabsoien","tourism":"museum","opening_hours":"\"Tel. Anmeldung für Führungen erforderlich unter  +49 (0)8868 / 813 oder  +49 (0)179 / 84 898 19\"","fee":"no"}],
 ["node-995773525",47.55059,10.68894,{"name":"Schwarzenberg","natural":"peak","wikidata":"Q21876609"}],
 ["node-9968023407",47.83673,10.82385,{"name":"Hammerschmiede Museum","tourism":"museum","description":"1. und 3. Sonntag 14-16 Uhr geöffnet","opening_hours":"\"nach Vereinbarung\"","fee":"no"}],

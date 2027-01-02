@@ -1,0 +1,6 @@
+[
+["node-13972622601",46.48817,14.5926,{"name":"Landgasthaus beim Besser","amenity":"restaurant","cuisine":"local","opening_hours":"Mo-Tu, Fr-Sa 10:00-22:00; Su 10:00-20:00","phone":"+436644312824","addr:housenumber":"162"}],
+["way-244985011",46.41958,14.52766,{"name":"Seebergstüberl","amenity":"restaurant","cuisine":"regional","opening_hours":"Th-Su 09:30-18:00","outdoor_seating":"terrace","addr:housenumber":"133","addr:city":"Eisenkappel-Vellach"}],
+["way-356618931",46.47578,14.51635,{"name":"Kovač","amenity":"restaurant","cuisine":"regional","opening_hours":"May 01-Sep 30 Mo-Tu,Th-Sa 11:00-24:00; May 01-Sep 30 Su 11:00-22:00; Oct 01-Apr 30 Th-Sa 12:00-24:00; Oct 01-Apr 30 Su 11:00-18:00","phone":"+43 664 99668423","outdoor_seating":"yes","addr:housenumber":"150","addr:city":"Eisenkappel-Vellach"}],
+["way-374804238",46.46874,14.61721,{"name":"Gasthof-Pension Kupitz","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Su 08:00-22:00","phone":"+43 4238 490","outdoor_seating":"yes","addr:housenumber":"8","addr:city":"Bad Eisenkappel"}]
+]

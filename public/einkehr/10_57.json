@@ -1,0 +1,10 @@
+[
+["node-13512839182",57.46002,10.01802,{"name":"Bingo cafeen","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"\"at bingo events\"","website":"https://bingocafehj.brick.site/"}],
+["node-4210748662",57.46374,10.49937,{"name":"Brasseriet Frederikshavn Golf Klub","amenity":"cafe","opening_hours":"Mo 12:00-16:00; Tu,Th 12:00-20:00; We 12:00-21:00; Fr-Su 12:00-18:30","website":"https://frederikshavngolfklub.dk/klubben/bistro/"}],
+["node-4243714724",57.16724,10.26732,{"name":"Dronninglund Golfcafé - Mogens Madglad","amenity":"cafe","opening_hours":"Apr-Oct","website":"https://dronninglund-golfklub.dk/klubben/golfcafe/","phone":"+45 22580830"}],
+["node-4243714741",57.16891,10.14651,{"name":"Hjallerup Kro Restaurant","amenity":"restaurant","cuisine":"danish","opening_hours":"12:00-17:00,18:00-20:00; Su off","website":"https://www.hjallerupkro.dk/restaurant"}],
+["node-4285290960",57.02751,10.00141,{"name":"Cafe T","amenity":"cafe","opening_hours":"Mo-Th 10:00-22:00; Fr 10:00-15:00; Sa 10:00-13:00","website":"https://trekanten.info/cafe"}],
+["node-6680328553",57.16837,10.14493,{"name":"Kino Hjallerup","amenity":"cinema","website":"https://www.hjallerup-kino.dk/Default.aspx","phone":"+45 98 28 20 22"}],
+["node-8172085405",57.05054,10.04492,{"name":"Cafe Limfjorden","amenity":"cafe","opening_hours":"\"ved kørsel med veterantog\""}],
+["node-9334378654",57.16768,10.25804,{"name":"Dronninglund Kunstcenter","amenity":"cafe","opening_hours":"Mo off; Tu-Fr 13:00-17:00; Sa-Su,PH 11:00-17:00","website":"https://dronninglund-kunstcenter.dk/"}]
+]

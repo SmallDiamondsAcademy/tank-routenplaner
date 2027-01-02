@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="/geschenk.css">
   <link rel="stylesheet" href="/start.css">
   <link rel="stylesheet" href="/ueberraschung.css">
+  <link rel="stylesheet" href="/reise.css">
   <link rel="stylesheet" href="/strecken.css">
   <link rel="stylesheet" href="/fahrzeug.css">
   <link rel="stylesheet" href="/einfuehrung.css">
@@ -135,6 +136,13 @@
           <button type="button" class="vh-knopf" data-los="ueberraschung">
             <svg class="vh-bild" aria-hidden="true" viewBox="0 0 64 64"><circle class="g" cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="23"/><path d="M32 5v6M32 53v6M5 32h6M53 32h6"/><path class="a" d="M41 23l-5.500 13.500L23 41l5.500-13.500z"/></svg>
             <span class="vh-text"><small class="vh-zuletzt">Wie beim letzten Mal</small><strong>Lass dich leiten</strong><span>Ich zeige dir die schönsten Orte, als Überraschung</span></span>
+            <svg class="vh-pfeil" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </li>
+        <li class="vorhaben" data-vorhaben="reise">
+          <button type="button" class="vh-knopf" data-los="reise">
+            <svg class="vh-bild" aria-hidden="true" viewBox="0 0 64 64"><path class="g" d="M10 22h44v11H10z"/><path d="M14 22h36a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4zM24 22v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6M10 33h44"/><path class="a" d="M25 44l5 5 10-10"/></svg>
+            <span class="vh-text"><small class="vh-zuletzt">Wie beim letzten Mal</small><strong>Mach mir die Tage schön</strong><span>Urlaub, Dienstreise oder Feierabend</span></span>
             <svg class="vh-pfeil" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </li>
@@ -430,6 +438,7 @@
 
     <section id="tab-einkauf" class="panel" hidden>
       <nav class="teil-wahl" aria-label="Was möchtest du machen?">
+        <button type="button" data-teil="reise" aria-pressed="false"><span aria-hidden="true">🧳</span>Reiseplan</button>
         <button type="button" data-teil="tour" aria-pressed="true"><span aria-hidden="true">🧺</span>Hoftour</button>
         <button type="button" data-teil="markt" aria-pressed="false"><span aria-hidden="true">🥕</span>Wochenmarkt</button>
         <button type="button" data-teil="genuss" aria-pressed="false"><span aria-hidden="true">🍯</span>Ausflug</button>
@@ -437,6 +446,7 @@
         <button type="button" data-teil="ueberraschung" aria-pressed="false"><span aria-hidden="true">🎁</span>Überraschung</button>
         <button type="button" data-teil="holland" aria-pressed="false"><span aria-hidden="true">🛒</span>Holland</button>
       </nav>
+      <div id="reise" class="card tour teil-zu"></div>
       <div id="ueberraschung" class="card tour teil-zu"></div>
       <div id="kinder" class="card tour genuss teil-zu"></div>
       <div id="markt" class="card tour teil-zu"></div>

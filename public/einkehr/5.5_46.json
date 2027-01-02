@@ -1,0 +1,4 @@
+[
+["node-10137413607",46.21606,5.99582,{"name":"Buvette du Centre Nature du Vallon de l’Allondon","amenity":"restaurant","cuisine":"regional","opening_hours":"Apr-Oct: We,Sa,Su,PH 10:00-17:00","website":"https://www.pronatura-ge.ch/fr/buvette","phone":"+41 22 311 10 10","diet:vegetarian":"yes","addr:street":"Route de l'Allondon","addr:housenumber":"150","addr:city":"Dardagny"}],
+["node-2939928181",46.19328,5.99569,{"name":"Auberge de Dardagny","amenity":"restaurant","opening_hours":"We-Su 08:00-22:00","website":"https://www.auberge-dardagny.ch/","phone":"+41 79 913 12 83","addr:street":"Route du Mandement","addr:housenumber":"504","addr:city":"Dardagny"}]
+]

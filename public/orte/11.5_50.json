@@ -1,7 +1,7 @@
 [
 ["node-10074297362",50.12145,11.93572,{"name":"Buchberghof","shop":"farm","opening_hours":"24/7","nahe":"Reicholdsgrün"}],
 ["node-11230916291",50.1091,11.60566,{"name":"Thomas Purucker","shop":"farm","website":"https://www.hofladen-purucker.de/","phone":"+49 9227 5602","nahe":"Wirsberg"}],
-["node-11361499416",50.18332,11.91776,{"name":"Regio-Markt","operator":"Regio-Markt Genussladen","amenity":"marketplace","description":"Bauernmarkt mit regionalen Anbietern der Genussregion Hochfranken.","opening_hours":"1. und 3. Donnerstag 16°°-19°° Uhr","nahe":"Hallerstein"}],
+["node-11361499416",50.18332,11.91776,{"name":"Regio-Markt","operator":"Regio-Markt Genussladen","amenity":"marketplace","description":"Bauernmarkt mit regionalen Anbietern der Genussregion Hochfranken.","opening_hours":"Th[1,3] 16:00-19:00","nahe":"Hallerstein"}],
 ["node-11427799894",50.24775,11.70227,{"shop":"farm","amenity":"vending_machine","vending":"eggs;honey","description":"Eierautomat","addr:street":"Mittelweg","addr:housenumber":"3","addr:city":"Helmbrechts","payment:coins":"yes","payment:notes":"yes"}],
 ["node-11904225451",50.41438,11.74003,{"name":"Honigladen Meike Kessel","shop":"honey","contact:website":"https://meikes-honigladen.de/","addr:street":"Marktgasse","addr:housenumber":"6","addr:city":"Rosenthal am Rennsteig"}],
 ["node-12941908726",50.22432,11.75925,{"name":"Bauernhof Findeiss - Milchtankstelle","operator":"Bauernhof Findeiss","amenity":"vending_machine","vending":"milk","contact:website":"https://www.bauernhof-findeiss.de/","payment:coins":"yes","payment:notes":"yes","nahe":"Meierhof"}],

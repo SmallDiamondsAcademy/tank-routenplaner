@@ -1,4 +1,4 @@
-// Startseite: Gruß, „Wie kann ich dich heute unterstützen?“ und sieben Wünsche, die direkt an die richtige Stelle führen.
+// Startseite: Gruß, „Wie kann ich dich heute unterstützen?“ und acht Wünsche, die direkt an die richtige Stelle führen.
 // Was man zuletzt gemacht hat, steht beim nächsten Mal groß an erster Stelle. Gemerkt wird das nur auf diesem Gerät.
 import { zeigeTeil } from './beutezug.js';
 import { leseName, tagesgruss } from './spitzname.js';
@@ -13,6 +13,7 @@ export const ZULETZT_KEY = 'tankplaner-vorhaben';
 export const VORHABEN = {
   tanken: { tab: 'route' },
   ueberraschung: { tab: 'einkauf', ereignis: 'tankplaner:ueberraschung' },
+  reise: { tab: 'einkauf', ereignis: 'tankplaner:reise' },
   kinder: { tab: 'einkauf', ereignis: 'tankplaner:kinder' },
   hof: { tab: 'einkauf', ziel: '#tour' },
   markt: { tab: 'einkauf', ziel: '#markt' },
@@ -101,7 +102,7 @@ function init() {
 
   // Auch wer über die Reiter geht, soll sein Vorhaben beim nächsten Mal vorn finden.
   document.addEventListener('submit', (e) => {
-    const id = { plan: 'tanken', 'tour-form': 'hof', 'markt-form': 'markt', 'ub-form': 'ueberraschung', 'kinder-form': 'kinder' }[e.target.id];
+    const id = { plan: 'tanken', 'tour-form': 'hof', 'markt-form': 'markt', 'ub-form': 'ueberraschung', 'kinder-form': 'kinder', 'reise-form': 'reise' }[e.target.id];
     const geteilt = id === 'tanken' && !document.querySelector('#shared-hint').hidden;
     if (id && !geteilt) merke(id);
     if (e.target.id === 'genuss-form') merke(document.querySelector('#genuss-schenk-modus').hidden ? 'ausflug' : 'verschenken');

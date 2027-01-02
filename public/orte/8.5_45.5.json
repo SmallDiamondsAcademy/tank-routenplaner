@@ -1,7 +1,6 @@
 [
 ["node-11281906957",45.84561,8.95493,{"name":"Agriloro SA","craft":"winery","website":"https://www.agriloro.ch/","phone":"+41 91 640 54 54","addr:street":"Via Prella","addr:housenumber":"14","addr:city":"Genestrerio"}],
 ["node-11703797756",45.87538,8.9918,{"name":"Cantina Tagliabue","operator":"Nirvana e Giorgio Tagliabue","craft":"winery","website":"https://www.cantinatagliabue.ch/","phone":"+41 79 2070145","addr:street":"Via Lunga","addr:housenumber":"12","addr:city":"Salorino"}],
-["node-11862028797",45.96893,8.8547,{"name":"Mercato di Ponte Tresa","operator":"Comune di Lavena Ponte Tresa","amenity":"marketplace","organic":"no","opening_hours":"Sa 07:00-13:00; Mo-Fr,Su closed; PH closed","nahe":"Ponte Tresa"}],
 ["node-12423040614",45.88524,8.98214,{"name":"Gialdi Vini","craft":"winery","website":"https://www.gialdi.ch/","phone":"+41 91 640 30 30","addr:street":"Via Vignóo","addr:housenumber":"3","addr:city":"Mendrisio"}],
 ["node-12438654294",45.86449,8.99207,{"shop":"farm","opening_hours":"24/7","payment:cash":"yes","nahe":"Mendrisio"}],
 ["node-12496230148",45.87071,8.99657,{"name":"Cantina Tagliabue","craft":"winery","website":"https://cantinatagliabue.ch","phone":"+41 91 646 72 62","nahe":"Salorino"}],

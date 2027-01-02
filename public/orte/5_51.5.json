@@ -18,6 +18,7 @@
 ["node-14014482150",51.62728,5.11942,{"name":"Sprankenhof","shop":"farm","opening_hours":"We-Fr 11:00-18:00; Sa 11:00-16:00","website":"https://sprankenhof.com/","addr:street":"Schoorstraat","addr:housenumber":"26a","nahe":"Udenhout"}],
 ["node-14049058508",51.91707,5.30153,{"name":"Boerderij De Wijde","shop":"farm","nahe":"Asch"}],
 ["node-14383351341",51.57031,5.14591,{"amenity":"vending_machine","vending":"eggs;milk","nahe":"Heukelom"}],
+["node-14540035095",51.73449,5.08438,{"name":"Boerderijwinkel Hoefhuys vof","shop":"farm","nahe":"Genderen"}],
 ["node-2760779052",51.65856,5.33481,{"name":"Wijngoed Wolf","craft":"winery","website":"https://wijngoedwolf.nl/","addr:street":"Wolfsdreef","addr:housenumber":"1","addr:city":"Sint-Michielsgestel"}],
 ["node-2769458799",51.80186,5.29221,{"name":"Wijndomein Oude Waalstroom","craft":"winery","website":"http://www.wijndomeinoudewaalstroom.nl/","addr:street":"Jannestraat","addr:housenumber":"1a","addr:city":"Hurwenen"}],
 ["node-2772952667",51.63285,5.28409,{"shop":"farm","addr:street":"Esscheweg","addr:housenumber":"209","addr:city":"Vught"}],

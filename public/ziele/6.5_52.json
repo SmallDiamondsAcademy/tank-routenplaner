@@ -18,7 +18,6 @@
 ["node-1624353698",52.26277,6.71249,{"name":"Zoutmuseum","tourism":"museum","website":"https://www.zoutmuseum.nl","opening_hours":"Mo-Fr 11:00-17:00; Sa,Su 14:00-17:00","fee":"yes"}],
 ["node-1660283394",52.04615,6.69057,{"name":"Barrierefreie Aussichtskanzel (Westkanzel)","tourism":"viewpoint"}],
 ["node-1741145357",52.07275,6.98068,{"name":"Am Kalkbruch","tourism":"viewpoint"}],
-["node-1741147797",52.07958,6.982,{"name":"Aussichtsturm auf dem Monte Klamotte","tourism":"viewpoint"}],
 ["node-1770822330",52.0033,6.60005,{"name":"Bouke ten Brinke Toren","tourism":"viewpoint","man_made":"tower","tower:type":"observation"}],
 ["node-1921465222",52.45832,6.86852,{"name":"Poascheberg","natural":"peak","wikidata":"Q1378610","wikipedia":"de:Poascheberg"}],
 ["node-2132982807",52.29931,6.76079,{"name":"Bussemakerhuis","tourism":"museum","wikidata":"Q2155602","wikipedia":"nl:Bussemakerhuis","website":"https://www.bussemakerhuis.nl"}],

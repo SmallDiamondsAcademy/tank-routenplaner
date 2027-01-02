@@ -1,0 +1,22 @@
+[
+["node-10829488020",56.52052,10.22328,{"name":"Cafe Færgestedet Mellerup","amenity":"cafe","opening_hours":"Sa-Su 13:00-17:00; easter - 1 day 13:00-17:00; easter - 2 days 13:00-17:00","website":"https://faergestedet.dk/","outdoor_seating":"yes"}],
+["node-12937115588",56.8445,10.01402,{"name":"Kathrineholm Galleri & Café","amenity":"cafe","opening_hours":"Th 15:00-18:00;Fr 15:00-19:00;Sa-Su 11:00-15:00","website":"https://www.katrineholm.dk/","phone":"+45 40933535"}],
+["node-13064144013",56.99183,10.30688,{"name":"Carl Frederik","amenity":"restaurant","cuisine":"seafood;danish;grill","opening_hours":"Mo-Su 12:00-22:00","website":"https://carlfrederik-hals.dk","phone":"+45 98 25 10 01"}],
+["node-3400753659",56.80478,10.28156,{"name":"Restaurant Havgus","amenity":"restaurant","opening_hours":"Mo-Th 12:00-21:00; Fr-Sa 12:00-22:00; Su 10:00-21:00","website":"https://restauranthavgus.dk/","phone":"+45 22 85 95 60"}],
+["node-3400753663",56.7141,10.11424,{"name":"Davinci Ristorante","amenity":"restaurant","cuisine":"italian","opening_hours":"Mo-Tu 16:00-22:00; We-Su 11:00-22:00","website":"https://vinci.dk/","phone":"+45 98575252"}],
+["node-3400753678",56.80505,10.28154,{"name":"Havnens Fisk","amenity":"cafe","cuisine":"seafood","opening_hours":"Su-Th 11:00-18:00; Fr,Sa 11:00-19:00"}],
+["node-4203348638",56.88532,10.11523,{"name":"Kongerslev Pizza & KebabHouse","amenity":"restaurant","cuisine":"pizza","opening_hours":"Mo, Tu 16:00-21:00; We-Su 12:00-21:00","contact:website":"https://www.facebook.com/Kongerslevpizza/","contact:phone":"+4598332330"}],
+["node-4248415943",56.99507,10.32604,{"name":"Golfcaféen Hals","amenity":"cafe","opening_hours":"Apr-Nov 11:00+","website":"http://www.halsgolf.dk/golf-cafeen","phone":"+45 98750290"}],
+["node-4248415944",56.99063,10.3055,{"name":"Havkatten","amenity":"restaurant","cuisine":"regional;seafood","opening_hours":"12:00+; Fr 18:00+","website":"https://www.havkattenhals.dk","phone":"+45 98750500","outdoor_seating":"yes"}],
+["node-4283468368",56.90589,10.25402,{"name":"Mulbjerg Kro","amenity":"restaurant","opening_hours":"Mo-Th off","website":"https://www.mulbjergkro.dk/","phone":"+45 98316041"}],
+["node-4301151779",56.7183,10.11812,{"name":"Hadsund Bio 1-2","amenity":"cinema","website":"https://www.hadsundbio.dk/"}],
+["node-6823570792",56.5036,10.33326,{"name":"Ørsted Biograf","amenity":"cinema","website":"https://orstedbiograf.dk/","phone":"+45 86488050"}],
+["node-7209694362",56.71693,10.11521,{"name":"Cafe piccolo","amenity":"cafe","opening_hours":"Tu-Th 11:00-21:00; Fr,Sa 11:00-21:30; Su,Mo,PH off","website":"https://cafepiccolo.dk/","phone":"+45 98571001"}],
+["node-7537212322",56.88655,10.11512,{"name":"Kongerslev Kro","amenity":"restaurant","cuisine":"danish","opening_hours":"Mo-Su 10:00-22:00","website":"https://kongerslev-kro.dk/","phone":"+45 98332100"}],
+["node-7829949606",56.80328,10.27116,{"name":"Rustik","amenity":"restaurant","cuisine":"international;local","opening_hours":"Mo-Su 12:00-22:00","website":"https://restaurant-rustik.dk/","phone":"+45 71997112"}],
+["node-8191592839",56.71788,10.11395,{"name":"Viking Sushi","amenity":"restaurant","cuisine":"sushi","opening_hours":"11:00-21:00; Fr-Sa 11:00-21:30","website":"https://vikingsushi.dk/","phone":"+45 91808888"}],
+["node-9586580398",56.50129,10.33468,{"name":"Ørsted Kro","amenity":"restaurant","opening_hours":"\"events\"","website":"https://oerstedkro.dk/"}],
+["way-153582348",56.55012,10.00219,{"name":"Hvidsten Kro","amenity":"restaurant","opening_hours":"Tu-Sa 11:30-19:30; Su 11:30-19:00","website":"https://www.hvidstenkro.dk/","phone":"+45 86477022"}],
+["way-191577621",56.70983,10.11865,{"name":"Færgekroen","amenity":"restaurant","cuisine":"regional","opening_hours":"07:00-23:00","website":"https://faergekroen-hadsund.dk/","phone":"+45 98571301"}],
+["way-361554374",56.7089,10.31995,{"name":"Restaurant Jægerhuset","amenity":"restaurant","cuisine":"regional","opening_hours":"\"autumn-spring We-Su; Summer unknown\"","website":"http://www.jaegerhuset-alsodde.dk/","phone":"+45 98581760"}]
+]

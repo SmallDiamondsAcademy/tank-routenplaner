@@ -34,6 +34,7 @@
 ["node-13969335493",48.98872,11.18034,{"name":"Eierkammerl","amenity":"vending_machine","vending":"eggs","description":"Nicht wirklich ein Automat.","nahe":"Kaldorf"}],
 ["node-13977783060",48.82428,11.41616,{"name":"Imkerei Luisa Prescher","operator":"Luisa Prescher","shop":"farm","opening_hours":"24/7","email":"ldewald@gmx.de","addr:street":"Leitenweg","addr:housenumber":"1a","addr:city":"Wettstetten"}],
 ["node-14239871527",48.81619,11.45075,{"amenity":"vending_machine","vending":"eggs","payment:cash":"yes","nahe":"Lenting"}],
+["node-14539138227",48.89465,11.16259,{"operator":"Birkhofer Landei","amenity":"vending_machine","vending":"pasta;eggs;potato;honey","contact:phone":"+49 1512 3291867","contact:email":"eggpoint_birkhof@web.de","payment:coins":"yes","payment:notes":"yes","payment:debit_cards":"yes","nahe":"Marienstein"}],
 ["node-2365874772",48.74527,11.21918,{"name":"Gemüse & mehr","operator":"Silke Koch-Fürst","shop":"farm","opening_hours":"Fr 13:00-18:00","website":"https://hofladen-joshofen.de/","phone":"+49 8431 38 368","addr:street":"Am Gries","addr:housenumber":"5","addr:city":"Neuburg an der Donau"}],
 ["node-2406799145",48.50251,11.42869,{"name":"Bienenhof Pausch","shop":"honey","nahe":"Vieth"}],
 ["node-2519192877",48.9454,11.36581,{"name":"Moierhof Böhming","shop":"farm","website":"http://www.moierhof-boehming.de/","phone":"+49 8465 1411","addr:street":"Wirtsstraße","addr:housenumber":"1","addr:city":"Kipfenberg"}],

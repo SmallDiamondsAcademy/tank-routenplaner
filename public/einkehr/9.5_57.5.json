@@ -1,0 +1,13 @@
+[
+["node-12960833338",57.5923,9.95393,{"name":"Ristorante Il Mulino","amenity":"restaurant","cuisine":"pizza;italian","opening_hours":"Mo-Su 11:30-21:00","website":"https://il-mulino.dk/"}],
+["node-1851927403",57.59082,9.95565,{"name":"Lilleheden","amenity":"restaurant","opening_hours":"Su-Th 11:30-21:00; Fr-Sa 11:30-22:00; PH off","website":"https://www.restaurantlilleheden.dk/","outdoor_seating":"yes"}],
+["node-4195198731",57.58888,9.95874,{"name":"normann's","amenity":"restaurant","cuisine":"regional","opening_hours":"12:00-22:00; Su 10:00-22:00; Mo off","phone":"+45 61428219"}],
+["node-4201232497",57.59075,9.95541,{"name":"Jasmin","amenity":"cafe","opening_hours":"Mo-Su 09:00-22:00","outdoor_seating":"yes"}],
+["node-4201240789",57.58661,9.98003,{"name":"Ocean Café","amenity":"cafe","opening_hours":"11:00-16:00","website":"http://nordsoenoceanarium.dk/planlaegning/mad-og-drikke"}],
+["node-4201240797",57.55884,9.91693,{"name":"Restaurant Munch","amenity":"restaurant","cuisine":"danish","opening_hours":"12:00+","website":"https://www.restaurantmunch.dk/","phone":"+45 22149791"}],
+["node-4457100957",57.53958,9.94363,{"name":"Cafe Krymmel","amenity":"cafe","opening_hours":"PH,Mo-Su 13:00-17:00","website":"https://www.tornbygk.dk/"}],
+["node-4581623873",57.58762,9.97258,{"name":"Hirtshals Bowlingcenter","leisure":"bowling_alley","website":"https://hirtshalsbowling.dk/"}],
+["node-6680409890",57.59218,9.96105,{"name":"Café Møller","amenity":"cafe","opening_hours":"Su-Th 11:00-19:00; Fr,Sa 11:00-20:00","website":"https://cafem%C3%B8ller.dk/","phone":"+45 60480400"}],
+["node-9951479701",57.50455,9.85042,{"name":"HAVS Nørlev","amenity":"cafe","opening_hours":"Mo-Su,PH 10:00-21:00 closed \"until easter\"","website":"https://www.husethavs.dk/noerlev"}],
+["way-676252224",57.59092,9.95696,{"name":"Hirtshals Kro","amenity":"restaurant","opening_hours":"\"easter to winter\"","website":"https://hirtshalskro.dk/","outdoor_seating":"yes"}]
+]

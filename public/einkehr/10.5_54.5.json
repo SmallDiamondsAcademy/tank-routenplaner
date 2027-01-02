@@ -1,0 +1,17 @@
+[
+["node-10802275252",54.76907,10.72205,{"name":"Restaurant 1758","amenity":"restaurant","opening_hours":"Tu-Sa 18:00-22:00","website":"https://brolokke.dk/restaurant-bistro/restaurant/"}],
+["node-10832111457",54.8452,10.75209,{"name":"Haven","amenity":"cafe","opening_hours":"11:00-14:00; Fr-Su 10:00-16:00; Mo off","website":"https://www.skovsgaard.dn.dk/cafe-haven/","phone":"+45 42301735"}],
+["node-12241063614",54.76818,10.72135,{"name":"Kostaldens Bistro","amenity":"cafe","opening_hours":"Jun-Aug","website":"https://brolokke.dk/restaurant-bistro/bistro/"}],
+["node-12804510538",54.85389,10.52046,{"name":"Webers café og restaurant","amenity":"restaurant","cuisine":"regional","opening_hours":"18:00-22:00; Fr-Sa 18:00-24:00; Su-Mo off","website":"https://www.webers-cafe.dk/","phone":"+45 93985960"}],
+["node-1366499301",54.85592,10.52181,{"name":"Fru Berg","amenity":"restaurant","opening_hours":"Mo-Su 12:00+","website":"https://www.bergsrestauranter.dk/","phone":"+45 32533036","outdoor_seating":"yes"}],
+["node-3679589107",54.84128,10.70701,{"name":"Restaurant Kædeby","amenity":"cafe","opening_hours":"We-Sa 15:00+; Su 12:00+","website":"https://kaedebycafeen.dk/","phone":"+45 62571330"}],
+["node-3679589909",54.82622,10.6974,{"name":"Humble Asian Fusion Restaurant","amenity":"restaurant","cuisine":"vietnamese","opening_hours":"Mo-Sa 11:00-22:00","website":"https://buihotels.dk/restaurant/","phone":"+45 6054 7022","outdoor_seating":"yes"}],
+["node-3744093353",54.90594,10.60896,{"name":"Strynø Gl. Mejeri Spisestedet","amenity":"restaurant","cuisine":"regional","opening_hours":"Jun-Aug 11:00-21:00; Jun-Sep 11:00-21:00","website":"http://www.strynoe-mejeri.dk","phone":"+45 30959277"}],
+["node-3790001226",54.93791,10.70727,{"name":"Ø-Cafeen","amenity":"cafe","cuisine":"regional","opening_hours":"Mo-Su 11:00-20:00","outdoor_seating":"yes"}],
+["node-3884848315",54.93592,10.7125,{"name":"Cafe Thummelumsen","amenity":"cafe","opening_hours":"Mo-Sa 12:00-20:00"}],
+["node-3885138373",54.85417,10.51821,{"name":"Cafe Vaffelhuset","amenity":"cafe","cuisine":"ice_cream","opening_hours":"Mo-Fr 11:00-17:30; Sa 11:00-16:30; Su off","phone":"+45 62533939"}],
+["node-8887778605",54.93727,10.71132,{"name":"Gaardhaven","amenity":"cafe","cuisine":"sandwich","opening_hours":"10:00-22:00","website":"https://www.gaardhaven.nu/"}],
+["way-122540317",54.90366,10.61209,{"name":"Strynø Kro","amenity":"restaurant","opening_hours":"May 12-Sep 12 Tu-Su 11:00-20:00 \"rest of the year Mo when demand\""}],
+["way-143208710",54.93208,10.82938,{"name":"Færgegårdens Mad & Is","amenity":"restaurant","cuisine":"burger;fish_and_chips","opening_hours":"Mo-Su 11:30-21:00"}],
+["way-375611557",54.93705,10.71296,{"name":"Bio Langeland","amenity":"cinema","website":"https://www.biolangeland.dk/","phone":"+45 62 51 17 00"}]
+]

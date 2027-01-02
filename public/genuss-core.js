@@ -46,7 +46,7 @@ const ABSTAND_KM = 1; // zwei Stopps direkt nebeneinander sind kein Ausflug
 // Höchstens so viele je Tag: ein Automat ist schnell erledigt, und wer fährt, probiert nicht bei drei Winzern.
 const JE_TAG = { automat: 1, getraenke: 1, imkerei: 1, manufaktur: 2 };
 
-function luftKm([lon1, lat1], [lon2, lat2]) {
+export function luftKm([lon1, lat1], [lon2, lat2]) {
   const r = Math.PI / 180;
   const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2
     + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
@@ -55,14 +55,14 @@ function luftKm([lon1, lat1], [lon2, lat2]) {
 const pos = (x) => [x.lng, x.lat];
 // „Hof ZickZack“ und „Zickzack Hof“ sind derselbe Betrieb.
 const wortlaut = (n) => String(n).toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean).sort().join(' ');
-const gleich = (a, b) => luftKm(pos(a), pos(b)) < ABSTAND_KM || (a.name !== 'Hofautomat' && wortlaut(a.name) === wortlaut(b.name));
+export const gleich = (a, b) => luftKm(pos(a), pos(b)) < ABSTAND_KM || (a.name !== 'Hofautomat' && wortlaut(a.name) === wortlaut(b.name));
 
 // Datum + Uhrzeit als lokale Zeit (der Nutzer ist in Deutschland).
 export function zeitpunkt(datum, uhr) {
   return new Date(`${datum}T${uhr}:00`);
 }
-const minutenVon = (uhr) => { const [h, m] = uhr.split(':').map(Number); return h * 60 + m; };
-export const uhrText = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(Math.round(min) % 60).padStart(2, '0')}`;
+export const minutenVon = (uhr) => { const [h, m] = uhr.split(':').map(Number); return h * 60 + m; };
+export const uhrText = (min) => `${String(Math.floor(Math.round(min) / 60) % 24).padStart(2, '0')}:${String(Math.round(min) % 60).padStart(2, '0')}`;
 
 // Sonnenuntergang in Minuten ab Mitternacht (Ortszeit des Geräts), auf wenige Minuten genau.
 export function sonnenuntergang(datum, [lng, lat]) {
@@ -121,7 +121,7 @@ export function hofWert(h, datum, von = 600, bis = 1080) {
 }
 
 const DRAUSSEN = new Set(['aussicht', 'wasser', 'natur', 'park', 'kurios', 'tiere']);
-const draussen = (z) => (z.art === 'kinder' ? !kinderInfo(z)?.drinnen : DRAUSSEN.has(z.art) || Boolean(z.saison));
+export const draussen = (z) => (z.art === 'kinder' ? !kinderInfo(z)?.drinnen : DRAUSSEN.has(z.art) || Boolean(z.saison));
 // Hier steht man ohne Öffnungszeiten vielleicht vor verschlossener Tür.
 export const brauchtZeiten = (z) => ['museum', 'tiere', 'action'].includes(z.art) || (z.art === 'kinder' && !kinderInfo(z)?.frei);
 
@@ -170,11 +170,11 @@ export function einfuegen(start, reihenfolge, punkt) {
   return best;
 }
 
-const aufenthalt = (st) => {
+export const aufenthalt = (st) => {
   if (st.typ === 'hof') return st.fest ? FEST_MINUTEN : st.item.art === 'automat' ? AUTOMAT_MINUTEN : HOF_MINUTEN;
   return (st.item.art === 'kinder' && kinderInfo(st.item)?.minuten) || ARTEN[st.item.art]?.minuten || 45;
 };
-const fahrzeit = (km) => (Math.min(km, 20) / KMH_LAND + Math.max(0, km - 20) / KMH_WEIT) * 60;
+export const fahrzeit = (km) => (Math.min(km, 20) / KMH_LAND + Math.max(0, km - 20) / KMH_WEIT) * 60;
 
 // Alles, was sich beim Durchrechnen vieler Reihenfolgen nicht ändert: Entfernungen, Zeitfenster, Aufenthalte.
 function vorbereiten(start, stopps, datum, faktor) {

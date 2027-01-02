@@ -219,7 +219,6 @@
 ["way-126512696",48.47728,9.69077,{"name":"Kletterwald Laichingen","leisure":"sports_centre","sport":"climbing_adventure"}],
 ["way-126512704",48.47855,9.69339,{"name":"Höhlenkundliches Museum","tourism":"museum","website":"https://www.tiefenhoehle.de","opening_hours":"Apr-Nov: Mo-Su,PH 10:00-18:00","fee":"no"}],
 ["way-126549072",48.41131,9.50402,{"name":"Hallenbad Münsingen","leisure":"sports_centre","sport":"swimming"}],
-["way-128185220",48.22091,9.8829,{"name":"Wildpark","tourism":"zoo","zoo":"wildlife_park"}],
 ["way-129002779",48.02891,9.69561,{"name":"Wallfahrtskirche Unserer Lieben Frau, Pfarrkirche St. Peter und Paul","tourism":"attraction","wikidata":"Q2542943","wikipedia":"de:Wallfahrtskirche Steinhausen","description":"Schönste Dorfkirche der Welt","website":"https://se-riss-federbachtal.drs.de/gemeinden/steinhausen/wallfahrtskirche-st-peter-u-paul.html","amenity":"place_of_worship"}],
 ["way-1302140962",48.35026,9.73471,{"name":"Schmiechener See","leisure":"nature_reserve","wikidata":"Q1112208","wikipedia":"de:Schmiechener See"}],
 ["way-133045286",48.42108,9.98429,{"name":"Bundeswehrhallenbad","leisure":"sports_centre","sport":"swimming"}],

@@ -1,7 +1,4 @@
 [
-["node-10708956490",49.88742,4.84643,{"name":"La roche Margot","tourism":"viewpoint"}],
-["node-11542473517",49.99519,4.70693,{"name":"Musée de l'ardoise de Fumay","tourism":"museum"}],
-["node-11542473518",49.99517,4.70697,{"name":"Musée de l’ardoise Michel Paradon","tourism":"museum","wikidata":"Q3329802","wikipedia":"fr:Musée de l'ardoise de Fumay","website":"https://www.ville-fumay.net/mus%C3%A9edelardoise","opening_hours":"Mo-Fr 14:30-18:30; Sa 10:00-12:00"}],
 ["node-11669385429",49.90264,4.87876,{"name":"Roche a Campa","tourism":"viewpoint","natural":"cliff"}],
 ["node-11825001728",49.82586,4.99677,{"name":"Château Montragut","historic":"ruins","ruins":"castle"}],
 ["node-13722575301",49.80233,4.8723,{"name":"La Chafette","tourism":"viewpoint"}],
@@ -12,21 +9,14 @@
 ["node-3912524160",49.85865,4.88087,{"name":"La Cuve","tourism":"viewpoint","tower:type":"observation"}],
 ["node-3912524171",49.86278,4.87965,{"name":"La Croix","tourism":"viewpoint"}],
 ["node-3932838398",49.86291,4.90797,{"name":"Tour de la Roche à Saloru","tourism":"viewpoint","man_made":"tower","tower:type":"observation"}],
-["node-4349998756",49.99314,4.69489,{"name":"Diversmonts, dit du Relais","tourism":"viewpoint"}],
-["node-4352576014",49.98729,4.70428,{"name":"Roche de l'Uf","tourism":"viewpoint"}],
 ["node-4397205260",49.83596,4.99243,{"name":"Point de vue des Corbeaux","tourism":"viewpoint"}],
 ["node-4982099194",49.88205,4.90064,{"name":"Point de vue du Jambon","tourism":"viewpoint"}],
 ["node-8283458773",49.95123,4.8449,{"name":"Croix Scaille","natural":"peak","wikidata":"Q2528758","wikipedia":"fr:Croix Scaille"}],
 ["node-833188876",49.95082,4.84517,{"name":"Tour du Millénaire","tourism":"attraction","wikidata":"Q877986","wikipedia":"fr:Tour du Millénaire","man_made":"tower","tower:type":"observation"}],
 ["node-8421621617",49.86316,4.89304,{"name":"Les 8 Semois","tourism":"viewpoint"}],
-["way-119168504",49.99357,4.70392,{"name":"Château des Comtes-de-Bryas (Ancien)","historic":"castle","castle_type":"stately","wikidata":"Q2971573","wikipedia":"fr:Château des comtes de Bryas"}],
-["way-119168517",49.98977,4.67982,{"name":"Clos Rolland","historic":"castle","castle_type":"stately"}],
 ["way-126248712",49.8471,4.97699,{"name":"Patinoire","leisure":"ice_rink","sport":"skating"}],
 ["way-317471932",49.8468,4.97561,{"name":"Minigolf","leisure":"miniature_golf"}],
 ["way-323816380",49.89134,4.92942,{"name":"Château d'Orchimont","historic":"castle","description":"Sur l'assiette de l'ancienne forteresse médiévale, bâtisse du XIXe s."}],
 ["way-334693618",49.8688,4.9821,{"name":"Château de Gros-Fays","historic":"castle","castle_type":"manor","description":"Manoir avec un corps barlong flanqué de deux tourelles d'angle carrées"}],
-["way-620262583",49.98725,4.69933,{"name":"TerrAltitude","website":"https://www.terraltitude.com/","sport":"climbing_adventure"}],
-["way-744090530",49.9101,4.9162,{"name":"Ferme-château de Nafraiture","historic":"castle","castle_type":"manor","description":"Ferme-château"}],
-["way-77602286",49.94173,4.79129,{"name":"Réserve biologique dirigée de la Source du Ruisseau de l'Ours et Marais des Hauts Buttés","leisure":"nature_reserve","wikidata":"Q65953811"}],
-["way-917426751",49.98372,4.70373,{"name":"TYROLIENNE FUMAY","aerialway":"zip_line"}]
+["way-744090530",49.9101,4.9162,{"name":"Ferme-château de Nafraiture","historic":"castle","castle_type":"manor","description":"Ferme-château"}]
 ]

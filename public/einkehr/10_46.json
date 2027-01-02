@@ -1,0 +1,5 @@
+[
+["node-10977381806",46.37455,10.03119,{"name":"Alp Grüm","amenity":"restaurant","cuisine":"swiss","opening_hours":"24/7","website":"https://www.alpgrum.com/","phone":"+41 81 844 03 07"}],
+["node-6349951000",46.40912,10.01966,{"name":"Bahnhofbuffet Ospizio Bernina","amenity":"restaurant","opening_hours":"Jun-Sep PH,Mo-Su 08:30-17:30","website":"http://www.daprimo.com"}],
+["way-337897888",46.28232,10.11733,{"name":"Alpe San Romerio","amenity":"restaurant","cuisine":"regional","opening_hours":"May-Oct Mo-Su 07:00-20:00","website":"https://sanromerio.ch/","addr:housenumber":"720b","addr:city":"Brusio"}]
+]

@@ -10,7 +10,6 @@
 ["node-9979579586",52.86521,14.04264,{"name":"Oderberger Honig","operator":"Michael & Sarah Tiede","craft":"beekeeper","phone":"+49 33369 539534","addr:street":"Berliner Straße","addr:housenumber":"17","addr:city":"Oderberg"}],
 ["way-1390676898",52.78767,14.03022,{"name":"Marktplatz Bad Freienwalde","amenity":"marketplace","nahe":"Bad Freienwalde (Oder)"}],
 ["way-1593797323",52.81673,14.07636,{"shop":"farm","nahe":"Gabow"}],
-["way-199392311",52.84912,14.14439,{"name":"Targowisko gminne","landuse":"retail","amenity":"marketplace","nahe":"Osinów Dolny"}],
 ["way-203835039",52.84505,14.1313,{"name":"Targowisko \"Polenmarkt Hohenwutzen\"","operator":"Polenmarkt Sp. z o.o.","landuse":"retail","amenity":"marketplace","opening_hours":"Mo-Su 09:00-17:00","website":"https://www.hohenwutzen.de","nahe":"Hohenwutzen"}],
 ["way-466667690",52.54021,14.05656,{"name":"Hofladen Bergschäferei","shop":"farm","opening_hours":"We-Fr 12:00-18:00","addr:street":"Eberswalder Chaussee","addr:housenumber":"3","addr:city":"Waldsieversdorf"}],
 ["way-972624194",52.80409,14.13065,{"name":"Bauernhof Oderaue","operator":"Ulrich und Jennifer Vössing","shop":"farm","organic":"yes","website":"https://www.bauernhof-oderaue.de","phone":"+49 33457 469849","addr:street":"Neuranft","addr:housenumber":"15","addr:city":"Oderaue"}]

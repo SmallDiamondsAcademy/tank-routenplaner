@@ -1,5 +1,5 @@
 // Baut aus OpenStreetMap-Auszügen die Kartendaten der App (public/orte/): Hofläden, Hofautomaten, Imkereien,
-// Manufakturen und Wochenmärkte, dazu die Ausflugsziele der Genussrouten (public/ziele/). Läuft einmal im Monat bei GitHub, siehe .github/workflows/kartendaten.yml.
+// Manufakturen und Wochenmärkte, dazu die Ausflugsziele der Genussrouten (public/ziele/), Essen und Feierabend (public/einkehr/). Läuft einmal im Monat bei GitHub, siehe .github/workflows/kartendaten.yml.
 // Aufruf: node scripts/orte-bauen.mjs <ordner-orte> <ordner-ziele> <datei.geojsonseq> …
 // Mit GEBIET=gb nur Großbritannien (dazu die Standorte der Tankstellen in public/tanken/), sonst das Festland. Der jeweils andere Teil bleibt, wie er ist.
 // Daten © OpenStreetMap-Mitwirkende, ODbL.
@@ -9,6 +9,7 @@ import { artAus, ergaenzeZeiten, FELDER, kachel } from '../lib/orte.js';
 import { zahlungAusOsm } from '../public/zahlung.js';
 import { istZiel, ZIEL_FELDER } from '../lib/ausflug.js';
 import { keinMarktGb } from '../lib/gb.js';
+import { EINKEHR_FELDER, auswahl, einkehrArt } from '../lib/einkehr.js';
 import { haversineKm } from '../lib/geo.js';
 
 const GB = process.env.GEBIET === 'gb';
@@ -28,6 +29,7 @@ const zeiten = existsSync('scripts/orte-zeiten.json') ? JSON.parse(readFileSync(
 const orte = new Map();
 const ziele = new Map();
 const siedlungen = [];
+const einkehr = new Map();
 const tanken = [];
 const raststaetten = [];
 
@@ -72,6 +74,11 @@ for (const datei of dateien) {
       for (const k of ZIEL_FELDER) if (t[k]) tags[k] = String(t[k]).slice(0, k === 'description' ? 160 : 250);
       ziele.set(id, [id, lat, lon, tags]);
     }
+    if (einkehrArt(t) && !ausnahmen.has(id)) {
+      const tags = {};
+      for (const k of EINKEHR_FELDER) if (t[k]) tags[k] = String(t[k]).slice(0, 200);
+      einkehr.set(id, [id, lat, lon, tags]);
+    }
     if (!art || ausnahmen.has(id) || t.access === 'private') continue;
     const tags = {};
     for (const k of FELDER) if (t[k]) tags[k] = String(t[k]).slice(0, k === 'description' ? 200 : 250);
@@ -80,6 +87,8 @@ for (const datei of dateien) {
 }
 if (orte.size < (GB ? 1000 : 5000)) throw new Error(`Nur ${orte.size} Orte gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
 if (ziele.size < 5000) throw new Error(`Nur ${ziele.size} Ausflugsziele gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
+
+if (einkehr.size < 5000) throw new Error(`Nur ${einkehr.size} Gasthäuser gefunden, da stimmt etwas nicht. Die alten Daten bleiben.`);
 
 // Kommt ein ergänzter Betrieb später auch in OpenStreetMap vor (gleiche Hausnummer, höchstens rund 100 m entfernt), bleibt nur unser Eintrag.
 for (const daten of GB ? [] : zusatz) {
@@ -154,6 +163,15 @@ for (const [, daten] of [...ziele].sort(([a], [b]) => (a < b ? -1 : 1))) {
 }
 schreibe(ordnerOrte, kacheln, { anzahl, mit });
 schreibe(ordnerZiele, zielKacheln, { anzahl: ziele.size });
+const einkehrKacheln = new Map(siedlungen.map((p) => [kachel(p.lat, p.lon), []]));
+const gewaehlt = auswahl(einkehr.values()).sort(([a], [b]) => (a < b ? -1 : 1));
+for (const daten of gewaehlt) {
+  const k = kachel(daten[1], daten[2]);
+  if (!einkehrKacheln.has(k)) einkehrKacheln.set(k, []);
+  einkehrKacheln.get(k).push(daten);
+}
+schreibe(ordnerOrte.replace(/orte\/?$/, 'einkehr'), einkehrKacheln, { anzahl: gewaehlt.length });
+console.log(`${gewaehlt.length} von ${einkehr.size} Gasthäusern, Theatern, Kinos, Thermen`);
 if (GB) {
   if (tanken.length < 4000) throw new Error(`Nur ${tanken.length} Tankstellen gefunden, da stimmt etwas nicht.`);
   // Fünftes Feld 1 = an einer Autobahn-Raststätte (dort ist Sprit deutlich teurer).

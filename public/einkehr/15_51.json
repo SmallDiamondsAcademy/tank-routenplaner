@@ -1,0 +1,16 @@
+[
+["node-11037287294",51.23782,15.01546,{"name":"Kleine Kaffeepause","amenity":"cafe","opening_hours":"Tu-Sa 13:00-17:00","website":"http://www.lebensart-landladen.de/","phone":"+49 35820 629055","addr:street":"Dorfstraße","addr:housenumber":"57d","addr:city":"Neißeaue"}],
+["node-11196001982",51.14976,15.00799,{"name":"Twoje Moje","amenity":"restaurant","cuisine":"regional;polish;salad;burger","opening_hours":"Mo,We,Th,Su 12:00-20:00; Fr 12:00-22:00; Sa 12:00-23:00","phone":"+48 572 812 303","addr:street":"Bohaterów Getta","addr:housenumber":"3","addr:city":"Zgorzelec"}],
+["node-13030184401",51.14785,15.00638,{"name":"Plan B Burger&Steak","amenity":"restaurant","cuisine":"american","opening_hours":"Su-Th 12:00-21:00; Fr-Sa 12:00-22:00","phone":"+48 502 575 900","outdoor_seating":"yes","addr:street":"Bolesława Domańskiego","addr:housenumber":"12"}],
+["node-13159390571",51.14017,15.00428,{"name":"Kvack Cafe","amenity":"cafe","opening_hours":"Mo-Th 07:30-17:00; Fr 07:30-16:00; Sa 09:00-15:00"}],
+["node-1864956943",51.29451,15.02096,{"name":"Baumstammlokal","amenity":"restaurant","opening_hours":"Mo-Su,PH 11:00-20:00"}],
+["node-2289406537",51.15367,15.00672,{"name":"Bar Orientalny Restauracja","amenity":"restaurant","cuisine":"chinese","opening_hours":"11:00-22:00","phone":"+48 75 7750699","outdoor_seating":"yes","addr:street":"Tadeusza Kościuszki","addr:housenumber":"27a","addr:city":"Zgorzelec"}],
+["node-3714727680",51.15943,15.00454,{"name":"Bazylia","amenity":"restaurant","cuisine":"pizza","opening_hours":"12:00 - 22:00","addr:street":"Lubańska","addr:housenumber":"3b","addr:city":"Zgorzelec"}],
+["node-3848041272",51.14882,15.00402,{"name":"Afirmacja Club & Restaurant","amenity":"restaurant","cuisine":"polish","opening_hours":"Mo-Su,PH 13:00-23:00,Mo-Su,PH 23:00+","addr:street":"Partyzantów","addr:housenumber":"2","addr:city":"Zgorzelec"}],
+["node-3848041289",51.14979,15.00738,{"name":"Deliszys","amenity":"restaurant","opening_hours":"Mo-Sa 11:00-22:00; Su 12:00-21:00","addr:street":"Bohaterów Getta","addr:housenumber":"2","addr:city":"Zgorzelec"}],
+["node-393977956",51.29404,15.02104,{"name":"Feuerschänke","amenity":"restaurant","opening_hours":"Mo-Su 18:00-22:00"}],
+["node-7841051811",51.14973,15.00858,{"name":"Pizzeria 105","amenity":"restaurant","cuisine":"pizza","opening_hours":"Mo-Th 12:00-22:00; Fr-Sa 12:00-23:00; Su 12:00-22:00","website":"https://105.pl/pizzeria-zgorzelec/","phone":"+48 791 105 660","addr:street":"Bohaterów Getta","addr:housenumber":"7","addr:city":"Zgorzelec"}],
+["node-7890764889",51.2985,15.02573,{"name":"NeißeCafé","amenity":"cafe","opening_hours":"\"summer season\"","website":"https://www.turisede.com/freizeitpark/essen-trinken.html","outdoor_seating":"yes"}],
+["way-177488931",51.29522,15.03472,{"name":"Seh-Café","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Apr-Oct 10:00-18:00","website":"https://www.turisede.com/turiuswinkel/seh-cafe-mit-escaperoom-versteckum.html","outdoor_seating":"yes","addr:housenumber":"51b"}],
+["way-61885290",51.20206,15.00086,{"name":"Biergarten Kunstmühle","amenity":"biergarten","cuisine":"imbiss","opening_hours":"sunrise-sunset","website":"https://kunst-muehle.de","phone":"+49 3581 314261","outdoor_seating":"yes","addr:street":"Neißetalstraße","addr:housenumber":"33","addr:city":"Görlitz"}]
+]
