@@ -1,9 +1,10 @@
+import { uhrText } from '../public/genuss-core.js';
 // Reiseplan: Tage und Abende für Urlaub, Dienstreise und Feierabend.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { STOPPS_MAX, bedarf, entpacke, frischeAuf, ideen, packe, planeAlle, rechneTag, reiseTage, verplant, vorschlag } from '../public/reise-core.js';
-import { auswahl, einkehrArt, kuechen, parseEinkehr } from '../lib/einkehr.js';
+import { auswahl, einkehrArt, kuechen, parseEinkehr, zeitenOffenesEnde } from '../lib/einkehr.js';
 
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 const NOW = new Date(2027, 4, 1, 9); // Samstag, 1. Mai
@@ -101,6 +102,12 @@ test('Gasthäuser: keine Ketten, kein Rotlicht, nur mit Zeiten; je Gegend die be
   assert.equal(einkehrArt({ ...r, brand: 'Kette' }), null);
   assert.equal(einkehrArt({ ...r, opening_hours: undefined }), null);
   assert.equal(einkehrArt({ leisure: 'sauna', name: 'FKK Saunaclub', website: 'x.de' }), null);
+  for (const name of ['Diva', 'Apollon-Sauna', 'Herrensauna am Hauptbahnhof']) assert.equal(einkehrArt({ leisure: 'sauna', name, website: 'https://x.de' }), null, name);
+  assert.equal(einkehrArt({ leisure: 'sauna', name: 'Saunapark Siebengebirge', website: 'https://x.de' }).was, 'Sauna');
+  assert.equal(einkehrArt({ amenity: 'cinema', name: 'Erotheek', website: 'https://x.de' }), null);
+  assert.equal(einkehrArt({ amenity: 'cafe', name: 'Carmens Stadtcafé', opening_hours: 'Mo-Su 10:00-18:00' }).was, 'Café');
+  assert.deepEqual(zeitenOffenesEnde('Tu-Su 17:00+; Mo off'), { oeffnungszeiten: 'Tu-Su 17:00-22:00; Mo off', offenesEnde: true });
+  assert.deepEqual(zeitenOffenesEnde('Mo-Su 11:00-22:00+'), { oeffnungszeiten: 'Mo-Su 11:00-22:00' });
   assert.equal(einkehrArt({ leisure: 'water_park', name: 'Lippe-Therme', website: 'x.de' }).was, 'Therme');
   assert.equal(einkehrArt({ leisure: 'water_park', name: 'Spaßbad', website: 'x.de' }), null);
   assert.deepEqual(kuechen('german;pizza;xyz'), ['Deutsche Küche', 'Pizza']);
@@ -108,7 +115,7 @@ test('Gasthäuser: keine Ketten, kein Rotlicht, nur mit Zeiten; je Gegend die be
   const gut = auswahl(viele);
   assert.equal(gut.length, 25);
   assert.ok(gut.some(([id]) => id === 'node-59'));
-  const p = parseEinkehr([...viele, ['way-1', 51.5, 7.22, { leisure: 'sauna', name: 'Sauna', website: 'javascript:alert(1)', opening_hours: 'Mo-Su 10:00-22:00' }]], START, 12);
+  const p = parseEinkehr([...viele, ['way-1', 51.5, 7.22, { leisure: 'sauna', name: 'Waldsauna', website: 'javascript:alert(1)', opening_hours: 'Mo-Su 10:00-22:00' }]], START, 12);
   assert.equal(p.filter((x) => x.art === 'abend').length, 1);
   assert.ok(!/javascript/.test(JSON.stringify(p.find((x) => x.art === 'abend').website || '')));
 });
@@ -117,4 +124,9 @@ test('App: Dateien offline, Datenschutz genannt, Bereich da', () => {
   for (const f of ['reise.js', 'reise-core.js', 'reise.css']) assert.ok(lies('sw.js').includes(`'/${f}'`), f);
   assert.ok(lies('datenschutz.html').includes('tankplaner-reise'));
   assert.ok(lies('index.html').includes('id="reise"'));
+});
+
+test('Uhrzeit: kurz vor der vollen Stunde wird richtig aufgerundet', () => {
+  assert.equal(uhrText(719.7), '12:00');
+  assert.equal(uhrText(1439.8), '00:00');
 });

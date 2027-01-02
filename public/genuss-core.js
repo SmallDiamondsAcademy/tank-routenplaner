@@ -62,7 +62,7 @@ export function zeitpunkt(datum, uhr) {
   return new Date(`${datum}T${uhr}:00`);
 }
 export const minutenVon = (uhr) => { const [h, m] = uhr.split(':').map(Number); return h * 60 + m; };
-export const uhrText = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(Math.round(min) % 60).padStart(2, '0')}`;
+export const uhrText = (min) => `${String(Math.floor(Math.round(min) / 60) % 24).padStart(2, '0')}:${String(Math.round(min) % 60).padStart(2, '0')}`;
 
 // Sonnenuntergang in Minuten ab Mitternacht (Ortszeit des Geräts), auf wenige Minuten genau.
 export function sonnenuntergang(datum, [lng, lat]) {

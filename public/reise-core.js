@@ -281,7 +281,7 @@ export function bedarf(tage, auto, preis) {
 
 // ---------- Auf dem Gerät merken ----------
 
-const FELD_ITEM = ['id', 'name', 'art', 'was', 'lat', 'lng', 'kueche', 'oeffnungszeiten', 'website', 'telefon', 'adresse', 'ort', 'wiki', 'zahlung', 'eingetragen', 'preis'];
+const FELD_ITEM = ['id', 'name', 'art', 'was', 'lat', 'lng', 'kueche', 'oeffnungszeiten', 'offenesEnde', 'website', 'telefon', 'adresse', 'ort', 'wiki', 'zahlung', 'eingetragen', 'preis'];
 const schlank = ({ typ, item }) => ({ typ, item: Object.fromEntries(FELD_ITEM.filter((k) => item[k] != null).map((k) => [k, item[k]])) });
 /** Ohne den GPS-Standort: Der wird beim Öffnen neu bestimmt. */
 export function packe({ art, ab, lust, mit, start, tage }) {

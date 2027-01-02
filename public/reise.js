@@ -250,9 +250,12 @@ const dauer = (min) => (min < 60 ? `${min} Min.` : `${Math.floor(min / 60)} Std.
 
 function offenText(s, datum) {
   if (s.typ === 'tanken') return '';
-  const z = zeitenAm(s.item, datum);
-  if (z) return z === 'rund um die Uhr' ? 'rund um die Uhr' : `offen ${z}`;
+  // Eingetragen sind dort oft nur die Kassenzeiten.
   if (['Theater', 'Kino'].includes(s.item.was)) return 'Programm auf der Webseite';
+  const z = zeitenAm(s.item, datum);
+  // Ende offen: nur sagen, was bekannt ist.
+  if (z && s.item.offenesEnde) return `offen ab ${z.replace(/(?:–|-)(?:22|23:59|24)(?= Uhr)/g, '')}`;
+  if (z) return z === 'rund um die Uhr' ? 'rund um die Uhr' : `offen ${z}`;
   return s.typ !== 'ziel' || brauchtZeiten(s.item) ? 'Zeiten bitte vorher prüfen' : '';
 }
 
