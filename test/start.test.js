@@ -7,9 +7,16 @@ import { erlaubterKey } from '../public/sicherung-core.js';
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 
 test('Zuletzt Genutztes steht vorn, Unbekanntes ändert nichts', () => {
-  assert.deepEqual(reihenfolge(null), ['tanken', 'ueberraschung', 'reise', 'kinder', 'hof', 'markt', 'ausflug', 'verschenken']);
-  assert.deepEqual(reihenfolge('markt'), ['markt', 'tanken', 'ueberraschung', 'reise', 'kinder', 'hof', 'ausflug', 'verschenken']);
-  assert.deepEqual(reihenfolge('quatsch'), Object.keys(VORHABEN));
+  assert.deepEqual(reihenfolge(null), ['tanken', 'ueberraschung', 'kinder', 'hof', 'markt', 'ausflug', 'verschenken']);
+  assert.deepEqual(reihenfolge('markt'), ['markt', 'tanken', 'ueberraschung', 'kinder', 'hof', 'ausflug', 'verschenken']);
+  assert.deepEqual(reihenfolge('quatsch'), reihenfolge(null));
+  assert.deepEqual(reihenfolge('reise'), reihenfolge(null));
+});
+
+test('Der Reiseplan steht fest ganz oben und nicht noch einmal in der Liste', () => {
+  const html = lies('index.html');
+  assert.equal(html.split('data-los="reise"').length, 2);
+  assert.ok(html.indexOf('data-los="reise"') < html.indexOf('id="start-geschenk"'));
 });
 
 test('Gruß passt zur Tageszeit und geht auch ohne Namen', () => {
