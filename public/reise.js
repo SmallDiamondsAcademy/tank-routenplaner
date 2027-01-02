@@ -4,7 +4,7 @@
 import { zeigeTeil } from './beutezug.js';
 import { ARTEN, brauchtZeiten, zeitenAm } from './genuss-core.js';
 import { hofName, isoTag, kartenLinkHtml, ort as sucheOrt, tagName, wikiLink } from './genuss.js';
-import { ICON, LUST, LUST_ANFANG, STOPPS_MAX, TAGE_MAX, UMKREIS, artWort, bedarf, entpacke, frischeAuf, grobeStrecke, gueltigeLust, ideen, istDatum, packe, planeAlle, plusTage, rechneTag, reiseTage, rubrik, verplant, vorschlag } from './reise-core.js';
+import { besteTanke, ICON, LUST, LUST_ANFANG, STOPPS_MAX, TAGE_MAX, UMKREIS, artWort, bedarf, entpacke, frischeAuf, grobeStrecke, gueltigeLust, ideen, istDatum, packe, planeAlle, plusTage, rechneTag, reiseTage, rubrik, verplant, vorschlag } from './reise-core.js';
 import { artIcon, artName, ortText } from './hof-arten.js';
 import { kontaktHtml } from './hof-kontakt.js';
 import { fillLiters, istElektro, loadAuto } from './auto.js';
@@ -297,7 +297,7 @@ function spritHtml(t) {
   const x = s.station;
   const drin = t.stopps.some((y) => y.typ === 'tanken');
   return `<div class="reise-sprit"><div><strong>⛽ ${esc(x.brand || x.name)}: ${x.estimated ? 'ca. ' : ''}${zahl(x.price, 3)} €</strong>
-    <div class="meta">${[esc(x.place || ''), x.detourKm >= 0.3 ? `${zahl(x.detourKm, 1)} km Umweg` : 'direkt am Weg', s.spart >= 0.5 ? `volltanken spart rund ${zahl(s.spart)} €` : ''].filter(Boolean).join(' · ')}<br>${t.datum === isoTag(new Date()) ? 'Günstigste auf deiner Strecke, Preis von jetzt' : 'Günstigste auf deiner Strecke, Preis von heute. Am Tag selbst sieht die App neu nach'}</div></div>
+    <div class="meta">${[esc(x.place || ''), x.detourKm >= 0.3 ? `${zahl(x.detourKm, 1)} km Umweg` : 'direkt am Weg', s.spart >= 0.5 ? `volltanken spart rund ${zahl(s.spart)} €` : ''].filter(Boolean).join(' · ')}<br>${t.datum === isoTag(new Date()) ? 'Lohnt sich am meisten auf deiner Strecke, Preis von jetzt' : 'Lohnt sich am meisten auf deiner Strecke, Preis von heute. Am Tag selbst sieht die App neu nach'}</div></div>
     ${drin ? '' : '<button type="button" class="ghost compact" data-tanken>Dazu</button>'}</div>`;
 }
 
@@ -411,8 +411,7 @@ async function holeSprit(coords, distanceKm) {
   const auto = loadAuto();
   const { liters } = fillLiters(auto, null);
   const d = await getJson('/api/stations', { coords, distanceKm, fuel: auto.fuel, liters, consumption: auto.consumption, ...await gbPreiseFuer(coords, auto.fuel) });
-  const alle = [...(d.stations || []), ...(d.nlStations || []), ...(d.gbStations || [])].filter((s) => s.price > 0 && Number.isFinite(s.lat) && Number.isFinite(s.total));
-  const station = alle.sort((a, b) => a.total - b.total)[0];
+  const station = besteTanke([...(d.stations || []), ...(d.nlStations || []), ...(d.gbStations || [])]);
   return station ? { station, spart: d.referencePrice ? liters * d.referencePrice - station.total : 0 } : {};
 }
 
