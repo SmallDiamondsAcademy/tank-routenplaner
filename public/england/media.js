@@ -30,6 +30,13 @@ export function mediaUrl(name) {
   }
   return fertig.get(name);
 }
+/** Abgelegte Angaben lesen; nicht vorhanden → null, ohne Netz ein Fehler. */
+export async function jsonOf(name, code) {
+  const res = await fetch(`/england/media?name=${name}`);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error('gerade nicht erreichbar');
+  return JSON.parse(new TextDecoder().decode(await unseal(await res.arrayBuffer(), code)));
+}
 /** Kennung für ein Bild oder eine Musik, die zu einer einzelnen Überraschung gehört. */
 export const newId = () => `g-${Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => (b % 36).toString(36)).join('')}`;
 export async function upload(name, file, code) {

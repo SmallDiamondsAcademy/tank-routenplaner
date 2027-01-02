@@ -2,6 +2,7 @@
 import { alongRoute, alwaysOpen, bankHoliday, chargesOn, dayChoices, FAMILY, FUELS, FUN, freeText, hint, hoursOn, isoDay, kindOf, milesText, minutesText, missingFun, nearestFuel, PLACES, planDay, pounds, rankFuel, rankShops, SEASON, SHOPS, THEMES, wish } from './core.js';
 import { findPlaces, fuelPrices, here, inBritain, near, Oops, placeFor, routeFor } from './data.js';
 import { askFirst, firstSteps, installCard, linkManifest, standalone } from './install.js';
+import { homeHtml, showExtras, today } from './extras.js';
 import { dateText, ENVELOPE, esc } from './letter.js';
 import { mediaUrl } from './media.js';
 import { googleLink, navAttrs } from './nav-link.js';
@@ -20,12 +21,13 @@ cleanUrl();
 function ausLink() {
   let t = '';
   try { t = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-  if (!t || /^(home|drive|days|gifts|install$|s=)/.test(t)) return;
+  if (!t || /^(?:(?:home|drive|days|gifts|family|extras|install)$|s=)/.test(t)) return;
   const [name, from = ''] = t.split('~').map((x) => x.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40));
   // Das Symbol auf dem Startbildschirm bringt den Namen bei jedem Öffnen mit. Ein dort geänderter Name bleibt.
   if (name) { if (!standalone() || !read().name) write({ name, from }); history.replaceState(null, '', location.pathname); }
 }
 ausLink();
+if (read().name === 'family') { write({ name: '', from: '' }); document.cookie = 'gr_name=; Path=/england; Max-Age=0; Secure'; } // kam durch einen Fehler aus der Adresse, nicht aus dem Link
 nameCookie();
 linkManifest();
 
@@ -59,8 +61,8 @@ function willkommen() {
 // ---------- Kopf und Reiter ----------
 let familie = false; // Familientag: derselbe Planer wie „Days out“, aber ohne Frage nach der Stimmung
 const KOPF = {
-  home: () => [phase() === 'before' && wish() ? 'New Year’s Eve' : new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), `Hi${read().name ? ` <em>${esc(read().name)}</em>` : ' there'}`, wish() || (bankHoliday(new Date()) ? `Today is ${bankHoliday(new Date())}.` : 'Where shall we go today?')],
-  drive: () => ['Drive', 'Save on fuel, eat well', ''], days: () => (familie ? ['Family day', FAMILY.label, FAMILY.line] : ['Days out', 'A day to remember', '']), gifts: () => ['Surprises', 'Made for you', ''],
+  home: () => [phase() === 'before' && wish() ? 'New Year’s Eve' : new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), `Hi${read().name ? ` <em>${esc(read().name)}</em>` : ' there'}`, wish() || today(kopftext) || (bankHoliday(new Date()) ? `Today is ${bankHoliday(new Date())}.` : 'Where shall we go today?')],
+  drive: () => ['Drive', 'Save on fuel, eat well', ''], days: () => (familie ? ['Family day', FAMILY.label, FAMILY.line] : ['Days out', 'A day to remember', '']), gifts: () => ['Surprises', 'Made for you', ''], extras: () => ['Little extras', 'Only if you like', ''],
 };
 function kopftext() { const [k, t, s] = KOPF[document.body.dataset.tab](); $('#kicker').textContent = k; $('#title').innerHTML = t; $('#sub').textContent = s; }
 function gehe(wohin, merken = true) {
@@ -75,7 +77,9 @@ function gehe(wohin, merken = true) {
   if (merken) history.replaceState(null, '', `${location.pathname}#${wohin}`); // zuerst: die iPhone-Schritte setzen danach die volle Adresse
   if (tab === 'home') zeigeStart();
   if (tab === 'gifts') zeigeGeschenke();
+  if (tab === 'extras') showExtras($('#extras'));
   scrollTo({ top: 0 });
+  document.body.scrollTop = 0; // am Handy scrollt der Body, siehe style.css
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) gehe(b.dataset.go); });
 
@@ -88,7 +92,8 @@ let anleitung = location.hash === '#install'; // vom Brief aus: gleich die Schri
 function zeigeStart() {
   $('#title').innerHTML = KOPF.home()[1];
   const neu = (read().gifts || []).find((x) => !x.opened && !locked(x.gift, heute()));
-  $('#home').innerHTML = `${neu ? `<div class="win"><p class="eyebrow">Something arrived</p><h3>A surprise is waiting for you</h3><a class="go" href="/england/surprise#${esc(neu.code)}">Open it</a></div>` : ''}
+  const extra = homeHtml();
+  $('#home').innerHTML = `${extra.top}${neu ? `<div class="win"><p class="eyebrow">Something arrived</p><h3>A surprise is waiting for you</h3><a class="go" href="/england/surprise#${esc(neu.code)}">Open it</a></div>` : ''}
     ${read().installLater ? '' : '<div id="install"></div>'}<div id="ny"></div>
     <button class="tile family" data-go="family"><span>${FAMILY.icon}</span><b>${read().familySeen ? '' : '<em>New</em>'}<strong>${FAMILY.label}</strong><small>${FAMILY.line}</small></b><i></i></button>
     ${ABOUT()}
@@ -97,6 +102,7 @@ function zeigeStart() {
       <button class="tile" data-go="drive"><span>🥕</span><b><strong>Something fresh and healthy</strong><small>Farm shops, markets and greengrocers</small></b><i></i></button>
       <button class="tile" data-go="days"><span>🏰</span><b><strong>Take me somewhere lovely</strong><small>A whole day planned for you</small></b><i></i></button>
       <button class="tile" data-go="gifts"><span>💌</span><b><strong>My surprises</strong><small>${(read().gifts || []).length ? 'All in one place' : 'They will show up here'}</small></b><i></i></button>
+      ${extra.tiles}
     </div>
     <div class="card"><h2>In season now</h2><p class="lead">Fresh in ${new Date().toLocaleDateString('en-GB', { month: 'long' })}, and at its best from a farm shop.</p><ul class="season">${SEASON[new Date().getMonth()].map((x) => `<li>${x}</li>`).join('')}</ul></div>
     <div class="card"><h2>Drive for less</h2><ul class="tips"><li>Skip motorway services for fuel. They are usually far dearer than a station just off the junction.</li><li>Ease off a little on the motorway. The faster you go, the more every mile costs.</li><li>Check your tyre pressure once a month, cold.</li><li>Take the roof box off when you don’t need it.</li><li>Most petrol cars since 2011 run on E10, which costs less than E5. <a href="https://www.gov.uk/check-vehicle-e10-petrol" target="_blank" rel="noopener">Check yours</a>.</li></ul></div>
@@ -143,7 +149,8 @@ function silvester() {
   uhr = setInterval(tick, 1000);
 }
 // Morgens geöffnet, abends wieder da: Der Gruß soll zur Uhrzeit passen.
-document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.tab === 'home') { kopftext(); kopfbild(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.tab === 'home') { kopftext(); kopfbild(); if (!document.querySelector('.gate:not([hidden])')) zeigeStart(); } });
+addEventListener('extras-zu', () => { if (document.body.dataset.tab === 'home') zeigeStart(); });
 addEventListener('nav-ende', () => { if (phase() === 'after' && !read().fireworks) silvester(); });
 // Nur rund um Silvester, sonst bliebe an anderen Tagen womöglich ihre eigene Musik stehen.
 if (phase()) document.addEventListener('click', wakeSound);

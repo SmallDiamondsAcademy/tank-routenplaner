@@ -39,6 +39,10 @@
       <div class="msg" id="msg" role="status"></div>
     </form>
     <div id="out"></div>
+    <div class="card" id="daily"><h2>Ein Satz für jeden Tag</h2><p class="lead">Jeden Tag steht einer davon unter ihrem Namen, der Reihe nach und dann von vorn. Sie sieht sie erst, wenn du sie freigibst und sie das selbst einschaltet. Ändere, was nicht nach dir klingt. Ein leeres Feld fällt weg.</p>
+      <div class="msg" id="daily-msg" role="status">Wird geladen …</div><ol class="daily" id="daily-list"></ol>
+      <button type="button" class="ghost" id="daily-add" hidden>Satz dazu</button>
+      <div class="btns"><button type="button" class="primary" id="daily-ok" hidden>Freigeben</button><button type="button" class="ghost" id="daily-save" hidden>Nur speichern</button><button type="button" class="ghost" id="daily-stop" hidden>Nicht mehr zeigen</button></div></div>
     <div class="card" id="media"><h2>Foto, Film und Song</h2><p class="lead">Wird auf deinem Gerät verschlüsselt und erscheint nur in ihrem Bereich. Höchstens 24 MB je Datei. Eine neue Datei ersetzt die alte.</p>
       <label>Dein Foto zum Feuerwerk<input type="file" accept="image/jpeg,image/png,image/webp" data-m="photo"></label><label style="margin-top:.9rem">Ihr Foto zum Feuerwerk<input type="file" accept="image/jpeg,image/png,image/webp" data-m="photo2"></label><label style="margin-top:.9rem">Deine Sprachnachricht nach dem Finale<input type="file" accept="audio/*,.m4a,.mp3" data-m="voice"></label><label style="margin-top:.9rem">Song (als Musik zu deinen Nachrichten)<input type="file" accept="audio/*" data-m="song"></label><label style="margin-top:.9rem">Musik zum Feuerwerk<input type="file" accept="audio/*" data-m="midnight"></label><label style="margin-top:.9rem">Film (wird gerade nicht angezeigt)<input type="file" accept="video/mp4" data-m="film"></label>
       <div class="msg" id="media-msg" role="status"></div>

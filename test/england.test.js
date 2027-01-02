@@ -16,6 +16,7 @@ import { CARRY, carryClip, distKey, needed, roadOf, turnClips } from '../public/
 import { blurFor, eve } from '../public/england/eve.js';
 import { light, scene } from '../public/england/scene.js';
 import { wish } from '../public/england/core.js';
+import { bingo, BINGO, calendar, checkLines, dayNo, daysUntil, lineOf, quietSpots, reminderDue, shuffle } from '../public/england/extras-core.js';
 import { manifest } from '../lib/england-zugang.js';
 
 const G = 'a'.repeat(20);
@@ -200,4 +201,35 @@ test('Kinderziele England: Anlagenteile, Hotelbecken und Figuren sind kein Ausfl
   assert.equal(art({ name: 'Tipton Leisure Centre', leisure: 'sports_centre', sport: 'swimming' }).what, 'Swimming pool');
   assert.equal(art({ name: 'Brockwell Park Miniature Railway', railway: 'miniature' }).what, 'Miniature railway');
   assert.equal(art({ name: 'The Gruffalo Trail' }).what, 'Family trail');
+});
+test('England: Satz des Tages erst nach Freigabe, der Reihe nach, Wechsel um Mitternacht britischer Zeit', async () => {
+  const d = new Date('2027-07-01T22:30:00Z'); // in London 23:30
+  const l = checkLines({ ok: true, from: dayNo(d), lines: [{ t: ' Eins\n' }, { t: '' }, { t: 'Zwei', de: 'x' }] });
+  assert.deepEqual(l.lines.map((x) => x.t), ['Eins', 'Zwei']);
+  assert.equal(lineOf(l, d), 'Eins');
+  assert.equal(lineOf(l, new Date('2027-07-01T23:30:00Z')), 'Zwei');
+  assert.equal(lineOf(l, new Date('2027-07-02T23:30:00Z')), 'Eins');
+  assert.equal(daysUntil(1, l, d), 1); assert.equal(daysUntil(0, l, d), 0);
+  assert.equal(lineOf({ ...l, ok: false }, d), ''); assert.equal(lineOf(null, d), '');
+  assert.equal(checkLines({ ok: true, lines: [] }).ok, false); assert.equal(checkLines('x'), null);
+  const put = (wer, name, typ) => onRequestPut({ env: { ALARME: { put: async () => {} } }, data: { wer }, request: new Request(`https://x.test/england/media?name=${name}`, { method: 'PUT', headers: { 'x-typ': typ }, body: new Uint8Array(200) }) });
+  assert.equal((await put('absender', 'lines', 'application/json')).status, 200);
+  assert.equal((await put('gast', 'lines', 'application/json')).status, 404);
+  assert.equal((await put('absender', 'lines', 'image/png')).status, 400);
+  assert.equal((await put('absender', 'photo', 'application/json')).status, 400);
+});
+test('England: Erinnerung nur wenn eingeschaltet, einmal am Tag, Kalendereintrag zur Ortszeit', () => {
+  const um = (h, m = 0) => new Date(2027, 0, 5, h, m);
+  const t = { on: true, at: '15:00' };
+  assert.ok(reminderDue(t, um(15))); assert.ok(reminderDue(t, um(17, 59)));
+  for (const [x, d] of [[t, um(14, 59)], [t, um(18)], [{ ...t, on: false }, um(15)], [{ on: true, at: '' }, um(15)], [{ ...t, done: dayNo(um(15)) }, um(15)], [undefined, um(15)]]) assert.ok(!reminderDue(x, d));
+  const c = calendar('20:30', new Date('2027-01-05T10:00:00Z'));
+  assert.match(c, /DTSTART:20270105T203000\r\nDTEND:20270105T204000\r\nRRULE:FREQ=DAILY/);
+  assert.match(c, /DTSTAMP:20270105T100000Z/);
+  for (const x of ['', null, '25:00', 'toString']) assert.equal(calendar(x), null);
+});
+test('England: Bingo erkennt Reihen, ruhige Orte sind nah', () => {
+  assert.ok(bingo([4, 5, 6, 7])); assert.ok(bingo([1, 5, 9, 13])); assert.ok(bingo([3, 6, 9, 12])); assert.ok(!bingo([3, 4, 5, 6]));
+  assert.deepEqual([...shuffle(BINGO)].sort(), [...BINGO].sort()); assert.equal(new Set(BINGO).size, BINGO.length);
+  assert.deepEqual(quietSpots([{ name: 'weit', kind: 'park', lat: 53, lng: -1.9 }, { name: 'B', kind: 'park', lat: 52.5, lng: -1.9 }, { name: 'A', kind: 'wasser', lat: 52.49, lng: -1.9 }, { name: 'Zoo', kind: 'tiere', lat: 52.48, lng: -1.9 }], [-1.9, 52.48]).map((p) => p.name), ['A', 'B']);
 });

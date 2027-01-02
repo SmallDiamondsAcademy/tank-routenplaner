@@ -1,9 +1,9 @@
 import { json, error } from '../../lib/http.js';
 import { kv } from '../../lib/alarm-store.js';
 
-// Foto, Film und Song des geschützten Bereichs. Sie liegen verschlüsselt im KV-Speicher, nie im Repository: Der Schlüssel entsteht im
+// Foto, Film, Song und die Sätze für den Tag („lines“) des geschützten Bereichs. Sie liegen verschlüsselt im KV-Speicher, nie im Repository: Der Schlüssel entsteht im
 // Browser aus dem Zugangscode (public/england/media.js). Lesen darf, wer den Link hat (_middleware.js), ablegen nur der Absender.
-const NAMEN = new Set(['photo', 'photo2', 'voice', 'film', 'song', 'midnight']);
+const NAMEN = new Set(['photo', 'photo2', 'voice', 'film', 'song', 'midnight', 'lines']);
 const BEILAGE = /^g-[a-z0-9]{20}$/; // Bild oder Musik zu einer einzelnen Überraschung
 const MAX = 24 * 1024 * 1024; // ein KV-Wert darf höchstens 25 MB groß sein
 const key = (name) => `england:${name}`;
@@ -25,7 +25,7 @@ export async function onRequestPut({ request, env, data }) {
   if (data?.wer !== 'absender') return error('Not found', 404);
   const name = nameAus(request);
   const typ = request.headers.get('x-typ') || '';
-  if (!name || !/^(image|audio|video)\/[\w.+-]{1,40}$/.test(typ)) return error('Diese Datei passt nicht.');
+  if (!name || !(name === 'lines' ? typ === 'application/json' : /^(image|audio|video)\/[\w.+-]{1,40}$/.test(typ))) return error('Diese Datei passt nicht.');
   if (Number(request.headers.get('content-length') || 0) > MAX) return error('Die Datei ist zu groß (höchstens 24 MB).', 413);
   const daten = await request.arrayBuffer();
   if (daten.byteLength < 100 || daten.byteLength > MAX) return error('Die Datei ist leer oder zu groß (höchstens 24 MB).', 413);
