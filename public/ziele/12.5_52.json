@@ -100,7 +100,6 @@
 ["relation-2243173",52.03322,12.81274,{"name":"Flämingbad","leisure":"water_park"}],
 ["relation-2328700",52.45193,12.57485,{"name":"Beetzsee","natural":"water","water":"lake","wikidata":"Q635952","wikipedia":"de:Beetzsee"}],
 ["relation-340306",52.35889,12.9288,{"name":"Glindower See","natural":"water","water":"lake","wikidata":"Q1531463","wikipedia":"de:Glindower See"}],
-["relation-4245",52.4978,12.67609,{"name":"Oberer Beetzsee","natural":"water","water":"lake","wikidata":"Q136023727"}],
 ["relation-4743332",52.34247,12.94389,{"name":"Schloßpark Petzow","leisure":"park","wikidata":"Q2970204","wikipedia":"de:Schloss Petzow"}],
 ["relation-5847666",52.47488,12.81832,{"name":"Ketziner Havelinseln","leisure":"nature_reserve","wikidata":"Q61437673"}],
 ["relation-6397033",52.23612,12.52988,{"name":"Bullenberger Bach/Klein Briesener Bach","leisure":"nature_reserve","wikidata":"Q61437490"}],

@@ -35,12 +35,9 @@
 ["node-8196789087",46.5469,6.44917,{"name":"Véronique Fiechter","operator":"Véronique Fiechter","shop":"farm","phone":"+41 21 800 50 91","email":"fiechterjlv@bluewin.ch","addr:street":"Rue du Village","addr:housenumber":"13b","addr:city":"Clarmont"}],
 ["node-8305242020",46.55601,6.46884,{"name":"Marché de la Condémine","operator":"Dominique Gay","shop":"farm","opening_hours":"24/7","website":"https://www.condemine.ch","phone":"+41 78 755 06 34","addr:street":"La Condémine","addr:housenumber":"5","addr:city":"Colombier","payment:cash":"yes"}],
 ["node-8434039420",46.51041,6.48739,{"amenity":"marketplace","nahe":"Morges"}],
-["node-8463166125",46.58942,6.104,{"name":"Swertia","craft":"distillery","website":"https://auberge-distillerie.fr","phone":"+33 3 81 69 21 64","nahe":"Chapelle-des-Bois"}],
-["node-847764902",46.89679,6.44862,{"name":"Fromagerie","shop":"cheese","craft":"cheese","nahe":"Verrières-de-Joux"}],
 ["node-9178197738",46.55495,6.37227,{"amenity":"marketplace","description":"Potato stall","nahe":"Ballens"}],
 ["node-9761798711",46.5277,6.44695,{"name":"Les petits fruits de Bussy","shop":"farm","organic":"only","website":"https://www.lespetitsfruitsdebussy.ch/","email":"horaires@lespetitsfruitsdebussy.ch","addr:street":"Route du Village","addr:housenumber":"1","addr:city":"Bussy-Chardonney"}],
 ["node-9761807328",46.56285,6.49032,{"name":"Aux 4 saisons","operator":"Famille Bourgeois","shop":"farm","website":"https://www.famille-bourgeois.ch/autocueillette","nahe":"Vullierens"}],
 ["way-1218844045",46.54109,6.48973,{"name":"En Echilles","shop":"farm","opening_hours":"24/7","nahe":"Saint-Saphorin-sur Morges"}],
-["way-296573291",46.56828,6.44948,{"name":"Moulin et Huilerie de Sévery","craft":"oil_mill","man_made":"works","product":"oil","opening_hours":"Mo-Fr 07:30-12:00,13:00-18:00; Sa 07:30-17:00","website":"https://moulindesevery.ch/","phone":"+41 21 800 33 33","addr:street":"Route du Moulin","addr:housenumber":"10","addr:city":"Sévery"}],
-["way-746766861",46.62108,6.13908,{"name":"Marcel MICHEL Fils Successeur","craft":"distillery","nahe":"Chapelle-des-Bois"}]
+["way-296573291",46.56828,6.44948,{"name":"Moulin et Huilerie de Sévery","craft":"oil_mill","man_made":"works","product":"oil","opening_hours":"Mo-Fr 07:30-12:00,13:00-18:00; Sa 07:30-17:00","website":"https://moulindesevery.ch/","phone":"+41 21 800 33 33","addr:street":"Route du Moulin","addr:housenumber":"10","addr:city":"Sévery"}]
 ]

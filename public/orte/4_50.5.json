@@ -120,7 +120,7 @@
 ["node-9337800829",50.66572,4.34742,{"name":"Oeufs de poules heureuses","amenity":"vending_machine","vending":"eggs","nahe":"Ophain-Bois-Seigneur-Isaac"}],
 ["node-9365817833",50.54748,4.39557,{"name":"Fromagerie Lambert Marcel","shop":"farm","nahe":"Sart-à-Rèves"}],
 ["node-9376152129",50.83977,4.34667,{"name":"Arsène","shop":"farm","description":"Sells small boxes containing food from local producers, aimed at companies","contact:website":"https://arsene-bel.be","contact:mobile":"+32 472 91 46 14;+32 472 45 94 24","contact:email":"info@arsene-bel.be","nahe":"Bruxelles - Brussel"}],
-["node-9502254185",50.59458,4.17342,{"name":"À l'orée du bois","shop":"farm","organic":"only","website":"https://aloreedubois.be/","phone":"+32 489 41 41 86","mobile":"+32 489 41 41 86","addr:street":"Chemin aux Loups","addr:housenumber":"7","addr:city":"Écaussinnes"}],
+["node-9502254185",50.59458,4.17342,{"name":"À l'orée du bois","shop":"farm","organic":"only","website":"https://aloreedubois.be/","phone":"+32 489 41 41 86","addr:street":"Chemin aux Loups","addr:housenumber":"7","addr:city":"Écaussinnes"}],
 ["node-9576013495",50.87978,4.35688,{"name":"Mellery","amenity":"marketplace","opening_hours":"Th 10:00-15:00","contact:website":"https://marches.bruxelles.be/marches/marche-mellery","nahe":"Laeken - Laken"}],
 ["node-9651286620",50.87093,4.35015,{"name":"Gudule Winery","craft":"winery","contact:website":"https://gudule-winery.brussels/","contact:mobile":"+32 474 32 44 11","contact:email":"info@gudule-winery.brussels","nahe":"Laeken - Laken"}],
 ["node-9896161196",50.82879,4.33878,{"name":"Mini-marché bio","amenity":"marketplace","organic":"only","opening_hours":"Tu 17:00-19:00","nahe":"Saint-Gilles - Sint-Gillis"}],

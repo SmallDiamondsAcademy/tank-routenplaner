@@ -106,6 +106,7 @@
 ["way-138231036",51.71778,12.39895,{"name":"Braunkohle-Kraftwerk Zschornewitz","tourism":"museum"}],
 ["way-1417631996",51.79985,12.40384,{"name":"Schloss Oranienbaum","historic":"castle","castle_type":"stately","wikidata":"Q473807","wikipedia":"de:Schloss Oranienbaum"}],
 ["way-1428532987",51.80966,12.07796,{"name":"Freilichtmuseum „Sachsenspiegel“ Reppichau","tourism":"museum","website":"https://www.reppichau.de/index.php/home/kunstprojekt-sachsenspiegel","opening_hours":"24/7"}],
+["way-1599184258",51.84893,12.24977,{"name":"Schillerturm","historic":"memorial","wikidata":"Q21872544","description":"Schillerturm, ehemaliger Bismarckturm","website":"https://www.bismarcktuerme.net/dessau-rosslau","man_made":"tower","tower:type":"observation"}],
 ["way-168988601",51.92929,12.19637,{"name":"Walderlebnispfad","highway":"track"}],
 ["way-170644042",51.84084,12.45722,{"name":"Wallwachhaus Limesturm","historic":"building","wikidata":"Q125400193","wikipedia":"de:Wallwachhaus","man_made":"tower","tower:type":"observation"}],
 ["way-193310848",51.63679,12.36007,{"name":"Pegelturm","tourism":"viewpoint","access":"yes","wikidata":"Q2067342","wikipedia":"de:Pegelturm Goitzschesee","website":"https://www.pegelturm.de/","opening_hours":"Apr-Oct 07:30-22:30; Nov-May 08:30-17:00","man_made":"tower","tower:type":"observation","fee":"no"}],

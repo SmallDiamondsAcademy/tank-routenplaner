@@ -452,7 +452,7 @@
 ["way-303547052",52.43211,13.46806,{"name":"Jungfernmühle","wikidata":"Q21176092","man_made":"windmill"}],
 ["way-30419819",52.47556,13.37001,{"name":"SA-Gefängnis Papestraße","tourism":"museum","wikidata":"Q1537373","wikipedia":"de:SA-Gefängnis Papestraße","description":"Die Sturmabteilung (SA) war die paramilitärische Kampforganisation der NSDAP.","website":"https://www.gedenkort-papestrasse.de/","opening_hours":"Su, Tu-Th 13:00-18:00; Sa 13:00-18:00","fee":"no"}],
 ["way-30474011",52.31434,13.31829,{"name":"Schloss Genshagen","historic":"castle","castle_type":"stately","wikidata":"Q2241162","wikipedia":"de:Schloss Genshagen"}],
-["way-30474012",52.31423,13.32134,{"name":"Schlosspark Genshagen","leisure":"park","wikidata":"Q2241162","wikipedia":"de:Schloss Genshagen"}],
+["way-30474012",52.31423,13.32133,{"name":"Schlosspark Genshagen","leisure":"park","wikidata":"Q2241162","wikipedia":"de:Schloss Genshagen"}],
 ["way-30876782",52.49752,13.40264,{"name":"Sommerbad Kreuzberg","leisure":"sports_centre","wikidata":"Q2300442","wikipedia":"de:Sommerbad Kreuzberg","contact:website":"https://www.berlinerbaeder.de/baeder/sommerbad-kreuzberg/","sport":"swimming","fee":"yes"}],
 ["way-31046802",52.45172,13.28548,{"name":"Ruine der Künste","tourism":"museum","website":"http://home.snafu.de/ruine-kuenste.berlin/"}],
 ["way-31095053",52.24038,13.12827,{"name":"Gutspark Blankensee","historic":"yes","leisure":"park","wikipedia":"de:Herrenhaus Blankensee#Schlosspark","website":"http://www.blankensee.eu/erleben-details/schloss-mit-garten"}],

@@ -35,6 +35,7 @@
 ["node-8155749427",52.84104,12.72021,{"name":"Dorf- und Torfmuseum","tourism":"museum"}],
 ["node-9997179772",52.51723,12.99399,{"name":"Eichberg","tourism":"viewpoint"}],
 ["relation-151954",52.89863,12.84428,{"name":"Ruppiner See","natural":"water","water":"lake","wikidata":"Q323423","wikipedia":"de:Ruppiner See"}],
+["relation-4245",52.5007,12.68065,{"name":"Oberer Beetzsee","natural":"water","water":"lake","wikidata":"Q136023727"}],
 ["relation-7136431",52.52924,12.71522,{"name":"Riewendsee","natural":"water","water":"lake","wikidata":"Q17127134","wikipedia":"de:Riewendsee"}],
 ["relation-7466938",52.59262,12.56833,{"name":"Havelländisches Luch","leisure":"nature_reserve","wikidata":"Q61437634"}],
 ["way-107026303",52.85028,12.86599,{"name":"Zietenschloss","historic":"castle","castle_type":"stately","description":"Zietenschloss, Am Schloß 1 in Fehrbellin OT Wustrau","website":"https://www.reiseland-brandenburg.de/poi/ruppiner-seenland/schloesser-und-parks/zietenschloss-wustrau"}],

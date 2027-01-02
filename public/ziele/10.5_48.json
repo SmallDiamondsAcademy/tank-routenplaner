@@ -261,7 +261,7 @@
 ["way-442427420",48.48665,10.88402,{"name":"Taglilienfeld","leisure":"nature_reserve","wikidata":"Q2388117","wikipedia":"de:Taglilienfeld bei Rehling"}],
 ["way-447082871",48.21568,10.6901,{"name":"Wildgehege","tourism":"zoo","zoo":"enclosure"}],
 ["way-451259832",48.20096,10.50734,{"name":"Freibad Haselbach","leisure":"sports_centre","sport":"swimming"}],
-["way-46052633",48.05973,10.63968,{"name":"Schlossgarten","historic":"castle","castle_type":"stately"}],
+["way-46052633",48.05973,10.63968,{"name":"Kleines Schloss","historic":"castle","castle_type":"stately"}],
 ["way-46052639",48.05995,10.63939,{"name":"Großes Schloss","historic":"castle","castle_type":"stately","wikidata":"Q24035119"}],
 ["way-47375378",48.2706,10.87611,{"name":"Ulrichshöhe","tourism":"viewpoint"}],
 ["way-47983131",48.05964,10.63993,{"name":"Ludwigstor","historic":"city_gate"}],

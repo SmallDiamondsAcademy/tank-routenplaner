@@ -1,6 +1,5 @@
 [
 ["node-10121242596",47.3312,16.23238,{"name":"Deutsch \"kleiner Hofladen\"","operator":"Fam. Deutsch","shop":"farm","organic":"yes","phone":"+43 6644390557","addr:street":"Angergasse","addr:housenumber":"18","addr:city":"Bad Tatzmannsdorf"}],
-["node-11883728468",47.32043,16.48706,{"name":"Bio piac","amenity":"marketplace","nahe":"Rechnitz"}],
 ["node-11938921515",47.40407,16.14573,{"name":"Bio Imkerei Lehner","operator":"Lehner","shop":"honey","opening_hours":"\"Termine nach Vereinbarung\"","phone":"+43 664 1108149","addr:street":"Einschichtstraße","addr:housenumber":"22","addr:city":"Schreibersdorf","payment:cash":"yes"}],
 ["node-12122583697",47.13688,16.43558,{"name":"Weingut Poller","craft":"winery","website":"https://www.weingut-poller.at/","addr:housenumber":"43","addr:city":"Deutsch Schützen-Eisenberg","addr:place":"Höll"}],
 ["node-12441795555",47.29253,16.08097,{"name":"Brennerei König","operator":"Binder Helene","craft":"distillery","product":"spirits","addr:street":"Gemeindestraße","addr:housenumber":"28","addr:city":"Markt Allhau"}],
@@ -24,7 +23,6 @@
 ["node-7388929099",47.16038,16.02438,{"name":"Fam. Pichler","shop":"farm","nahe":"Leitersdorf bei Hartberg"}],
 ["node-7397393024",47.1466,16.02571,{"name":"Fiedler","shop":"farm","nahe":"Leitersdorf bei Hartberg"}],
 ["node-7663982632",47.16738,16.03632,{"shop":"farm","nahe":"Wagerberg"}],
-["node-8255866264",47.20862,16.44539,{"name":"Szeszfőzde","craft":"distillery","nahe":"Felsőcsatár"}],
 ["node-8266875528",47.13688,16.02671,{"name":"Fam. Lang","operator":"Lang","shop":"farm","nahe":"Leitersdorf bei Hartberg"}],
 ["node-8266875536",47.15057,16.02382,{"name":"Molkerei Thaler","shop":"farm","nahe":"Leitersdorf bei Hartberg"}],
 ["node-8330184142",47.11053,16.04905,{"name":"Bioimkerei Fuchs","shop":"honey","craft":"beekeeper","addr:housenumber":"81","addr:city":"Bad Blumau","addr:place":"Bad Blumau"}],

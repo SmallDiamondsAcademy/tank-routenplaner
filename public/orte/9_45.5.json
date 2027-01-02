@@ -3,12 +3,8 @@
 ["node-12496155003",45.86744,9.0008,{"name":"Monichina","shop":"cheese","craft":"cheese","website":"https://mini-caseificio.ch/","email":"monichinaprodotticaseari@gmail.com","nahe":"Salorino"}],
 ["node-12496732839",45.85803,9.00218,{"name":"Quelle pazze galline","operator":"Azienda agricola il Caraccio","shop":"farm","payment:cash":"yes","nahe":"Castel San Pietro"}],
 ["node-12496732841",45.86398,9.01606,{"name":"Quelle pazze galline","operator":"Azienda agricola il Caraccio","shop":"farm","payment:cash":"yes","nahe":"Morbio Superiore"}],
-["node-14160312753",45.98482,9.01861,{"name":"Società Agricola Semplice Pian d'Orano","shop":"farm","nahe":"Lanzo d'Intelvi"}],
 ["node-3351506958",45.8499,9.02462,{"name":"Cormano Vini","craft":"winery","website":"https://www.cormanovini.ch/","addr:street":"Via Maestri Comacini","addr:housenumber":"51a","addr:city":"Morbio Inferiore"}],
 ["node-3423151695",45.84433,9.0078,{"name":"Birrificio Sottobisio","shop":"alcohol","craft":"brewery","product":"beer","website":"https://www.birrificiosottobisio.ch/","phone":"+41 91 682 12 35","addr:street":"Via Sotto Bisio","addr:housenumber":"3a","addr:city":"Balerna"}],
 ["node-3903798075",45.92174,9.04655,{"operator":"Azienda agricola Meri","shop":"farm","produce":"honey","phone":"+41 91 6841388","nahe":"Rovio"}],
-["node-4081217353",45.86782,9.00867,{"shop":"farm","organic":"only","website":"https://www.dioniso.ch/","addr:street":"Via al Ronco","addr:housenumber":"3","addr:city":"Castel San Pietro"}],
-["node-7442785539",45.82622,9.04921,{"name":"I Tesori della Daunia","shop":"farm","addr:street":"Via Bellinzona","addr:housenumber":"174","addr:city":"Como"}],
-["node-7449103637",45.82425,9.05204,{"name":"Regina Bianca Bufala di Battipaglia","operator":"Regina Bianca di Iovine Lucia","shop":"farm","opening_hours":"Mo-Th 08:30-13:00,15:30-19:30; Fr-Sa 08:30-19:30; Su off","contact:phone":"+39 349 8218772","contact:email":"reginabiancaiovinelucia@gmail.com","addr:street":"Via Bellinzona","addr:housenumber":"131","addr:city":"Como"}],
-["way-148647002",45.87815,9.07972,{"name":"Alpe Alveggia","shop":"farm","description":"vendita di burro e formaggi nostrani","nahe":"Caneggio"}]
+["node-4081217353",45.86782,9.00867,{"shop":"farm","organic":"only","website":"https://www.dioniso.ch/","addr:street":"Via al Ronco","addr:housenumber":"3","addr:city":"Castel San Pietro"}]
 ]

@@ -1,9 +1,3 @@
 [
-["node-4304614790",49.01854,15.10577,{"name":"Veteran muzeum","tourism":"museum","website":"https://www.muzeumveteranu.cz/"}],
-["relation-8294999",49.01967,15.10446,{"name":"zámek Nová Bystřice","historic":"castle","castle_type":"stately","wikidata":"Q31206391","wikipedia":"cs:Nová Bystřice (zámek)"}],
-["way-174295113",49.01294,15.0695,{"name":"Blanko","leisure":"nature_reserve","wikidata":"Q11158574","wikipedia":"cs:Blanko"}],
-["way-50917213",49.01611,15.13625,{"name":"Dolní Veronika","natural":"water","water":"reservoir","wikidata":"Q96151050"}],
-["way-50953842",49.00401,15.16474,{"name":"Spálený rybník","natural":"water","water":"reservoir","wikidata":"Q96153218"}],
-["way-50955267",49.01718,15.13648,{"name":"Horní Veronika","natural":"water","water":"reservoir","wikidata":"Q96154993"}],
-["way-51226047",49.00318,15.16671,{"name":"Mitka","natural":"water","water":"reservoir","wikidata":"Q96153217"}]
+["way-174295113",49.01294,15.0695,{"name":"Blanko","leisure":"nature_reserve","wikidata":"Q11158574","wikipedia":"cs:Blanko"}]
 ]

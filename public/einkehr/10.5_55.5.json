@@ -1,0 +1,17 @@
+[
+["node-10957958873",55.95225,10.55829,{"name":"Søholm Opera","amenity":"theatre","website":"https://www.soeholmopera.com/"}],
+["node-12112658782",55.96417,10.55314,{"name":"Laden i Nordby","amenity":"restaurant","opening_hours":"Mo-Fr 17:30-21:00; Sa,Su 12:00-21:00","website":"https://ladeninordby.dk/","phone":"+4529263063"}],
+["node-12739319610",55.82637,10.63607,{"name":"Syv Ni 13 Strandlyst","amenity":"restaurant","opening_hours":"Jun-Aug","website":"https://syvni13.dk/syv-ni-13-strandlyst-hotel/"}],
+["node-12921710600",55.54058,10.66885,{"name":"Fridalund Café","amenity":"cafe","opening_hours":"May-Aug","website":"https://fridalund.dk/cafe/"}],
+["node-2908997839",55.86334,10.54965,{"name":"Samsø Perlen","amenity":"restaurant","cuisine":"regional","opening_hours":"Tu-Sa 10:00-21:00;Su 10:00-16:00","website":"https://samsoeperlen.dk/","outdoor_seating":"yes"}],
+["node-3884103617",55.50152,10.6489,{"name":"Café Kirkeladen","amenity":"cafe","opening_hours":"Mar-May Mo-Fr 17:00-21:00, Sa-Su 12:00-21:00; Jun-Aug 12:00-21:00; Aug-Dec Th-Fr 17:00-21:00; Sa-Su 12:00-21:00; PH 12:00-21:00","website":"https://cafekirkeladen.dk/","phone":"+45 60155058"}],
+["node-4054717412",55.96511,10.55637,{"name":"Samsø Bryghus Café & Butik","amenity":"cafe","opening_hours":"Mo-Su 11:00-18:00","website":"https://samsoe-bryghus.dk/","phone":"+45 86596898"}],
+["node-4327405024",55.83323,10.59349,{"name":"Cafe Kunst","amenity":"cafe","opening_hours":"11:30-16:00","website":"https://www.facebook.com/CafeKunst/","outdoor_seating":"yes"}],
+["node-6576156953",55.9451,10.56596,{"name":"Høst","amenity":"cafe","opening_hours":"11:00-17:00","website":"https://høstsamsø.dk/","outdoor_seating":"yes"}],
+["node-7124365285",55.86346,10.64092,{"name":"Søster Sidevind","amenity":"cafe","cuisine":"regional;coffee_shop","opening_hours":"Tu-Sa 11:00-16:00","website":"https://www.fruhvass.dk/","phone":"+45 2065 7737"}],
+["node-8119826373",55.83265,10.59367,{"name":"Biografen Samsø","amenity":"cinema","website":"https://www.samsobio.dk/"}],
+["node-8646922564",55.96444,10.5515,{"name":"Smagen af Øen","amenity":"cafe","opening_hours":"Sa-Th 10:00-17:30; Fr 10:00-18:00","website":"https://www.smagenafoen.dk/","outdoor_seating":"yes"}],
+["node-9341857553",55.94229,10.57847,{"name":"Skov Caféen Samsø","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Tu-Sa 11:30-21:00; Mo off; Su 12:00-21:00","outdoor_seating":"yes"}],
+["way-163842348",55.96483,10.55174,{"name":"Lille Bjørn","amenity":"restaurant","opening_hours":"Jul 12:00-22:00; Oct-Mar off \"rest of the year, see webpage\"","website":"http://www.xn--lille-bjrn-7cb.dk/","phone":"+45 87925028","outdoor_seating":"yes"}],
+["way-305200239",55.8165,10.6384,{"name":"Dokken","amenity":"restaurant","cuisine":"regional","opening_hours":"12:00-14:30,17:30-21:30; Jul 11:00-21:30","website":"http://www.restaurant-dokken.dk/","phone":"+45 86591072","outdoor_seating":"yes"}]
+]

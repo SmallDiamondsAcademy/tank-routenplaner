@@ -80,7 +80,7 @@
 ["node-2850114427",50.91137,12.67688,{"name":"Blick Schloss/Kirche Wolkenburg","tourism":"viewpoint"}],
 ["node-287910496",50.73381,12.91764,{"name":"Bulldog-Museum","tourism":"museum","opening_hours":"Apr-Nov Su 13:00-17:00","fee":"yes"}],
 ["node-287996729",50.78442,12.62259,{"name":"Heimatmuseum Gerth-Turm","tourism":"museum","website":"http://www.sankt-egidien.de/Sehenswertes-main.htm","opening_hours":"Mar-Nov: Sa[1],Su[1] 13:00-18:00","fee":"yes"}],
-["node-288011291",50.75993,12.7091,{"name":"Tetzner Museum","tourism":"museum","opening_hours":"We 15:00-18:00; Su 13:30-18:00"}],
+["node-288011291",50.75993,12.7091,{"name":"Tetzner Museum","tourism":"museum","contact:website":"https://www.tetznermuseum.de/","opening_hours":"We 15:00-18:00; Su 13:30-18:00"}],
 ["node-289032698",50.93733,12.6989,{"name":"Kellerberge","tourism":"attraction","wikidata":"Q2068920","wikipedia":"de:Peniger Kellerberge"}],
 ["node-292956611",50.88147,12.68976,{"name":"Hoher Busch","natural":"peak","wikidata":"Q30704057"}],
 ["node-295153836",50.6255,12.5141,{"name":"Borberg","natural":"peak","wikidata":"Q27882388"}],

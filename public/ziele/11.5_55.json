@@ -29,6 +29,7 @@
 ["way-221570239",55.44301,11.79225,{"name":"Ringsted Radiomuseum","tourism":"museum","wikidata":"Q60580789","website":"http://www.ringsted-radiomuseum.dk/"}],
 ["way-227295859",55.23226,11.75868,{"name":"Helligåndshuset","tourism":"museum","wikidata":"Q12316129","wikipedia":"da:Helligåndshuset i Næstved","website":"https://www.museerne.dk/naestved-museum/udstillinger/helligandshuset/","fee":"no"}],
 ["way-227295861",55.22178,11.72181,{"name":"Zoopark","tourism":"zoo","wikidata":"Q12341733","wikipedia":"da:ZOOPARK","website":"https://www.zoopark.dk/","opening_hours":"PH,Mo-Su 10:00-16:00"}],
+["way-232096104",55.00721,11.91248,{"name":"Gåsetårnet","tourism":"attraction","historic":"tower","access":"customers","wikidata":"Q12314777","wikipedia":"da:Gåsetårnet","website":"https://museerne.dk/pages/danmarks-borgcenter-gaasetaarnet","fee":"yes"}],
 ["way-232096107",55.00689,11.91096,{"name":"Danmarks Borgcenter","tourism":"museum","wikidata":"Q12307212","wikipedia":"da:Danmarks Borgcenter","description":"125DKK/adult;Free/child","website":"http://danmarksborgcenter.dk/","opening_hours":"Apr-May,Sep-Dec Tu-Su 10:00-16:00; Jun-Aug Mo-Su 10:00-17:00","fee":"yes"}],
 ["way-24557177",55.48075,11.74635,{"name":"Tivolisøen","natural":"water","water":"lake","wikidata":"Q140639083"}],
 ["way-24557188",55.4841,11.79202,{"name":"Haraldsted Sø","natural":"water","water":"lake","wikidata":"Q23746362"}],

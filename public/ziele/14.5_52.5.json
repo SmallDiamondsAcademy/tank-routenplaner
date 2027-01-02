@@ -5,8 +5,6 @@
 ["node-4934324823",52.577,14.63756,{"name":"Muzeum Twierdzy Kostrzyn - Bastion Filip","tourism":"museum","opening_hours":"Tu-Su 10:00-16:00"}],
 ["node-506488358",52.57992,14.6312,{"name":"Bastion Król","historic":"castle","castle_type":"fortress"}],
 ["node-595667449",52.56038,14.54543,{"name":"Atelier im Torhaus","tourism":"museum"}],
-["node-8826327220",52.56674,14.65812,{"name":"Punkt Widokowy „Parking”","tourism":"viewpoint"}],
-["node-8826327222",52.56882,14.65117,{"name":"Wieża Widokowa w Chyrzynie","wikidata":"Q131758197","opening_hours":"Mo-Fr 07:30-15:30","man_made":"tower","tower:type":"observation"}],
 ["way-115918245",52.56044,14.5446,{"name":"Fort Gorgast","tourism":"attraction","historic":"castle","castle_type":"fortress","wikidata":"Q50774","wikipedia":"de:Fort Gorgast","website":"http://www.fort-gorgast.de/"}],
 ["way-503188787",52.58075,14.63297,{"name":"Brama Berlińska","historic":"city_gate","wikidata":"Q9178714","wikipedia":"pl:Brama Berlińska w Kostrzynie nad Odrą"}],
 ["way-88014175",52.57903,14.63398,{"name":"Zamek w Kostrzynie nad Odrą","tourism":"attraction","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q9386657","wikipedia":"pl:Zamek w Kostrzynie nad Odrą"}],

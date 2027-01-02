@@ -1,0 +1,5 @@
+[
+["node-3709159938",48.01098,17.10616,{"name":"Altes Landgut Werdenich","amenity":"restaurant","cuisine":"austrian;hungarian","opening_hours":"Th-Sa 10:30-24:00; Su 10:00-17:00","website":"https://www.landgut-werdenich.at/","phone":"+43 2144 21630","addr:street":"Untere Hauptstraße","addr:housenumber":"2","addr:city":"Deutsch Jahrndorf"}],
+["node-415308282",48.10373,17.04356,{"name":"Da Vinci","amenity":"restaurant","cuisine":"burger;pizza;austrian","opening_hours":"Mo-Th 15:00-22:00; Fr-Su 10:00-22:00","website":"http://www.viano-kittsee.eu","phone":"+43 676 4623836","addr:street":"Hauptstraße","addr:housenumber":"1","addr:city":"Berg"}],
+["way-334028081",48.10365,17.04344,{"name":"1917 Scharfes Eck Berg","amenity":"restaurant","opening_hours":"Mo-Su 08:00-21:00","addr:street":"Hauptstraße","addr:housenumber":"1","addr:city":"Berg"}]
+]

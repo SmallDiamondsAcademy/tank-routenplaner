@@ -1,5 +1,6 @@
 [
 ["node-10011615912",49.11293,9.73298,{"name":"Henkersbrücke","tourism":"viewpoint","description":"Blick auf die Henkersbrücke (Steinbrücke)"}],
+["node-10107138102",49.22479,9.69324,{"name":"Hallenbad Kupferzell","leisure":"sports_centre","opening_hours":"Sa 16:00-19:00; Su 10:00-12:00; PH off","sport":"swimming","fee":"yes"}],
 ["node-10217976308",49.39346,9.92225,{"name":"Minigolfanlage Niederstetten","leisure":"miniature_golf"}],
 ["node-11551917853",49.49357,9.79275,{"name":"Minigolfplatz Bad Mergentheim","leisure":"miniature_golf","wikidata":"Q67202317","description":"Minigolfanlage in Bad Mergentheim mit 18 Bahnen und weiteren Spielmodi wie Pit Pat. Diese Anlage ist als offizielle Turnieranlage zugelassen.","website":"https://bgc-badmergentheim.de/","fee":"yes"}],
 ["node-11799759383",49.48087,9.89588,{"name":"Schloss Weikersheim","tourism":"attraction","historic":"castle","castle_type":"defensive;stately","access":"customers","wikidata":"Q504517","fee":"yes"}],

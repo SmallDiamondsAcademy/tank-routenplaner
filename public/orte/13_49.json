@@ -3,7 +3,6 @@
 ["node-13606348623",49.06476,13.10317,{"name":"Zülow","craft":"beekeeper","opening_hours":"Mo-Fr 10:00-12:00,14:00-17:00; Sa 10:00-12:00","website":"https://www.imkereibedarf-zuelow.de/","nahe":"Bodenmais"}],
 ["node-13606373156",49.06486,13.10312,{"amenity":"vending_machine","vending":"honey","nahe":"Bodenmais"}],
 ["node-3691206712",49.19251,13.00171,{"name":"Whisky-Destillerie Drexler Arrach","shop":"beverages","nahe":"Arrach"}],
-["node-4349891098",49.12754,13.2157,{"name":"Asia Market","amenity":"marketplace","nahe":"Alžbětín"}],
 ["node-9961814222",49.02865,13.23272,{"amenity":"vending_machine","vending":"eggs","nahe":"Theresienthal"}],
 ["node-9991677118",49.19413,13.04182,{"name":"Milchtankstelle Ginglmühle","amenity":"vending_machine","vending":"milk","nahe":"Lam"}],
 ["way-360681500",49.19254,13.00157,{"name":"Bärwurzerei - Obstbrennerei - Whisky-Destillerie Drexler Arrach","craft":"distillery","nahe":"Arrach"}],

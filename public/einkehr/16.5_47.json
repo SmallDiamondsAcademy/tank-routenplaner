@@ -1,0 +1,10 @@
+[
+["node-12447056098",47.46468,16.64442,{"name":"Los Sabores","amenity":"restaurant","cuisine":"spanish;portuguese;italian","opening_hours":"We,Th 17:30-22:00; Fr,Sa 11:30-14:30, 17:30-22:00; Su 11:30-14:30","website":"https://services.gastronovi.com/restaurants/85628","phone":"+43 2615 20700-11"}],
+["node-12447063920",47.46446,16.64192,{"name":"Sunny Café und Konditorei","amenity":"cafe","cuisine":"cake","opening_hours":"Tu-Su 09:00-19:30"}],
+["node-1490176548",47.49501,16.51094,{"name":"Gasthof Schlögl","amenity":"restaurant","opening_hours":"Mo,Tu,Th,Fr 07:00-14:00","addr:street":"Ungargasse","addr:housenumber":"3","addr:city":"Oberpullendorf"}],
+["node-4977885327",47.46529,16.64998,{"name":"Pizzeria Sunny","amenity":"restaurant","cuisine":"pizza","opening_hours":"We-Fr 15:00-21:30; Sa 11:00-21:30; Su 11:00-20:00; PH 11:30-21:00","website":"https://sunnypizza.at/","phone":"+432615 871713340","addr:street":"Wiesenweg","addr:housenumber":"3","addr:city":"Lutzmannsburg"}],
+["relation-7644011",47.49859,16.50672,{"name":"Kino Oberpullendorf","amenity":"cinema","website":"http://kinooberpullendorf.at","phone":"+43 2612 42323","addr:street":"Hauptstraße","addr:housenumber":"55-57","addr:city":"Oberpullendorf"}],
+["way-118911054",47.4647,16.65727,{"name":"Sonnentherme Lutzmannsburg","leisure":"water_park","sport":"swimming","website":"https://www.sonnentherme.at/"}],
+["way-531827485",47.49812,16.50704,{"name":"Habe D'ere Heurigen Restaurant","amenity":"restaurant","cuisine":"regional;burger;pizza","opening_hours":"Mo-Sa 07:00+, Su 08:00+","website":"https://www.habedere.at/","phone":"+43 2612 43330","outdoor_seating":"yes","addr:street":"Hauptstraße","addr:housenumber":"61","addr:city":"Oberpullendorf"}],
+["way-573526071",47.42274,16.56236,{"name":"Heuriger Korner-Prets","amenity":"restaurant","cuisine":"buschenschank;heuriger;regional","opening_hours":"We 17:00-23:00; Th-Sa 16:00-22:00","phone":"+43 664 1629380","addr:street":"Feldgasse","addr:housenumber":"2","addr:city":"Klostermarienberg"}]
+]

@@ -32,18 +32,14 @@
 ["node-3780110586",46.47234,10.00143,{"name":"Piz Tschüffer","natural":"peak","wikidata":"Q22389876"}],
 ["node-432435251",46.38548,10.15803,{"name":"Scima da Saoseo","natural":"peak","wikidata":"Q2630667","wikipedia":"it:Scima da Saoseo"}],
 ["node-452466866",46.47676,10.04481,{"name":"Monte Breva / Piz La Stretta","natural":"peak","wikidata":"Q7199933","wikipedia":"en:Piz la Stretta"}],
-["node-4633611428",46.26238,10.00233,{"name":"Cascada de Furam","waterway":"waterfall"}],
 ["node-471229844",46.31318,10.00007,{"name":"Corno Campascio / Corno delle Ruzze","natural":"peak","wikidata":"Q5171881","wikipedia":"en:Corno Campascio"}],
 ["node-5018197024",46.32654,10.05667,{"name":"Museo Poschiavino","tourism":"museum","wikidata":"Q27487104","website":"http://www.museoposchiavino.ch","opening_hours":"Tu-We,Fr,Su 14:00-17:30"}],
 ["node-517704750",46.30121,10.13781,{"name":"Pizzo Trevesina","natural":"peak","wikidata":"Q7199908"}],
-["node-517704998",46.24459,10.04364,{"name":"Ganda Rossa","natural":"peak","wikidata":"Q22625286"}],
 ["node-517705044",46.25696,10.05617,{"name":"Pizzo Sareggio","natural":"peak","wikidata":"Q22393774"}],
 ["node-517705080",46.3336,10.09914,{"name":"Sassalb","natural":"peak","wikidata":"Q7425752","wikipedia":"en:Sassalb"}],
-["node-517705098",46.31839,10.14689,{"name":"Monte Pedruna","natural":"peak","wikidata":"Q22365828"}],
 ["node-517705128",46.32278,10.11279,{"name":"Pizzo di Sassiglione","natural":"peak","wikidata":"Q7199930"}],
 ["node-5207141307",46.42683,10.04609,{"name":"I Gessi","natural":"peak","wikidata":"Q22701892","wikipedia":"ceb:Gess"}],
 ["node-522237122",46.22775,10.1015,{"name":"Vetta Salarsa","natural":"peak","wikidata":"Q22418757"}],
-["node-534186078",46.40776,10.17006,{"name":"Corno di Dosdè","natural":"peak","wikidata":"Q5171883","wikipedia":"en:Corno di Dosdè"}],
 ["node-5966147078",46.32665,10.05836,{"name":"Museo Casa Console","tourism":"museum","wikidata":"Q56876335","website":"https://museocasaconsole.ch"}],
 ["node-634593578",46.39681,10.04469,{"name":"Piz Campasc","tourism":"viewpoint","natural":"peak","wikidata":"Q2097567"}],
 ["node-9504627004",46.4797,10.00983,{"name":"Chantun","natural":"peak","wikidata":"Q22700899"}],
@@ -60,6 +56,5 @@
 ["way-175646669",46.28378,10.09056,{"name":"Lago di Poschiavo","natural":"water","water":"lake","wikidata":"Q14531","wikipedia":"it:Lago di Poschiavo"}],
 ["way-23687265",46.41609,10.0075,{"name":"Lej Nair","natural":"water","water":"lake","wikidata":"Q5821369","wikipedia":"en:Lej Nair (Bernina)"}],
 ["way-28383557",46.37315,10.02538,{"name":"Lagh da Palü","natural":"water","water":"lake","wikidata":"Q167274","wikipedia":"de:Lago Palü"}],
-["way-51838375",46.41175,10.02419,{"name":"Lagh da la Cruseta","natural":"water","water":"lake","wikidata":"Q100979596"}],
-["way-665416226",46.21808,10.15464,{"name":"Museo Etnografico Tiranese","tourism":"museum","wikidata":"Q53328860"}]
+["way-51838375",46.41175,10.02419,{"name":"Lagh da la Cruseta","natural":"water","water":"lake","wikidata":"Q100979596"}]
 ]

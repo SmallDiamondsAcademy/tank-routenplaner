@@ -51,7 +51,7 @@
 ["node-3760573799",53.05058,10.47543,{"name":"Eschenberg","natural":"peak","wikidata":"Q30766553"}],
 ["node-3762927753",53.08899,10.29806,{"name":"Sultberge","natural":"peak","wikidata":"Q31302067"}],
 ["node-384773528",53.22702,10.16882,{"name":"Schlauchturm Salzhausen","tourism":"museum","website":"https://www.kiekeberg-museum.de/blick-ins-museum/aussenstellen/kulturstaetten/"}],
-["node-388594556",53.25954,10.42186,{"name":"Textilmuseum","tourism":"museum","wikidata":"Q76636352","contact:website":"http://www.kloster-luene.de","opening_hours":"Tu-Sa 10:30-12:30,14:30-17:00; Su 11:30-13:00,14:30-17:00","fee":"yes"}],
+["node-388594556",53.25954,10.42186,{"name":"Textilmuseum","tourism":"museum","wikidata":"Q76636352","description":"Besuch nur mit Führung, Details unter https://www.kloster-luene.de/besuch/","contact:website":"https://www.kloster-luene.de/klosteranlage/klostermuseum/","opening_hours":"Tu-Sa 10:30-12:00,15:00-16:30; Su,PH 11:30-13:00,15:00-16:30; Mo off; Nov 01-Mar 31 off; \"nach Absprache\"","fee":"yes"}],
 ["node-416091365",53.36232,10.2062,{"name":"Museum im Marstall","tourism":"museum","opening_hours":"Tu-Su 11:00-16:00","fee":"yes"}],
 ["node-439213172",53.47906,10.23902,{"name":"Hohes Elbufer (DWJ-Jugendwanderweg)","tourism":"viewpoint"}],
 ["node-484732618",53.25533,10.38306,{"name":"Opfer der NS-Psychiatrie","tourism":"museum","historic":"memorial","contact:website":"http://www.pk.lueneburg.de/gedenkstaette/","opening_hours":"Sa 11:00-14:00"}],

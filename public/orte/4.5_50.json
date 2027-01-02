@@ -27,7 +27,6 @@
 ["way-1074852291",50.19623,4.5435,{"name":"Place d'Armes","amenity":"marketplace","opening_hours":"Sa 08:00-13:00","nahe":"Philippeville"}],
 ["way-1468576941",50.4241,4.87311,{"name":"Fraises de Wépion","shop":"farm","nahe":"Wépion"}],
 ["way-232301831",50.26042,4.51878,{"name":"Coquelet","shop":"farm","description":"lait-beurre-crème","organic":"no","nahe":"Fraire"}],
-["way-236106290",50.12551,4.7772,{"amenity":"marketplace","nahe":"Foisches"}],
 ["way-440848614",50.41562,4.51697,{"amenity":"marketplace","addr:street":"Place Wilson","addr:housenumber":"1","addr:city":"Châtelineau"}],
 ["way-446852200",50.41816,4.7903,{"name":"Rucher du Volcan","craft":"beekeeper","addr:street":"Rue du Piroy","addr:housenumber":"68","addr:city":"Malonne"}],
 ["way-683606111",50.46671,4.86404,{"name":"Paysans-Artisans","shop":"farm","organic":"yes","opening_hours":"Mo-Fr 10:00-18:30; Sa 09:00-18:30","website":"https://paysans-artisans.be","phone":"+32 81 34 46 70","email":"namur@paysans-artisans.be","addr:street":"Rue des Carmes","addr:housenumber":"40;42","nahe":"Namur"}],

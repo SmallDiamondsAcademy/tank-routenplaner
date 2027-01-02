@@ -177,7 +177,7 @@
 ["way-875529993",51.82082,14.41282,{"name":"Peitzer Teichlandschaft mit Hammergraben","leisure":"nature_reserve","wikidata":"Q61819501"}],
 ["way-93310357",51.90848,14.1181,{"name":"von Houwald-Straupitz","historic":"castle","castle_type":"manor","wikidata":"Q2243642","wikipedia":"de:Schloss Straupitz","description":"Grundschule Straupitz"}],
 ["way-93464442",51.67178,14.44505,{"name":"Schloss Laubsdorf","historic":"castle"}],
-["way-93595469",51.84602,14.15706,{"name":"Bismarckturm Burg Spreewald","tourism":"viewpoint","historic":"yes","access":"yes","wikidata":"Q866507","wikipedia":"de:Bismarckturm (Burg)","description":"Bismarckturm auf dem Schlossberg in Burg (Spreewald)","opening_hours":"Apr-Jun 10:00-18:00; Jul-Aug 10:00-19:00; Sep-Oct 10:00-18:00","man_made":"tower","tower:type":"monument","fee":"yes"}],
+["way-93595469",51.84602,14.15706,{"name":"Bismarckturm Burg Spreewald","tourism":"viewpoint","historic":"yes","access":"yes","wikidata":"Q866507","wikipedia":"de:Bismarckturm (Burg (Spreewald))","description":"Bismarckturm auf dem Schlossberg in Burg (Spreewald)","opening_hours":"Apr-Jun 10:00-18:00; Jul-Aug 10:00-19:00; Sep-Oct 10:00-18:00","man_made":"tower","tower:type":"monument","fee":"yes"}],
 ["way-94504810",51.84815,14.42252,{"name":"Eisenhütten- und Fischereimuseum","tourism":"museum","wikidata":"Q76633127","website":"https://www.peitzer-huettenwerk.de/","opening_hours":"Apr-Oct 10:00-17:00; Apr-Oct Fr off; Nov-Mar Mo-Th 10:00-16:00; Nov-Mar Sa,Su 13:00-16:00"}],
 ["way-97968956",51.5752,14.17609,{"name":"Schwimmbad Welzow","leisure":"water_park"}]
 ]

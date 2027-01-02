@@ -327,7 +327,7 @@
 ["way-1190383238",48.73378,8.73495,{"name":"Minigolfplatz Hirsau","leisure":"miniature_golf","website":"https://www.calw.de/attraktionen/minigolfplatz-hirsau-3e9aed68e9","opening_hours":"Apr: Sa,Su,PH 12:00-17:00; May-Jun,Sep: Mo-Fr 13:00-18:00; May-Jun,Sep: Sa,Su,PH 12:00-18:00; Jul-Aug: Mo-Fr 13:00-19:00; Jul-Aug: Sa,Su,PH 12:00-19:00; Oct: Sa,Su,PH 12:00-16:00","fee":"yes"}],
 ["way-1212597346",48.65995,8.51376,{"name":"Waldspielplatz Aichelberg","leisure":"playground"}],
 ["way-1225870745",48.69742,8.82985,{"name":"Hallenbad Gechingen","leisure":"swimming_pool","access":"customers"}],
-["way-1279963568",48.94904,8.82778,{"name":"Aktivspielplatz Räuberbande Mühlacker","leisure":"playground","website":"https://www.raeuberbande.net"}],
+["way-1279963568",48.94904,8.82776,{"name":"Aktivspielplatz Räuberbande Mühlacker","leisure":"playground","website":"https://www.raeuberbande.net"}],
 ["way-129587257",48.96341,8.64532,{"name":"Storchenturm","historic":"castle","wikidata":"Q1014084","wikipedia":"de:Burg Stein (Enzkreis)","man_made":"tower"}],
 ["way-130385043",48.96965,8.79962,{"name":"Barfußpfad Ötisheim","highway":"track"}],
 ["way-130385044",48.97045,8.80125,{"name":"Barfußpfad Ötisheim","leisure":"barefoot","highway":"path"}],

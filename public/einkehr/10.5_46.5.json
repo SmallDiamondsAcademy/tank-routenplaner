@@ -1,0 +1,20 @@
+[
+["node-13394592559",46.89196,10.50103,{"name":"Restaurant-Bar Luis","amenity":"restaurant","opening_hours":"15:00-24:00"}],
+["node-14079228872",46.89115,10.50221,{"name":"da Francesco","amenity":"restaurant","cuisine":"italian","opening_hours":"PH open; We-Mo 11:00-21:00","diet:vegetarian":"yes","diet:vegan":"no","outdoor_seating":"yes"}],
+["node-3150306311",46.91266,10.86225,{"name":"Cafe 3440","amenity":"cafe","opening_hours":"Mo-Su,PH 09:00-16:00"}],
+["node-389526819",46.91803,10.52436,{"name":"Labaunalm","amenity":"restaurant","opening_hours":"\"Nur im Sommer\""}],
+["node-4420481748",46.9754,10.98876,{"name":"Eugen's Obstlerhütte","amenity":"restaurant","opening_hours":"Mo-Su 09:00-17:00","website":"https://www.obstlerhuette.com/","phone":"+43 5254 2268","addr:street":"Haimbachalm","addr:housenumber":"2","addr:city":"Sölden"}],
+["node-5737087921",46.89328,10.50477,{"name":"Stadelwirt","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Su 16:00-22:00","website":"https://www.stadlwirt.at/","phone":"+43547387710","addr:street":"Nauders","addr:housenumber":"132","addr:city":"Nauders"}],
+["node-603610694",46.9267,10.87998,{"name":"Kristall","amenity":"restaurant","opening_hours":"Mo-Su,PH 09:00-16:00"}],
+["node-603610699",46.92676,10.87984,{"name":"Wildspitze","amenity":"restaurant","opening_hours":"Mo-Su,PH 09:00-16:00"}],
+["node-8415150637",46.96768,10.53783,{"name":"Pfundser Stüberl","amenity":"cafe","opening_hours":"Mo-Su 10:00-23:00"}],
+["node-9264478410",46.96533,10.98338,{"name":"Stabele Alm","amenity":"restaurant","opening_hours":"Mo-Su 09:00-17:00","website":"http://stabelealmsoelden.at","addr:street":"Langeggweg","addr:housenumber":"2","addr:city":"Sölden"}],
+["way-122366124",46.86373,10.71263,{"name":"Gletscherrestaurant Weißsee","amenity":"restaurant","opening_hours":"Mo-Su 08:00-16:30","website":"https://www.kaunertaler-gletscher.at"}],
+["way-142396711",46.97382,10.86909,{"name":"Almbar Hexenkessel","amenity":"restaurant","opening_hours":"Tu-Su 15:00-00:00","addr:street":"Tieflehn","addr:housenumber":"98","addr:city":"St. Leonhard im Pitztal"}],
+["way-142396735",46.97409,10.86898,{"name":"Restaurant-Cafe s'Pfandl","amenity":"restaurant","opening_hours":"Mo-Tu; Th-Su","addr:street":"Tieflehn","addr:housenumber":"76","addr:city":"St. Leonhard im Pitztal"}],
+["way-159749129",46.87911,10.50073,{"name":"Riatschhof","amenity":"restaurant","cuisine":"regional","opening_hours":"We-Mo 12:00+; Tu off","addr:street":"Riatsch","addr:housenumber":"211","addr:city":"Nauders"}],
+["way-51008472",46.87493,10.55063,{"name":"Piengalm","amenity":"restaurant","opening_hours":"\"nur im Sommer geöffnet\"","addr:street":"Piengalpe","addr:housenumber":"235","addr:city":"Nauders"}],
+["way-51040854",46.96863,10.98521,{"name":"Gampe Thaya","amenity":"restaurant","cuisine":"regional","opening_hours":"Tu-Su 09:00-18:30","website":"https://gampethaya.riml.com/","phone":"+43 664 2466246","diet:vegetarian":"yes","addr:street":"Gampealm","addr:housenumber":"1","addr:city":"Sölden"}],
+["way-617649534",46.9586,10.74325,{"name":"Seepanorama Café & Infopoint","amenity":"cafe","opening_hours":"Sa-Su 09:00-17:00","phone":"+436508402469","outdoor_seating":"yes","addr:street":"Kaunertaler Gletscherstraße","addr:city":"Kaunertal"}],
+["way-92100968",46.94114,10.99957,{"name":"Löple Alm","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Su 10:00-17:00","website":"http://www.loeplealm.at","phone":"+43 664 5555447","diet:vegetarian":"yes","addr:street":"Gaislachalm","addr:housenumber":"8","addr:city":"Sölden"}]
+]

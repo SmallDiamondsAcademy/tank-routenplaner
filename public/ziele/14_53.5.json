@@ -53,7 +53,6 @@
 ["relation-12639791",53.64689,14.22411,{"name":"Ahlbecker Seegrund","leisure":"nature_reserve","wikidata":"Q400374","wikipedia":"de:Ahlbecker Seegrund"}],
 ["relation-4471577",53.71544,14.23429,{"name":"Altwarper Binnendünen, Neuwarper See und Riether Werder","leisure":"nature_reserve","wikidata":"Q1970812","wikipedia":"de:Naturschutzgebiet Altwarper Binnendünen, Neuwarper See und Riether Werder","website":"https://www.kreis-vg.de/Landkreis/Naturschutz/Naturschutzgebiete-NSG-/index.php?La=1&object=tx,2164.3614&kat=&kuo=2&sub=0"}],
 ["relation-9153",53.53607,14.11902,{"name":"Großer Koblentzer See","natural":"water","water":"lake","wikidata":"Q1548743","wikipedia":"de:Großer Koblentzer See"}],
-["way-1080517372",53.92151,14.24398,{"name":"Muzeum statków na wodzie","tourism":"museum","historic":"yes","opening_hours":"Mo-Su 10:00-17:00","indoor":"area","fee":"yes"}],
 ["way-1081001519",53.64026,14.01658,{"name":"Heidebad","leisure":"water_park"}],
 ["way-141816142",53.55714,14.30941,{"name":"Pałac Stolec","historic":"castle","castle_type":"palace"}],
 ["way-158294494",53.92395,14.01633,{"name":"Wasserschloss Mellenthin","tourism":"attraction","historic":"castle","castle_type":"stately","wikidata":"Q2551445","wikipedia":"de:Wasserschloss Mellenthin","contact:website":"https://www.wasserschloss-mellenthin.de/"}],
@@ -62,7 +61,6 @@
 ["way-177575871",53.96519,14.13037,{"name":"Usedomer Technikausstellung","tourism":"museum","website":"http://www.usedomer-technikausstellung.de","opening_hours":"10:00-17:00"}],
 ["way-178011493",53.97139,14.14475,{"name":"Hans-Werner-Richter-Haus","tourism":"museum","contact:website":"https://www.kaiserbaeder-auf-usedom.de/","opening_hours":"Jul-Aug: Tu-Fr 10:00-18:00, Sa,Su,PH 12:00-18:00; Sep-Jun: Tu-Fr 10:00-16:00, Sa,Su,PH 12:00-16:00"}],
 ["way-178149277",53.65181,14.28446,{"name":"Jezioro Myśliborskie Wielkie / Großer Mützelburger See","natural":"water","water":"lake","wikidata":"Q828452","wikipedia":"pl:Jezioro Myśliborskie Wielkie"}],
-["way-178149278",53.64891,14.30037,{"name":"Jezioro Myśliborskie Małe","natural":"water","water":"lake","wikidata":"Q11726593","wikipedia":"pl:Jezioro Myśliborskie Małe"}],
 ["way-179416131",53.94556,14.17843,{"name":"Ostseetherme","leisure":"water_park","website":"https://www.ostseetherme-usedom.de/","opening_hours":"Mo-Sa 10:00-21:00; Su 10:00-20:00"}],
 ["way-180053433",53.98283,14.11083,{"name":"Mümmelkensee","leisure":"nature_reserve","wikidata":"Q58188020","wikipedia":"de:Mümmelkensee"}],
 ["way-226052320",53.69229,14.25133,{"name":"Schloss Rieth","tourism":"apartment","historic":"castle","castle_type":"manor"}],
@@ -95,5 +93,6 @@
 ["way-78143265",53.66347,14.10774,{"name":"Schwimmhalle","leisure":"sports_centre","sport":"swimming"}],
 ["way-932746286",53.89869,14.19204,{"name":"Zerninsee-Senke","leisure":"nature_reserve","wikidata":"Q58219070","wikipedia":"de:Zerninsee-Senke"}],
 ["way-933128908",53.88596,14.20678,{"name":"Golm","leisure":"nature_reserve","wikidata":"Q61314828"}],
-["way-955616985",53.53607,14.11686,{"name":"Großer Koblentzer See","leisure":"nature_reserve","wikidata":"Q1970985","wikipedia":"de:Naturschutzgebiet Großer Koblentzer See"}]
+["way-955616985",53.53607,14.11686,{"name":"Großer Koblentzer See","leisure":"nature_reserve","wikidata":"Q1970985","wikipedia":"de:Naturschutzgebiet Großer Koblentzer See"}],
+["way-9667937",53.63072,14.40554,{"name":"Karpino","natural":"water","water":"lake","wikidata":"Q11736527","wikipedia":"pl:Karpino (jezioro w powiecie polickim)"}]
 ]

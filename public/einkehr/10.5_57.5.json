@@ -1,0 +1,21 @@
+[
+["node-1350625399",57.72567,10.59774,{"name":"Iscaféen","amenity":"cafe","opening_hours":"Tu-Su 11:00-18:00; Mo off"}],
+["node-1381017308",57.71929,10.58817,{"name":"Aavangs Fiskehus Grill","amenity":"restaurant","cuisine":"seafood","opening_hours":"Mo-Fr 09:30-17:30; Sa 09:00-14:00; Su off","website":"http://www.aavangsfiskehus.dk/","phone":"+45 98441433","outdoor_seating":"yes"}],
+["node-14309791974",57.71971,10.58966,{"name":"Restaurant Fyrtårnet","amenity":"restaurant","cuisine":"a_la_carte","opening_hours":"12:00-15:00;17:30-22:00; Dec 24-Dec 25 off; Dec 31-Jan 01 off","website":"https://maskinrummet-skagen.dk/mad-drikke/"}],
+["node-2553978421",57.72276,10.58751,{"name":"Skagen Bio","amenity":"cinema","website":"https://www.skagenbio.dk/","phone":"+45 81 11 60 12"}],
+["node-4045448899",57.72776,10.52179,{"name":"Ruths Strandhotel Cafe","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Jun-Aug"}],
+["node-4045448900",57.72689,10.52151,{"name":"Ruths Gourmet","amenity":"restaurant","cuisine":"gourmet","opening_hours":"18:00+; Jan,Feb,Mar,Apr,Oct,Nov,Dec Su-Th off; May,Jun,Sep Mo-We off; Jul-Aug Su-Mo off; Dec 18-31 off","website":"https://www.ruths-hotel.dk/en/restaurant/ruths-gourmet-restaurant/","phone":"+45 98441124"}],
+["node-4045448901",57.72701,10.52155,{"name":"Ruths Hotel Brasseriet","amenity":"cafe","cuisine":"regional","opening_hours":"12:00-21:00; Fr-Sa 12:00-22:00; Jun 20-Aug 20 12:00-22:00","website":"https://www.ruths-hotel.dk/en/restaurant/ruths-brasserie/"}],
+["node-4176560996",57.71764,10.58479,{"name":"Spisehuset Skagen","amenity":"restaurant","cuisine":"danish","opening_hours":"11:00-20:00","website":"https://spisehusetskagen.dk/","phone":"+45 98442624"}],
+["node-4176560998",57.72128,10.58961,{"name":"Firenze","amenity":"restaurant","cuisine":"pizza","opening_hours":"12:00-22:30","website":"https://www.firenze-skagen.dk/","phone":"+45 98451922","outdoor_seating":"yes"}],
+["node-4176561000",57.71859,10.58693,{"name":"Pakhuset Fiskerestauranten","amenity":"restaurant","cuisine":"seafood","opening_hours":"11:00-24:00","website":"https://pakhuset-skagen.dk/cgi-bin/hovedmenu.pl?knap=Fiskerestaurant","phone":"+45 98442000"}],
+["node-4177304423",57.7212,10.59125,{"name":"Bodilles Kro","amenity":"restaurant","opening_hours":"Mo-We 16:00-22:00; Th-Sa 12:00-22:00; Su 16:00-21:30","website":"https://www.bodilleskro.dk/","phone":"+45 98443300"}],
+["node-4177304428",57.72127,10.58927,{"name":"Juicy & Pizza","amenity":"restaurant","cuisine":"italian","opening_hours":"12:00-21:00; Fr-Sa 12:00-21:30; Su 17:00-21:00","website":"https://www.juicyskagen.dk/","phone":"+45 44409865","diet:vegetarian":"yes","outdoor_seating":"pedestrian_zone"}],
+["node-4177304429",57.72197,10.58873,{"name":"Jacobs Cafe & Bar","amenity":"cafe","opening_hours":"10:00-21:00","website":"https://www.jakobscafe.dk/","outdoor_seating":"yes"}],
+["node-4191841706",57.72486,10.59834,{"name":"Brøndums Hotel Restaurant","amenity":"restaurant","opening_hours":"11:30-17:00,18:00-21:00","website":"https://www.broendums-hotel.dk/restaurant/","phone":"+45 98441055","outdoor_seating":"yes"}],
+["node-441937195",57.73978,10.63382,{"name":"De 2 Have","amenity":"restaurant","cuisine":"cool_climate_kitchen","opening_hours":"Apr-Aug \"season approximate\"","website":"https://restaurantde2have.dk/","phone":"+45 60240256","outdoor_seating":"yes"}],
+["node-4458442830",57.71629,10.57525,{"name":"Kystmuseet Skagen Cafe","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Nov-Mar Tu-Sa 11:00-15:00; Apr-Jun Mo-Fr 10:00-16:00; Apr-Jun PH,Sa 11:00-16:00; Jul Mo-Fr 10:00-16:00; Jul Sa,Su 11:00-16:00; Aug-Oct Mo-Fr 10:00-16:00; Aug-Oct Sa 11:00-16:00","diet:vegetarian":"yes","diet:vegan":"no","outdoor_seating":"yes"}],
+["node-4776934525",57.72225,10.58726,{"name":"Luna","amenity":"restaurant","cuisine":"italian","opening_hours":"11:00+; Su off","phone":"+45 53706535","outdoor_seating":"yes"}],
+["node-488536722",57.71924,10.58879,{"name":"Skagen Fiskerestaurant","amenity":"restaurant","cuisine":"seafood","opening_hours":"\"seasonal, mostly in summer\"","website":"https://skagenfiskerestaurant.dk/","phone":"+45 98443544","outdoor_seating":"terrace"}],
+["way-522063805",57.72567,10.56962,{"name":"SkawBowl","leisure":"bowling_alley","sport":"10pin","website":"https://skawbowling.dk/"}]
+]

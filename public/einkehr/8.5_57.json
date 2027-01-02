@@ -1,0 +1,8 @@
+[
+["node-1779101015",57.03961,8.97404,{"name":"Vesløs Kro","amenity":"restaurant","cuisine":"regional","opening_hours":"Tu-Su 12:00+","website":"https://www.vesloeskro.dk/f","phone":"+45 97993600"}],
+["node-4152315432",57.10935,8.66711,{"name":"Café Terrassen","amenity":"cafe","opening_hours":"Mo-Su,PH 08:00-20:00"}],
+["node-4152315435",57.11624,8.60727,{"name":"Hotel Hanstholm Restaurant","amenity":"restaurant","cuisine":"regional","opening_hours":"17:00-21:00; Su off","website":"https://www.hotelhanstholm.dk/da/hotellet/restaurant","phone":"+45 97961044"}],
+["node-4191728879",57.03003,8.84833,{"name":"Spisehuset Thy","amenity":"restaurant","cuisine":"regional","opening_hours":"17:30+; Su-Mo off; week 07 off; week 08 off; week 29 off; week 30 off; Dec 23-25 off; Dec 27-30 off","website":"https://www.spisehusetthy.dk/","phone":"+45 97997003"}],
+["node-4204356989",57.11662,8.59396,{"name":"Hanstholm Madbar","amenity":"cafe","cuisine":"seafood","opening_hours":"12:00-22:00; Mo-We off","website":"http://www.hanstholmmadbar.dk/","phone":"+45 81711912"}],
+["way-397098264",57.12207,8.60502,{"name":"Det Gamle Røgeri","amenity":"restaurant","cuisine":"fish;seafood","opening_hours":"Mo-Su 10:00-18:30","website":"http://roegeriet.dk/hanstholm/","phone":"+45 23461353","outdoor_seating":"yes"}]
+]

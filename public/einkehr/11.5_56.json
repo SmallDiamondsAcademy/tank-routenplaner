@@ -1,0 +1,6 @@
+[
+["node-13893900684",56.01274,11.96403,{"name":"Spisehuset Liseleje","amenity":"restaurant","cuisine":"spanish","opening_hours":"12:00-22:00"}],
+["node-1834676615",56.01295,11.96859,{"name":"Lisestuen","amenity":"cafe","cuisine":"burger","opening_hours":"11:00-24:00"}],
+["node-4673252626",56.00718,11.98578,{"name":"Maku","amenity":"cafe","cuisine":"burger;steak","opening_hours":"16:00-21:30; Fr-Sa 16:00-22:00; Su 14:00-21:30","website":"https://www.maku.dk/","phone":"+45 26498543"}],
+["node-7687781440",56.01284,11.96732,{"name":"Michaels","amenity":"cafe","cuisine":"coffee_shop;sandwich","opening_hours":"10:00-17:00","website":"https://www.michaels-liseleje.dk/","phone":"+45 48482121","outdoor_seating":"yes"}]
+]

@@ -8,7 +8,6 @@
 ["node-1721667122",46.56914,14.70744,{"shop":"farm","nahe":"St. Stefan/Šteben"}],
 ["node-5035742617",46.60771,14.58051,{"name":"Bauernmarkt","amenity":"marketplace","opening_hours":"Tu, Fr 16:00-22:00","nahe":"Klopein"}],
 ["node-5624492891",46.72531,14.51836,{"name":"Krall vlg. Staudacher","operator":"Johann Krall","shop":"farm","opening_hours":"24/7","nahe":"Hausdorf"}],
-["node-6272041934",46.58951,14.86666,{"name":"EKOLOŠKO UGLAŠENA KMETIJA ZVONIK","shop":"farm","addr:street":"Jamnica","addr:housenumber":"2","addr:city":"Jamnica"}],
 ["node-7728564528",46.8391,14.8463,{"name":"Haus der Region","craft":"winery","nahe":"Wolfsberg"}],
 ["node-8849224520",46.92483,14.74036,{"amenity":"vending_machine","vending":"eggs","nahe":"Kliening"}],
 ["node-8911050019",46.99893,14.78258,{"name":"Wurmfarm","shop":"farm","organic":"only","website":"https://www.diewurmfarm.at/","email":"office@diewurmfarm.at","addr:street":"Wartkogel","addr:housenumber":"14","addr:city":"Bad St. Leonhard im Lavanttal"}],

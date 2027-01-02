@@ -67,7 +67,7 @@
 ["node-12618150479",47.37504,9.89594,{"name":"Michl‘s Edelbrände und Liköre","craft":"distillery","nahe":"Reuthe"}],
 ["node-12623507934",47.28011,9.8911,{"name":"Bauernmarkt","amenity":"marketplace","opening_hours":"Fr 13:30-17:30","nahe":"Damüls"}],
 ["node-12672804345",47.25143,9.65197,{"name":"BIO-BOX","operator":"Sunnahof","shop":"farm","vending":"food;drinks;eggs","description":"Eier, Saft, Wurst","payment:cash":"only","nahe":"Übersaxen"}],
-["node-12724260669",47.12571,9.5158,{"name":"Kainers Stutenmilch","shop":"farm","nahe":"Vaduz"}],
+["node-12724260669",47.12571,9.5158,{"name":"Kainers Stutenmilch","shop":"farm","nahe":"Sevelen"}],
 ["node-12773108489",47.38285,9.62393,{"name":"Hof Kurer zum Krummensee","operator":"M. Kurer","shop":"farm","organic":"no","opening_hours":"Mo-Su 09:00-18:00","addr:street":"Krummenseesiedlungsstrasse","addr:housenumber":"49","addr:city":"Balgach"}],
 ["node-12815056753",47.37114,9.63801,{"name":"bioritz","shop":"farm","description":"Erdbeeren, Spargel (Truthahnfleisch auf Bestellung), Öffnungszeiten saisonal unterschiedlich","website":"https://www.bioritz.ch/","phone":"+41 71 7331150","email":"ritz@bioritz.ch","addr:street":"Rheinhofstrasse","addr:housenumber":"45","addr:city":"Diepoldsau","payment:cash":"yes"}],
 ["node-12842418293",47.38963,9.66658,{"name":"Schmitterhof Verkaufsstand","operator":"F. Kummer","shop":"farm","website":"https://schmitterhof.ch","phone":"+41 71 733 11 55","addr:street":"Alpstrasse","addr:housenumber":"50","addr:city":"Diepoldsau"}],
@@ -146,7 +146,6 @@
 ["node-5516222608",47.47474,9.72002,{"name":"Dietrich Vorarlberger Kostbarkeiten","operator":"Richard Dietrich KG","shop":"farm","description":"Schnaps, Riebelmais, Most, Cidre, Saft, Müsli, Pfannen, …","opening_hours":"Mo, We, Fr 09:00-17:00; Sa 09:00-12:00","website":"https://dietrich-kostbarkeiten.at","contact:phone":"+43 5574 639 29","contact:email":"info@dietrich-kostbarkeiten.at","addr:street":"Lerchenauerstraße","addr:housenumber":"45","addr:city":"Lauterach"}],
 ["node-5839055542",47.15757,9.81624,{"name":"Bio-Bauernladen Fini Larcher","operator":"Fini Larcher","shop":"farm","organic":"only","opening_hours":"Mo-Sa 09:00-13:00; Tu,Fr 14:00-19:00","contact:phone":"+43 699 10369745","nahe":"Bludenz"}],
 ["node-6184252808",47.4796,9.72671,{"name":"Ludescher's Lädele","shop":"farm","addr:street":"Klosterstraße","addr:housenumber":"22","addr:city":"Lauterach"}],
-["node-6522722543",47.2137,9.52212,{"name":"Destillerie Steinauer","craft":"winery","addr:street":"Alemannenstrasse","addr:housenumber":"1","addr:city":"Eschen"}],
 ["node-6694679546",47.45729,9.96128,{"name":"Käseautomat","amenity":"vending_machine","vending":"cheese","opening_hours":"24/7","payment:cash":"yes","payment:coins":"yes","nahe":"Hittisau"}],
 ["node-7126251554",47.02636,9.5165,{"name":"Weinbau Jan Adank","craft":"winery","website":"https://www.adank-weinbau.ch/","nahe":"Fläsch"}],
 ["node-7213724552",47.26891,9.6413,{"name":"Shop Rankweil: Destillerie Harald Keckeis","shop":"alcohol","opening_hours":"Fr 14:00-18:00","website":"https://destillerie-keckeis.at/shop-rankweil/","contact:phone":"+43 664 1138868","contact:email":"harald@​destillerie-keckeis.at","addr:street":"Sigmund-Nachbauer-Straße","addr:housenumber":"9","addr:city":"Rankweil"}],
@@ -201,8 +200,5 @@
 ["way-480617796",47.49231,9.95363,{"name":"Alpkäserei Gmeiner","shop":"farm","produce":"cheese","addr:street":"Latschenbühl","addr:housenumber":"88","addr:city":"Riefensberg"}],
 ["way-488114545",47.02293,9.51264,{"name":"Weingut Gantenbein","craft":"winery","addr:street":"Rüfibündtli","addr:housenumber":"6","addr:city":"Fläsch"}],
 ["way-618193342",47.31373,9.67316,{"name":"Fraxner Schnapsatelier","craft":"distillery","opening_hours":"\"Nach telefonischer Vereinbarung\"","website":"https://schnapsatelier.at/","phone":"+43 664 39 61 59 6","addr:street":"Unterdorf","addr:city":"Fraxern"}],
-["way-78255420",47.26821,9.64108,{"name":"Destillerie Harald Keckeis","craft":"distillery","website":"https://www.destillerie-keckeis.at/","addr:street":"Torkelgässele","addr:housenumber":"3","addr:city":"Rankweil"}],
-["way-977906758",47.25222,9.53487,{"name":"Bangshof Ruggell","shop":"farm","addr:street":"Fallagass","addr:housenumber":"41","addr:city":"Ruggell"}],
-["way-979553879",47.21782,9.51827,{"name":"Weingut Castellum","operator":"Hubert Gstöhl","craft":"winery","website":"https://castellum.li/","addr:street":"Gastelun","addr:housenumber":"16","addr:city":"Eschen"}],
-["way-984438215",47.20664,9.5482,{"name":"Harry Zech Weinbau","craft":"winery","addr:street":"Vorarlberger-Strasse","addr:housenumber":"5","addr:city":"Schaanwald"}]
+["way-78255420",47.26821,9.64108,{"name":"Destillerie Harald Keckeis","craft":"distillery","website":"https://www.destillerie-keckeis.at/","addr:street":"Torkelgässele","addr:housenumber":"3","addr:city":"Rankweil"}]
 ]

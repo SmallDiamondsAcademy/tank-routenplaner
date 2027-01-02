@@ -261,7 +261,7 @@
 ["way-94714324",53.23381,6.7137,{"name":"Lageland","leisure":"ice_rink","sport":"ice_skating"}],
 ["way-95059968",53.16001,6.85926,{"name":"IJsbaan Zuidbroek","leisure":"ice_rink"}],
 ["way-95060799",53.19475,6.87675,{"name":"IJsbaan Noordbroek","leisure":"ice_rink","website":"https://www.facebook.com/IJsverenigingNoordbroek","sport":"ice_skating"}],
-["way-953574587",53.13372,6.56324,{"name":"Museum De Buitenplaats","tourism":"museum","wikidata":"Q1888033","wikipedia":"nl:Museum De Buitenplaats","website":"https://dmdebuitenplaats.nl/","opening_hours":"Tu-Sa,SH 11:00-17:00; Dec 25, Jan 1 off"}],
+["way-953574587",53.13372,6.56324,{"name":"Drents Museum De Buitenplaats","tourism":"museum","wikidata":"Q1888033","wikipedia":"nl:Museum De Buitenplaats","website":"https://dmdebuitenplaats.nl/","opening_hours":"Tu-Su,SH 11:00-17:00; Dec 25, Jan 01 off"}],
 ["way-956642547",53.14851,6.81546,{"name":"Adriaan Tripbos","leisure":"nature_reserve","wikidata":"Q133170913","website":"https://www.staatsbosbeheer.nl/uit-in-de-natuur/locaties/oude-veenkolonien/"}],
 ["way-96037414",53.17505,6.96484,{"name":"Hertenkamp Scheemda","tourism":"zoo","zoo":"enclosure"}],
 ["way-962631608",53.19507,6.99965,{"name":"IJsbaan Eigen Kracht","leisure":"ice_rink","website":"http://www.ijsverenigingeigenkracht.nl","opening_hours":"13:00-21:00","sport":"ice_skating"}],

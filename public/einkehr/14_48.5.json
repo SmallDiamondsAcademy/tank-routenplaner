@@ -1,0 +1,16 @@
+[
+["node-11748170785",48.55745,14.47764,{"name":"Palermo Pizzaria","amenity":"restaurant","cuisine":"italian","opening_hours":"Mo-Su 11:00-22:00; Tu off","phone":"+43794920159","outdoor_seating":"yes","addr:street":"Marktplatz","addr:housenumber":"10","addr:city":"Rainbach im Mühlkreis"}],
+["node-2940868746",48.5756,14.04042,{"name":"Spezerei","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo,Tu,Th-Sa 09:00-14:00, PH 09:00-22:00, Mo,Tu,Th-Sa 17:00-24:00","website":"https://www.schneiders-spezerei.at/"}],
+["node-3315486561",48.57572,14.03982,{"name":"Cafe Risano","amenity":"cafe","opening_hours":"Fr-Tu 08:00-12:00,17:00-24:00, Th 17:00-24:00"}],
+["node-3315585848",48.57559,14.04052,{"name":"Marktcafe","amenity":"cafe","cuisine":"ice_cream","opening_hours":"We-Mo 07:00-14:00,16:30-23:30","outdoor_seating":"yes"}],
+["node-3315585850",48.57508,14.04208,{"name":"Kirchenwirt","amenity":"restaurant","opening_hours":"Mo-Tu 09:30-22:00, Fr-Su 09:30-22:00","phone":"+43 677 61639754"}],
+["node-618630407",48.51421,14.20127,{"name":"Gasthof Pension Annahof","amenity":"restaurant","cuisine":"regional","opening_hours":"We-Fr 11:00-14:00, We-Fr 17:00-21:00, Sa-Su 11:00-21:00","website":"https://www.annahof-kastner.at/","outdoor_seating":"yes"}],
+["node-6517883734",48.65404,14.00662,{"name":"Haagerhof","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Th 15:00-20:30; Fr-Sa 11:30-20:30; Su,PH 11:00-20:00, Mo-Su,PH 07:30-10:00 \"reservation required\"","website":"https://www.haagerhof.com/"}],
+["way-100152587",48.54756,14.02947,{"name":"Gasthaus Teufelmühle","amenity":"restaurant","cuisine":"regional","opening_hours":"Th-Sa 11:00-21:00; Su,PH 11:00-20:00","website":"https://wirtshaus-teufelmuehle.eatbu.com/?lang=de","addr:housenumber":"15","addr:city":"Auberg"}],
+["way-125682945",48.52196,14.294,{"name":"Kastner","amenity":"cafe","opening_hours":"Mo-Su,PH 07:30-18:30","addr:street":"Hauptplatz","addr:housenumber":"26","addr:city":"Bad Leonfelden"}],
+["way-125696672",48.5226,14.2941,{"name":"Leonfeldner Hof","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Su 06:30-22:00","website":"https://www.leonfeldner-hof.at/","addr:street":"Hauptplatz","addr:housenumber":"8","addr:city":"Bad Leonfelden"}],
+["way-125696673",48.52274,14.29345,{"name":"Hewal","amenity":"restaurant","cuisine":"italian","opening_hours":"Tu-Fr 11:00-22:00; Sa 11:00-21:30; Su 11:00-21:00","contact:phone":"+43 7213 61147","addr:street":"Hauptplatz","addr:housenumber":"4","addr:city":"Bad Leonfelden"}],
+["way-125748860",48.52122,14.29626,{"name":"Pizza & Kebap Haus","amenity":"restaurant","cuisine":"kebab","opening_hours":"Mo-Fr 10:00-22:00; Su,PH 11:00-22:00","addr:street":"Linzer Straße","addr:housenumber":"13","addr:city":"Bad Leonfelden"}],
+["way-125750746",48.52266,14.2914,{"name":"Kinotreff Leone","amenity":"cinema","opening_hours":"\"je nach Kinoprogramm\"","website":"https://www.kinotreff.at/","addr:street":"Kurhausstraße","addr:housenumber":"75","addr:city":"Bad Leonfelden"}],
+["way-131411696",48.5214,14.49209,{"name":"Bockauwirt","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo 10:00-15:00; Th-Sa 10:00-23:00; Su 10:00-20:00; PH 10:00-15:00","addr:street":"Pfadfinderweg","addr:housenumber":"1","addr:city":"Freistadt"}]
+]

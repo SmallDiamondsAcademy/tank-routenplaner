@@ -1,0 +1,8 @@
+[
+["node-11152433986",49.87337,4.88349,{"name":"Adagio","amenity":"restaurant","cuisine":"pizza;pasta","opening_hours":"Tu-Su 11:00-14:30,18:00-21:30","website":"https://adagio-bohan.com/"}],
+["node-12066555787",49.95104,4.84584,{"name":"Chalet de la Tour","amenity":"cafe","opening_hours":"PH Mo-Su 11:00-18:00"}],
+["node-12656249522",49.9795,4.93665,{"name":"Pizz & Love","amenity":"restaurant","cuisine":"pizza","opening_hours":"Th-Sa 18:00-22:00; Su 12:00-14:30, 18:00-22:00","website":"https://www.facebook.com/Pizz.and.L0ve/","phone":"+32 472 08 72 35"}],
+["node-8733120693",49.84892,4.96993,{"name":"Auberge d'Alle","amenity":"restaurant","opening_hours":"Mo-Su 18:30-21:00"}],
+["node-9115080842",49.86359,4.88503,{"name":"Au bon vieux temps","amenity":"restaurant","opening_hours":"Tu-Su 09:00-21:00; SH 09:00-21:00","addr:street":"Place Henri de la Lindi","addr:housenumber":"30"}],
+["way-612158412",49.97876,4.93679,{"name":"Cinéma de Gedinne","amenity":"cinema","contact:website":"https://www.cine-gedinne.be","addr:street":"Rue de la Croisette","addr:housenumber":"11","addr:city":"Gedinne"}]
+]

@@ -1,6 +1,4 @@
 [
-["node-10583828633",46.22549,5.99225,{"name":"Engrenages Pays de Gex Thoiry","leisure":"escape_game","website":"http://www.engrenages-escapegame.fr/"}],
 ["way-168517440",46.19424,5.99534,{"name":"Château de Dardagny","historic":"castle","castle_type":"stately","wikidata":"Q2969116"}],
-["way-560230132",46.13791,5.96793,{"name":"Castrum Romain","historic":"ruins","ruins":"castle"}],
-["way-560230828",46.17362,5.97894,{"name":"Château de La Corbière","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q30739854","wikipedia":"fr:Château de La Corbière"}]
+["way-560230132",46.13791,5.96793,{"name":"Castrum Romain","historic":"ruins","ruins":"castle"}]
 ]

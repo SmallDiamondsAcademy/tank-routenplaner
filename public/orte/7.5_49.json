@@ -26,8 +26,6 @@
 ["node-8059687355",49.11148,7.85908,{"name":"Linsenbühler Hof","operator":"Dirk Eichberger","shop":"farm","description":"Schafskäse, Schaf- und Lammprodukte","opening_hours":"Fr 15:00-18:00; Sa 09:00-13:00","website":"http://www.linsenbühlerhof.de","phone":"+49 6398 449","addr:street":"Hauptstraße","addr:housenumber":"28","addr:city":"Erlenbach bei Dahn"}],
 ["node-9322059687",49.24388,7.50609,{"name":"Isemann","shop":"farm","description":"Getreideprodukte, Mehl","organic":"yes","nahe":"Rieschweiler"}],
 ["node-963046046",49.03912,7.99051,{"name":"Obst und Weinhof Michael Fischer","shop":"farm","website":"https://www.schweighofen.de/html/fischer_michael.html","addr:street":"Hauptstraße","addr:housenumber":"12","addr:city":"Schweighofen"}],
-["way-167268642",49.03097,7.95298,{"name":"Caves de Wissembourg","operator":"Compagnie Française des Grands Vins","craft":"winery","nahe":"Wissembourg"}],
-["way-167269860",49.03122,7.95195,{"name":"Caves de Wissembourg","operator":"Compagnie Française des Grands Vins","craft":"winery","nahe":"Wissembourg"}],
 ["way-210223999",49.10694,7.99626,{"name":"Weingut Hitziger","craft":"winery","landuse":"farmyard","contact:website":"https://www.weingut-hitziger.de/","contact:phone":"+49 6343 1710","nahe":"Bad Bergzabern"}],
 ["way-301814532",49.05106,7.95164,{"name":"Weingut Grimm GbR","operator":"Andreas Grimm, Nina Grimm","craft":"winery","opening_hours":"Sa 10:00-16:00","website":"https://weingutgrimm.de","phone":"+49 6342 7106","email":"info@weingutgrimm.de","addr:street":"Paulinerstraße","addr:housenumber":"3","addr:city":"Schweigen-Rechtenbach"}],
 ["way-362973019",49.07352,7.97092,{"name":"Weinstube Emil Wissing","craft":"winery","addr:street":"Weinstraße","addr:housenumber":"2","addr:city":"Oberotterbach"}],

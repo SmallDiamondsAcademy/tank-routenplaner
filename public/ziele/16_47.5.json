@@ -101,7 +101,6 @@
 ["node-793654310",47.83066,16.01409,{"name":"Kleine Kanzel","tourism":"viewpoint","natural":"peak"}],
 ["node-825235613",47.83792,16.10983,{"name":"Sauriermuseum","tourism":"museum","opening_hours":"24/7","fee":"no"}],
 ["node-825280482",47.81515,16.10985,{"name":"Aussicht - Kalksteinbrucch","tourism":"viewpoint","amenity":"bench"}],
-["node-8271880476",47.66006,16.49443,{"name":"Havas-bérc","natural":"peak","wikidata":"Q26232331"}],
 ["node-844655554",47.93849,16.02904,{"name":"Waxeneck","natural":"peak","wikidata":"Q2552941"}],
 ["node-844749051",47.9189,16.01147,{"name":"Geyerstein","tourism":"viewpoint","natural":"cliff"}],
 ["node-850159598",47.8338,16.16077,{"name":"Blickplatz Blumberg","tourism":"viewpoint"}],
