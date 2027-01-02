@@ -1,6 +1,6 @@
 # Holt einmal im Monat die Ladesäulen für „Laden und genießen“ und legt sie als kleine Dateien in public/laden/ ab.
 # Deutschland: Ladesäulenregister der Bundesnetzagentur (Bundesnetzagentur.de, CC BY 4.0).
-# Nachbarländer: OpenStreetMap über download.geofabrik.de, © OpenStreetMap-Mitwirkende (ODbL).
+# Nachbarländer und Großbritannien: OpenStreetMap über download.geofabrik.de, © OpenStreetMap-Mitwirkende (ODbL).
 name: Ladesäulen erneuern
 
 on:
@@ -36,7 +36,7 @@ jobs:
       - name: Nachbarländer laden und filtern
         run: |
           cd /tmp/laden
-          for land in netherlands belgium luxembourg austria switzerland denmark; do
+          for land in netherlands belgium luxembourg austria switzerland denmark united-kingdom; do
             curl -fsSL --retry 3 -A 'goldroute-kartendaten' -o land.pbf "https://download.geofabrik.de/europe/$land-latest.osm.pbf"
             osmium tags-filter --no-progress -O -o klein.pbf land.pbf nwr/amenity=charging_station
             rm land.pbf
