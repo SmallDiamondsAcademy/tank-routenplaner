@@ -15,7 +15,7 @@ export const BEREICHE = {
     titel: 'Deine Lieblinge', kurz: 'Lieblingsziele und Strecken mit einem Tipp',
     satz: 'Orte und Wege, die du oft fährst, musst du nur einmal eingeben.',
     schritte: ['„Lieblingsziel hinzufügen“ antippen oder das Herz bei einem Hof, Markt oder Ausflugsziel.', 'Fester Start dabei? Start und Ziel eintragen, dann „Strecke merken“.', 'Ab jetzt genügt ein Tipp, und die App plant mit frischen Preisen.'],
-    tipp: 'Du kannst den Namen auch ansagen: „Zur Arbeit“ oder „Zu Oma“. Gemerkt wird alles nur auf diesem Gerät.',
+    tipp: 'Nicht mehr gebraucht? „Löschen“ antippen. Den Namen kannst du auch ansagen: „Zur Arbeit“. Gemerkt wird alles nur auf diesem Gerät.',
     anker: 'strecken', braucht: '#strecken', los: { tab: 'route', ziel: '#plan' },
   },
   live: {

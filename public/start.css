@@ -51,7 +51,7 @@ body[data-ansicht="start"].winter .top {
 .vorhaben:first-child .vh-text > span { color: rgba(244, 239, 227, .78); font-size: .9rem; }
 .vorhaben:first-child .vh-pfeil { display: block; color: var(--gold); }
 .kennt-dich .vorhaben:first-child .vh-zuletzt { display: block; font-size: .78rem; font-weight: 600; color: var(--gold); }
-.kennt-dich .vorhaben:first-child .vh-ziel { display: flex; gap: .55rem; padding: 0 1.15rem 1.2rem; }
+.vorhaben:first-child .vh-ziel { display: flex; gap: .55rem; padding: 0 1.15rem 1.2rem; }
 .vh-ziel label { min-width: 0; }
 .vh-weiter { flex: none; display: grid; place-items: center; width: 52px; min-height: 52px; background: var(--gold); color: var(--on-gold); }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -131,6 +131,6 @@ body[data-ansicht="start"].winter .top {
   .vh-knopf { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.1rem; padding: 1.35rem 1.3rem; }
   .vorhaben:first-child .vh-knopf { padding: 1.6rem 1.7rem; }
   .vorhaben:first-child .vh-text strong { font-size: 1.7rem; }
-  .kennt-dich .vorhaben:first-child .vh-ziel { padding: 0 1.7rem 1.6rem; }
+  .vorhaben:first-child .vh-ziel { padding: 0 1.7rem 1.6rem; }
   #tour, #markt, #genuss, #ueberraschung, #ub-ergebnis { scroll-margin-top: 5.5rem; }
 }

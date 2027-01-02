@@ -1,3 +1,4 @@
+import { zeigeTeil } from './beutezug.js';
 import './karte-popup.js';
 import { showHoflaeden, hoefeDerRoute } from './hoflaeden.js';
 import { setupEinkaufFrage } from './einkauf-frage.js';
@@ -100,6 +101,16 @@ window.addEventListener('tankplaner:verbrauch', (e) => {
   updateAutoInfo();
   if (!liveActive() && !planning && !$('#result').hidden && form.elements.start.value && form.elements.end.value) form.requestSubmit();
 });
+// Kraftstoff und Größe angetippt (fahrzeug.js): in Mein Auto übernehmen, das Übrige (Name, Anhänger) bleibt.
+window.addEventListener('tankplaner:fahrzeug', (e) => {
+  for (const [k, v] of Object.entries(e.detail)) form.elements[k].value = String(v);
+  form.elements.fuel.dispatchEvent(new Event('change', { bubbles: true })); // speichert und richtet die Anzeige ein
+  const ampel = $('#ampel-fuel');
+  if (e.detail.fuel !== 'elektro' && ampel.value !== e.detail.fuel) { ampel.value = e.detail.fuel; ampel.dispatchEvent(new Event('change')); }
+  const alarm = $('#alarm-form')?.elements.fuel;
+  if (alarm && e.detail.fuel !== 'elektro') alarm.value = e.detail.fuel;
+  if (!liveActive() && !planning && !$('#result').hidden && form.elements.start.value && form.elements.end.value) form.requestSubmit();
+});
 form.addEventListener('input', updateAutoInfo);
 form.addEventListener('input', renderMerken);
 form.addEventListener('change', (e) => {
@@ -145,12 +156,17 @@ window.addEventListener('tankplaner:strecke', async (e) => {
   if (end.value !== s.nach || planning) return;
   form.requestSubmit(form.querySelector(los ? '[data-losfahren]' : '.nur-planen'));
 });
+$('#stations-mehr').addEventListener('click', () => { $('#stations').classList.add('alle'); $('#stations-mehr').hidden = true; });
 $('#share-btn').addEventListener('click', shareTrip);
 $('#share-copy').addEventListener('click', copyTripLink);
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
 
+// Falsche Zahl in einem zugeklappten Bereich: aufklappen, sonst passiert beim Antippen scheinbar nichts.
+form.addEventListener('invalid', (e) => {
+  for (let d = e.target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+}, true);
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   // Ton muss schon beim Antippen freigeschaltet werden (iPhone), also vor der Standortabfrage.
@@ -456,6 +472,7 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
     $('#nl').hidden = true;
     $('#stations-title').hidden = true;
     $('#stations').innerHTML = '';
+    $('#stations-mehr').hidden = true;
     renderLadeplan(prices);
     renderMap(route, (prices.ladeplan?.stopps || []));
     return;
@@ -510,6 +527,10 @@ function renderStations({ stations, nlStations = [], referencePrice, rangeKm }) 
   $('#stations-title').textContent = rangeKm != null
     ? `Beste Tankstellen mit ${rangeKm.toLocaleString('de-DE')} km Restreichweite`
     : 'Günstigste Tankstellen auf der Strecke';
+  // Die drei besten genügen meistens, der Rest klappt auf.
+  $('#stations').classList.remove('alle');
+  $('#stations-mehr').hidden = all.length <= 3;
+  $('#stations-mehr').textContent = `Alle ${Math.min(20, all.length)} Tankstellen zeigen`;
   $('#stations').innerHTML = all.slice(0, 20).map((s, i) => `
     <li class="station${s.reachable === false ? ' unreachable' : ''}${i === 0 && s.reachable !== false ? ' is-best' : ''}">
       <div class="st-price">
@@ -830,7 +851,7 @@ async function renderEinkaufTeaser(start, end) {
       <div class="actions"><button type="button" class="ghost compact" data-go-einkauf="tipps">Einkaufstipps ansehen</button></div>`;
   }
   el.hidden = false;
-  el.querySelector('[data-go-einkauf]')?.addEventListener('click', () => showTab('einkauf'));
+  el.querySelector('[data-go-einkauf]')?.addEventListener('click', () => { zeigeTeil('holland'); showTab('einkauf'); });
 }
 
 function loadList() {
@@ -960,6 +981,7 @@ function readAuto() {
 function storeAuto() {
   const auto = saveAuto(readAuto());
   $('#auto-intro').hidden = true;
+  $('#auto').classList.remove('neu');
   return auto;
 }
 
@@ -974,11 +996,11 @@ function restoreAuto() {
   f.anhaenger.value = auto.anhaenger || '';
   f.tempo100.checked = Boolean(auto.tempo100);
   f.reifenKmh.value = auto.reifenKmh || '';
-  // Beim ersten Besuch das Auto aufgeklappt zeigen, damit jeder seine Werte einträgt.
-  if (!auto.saved) {
-    $('#auto').open = true;
-    $('#auto-intro').hidden = false;
-  }
+  // Seltenes (Anhänger, Reifen) nur aufgeklappt, wenn etwas davon eingetragen ist.
+  $('#auto-mehr').open = Boolean(auto.anhaenger || auto.reifenKmh || $('#berufsfahrer').checked);
+  // Noch kein Auto eingetragen: nicht gleich alle Felder aufklappen, aber sagen, womit gerechnet wird.
+  $('#auto-intro').hidden = auto.saved;
+  $('#auto').classList.toggle('neu', !auto.saved);
 }
 
 function autoLabel(auto) {

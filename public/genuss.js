@@ -4,6 +4,7 @@
 // Jeder Stopp lässt sich tauschen, weglassen oder ergänzen; die Uhrzeiten rechnet die App jedes Mal neu.
 // Fertige Ausflüge kann man als Geschenkkarte verschicken (geschenk.js), geschenkte ab dem eigenen Start planen.
 // Gespeichert wird nur auf diesem Gerät: eingetippter Startort, Dauer, Tag und Interessen (nie der GPS-Standort).
+import { zeigeTeil } from './beutezug.js';
 import { ARTEN as ERZEUGER, artIcon, artName, ortText } from './hof-arten.js';
 import { ARTEN, DAUER, HOF_ARTEN, PAUSE_MINUTEN, ausflugTage, brauchtZeiten, fernster, planeStopps, planeTag, regionenBei, weitereVorschlaege, zeitenAm } from './genuss-core.js';
 import { bestaetigtSchild, fahrtkosten, oeffnungDeutsch, zeitenText } from './hof-core.js';
@@ -65,11 +66,10 @@ export function setupGenuss() {
       <button type="button" class="ghost compact" data-schenk-ende>Doch für mich selbst planen</button>
     </div>
     <h2 data-nur-selbst><span class="h-icon" aria-hidden="true">🍯</span> Genussrouten ${hilfeKnopf('genuss')}</h2>
-    <p class="meta" data-nur-selbst>Nicht wissen, was man unternehmen soll? Die App stellt dir einen Ausflug zusammen: besondere Hofläden mit Spezialitäten der Region,
-      Hoffesten und Saison-Specials, dazu Aussichtspunkte, Burgen, Museen, Seen und Natur in der Nähe. Als Rundfahrt mit Uhrzeiten, los geht's per Live-Fahrt.</p>
+    <p class="meta" data-nur-selbst>Eine Rundfahrt mit Uhrzeiten: besondere Hofläden, dazu Burgen, Museen, Seen und Aussicht in der Nähe.</p>
     <div id="genuss-geschenk" class="genuss-geschenk" hidden></div>
     <button type="button" class="primary genuss-jetzt" data-nur-selbst data-genuss-jetzt>📍 Was ist jetzt bei mir offen?</button>
-    <p class="meta genuss-oder" data-nur-selbst>Ein Tipp genügt, oder stell dir den Ausflug selbst zusammen:</p>
+    <p class="meta genuss-oder" data-nur-selbst>Oder stell dir den Ausflug selbst zusammen:</p>
     <form id="genuss-form" class="tour-form genuss-form">
       <label>Start und Ziel <input name="start" placeholder="${START_LEER}" autocomplete="street-address" value="${esc(saved.start || '')}"></label>
       <div class="row genuss-start-knoepfe">
@@ -85,6 +85,7 @@ export function setupGenuss() {
         ${Object.entries(WANN).map(([id, t]) => `<label class="hof-check"><input type="radio" name="wann" value="${id}" ${(saved.wann || 'samstag') === id ? 'checked' : ''}> <span>${t}</span></label>`).join('')}
         <label class="genuss-datum" hidden>Datum <input type="date" name="datum" min="${heute}" value="${heute}"></label>
       </fieldset>
+      <details class="genuss-mehr"><summary>Genauer wählen: Ziele, Höfe, Laden</summary>
       <fieldset class="genuss-wahl"><legend>Was magst du unterwegs?</legend>
         ${Object.entries(ARTEN).map(([id, a]) => `<label class="hof-check"><input type="checkbox" name="interesse" value="${id}" ${interessen.has(id) ? 'checked' : ''}> <span>${a.icon} ${esc(a.label)}</span></label>`).join('')}
       </fieldset>
@@ -92,6 +93,7 @@ export function setupGenuss() {
         ${HOF_ARTEN.map((id) => `<label class="hof-check"><input type="checkbox" name="hofart" value="${id}" ${hofArten.has(id) ? 'checked' : ''}> <span>${ERZEUGER[id].icon} ${esc(ERZEUGER[id].mehrere)}</span></label>`).join('')}
       </fieldset>
       <fieldset class="genuss-wahl"><legend>Laden und genießen</legend>${schalterHtml()}</fieldset>
+      </details>
       <button type="submit" class="primary">Genussroute planen</button>
     </form>
     <p id="genuss-status" class="meta" role="status" aria-live="polite"></p>
@@ -134,6 +136,7 @@ export function setupGenuss() {
   // Von der Startseite: Ausflug für sich selbst, ein früherer Geschenk-Modus gilt dann nicht mehr.
   window.addEventListener('tankplaner:ausflug', () => { schenkModus(false); zeigen(); });
   const zeigen = () => {
+    zeigeTeil('genuss');
     document.querySelector('.tab[data-tab="einkauf"]')?.click();
     setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
   };
@@ -637,6 +640,7 @@ function render({ springe = true } = {}) {
     ${ladenHinweisHtml()}`;
   out.hidden = false;
   drawMaps();
+  if (springe) zeigeTeil(out.parentElement.id);
   if (springe) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 

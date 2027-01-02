@@ -10,6 +10,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 // Springen statt Adresse ändern: „#wetter“ in der Adresse würde die Ansicht wechseln.
 $('#strassen-hinweis')?.addEventListener('click', (e) => {
   e.preventDefault();
+  $('#klapp-wetter').open = true;
   $('#wetter').scrollIntoView({ block: 'start' });
 });
 

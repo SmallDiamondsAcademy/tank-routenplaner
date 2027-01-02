@@ -3,6 +3,7 @@
 // Jeder Bereich hat an seiner Überschrift einen eigenen Knopf (data-hilfe), der nur diesen Bereich erklärt.
 // Texte: hilfe-inhalt.js, Bilder: hilfe-bilder.js.
 
+import { zeigeTeil } from './beutezug.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { BEREICHE, plattformVon, sichtbareGruppen, schritteVon } from './hilfe-inhalt.js';
 import { VERLAEUFE, bild } from './hilfe-bilder.js';
@@ -99,6 +100,7 @@ function init() {
       return;
     }
     if (ereignis) { window.dispatchEvent(new CustomEvent(ereignis)); return; }
+    if (ziel) zeigeTeil(ziel.slice(1));
     document.querySelector(`.tab[data-tab="${tab}"]`)?.click();
     const el = ziel && document.querySelector(ziel);
     if (!el) return;

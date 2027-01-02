@@ -1,5 +1,6 @@
 // Startseite: Gruß, „Wie kann ich dich heute unterstützen?“ und sieben Wünsche, die direkt an die richtige Stelle führen.
 // Was man zuletzt gemacht hat, steht beim nächsten Mal groß an erster Stelle. Gemerkt wird das nur auf diesem Gerät.
+import { zeigeTeil } from './beutezug.js';
 import { leseName, tagesgruss } from './spitzname.js';
 import { istSchneezeit } from './schnee-core.js';
 import { silvesterGruss } from './silvester-core.js';
@@ -46,6 +47,7 @@ function los(id) {
 
 function oeffne(id) {
   const v = VORHABEN[id];
+  if (v.ziel) zeigeTeil(v.ziel.slice(1));
   if (v.hash) location.hash = v.hash;
   else if (v.ereignis) window.dispatchEvent(new CustomEvent(v.ereignis));
   else {
