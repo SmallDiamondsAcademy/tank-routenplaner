@@ -95,6 +95,13 @@ export const BEREICHE = {
     tipp: 'Zu neugierig? Tippe ein Päckchen an, dann zeigt es sich sofort.',
     anker: 'ueberraschung', braucht: '#ueberraschung', los: { ereignis: 'tankplaner:ueberraschung' },
   },
+  reise: {
+    titel: 'Urlaub, Dienstreise, Feierabend', kurz: 'Schöne Tage und Abende, wo du gerade bist',
+    satz: 'Sag, wo du bist und wie lange. Die Goldroute füllt deine Tage oder zeigt dir, was alles geht.',
+    schritte: ['Urlaub oder Dienstreise antippen, dann Ort und Tage wählen.', '„Plan vorschlagen“ füllt jeden Tag. Oder „Ideen zeigen“ und mit „Dazu“ selbst aussuchen.', 'Tag antippen, „Losfahren“, und die Goldroute führt dich hin und zurück.'],
+    tipp: 'Gefällt dir ein Tag nicht? „Anderer Vorschlag“ stellt ihn neu zusammen. Der Plan bleibt gespeichert, bis du ihn löschst.',
+    anker: 'reise', braucht: '#reise', los: { ereignis: 'tankplaner:reise' },
+  },
   kinder: {
     titel: 'Erlebnistag für Kinder', kurz: 'Spielen, staunen, toben',
     satz: 'Ein Tag, der zum Alter der Kinder passt. Nahe und kostenlose Ziele kommen zuerst.',
@@ -160,7 +167,7 @@ export const BEREICHE = {
 /** Reihenfolge und Gruppen in der Übersicht. */
 export const GRUPPEN = [
   { titel: 'Unterwegs', bereiche: ['tanken', 'live', 'strecken', 'verkehr', 'ampel', 'wichtig', 'alarm', 'holland', 'auto'] },
-  { titel: 'Direkt vom Erzeuger', bereiche: ['einkauf', 'markt', 'ueberraschung', 'kinder', 'genuss', 'verschenken', 'hoftour', 'regional'] },
+  { titel: 'Direkt vom Erzeuger', bereiche: ['einkauf', 'markt', 'ueberraschung', 'reise', 'kinder', 'genuss', 'verschenken', 'hoftour', 'regional'] },
   { titel: 'Rund um die App', bereiche: ['ersparnis', 'wuensche', 'app', 'sicherung'] },
 ];
 

@@ -1,6 +1,6 @@
 // Reiter „Beutezug“: immer nur ein Teil offen, oben umschaltbar. So muss niemand an fünf Formularen vorbeiscrollen.
 // Wer von woanders in einen Teil führt (Startseite, Hilfe, Geschenk, Ergebnis), ruft vorher zeigeTeil(id) auf.
-export const TEILE = ['tour', 'markt', 'genuss', 'kinder', 'ueberraschung', 'holland'];
+export const TEILE = ['tour', 'markt', 'genuss', 'kinder', 'ueberraschung', 'reise', 'holland'];
 
 /** Öffnet einen Teil und schließt die anderen. Unbekannte Namen ändern nichts. */
 export function zeigeTeil(id) {
@@ -12,7 +12,7 @@ export function zeigeTeil(id) {
 }
 
 // Zuletzt Genutztes (start.js merkt es sich) steht beim nächsten Besuch schon offen.
-const JE_VORHABEN = { hof: 'tour', markt: 'markt', ausflug: 'genuss', verschenken: 'genuss', kinder: 'kinder', ueberraschung: 'ueberraschung' };
+const JE_VORHABEN = { hof: 'tour', markt: 'markt', ausflug: 'genuss', verschenken: 'genuss', kinder: 'kinder', ueberraschung: 'ueberraschung', reise: 'reise' };
 
 if (typeof document !== 'undefined') {
   try { zeigeTeil(JE_VORHABEN[localStorage.getItem('tankplaner-vorhaben')]); } catch { /* privater Modus */ }
