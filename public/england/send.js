@@ -1,8 +1,9 @@
 // Überraschung schreiben (nur mit dem Absender-Code, siehe lib/england-zugang.js). Oberfläche auf Deutsch, der Brief auf Englisch.
 import { distKm, PLACES, SHOPS } from './core.js';
 import { findPlaces, near } from './data.js';
+import { checkLines, dayNo, daysUntil, MAX_CHARS, MAX_LINES } from './extras-core.js';
 import { esc, fill, letterHtml, stopsHtml } from './letter.js';
-import { media, mediaUrl, newId, upload } from './media.js';
+import { jsonOf, media, mediaUrl, newId, upload } from './media.js';
 import { preview } from './newyear.js';
 import { scene } from './scene.js';
 import { cleanUrl } from './store.js';
@@ -122,6 +123,34 @@ f.addEventListener('submit', async (e) => {
   $('#copy').addEventListener('click', async (ev) => { try { await navigator.clipboard.writeText(url); ev.target.textContent = 'Kopiert'; } catch { prompt('Link zum Kopieren:', url); } });
   $('#out').scrollIntoView({ behavior: 'smooth' });
 });
+
+// ---------- Ein Satz für jeden Tag ----------
+let saetze = { ok: false, from: 0, lines: [] };
+const wann = (i) => { const n = daysUntil(i, saetze); return n < 2 ? ['heute', 'morgen'][n] : new Date(Date.now() + n * 86400000).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }); };
+function zeigeSaetze() {
+  $('#daily-list').innerHTML = saetze.lines.map((l, i) => `<li><label>${i + 1}${saetze.ok && l.t ? ` · ${wann(i)}` : ''}<textarea rows="2" maxlength="${MAX_CHARS}" data-satz="${i}">${esc(l.t)}</textarea></label>${l.de ? `<p class="note">${esc(l.de)}</p>` : ''}</li>`).join('');
+  $('#daily-add').hidden = saetze.lines.length >= MAX_LINES;
+  $('#daily-ok').hidden = false;
+  $('#daily-ok').textContent = saetze.ok ? 'Änderungen speichern' : 'Alle freigeben';
+  $('#daily-save').hidden = saetze.ok; $('#daily-stop').hidden = !saetze.ok;
+}
+jsonOf('lines', lies().gast).then((x) => { saetze = checkLines(x) || saetze; zeigeSaetze(); melde('#daily-msg', saetze.ok ? 'Freigegeben. Sie kann die Sätze unter „Little extras“ einschalten.' : 'Noch nicht freigegeben, sie sieht davon nichts.'); })
+  .catch(() => melde('#daily-msg', 'Die Sätze ließen sich nicht laden. Öffne diese Seite noch einmal über deinen vollständigen Link.', true));
+// Zur geänderten Fassung passt die alte Übersetzung nicht mehr.
+$('#daily-list').addEventListener('input', (e) => { const l = saetze.lines[e.target.dataset.satz]; if (!l) return; l.t = e.target.value; l.de = ''; e.target.closest('li').querySelector('.note')?.remove(); });
+$('#daily-add').addEventListener('click', () => { saetze.lines.push({ t: '', de: '' }); zeigeSaetze(); $('#daily-list li:last-child textarea').focus(); });
+async function sichern(ok, text) {
+  const neu = checkLines({ ...saetze, ok, from: ok && !saetze.ok ? dayNo() : saetze.from });
+  if (!neu || (ok && !neu.ok)) { melde('#daily-msg', 'Es steht noch kein Satz da.', true); return; }
+  for (const b of $('#daily').querySelectorAll('button')) b.disabled = true;
+  melde('#daily-msg', 'Wird verschlüsselt und gespeichert …');
+  try { await upload('lines', new Blob([JSON.stringify(neu).padEnd(200)], { type: 'application/json' }), lies().gast); saetze = neu; zeigeSaetze(); melde('#daily-msg', text); } catch (e) { melde('#daily-msg', e.message, true); }
+  for (const b of $('#daily').querySelectorAll('button')) b.disabled = false;
+  $('#daily-msg').scrollIntoView({ block: 'center' });
+}
+$('#daily-ok').addEventListener('click', () => sichern(true, 'Gespeichert und freigegeben. Sie kann die Sätze unter „Little extras“ einschalten.'));
+$('#daily-save').addEventListener('click', () => sichern(false, 'Gespeichert. Sie sieht davon noch nichts.'));
+$('#daily-stop').addEventListener('click', () => sichern(false, 'Ausgeschaltet. Sie sieht die Sätze nicht mehr.'));
 
 // ---------- Foto, Film, Song ----------
 const WAS = { photo: 'Dein Foto', photo2: 'Ihr Foto', voice: 'Deine Sprachnachricht', song: 'Der Song', film: 'Der Film', midnight: 'Die Musik zum Feuerwerk' };
