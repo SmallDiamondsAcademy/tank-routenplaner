@@ -8,7 +8,6 @@
 ["node-2301235563",55.71695,9.32366,{"name":"Udsigten","tourism":"viewpoint"}],
 ["node-2514104098",55.75604,9.29005,{"name":"Lilletåen","tourism":"viewpoint"}],
 ["node-337847486",55.65367,9.2886,{"name":"Runkenbjerg","tourism":"viewpoint"}],
-["node-3581211993",55.73417,9.12777,{"name":"Atlantis","tourism":"aquarium","opening_hours":"PH,Mo-Su 10:00-19:00"}],
 ["node-409533763",55.50297,9.49087,{"name":"Drackmans bænk","tourism":"viewpoint","amenity":"bench"}],
 ["node-4278035291",55.89856,9.3693,{"name":"Tranebjerg","natural":"peak","wikidata":"Q56407610"}],
 ["node-5031527842",55.73141,9.11699,{"name":"Teddy Bear Art Museum","tourism":"museum","website":"https://teddybearartmuseum.dk/","opening_hours":"Mo-Tu,PH off; We-Su 10:00-17:00"}],

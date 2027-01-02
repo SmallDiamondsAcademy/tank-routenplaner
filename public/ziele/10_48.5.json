@@ -313,7 +313,6 @@
 ["way-549578685",48.63288,10.34826,{"name":"Schloss Oberbechingen","historic":"castle","castle_type":"stately","wikidata":"Q1769316"}],
 ["way-673834394",48.54793,10.31526,{"name":"Schloss Bächingen","historic":"castle","castle_type":"stately","wikidata":"Q1552214","wikipedia":"de:Schloss Bächingen"}],
 ["way-688456502",48.96284,10.24975,{"name":"Limesfreibad Pfahlheim","leisure":"water_park","website":"https://www.limesbad-pfahlheim.de/"}],
-["way-703985976",48.55287,10.2846,{"name":"Michl Baumann Brücke","railway":"miniature"}],
 ["way-704113432",48.56826,10.43118,{"name":"Älteste Faßanstalt in Bayern","tourism":"museum"}],
 ["way-779623540",48.56875,10.49713,{"name":"Eichwaldbad","leisure":"sports_centre","access":"customers","sport":"swimming","fee":"yes"}],
 ["way-794555993",48.54852,10.3142,{"name":"Wasserspielplatz","leisure":"playground","access":"yes","fee":"no"}],

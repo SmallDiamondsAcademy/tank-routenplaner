@@ -1,4 +1,10 @@
 [
+["node-11417120804",46.47745,13.99866,{"name":"Slap Presušnik","waterway":"waterfall"}],
+["node-2417993899",46.48389,13.94047,{"name":"Planica","tourism":"viewpoint","natural":"peak"}],
 ["node-2417993900",46.49695,13.96998,{"name":"Visoki Kurjek / Bärenkogel","natural":"peak","wikidata":"Q21875043"}],
-["node-739472716",46.48765,13.99374,{"name":"Dovška Baba / Frauenkogel","natural":"peak","wikidata":"Q5302590"}]
+["node-3576129445",46.48984,13.93815,{"name":"Slap na Jerci","waterway":"waterfall"}],
+["node-7174383538",46.49248,13.81973,{"name":"Jurežev slap","waterway":"waterfall","description":"The highest waterfall in Karawanks on Slovenian side. But 100 m is the whole complex of 7 smaller waterfalls."}],
+["node-739472716",46.48765,13.99374,{"name":"Dovška Baba / Frauenkogel","natural":"peak","wikidata":"Q5302590"}],
+["node-8838495917",46.48241,13.98657,{"name":"Planina Dovška Rožca","tourism":"viewpoint"}],
+["way-1248219257",46.48543,13.7877,{"name":"Liznjekova domačija","tourism":"museum","wikidata":"Q6660649","opening_hours":"May-Oct: Tu-Sa 10:00-18:00; May-Oct: Su10:00-17:00; Nov-Apr: Tu-Fr 9:30-16:00; Nov-Apr: Sa-Su 10:00-16:00","fee":"yes"}]
 ]

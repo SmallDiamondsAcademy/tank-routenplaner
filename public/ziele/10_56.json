@@ -80,7 +80,6 @@
 ["way-23568150",56.15389,10.1996,{"name":"ARoS Kunstmuseum","tourism":"museum","wikidata":"Q296962","wikipedia":"da:ARoS Aarhus Kunstmuseum","website":"https://www.aros.dk/","opening_hours":"Tu-Fr 09:00-20:00; Sa-Su 09:00-17:00","amenity":"arts_centre","fee":"yes"}],
 ["way-23889972",56.12538,10.20082,{"name":"Forstbotanisk Have","leisure":"garden","wikidata":"Q12312046","wikipedia":"da:Forstbotanisk Have (Aarhus)","garden:type":"arboretum"}],
 ["way-239852054",56.43335,10.05435,{"name":"Memphis Mansion","tourism":"museum","wikidata":"Q11860618","wikipedia":"da:Memphis Mansion","website":"https://www.memphismansion.dk/","opening_hours":"Mo-Su 10:00-21:00"}],
-["way-241932861",56.29381,10.40394,{"name":"Swimming Pool","leisure":"water_park"}],
 ["way-27661005",56.27459,10.46677,{"name":"Kalø Slotsruin","tourism":"attraction","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q753714","wikipedia":"da:Kalø Slotsruin","description":"En af Danmarks bedst bevarede middelalderlige borgruiner, opført 1313 af Erik Menved; Gustav Vasa sad fængslet her 1518–19. Centralt i Nationalpark Mols Bjerge.","opening_hours":"24/7"}],
 ["way-277490803",56.26319,10.21507,{"name":"Todbjerg Tårnet","tourism":"viewpoint","wikidata":"Q12339498","man_made":"tower","tower:type":"watchtower"}],
 ["way-314471219",56.08453,10.23512,{"name":"Moesgård Skovmølle","tourism":"museum","wikidata":"Q12327419","wikipedia":"da:Moesgård Skovmølle","website":"https://www.moesgaardmuseum.dk/besoeg-os/arkitektur-og-natur/skovmoellen/","man_made":"watermill"}],

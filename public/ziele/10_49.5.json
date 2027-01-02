@@ -252,7 +252,6 @@
 ["way-128844092",49.70559,10.04039,{"name":"Tierpark Sommerhausen","tourism":"zoo"}],
 ["way-130551598",49.50656,10.42282,{"name":"Schwimmhalle","leisure":"sports_centre","sport":"swimming"}],
 ["way-1378948810",49.78052,10.45902,{"name":"Piraten-Spielplatz","leisure":"playground","access":"customers","min_age":"6"}],
-["way-1424200555",49.78082,10.4547,{"name":"Verrückte Bauernhoffahrt","railway":"miniature","fee":"no"}],
 ["way-1424374214",49.78171,10.45818,{"name":"Wasserspielplatz","leisure":"playground","access":"customers"}],
 ["way-1424374215",49.78165,10.45784,{"name":"Streichelzoo Ziegen","tourism":"zoo","zoo":"petting_zoo"}],
 ["way-1424374217",49.78205,10.4582,{"name":"Streichelzoo Lamas","tourism":"zoo","zoo":"petting_zoo"}],

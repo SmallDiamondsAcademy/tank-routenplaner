@@ -1,4 +1,5 @@
 [
+["node-10145327917",49.14563,6.8163,{"name":"Rucher Les Butinettes","craft":"beekeeper","phone":"+33387815945","addr:street":"Avenue Maurice Barrès","addr:housenumber":"15","nahe":"Freyming-Merlebach"}],
 ["node-11097187935",49.23458,6.99979,{"name":"Nachmittagsmarkt Max Ophüls Platz","amenity":"marketplace","description":"Verkauf von regionalen Produkten","organic":"yes","opening_hours":"Th 14:00-20:00; Mo-We,Fr-Su,PH closed","website":"https://www.saarbruecken.de/leben_in_saarbruecken/veranstaltungskalender/veranstaltungs_detailseite/event-5d4d257bd31c0","nahe":"St. Johann"}],
 ["node-11447419260",49.41235,6.93984,{"name":"Hofladen","operator":"Gemüsehof Brill","shop":"farm","vending":"vegetables","opening_hours":"24/7","addr:street":"Illtalstraße","addr:housenumber":"68","addr:city":"Eppelborn"}],
 ["node-11451897853",49.16134,6.83349,{"name":"Imker Franz Semlitsch","operator":"Franz Semlitsch","craft":"beekeeper","nahe":"Naßweiler"}],

@@ -9,7 +9,6 @@
 ["node-12078051171",53.99327,9.25933,{"name":"Aussichtsplattform","tourism":"viewpoint","description":"Aussicht wegen Baumbewuchs sehr eingeschränkt Richtung Südosten"}],
 ["node-12078865819",53.89569,9.14514,{"name":"Kanalmuseum ATRIUM","tourism":"museum","wikidata":"Q61063663","website":"https://schleuseninfo.de/kanalmuseum-atrium/","opening_hours":"Mar 16-Nov 02: Mo-Su, PH 12:00-17:00","fee":"no"}],
 ["node-12089096685",53.7033,9.1332,{"name":"Hemmorium","tourism":"museum","website":"https://heimatvereinhemmoor.de/hemmoorium/","opening_hours":"Apr-Sep: Su 14:30-17:00 || \"nach Vereinbarung\"; PH off"}],
-["node-12847346401",53.70022,9.12988,{"name":"Flugzeugwrack","tourism":"aquarium"}],
 ["node-14002285223",53.96253,9.00689,{"name":"BattleKart Marne","leisure":"sports_centre","website":"https://www.battlekart.com/de/marne","opening_hours":"Mo-Su 10:00-20:00","sport":"karting"}],
 ["node-14023874301",53.69134,9.43569,{"name":"Heimatstube Assel","tourism":"museum","website":"https://www.museum-heimatstube-assel.de"}],
 ["node-1469605603",53.88872,9.14111,{"name":"Unterfeuer Brunsbüttel","wikidata":"Q30058311","man_made":"lighthouse"}],

@@ -19,6 +19,7 @@
 ["node-4577999179",50.32246,12.06604,{"name":"Milchtankstelle Familie Martius","amenity":"vending_machine","vending":"milk;eggs;noodles;honey","description":"Rohmilch","nahe":"Nentschau"}],
 ["node-5645403634",50.17157,12.13037,{"name":"Wochenmarkt","amenity":"marketplace","opening_hours":"Sa 07:00-13:30","nahe":"Selb"}],
 ["node-6123607277",50.00469,12.30057,{"name":"Gläserne Lebkuchenmanufaktur","operator":"Rosner","shop":"bakery","description":"Lebkuchenmanufaktur","opening_hours":"\"by appointment\"","website":"https://www.lebkuchen-rosner.de/lebkuchenmanufaktur","phone":"+499632916521","addr:street":"Baumeister-Emil-Engel-Straße","addr:housenumber":"2","addr:city":"Waldsassen"}],
+["node-6191679756",50.21825,12.17727,{"amenity":"marketplace","nahe":"Aš"}],
 ["node-6306791403",50.05977,12.18474,{"name":"LikörFactory Vertriebs oHG","craft":"distillery","nahe":"Arzberg"}],
 ["node-6308629933",50.09785,12.08952,{"name":"Achim Thumser Fruchtweine","craft":"distillery","nahe":"Höchstädt im Fichtelgebirge"}],
 ["node-6983279992",50.47672,12.16395,{"name":"Imkerei Waldgut","operator":"A. Cramer","craft":"beekeeper","nahe":"Stöckigt"}],

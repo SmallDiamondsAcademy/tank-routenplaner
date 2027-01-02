@@ -37,7 +37,6 @@
 ["node-7961816385",50.1416,5.17834,{"name":"Emergence de la Lomme","tourism":"viewpoint"}],
 ["node-8418756452",50.48672,5.10127,{"name":"Porte Saint-Etienne.","historic":"city_gate"}],
 ["node-8508219311",50.35208,5.45626,{"name":"Musée d'Art Moderne er Contemporaine","tourism":"museum","website":"https://www.durbuy.be/mamcd","opening_hours":"Fr 13:00-17:00; Sa, Su 13:00-18:00"}],
-["node-9334745688",50.26837,5.44802,{"name":"Riveo","tourism":"aquarium"}],
 ["relation-17761312",50.4303,5.3661,{"name":"Château d'Ochain","historic":"castle","castle_type":"stately"}],
 ["relation-21366366",50.34656,5.33442,{"name":"Château de la Roseraie","historic":"castle","castle_type":"stately"}],
 ["relation-21475990",50.07008,5.07091,{"name":"Château de Sohier","historic":"castle","description":"château organisé autour d'une cour intérieure quadrangulaire"}],

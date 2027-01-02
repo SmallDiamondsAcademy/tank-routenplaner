@@ -1,4 +1,5 @@
 [
+["node-11436834569",49.4594,6.3967,{"name":"Boutique en libre service","shop":"farm","opening_hours":"24/7","nahe":"Merschweiller"}],
 ["node-11711216287",49.49947,6.44078,{"amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Borg"}],
 ["node-1308008950",49.49332,6.43104,{"name":"Bauer Ehl","shop":"farm","description":"Erdbeeren zum selber pflücken","nahe":"Borg"}],
 ["node-2469979185",49.47191,6.39117,{"name":"Weingut Schmitt-Weber","craft":"winery","website":"http://www.schmitt-weber.de/","phone":"+49 6867 366","email":"schmitt-weber@t-online.de","nahe":"Perl"}],
@@ -8,6 +9,7 @@
 ["node-2469991201",49.48236,6.39042,{"name":"Weingut Foetz","craft":"winery","amenity":"bar","phone":"+49 6867 286","addr:street":"Marienstraße","addr:housenumber":"33","addr:city":"Perl"}],
 ["node-2469991202",49.48127,6.38962,{"name":"Weingut Ökonomierat Petgen-Dahm","operator":"Ralf Petgen","craft":"winery","amenity":"bar","website":"http://www.petgen-dahm.de/","phone":"+49 6867 309","email":"info@petgen-dahm.de","nahe":"Sehndorf"}],
 ["node-2469994503",49.48137,6.39036,{"name":"Bioweingut Ollinger-Gelz","craft":"winery","amenity":"bar","website":"http://www.ollinger-gelz.de/","phone":"+49 6867 461","email":"weingut@ollinger-gelz.de","nahe":"Sehndorf"}],
+["node-6063213115",49.45003,6.43904,{"operator":"Ferme Porten","shop":"farm","phone":"+33 3 82 83 85 55","email":"porten.p@hotmail.fr","nahe":"Manderen"}],
 ["node-7638075185",49.47391,6.36596,{"name":"Legill","shop":"wine","craft":"winery","nahe":"Schengen"}],
 ["node-9297341815",49.47604,6.44432,{"name":"Imkerei Timmer","operator":"Maria Timmer","craft":"beekeeper","description":"Alles rund um Honig Mitglied der Viezstraße / Route du Cidre","phone":"+49 6868 253","email":"remy.timmer@t-online.de","addr:street":"Leukstraße","addr:housenumber":"6","addr:city":"Perl"}],
 ["node-9297359448",49.47122,6.47635,{"name":"Brennerei Hoffmann","operator":"Peter Hoffmann","craft":"distillery","description":"Edelobstbrände, Likör\nMitglied der Viezstraße / Route du Cidre","phone":"+49 6868 1578","email":"brennerei-peter-hoffmann@t-online.de","addr:street":"Im Brühl","addr:housenumber":"12","addr:city":"Perl"}],

@@ -271,7 +271,6 @@
 ["node-968058850",49.72148,8.69404,{"name":"Felsenmeer Informationszentrum","tourism":"museum","website":"http://www.felsenmeer-informationszentrum.de","opening_hours":"Tu-Su 10:00-17:00","fee":"no"}],
 ["node-9762529443",49.64059,8.66439,{"name":"Rastplatz Wilhelmshöhe","tourism":"viewpoint","leisure":"picnic_table"}],
 ["node-9863895515",49.84018,8.6667,{"name":"Wilbrandhöhe","natural":"peak","wikidata":"Q47223421"}],
-["node-9922539697",49.79337,8.66773,{"name":"Eingangstor Walderlebnispfad","tourism":"information"}],
 ["relation-1130809",49.62807,8.6323,{"name":"Bruchsee","natural":"water","water":"lake","wikidata":"Q992032","wikipedia":"de:Bruchsee (Heppenheim)"}],
 ["relation-12249803",49.94955,8.65554,{"name":"Faulbruch bei Erzhausen","leisure":"nature_reserve","wikidata":"Q19962357","wikipedia":"de:Faulbruch bei Erzhausen"}],
 ["relation-12251041",49.97798,8.65934,{"name":"Kammereckswiesen, Herchwiesen, Schmale Wiesen und Belzbornwiesen von Langen","leisure":"nature_reserve","wikidata":"Q26271293","wikipedia":"de:Kammereckswiesen und Herchwiesen von Langen"}],

@@ -612,7 +612,6 @@
 ["way-1061736191",50.1068,7.93821,{"name":"Burgruine Geroldstein","tourism":"attraction","historic":"castle","ruins":"yes","castle_type":"castle","access":"yes","wikidata":"Q1011944","wikipedia":"de:Burg Geroldstein","website":"https://www.schloesser-hessen.de/de/burgruine-geroldstein"}],
 ["way-106232532",50.14055,7.89403,{"name":"Kloster Schönau","tourism":"attraction","wikidata":"Q1776015","wikipedia":"de:Kloster Schönau (Strüth)","amenity":"monastery"}],
 ["way-1062348414",50.30826,7.64785,{"name":"Bergbau Museum Grube Friedrichssegen","tourism":"museum","wikidata":"Q76637093","website":"http://www.bergbaumuseum-friedrichssegen.de/","opening_hours":"Apr-Oct: Tu 14:00-17:00 || \"nach Vereinbarung\"","fee":"no"}],
-["way-1065751081",50.43541,7.70133,{"name":"Station 6 / Walderlebnispfad","highway":"path"}],
 ["way-106954615",50.04725,7.8035,{"name":"Hexenturm","historic":"tower","wikidata":"Q116514284","man_made":"tower","tower:type":"defensive"}],
 ["way-1085858383",50.28963,7.84243,{"name":"Kiesgrube Einsiedel","leisure":"nature_reserve","wikidata":"Q61814629","website":"https://berichte.naturschutz.rlp.de/oneo/nsg/NSG-7100-152"}],
 ["way-109360917",50.36177,7.61133,{"name":"Dikasterialgebäude","historic":"castle","wikidata":"Q2242910","wikipedia":"de:Schloss Philippsburg (Koblenz)"}],

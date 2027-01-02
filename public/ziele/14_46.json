@@ -4,9 +4,11 @@
 ["node-10652431535",46.45401,14.38312,{"name":"Tscheuz / Čelec","natural":"peak","wikidata":"Q21876918"}],
 ["node-10652449346",46.4619,14.40134,{"name":"Selenz / Zelenec","natural":"peak","wikidata":"Q21876914"}],
 ["node-10671169076",46.45383,14.22319,{"name":"Weiße Wand / Bela peč","natural":"peak","wikidata":"Q21874999"}],
+["node-10934934010",46.47259,14.06509,{"name":"Slap Bašar","waterway":"waterfall"}],
 ["node-11157007887",46.43251,14.4502,{"name":"Saukogel / Svinjski rob","natural":"peak","wikidata":"Q21876889"}],
 ["node-11157007890",46.43802,14.45186,{"name":"Hühnerfels / Kurja peč","natural":"peak","wikidata":"Q21876892"}],
 ["node-11186375250",46.49053,14.42144,{"name":"Terklturm / Kriva peč","natural":"peak","wikidata":"Q21876904"}],
+["node-11193520853",46.42912,14.1622,{"name":"Prižnica","tourism":"viewpoint"}],
 ["node-11360893989",46.43998,14.21256,{"name":"Wertatscha / Vrtača","natural":"peak","wikidata":"Q699720","wikipedia":"de:Wertatscha"}],
 ["node-1305531693",46.49969,14.31562,{"name":"Sechter / Borovski vrh","tourism":"viewpoint","natural":"peak","wikidata":"Q21865686"}],
 ["node-1330277036",46.49146,14.0546,{"name":"Golica / Kahlkogel","natural":"peak","wikidata":"Q1011656","wikipedia":"sl:Golica"}],
@@ -41,6 +43,7 @@
 ["node-3952280630",46.47565,14.284,{"name":"Zeller Grintoutz / Koški Grintovec","natural":"peak","wikidata":"Q21874972"}],
 ["node-411801416",46.49447,14.19204,{"name":"Sinacher Gupf / Psinjski vrh","natural":"peak","wikidata":"Q1450897","wikipedia":"de:Sinacher Gupf"}],
 ["node-4159669998",46.47613,14.37912,{"name":"Kladwo / Kladvo","natural":"peak","wikidata":"Q21876910"}],
+["node-4208908065",46.42168,14.22976,{"name":"Veliki vrh (Begunjščica)","natural":"peak","wikidata":"Q753243"}],
 ["node-4405899258",46.49203,14.00736,{"name":"Kleiner Frauenkogel / Koprivnjak","natural":"peak","wikidata":"Q21875039"}],
 ["node-4405899259",46.4851,14.02486,{"name":"Hahnkogel / Klek","natural":"peak","wikidata":"Q262301","wikipedia":"en:Klek (Karawanks)"}],
 ["node-4421506708",46.44188,14.38941,{"name":"Lärchenberg / Užnik","natural":"peak","wikidata":"Q21876923"}],
@@ -67,5 +70,7 @@
 ["node-7667669692",46.49605,14.28415,{"name":"Waldseilpark Tscheppaschlucht","leisure":"sports_centre","website":"https://waldseilpark-tscheppaschlucht.at/","sport":"climbing_adventure","fee":"yes"}],
 ["node-8394187425",46.4523,14.14423,{"name":"Turn / Zeleni turn","natural":"peak","wikidata":"Q21875026"}],
 ["node-9352405925",46.45647,14.23141,{"name":"Heilige Wand / Sveta peč","natural":"peak","wikidata":"Q21874998"}],
+["node-9443202677",46.45379,14.00942,{"name":"Dobršniški slapovi","waterway":"waterfall"}],
+["way-1107387640",46.40985,14.45529,{"name":"Partizanska bolnišnica Krtina","tourism":"museum"}],
 ["way-606496238",46.48864,14.27927,{"name":"Barfuß-Weg","leisure":"barefoot","highway":"path"}]
 ]

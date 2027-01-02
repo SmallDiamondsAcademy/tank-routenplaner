@@ -1,5 +1,10 @@
 [
+["node-1415566402",47.38928,16.54113,{"name":"Patikamúzeum","tourism":"museum","wikidata":"Q775015","wikipedia":"hu:Arany Egyszarvú Patikamúzeum"}],
 ["node-7057793101",47.44625,16.50619,{"name":"Dorfgemeinschaftshaus-Dorfmuseum","tourism":"museum","opening_hours":"\"nur nach Vereinbarung\""}],
+["way-104050391",47.3894,16.53839,{"name":"Jurisics-vár","historic":"castle","wikidata":"Q944804","wikipedia":"hu:Kőszegi vár"}],
 ["way-118911054",47.4647,16.65727,{"name":"Sonnentherme Lutzmannsburg","leisure":"water_park","website":"https://www.sonnentherme.at/","sport":"swimming"}],
-["way-1574216465",47.40322,16.56486,{"name":"Kőszegi-tőzegmohás láp Természetvédelmi Terület","leisure":"nature_reserve","wikidata":"Q141962719","website":"https://orseginemzetipark.hu/list-page/1607-termeszetvedelmi-teruleteink/6350-koszegi-tozegmohas-lapok"}]
+["way-136982344",47.38168,16.50319,{"name":"Óház-tető","tourism":"viewpoint","historic":"castle","wikidata":"Q26231765","man_made":"tower","tower:type":"observation"}],
+["way-1574216465",47.40322,16.56486,{"name":"Kőszegi-tőzegmohás láp Természetvédelmi Terület","leisure":"nature_reserve","wikidata":"Q141962719","website":"https://orseginemzetipark.hu/list-page/1607-termeszetvedelmi-teruleteink/6350-koszegi-tozegmohas-lapok"}],
+["way-293699039",47.3926,16.53195,{"name":"Szulejmán-kilátó","tourism":"viewpoint","wikidata":"Q109828295","man_made":"tower","tower:type":"observation"}],
+["way-954388468",47.3875,16.52982,{"name":"Chernel-kert Arborétum","leisure":"park","wikidata":"Q860505","wikipedia":"hu:Chernel-kert Arborétum","contact:website":"http://www.buboscinege.hu/"}]
 ]

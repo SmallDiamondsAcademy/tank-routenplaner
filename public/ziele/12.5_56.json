@@ -1,5 +1,4 @@
 [
-["node-10787087690",56.04157,12.61303,{"name":"Vandlaboratoriet","tourism":"aquarium","opening_hours":"24/7","fee":"no"}],
 ["node-2685679853",56.03776,12.61418,{"name":"Værftsmuseet","tourism":"museum","website":"http://helsingormuseer.dk/vaerftsmuseet/","opening_hours":"Su, Tu, Th-Fr 12:00-16:00; We 12:00-20:00; Sa 10:00-14:00","fee":"no"}],
 ["node-3136804445",56.03642,12.61258,{"name":"Helsingør Bymuseum","tourism":"museum","wikidata":"Q12316167","wikipedia":"da:Helsingør Bymuseum","website":"https://helsingormuseer.dk/besoegssteder/bymuseet/","opening_hours":"Mo-Su 10:00-16:00","fee":"no"}],
 ["node-6746976380",56.03482,12.61507,{"name":"Skibsklarerergaarden","tourism":"museum","wikidata":"Q23042142","wikipedia":"da:Skibsklarerergaarden","fee":"no"}],
@@ -14,7 +13,6 @@
 ["way-1327499195",56.04198,12.61069,{"name":"Kronborg Minigolf","leisure":"miniature_golf","website":"https://www.flexguide.dk/kronborg-minigolf/"}],
 ["way-147341404",56.0652,12.55396,{"name":"Hammermøllen","tourism":"museum","wikidata":"Q5645718","wikipedia":"da:Hammermøllen","man_made":"watermill"}],
 ["way-192140803",56.03897,12.61625,{"name":"M/S Museet for Søfart","tourism":"museum","wikidata":"Q5219764","wikipedia":"da:M/S Museet for Søfart","website":"https://mfs.dk/","opening_hours":"Jan-Jun:Tu-Su 11:00-17:00; Jul-Aug 11:00-18:00; Sep-Dec:Tu-Su 11:00-17:00","fee":"yes"}],
-["way-239382570",56.08076,12.51244,{"name":"Swimming Pool","leisure":"water_park"}],
 ["way-448806291",56.07994,12.52797,{"name":"Nordskov Mølle","tourism":"attraction","wikidata":"Q18552244","wikipedia":"da:Nordskov Mølle","description":"Renoveret 2016","man_made":"windmill"}],
 ["way-544575882",56.0441,12.59714,{"name":"Kongenshave","leisure":"park","wikidata":"Q12322605","wikipedia":"da:Kongens Have (Helsingør)"}],
 ["way-88119670",56.04201,12.60197,{"name":"Marienlyst Slot","historic":"castle","castle_type":"manor","wikidata":"Q359027","wikipedia":"da:Marienlyst Slot"}],

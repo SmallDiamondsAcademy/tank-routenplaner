@@ -23,8 +23,6 @@
 ["way-156250519",55.39461,11.27184,{"name":"Museet ved Trelleborg","tourism":"museum","website":"http://www.vikingeborg.dk/","opening_hours":"Tu-Su 10:00-17:00","fee":"yes"}],
 ["way-176483473",55.45317,11.34279,{"name":"Cirkusland","tourism":"theme_park","website":"https://www.arena.dk/cirkusland/"}],
 ["way-196116215",55.15982,11.13365,{"name":"Omø Fyr","wikidata":"Q41782955","man_made":"lighthouse"}],
-["way-238119654",55.28926,11.26528,{"name":"Swimming Pool","leisure":"water_park"}],
-["way-238121272",55.34765,11.10664,{"name":"Swimming Pool","leisure":"water_park"}],
 ["way-241703272",55.23261,11.29089,{"name":"Borreby","historic":"castle","wikidata":"Q4946568","wikipedia":"da:Borreby Slot"}],
 ["way-397176540",55.48422,11.29208,{"name":"Løve Mølle","tourism":"attraction","wikidata":"Q22680112","website":"http://www.loevemoelle.dk/","man_made":"windmill","disused":"no"}],
 ["way-498338621",55.35468,11.32742,{"name":"Gerlev Legepark","tourism":"theme_park"}],

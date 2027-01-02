@@ -23,6 +23,7 @@
 ["node-8754005963",48.69943,16.78174,{"name":"Winzerhof Weiß","shop":"wine","opening_hours":"Sa 08:00+","website":"https://winzerhofweiss.at/kontakt/","contact:phone":"+43 660 476 13 08","contact:email":"office@winzerhofweiss.at","nahe":"Katzelsdorf"}],
 ["node-8760769572",48.61363,16.76012,{"name":"Weingut Klaus Huber","shop":"wine","website":"https://www.weingut-klaushuber.at/","contact:phone":"+43 699 118 09 581","addr:street":"Umfahrungsstraße","addr:housenumber":"326","addr:city":"Hauskirchen"}],
 ["node-8760900730",48.61255,16.76044,{"name":"Weingut Girsch","shop":"wine","website":"https://www.weingut-girsch.at/kontakt/","contact:phone":"+43 2533 896 86","nahe":"Hauskirchen"}],
+["node-9119943133",48.78348,16.66834,{"name":"Víno Cibulka","craft":"winery","website":"https://www.vinocibulka.cz/","phone":"+420 602 255 925","email":"info@vinocibulka.cz","addr:street":"U mlýna","addr:housenumber":"1199/1","addr:city":"Mikulov"}],
 ["node-9264003588",48.72134,16.58896,{"shop":"farm","nahe":"Falkenstein"}],
 ["node-9264003589",48.72228,16.58833,{"shop":"farm","nahe":"Falkenstein"}],
 ["node-9456257952",48.54076,16.54825,{"name":"Weingut Thüringer","shop":"wine","website":"https://www.thueringer-wein.at/","contact:phone":"+43 676 6944 701","addr:street":"Schwemmzeile","addr:housenumber":"76","addr:city":"Mistelbach"}],
@@ -34,5 +35,6 @@
 ["way-365326774",48.69691,16.68232,{"name":"Weingut Unschaid","craft":"winery","website":"http://www.umschaid.at/","phone":"+43 664 9956014","addr:street":"Hauptstraße","addr:housenumber":"49","addr:city":"Herrnbaumgarten"}],
 ["way-460495483",48.65912,16.51767,{"name":"Weinbau Familie Hiller","operator":"Dominik Hiller","craft":"winery","opening_hours":"Mo-Sa 10:00-16:00","addr:street":"Dorfstraße","addr:housenumber":"28","addr:city":"Waltersdorf bei Staatz"}],
 ["way-659732496",48.66666,16.60769,{"name":"Weingut Gmeinböck","craft":"winery","website":"https://gmeinboeck.at/","addr:street":"Mühlweg","addr:housenumber":"6","addr:city":"Poysdorf"}],
-["way-82985256",48.67465,16.62613,{"name":"Neustifter Weingut","operator":"Neustifter","craft":"winery","addr:street":"Am Golfplatz","addr:housenumber":"3","addr:city":"Poysdorf"}]
+["way-82985256",48.67465,16.62613,{"name":"Neustifter Weingut","operator":"Neustifter","craft":"winery","addr:street":"Am Golfplatz","addr:housenumber":"3","addr:city":"Poysdorf"}],
+["way-833803492",48.82393,16.53769,{"name":"Gravitační vinařství Vilavín","craft":"winery","nahe":"Dobré Pole"}]
 ]

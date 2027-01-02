@@ -177,7 +177,6 @@
 ["node-9633458238",47.62389,9.26779,{"name":"Grand Tour Bodensee","tourism":"viewpoint"}],
 ["node-9772338448",47.65695,9.18006,{"name":"Sea Life Konstanz","tourism":"aquarium","wikidata":"Q104051436","website":"https://www.visitsealife.com/konstanz","opening_hours":"Sep-Jul: Mo-Su,PH 10:00-17:00; Aug: Mo-Su,PH 10:00-18:00","fee":"yes"}],
 ["node-983871183",47.70362,9.28493,{"name":"Schüssel","tourism":"viewpoint"}],
-["relation-1156846",47.64779,9.30627,{"name":"Bodensee","natural":"water","water":"lake","wikidata":"Q4127","wikipedia":"de:Bodensee","description":"Im Obersee (473 km²) keine anerkannte Grenzziehung zwischen den Anrainerstaaten."}],
 ["relation-16351009",47.73304,9.22688,{"name":"Seefelder Aachmündung","leisure":"nature_reserve","wikidata":"Q2264785","wikipedia":"de:Seefelder Aachmündung"}],
 ["relation-16351011",47.6853,9.1205,{"name":"Wollmatinger Ried - Untersee - Gnadensee","leisure":"nature_reserve","wikidata":"Q2592649","wikipedia":"de:Wollmatinger Ried"}],
 ["relation-16351012",47.72761,9.15933,{"name":"Bodenseeufer (Gmk. Litzelstetten, Dingelsdorf, Dettingen)","leisure":"nature_reserve","wikidata":"Q58323103","wikipedia":"de:Bodenseeufer (Gmk. Litzelstetten, Dingelsdorf, Dettingen)"}],

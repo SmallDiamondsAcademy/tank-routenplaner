@@ -63,7 +63,6 @@
 ["node-7435021729",52.08075,7.30457,{"name":"Münstertor","historic":"city_gate"}],
 ["node-7837780533",52.32472,7.34162,{"name":"Pit-Pat-Anlage","leisure":"miniature_golf"}],
 ["node-836738583",52.13178,7.10187,{"name":"Keppelborg","historic":"castle"}],
-["node-894106642",52.27925,7.45576,{"name":"Sprungturm 5m","leisure":"water_park","man_made":"tower","tower:type":"diving"}],
 ["node-9415477163",52.22158,7.27229,{"name":"Rothenberg","natural":"peak","wikidata":"Q31345929"}],
 ["node-954065006",52.3032,7.10035,{"name":"Geologisches Freilichtmuseum","tourism":"museum","opening_hours":"24/7","fee":"no"}],
 ["node-9833484654",52.02352,7.28764,{"name":"Spielberg","natural":"peak","wikidata":"Q31314344"}],

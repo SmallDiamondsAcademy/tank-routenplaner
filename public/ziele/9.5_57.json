@@ -53,7 +53,6 @@
 ["way-230539128",57.27077,9.64371,{"name":"Børnevandland","leisure":"water_park"}],
 ["way-230540110",57.27165,9.64414,{"name":"Wild River","leisure":"water_park","attraction":"water_slide"}],
 ["way-230540593",57.27103,9.64572,{"name":"Regnskoven","leisure":"water_park"}],
-["way-241027138",57.46647,9.79786,{"name":"Swimming Pool","leisure":"water_park"}],
 ["way-394994474",57.45927,9.82256,{"name":"Vennebjerg Mølle","tourism":"museum","wikidata":"Q12343790","wikipedia":"da:Vennebjerg Mølle","website":"https://www.vennebjerg-moelle.dk/","man_made":"windmill"}],
 ["way-395194680",57.37083,9.79723,{"name":"Bodilshøj Mølle","tourism":"attraction","wikidata":"Q12303972","wikipedia":"da:Bodilshøj Mølle","man_made":"windmill"}],
 ["way-410667143",57.46097,9.98712,{"name":"Vendsyssel Kunstmuseum","tourism":"museum","wikidata":"Q12340696","wikipedia":"da:Vendsyssel Kunstmuseum","website":"https://vkm.dk/"}],

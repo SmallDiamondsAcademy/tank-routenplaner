@@ -1,7 +1,6 @@
 [
 ["node-10095382382",49.09119,8.86609,{"name":"Fotoshoot Ravensburg","tourism":"viewpoint"}],
 ["node-10164918720",49.4984,8.79494,{"name":"Geißberg","natural":"peak","wikidata":"Q31559730"}],
-["node-1028584360",49.02737,8.60588,{"name":"Fraueneich","tourism":"picnic_site","leisure":"playground","access":"permissive","wikidata":"Q32016793","toilets":"yes"}],
 ["node-10304086130",49.1711,8.93982,{"name":"Bauernmuseum Richen","tourism":"museum","wikidata":"Q811292","website":"https://www.eppingen.de/freizeit/museen/bauernmuseum-richen/"}],
 ["node-10585154354",49.01665,8.63838,{"name":"Lugenberg","natural":"peak","wikidata":"Q31310974"}],
 ["node-10731711504",49.39172,8.68621,{"name":"Meerida","leisure":"indoor_play","website":"https://meerida-hd.de","fee":"yes"}],

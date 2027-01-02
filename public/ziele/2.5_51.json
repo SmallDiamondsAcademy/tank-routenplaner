@@ -32,7 +32,6 @@
 ["node-9923913136",51.23786,2.95077,{"name":"Ryckewaertshof / Anto Diez","tourism":"museum","website":"https://www.bredene.be/nl/wat-te-doen/bezienswaardigheden-attracties/ryckewaertshof-anto-diez"}],
 ["node-9923928875",51.24174,2.95908,{"name":"Het Turkeyenhof","tourism":"museum","wikidata":"Q53824662","website":"https://www.heemkringtercuere.be/"}],
 ["node-9982165642",51.23332,2.91819,{"name":"Stadsmuseum Oostende","tourism":"museum","wikidata":"Q2021483","website":"https://www.oostende.be/stadsmuseum","fee":"yes"}],
-["relation-10539932",51.3104,2.60931,{"name":"Vlaamse Banken","leisure":"nature_reserve","wikidata":"Q128409116"}],
 ["relation-10631183",51.08531,2.56454,{"name":"Natuurreservaat De Westhoek","natural":"heath","leisure":"nature_reserve","wikidata":"Q2844908","wikipedia":"nl:Natuurreservaat De Westhoek","website":"https://www.natuurenbos.be/nl-BE/Domeinen/West-Vlaanderen/Westhoek.aspx"}],
 ["relation-12715440",51.06463,2.57475,{"name":"Cabourduinen","leisure":"nature_reserve","wikidata":"Q2311442","wikipedia":"nl:Domein Cabour","website":"https://www.natuurenbos.be/fossieleduinenadinkerke"}],
 ["relation-12750454",51.239,2.93435,{"name":"Fort Napoleon","historic":"fort","access":"yes","wikidata":"Q499306","wikipedia":"nl:Fort Napoleon","website":"https://www.fort-napoleon.be/"}],

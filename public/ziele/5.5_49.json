@@ -1,5 +1,6 @@
 [
 ["node-393969161",49.49237,5.97589,{"name":"Musée National de la Résistance","tourism":"museum","wikidata":"Q6978080","website":"https://mnr.lu/","opening_hours":"Tu-Su 14:00-18:00","fee":"yes"}],
+["node-9232562785",49.49594,5.87187,{"name":"Mine d'Hussigny-Godbrange","tourism":"museum","historic":"mine","website":"https://www.mine-hussigny.fr/"}],
 ["way-150476109",49.47514,5.9756,{"name":"Grouwen a Feldbunn","tourism":"museum","website":"https://rail.lu/feldbunnbanz.html","fee":"yes"}],
 ["way-184855563",49.48632,5.96894,{"name":"Poste d'Aiguillage","historic":"yes","man_made":"tower","tower:type":"observation"}],
 ["way-612982764",49.48245,5.98543,{"name":"Parc Animalier Escher Déierepark","tourism":"zoo","website":"https://deierepark.esch.lu/","zoo":"petting_zoo"}],

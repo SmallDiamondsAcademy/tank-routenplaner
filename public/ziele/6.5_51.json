@@ -393,8 +393,6 @@
 ["way-1368514280",51.34417,6.72243,{"name":"Holtumer Höfe","leisure":"nature_reserve","wikidata":"Q61737567","website":"https://nsg.naturschutzinformationen.nrw.de/nsg/de/fachinfo/gebiete/gesamt/DU-015"}],
 ["way-1370353307",51.28907,6.87464,{"name":"Ratinger Sandberge","leisure":"nature_reserve","wikidata":"Q62065463","website":"https://nsg.naturschutzinformationen.nrw.de/nsg/de/fachinfo/gebiete/gesamt/ME-050"}],
 ["way-137399929",51.13688,6.98587,{"name":"Haus Graven","tourism":"attraction","historic":"castle","castle_type":"defensive","wikidata":"Q783372","wikipedia":"de:Haus Graven","website":"https://www.haus-graven.de/"}],
-["way-1383549608",51.40772,6.67631,{"name":"Ruine Wellenbecken - Altes Freibad Toeppersee","ruins":"yes","leisure":"swimming_pool"}],
-["way-1383549609",51.40753,6.67674,{"name":"Ruine Springerbecken - Altes Freibad Toeppersee","ruins":"yes","leisure":"swimming_pool"}],
 ["way-139061875",51.11927,6.8515,{"name":"Eisbrecher","historic":"tower","man_made":"tower","tower:type":"defensive"}],
 ["way-139061876",51.12025,6.85003,{"name":"Juddeturm","tourism":"attraction","historic":"tower","man_made":"tower","tower:type":"defensive"}],
 ["way-139061881",51.12118,6.85169,{"name":"Pfefferbüchse","tourism":"attraction","historic":"tower","wikipedia":"de:Liste der Baudenkmäler in Dormagen","man_made":"tower","tower:type":"defensive"}],

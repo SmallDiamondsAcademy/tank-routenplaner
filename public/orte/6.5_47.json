@@ -1,14 +1,18 @@
 [
 ["node-10265764397",47.00776,6.68814,{"name":"Le Fromager des Chaux","amenity":"vending_machine","vending":"cheese","nahe":"La Chaux-du-Milieu"}],
 ["node-11113803917",47.08501,6.70959,{"name":"Distillerie du Saut du Doubs","operator":"Matisse Droz","craft":"distillery","product":"absinthe;gin","website":"https://www.distillerie-sautdudoubs.com/","phone":"+33 6 21 70 74 96","email":"matisse.droz@gmail.com","addr:street":"Chemin du Saut du Doubs","addr:city":"Villers-le-Lac"}],
+["node-11668750286",47.34752,6.9242,{"name":"Ancien poids public","craft":"oil_mill","nahe":"Vaufrey"}],
 ["node-13203557036",47.24666,6.97822,{"name":"Produits du terroir","shop":"farm","nahe":"Muriaux"}],
+["node-13306238305",47.30399,6.95661,{"name":"La chèvrerie de l'Eldorado","operator":"Émilie Sandoz","shop":"farm","organic":"only","opening_hours":"Mo-Fr 09:00-12:00; We off","phone":"+33 7 50 98 67 96","addr:city":"Indevillers","addr:place":"Les Prés du Mont"}],
 ["node-1350475302",47.05763,6.74821,{"name":"Place du Marché","amenity":"marketplace","nahe":"Le Locle"}],
 ["node-14335680251",47.02317,6.88685,{"name":"La Ferme du Breuil","shop":"farm","nahe":"Boudevilliers"}],
 ["node-6544563686",47.01608,6.78547,{"name":"Glace de la ferme","shop":"farm","amenity":"cafe","vending":"food","website":"https://glace-ducommun.ch","nahe":"La Sagne NE"}],
+["node-7067367385",47.41971,6.90635,{"name":"Gaec Voireuchon","shop":"farm","organic":"only","opening_hours":"We, Fr 09:00-17:00","phone":"+33 3 81 35 74 23","addr:street":"Rombois","nahe":"Fahy"}],
 ["node-8120433884",47.11395,6.82684,{"amenity":"vending_machine","vending":"eggs;milk","payment:cash":"yes","payment:coins":"yes","payment:debit_cards":"no","payment:credit_cards":"no","nahe":"La Chaux-de-Fonds"}],
 ["node-8286437495",47.20811,6.93308,{"shop":"farm","nahe":"Le Noirmont"}],
 ["node-8808412874",47.10404,6.83186,{"amenity":"vending_machine","vending":"milk","nahe":"La Chaux-de-Fonds"}],
 ["node-9372980943",47.10318,6.8289,{"name":"Hall'titude","amenity":"marketplace","opening_hours":"Tu-Fr 08:00-18:30; Sa 07:00-16:00","website":"https://www.halltitude.market/","addr:street":"rue de la serre","addr:housenumber":"19","nahe":"La Chaux-de-Fonds"}],
+["way-208387506",47.13791,6.7892,{"name":"Fruitière des Crêtes du Haut-Doubs","shop":"cheese","craft":"cheese","product":"Comté","opening_hours":"Mo-Sa 09:00-12:00","phone":"+33381437364","addr:street":"Rue des Peux","addr:housenumber":"2","addr:city":"Grand'Combe-des-Bois"}],
 ["way-36131342",47.11919,6.78517,{"name":"Eco-Domaine Au Pain de Coucou","operator":"Jacot","shop":"farm","organic":"yes","email":"pain-de-coucou@bluwwin.ch","addr:housenumber":"47","addr:city":"Les Planchettes","addr:place":"Le Dazenet"}],
 ["way-85711728",47.01615,6.98502,{"name":"Domaine Saint-Sébaste","craft":"winery","addr:street":"Rue Daniel-Dardel","addr:city":"Saint-Blaise"}]
 ]

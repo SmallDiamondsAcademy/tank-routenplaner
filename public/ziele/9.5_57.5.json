@@ -2,7 +2,6 @@
 ["node-10671972443",57.5845,9.94188,{"name":"Stensamling","tourism":"museum","website":"https://www.vendsysselstenklub.dk/"}],
 ["node-13069494962",57.59333,9.95586,{"name":"Det Sorte Tårn","man_made":"tower","tower:type":"observation"}],
 ["node-2330595140",57.53477,9.97616,{"name":"Tornby Bjerg","tourism":"viewpoint"}],
-["node-277626838",57.58669,9.98022,{"name":"Nordsøen Oceanarium","tourism":"aquarium","wikidata":"Q31808","wikipedia":"en:Nordsøen Oceanarium","website":"https://nordsoenoceanarium.dk/","fee":"yes"}],
 ["node-296931671",57.58495,9.94281,{"name":"Bunkermuseum","tourism":"museum","website":"https://www.hirtshalsbunkermuseum.dk","opening_hours":"Mo-Su,PH 10:00+","fee":"no"}],
 ["node-4283131760",57.5015,9.86019,{"name":"Nørlev Strand","tourism":"viewpoint"}],
 ["way-141796728",57.58474,9.9419,{"name":"Hirtshals Fyr","tourism":"yes","historic":"yes","wikidata":"Q12316822","wikipedia":"da:Hirtshals Fyr","website":"https://hirtshals-fyrtaarn.dk/","opening_hours":"Mo-Su, PH 10:00-sunset","man_made":"lighthouse","fee":"yes"}],

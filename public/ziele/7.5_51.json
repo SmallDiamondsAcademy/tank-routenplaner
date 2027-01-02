@@ -1,6 +1,5 @@
 [
 ["node-1001318794",51.2136,7.63175,{"name":"Geschichtsmuseum + Städtische Galerie der Stadt Lüdenscheid","tourism":"museum","website":"https://www.luedenscheid.de/luedenscheid_erleben/bildung_und_kultur/museen/sp_auto_655.php","opening_hours":"Mo-Tu off; We-Su 11:00-18:00","fee":"no"}],
-["node-10180648377",51.46125,7.78557,{"name":"Markorallen","tourism":"aquarium"}],
 ["node-10738137809",51.10047,7.59923,{"name":"Plane Spotting Point","tourism":"viewpoint"}],
 ["node-1094805649",51.20523,7.92957,{"name":"Heiligenstuhl","natural":"peak","wikidata":"Q31541695"}],
 ["node-10962881660",51.12671,7.5897,{"name":"Fritz-Linde-Museum","tourism":"museum","opening_hours":"Tu[1] 15:00-17:00"}],
@@ -11,9 +10,7 @@
 ["node-1116343085",51.39457,7.74583,{"name":"Bemberg","natural":"peak","wikidata":"Q816355","wikipedia":"de:Bemberg (Hemer)"}],
 ["node-1117074770",51.12179,7.94196,{"name":"Sonnenberg","natural":"peak","wikidata":"Q31315819"}],
 ["node-1151682928",51.43354,7.56765,{"name":"Kanuslalomstrecke KVS","sport":"canoe"}],
-["node-11835757475",51.21502,7.87362,{"name":"Steinmann","tourism":"aquarium","opening_hours":"Mo,Tu,Th,Fr 10:00-12:30,14:30-18:00; Sa 10:00-13:00; Su,PH off; We 10:00-12:30"}],
 ["node-1192985642",51.05469,7.6523,{"name":"Naturfreibad Bruch","leisure":"water_park"}],
-["node-1195914712",51.37805,7.85678,{"name":"Walderlebnispfad von Balve nach Hemer - 5. Station - \"Felsglotze\"","tourism":"information"}],
 ["node-1263115007",51.00148,7.52688,{"name":"Lobscheider Dorfmuseum","tourism":"museum"}],
 ["node-1264649556",51.25635,7.74547,{"name":"Warmwasser Freibad","leisure":"water_park"}],
 ["node-12861406416",51.44333,7.98768,{"name":"Freiheit Hüsten","tourism":"viewpoint"}],

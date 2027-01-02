@@ -42,7 +42,6 @@
 ["relation-4649640",48.29535,13.43822,{"name":"Schloss St. Martin im Innkreis","historic":"castle","wikidata":"Q1672801","wikipedia":"de:Schloss Sankt Martin im Innkreis"}],
 ["relation-5273119",48.3964,13.17808,{"name":"Kloster Asbach","historic":"monastery","wikidata":"Q1774959","wikipedia":"de:Kloster Asbach","website":"https://www.kloster-asbach.com/"}],
 ["relation-77184",48.46018,13.42662,{"name":"Schloß Neuhaus","historic":"castle","castle_type":"stately","wikidata":"Q961241","wikipedia":"de:Schloss Neuhaus am Inn"}],
-["way-102846957",48.44081,13.08318,{"name":"Therapiebad Rottal-Terme","leisure":"sports_centre","access":"customers","wikidata":"Q139795734","website":"https://www.badbirnbach.de/rottal-terme","opening_hours":"08:00-17:00","sport":"swimming"}],
 ["way-1052227320",48.29565,13.29799,{"name":"Dinoland","tourism":"theme_park","website":"https://dino-land.at","opening_hours":"\"Wechselnde Öffnungszeiten siehe https://dino-land.at/besucherinfo/\""}],
 ["way-106102105",48.35177,13.32062,{"name":"Europa Therme","leisure":"water_park","website":"https://www.europatherme.de/","opening_hours":"Tu,Th,Sa,Su 07:00-19:00; Mo,We,Fr 07:00-22:00","sport":"swimming"}],
 ["way-106309504",48.34901,13.32943,{"name":"Johannesbad Therme","leisure":"water_park","website":"https://www.johannesbad-therme.de/"}],

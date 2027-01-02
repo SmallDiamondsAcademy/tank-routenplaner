@@ -106,7 +106,6 @@
 ["node-7488014791",48.87835,10.67308,{"name":"Vogelbeobachtungsturm","man_made":"tower","tower:type":"observation"}],
 ["node-767829180",48.94099,10.50139,{"name":"Wasserschloß","historic":"castle","ruins":"yes","wikidata":"Q98291772"}],
 ["node-7777538871",48.77285,10.57979,{"name":"Aussichtsplattform","tourism":"viewpoint"}],
-["node-806409334",48.96213,10.91722,{"name":"Kneipp'sches Wassertretbecken","leisure":"water_park","opening_hours":"24/7","amenity":"kneipp_water_cure","fee":"no"}],
 ["node-8070010516",48.70512,10.64455,{"name":"Kesseltalblick","tourism":"viewpoint"}],
 ["node-8214011748",48.9528,10.6445,{"name":"Buschelberg","natural":"peak","wikidata":"Q30809738"}],
 ["node-835456029",48.97392,10.89628,{"name":"Patrichberg","natural":"peak","wikidata":"Q21000067","wikipedia":"de:Patrich"}],

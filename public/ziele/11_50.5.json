@@ -196,7 +196,6 @@
 ["node-416802670",50.98103,11.3272,{"name":"Geleitbrunnen","tourism":"attraction","wikidata":"Q104865219","wikipedia":"de:Geleitbrunnen","amenity":"fountain"}],
 ["node-419888146",50.5116,11.02337,{"name":"Pumpspeicherwerk Goldisthal","tourism":"viewpoint"}],
 ["node-4211928789",50.98056,11.33252,{"name":"Schlossmuseum","tourism":"museum","website":"https://www.klassik-stiftung.de/stadtschloss-weimar/","opening_hours":"Mo off; Tu-Su 10:00-18:00","fee":"yes"}],
-["node-4250171690",50.72418,11.31603,{"name":"Station 14: Barfußpfad","tourism":"information","leisure":"barefoot"}],
 ["node-4383645880",50.70905,11.23108,{"name":"Steiger","natural":"peak","wikidata":"Q31310860"}],
 ["node-4394626463",50.68775,11.36454,{"name":"Fernsicht \"Teufelsbrücke\"","tourism":"viewpoint"}],
 ["node-4394760357",50.68989,11.34328,{"name":"Blick auf Rudolstadt-Schwarza","tourism":"viewpoint"}],
