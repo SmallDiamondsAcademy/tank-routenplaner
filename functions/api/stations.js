@@ -41,6 +41,8 @@ export async function onRequestPost(context) {
   // Für Strecken, die ganz in Großbritannien liegen, gibt es in Deutschland nichts abzufragen.
   const festland = gb.teil ? searchCoords.filter((c) => !inGb(c)) : searchCoords;
   const nurGb = gb.teil > 0 && festland.length < 2;
+  // Auf dem Weg dorthin geht es lange durch Belgien und Frankreich: die wenigen Abfragen nur für den deutschen Teil nutzen.
+  const deTeil = gb.teil ? festland.filter(([lon]) => lon > 5.85) : festland;
 
   // Ohne Tankerkönig-Schlüssel (Freischaltung dauert einige Tage) liefert die App trotzdem
   // Route, NL-Durchschnittspreise und Einkaufstipps, nur ohne Live-Preise für Deutschland.
@@ -71,7 +73,7 @@ export async function onRequestPost(context) {
   try {
     const apiKey = nurGb ? '' : requireEnv(env, 'TANKERKOENIG_API_KEY');
     // Höchstens 3 Abfragen pro Suche, nur auf Knopfdruck und für alle Nutzer geteilt (siehe lib/tk-gebiet.js).
-    const points = nurGb ? [] : mittelpunkte(festland);
+    const points = nurGb || !deTeil.length ? [] : mittelpunkte(deTeil);
     const found = [];
     const times = [];
     let missing = 0;
@@ -81,7 +83,7 @@ export async function onRequestPost(context) {
     for (const p of points) {
       try {
         const { value, cachedAt } = await gebiet(p, apiKey, fetch, darfNeu);
-        found.push(...preiseFuer(naheRoute(value, festland), fuel));
+        found.push(...preiseFuer(naheRoute(value, deTeil), fuel));
         times.push(cachedAt);
       } catch (err) {
         if (/apikey|api-key|key/i.test(err.message)) throw err;
