@@ -133,7 +133,7 @@ function hinweis({ data, route, sicherer, grund, festeAnkunft, setze }) {
   bei('route', () => sicherer.nehmen());
   bei('spaeter', () => setze(besserMs));
   bei('jetzt', () => setze(0));
-  bei('mehr', () => $('#wetter').scrollIntoView({ block: 'start' }));
+  bei('mehr', () => { $('#klapp-wetter').open = true; $('#wetter').scrollIntoView({ block: 'start' }); });
 }
 
 function eintrag(w, totalKm) {

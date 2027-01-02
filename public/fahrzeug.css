@@ -1,0 +1,27 @@
+/* ---------- „Was tankst du?“: erster Schritt in der App ---------- */
+.fahrzeug { width: min(94vw, 27rem); max-height: 92dvh; overflow-y: auto; padding: 1.5rem 1.3rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); box-shadow: var(--shadow-lg); }
+.fahrzeug::backdrop { background: rgb(6 14 18 / .72); }
+.fahrzeug h2 { margin: .1rem 0 1rem; font-size: 1.6rem; line-height: 1.15; outline: none; }
+.fz-schritt { margin: 0; font-size: .84rem; font-weight: 650; color: var(--amber-text); }
+.fz-wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.fz-wahl button { display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 112px; padding: .8rem .5rem; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--card-2); color: var(--text); text-align: center; }
+.fz-wahl button:hover, .fz-wahl button:focus-visible { border-color: var(--amber); }
+.fz-wahl b { font-size: 1.9rem; line-height: 1; }
+.fz-wahl strong { font-size: 1.06rem; overflow-wrap: anywhere; }
+.fz-wahl small { font-size: .8rem; line-height: 1.3; color: var(--muted); }
+.fahrzeug .meta { margin: 1rem 0 .2rem; }
+.fz-neben { display: block; width: 100%; min-height: 48px; background: none; color: var(--accent-strong); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Ergebnis: Seltener Gebrauchtes zum Aufklappen ---------- */
+.klapp { margin-top: 1rem; border-radius: var(--radius); background: var(--card); border: var(--hair); box-shadow: var(--shadow); }
+.klapp:has(> [hidden]:only-of-type) { display: none; }
+.klapp > summary { display: flex; align-items: center; gap: .6rem; min-height: 60px; padding: .6rem 1.2rem; cursor: pointer; font-weight: 650; font-size: 1.02rem; list-style: none; }
+.klapp > summary::-webkit-details-marker { display: none; }
+.klapp > summary::after { content: ""; margin-left: auto; width: .55rem; height: .55rem; border: solid var(--amber); border-width: 0 1.7px 1.7px 0; transform: rotate(45deg) translateY(-2px); }
+.klapp[open] > summary::after { transform: rotate(225deg); }
+.klapp > .card { margin: 0; border: 0; box-shadow: none; background: none; }
+.klapp-text > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent-strong); font-size: .92rem; font-weight: 650; }
+#share-gps[hidden] { display: none; }
+#stations:not(.alle) > li:nth-child(n+4) { display: none; }
+.stations-mehr { width: 100%; min-height: 48px; margin-top: .7rem; }
+.stations-mehr[hidden] { display: none; }

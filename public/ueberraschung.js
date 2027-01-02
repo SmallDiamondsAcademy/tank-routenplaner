@@ -2,6 +2,7 @@
 // Jeder Stopp ist ein Päckchen: antippen deckt ihn auf, sonst verrät ihn erst die Live-Fahrt bei der Ankunft.
 // Gespeichert wird nur auf diesem Gerät: Themen, Dauer, eingetippter Startort, schon gezeigte Orte (damit es beim
 // nächsten Mal andere sind) und eine für später gemerkte Überraschung. Der GPS-Standort nie.
+import { zeigeTeil } from './beutezug.js';
 import { ladenAn } from './laden.js';
 import { ARTEN, sonnenuntergang, uhrText } from './genuss-core.js';
 import { exklusiv, hofName, istSchenken, isoTag, kartenLinkHtml, ort, planeGeschenk, tagName, ueberrasche, wikiLink, zeigeTour, zeitenZeile } from './genuss.js';
@@ -72,6 +73,7 @@ function schenkModus() {
 }
 
 function zeigen() {
+  zeigeTeil('ueberraschung');
   document.querySelector('.tab[data-tab="einkauf"]')?.click();
   setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
 }
@@ -150,6 +152,7 @@ function zeige(neu) {
   tour.geheim = true;
   offen = new Set();
   status('');
+  zeigeTeil('ueberraschung');
   document.querySelector('.tab[data-tab="einkauf"]')?.click();
   render();
   el.querySelector('#ub-ergebnis').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });

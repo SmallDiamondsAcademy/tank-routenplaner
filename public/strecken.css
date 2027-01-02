@@ -14,7 +14,9 @@
 .strecke-plan > span { font-size: .86rem; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
 .strecke-los { grid-row: 1 / 3; grid-column: 2; display: grid; place-content: center; justify-items: center; gap: .15rem; min-width: 62px; padding: .5rem; border-radius: 0; background: linear-gradient(160deg, var(--ink-2), var(--ink)); color: var(--gold); font-size: .8rem; font-weight: 700; }
 .strecke-mehr { display: flex; flex-wrap: wrap; padding: 0 .35rem .2rem; }
+.strecken { padding-top: 1.1rem; border-top: var(--hair); }
 .strecke-mehr button { min-height: 44px; padding: 0 .55rem; background: none; color: var(--accent-strong); font-size: .86rem; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.strecke-mehr .strecke-weg { color: var(--bad); }
 .strecke button:focus-visible { outline-offset: -3px; }
 .merken-knopf { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem 1rem; font-size: .9rem; }
 #summary .merken-zeile { margin-top: .9rem; }
@@ -25,13 +27,25 @@
 .liebling { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .5rem; background: none; color: var(--accent-strong); font-size: .92rem; font-weight: 650; }
 .liebling[aria-pressed="true"] .herz { fill: var(--gold); stroke: var(--gold); }
 
-/* Startseite: nur in der großen Kachel „günstig tanken“ */
-.vh-strecken { display: none; }
-.vorhaben:first-child .vh-strecken:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0 1.15rem 1.2rem; }
-.kennt-dich .vorhaben:first-child .vh-strecken:not([hidden]) { padding-bottom: .9rem; }
-.vh-strecken button { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; min-height: 44px; padding: .45rem 1rem; border: 1px solid rgba(227, 197, 131, .55); border-radius: 999px; background: rgba(227, 197, 131, .1); color: var(--gold); font-size: .95rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
-.vh-strecken .vh-dazu { min-width: 44px; justify-content: center; border-style: dashed; background: none; }
-@media (min-width: 700px) { .vorhaben:first-child .vh-strecken:not([hidden]) { padding-inline: 1.7rem; } }
+/* Startseite: eigene Zeile über den Wünschen */
+.start-lieblinge { position: relative; z-index: 1; margin: -3.2rem 0 0; padding: .7rem 1.15rem 1rem; border-radius: var(--radius); background: var(--card); border: var(--hair); box-shadow: var(--shadow); }
+.start-geschenk:not([hidden]) ~ .start-lieblinge, .wichtig:not([hidden]) ~ .start-lieblinge, .start-lieblinge + .vorhaben-liste { margin-top: .9rem; }
+.sl-kopf { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.sl-kopf button { min-height: 44px; padding: 0 .2rem; background: none; color: var(--accent-strong); font-size: .92rem; font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sl-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; }
+.start-lieblinge:not(:has(.sl-kopf)) { padding-top: 1rem; }
+.sl-knoepfe button { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; min-height: 48px; padding: .45rem 1rem; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-size: .95rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.sl-knoepfe .herz { fill: var(--gold); stroke: var(--gold); }
+.sl-knoepfe .sl-dazu { min-width: 48px; justify-content: center; border-style: dashed; background: none; }
+.sl-knoepfe .sl-dazu .herz { fill: none; stroke: currentColor; }
+.bearbeiten .sl-knoepfe button { background: none; border-color: var(--bad); color: var(--bad); }
+.sl-knoepfe b { font-size: 1.35rem; font-weight: 500; line-height: 1; }
+@media (min-width: 700px) { .start-lieblinge { margin-top: 1.5rem; padding-inline: 1.7rem; } }
+
+/* „Oma“ gelöscht · Rückgängig: über der Leiste unten */
+.weg-leiste { position: fixed; z-index: 1300; left: 50%; bottom: calc(5.8rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 1rem; width: max-content; max-width: calc(100vw - 2rem); padding: .35rem .5rem .35rem 1.1rem; border-radius: var(--radius-sm); background: var(--brand-800); color: #f4efe3; border: 1px solid rgba(227, 197, 131, .5); box-shadow: var(--shadow-lg); font-size: .95rem; }
+.weg-leiste span { min-width: 0; overflow-wrap: anywhere; }
+.weg-leiste button { flex: none; min-height: 44px; padding: 0 .7rem; background: none; color: var(--gold); font-weight: 700; }
 
 .strecke-dialog { max-height: 88dvh; overflow-y: auto; }
 .strecke-dialog form { margin-top: .9rem; }

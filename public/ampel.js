@@ -85,8 +85,8 @@ async function load(region, { standort = false, hinweis = '' } = {}) {
   const q = new URLSearchParams({ region, fuel: fuelSel.value });
   try {
     const res = await fetch(`/api/ampel?${q}`);
-    const body = await res.json();
-    if (!res.ok) throw new Error(body.error || 'Preisverlauf nicht verfügbar.');
+    const body = await res.json().catch(() => ({ error: 'Versuch es in ein paar Minuten noch einmal.' }));
+    if (!res.ok || body.error) throw new Error(body.error || 'Preisverlauf nicht verfügbar.');
     if (run !== loading) return;
     render(body, hinweis);
   } catch (err) {

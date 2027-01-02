@@ -1,6 +1,7 @@
 // „Erlebnistag für Kinder“: Alter, Wetter und Tag wählen, die App plant ab dem Standort einen Tag, der Kindern Freude macht.
 // Gerechnet wird wie bei „Lass dich leiten“, angezeigt wie eine Genussroute (tauschen, weglassen, Live-Fahrt) oder verpackt
 // als Überraschung. Gespeichert wird nur auf diesem Gerät: Altersgruppen, Wetter, Dauer, „kostenlos“, Hof-Wunsch und eingetippter Startort.
+import { zeigeTeil } from './beutezug.js';
 import { istSchenken, isoTag, ort, ueberrasche, zeigeTour } from './genuss.js';
 import { KM, auswahlTage, merkeGesehen, ueberraschung } from './ueberraschung-core.js';
 import { ALTER, WETTER, gueltigesAlter, kinderZiele, kostenlos, packliste } from './kinder-core.js';
@@ -44,6 +45,7 @@ export function setupKinder() {
   el.querySelector('#kinder-ergebnis').addEventListener('click', (e) => { if (e.target.closest('[data-andere]')) plane(false); });
   window.addEventListener('tankplaner:kinder', () => {
     tageHtml();
+    zeigeTeil('kinder');
     document.querySelector('.tab[data-tab="einkauf"]')?.click();
     setTimeout(() => el.scrollIntoView({ block: 'start' }), 50);
   });

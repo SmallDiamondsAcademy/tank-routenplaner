@@ -36,8 +36,7 @@ export function setupEinkaufstour() {
   const saved = loadSaved();
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">✨</span> Hoftour ${hilfeKnopf('hoftour')}</h2>
-    <p class="meta">Deine günstigste Einkaufstour. Kreuze an, was du brauchst. Die App sucht die Läden, die zusammen alles haben, mit möglichst wenig Fahrt.
-      Nur Hofläden, Imkereien, Manufakturen, Getränke-Erzeuger und andere Erzeuger, das Geld geht direkt an sie. Wochenmärkte in der Nähe kannst du dazunehmen. Klappt auch mitten in der Stadt.</p>
+    <p class="meta">Kreuze an, was du brauchst. Die App sucht die kürzeste Tour zu Erzeugern, die zusammen alles haben.</p>
     <div data-tour-liste>${listeHtml(loadList(), { maerkte: false })}</div>
     <form id="tour-form" class="tour-form">
       <label>Start und Ziel <input name="start" placeholder="Mein Standort oder Adresse" autocomplete="street-address" value="${esc(saved.start || '')}"></label>

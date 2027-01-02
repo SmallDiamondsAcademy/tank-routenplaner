@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="/start.css">
   <link rel="stylesheet" href="/ueberraschung.css">
   <link rel="stylesheet" href="/strecken.css">
+  <link rel="stylesheet" href="/fahrzeug.css">
   <link rel="stylesheet" href="/einfuehrung.css">
   <link rel="stylesheet" href="/silvester.css">
   <link rel="stylesheet" href="/januar.css">
@@ -117,6 +118,7 @@
       <section id="start-geschenk" class="start-geschenk" aria-label="Deine Geschenke" hidden></section>
       <aside id="strassen" class="wichtig strassen" aria-label="Straßen gerade" hidden></aside>
       <aside id="wichtig" class="wichtig" aria-label="Gerade wichtig" hidden></aside>
+      <section id="start-strecken" class="start-lieblinge" aria-label="Deine Lieblinge"></section>
       <ul class="vorhaben-liste">
         <li class="vorhaben" data-vorhaben="tanken">
           <button type="button" class="vh-knopf" data-los="tanken">
@@ -124,7 +126,6 @@
             <span class="vh-text"><small class="vh-zuletzt">Wie beim letzten Mal</small><strong>Hilf mir, günstig zu tanken</strong><span>Route planen und unterwegs sparen</span></span>
             <svg class="vh-pfeil" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <div id="start-strecken" class="vh-strecken" role="group" aria-label="Deine Lieblinge"></div>
           <form class="vh-ziel" id="start-ziel">
             <label><span class="nur-vorlesen">Wohin fährst du?</span><input name="ziel" placeholder="Wohin fährst du?" autocomplete="off" enterkeyhint="go"></label>
             <button type="submit" class="vh-weiter" aria-label="Weiter zur Route"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -202,14 +203,6 @@
             <li><a href="/anleitung.html#sprachbefehle">Alle Sprachbefehle in der Anleitung</a></li>
           </ul>
         </div>
-        <section id="strecken" class="strecken" aria-labelledby="strecken-titel">
-          <h2 id="strecken-titel">Deine Lieblinge <button type="button" class="hilfe-knopf" data-hilfe="strecken" aria-haspopup="dialog" aria-label="So geht’s: Deine Lieblinge">So geht’s</button></h2>
-          <p class="meta" data-leer>Orte und Strecken, die du oft fährst, planst du hier mit einem Tipp.</p>
-          <div data-gruppe="ziele" hidden><h3>Lieblingsziele</h3><ul></ul></div>
-          <div data-gruppe="wege" hidden><h3>Lieblingsstrecken</h3><ul></ul></div>
-          <button type="button" class="ghost small" data-alle hidden></button>
-          <button type="button" class="ghost merken-knopf" data-ziel-neu><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.1-8.5 11.1z"/></svg>Lieblingsziel hinzufügen</button>
-        </section>
         <div class="place">
           <label>Start <input name="start" data-loeschbar placeholder="Mein Standort oder Ort" autocomplete="off" enterkeyhint="next"></label>
           <button type="button" id="locate" class="icon" title="Mein Standort als Start" aria-label="Mein Standort als Start"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
@@ -226,8 +219,9 @@
           <input name="ankunft" data-loeschbar type="datetime-local">
         </label>
         <details class="settings" id="auto">
-          <summary><svg class="auto-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></svg><em class="auto-title">Mein Auto:</em> <span id="settings-summary">Diesel · 50‑l‑Tank · 6,5 l/100 km</span></summary>
+          <summary><svg class="auto-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></svg><em class="auto-title">Mein Auto:</em> <span id="settings-summary">Diesel · 50‑l‑Tank · 6,5 l/100 km</span><small class="auto-neu">Stimmt das? Antippen und anpassen</small></summary>
           <p class="hilfe-zeile"><button type="button" class="hilfe-knopf" data-hilfe="auto" aria-haspopup="dialog" aria-label="So geht’s: Mein Auto">So geht’s</button></p>
+          <button type="button" class="ghost compact" data-fahrzeug-neu>Fahrzeug neu auswählen</button>
           <p id="auto-intro" class="auto-hint" hidden>Trag einmal dein Auto ein. Dann rechnen Tankplan, Füllmenge und Ersparnis mit deinen Werten. Die Angaben bleiben nur auf diesem Gerät.</p>
           <div class="row">
             <label class="wide">Name (optional) <input name="autoName" data-loeschbar maxlength="40" placeholder="z. B. Golf Variant" autocomplete="off"></label>
@@ -246,7 +240,9 @@
             <label class="nur-strom">Schnellladen bis (kW) <input name="ladeKw" type="number" inputmode="numeric" min="20" max="500" step="1" value="120" required disabled></label>
           </div>
           <p id="auto-fill" class="auto-hint"></p>
-          <div class="row">
+          <details class="auto-mehr" id="auto-mehr">
+            <summary>Anhänger, Winterreifen, Berufsfahrer</summary>
+            <div class="row">
             <label class="wide">Anhänger
               <select name="anhaenger">
                 <option value="">Ohne Anhänger</option>
@@ -274,7 +270,8 @@
           <p id="reifen-hint" class="auto-hint" hidden>Der Buchstabe steht auf der Reifenflanke hinter der Größe, z. B. 91<strong>T</strong>. Ein eigenes Tempolimit für Winterreifen gibt es in Deutschland nicht, nur diese Grenze des Reifens.</p>
           <label class="check beruf-check"><input type="checkbox" id="berufsfahrer"> <span>Ich fahre beruflich: Lenkzeiten nach EU-Regeln in der Live-Fahrt beachten</span></label>
           <p id="beruf-hint" class="auto-hint" hidden>Hinweis vor 4,5 Std. Lenkzeit (dann 45 Min. Pause, teilbar in 15 + 30) und vor 9 Std. am Tag; Pausenvorschläge zuerst mit Rastplätzen. Nur eine Hilfe, ersetzt nicht den Fahrtenschreiber.</p>
-        </details>
+            </details>
+          </details>
         <details id="einkauf-frage" class="settings einkauf-frage">
           <summary><em class="auto-title">🧺 Unterwegs einkaufen?</em> <span id="einkauf-frage-stand">Nein</span></summary>
           <p class="hilfe-zeile"><button type="button" class="hilfe-knopf" data-hilfe="einkauf" aria-haspopup="dialog" aria-label="So geht’s: Unterwegs beim Hof">So geht’s</button></p>
@@ -292,6 +289,14 @@
           Losfahren
         </button>
         <button type="submit" class="ghost nur-planen">Nur planen und ansehen</button>
+        <section id="strecken" class="strecken" aria-labelledby="strecken-titel">
+          <h2 id="strecken-titel">Deine Lieblinge <button type="button" class="hilfe-knopf" data-hilfe="strecken" aria-haspopup="dialog" aria-label="So geht’s: Deine Lieblinge">So geht’s</button></h2>
+          <p class="meta" data-leer>Orte und Strecken, die du oft fährst, planst du hier mit einem Tipp.</p>
+          <div data-gruppe="ziele" hidden><h3>Lieblingsziele</h3><ul></ul></div>
+          <div data-gruppe="wege" hidden><h3>Lieblingsstrecken</h3><ul></ul></div>
+          <button type="button" class="ghost small" data-alle hidden></button>
+          <button type="button" class="ghost merken-knopf" data-ziel-neu><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.1-8.5 11.1z"/></svg>Lieblingsziel hinzufügen</button>
+        </section>
       </form>
 
       <p id="shared-hint" class="hint" hidden></p>
@@ -301,11 +306,43 @@
         <div id="zeitplan" class="card zeitplan" role="status" hidden></div>
         <div id="strassen-hinweis" class="strassen-hinweis" role="status" hidden></div>
         <div id="summary" class="card"></div>
-        <div id="routenwahl" class="card routenwahl" hidden></div>
-        <div id="verkehr" class="card verkehr" hidden></div>
-        <div id="wetter" class="card verkehr" hidden></div>
         <div id="tankplan" class="card plan" hidden></div>
         <div id="einkauf-plan" class="card einkauf-plan" hidden></div>
+        <div id="live-start" class="card live-start" hidden>
+          <h2><span class="h-icon" aria-hidden="true">🧭</span> <span data-live-titel>Live-Fahrt mit Tank-Alarm</span> <button type="button" class="hilfe-knopf" data-hilfe="live" aria-haspopup="dialog" aria-label="So geht’s: Live-Fahrt">So geht’s</button></h2>
+          <p data-live-ziel></p>
+          <div class="row">
+            <button type="button" class="primary" data-live="start">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+              Live-Fahrt starten
+            </button>
+            <button type="button" class="ghost" data-live="probe">Probefahrt ansehen</button>
+          </div>
+          <details class="klapp-text"><summary>Gut zu wissen für unterwegs</summary>
+          <p class="meta">Die App muss dafür offen bleiben, der Bildschirm bleibt dann an. Am besten das Handy in die Halterung
+            und laden. Google Maps oder Apple Karten brauchst du dafür nicht. Kommt ein Anruf oder wechselst du in eine andere App, sagt die Navigation das nächste Abbiegen weiter an (geschätzt, solange kein GPS kommt) und zeigt es als Mitteilung. Am iPhone geht das nicht, dort bitte die App vorne lassen.
+            Zu viel Gerede? Unterwegs mit dem Knopf „Ansagen“ auf „Nur Wichtiges“ oder „Stumm“ umschalten.</p>
+          </details>
+          <div class="live-einkauf" id="live-einkauf">
+            <label class="hof-check live-einkauf-schalter"><input type="checkbox" id="live-einkauf-an"> <span>🧺 Unterwegs beim Hof einkaufen</span></label>
+            <div class="meta" data-einkauf-info></div>
+          </div>
+        </div>
+        <div id="routenwahl" class="card routenwahl" hidden></div>
+        <div id="verkehr" class="card verkehr" hidden></div>
+        <div id="map"></div>
+        <h2 id="stations-title" class="section-title">Günstigste Tankstellen auf der Strecke</h2>
+        <ol id="stations"></ol>
+        <button type="button" class="ghost stations-mehr" id="stations-mehr" hidden></button>
+        <div id="nl" class="card"></div>
+        <div id="gb" class="card" hidden></div>
+        <details class="klapp" id="klapp-wetter"><summary><span aria-hidden="true">🌦️</span> Wetter auf der Strecke</summary>
+          <div id="wetter" class="card verkehr" hidden></div>
+        </details>
+        <details class="klapp" id="klapp-hoefe"><summary><span aria-hidden="true">🧺</span> Hofläden und Märkte am Weg</summary>
+          <div id="hoflaeden" class="card hof-card" hidden></div>
+        </details>
+        <div id="einkauf-teaser" class="card" hidden></div>
         <div id="share" class="card share" hidden>
           <div class="share-row">
             <div>
@@ -326,31 +363,6 @@
           </label>
           <p id="share-status" class="meta" role="status" aria-live="polite"></p>
         </div>
-        <div id="live-start" class="card live-start" hidden>
-          <h2><span class="h-icon" aria-hidden="true">🧭</span> <span data-live-titel>Live-Fahrt mit Tank-Alarm</span> <button type="button" class="hilfe-knopf" data-hilfe="live" aria-haspopup="dialog" aria-label="So geht’s: Live-Fahrt">So geht’s</button></h2>
-          <p data-live-ziel></p>
-          <p class="meta">Die App muss dafür offen bleiben, der Bildschirm bleibt dann an. Am besten das Handy in die Halterung
-            und laden. Google Maps oder Apple Karten brauchst du dafür nicht. Kommt ein Anruf oder wechselst du in eine andere App, sagt die Navigation das nächste Abbiegen weiter an (geschätzt, solange kein GPS kommt) und zeigt es als Mitteilung. Am iPhone geht das nicht, dort bitte die App vorne lassen.
-            Zu viel Gerede? Unterwegs mit dem Knopf „Ansagen“ auf „Nur Wichtiges“ oder „Stumm“ umschalten.</p>
-          <div class="live-einkauf" id="live-einkauf">
-            <label class="hof-check live-einkauf-schalter"><input type="checkbox" id="live-einkauf-an"> <span>🧺 Unterwegs beim Hof einkaufen</span></label>
-            <div class="meta" data-einkauf-info></div>
-          </div>
-          <div class="row">
-            <button type="button" class="primary" data-live="start">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>
-              Live-Fahrt starten
-            </button>
-            <button type="button" class="ghost" data-live="probe">Probefahrt ansehen</button>
-          </div>
-        </div>
-        <div id="nl" class="card"></div>
-        <div id="gb" class="card" hidden></div>
-        <div id="einkauf-teaser" class="card" hidden></div>
-        <div id="hoflaeden" class="card hof-card" hidden></div>
-        <div id="map"></div>
-        <h2 id="stations-title" class="section-title">Günstigste Tankstellen auf der Strecke</h2>
-        <ol id="stations"></ol>
       </section>
 
       <section id="ampel" class="card ampel" aria-labelledby="ampel-title">
@@ -417,18 +429,28 @@
     </section>
 
     <section id="tab-einkauf" class="panel" hidden>
-      <div id="ueberraschung" class="card tour"></div>
-      <div id="kinder" class="card tour genuss"></div>
-      <div id="markt" class="card tour"></div>
-      <div id="genuss" class="card tour genuss"></div>
+      <nav class="teil-wahl" aria-label="Was möchtest du machen?">
+        <button type="button" data-teil="tour" aria-pressed="true"><span aria-hidden="true">🧺</span>Hoftour</button>
+        <button type="button" data-teil="markt" aria-pressed="false"><span aria-hidden="true">🥕</span>Wochenmarkt</button>
+        <button type="button" data-teil="genuss" aria-pressed="false"><span aria-hidden="true">🍯</span>Ausflug</button>
+        <button type="button" data-teil="kinder" aria-pressed="false"><span aria-hidden="true">🎠</span>Kinder</button>
+        <button type="button" data-teil="ueberraschung" aria-pressed="false"><span aria-hidden="true">🎁</span>Überraschung</button>
+        <button type="button" data-teil="holland" aria-pressed="false"><span aria-hidden="true">🛒</span>Holland</button>
+      </nav>
+      <div id="ueberraschung" class="card tour teil-zu"></div>
+      <div id="kinder" class="card tour genuss teil-zu"></div>
+      <div id="markt" class="card tour teil-zu"></div>
+      <div id="genuss" class="card tour genuss teil-zu"></div>
       <div id="tour" class="card tour"></div>
+      <div id="holland" class="teil-zu">
+      <h2 class="section-title">Beutezug in den Niederlanden <button type="button" class="hilfe-knopf" data-hilfe="holland" aria-haspopup="dialog" aria-label="So geht’s: Tanken in Holland">So geht’s</button></h2>
+      <div id="einkauf" class="card"><p class="meta">Lade Einkaufstipps …</p></div>
+      </div>
       <a class="card hof-werben-karte" href="/hof-eintragen.html">
         <span class="h-icon" aria-hidden="true">🧑‍🌾</span>
         <span><strong>Erzeuger eintragen</strong>
           <span class="meta">Du hast einen Hofladen, eine Imkerei oder eine Manufaktur oder verkaufst Wein, Saft oder Kaminholz? Trag dich kostenlos ein, lade deine Produkt- und Preisliste hoch und werde auf den Routen der Nutzer gefunden.</span></span>
       </a>
-      <h2 class="section-title">Beutezug in den Niederlanden <button type="button" class="hilfe-knopf" data-hilfe="holland" aria-haspopup="dialog" aria-label="So geht’s: Tanken in Holland">So geht’s</button></h2>
-      <div id="einkauf" class="card"><p class="meta">Lade Einkaufstipps …</p></div>
     </section>
     <section id="tab-regional" class="panel" hidden>
       <div id="spezial"></div>
@@ -793,6 +815,7 @@
   <script src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/app.js"></script>
   <script type="module" src="/start.js"></script>
+  <script type="module" src="/fahrzeug.js"></script>
   <script type="module" src="/strassen.js"></script>
   <script type="module" src="/wichtig.js"></script>
   <script type="module" src="/alarm.js"></script>

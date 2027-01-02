@@ -10,6 +10,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const START_MAX = 4; // so viele stehen auf der Startseite und je Gruppe im Planer, der Rest dort hinter „Alle zeigen“
 
 let alle = false;
+let bearbeiten = false; // Startseite: Kreuze zum Löschen an den Lieblingen
 
 let liesFormular = () => null; // liefert { von, nach, vonGps, nachCoord } aus dem Planer
 
@@ -25,7 +26,7 @@ function zeileHtml(s) {
   return `<li class="strecke" data-id="${esc(s.id)}">
     <button type="button" class="strecke-plan" data-tun="plan"><strong>${s.hier ? HERZ : ''}${esc(s.name)}</strong><span>${verlauf(s)}</span></button>
     <button type="button" class="strecke-los" data-tun="los" aria-label="${esc(s.name)}: losfahren" title="Losfahren"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Los</span></button>
-    <span class="strecke-mehr">${s.hier ? `<button type="button" data-tun="eintragen" aria-label="${esc(s.name)} nur als Ziel eintragen">Nur eintragen</button>` : `<button type="button" data-tun="zurueck" aria-label="${esc(s.name)}: Rückweg planen">Rückweg</button>`}<button type="button" data-tun="aendern" aria-label="${esc(s.name)} ändern">Ändern</button></span>
+    <span class="strecke-mehr">${s.hier ? `<button type="button" data-tun="eintragen" aria-label="${esc(s.name)} nur als Ziel eintragen">Als Ziel</button>` : `<button type="button" data-tun="zurueck" aria-label="${esc(s.name)}: Rückweg planen">Rückweg</button>`}<button type="button" data-tun="aendern" aria-label="${esc(s.name)} ändern">Ändern</button><button type="button" class="strecke-weg" data-tun="weg" aria-label="${esc(s.name)} löschen">Löschen</button></span>
   </li>`;
 }
 
@@ -42,15 +43,49 @@ function render() {
   const mehr = box.querySelector('[data-alle]');
   mehr.hidden = alle || Object.values(gruppen).every((g) => g.length <= START_MAX);
   mehr.textContent = `Alle ${liste.length} zeigen`;
-  const start = $('#start-strecken');
-  start.innerHTML = liste.slice(0, START_MAX).map((s) => `<button type="button" data-id="${esc(s.id)}">${s.hier ? HERZ : ''}<span>${esc(s.name)}</span></button>`).join('')
-    + `<button type="button" class="vh-dazu" data-ziel-neu>${liste.length ? '<span aria-hidden="true">+</span><span class="nur-vorlesen">Lieblingsziel hinzufügen</span>' : `${HERZ}<span>Lieblingsziel merken</span>`}</button>`;
+  renderStart(liste);
   document.querySelectorAll('[data-liebling]').forEach((b) => {
     const da = !!schonGemerkt(liste, JSON.parse(b.dataset.liebling));
     b.setAttribute('aria-pressed', da);
     b.querySelector('span').textContent = da ? 'Gemerkt' : 'Merken';
   });
   renderMerken();
+}
+
+/** Startseite: die ersten vier zum Antippen. Unter „Bearbeiten“ stehen alle, ein Tipp löscht. */
+function renderStart(liste) {
+  if (!liste.length) bearbeiten = false;
+  const start = $('#start-strecken');
+  start.classList.toggle('bearbeiten', bearbeiten);
+  start.innerHTML = (liste.length ? `<div class="sl-kopf"><strong>Deine Lieblinge</strong><button type="button" data-sl-bearbeiten aria-pressed="${bearbeiten}">${bearbeiten ? 'Fertig' : 'Bearbeiten'}</button></div>` : '')
+    + `<div class="sl-knoepfe">${(bearbeiten ? liste : liste.slice(0, START_MAX)).map((s) => `<button type="button" data-id="${esc(s.id)}"${bearbeiten ? ` aria-label="${esc(s.name)} löschen"` : ''}>${s.hier ? HERZ : ''}<span>${esc(s.name)}</span>${bearbeiten ? '<b aria-hidden="true">×</b>' : ''}</button>`).join('')}${
+      bearbeiten ? '' : `<button type="button" class="sl-dazu" data-ziel-neu>${liste.length ? '<span aria-hidden="true">+</span><span class="nur-vorlesen">Lieblingsziel hinzufügen</span>' : `${HERZ}<span>Lieblingsziel merken</span>`}</button>`}</div>`;
+}
+
+let leisteZeit;
+/** Löscht sofort und bietet kurz „Rückgängig“ an. Das ist schneller als eine Nachfrage und verzeiht trotzdem jeden Fehltipp. */
+function loesche(id) {
+  const liste = ladeStrecken();
+  const platz = liste.findIndex((x) => x.id === id);
+  if (platz < 0) return false;
+  const weg = liste[platz];
+  if (!speichereStrecken(liste.filter((x) => x.id !== id))) return false;
+  render();
+  document.querySelector('.weg-leiste')?.remove();
+  clearTimeout(leisteZeit);
+  const leiste = document.createElement('div');
+  leiste.className = 'weg-leiste';
+  leiste.setAttribute('role', 'status');
+  leiste.innerHTML = `<span>„${esc(weg.name)}“ gelöscht</span><button type="button">Rückgängig</button>`;
+  leiste.querySelector('button').addEventListener('click', () => {
+    const jetzt = ladeStrecken();
+    if (!jetzt.some((x) => x.id === weg.id)) speichereStrecken([...jetzt.slice(0, platz), weg, ...jetzt.slice(platz)]);
+    leiste.remove();
+    render();
+  });
+  document.body.append(leiste);
+  leisteZeit = setTimeout(() => leiste.remove(), 8000);
+  return true;
 }
 
 /** „Ziel merken“, sobald ein Ziel dasteht, „Strecke merken“ mit festem Start. Beide nur, wenn es das noch nicht gibt. */
@@ -100,11 +135,9 @@ function oeffnen(s, neu) {
   f.hier.addEventListener('change', zeigeStart);
   d.addEventListener('close', () => d.remove());
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-zu]')) d.close(); });
-  d.querySelector('[data-weg]')?.addEventListener('click', (e) => {
-    // Erst beim zweiten Tipp löschen.
-    if (e.currentTarget.dataset.sicher) { sichern(ladeStrecken().filter((x) => x.id !== s.id)); return; }
-    e.currentTarget.dataset.sicher = '1';
-    e.currentTarget.textContent = 'Wirklich löschen? Noch einmal tippen';
+  d.querySelector('[data-weg]')?.addEventListener('click', () => {
+    if (loesche(s.id)) d.close();
+    else info.textContent = 'Löschen geht in diesem Browser gerade nicht.';
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -137,7 +170,7 @@ function schalteLiebling(knopf) {
   const da = schonGemerkt(liste, ziel);
   const text = knopf.querySelector('span');
   if (!da && liste.length >= STRECKEN_MAX) { text.textContent = 'Liste ist voll'; return; }
-  if (!speichereStrecken(da ? liste.filter((x) => x.id !== da.id) : setzeStrecke(liste, { ...ziel, id: neueId() }))) {
+  if (da ? !loesche(da.id) : !speichereStrecken(setzeStrecke(liste, { ...ziel, id: neueId() }))) {
     text.textContent = 'Speichern geht hier nicht';
     return;
   }
@@ -153,12 +186,21 @@ export function setupStrecken(lies) {
     if (!s) return;
     const tun = knopf.dataset.tun;
     if (tun === 'aendern') oeffnen(s, false);
+    else if (tun === 'weg') loesche(s.id);
     else if (tun === 'eintragen') window.dispatchEvent(new CustomEvent('tankplaner:ziel', { detail: { label: s.nach, coord: s.nachCoord } }));
     else fahre(tun === 'zurueck' ? rueckweg(s) : s, tun === 'los');
   });
   $('#start-strecken').addEventListener('click', (e) => {
+    if (e.target.closest('[data-sl-bearbeiten]')) {
+      bearbeiten = !bearbeiten;
+      renderStart(ladeStrecken());
+      $('[data-sl-bearbeiten]').focus({ preventScroll: true });
+      return;
+    }
     const s = ladeStrecken().find((x) => x.id === e.target.closest('[data-id]')?.dataset.id);
-    if (s) fahre(s, false);
+    if (!s) return;
+    if (bearbeiten) loesche(s.id);
+    else fahre(s, false);
   });
   // In der Aufnahmephase: Fenster auf der Karte (Leaflet) lassen Klicks sonst nicht bis hierher durch.
   document.addEventListener('click', (e) => {
