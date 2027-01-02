@@ -25,9 +25,9 @@ export function reihenfolge(zuletzt, ids = Object.keys(VORHABEN)) {
 }
 
 /** „Guten Abend, Kim. Schön, dass du da bist.“ Nachts kein „Gute Nacht“, das klänge nach Abschied. */
-export function startGruss(name, stunde = new Date().getHours()) {
+export function startGruss(name, stunde = new Date().getHours(), januarJahr = 0) {
   const gruss = stunde < 5 ? 'Hallo' : tagesgruss(stunde);
-  return `${gruss}${name ? `, ${name}` : ''}. Schön, dass du da bist.`;
+  return `${gruss}${name ? `, ${name}` : ''}. ${januarJahr ? `Auf ein goldenes ${januarJahr}!` : 'Schön, dass du da bist.'}`;
 }
 
 function lies() {
@@ -64,7 +64,7 @@ function init() {
     const d = e?.type === 'tankplaner:neujahr' ? e.detail : new Date();
     const h = d.getHours();
     document.querySelector('#start-gruss').textContent = globalThis.goldrouteFest?.istSilvesterzeit(d)
-      ? silvesterGruss(d, leseName(), h < 5 ? 'Hallo' : tagesgruss(h)) : startGruss(leseName());
+      ? silvesterGruss(d, leseName(), h < 5 ? 'Hallo' : tagesgruss(h)) : startGruss(leseName(), h, globalThis.goldrouteFest?.istJanuarzeit(d) ? d.getFullYear() : 0);
     const bald = baldAnlass();
     if (bald) document.querySelector('#start-schenken').textContent = bald.tage ? `Am ${bald.datum.getDate()}.${bald.datum.getMonth() + 1}. ist ${ANLAESSE[bald.id].label}` : `Heute ist ${ANLAESSE[bald.id].label}`;
     const zuletzt = lies();

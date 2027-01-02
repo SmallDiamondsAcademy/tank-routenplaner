@@ -1,4 +1,4 @@
-// Schneefall über der App in der Weihnachtszeit, mit Schneeflocken-Knopf im Kopfbereich zum Ausschalten.
+// Schneefall über der App in der Weihnachtszeit und Eisglitzer im Januar, mit Schneeflocken-Knopf im Kopfbereich zum Ausschalten.
 // In der Live-Fahrt schneit es nie: Dort darf nichts von der Straße ablenken.
 import { SCHNEE_KEY, istSchneezeit, schneitEs, flockenZahl } from './schnee-core.js';
 
@@ -59,6 +59,7 @@ function male(jetzt) {
   const kante = kopf.getBoundingClientRect().bottom;
   // Weiß sieht man nur auf dunklem Grund; auf Elfenbein fallen die Flocken in zartem Eisblau.
   // An Silvester rieselt Goldglitzer statt Schnee.
+  if (document.documentElement.classList.contains('januar')) { glitzern(jetzt / 1000, s, kante); return; }
   const gold = document.documentElement.classList.contains('silvester');
   const unten = gold ? '#d3a23f' : dunkel.matches ? '#ffffff' : '#8fa9b8';
   ctx.clearRect(0, 0, breite, hoehe);
@@ -72,6 +73,32 @@ function male(jetzt) {
     ctx.fillStyle = !imKopf ? unten : gold ? '#ffe3a0' : '#ffffff';
     ctx.beginPath();
     ctx.arc(f.x + Math.sin(f.phase) * f.schwung, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/** Im Januar: Diamantstaub. Feine Eiskristalle schweben über dem Winterbild und funkeln, die Karten darunter bleiben frei. */
+function glitzern(t, s, kante) {
+  ctx.clearRect(0, 0, breite, hoehe);
+  if (kante <= 0) return;
+  for (let i = 0; i < flocken.length; i += 1) {
+    const f = flocken[i];
+    f.y += f.tempo * s * 0.3;
+    if (f.y > kante) { f.y = -8; f.x = Math.random() * breite; }
+    const x = f.x + Math.sin(f.phase + t * 0.4) * f.schwung;
+    const funkeln = Math.max(0, Math.sin(f.phase * 7 + t * (0.7 + f.schwung / 16))) ** 10;
+    const rand = Math.min(1, (kante - f.y) / 60);
+    ctx.fillStyle = i % 3 ? '#ffffff' : '#ffe7b0';
+    ctx.globalAlpha = rand * (0.28 + 0.72 * funkeln);
+    ctx.beginPath();
+    ctx.arc(x, f.y, f.r * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+    if (funkeln < 0.05) continue;
+    const l = f.r * 3.4 * funkeln; // vierzackiger Lichtblitz
+    const d = f.r * 0.3;
+    ctx.beginPath();
+    ctx.moveTo(x, f.y - l); ctx.lineTo(x + d, f.y - d); ctx.lineTo(x + l, f.y); ctx.lineTo(x + d, f.y + d);
+    ctx.lineTo(x, f.y + l); ctx.lineTo(x - d, f.y + d); ctx.lineTo(x - l, f.y); ctx.lineTo(x - d, f.y - d);
     ctx.fill();
   }
 }
@@ -107,7 +134,8 @@ function setup() {
   const anwenden = () => {
     const an = schneitEs(wahl, wenigerBewegung.matches);
     knopf.setAttribute('aria-pressed', String(an));
-    const was = document.documentElement.classList.contains('silvester') ? 'Feuerwerk und Goldglitzer' : 'Schnee';
+    const kleid = document.documentElement.classList;
+    const was = kleid.contains('silvester') ? 'Feuerwerk und Goldglitzer' : kleid.contains('januar') ? 'Eisglitzer' : 'Schnee';
     knopf.title = `${was} ${an ? 'aus' : 'ein'}schalten`;
     knopf.setAttribute('aria-label', was);
     document.documentElement.classList.toggle('schneit', an);

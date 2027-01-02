@@ -5,13 +5,14 @@ import { istSchneezeit, schneitEs, flockenZahl } from '../public/schnee-core.js'
 
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
 
-test('Schneezeit: 1. Dezember bis 6. Januar', () => {
+test('Schneezeit: 1. Dezember bis 31. Januar', () => {
   const tag = (j, m, t) => istSchneezeit(new Date(j, m - 1, t, 12));
   assert.equal(tag(2026, 11, 30), false);
   assert.equal(tag(2026, 12, 1), true);
   assert.equal(tag(2026, 12, 25), true);
   assert.equal(tag(2027, 1, 6), true);
-  assert.equal(tag(2027, 1, 7), false);
+  assert.equal(tag(2027, 1, 31), true);
+  assert.equal(tag(2027, 2, 1), false);
   assert.equal(tag(2027, 12, 24), true);
 });
 

@@ -16,6 +16,7 @@ test('Gruß passt zur Tageszeit und geht auch ohne Namen', () => {
   assert.equal(startGruss('Kim', 20), 'Guten Abend, Kim. Schön, dass du da bist.');
   assert.equal(startGruss('', 8), 'Guten Morgen. Schön, dass du da bist.');
   assert.equal(startGruss('', 2), 'Hallo. Schön, dass du da bist.');
+  assert.equal(startGruss('Kim', 20, 2027), 'Guten Abend, Kim. Auf ein goldenes 2027!');
 });
 
 test('Jeder Wunsch hat einen Knopf und ein Ziel, das es gibt', () => {
