@@ -1,10 +1,17 @@
 // Wetterwarnungen im Planer: Glätte, Schnee, Sturm, Nebel, Starkregen, Hitze auf der Strecke,
 // passend zur Uhrzeit, zu der man dort ist. Die Abfahrt lässt sich ändern.
 import { ARTEN, wetterPunkte, punktBei, woWann, tempText } from './wetter-core.js';
+import { nurGefahren, artNamen } from './strassen-core.js';
 import { hilfeKnopf } from './hilfe-inhalt.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Springen statt Adresse ändern: „#wetter“ in der Adresse würde die Ansicht wechseln.
+$('#strassen-hinweis')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  $('#wetter').scrollIntoView({ block: 'start' });
+});
 
 let token = 0;
 let layer;
@@ -30,6 +37,7 @@ export async function showWetter({ route, map }) {
   if (layer) { layer.remove(); layer = null; }
   if (abfahrt && abfahrt <= Date.now()) abfahrt = null;
   el.hidden = false;
+  hinweis([]);
   const zeige = (html) => {
     el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">🌦️</span> Wetter auf der Strecke ${hilfeKnopf('verkehr')}</h2>${html}${wahl()}`;
     el.querySelector('input').addEventListener('change', (e) => {
@@ -62,7 +70,21 @@ export async function showWetter({ route, map }) {
   teile.push(`<p class="meta">Unverbindliche Empfehlungen aus einer Vorhersage, sie können fehlen oder falsch sein. Wie du fährst, entscheidest du nach Schildern, Straße und Sicht. Amtliche Warnungen nur für Deutschland.
     Quelle: <a href="https://www.dwd.de" target="_blank" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev" target="_blank" rel="noopener">Bright Sky</a>, Daten bearbeitet.</p>`);
   zeige(teile.join(''));
+  hinweis(data.warnungen, route.distanceKm);
   zeichne(map, data.warnungen, route);
+}
+
+// Gefährliches steht zusätzlich ganz oben im Ergebnis, damit man es vor dem Losfahren sieht.
+function hinweis(warnungen, totalKm) {
+  const el = $('#strassen-hinweis');
+  const gefahren = nurGefahren(warnungen);
+  el.hidden = !gefahren.length;
+  if (el.hidden) return;
+  const [w] = gefahren;
+  el.classList.toggle('gefahr', w.stufe === 'gefahr');
+  el.innerHTML = `<span class="verkehr-icon" aria-hidden="true">${ARTEN[w.art].icon}</span>
+    <span><strong>${w.stufe === 'gefahr' ? 'Achtung, gefährliche Straßen' : 'Vorsicht auf der Strecke'}: ${artNamen(gefahren)} möglich</strong>
+      <small>${ARTEN[w.art].name} ${esc(woWann(w, totalKm))}. Tippen für Einzelheiten und spätere Abfahrt.</small></span>`;
 }
 
 function eintrag(w, totalKm) {
