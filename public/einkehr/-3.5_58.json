@@ -1,0 +1,6 @@
+[
+["node-13472367154",58.30128,-3.28445,{"name":"La Kruca Kafejo","amenity":"cafe","opening_hours":"Tu-Sa 15:00-20:00","contact:website":"http://www.crosscafe.co.uk/","addr:street":"Main Street","addr:city":"Lybster"}],
+["node-2411418714",58.4416,-3.09298,{"name":"The Lunch Box","amenity":"cafe","opening_hours":"Mo-Fr 09:00-17:00; Sa 09:00-15:00"}],
+["node-5784580353",58.44009,-3.08688,{"name":"Wickers World","amenity":"restaurant","opening_hours":"Mo-Sa 09:00-16:00","addr:street":"Harbour Quay","addr:housenumber":"21","addr:city":"Wick"}],
+["way-506488466",58.44258,-3.09049,{"name":"DeVita's","amenity":"restaurant","cuisine":"pizza;italian","opening_hours":"Fr, Sa 11:00-21:00; Su 12:00-19:00; Tu-Th 11:00-20:00","website":"https://wicktown.co.uk/shopping-leisure/eating-out/de-vitas-pizzeria-cafe-bar","addr:street":"High Street","addr:housenumber":"97","addr:city":"Wick"}]
+]

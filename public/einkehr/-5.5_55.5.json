@@ -1,0 +1,11 @@
+[
+["node-1371398652",55.64414,-5.38268,{"name":"The Lighthouse","amenity":"restaurant","opening_hours":"Tu-Su 10:00-15:30,17:00-21:00","contact:website":"http://thelighthousearran.co.uk","phone":"+44 1770 850 240","addr:city":"Isle of Arran"}],
+["node-14133889832",55.86326,-5.41365,{"name":"Seabed Restaurant","amenity":"restaurant","opening_hours":"Mo-Fr 07:30-09:30, Mo-Su 17:30-20:30, Sa,Su 08:00-10:00"}],
+["node-4369822496",55.70747,-5.30269,{"name":"The Sandwich Station","amenity":"cafe","cuisine":"sandwich","opening_hours":"Mo-Sa 08:45-16:00; Su 08:45-15:30","contact:website":"https://thesandwichstation.weebly.com","contact:phone":"+44 7393 602806","outdoor_seating":"yes","addr:street":"A841","addr:city":"Isle of Arran"}],
+["node-4874355176",55.85513,-5.43798,{"name":"West Loch Hotel restaurant","amenity":"restaurant","cuisine":"regional;burger;sandwich;ice_cream;chicken;fish_and_chips;seafood;steak_house","opening_hours":"Mo-Su 09:00-21:00","outdoor_seating":"yes","addr:street":"Campbeltown Road","addr:city":"Tarbert"}],
+["node-5578384699",55.58729,-5.49209,{"name":"Blackbird Tea Room","amenity":"cafe","opening_hours":"Th-Mo 10:30-16:00","website":"https://www.facebook.com/BlackbirdTearoomCarradale/"}],
+["node-5609576430",55.83708,-5.05418,{"name":"musicker","amenity":"cafe","cuisine":"coffee_shop;soup","opening_hours":"Mo-Sa 10:00-16:30; Su off","website":"https://www.facebook.com/people/Musicker-Cafe/100067151536365/","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"no","addr:street":"High Street","addr:housenumber":"11","addr:city":"Rothesay"}],
+["node-8845725818",55.5355,-5.12496,{"name":"The Old Pier Cafe","amenity":"cafe","opening_hours":"Mo,Th-Sa 10:00-16:00; Su 11:00-16:00"}],
+["way-124461176",55.69793,-5.27578,{"name":"Isle of Arran Distillery Visitor Centre","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:30"}],
+["way-315226391",55.5778,-5.34598,{"name":"Cafe Thyme","amenity":"cafe","opening_hours":"10:00-17:00","website":"https://www.oldbyre.co.uk/","phone":"+44 1770 840608"}]
+]

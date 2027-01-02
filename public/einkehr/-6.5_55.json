@@ -1,0 +1,5 @@
+[
+["node-13188787744",55.23901,-6.34763,{"name":"The Weighbridge Tearoom","amenity":"cafe","opening_hours":"10:00-17:15","website":"https://www.nationaltrust.org.uk/visit/northern-ireland/carrick-a-rede","outdoor_seating":"yes","addr:street":"Whitepark Road","addr:housenumber":"119A"}],
+["node-1617571383",55.01796,-6.09829,{"name":"Laragh Lodge","amenity":"restaurant","opening_hours":"11:00-20:30","website":"https://www.laraghlodge.co.uk","phone":"+44 28 2175 8221; +44 28 2175 9671","outdoor_seating":"yes","addr:street":"Glen Road","addr:housenumber":"120","addr:city":"Glenariff"}],
+["way-730034325",55.20719,-6.24029,{"name":"Morton Fish and Chips","amenity":"cafe","cuisine":"seafood","opening_hours":"Mo-Su 12:30-20:00","addr:street":"Bayview Road","addr:housenumber":"22a"}]
+]

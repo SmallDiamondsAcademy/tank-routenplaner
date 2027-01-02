@@ -1,0 +1,8 @@
+[
+["node-3185390147",57.6531,-3.59324,{"name":"Phoenix Café","amenity":"restaurant","opening_hours":"Mo-Su 09:00-17:00","website":"https://thephoenix.uk/cafe-bar/"}],
+["node-3681278453",57.57409,-3.85597,{"name":"Househill Cafe","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:30","website":"https://www.househillcafe.com","outdoor_seating":"yes","addr:street":"Grantown Road","addr:city":"Nairn"}],
+["node-4042663296",57.64157,-3.54545,{"name":"Woodside Farm Coffee Shop and Play Area","amenity":"cafe","cuisine":"regional","opening_hours":"Mo-Sa 10:30-16:00; Su 11:30-16:00","phone":"+44 1309 690258","addr:street":"Kinloss","addr:city":"Forres"}],
+["node-5076444204",57.98192,-3.94542,{"name":"Tea Room","amenity":"cafe","opening_hours":"Mo-Su 10:30-16:00","diet:vegetarian":"yes","outdoor_seating":"no"}],
+["node-619868143",57.83624,-3.8268,{"name":"Carnegie Cafe","amenity":"cafe","cuisine":"coffee_shop;ice_cream;sandwich","opening_hours":"Mo, Tu, Fr, Sa 11:00-15:30","diet:vegetarian":"yes","addr:street":"Well Street"}],
+["way-1535977555",57.90735,-3.99647,{"name":"Coast Bar and Kitchen","amenity":"restaurant","opening_hours":"Mo-Su 09:00-21:00","addr:city":"Embo"}]
+]

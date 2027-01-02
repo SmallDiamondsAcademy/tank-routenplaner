@@ -1,0 +1,14 @@
+[
+["node-1325647097",51.88033,-5.26082,{"name":"Pilgrim's Café","amenity":"cafe","opening_hours":"Mo-Sa 09:30-16:00; Su 10:00-16:00"}],
+["node-292826984",51.94814,-5.18154,{"name":"The Shed Bistro","amenity":"restaurant","opening_hours":"Mo-Su 10:00-17:00, 17:30-24:00","website":"https://www.theshedporthgain.co.uk","phone":"+44 1348 831518","outdoor_seating":"no","addr:city":"Haverfordwest"}],
+["node-3712165573",51.8813,-5.26449,{"name":"The Mill","amenity":"cafe","cuisine":"breakfast;coffee_shop","opening_hours":"09:00-16:00","phone":"+441437729290","diet:vegetarian":"yes","outdoor_seating":"no","addr:street":"Heol Newydd","addr:housenumber":"9"}],
+["node-760758547",51.88122,-5.26638,{"name":"Pebbles Yard","amenity":"cafe","opening_hours":"Mo-Su 10:30-23:00","addr:street":"The Pebbles","addr:city":"St Davids"}],
+["node-760758628",51.88173,-5.26548,{"name":"St David's Gin & Kitchen","amenity":"restaurant","opening_hours":"Mo,Tu off; Su 12:00-15:00,18:00-22:00; We-Sa 18:00-22:00,12:00-14:00","website":"https://stdavidskitchen.co.uk/","addr:street":"Heol Non","addr:housenumber":"16","addr:city":"St David's"}],
+["way-117714390",51.89688,-5.29395,{"name":"Whitesands Beach Cafe","amenity":"cafe","opening_hours":"Mo-Sa 10:30-16:30; Su 11:00-16:00","outdoor_seating":"yes"}],
+["way-153580496",51.77367,-5.10813,{"name":"Cornerhouse Cafe","amenity":"cafe","opening_hours":"Mo-Fr 09:30-16:00; Sa-Su 18:30-21:00","addr:street":"St Brides Road","addr:housenumber":"2","addr:city":"Little Haven, Haverfordwest"}],
+["way-302828635",51.88239,-5.26849,{"name":"Refectory","amenity":"restaurant","opening_hours":"Mo-Su 09:30-16:00"}],
+["way-362834391",51.72686,-5.21749,{"name":"Runwayskiln Café","amenity":"cafe","opening_hours":"PH,Mo-Sa 09:00-17:00"}],
+["way-366844367",51.88199,-5.2652,{"name":"Saffron","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Sa 17:30-21:30","addr:street":"Heol Non","addr:housenumber":"20","addr:city":"St David's"}],
+["way-367399833",51.88121,-5.26613,{"name":"Pebbles Yard Gallery Espresso Bar","amenity":"cafe","opening_hours":"Mo-Su,PH 10:00-17:00","addr:street":"Sgwâr y Groes","addr:housenumber":"24","addr:city":"St David's"}],
+["way-453838784",51.68598,-5.10614,{"name":"Wavecrest","amenity":"cafe","opening_hours":"10-5 7 days in summer, weekends only in winter"}]
+]

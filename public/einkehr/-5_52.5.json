@@ -1,0 +1,8 @@
+[
+["node-13173986228",52.87222,-4.67829,{"name":"Coastal Cafe and Shop","amenity":"cafe","cuisine":"ice_cream","opening_hours":"Mar 01-Sep 30 Th-Tu 09:00-17:00","outdoor_seating":"yes"}],
+["node-6489071415",52.82322,-4.61826,{"name":"Tea room","amenity":"cafe","opening_hours":"We,Th,Sa,Su,PH 10:30-16:30; Mo,Tu off; Fr 11:00-15:30","diet:vegetarian":"yes","diet:vegan":"yes"}],
+["node-833203315",52.90563,-4.62985,{"name":"Cwt Tatws","amenity":"cafe","opening_hours":"09:00-17:00","website":"https://www.cwt-tatws.co.uk/cy/cysylltwch-a-ni/","contact:phone":"+44 1758 770600","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes","addr:street":"Long Walk"}],
+["node-9124024919",52.93711,-4.52925,{"name":"Becws Islyn","amenity":"cafe","cuisine":"ice_cream;sandwich","opening_hours":"Mo-Su 09:00-16:00; unknown \"off-season\"","phone":"+44 7535 975111","diet:vegetarian":"yes","outdoor_seating":"yes","addr:street":"Y Lôn Gam","addr:city":"Pwllheli"}],
+["node-9991611151",52.82527,-4.5041,{"name":"nwdl","amenity":"restaurant","cuisine":"asian","opening_hours":"\"Varies, check facebook\"","website":"https://www.nwdl.co/","addr:street":"Lon Pen Cei","addr:city":"Pwllheli"}],
+["way-1107046114",52.93515,-4.55879,{"name":"Caffi Porth Dinllaen","amenity":"cafe","cuisine":"ice_cream;coffee_shop;cake","opening_hours":"Mo-Fr 09:00-16:30;Sa-Su 09:00-17:00","addr:street":"Lôn Golff"}]
+]

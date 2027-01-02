@@ -1,4 +1,5 @@
 [
 ["node-10232795954",54.44632,-6.5939,{"name":"Mac Ivor's Cider Company","craft":"cidery","product":"cider","website":"https://macivors.com/","phone":"+442838851381","email":"info@macivors.com","addr:street":"Ardress Road","addr:housenumber":"65A","addr:city":"Portadown"}],
+["way-236460788",54.34307,-6.95822,{"name":"Silver Hill Farm Foods Shop","shop":"farm","addr:street":"Main Street","addr:city":"Emyvale"}],
 ["way-456945537",54.35072,-6.65692,{"name":"Shambles Yard","amenity":"marketplace","nahe":"Armagh"}]
 ]

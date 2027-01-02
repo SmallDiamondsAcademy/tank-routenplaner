@@ -1,0 +1,11 @@
+[
+["node-1421291893",58.21067,-6.38857,{"name":"HS1","amenity":"restaurant","opening_hours":"Mo-Su 08:00-21:00","website":"https://www.royalstornoway.co.uk/dine/hs-1-cafe-bar.html","phone":"+44 1851 702109"}],
+["node-4349798592",58.4929,-6.22662,{"name":"The Breakwater","amenity":"cafe","opening_hours":"Mo 12:00-17:00; Tu-We 12:00-18:00; Th-Sa 12:00-21:00; Su off","addr:city":"Isle of Lewis"}],
+["node-4920570954",58.20829,-6.38796,{"name":"Number 9","amenity":"restaurant","opening_hours":"We-Sa 17:00-21:00","phone":"+44 18517 06586","addr:street":"Sràid Chrombail","addr:housenumber":"5","addr:city":"Stornoway"}],
+["node-494349426",58.20818,-6.38792,{"name":"The Fank","amenity":"restaurant","cuisine":"burger","opening_hours":"We-Sa 17:00-23:00","addr:city":"Stornoway"}],
+["node-5310640587",58.21005,-6.38792,{"name":"An Taigh Cèilidh","amenity":"cafe","opening_hours":"Tu-Sa 10:00-17:00","website":"https://www.taighceilidh.com/","phone":"+44 7564 552982","outdoor_seating":"no","addr:street":"Sràid na h-Eaglaise","addr:housenumber":"16","addr:city":"Stornoway"}],
+["node-7395731328",58.47324,-6.28386,{"name":"The Cross Inn","amenity":"restaurant","opening_hours":"Tu-Sa 17:00, Su 12:00"}],
+["node-8947313537",58.48862,-6.24399,{"name":"Wobbly Dog of Lewis","amenity":"cafe","opening_hours":"Tu-Sa 10:00-17:00","website":"https://wobblydogoflewis.com/","phone":"+44 1851 810838","addr:housenumber":"11","addr:city":"Isle of Lewis"}],
+["way-623109531",58.20815,-6.3801,{"name":"Becketts and Sons","amenity":"restaurant","opening_hours":"Mo-Sa 08:00-17:00, Su 09:00-16:00","website":"https://beckettandsonscoffee.co.uk","addr:street":"Rathad Shanndabhaig"}],
+["way-623414633",58.20524,-6.27049,{"name":"Cafe Roo","amenity":"cafe","opening_hours":"Mo-Sa 09:00-20:00","addr:street":"A' Chnuic"}]
+]

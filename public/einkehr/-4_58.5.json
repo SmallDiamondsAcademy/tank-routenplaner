@@ -1,0 +1,14 @@
+[
+["node-4933582823",58.59678,-3.52084,{"name":"The Northern Plate","amenity":"restaurant","cuisine":"fine_dining;local;fish;regional","opening_hours":"Mo-Fr 08:00-16:30; Sa-Su off","outdoor_seating":"yes","addr:street":"Pentland Crescent"}],
+["node-4985685657",58.59426,-3.52203,{"name":"Empire Chinese Take Away","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo,We-Su 16:00-23:00; Tu off","addr:street":"Princes Street","addr:housenumber":"20"}],
+["node-4985685662",58.59432,-3.52195,{"name":"Spice Tandoori","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 17:00-23:00","website":"https://www.spicetandooriindianrestaurant.co.uk/","outdoor_seating":"no","addr:street":"Princes Street","addr:housenumber":"18","addr:city":"Thurso"}],
+["node-4985685664",58.59443,-3.52168,{"name":"Red Pepper Restaurant","amenity":"restaurant","cuisine":"steak_house","opening_hours":"Mo-Su 12:00-23:00","website":"https://www.holbornhotelthurso.co.uk/restaurant/","addr:street":"Princes Street","addr:housenumber":"16"}],
+["node-4987967443",58.59248,-3.52487,{"name":"Pride of Bengal","amenity":"restaurant","cuisine":"indian","opening_hours":"16:30-22:00","addr:street":"Princes Street","addr:housenumber":"53"}],
+["node-5739053269",58.59319,-3.52224,{"name":"Charlie Chan","amenity":"restaurant","cuisine":"chinese","opening_hours":"Th,Su-Tu 16:30-23:00; Fr,Sa 16:30-24:00"}],
+["node-6715416441",58.59463,-3.52064,{"name":"Cardosi","amenity":"cafe","opening_hours":"Tu-Fr 09:00-16:00; Sa 09:00-15:30","phone":"+44 1847 896212","outdoor_seating":"no","addr:street":"Traill Street","addr:housenumber":"1","addr:city":"Thurso"}],
+["way-1300881920",58.59439,-3.5203,{"name":"Johnstone's","amenity":"cafe","opening_hours":"Mo-Fr 07:00-15:00; Sa 07:00-14:00","addr:street":"Traill Street","addr:housenumber":"10"}],
+["way-1300881923",58.59459,-3.52021,{"name":"Bydand","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Sa 17:45-21:00","website":"https://bydandthurso.com/","phone":"+44 1847 893737","addr:street":"Traill Street","addr:housenumber":"2","addr:city":"Thurso"}],
+["way-1300881933",58.59524,-3.51906,{"name":"4U Bistro","amenity":"cafe","opening_hours":"Mo,Tu,Th-Sa 09:00-15:30"}],
+["way-187165200",58.59808,-3.52864,{"name":"The Blue Door","amenity":"restaurant","opening_hours":"Sa 10:00-19:00; Su 10:00-14:00"}],
+["way-350093473",58.59751,-3.51402,{"name":"Blue Door","amenity":"cafe","cuisine":"burger;milkshake","opening_hours":"Mo-Tu off; We-Su 12:00-20:00","outdoor_seating":"yes","addr:city":"Thurso"}]
+]

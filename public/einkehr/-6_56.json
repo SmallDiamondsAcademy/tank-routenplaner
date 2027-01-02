@@ -1,0 +1,9 @@
+[
+["node-10807288082",56.01665,-5.7828,{"name":"Tea On The Beach","amenity":"cafe","opening_hours":"24/7"}],
+["node-12997666130",56.06242,-5.50024,{"name":"Polly’s Coffee Stop","amenity":"cafe","opening_hours":"Fr-Mo 10:00-16:00","outdoor_seating":"yes"}],
+["node-3559091406",56.09072,-5.55689,{"name":"Coffee Shop","amenity":"cafe","cuisine":"coffee_shop;sandwich","opening_hours":"10:00-17:00","outdoor_seating":"yes"}],
+["node-518107166",56.29436,-5.64984,{"name":"The Oyster Bar & Restaurant","amenity":"restaurant","opening_hours":"Tu-Sa 12:00-21:00","website":"https://oysterbareasdale.com/","phone":"+44 1852 300 121","addr:city":"Ellenabeich"}],
+["node-843511698",56.38479,-5.55518,{"name":"Kerrera Tea Garden","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Th-Mo 11:00-16:00","website":"https://www.kerrerabunkhouse.co.uk/","phone":"+441631566367","outdoor_seating":"yes","addr:street":"Kerrera","addr:city":"Oban"}],
+["way-147314216",56.21051,-5.55678,{"name":"Lord of the Isles","amenity":"restaurant","opening_hours":"We-Fr 17:00-22:00; Sa 12:00-22:00; Su 12:30-20:00","website":"https://www.lordoftheisles.co.uk","phone":"+44 1852 311092","addr:city":"Lochgilphead"}],
+["way-985596655",56.35618,-5.87369,{"name":"The Old Post Office","amenity":"cafe","cuisine":"breakfast;cake;local;tea","opening_hours":"Mo-Su 10:00-15:30","website":"https://www.oldpostofficelochbuie.co.uk/","phone":"+44 7789 847530;+44 1680 814153"}]
+]

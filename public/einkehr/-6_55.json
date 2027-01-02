@@ -1,0 +1,6 @@
+[
+["node-2909245156",55.42512,-5.60572,{"name":"Bangladesh Tandoori Restaurant","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 16:30 - 23:00","website":"https://sites.google.com/view/bangladeshtandoori/home","phone":"+44 1586550433","outdoor_seating":"no","addr:street":"Bolgam Street","addr:housenumber":"24"}],
+["node-7344683191",55.42596,-5.60747,{"name":"Golden Ocean","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo-Su 16:30-22:30","phone":"+44 1586 553181","outdoor_seating":"no","addr:street":"Long Row","addr:housenumber":"72","addr:city":"Campbeltown"}],
+["way-255706014",55.42392,-5.60334,{"name":"The Picture House","amenity":"cinema","opening_hours":"Mo-Su 11:00-23:00","website":"https://www.campbeltownpicturehouse.co.uk/","addr:street":"Hall Street","addr:housenumber":"26","addr:city":"Campbeltown"}],
+["way-255709918",55.42504,-5.60443,{"name":"Victoria Hall","amenity":"theatre","website":"https://liveargyll.co.uk/facilities/victoria-hall/","phone":"+44 1586 551212","addr:street":"Kinloch Road","addr:city":"Campbeltown"}]
+]

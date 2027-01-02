@@ -1,0 +1,20 @@
+[
+["node-10106438989",55.51733,-2.56638,{"name":"Birdhouse Tearoom","amenity":"cafe","opening_hours":"Mar-Oct: 10:00-17:00; Nov-Feb: 10:00-16:00","website":"https://woodsidegarden.co.uk/birdhouse-tearoom","phone":"+44 1835 830315","outdoor_seating":"yes"}],
+["node-10314588971",55.63862,-2.67547,{"name":"Good Food","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo-Su 16:30-22:30","addr:street":"High Street","addr:housenumber":"32","addr:city":"Earlston"}],
+["node-11363986314",55.63942,-2.6671,{"name":"Priya Fine Indian Cuisine","amenity":"restaurant","cuisine":"indian;takeway_only_(no_delivery)","opening_hours":"We-Fr 12:00-19:30","website":"https://priyaindian.uk/","phone":"+44 1896 848842","addr:street":"Turfford Park","addr:city":"Earlston"}],
+["node-11969289537",55.9951,-2.55501,{"name":"Dukes Bistro","amenity":"cafe","opening_hours":"Th-Mo 10:00-16:00","contact:website":"https://dukesofwestbarns.com/cafe-bistro","outdoor_seating":"yes","addr:street":"Duke Street","addr:housenumber":"5","addr:city":"West Barns"}],
+["node-12182209194",55.91217,-2.9405,{"name":"Hoods Honey","amenity":"cafe","opening_hours":"Mo-Su 09:00-15:00","addr:street":"High Street","addr:housenumber":"Orme Cottage"}],
+["node-13024285248",55.98534,-2.65937,{"name":"Wok N Go noodlebar","amenity":"restaurant","cuisine":"chinese;curry","opening_hours":"Mo-Tu,Th-Sa 18:30-22:00; Su 13:00-21:00"}],
+["node-13626856376",55.9741,-2.89238,{"name":"Perk","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Tu-Fr 09:00-15:30; Sa 10:00-15:30","outdoor_seating":"yes"}],
+["node-13856231025",55.95578,-2.77932,{"name":"Ozy's Kitchen","amenity":"restaurant","opening_hours":"Mo-Su 08:00-17:00","website":"https://ozyskitchen.com/","addr:street":"Court Street","addr:housenumber":"10-12","addr:city":"Haddington"}],
+["node-4851854320",55.82516,-2.87439,{"name":"Soutra Coffee House","amenity":"cafe","opening_hours":"Mo-Su 09:00-17:00","outdoor_seating":"yes","addr:city":"Pathhead"}],
+["node-5176299454",55.59845,-2.72155,{"name":"Jack's","amenity":"cafe","opening_hours":"Mo,Tu 11:30-16:30; We-Fr 09:00-16:30; Sa 10:00-16:30","website":"https://www.jackstakeawayandgifts.co.uk/","addr:street":"High Street","addr:housenumber":"1","addr:city":"Melrose"}],
+["node-5176299481",55.59736,-2.7191,{"name":"Twelve Triangles","amenity":"cafe","cuisine":"coffee_shop;british","opening_hours":"Mo-Su 08:00-17:00","website":"https://twelvetriangles.co.uk/visit-us","outdoor_seating":"no","addr:street":"Market Square","addr:housenumber":"23","addr:city":"Melrose"}],
+["node-5667504621",55.95453,-2.78021,{"name":"The Loft","amenity":"cafe","cuisine":"cake;sandwich","opening_hours":"Mo-Sa 09:00-16:00","website":"https://www.loftcafebakery.co.uk/","phone":"+441620 824456","addr:street":"Peffers Place"}],
+["node-5758576156",55.9874,-2.65671,{"name":"Barney's Coffee Shop","amenity":"cafe","opening_hours":"Mo-Fr 08:30-16:30; Sa,Su 09:00-16:30","addr:street":"High Street","addr:housenumber":"39","addr:city":"East Linton"}],
+["node-5943307554",55.99099,-2.51044,{"name":"Dunbar Garden Centre","amenity":"cafe","opening_hours":"Mo-Su 09:00-16:30","addr:street":"Spott Road","addr:city":"Dunbar"}],
+["node-701422276",55.51246,-2.56928,{"name":"Out There Artisan","amenity":"cafe","opening_hours":"We-Sa 10:00-17:00; Su 10:00-16:00","diet:vegetarian":"yes","diet:vegan":"yes"}],
+["node-7050620023",55.61542,-2.80628,{"name":"Gala Tandoori","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo,We-Su 12:00-13:45,16:30-22:30; PH closed","addr:street":"Market Street","addr:housenumber":"36","addr:city":"Galashiels"}],
+["node-9717776746",55.54821,-2.83953,{"name":"New Ming Chun House","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo, We-Su 16:00-22:00","phone":"+44 1750 22053","addr:street":"High Street","addr:housenumber":"60","addr:city":"Selkirk"}],
+["way-461013027",55.98512,-2.65902,{"name":"Hometown - Mindful Coffee Roasters","amenity":"cafe","opening_hours":"Fr-Mo 09:00-15:00","website":"https://www.hometowncoffeeroasters.co.uk/","phone":"+44 7562 084152","outdoor_seating":"yes"}]
+]

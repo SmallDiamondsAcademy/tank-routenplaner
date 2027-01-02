@@ -1,0 +1,6 @@
+[
+["node-11904083828",57.43315,-6.57569,{"name":"Isle of Spice","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 13:00-21:00","website":"https://isleofspice.co.uk/"}],
+["node-12966834954",57.05667,-6.50373,{"name":"Shearing Shed","amenity":"cafe","cuisine":"snackbar","opening_hours":"24/7"}],
+["node-3436595666",57.43174,-6.57302,{"name":"Dunvegan Bakery and Coffee Shop","amenity":"cafe","opening_hours":"Tu-Sa 11:00-15:30","phone":"+44 1470 521326","addr:city":"Dunvegan"}],
+["way-314785939",57.44858,-6.70819,{"name":"Cafe Lephin","amenity":"cafe","opening_hours":"Tu-Sa 11:00-16:30","diet:vegetarian":"yes","outdoor_seating":"yes"}]
+]

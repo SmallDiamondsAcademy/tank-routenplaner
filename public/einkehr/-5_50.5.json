@@ -1,0 +1,19 @@
+[
+["node-11106044703",50.54134,-4.94077,{"name":"Little Theatre","amenity":"theatre","website":"https://www.padstowkernowplayers.com/"}],
+["node-12120334601",50.53704,-4.94591,{"name":"Sunny Thaifood Takeaway","amenity":"restaurant","cuisine":"thai","opening_hours":"Fr-Su 17:00-20:00","website":"https://www.sunnythaifoodtakeaway.com","phone":"+44 7444 315163","addr:street":"Pellew Close","addr:housenumber":"26"}],
+["node-3222422506",50.54405,-4.70312,{"name":"Snail's Pace Cafe","amenity":"cafe","opening_hours":"Tu-Su 09:30-26:30","website":"https://www.snailspacecafe.co.uk","phone":"+44 1208 851178","outdoor_seating":"yes","addr:city":"Bodmin"}],
+["node-5657410644",50.66319,-4.75138,{"name":"The Crossbow","amenity":"restaurant","opening_hours":"Mo,Tu 09:30-14:30; Fr 09:30-14:30,17:30-20:00; Sa 10:30-14:30","outdoor_seating":"yes"}],
+["node-5657410665",50.66251,-4.74854,{"name":"Vega","amenity":"cafe","opening_hours":"Tu-Su 12:00-14:30, 16:00-20:30","website":"https://vegacafe.wordpress.com/","diet:vegan":"yes"}],
+["node-6776905485",50.82894,-4.5504,{"name":"The Barge","amenity":"cafe","cuisine":"cake;coffee_shop;hotdog;ice_cream;sandwich;tea","opening_hours":"Mo-Sa 09:00-17:00; Su 10:00-17:00","phone":"+44 7590 547441"}],
+["node-6776936985",50.82839,-4.54893,{"name":"The Lock Gates Tea room","amenity":"cafe","cuisine":"cake;sandwich;breakfast","opening_hours":"We-Su 10:00-16:00"}],
+["node-929008246",50.51524,-4.83618,{"name":"Regal","amenity":"cinema","website":"https://wtwcinemas.co.uk/wadebridge/whats-on/","addr:street":"The Platt","addr:city":"Wadebridge"}],
+["node-975402801",50.69052,-4.69484,{"name":"The Pilchard Cellar Café (NT)","amenity":"cafe","opening_hours":"10:00-16:00"}],
+["way-114712255",50.90849,-4.55379,{"name":"The Old Rectory Tearoom","amenity":"cafe","opening_hours":"Mo-Su 11:00-17:00","website":"http://www.rectory-tearooms.co.uk/index.html","phone":"+44 1288 331251"}],
+["way-1191394124",50.54109,-4.93829,{"name":"Reggies Street Food","amenity":"restaurant","opening_hours":"Mo-Sa 12:00-21:30","website":"https://reggiescurry.com/","phone":"+44 1841 532846","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"no","addr:street":"The Drang"}],
+["way-1193410396",50.54149,-4.93938,{"name":"Prawn On The Lawn","amenity":"restaurant","cuisine":"fish","opening_hours":"Tu-Su 12:00-22:00","website":"https://prawnonthelawn.com/restaurant/padstow/","phone":"+447926128148"}],
+["way-160344270",50.83591,-4.55255,{"name":"Rosie's Kitchen","amenity":"restaurant","opening_hours":"Mo-Th 10:00-15:00; Fr-Su 10:00-18:00","contact:website":"http://www.rosieskitchen.co.uk","phone":"+44 1288 354238"}],
+["way-174277572",50.74079,-4.63317,{"name":"Cabin Cafe","amenity":"cafe","opening_hours":"Mo-Su 09:00-17:00","website":"https://www.cabincafecrackington.co.uk","outdoor_seating":"yes"}],
+["way-438653586",50.83554,-4.55303,{"name":"Crooklets Beach Cafe","amenity":"cafe","opening_hours":"Su-Th 09:00-17:00; Fr,Sa 09:00-18:00"}],
+["way-722873200",50.82829,-4.54415,{"name":"Silver River","amenity":"restaurant","cuisine":"chinese","opening_hours":"Tu-Su 17:00-22:00","phone":"+44 1288 352028","addr:street":"The Strand","addr:housenumber":"20","addr:city":"Bude"}],
+["way-907033467",50.69455,-4.67842,{"name":"Boscastle Farmshop and Restaurant","amenity":"restaurant","cuisine":"regional;coffee_shop;sandwich","opening_hours":"PH,Mo-Su 09:00-16:00","addr:street":"Penally Hill","addr:city":"St Juliot, Boscastle"}]
+]

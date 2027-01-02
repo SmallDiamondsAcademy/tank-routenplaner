@@ -3,7 +3,7 @@ import { uhrText } from '../public/genuss-core.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { STOPPS_MAX, bedarf, entpacke, frischeAuf, ideen, packe, planeAlle, rechneTag, reiseTage, verplant, vorschlag } from '../public/reise-core.js';
+import { besteTanke, STOPPS_MAX, bedarf, entpacke, frischeAuf, ideen, packe, planeAlle, rechneTag, reiseTage, verplant, vorschlag } from '../public/reise-core.js';
 import { auswahl, einkehrArt, kuechen, parseEinkehr, zeitenOffenesEnde } from '../lib/einkehr.js';
 
 const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
@@ -129,4 +129,13 @@ test('App: Dateien offline, Datenschutz genannt, Bereich da', () => {
 test('Uhrzeit: kurz vor der vollen Stunde wird richtig aufgerundet', () => {
   assert.equal(uhrText(719.7), '12:00');
   assert.equal(uhrText(1439.8), '00:00');
+});
+
+test('Tanken: kein weiter Umweg für einen Euro Ersparnis', () => {
+  const weit = { id: 'weit', price: 2.099, lat: 51, total: 97, detourKm: 21.4 };
+  const nah = { id: 'nah', price: 2.179, lat: 51, total: 98.3, detourKm: 2.1 };
+  assert.equal(besteTanke([weit, nah]).id, 'nah');
+  assert.equal(besteTanke([weit]).id, 'weit');
+  assert.equal(besteTanke([{ ...weit, id: 'x', detourKm: 3 }, nah]).id, 'x');
+  assert.equal(besteTanke([]), null);
 });

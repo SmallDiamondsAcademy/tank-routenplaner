@@ -1,0 +1,13 @@
+[
+["node-10273016179",54.99516,-7.32235,{"name":"The Sandwich Co","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo 08:30-16:00, Tu-Sa 08:00-17:00,Su 10:00-16:00","website":"https://www.thesandwich.co/","phone":"+442871372500","outdoor_seating":"yes","addr:street":"Bishop Street Within","addr:housenumber":"6","addr:city":"Derry / Londonderry"}],
+["node-11197828696",54.99638,-7.32322,{"name":"Nine Hostages","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Su 08:00-16:00","outdoor_seating":"yes","addr:street":"Waterloo Street","addr:housenumber":"2","addr:city":"Londonderry"}],
+["node-12256267101",54.99553,-7.31902,{"name":"St Columb‘s Hall","amenity":"theatre","website":"https://www.saintcolumbshall.com/","phone":"+44 28 7126 2880","addr:street":"Orchard Street"}],
+["node-14399997995",54.60069,-7.30503,{"name":"Grants","amenity":"restaurant","cuisine":"steak_house;irish","opening_hours":"Th 17:15-20:30; Fr 17:15-21:00; Sa 16:00-21:15; Su 13:15-19:45; Mo-We off","website":"https://www.facebook.com/GrantsRestaurantOmagh/?locale=en_GB","phone":"+44 28 8225 0900","addr:street":"George's Street","addr:housenumber":"29","addr:city":"Omagh"}],
+["node-2712794266",54.82559,-7.46363,{"name":"Shoppers Rest","amenity":"cafe","opening_hours":"Mo-Sa 09:00-15:00","phone":"+44 7593 100321","addr:street":"Main Street","addr:housenumber":"59A"}],
+["node-3994636057",54.8278,-7.46414,{"name":"Alley Theatre","amenity":"theatre","website":"https://www.alley-theatre.com/","phone":"+44 28 7138 4444"}],
+["node-3997325111",54.82962,-7.46336,{"name":"Drop-In Cafe","amenity":"cafe","opening_hours":"Fr 10:00-15:00","website":"http://thebridgestrabane.co.uk/get-involved/cafe/"}],
+["node-4340636190",54.99806,-7.32605,{"name":"Abbey Studio","amenity":"cafe","cuisine":"irish","opening_hours":"Mo-Su 10:00-16:00","addr:street":"Abbey Street","addr:housenumber":"4"}],
+["node-5590652753",54.99597,-7.32266,{"name":"Grain & Grill Restaurant","amenity":"restaurant","cuisine":"regional;pizza;burger;seasonal;irish;steak;pasta","opening_hours":"Mo-Su 17:00-22:00","phone":"+44 28 7137 1000","addr:street":"Butcher Street","addr:city":"Derry"}],
+["node-6005714465",54.99695,-7.3212,{"name":"Soda and Starch","amenity":"restaurant","cuisine":"irish","opening_hours":"Mo-Su 10:00-18:00","website":"https://www.sodaandstarch.com/","phone":"+442871371635","addr:street":"Craft Village","addr:city":"Derry / Londonderry"}],
+["way-877638604",54.59664,-7.30109,{"name":"Omniplex","amenity":"cinema","website":"https://www.omniplex.ie/cinemas/cinema/omagh","phone":"+44 28 82340122"}]
+]

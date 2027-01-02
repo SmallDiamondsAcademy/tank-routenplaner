@@ -7,14 +7,17 @@
 ["node-1617658352",55.19609,-6.69348,{"name":"Rinagree Point","tourism":"viewpoint"}],
 ["node-315375053",55.15022,-6.87798,{"name":"Gortmore View Point","tourism":"viewpoint"}],
 ["node-315375174",55.13454,-6.84267,{"name":"Ballyhacket View","tourism":"viewpoint"}],
+["node-322520623",55.22587,-6.929,{"name":"Inishowen Lighthouse","wikidata":"Q28374982","man_made":"lighthouse"}],
 ["node-332373430",55.11421,-6.91638,{"name":"Binevenagh","natural":"peak","wikidata":"Q3777160","wikipedia":"en:Binevenagh"}],
 ["node-333234883",55.12059,-6.92259,{"name":"Binevenagh View","tourism":"viewpoint"}],
 ["node-3474650823",55.00083,-6.82169,{"name":"Craiggore","natural":"peak","wikidata":"Q24652060"}],
 ["node-4668350105",55.20776,-6.6584,{"name":"Waterworld","leisure":"water_park","opening_hours":"closed"}],
 ["node-5312757636",55.11897,-6.67764,{"name":"Alley Cats","leisure":"indoor_play"}],
 ["node-5627207802",55.0271,-6.94573,{"name":"O'Cahan's Rock","tourism":"viewpoint"}],
+["node-6166375481",55.23718,-6.93624,{"name":"Crockalaghta","natural":"peak","wikidata":"Q26717322"}],
 ["node-6629926821",55.18804,-6.72119,{"name":"Harbour Hill","tourism":"viewpoint"}],
 ["node-6631110885",55.16576,-6.81819,{"name":"viewpoint on Beach","tourism":"viewpoint"}],
+["node-823579929",55.20291,-6.98633,{"name":"Inishowen Maritime Museum and Planetarium","tourism":"museum","website":"https://inishowenmaritime.com"}],
 ["node-9307303527",55.13175,-6.65398,{"name":"Jumplanes","leisure":"trampoline_park","website":"http://coleraine.jumplanes.com/","opening_hours":"Th-Fr 15:00-19:00; Sa 11:00-18:00; Su 12:00-18:00"}],
 ["node-9401076548",55.06261,-6.52708,{"name":"KartSport Indoor Karting","leisure":"pitch","website":"https://www.kartsportleisure.com/","sport":"karting"}],
 ["node-9893003767",55.05956,-6.8598,{"name":"Keady Mountain","natural":"peak","wikidata":"Q24640211"}],
@@ -49,5 +52,6 @@
 ["way-672561514",55.05483,-6.92327,{"name":"Drenagh","historic":"castle","castle_type":"manor","wikidata":"Q5306910","wikipedia":"en:Drenagh"}],
 ["way-672618017",55.11176,-6.96048,{"name":"Bellarena House","historic":"castle","castle_type":"manor"}],
 ["way-687378042",55.14162,-6.75559,{"name":"Dunboe House","historic":"castle","castle_type":"manor"}],
-["way-687583120",55.17403,-6.58647,{"name":"Beardiville House","historic":"castle","castle_type":"manor"}]
+["way-687583120",55.17403,-6.58647,{"name":"Beardiville House","historic":"castle","castle_type":"manor"}],
+["way-936905318",55.20537,-6.97516,{"name":"Greencastle","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q15262561","wikipedia":"en:Northburgh Castle"}]
 ]

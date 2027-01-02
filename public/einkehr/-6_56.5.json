@@ -1,0 +1,8 @@
+[
+["node-1149348402",56.90989,-5.84724,{"name":"Sound Bites Cafe","amenity":"cafe","opening_hours":"Mo 12:00-15:00; Tu-We off; Th-Fr,Su 09:00-15:00; Sa 09:00-19:30","diet:vegetarian":"yes","diet:vegan":"yes"}],
+["node-14267642079",56.56174,-5.73776,{"name":"The Coal Shed","amenity":"cafe","opening_hours":"Mo-Su 09:00-16:00"}],
+["node-664248410",56.51427,-5.80979,{"name":"Fishnish Food Bar","amenity":"cafe","opening_hours":"Mo-Sa 07:00-19:00; Su 08:45-18:00","outdoor_seating":"yes"}],
+["node-9977498243",56.90975,-5.84958,{"name":"Arisaig Marina Cafe","amenity":"cafe","cuisine":"breakfast;cake","opening_hours":"Mo-Su 09:00-16:00","website":"https://arisaig.co.uk/cafe-gift-shop/","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes"}],
+["way-455180998",56.5174,-5.94844,{"name":"The Coffee Pot","amenity":"cafe","cuisine":"cakes;coffee_shop;takeaway","opening_hours":"Mo-Sa 10:00-16:00","website":"https://www.argyll-house.co.uk/","phone":"+44 1680300555","outdoor_seating":"yes","addr:city":"Salen"}],
+["way-503094854",56.74026,-5.78472,{"name":"Cafe Tioram","amenity":"cafe","opening_hours":"Mo-Fr 10:00-17:00, Sa 10:00-16:30","outdoor_seating":"yes"}]
+]

@@ -8,7 +8,7 @@ import { istFeiertag } from './hof-maerkte.js';
 export const TAGE_MAX = 14;
 export const STOPPS_MAX = 6;
 /** Umkreis in km: ganze Tage dürfen weiter weg sein als ein Feierabend. */
-export const UMKREIS = { tag: 30, abend: 12 };
+export const UMKREIS = { tag: 30, abend: 15 };
 const ZUHAUSE = 23 * 60; // spätestens dann ist auch der schönste Feierabend vorbei
 const KM_GEWICHT = 0.12;
 
@@ -167,6 +167,7 @@ export function ideen({ start, ort, tag, lust = LUST_ANFANG, weg = new Set(), of
   };
   for (const z of ort.ziele || []) {
     if (abends && (brauchtZeiten(z) || z.art === 'burg') && !fensterAm(z, t12)?.sicher) continue; // abends ohne bekannte Zeiten: sicher zu
+    if (abends && z.art === 'museum' && /^24\/7$/.test(z.oeffnungszeiten || '')) continue; // Freigelände: nach Feierabend meist dunkel
     dazu('erleben', 'ziel', z, zielWert(z, arten, tag.datum));
   }
   for (const e of ort.einkehr || []) {
@@ -207,7 +208,9 @@ export function vorschlag({ start, ort, tag, lust = LUST_ANFANG, mit = { essen: 
   const wert = (stopps) => {
     const r = rechne(stopps);
     if (r.schlecht || r.spaet) return -Infinity;
-    return stopps.reduce((n, s) => n + s.punkte, 0) - r.km * KM_GEWICHT * (tag.modus === 'abend' ? 1.6 : 1) - r.stopps.reduce((n, s) => n + (s.freiMin || 0), 0) * 0.02 - r.spaetDran * 0.03;
+    // Ein Feierabend soll mehr sein als Abendessen: Dafür darf es auch ein Stück weiter sein.
+    const schoen = tag.modus === 'abend' && stopps.some((s) => s.typ === 'ziel' || s.typ === 'abend') ? 5 : 0;
+    return schoen + stopps.reduce((n, s) => n + s.punkte, 0) - r.km * KM_GEWICHT * (tag.modus === 'abend' ? 1.6 : 1) - r.stopps.reduce((n, s) => n + (s.freiMin || 0), 0) * 0.02 - r.spaetDran * 0.03;
   };
   let basis = [[]];
   if (tag.modus === 'tag') {
@@ -271,6 +274,17 @@ export function verplant(tage, ausser = -1) {
 
 /** Grober Streckenzug für die Spritsuche, solange die echte Strecke fehlt. */
 export const grobeStrecke = (start, stopps) => [start, ...stopps.map((s) => [s.item.lng, s.item.lat]), start];
+
+/**
+ * Die Tankstelle, die sich wirklich lohnt: Im Urlaub und am Feierabend zählt auch die Zeit, jeder Umweg-Kilometer deshalb
+ * 30 Cent zusätzlich. Weiter als 8 km Umweg nur, wenn es näher gar keine gibt.
+ */
+export function besteTanke(stationen) {
+  const alle = stationen.filter((s) => s.price > 0 && Number.isFinite(s.lat) && Number.isFinite(s.total));
+  const nahe = alle.filter((s) => (s.detourKm || 0) <= 8);
+  const wert = (s) => s.total + (s.detourKm || 0) * 0.3;
+  return (nahe.length ? nahe : alle).sort((a, b) => wert(a) - wert(b))[0] || null;
+}
 
 /** Was die Fahrten kosten → { km, liter, euro }. */
 export function bedarf(tage, auto, preis) {

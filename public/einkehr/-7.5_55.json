@@ -1,0 +1,5 @@
+[
+["node-14072952601",55.00105,-7.32243,{"name":"Guapo Fresh Mexican","amenity":"restaurant","cuisine":"mexican","opening_hours":"Mo-Su 11:30-21:00","outdoor_seating":"no","addr:street":"Strand Road","addr:housenumber":"69"}],
+["node-9648511417",55.00211,-7.32214,{"name":"Quai West Restaurant","amenity":"restaurant","opening_hours":"Mo-Su 12:00-22:30","website":"https://quaywestrestaurant.com/","phone":"+44 2871370977","addr:street":"Boating Club Lane","addr:housenumber":"28"}],
+["way-949054046",55.0737,-7.26564,{"name":"The Treehouse","amenity":"restaurant","opening_hours":"We-Th 16:00-22:00; Fr-Sa 13:00-23:00; Su 12:30-22:00; PH 13:00-22:00","contact:website":"https://www.treehousebar.ie","contact:phone":"+353 74 938 4873"}]
+]

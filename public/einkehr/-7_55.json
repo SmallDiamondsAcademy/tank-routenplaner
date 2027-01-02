@@ -1,0 +1,22 @@
+[
+["node-11092271543",55.08371,-6.60848,{"name":"The Boatyard Coffee Shop","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"We-Sa 10:00-15:00"}],
+["node-11281806346",55.06708,-6.58953,{"name":"Slipway Cafe","amenity":"cafe","cuisine":"breakfast","opening_hours":"Mo-Sa 09:00-16:30; Su 09:00-15:30"}],
+["node-11377417054",55.06212,-6.52643,{"name":"Nico's Complex","amenity":"cafe","opening_hours":"Mo-Su 09:00-21:00","website":"https://www.nicoscomplex.com/","phone":"+44 28 2766 6682","addr:street":"Ballybrakes Road","addr:housenumber":"9A"}],
+["node-11673153910",55.13093,-6.67,{"name":"Yomiko","amenity":"restaurant","cuisine":"asian;bubble_tea","opening_hours":"Mo-Th 09:30-16:30; Fr, Sa 09:30-17:00; Su 12:00-16:00","addr:street":"New Row","addr:housenumber":"13-15"}],
+["node-13525144370",55.11933,-6.67812,{"name":"Yoko","amenity":"restaurant","cuisine":"oriental","opening_hours":"Tu-Th 16:30-21:30; Fr 16:30-22:00; Sa 13:00-22:00; Su 13:00-21:00"}],
+["node-13621825905",55.16606,-6.82146,{"name":"Temple Cove Coffee Bar","amenity":"cafe","opening_hours":"Mo-Fr 10:00-16:00; Sa-Su 10:00-17:00","addr:street":"Mussenden Road","addr:housenumber":"9","addr:city":"Downhill"}],
+["node-3590736801",55.14818,-6.67732,{"name":"Flow & Co","amenity":"restaurant","opening_hours":"Mo-Fr 08:00-15:00"}],
+["node-506151536",55.1217,-6.67447,{"name":"Moksh","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo, We, Th, Su 16:00-21:30; Fr, Sa 16:00-22:00","website":"https://www.mokshindian.com/","phone":"+44 28 7053 1230","addr:street":"Riverside Retail Park","addr:city":"Coleraine"}],
+["node-5465491869",55.13176,-6.67342,{"name":"Infuse Tea Bar","amenity":"cafe","cuisine":"tea;tea_shop;waffle","opening_hours":"Mo, We-Th 11:00-17:00; Sa 10:00-18:00; Fr 11:00-18:00; Su 12:00-16:30","website":"http://www.letsinfuse.co.uk","addr:street":"Bridge Street","addr:housenumber":"21","addr:city":"Coleraine"}],
+["node-551448836",55.11987,-6.67809,{"name":"Moviehouse","amenity":"cinema","website":"https://moviehouse.co.uk/coleraine","addr:street":"Riverside Retail Park","addr:city":"Coleraine"}],
+["node-5884841185",55.18308,-6.7185,{"name":"Indian Ocean","amenity":"restaurant","opening_hours":"Mo-Su 17:00-23:00","addr:street":"The Diamond","addr:city":"Portstewart"}],
+["node-9182206667",55.11489,-6.64041,{"name":"Ground","amenity":"cafe","opening_hours":"Mo-Sa 09:00-18:00","website":"https://groundcoffee.net/"}],
+["node-9817599656",55.07047,-6.51673,{"name":"Cafe Montys Bistro","amenity":"cafe","opening_hours":"Mo, We-Sa 08:30-16:30","addr:street":"Church Street","addr:housenumber":"8"}],
+["way-144318221",55.08815,-6.56262,{"name":"Sizzlin Sausage Diner","amenity":"restaurant","cuisine":"burger","opening_hours":"Mo-Sa 08:00-19:00; Su 09:00-19:00","phone":"+44 2827667114"}],
+["way-495037153",55.11713,-6.63291,{"name":"The Newbridge Restaurant","amenity":"restaurant","cuisine":"international","opening_hours":"Mo-Sa 12:30-14:40; Mo-Th 17:00-21:00; Fr-Sa 17:00-21:30; Su 12:30-20:30","website":"https://thenewbridgecoleraine.com/newbridge.html","phone":"+44 28 7032 0100","addr:street":"Newbridge Road","addr:housenumber":"32"}],
+["way-616171300",55.13171,-6.668,{"name":"Culture Coffee","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Sa 09:00-17:00; Su 11:00-17:00","addr:street":"Kingsgate Street","addr:housenumber":"1"}],
+["way-616171304",55.13193,-6.6676,{"name":"CeCe's","amenity":"cafe","cuisine":"cake","opening_hours":"We-Sa 10:00-17:00","addr:street":"Kingsgate Street","addr:housenumber":"16"}],
+["way-720131185",55.17781,-6.72439,{"name":"Lost and Found","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Su 08:30-17:00","website":"https://www.wearelostandfound.com/overview/portstewart","addr:street":"Berne Road","addr:housenumber":"3","addr:city":"Portstewart"}],
+["way-963501309",55.16302,-6.81417,{"name":"Al's Coffee","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Su 10:00-17:00","outdoor_seating":"yes"}],
+["way-991187727",55.13072,-6.64729,{"name":"Fidela Coffee Roasters","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Sa 10:00-17:00","website":"https://fidelacoffee.com/","outdoor_seating":"no"}]
+]

@@ -1,0 +1,6 @@
+[
+["node-11971781069",57.50038,-6.15605,{"name":"Storr View Coffee","amenity":"cafe","opening_hours":"Mo-Sa 10:00-16:00","diet:vegetarian":"yes"}],
+["node-1231064419",57.62706,-6.20564,{"name":"Columba 1400","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Fr 10:00-16:00"}],
+["node-2786389069",57.62861,-6.21039,{"name":"The Hungry Gull","amenity":"cafe","opening_hours":"Tu-Sa 10:00-16:00","phone":"+44 7909 323848","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes"}],
+["node-4322215993",57.68316,-6.29927,{"name":"Bûrr","amenity":"cafe","opening_hours":"Mo, Tu, Sa, Su 11:00-16:00","website":"https://burrskye.square.site/","diet:vegetarian":"yes","diet:vegan":"yes"}]
+]

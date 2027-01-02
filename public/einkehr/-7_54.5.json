@@ -1,0 +1,5 @@
+[
+["node-11833981585",54.9941,-6.69304,{"name":"Woodbank House Vintage Tearoom","amenity":"cafe","cuisine":"tea","opening_hours":"Sa 12:00-17:00","phone":"+44 7711 413 014","addr:street":"Mettican Road","addr:housenumber":"24","addr:city":"Garvagh"}],
+["node-1584985791",54.77126,-6.57778,{"name":"Moe's Grill","amenity":"restaurant","opening_hours":"Su-Th 12:00-20:00; Fr-Sa 12:00-21:00","website":"https://www.moesgrill.co.uk","phone":"+44 28 7946 8787","addr:street":"Loves Hill","addr:housenumber":"1A"}],
+["way-669935011",54.70893,-6.52952,{"name":"Ballyronan Chinese Takeaway","amenity":"restaurant","cuisine":"chinese","opening_hours":"Sa-Th 16:00-23:00; Fr 16:00-00:00","phone":"+44 28 7941 8901","addr:street":"Shore Road","addr:housenumber":"135"}]
+]
