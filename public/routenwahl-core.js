@@ -1,5 +1,6 @@
 // Routenwahl: aus mehreren Routen die günstigste, die schnellste und eine empfohlene „optimale“ bestimmen.
 // Reine Rechenlogik ohne Browser, damit sie sich testen lässt.
+import { deutlichSicherer } from './strassen-core.js';
 
 // Was eine Minute Fahrzeit „wert“ ist, wenn Zeit und Geld gegeneinander abgewogen werden.
 // 12 € pro Stunde = 20 ct pro Minute. Eine Route, die 10 Minuten länger dauert, muss also mehr als 2 € Sprit
@@ -7,6 +8,9 @@
 export const ZEITWERT_EUR_H = 12;
 // Preis für die Auswahl, bevor die Preise der Strecke bekannt sind. Die Reihenfolge der Routen hängt kaum davon ab.
 export const RICHTPREIS = 1.75;
+
+// Mehr Umweg schlägt die App wegen des Wetters nicht vor.
+export const MAX_UMWEG_MIN = 45;
 
 export const ART_TEXT = {
   optimal: 'Empfohlen',
@@ -24,7 +28,9 @@ export function spritKosten(distanceKm, consumption, price) {
 // varianten: [{ distanceKm, durationMin, preference, steps, coords }]
 // Liefert [{ index, distanceKm, durationMin, liter, kosten, arten: ['optimal', 'guenstig', 'schnell'], ueber }],
 // sortiert: empfohlene zuerst, dann die günstigste, die schnellste, der Rest nach Fahrzeit.
-export function bewerteRouten(varianten, { consumption = 6.5, price = RICHTPREIS, zeitwert = ZEITWERT_EUR_H } = {}) {
+// gefahr: je Route die Wettergefahr in „Minuten“ (strassen-core.js) oder null, wenn sie nicht für alle bekannt ist.
+// Ist eine andere Route deutlich ungefährlicher, wird sie empfohlen und nennt in `statt` die sonst empfohlene.
+export function bewerteRouten(varianten, { consumption = 6.5, price = RICHTPREIS, zeitwert = ZEITWERT_EUR_H, gefahr = null } = {}) {
   if (!Array.isArray(varianten) || !varianten.length) return [];
   const liste = varianten.map((v, index) => {
     const liter = Math.round((v.distanceKm * consumption) / 100 * 10) / 10;
@@ -45,12 +51,31 @@ export function bewerteRouten(varianten, { consumption = 6.5, price = RICHTPREIS
   // Bei gleichen Kosten die schnellere, bei gleicher Zeit die günstigere nehmen.
   const guenstig = min((r) => r.kosten * 1000 + r.durationMin / 1000);
   const schnell = min((r) => r.durationMin * 1000 + r.kosten / 1000);
-  const optimal = min((r) => r.wert);
+  const ohneWetter = min((r) => r.wert);
+  let optimal = ohneWetter;
+  if (gefahr) {
+    for (const r of liste) r.gefahr = gefahr[r.index];
+    const kandidat = min((r) => r.wert + (r.gefahr * zeitwert) / 60);
+    if (kandidat !== ohneWetter && sichererAls(kandidat, ohneWetter)) {
+      optimal = kandidat;
+      optimal.statt = ohneWetter.index;
+    }
+  }
   optimal.arten.push('optimal');
   guenstig.arten.push('guenstig');
   schnell.arten.push('schnell');
   const rang = (r) => (r.arten.includes('optimal') ? 0 : r.arten.includes('guenstig') ? 1 : r.arten.includes('schnell') ? 2 : 3);
   return liste.sort((a, b) => rang(a) - rang(b) || a.durationMin - b.durationMin).slice(0, 4);
+}
+
+const sichererAls = (neu, alt) => deutlichSicherer(neu.gefahr, alt.gefahr) && neu.durationMin - alt.durationMin <= MAX_UMWEG_MIN;
+
+// Ist die empfohlene Route deutlich ungefährlicher als die gewählte? Dann diese, sonst null.
+export function sichererVorschlag(bewertet, index) {
+  const an = bewertet.find((r) => r.index === index);
+  const empfohlen = bewertet.find((r) => r.arten.includes('optimal'));
+  if (!an || !empfohlen || an === empfohlen || an.gefahr == null) return null;
+  return sichererAls(empfohlen, an) ? empfohlen : null;
 }
 
 // Welche Route ist ausgewählt? Gespeicherte Vorliebe ('optimal' | 'guenstig' | 'schnell'), sonst die empfohlene.

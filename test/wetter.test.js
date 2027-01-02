@@ -152,3 +152,15 @@ test('API: Ausfall wird nie als „keine Warnungen“ ausgegeben', async () => {
   assert.equal((await ruf({ punkte: [] })).status, 400);
   assert.equal((await ruf({ punkte: [{ lon: 'x', lat: 1, km: 0, min: 0 }] })).status, 400);
 });
+
+test('API: spätere Abfahrten nur auf Wunsch und nur mit vollständigen Daten', async () => {
+  brightsky({ wetter: () => ({ temperature: -1, precipitation: 0.4, condition: 'rain' }) });
+  assert.equal((await ruf({ punkte })).body.spaeter, undefined);
+  const { body } = await ruf({ punkte, spaeter: true });
+  assert.equal(body.spaeter.length, 10);
+  assert.equal(body.spaeter[0].warnungen[0].art, 'glaette');
+  assert.equal(body.spaeter[0].warnungen[0].text, undefined);
+  clearMemoryCache();
+  brightsky({ alerts: () => 500 });
+  assert.equal((await ruf({ punkte, spaeter: true })).body.spaeter, undefined);
+});
