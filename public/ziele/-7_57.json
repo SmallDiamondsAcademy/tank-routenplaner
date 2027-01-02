@@ -1,0 +1,13 @@
+[
+["node-1835352824",57.40564,-6.63045,{"name":"Healabhal Mhòr","natural":"peak","wikidata":"Q96418544","wikipedia":"en:Healabhal Mhòr"}],
+["node-1835352838",57.38541,-6.61958,{"name":"Healabhal Bheag","natural":"peak","wikidata":"Q3776655","wikipedia":"en:Healabhal Bheag","description":"Healabhal Bheag is a hill located on the Duirinish peninsula of Skye in the Inner Hebrides. It is also known as MacLeod's Table South and is the taller of the p"}],
+["node-2807363099",57.06399,-6.53376,{"name":"Ben Tighe","natural":"peak","wikidata":"Q24637925"}],
+["node-2807363100",57.06688,-6.51552,{"name":"Carn a' Ghaill","natural":"peak","wikidata":"Q24643702"}],
+["node-4320801645",57.44736,-6.58751,{"name":"Rory More's Waterfall","waterway":"waterfall"}],
+["node-4472717697",57.43009,-6.78289,{"name":"Viewpoint Neist Point","tourism":"viewpoint"}],
+["way-124283879",57.44841,-6.59022,{"name":"Dunvegan Castle","tourism":"attraction","historic":"castle","castle_type":"defensive","wikidata":"Q1266330","wikipedia":"en:Dunvegan Castle","website":"https://www.dunvegancastle.com/"}],
+["way-251495273",57.41377,-6.72945,{"name":"Loch Eishort","natural":"water","water":"lake","wikidata":"Q20619196"}],
+["way-264881014",57.42339,-6.78824,{"name":"Neist Point Lighthouse","wikidata":"Q15261568","wikipedia":"en:Neist Point Lighthouse","man_made":"lighthouse"}],
+["way-362699466",57.43541,-6.57932,{"name":"Giant Angus MacAskill Museum","tourism":"museum"}],
+["way-533334467",57.44719,-6.61003,{"name":"Uiginish Point","man_made":"lighthouse"}]
+]

@@ -1,0 +1,11 @@
+[
+["node-13104110898",50.08409,-5.53962,{"name":"Mousehole Farmers Market","shop":"farm","description":"Local produce from local small businesses.","opening_hours":"We 09:30-13:30","addr:street":"Duck Street","nahe":"Mousehole"}],
+["node-4821505272",50.07385,-5.62347,{"name":"Farmer's Market","amenity":"marketplace","addr:street":"Lands End Road","addr:city":"Penzance"}],
+["node-7731242076",50.11086,-5.60476,{"shop":"farm","nahe":"Sancreed"}],
+["node-7737369752",50.11346,-5.61809,{"shop":"farm","description":"Jam plants and dishes","nahe":"Sancreed"}],
+["node-7749907537",50.10825,-5.61131,{"shop":"farm","description":"Groceries and plants","nahe":"Sancreed"}],
+["node-7749936143",50.10822,-5.61025,{"shop":"farm","description":"Free Range Eggs","nahe":"Sancreed"}],
+["node-7774166341",50.11014,-5.63043,{"name":"An-Chapel-Coth","shop":"farm","description":"eggs and vegetables","nahe":"Sancreed"}],
+["node-7774166354",50.10943,-5.62684,{"name":"Chy An Ryth","shop":"farm","description":"plants and books for charity","nahe":"Sancreed"}],
+["way-871162416",50.08214,-5.63175,{"name":"St Buryans Farm Shop","shop":"farm","nahe":"St. Buryan"}]
+]

@@ -1,0 +1,22 @@
+[
+["node-11246009349",57.6904,-2.82563,{"name":"Castle Hill","tourism":"viewpoint"}],
+["node-1617721201",57.69127,-2.77038,{"name":"Findlater Castle Viewpoint","tourism":"viewpoint"}],
+["node-1825074869",57.70556,-2.8532,{"name":"Bow Fiddle Rock","tourism":"viewpoint"}],
+["node-21270143",57.67094,-2.50004,{"name":"Macduff Pier","man_made":"lighthouse"}],
+["node-2347822608",57.66285,-2.72074,{"name":"Durn Hill","historic":"fort","natural":"peak","wikidata":"Q31084021"}],
+["node-529891293",57.52406,-2.74688,{"name":"Rothiemay Castle","historic":"castle","wikidata":"Q9705682"}],
+["node-857350512",57.66527,-2.87349,{"name":"Bin of Cullen","natural":"peak","wikidata":"Q4913798","wikipedia":"en:Bin of Cullen"}],
+["node-866093137",57.58414,-2.77607,{"name":"Knock Hill","natural":"peak","wikidata":"Q24640157"}],
+["node-891063192",57.60305,-2.82587,{"name":"Lurg Hill","natural":"peak","wikidata":"Q24639359"}],
+["node-898145526",57.67866,-2.95583,{"name":"Buckie Range Rear","man_made":"lighthouse"}],
+["relation-12129817",57.69237,-2.7702,{"name":"Findlater Castle","tourism":"attraction","historic":"castle","wikidata":"Q486587","wikipedia":"en:Findlater Castle"}],
+["way-100804781",57.65774,-2.51129,{"name":"Macduff Distillery","tourism":"attraction","wikidata":"Q200987","wikipedia":"en:Macduff distillery"}],
+["way-1059645068",57.66189,-2.74617,{"name":"Fordyce Castle","historic":"castle","wikidata":"Q16837347","wikipedia":"en:Fordyce Castle"}],
+["way-1218994668",57.6791,-2.65306,{"name":"Boyne Castle","historic":"castle","wikidata":"Q17775907","wikipedia":"en:Boyne Castle"}],
+["way-1265282625",57.66032,-2.64084,{"name":"Grampian Kart Club","leisure":"sports_centre","website":"https://grampiankartclub.com/","sport":"karting"}],
+["way-700106945",57.66351,-2.52312,{"name":"Museum of Banff","tourism":"museum","wikidata":"Q111975957"}],
+["way-704272870",57.68502,-2.68718,{"name":"Portsoy Salmon Bothy","tourism":"museum","wikidata":"Q113471300","website":"https://www.salmonbothy.org.uk/"}],
+["way-787914079",57.67606,-2.96779,{"name":"Buckie and District Fishing Heritage Centre","tourism":"museum","opening_hours":"Mo-Fr 10:00-16:00, Sa 10:00-13:00"}],
+["way-888257458",57.60237,-2.68938,{"name":"Castle of Park","historic":"castle","wikidata":"Q17571723","wikipedia":"en:Castle of Park (Aberdeenshire)"}],
+["way-98855749",57.65867,-2.52001,{"name":"Duff House","tourism":"museum","wikidata":"Q1263962","wikipedia":"en:Duff House","description":"Morning visits are by guided tour only: 09:15 & 11:15 (Tour lasts 90 mins)","website":"https://www.historicenvironment.scot/visit-a-place/places/duff-house/","opening_hours":"Th-Su 14:00-17:00"}]
+]

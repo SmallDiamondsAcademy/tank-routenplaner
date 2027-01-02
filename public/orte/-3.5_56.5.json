@@ -1,0 +1,8 @@
+[
+["node-10815640941",56.67804,-3.41227,{"name":"Persie Distillery","craft":"distillery","website":"https://www.persiedistillery.com/","nahe":"Bridge of Cally"}],
+["node-11949731890",56.59169,-3.33712,{"name":"Blairgowrie Farmers' Market","amenity":"marketplace","opening_hours":"Sa[-1] 09:30+","nahe":"Blairgowrie and Rattray"}],
+["node-13615702830",56.7982,-3.16422,{"name":"Bothy Distillery","craft":"distillery","website":"https://www.bothydistillery.co.uk/","addr:street":"Glen Prosen","addr:city":"Kirriemuir"}],
+["way-1235297993",56.63066,-3.24712,{"name":"Highland Boundary Wild Distillery","craft":"distillery","website":"https://highlandboundary.com/","addr:city":"Blairgowrie"}],
+["way-431448985",56.50773,-3.06796,{"name":"Grewar's Farm Shop","shop":"farm","website":"http://www.grewar.com/farm-shop.html","addr:city":"Dundee"}],
+["way-706521092",56.58596,-3.00721,{"name":"Ogilvy Distillery","operator":"Ogilvy Spirits Ltd","craft":"distillery","product":"vodka","website":"https://ogilvyspirits.com/","nahe":"Milton of Ogilvie"}]
+]

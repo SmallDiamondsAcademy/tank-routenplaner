@@ -1,0 +1,19 @@
+[
+["node-12071748632",57.88004,-4.02999,{"name":"Community market","amenity":"marketplace","opening_hours":"We 09:00-12:00","nahe":"Dornoch"}],
+["node-12153816608",57.6906,-4.24024,{"name":"Dalmore Farm","shop":"farm","nahe":"Alness"}],
+["node-2003115312",57.64038,-4.34771,{"name":"The Storehouse Farm Shop","shop":"farm","nahe":"Evanton"}],
+["node-7132941995",57.6608,-4.07038,{"amenity":"vending_machine","vending":"eggs","payment:cash":"yes","payment:coins":"yes","payment:cards":"no","payment:contactless":"yes","nahe":"Cromarty"}],
+["node-7896091368",57.87949,-4.03042,{"name":"Dornoch Distillery","operator":"Thompson Bros","craft":"distillery","nahe":"Dornoch"}],
+["node-8979973023",57.55829,-4.03563,{"name":"Connage Express","shop":"farm","nahe":"Ardersier"}],
+["node-8980155567",57.57413,-4.04028,{"name":"McLeod Farm Centre","shop":"farm","nahe":"Ardersier"}],
+["way-154873666",57.82424,-4.07292,{"name":"Glenmorangie Distillery and Visitor Centre","craft":"distillery","landuse":"industrial","opening_hours":"Jun-Aug 10:00-17:00; Sep-May Mo-Fr 10:00-17:00; Dec 22-Jan 08 off","website":"https://www.glenmorangie.com/visit-us","nahe":"Tain"}],
+["way-268744888",57.56563,-4.43841,{"name":"Struan Apiaries","craft":"beekeeper","nahe":"Conon Bridge"}],
+["way-272456650",57.54266,-4.32158,{"name":"Black Isle Berries","shop":"farm","website":"https://www.blackisleberries.co.uk/","nahe":"Tore"}],
+["way-396488641",57.8401,-4.18097,{"name":"Balblair Distillery","craft":"distillery","landuse":"industrial","website":"https://www.balblair.com/","nahe":"Edderton"}],
+["way-488451912",57.69667,-4.16035,{"name":"Invergordon Distillery","operator":"Whyte & Mackay","craft":"distillery","landuse":"industrial","product":"blended_scotch_wiskey","website":"https://www.whyteandmackayltd.com/our-locations/invergordon/","addr:city":"Invergordon"}],
+["way-783234362",57.52259,-4.47429,{"name":"Glen Ord Distillery","craft":"distillery","landuse":"industrial","nahe":"Muir of Ord"}],
+["way-868129289",57.73992,-4.33824,{"name":"Ardross Distillery","craft":"distillery","landuse":"industrial","nahe":"Ardross"}],
+["way-894294361",57.61512,-4.45549,{"name":"GlenWyvis Distillery","craft":"distillery","landuse":"industrial","product":"whisky","website":"https://glenwyvis.com/","phone":"+44 1349 862005","email":"info@glenwyvis.com","addr:city":"Dingwall"}],
+["way-896560008",57.68809,-4.24312,{"name":"The Dalmore Distillery","operator":"Whyte & Mackay","craft":"distillery","landuse":"industrial","product":"whisky","website":"https://www.thedalmore.com/","addr:street":"Dalmore","addr:city":"Alness"}],
+["way-978000371",57.69144,-4.26086,{"name":"Teaninich","craft":"distillery","landuse":"industrial","nahe":"Alness"}]
+]

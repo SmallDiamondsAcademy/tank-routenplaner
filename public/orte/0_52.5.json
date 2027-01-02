@@ -1,0 +1,13 @@
+[
+["node-1404850743",52.60265,0.37663,{"name":"Downham Market","amenity":"marketplace","opening_hours":"Fr,Sa 08:00-15:00","website":"https://www.downhammarkettowncouncil.org.uk/the-market","addr:street":"Bridge Street","addr:city":"Downham Market"}],
+["node-1438699482",52.80763,0.05798,{"name":"Hargate Farm Shop","shop":"farm","nahe":"Fleet Hargate"}],
+["node-1474528496",52.78495,0.12146,{"name":"Long Sutton Market Place","amenity":"marketplace","addr:street":"Market Street","addr:city":"Spalding"}],
+["node-566219006",52.67632,0.17891,{"name":"Almond Farm Shop","shop":"farm","nahe":"Walsoken"}],
+["node-566219035",52.68635,0.19829,{"name":"Bees Knees Country Farm Shop","shop":"farm","nahe":"Walton Highway"}],
+["way-1238108199",52.63928,0.18794,{"name":"Tramways Farm Shop","shop":"farm","addr:street":"Outwell Road","addr:city":"Wisbech"}],
+["way-44861192",52.66505,0.16094,{"name":"Wisbech Market Place","amenity":"marketplace","nahe":"Wisbech"}],
+["way-518564090",52.77895,0.46953,{"name":"Rising Lodge Farm Shop","shop":"farm","addr:street":"Grimston Road","addr:city":"King's Lynn"}],
+["way-649337072",52.6875,0.20608,{"name":"Worzals Farm Shop","shop":"farm","addr:street":"Lynn Road","addr:city":"Wisbech"}],
+["way-868137935",52.75424,0.39293,{"name":"Whatahoot","shop":"alcohol","craft":"distillery","website":"https://whatahoot.co.uk/","addr:street":"King Street","addr:housenumber":"7A","addr:city":"King's Lynn"}],
+["way-969801731",52.93827,0.48644,{"name":"Hunstanton Market","amenity":"marketplace","nahe":"Hunstanton"}]
+]

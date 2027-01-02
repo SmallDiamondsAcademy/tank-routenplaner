@@ -1,0 +1,15 @@
+[
+["node-11554476025",57.13891,-2.09698,{"name":"City of Aberdeen Distillery","craft":"distillery","nahe":"Ferryhill"}],
+["node-12618814701",57.32214,-2.34576,{"name":"Barra Farm Shop & Kitchen","shop":"farm","opening_hours":"Mo-Su 09:00-16:00","website":"https://barracastle.co.uk/","phone":"+44 7812 137094","email":"info@barracastle.co.uk","addr:street":"Barra Castle","addr:city":"Oldmeldrum"}],
+["node-12666758748",57.17095,-2.26026,{"shop":"farm","nahe":"Westhill"}],
+["node-12917653068",57.34511,-2.19483,{"name":"North Mains Farm Shop","operator":"North Mains Farm","shop":"farm","organic":"yes","payment:cash":"yes","nahe":"Pitmedden"}],
+["node-5460549629",57.25556,-2.19515,{"name":"Elrick House Gin","craft":"distillery","nahe":"Newmachar"}],
+["node-8777789508",57.14947,-2.22856,{"name":"Apiary","craft":"beekeeper","nahe":"Kingswells"}],
+["way-1201546543",57.29942,-2.01348,{"name":"Ingram's","operator":"Ingram's","shop":"farm","opening_hours":"Mo-Sa 08:00-17:00","website":"https://ingrams-aberdeenshire.com/","phone":"+44 7785 370306","addr:city":"Ellon","payment:cash":"yes","payment:debit_cards":"yes"}],
+["way-1268470671",57.20202,-2.30835,{"name":"Forest Farm Organic Dairy","shop":"farm","organic":"only","opening_hours":"Mo 15:00-20:00 \"Gelateria\", Th-Fr 12:00-20:00 \"Gelateria\",Mo 15:30+ \"live milking\", Th-Su 15:30+ \"live milking\", Mo 08:00-20:00 \"milk station\", Th-Su 08:00-20:00 \"milk station\"","website":"https://www.forestfarmdairy.co.uk/","phone":"+44 7586 261398","email":"office@forestfarmdairy.co.uk","addr:street":"Kinellar","addr:city":"Aberdeen","payment:cash":"yes","payment:debit_cards":"yes","payment:credit_cards":"yes"}],
+["way-1270926428",57.20896,-2.32797,{"name":"Marshall's Farmshop & Kitchen","shop":"farm","organic":"yes","opening_hours":"Mo-Fr 09:00-17:30, Sa-Su 09:00-17:00","website":"https://marshallsfarmshop.co.uk/","phone":"+44 1224 790493","addr:street":"Kintore","addr:city":"Aberdeenshire","payment:cash":"yes","payment:debit_cards":"yes","payment:credit_cards":"yes"}],
+["way-1474980477",57.06653,-2.48213,{"name":"The Seed Box","shop":"farm","nahe":"Banchory"}],
+["way-337581991",57.06292,-2.47786,{"name":"Dark Matter Distillers","craft":"distillery","nahe":"Banchory"}],
+["way-366427280",57.33822,-2.31941,{"name":"Glen Garioch Distillery","operator":"Morrison Bowmore","craft":"distillery","landuse":"industrial","opening_hours":"Dec Mo 12:00-16:00; Dec Tu-Su 10:00-16:00; Dec 27-31 Tu-Su 12:00-16:00; Tu-Su 10:00-16:00","website":"https://www.glengarioch.com","email":"visitor.centre@glengarioch.com","addr:street":"Distillery Road","nahe":"Oldmeldrum"}],
+["way-404939202",57.14029,-2.11327,{"name":"Country Ways","shop":"farm","website":"https://www.countryways.com/","phone":"+44 1224 585150","email":"info@countryways.com","addr:street":"Holburn Street","addr:housenumber":"111-115","addr:city":"Aberdeen","payment:maestro":"yes","payment:visa":"yes","payment:mastercard":"yes"}]
+]

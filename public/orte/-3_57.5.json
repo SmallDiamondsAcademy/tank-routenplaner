@@ -1,0 +1,13 @@
+[
+["node-11576262693",57.54688,-2.95749,{"name":"Glen Keith","craft":"distillery","nahe":"Keith"}],
+["node-11576908284",57.56349,-2.75837,{"name":"ANCNOC Distillery","operator":"Knockdhu","craft":"distillery","nahe":"Milltown of Rothiemay"}],
+["node-4197037590",57.54011,-2.96108,{"name":"Strathmill","craft":"distillery","nahe":"Keith"}],
+["way-100804781",57.65774,-2.51129,{"name":"Macduff Distillery","operator":"John Dewar & Sons, Ltd.","craft":"distillery","landuse":"industrial","product":"whisky","addr:city":"Macduff"}],
+["way-1287634787",57.67565,-2.9619,{"amenity":"marketplace","nahe":"Buckie"}],
+["way-1287634788",57.67564,-2.96189,{"amenity":"marketplace","nahe":"Buckie"}],
+["way-543554757",57.66238,-2.96313,{"name":"Inchgower Distillery","operator":"Diageo","craft":"distillery","landuse":"industrial","nahe":"Arradoul"}],
+["way-584522199",57.54691,-2.95473,{"name":"Strathisla Distillery","craft":"distillery","opening_hours":"Apr-Oct Tu-Sa 10:00-16:00; Nov 1-Dec 22 We-Sa 10:00-16:00","website":"https://www.maltwhiskydistilleries.com/strathisla","phone":"+44 1542 783 044","email":"Strathisla.admin@pernod-ricard.com","addr:street":"Seafield Avenue","nahe":"Keith"}],
+["way-584522206",57.54691,-2.95432,{"name":"Strathisla Distillery Visitor Centre","shop":"alcohol","opening_hours":"PH,Mo-Su 10:00-17:00","website":"https://www.maltwhiskydistilleries.com/Distilleries/Welcome/Strathisla/tabid/65/Default.aspx","nahe":"Keith"}],
+["way-896567669",57.67987,-2.73776,{"name":"Glenglassaugh Distillery","craft":"distillery","landuse":"industrial","website":"https://www.glenglassaugh.com/","phone":"+44 131 3355135","addr:city":"Portsoy"}],
+["way-978104753",57.5636,-2.75824,{"name":"Knockdhu Distillery","craft":"distillery","landuse":"industrial","website":"https://ancnoc.com/","phone":"+44 1466 771223","addr:street":"Main Road","addr:city":"Huntly"}]
+]

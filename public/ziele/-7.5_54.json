@@ -1,0 +1,19 @@
+[
+["node-1297611329",54.26896,-7.27363,{"name":"Carnmore","tourism":"viewpoint"}],
+["node-332373405",54.33877,-7.1954,{"name":"Slieve Beagh","natural":"peak","wikidata":"Q4319121","wikipedia":"en:Slieve Beagh"}],
+["node-7924111784",54.16272,-7.43382,{"name":"Crom Visitors Centre","tourism":"museum","website":"https://www.nationaltrust.org.uk/crom","fee":"yes"}],
+["relation-5441004",54.16846,-7.44867,{"name":"Crom Castle","historic":"castle","castle_type":"manor","wikidata":"Q17780087"}],
+["relation-58902",54.2007,-7.49391,{"name":"Upper Lough Erne","natural":"water","water":"lake","wikidata":"Q11878874"}],
+["relation-6075145",54.16827,-7.44455,{"name":"Crom Estate","leisure":"park","wikidata":"Q5187547","wikipedia":"en:Crom Estate"}],
+["relation-8123874",54.1274,-7.37775,{"name":"Castle Lough","natural":"water","water":"lake","wikidata":"Q33237267"}],
+["relation-8447821",54.16246,-7.4441,{"name":"Old Crom Castle (Ruins)","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q4121977","wikipedia":"en:Crom Castle"}],
+["relation-9921323",54.27613,-7.46516,{"name":"Lisnagole","historic":"fort"}],
+["way-117138886",54.25057,-7.44518,{"name":"Castle Balfour","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q5049990"}],
+["way-182615054",54.32179,-7.16195,{"name":"Lough Antrawer","natural":"water","water":"lake","wikidata":"Q33281698"}],
+["way-182615056",54.32762,-7.1563,{"name":"Lough Aportan","natural":"water","water":"lake","wikidata":"Q33281729"}],
+["way-195437940",54.2737,-7.38208,{"name":"Lough Lea","natural":"water","water":"lake","wikidata":"Q24640482"}],
+["way-236576896",54.40881,-7.11946,{"name":"Carleton's Cottage","tourism":"attraction","historic":"building"}],
+["way-261909507",54.15878,-7.44649,{"name":"Crichton Tower","tourism":"attraction","man_made":"tower","tower:type":"observation"}],
+["way-6957879",54.14307,-7.44976,{"name":"Anoneen Lough","natural":"water","water":"lake","wikidata":"Q33281659"}],
+["way-75793224",54.34551,-7.13354,{"name":"Lough na Heery","natural":"water","water":"lake","wikidata":"Q33284085"}]
+]

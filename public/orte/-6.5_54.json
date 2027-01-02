@@ -1,0 +1,10 @@
+[
+["node-12926126845",54.12274,-6.40798,{"name":"Killeavy Castle Farm Store","shop":"farm","nahe":"Meigh"}],
+["node-14476891037",54.18203,-6.4078,{"name":"South Armagh Farming Enterprises Limited","operator":"South Armagh Farming Enterprises Limited","amenity":"marketplace","produce":"live_animal","addr:street":"Newry Road","addr:housenumber":"8","addr:city":"Camlough"}],
+["node-1974862853",54.45154,-6.36143,{"name":"St Vincent de Paul","amenity":"marketplace","nahe":"Tullygally"}],
+["node-1974905532",54.43747,-6.36351,{"name":"St Vincent de paul","amenity":"marketplace","nahe":"Moyraverty"}],
+["node-4506964854",54.36708,-6.475,{"name":"Burkes of Cornascriebe","operator":"Burkes","shop":"farm","description":"New Holland Dealers for new and used tractors, industrial plant, agricultural machinery and spare parts.","opening_hours":"Mo-Fr 09:00-17:30; Sa 09:00-12:15; Su off","phone":"+44 28 3884 0225","addr:street":"Markethill Road","addr:housenumber":"151","addr:city":"Portadown"}],
+["node-5343780085",54.12287,-6.38932,{"name":"Meigh Farm Shop","shop":"farm","nahe":"Meigh"}],
+["way-746936433",54.17286,-6.33872,{"name":"Newry Market","amenity":"marketplace","nahe":"Ballybot"}],
+["way-929003760",54.46284,-6.33325,{"amenity":"marketplace","nahe":"Lurgan"}]
+]

@@ -1,0 +1,14 @@
+[
+["node-1200100235",58.39344,-6.49293,{"name":"Clach an Truiseil","tourism":"attraction","historic":"archaeological_site","wikidata":"Q1094625","wikipedia":"en:Clach an Trushal"}],
+["node-12148196301",58.49523,-6.24781,{"name":"Observatory","tourism":"viewpoint"}],
+["node-2164589847",58.26088,-6.13878,{"name":"Taigh-solais Rubha an t-Siumpain","wikidata":"Q16901754","wikipedia":"en:Tiumpan Head Lighthouse","man_made":"lighthouse"}],
+["node-2423194868",58.37018,-6.22326,{"name":"Bridge to nowhere","tourism":"viewpoint"}],
+["node-8949352022",58.37663,-6.21462,{"name":"Steall Abhainn na Cloich","waterway":"waterfall"}],
+["relation-19195395",58.40784,-6.23934,{"name":"Loch Langabhat","natural":"water","water":"lake","wikidata":"Q24640238"}],
+["way-1223453210",58.39738,-6.45792,{"name":"Steinacleit","tourism":"attraction","historic":"archaeological_site","wikidata":"Q3777408","wikipedia":"en:Steinacleit"}],
+["way-382540720",58.21152,-6.39514,{"name":"Museum nan Eilean","tourism":"museum","wikidata":"Q113363735","website":"https://www.cne-siar.gov.uk/leisure-sport-and-culture/museum-nan-eilean/museum-nan-eilean-stornoway/","opening_hours":"Apr-Sep Tu-Sa 10:00-17:00; Oct-Mar Tu-Sa 13:00-16:00","fee":"no"}],
+["way-59304725",58.21161,-6.39433,{"name":"Caisteal Leòdhais","historic":"castle","castle_type":"castle","wikidata":"Q2969723","wikipedia":"en:Lews Castle","website":"https://www.lews-castle.co.uk/"}],
+["way-659094602",58.47113,-6.28846,{"name":"Comunn Eachdraidh Nis","tourism":"museum","wikidata":"Q113363729","website":"https://cenonline.org/","opening_hours":"Mo-Fr 10:00-16:00"}],
+["way-685977023",58.19127,-6.37036,{"name":"Taigh-solais Rubha Àirinis","wikidata":"Q17853448","man_made":"lighthouse"}],
+["way-843179955",58.01811,-6.36613,{"name":"Gob Na Miolaid","man_made":"lighthouse"}]
+]

@@ -1,0 +1,9 @@
+[
+["node-1837324386",58.59565,-3.51824,{"name":"North Coast Visitor Centre","tourism":"museum","wikidata":"Q17830372","opening_hours":"Tu-Sa 10:00-17:00","fee":"no"}],
+["node-3726901400",58.59566,-3.55065,{"name":"Wolfburn Distillery","tourism":"attraction","wikidata":"Q3741441","wikipedia":"en:Wolfburn distillery","website":"https://wolfburn.com/"}],
+["node-4985685671",58.59753,-3.5265,{"name":"Victoria Walk","tourism":"viewpoint"}],
+["node-633018416",58.61488,-3.53984,{"name":"Holburn Head","wikidata":"Q28465955","man_made":"lighthouse","disused":"yes"}],
+["relation-18869235",58.56522,-3.69882,{"name":"Cnoc Freiceadain Long Cairns","historic":"archaeological_site","access":"permissive","website":"https://www.historicenvironment.scot/visit-a-place/places/cnoc-freiceadain-long-cairns/"}],
+["way-231059838",58.59555,-3.65882,{"name":"East Mill","wikidata":"Q17830061","man_made":"watermill"}],
+["way-653256386",58.58968,-3.52049,{"name":"Thurso Leisure Centre","leisure":"sports_centre","website":"https://www.highlifehighland.com/thurso-leisure-centre/","sport":"fitness;swimming"}]
+]

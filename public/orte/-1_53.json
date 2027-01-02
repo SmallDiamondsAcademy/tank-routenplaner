@@ -1,0 +1,17 @@
+[
+["node-1344329217",53.07618,-0.80914,{"name":"Market Square","amenity":"marketplace","opening_hours":"24/7","payment:cash":"yes","nahe":"Newark on Trent"}],
+["node-13733283001",53.31075,-0.89303,{"name":"Home Farm Produce","shop":"farm","opening_hours":"We 11:00-15:00; Th,Fr 09:00-17:00; Sa 09:00-13:00","website":"https://www.homefarmproduce.co.uk/","phone":"+44 7807 040173","email":"paula@homefarmproduce.co.uk","addr:street":"Grove Drive","addr:city":"Retford"}],
+["node-14134661741",53.06192,-0.57847,{"name":"The Country Store & Farm Shop","shop":"farm","opening_hours":"Mo, Tu, Th 09:00-16:00; We 08:00-16:00; Fr 09:00-17:00; Sa 09:00-14:00; Su closed","website":"https://www.thecountrystore20.com/","phone":"+44 1400 288253","email":"thecountrystore20@outlook.com","addr:street":"Lincoln Road","addr:city":"Lincoln"}],
+["node-3398900128",53.41176,-0.96323,{"name":"Everton Farm Shop","shop":"farm","nahe":"Everton"}],
+["node-3980457176",53.21949,-0.6522,{"name":"Doddington Farm Shop","shop":"farm","opening_hours":"Mo-Sa 09:00-17:00; Su 10:00-16:00","contact:website":"http://www.doddingtonhall.com/farmshop","nahe":"Harby"}],
+["node-4525395409",53.16631,-0.73218,{"name":"Church Farm Shop","shop":"farm","nahe":"South Scarle"}],
+["node-9079066899",53.2635,-0.64149,{"name":"The Lincoln Distillery Ltd","craft":"distillery","nahe":"Saxilby"}],
+["way-1195036023",53.13324,-0.80584,{"name":"The Secret Barn","operator":"Lodge Farm","shop":"farm","nahe":"Holme"}],
+["way-122128988",53.39842,-0.57937,{"name":"Lincoln Autojumble","amenity":"marketplace","nahe":"Hemswell Cliff"}],
+["way-122128994",53.39735,-0.57769,{"name":"Hemswell Sunday Market - Carboot Sale","amenity":"marketplace","nahe":"Hemswell Cliff"}],
+["way-1323947456",53.10816,-0.96292,{"name":"Maxeys Farm Shop","shop":"farm","nahe":"Kirklington"}],
+["way-214291759",53.22799,-0.53915,{"name":"Cornhill Market","amenity":"marketplace","addr:street":"Sincil Street","addr:city":"Lincoln"}],
+["way-291482732",53.23363,-0.99507,{"name":"Walesby Farm","shop":"farm","nahe":"Walesby"}],
+["way-362049918",53.07915,-0.95353,{"name":"Market Square","amenity":"marketplace","addr:city":"Southwell"}],
+["way-38210221",53.39945,-0.77587,{"name":"Market Square","amenity":"marketplace","nahe":"Gainsborough"}]
+]

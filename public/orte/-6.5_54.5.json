@@ -1,0 +1,7 @@
+[
+["node-11986413779",54.6275,-6.14708,{"name":"Nutts Corner Sunday Market","amenity":"marketplace","nahe":"Dundrod"}],
+["node-13092640019",54.80782,-6.3512,{"name":"The Kitchen at Hillstown","shop":"farm","website":"https://hillstownfarmshop.com","phone":"+44 28 9447 8662","addr:street":"Glebe Road","addr:housenumber":"128","payment:cash":"yes","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Ahoghill"}],
+["way-267288448",54.80743,-6.22136,{"name":"Logan Stores","shop":"farm","nahe":"Kells"}],
+["way-473961133",54.51845,-6.01373,{"name":"Simpson's Farm Shop","shop":"farm","nahe":"Tullynacross"}],
+["way-482865736",54.89553,-6.15711,{"shop":"farm","nahe":"Buckna"}]
+]

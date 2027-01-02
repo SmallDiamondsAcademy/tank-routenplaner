@@ -1,0 +1,14 @@
+[
+["node-10968107433",50.34693,-4.01101,{"name":"Ben’s Farm Shop","shop":"farm","opening_hours":"Mo-Sa 09:00-18:00; Sa 10:00-17:00","website":"https://bensfarmshop.co.uk","phone":"+44 1752 880925","addr:city":"Yealmpton"}],
+["node-12148375750",50.35486,-4.45497,{"name":"Quayside Farm Shop","shop":"farm","opening_hours":"Mo-Sa 08:00-17:15; Su 10:00-16:00","website":"http://www.quaysidefresh.co.uk/","phone":"+44 1503 262838","email":"quaysidefresh@tamarfresh.co.uk","addr:street":"Buller Quay","addr:city":"Looe"}],
+["node-2425630734",50.35713,-4.4578,{"name":"M&K Foods Ltd.","shop":"farm","nahe":"West Looe"}],
+["node-4372630148",50.35215,-4.4528,{"name":"Penrock Distillery","craft":"distillery","nahe":"Looe"}],
+["node-7696150937",50.42397,-4.24541,{"name":"Applejack Barn","shop":"farm","nahe":"Botus Fleming"}],
+["relation-12806557",50.37185,-4.14651,{"name":"Plymouth City Market","amenity":"marketplace","nahe":"Plymouth"}],
+["way-1206224421",50.36787,-4.13739,{"name":"The House That Jack Built","amenity":"marketplace","nahe":"Barbican"}],
+["way-1546914185",50.36172,-4.16583,{"name":"arcade","amenity":"marketplace","nahe":"Stonehouse"}],
+["way-176993747",50.36764,-4.13801,{"name":"Black Friars Distillery","craft":"distillery","website":"https://www.plymouthdistillery.com/","addr:street":"Southside Street","addr:housenumber":"60","nahe":"Barbican"}],
+["way-240949214",50.37,-4.15306,{"name":"The Plot","operator":"Nudge","amenity":"marketplace","opening_hours":"Tu-Sa 11:00-17:00","website":"https://www.nudge.community/","addr:street":"Union Street","addr:housenumber":"80-84","addr:city":"Plymouth"}],
+["way-923155040",50.38218,-4.1335,{"name":"V53","craft":"distillery","product":"rum","website":"https://vault53rum.com/","addr:street":"Mutley Plain","addr:housenumber":"53","addr:city":"Plymouth"}],
+["way-934729707",50.3697,-4.15103,{"name":"The Clipper","operator":"Nudge","amenity":"marketplace","website":"https://www.nudge.community/theclipper","nahe":"Millbay"}]
+]

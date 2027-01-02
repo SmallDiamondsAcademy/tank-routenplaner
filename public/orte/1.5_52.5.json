@@ -1,0 +1,7 @@
+[
+["node-10769362991",52.53499,1.58991,{"name":"Fuelsell","operator":"M & S Filsel","shop":"fuel","fuel:wood":"yes","description":"Multifuel Suppliers: kiln dried logs, smokeless fuel, kindling, Charcoal Briquettes","opening_hours":"Mo-Fr 07:00-16:00; Sa 09:00-12:00; Su off","website":"https://logs-coal-smokeless-fuels.co.uk/","phone":"+44 1508 548278","addr:street":"North End","addr:city":"Norwich"}],
+["node-4543476452",52.62302,1.50253,{"name":"The Egg Shed","shop":"farm","produce":"eggs","addr:street":"South Burlingham Road","payment:cash":"yes","payment:credit_cards":"yes","payment:visa":"yes","payment:mastercard":"yes","nahe":"Lingwood"}],
+["node-5904387757",52.63541,1.52465,{"name":"Acle Hall Farm","shop":"farm","nahe":"Acle"}],
+["way-1069595331",52.60853,1.72685,{"name":"Covered Market","amenity":"marketplace","nahe":"Great Yarmouth"}],
+["way-353615749",52.78224,1.57757,{"name":"Boundary Farm Shop","shop":"farm","nahe":"Sea Palling"}]
+]

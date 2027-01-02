@@ -1,0 +1,23 @@
+[
+["node-13956357010",54.69307,-4.44294,{"name":"Port Castle","historic":"fort"}],
+["node-2996588940",54.69385,-4.44913,{"name":"St. Ninian's Cave","tourism":"attraction","natural":"cave_entrance","wikidata":"Q2315818","opening_hours":"\"closed due to conservation works\""}],
+["node-3016931292",54.84049,-4.03539,{"name":"Galloway Wildlife Conservation Park","tourism":"zoo","website":"http://gallowaywildlife.org.uk"}],
+["node-443902858",54.97576,-4.34273,{"name":"Cairnsmore of Fleet","natural":"peak","wikidata":"Q5017736","wikipedia":"en:Cairnsmore of Fleet"}],
+["node-523370755",54.87826,-4.2872,{"name":"Cairnharrow","natural":"peak","wikidata":"Q24659029"}],
+["node-552475581",54.82691,-4.2137,{"name":"Knockbrex Viewpoint","tourism":"viewpoint"}],
+["node-7757206556",54.75742,-4.357,{"name":"Cruggleton Castle (ruined)","historic":"ruins","ruins":"castle","castle_type":"tower","access":"yes"}],
+["node-8248636859",54.85665,-4.0544,{"name":"Cumstoun Castle","historic":"castle","wikidata":"Q56661808"}],
+["node-874420656",54.95967,-4.48612,{"name":"Museum Newton Stewart","tourism":"museum","website":"https://sites.google.com/site/newtonstewartmuseum/","opening_hours":"Mo-Sa 12:00-16:00","fee":"yes"}],
+["relation-18491531",54.86955,-4.07032,{"name":"The Cocoabean Company","leisure":"indoor_play"}],
+["way-1019695124",54.84952,-4.30552,{"name":"Barholm Castle","historic":"castle"}],
+["way-1414615912",54.69651,-4.35928,{"name":"The Cairn","man_made":"lighthouse"}],
+["way-1446905821",54.76726,-4.47442,{"name":"Ravenstone Castle","historic":"castle","ruins":"yes","wikidata":"Q17570954"}],
+["way-369106487",54.87239,-4.19816,{"name":"Cardoness Castle","historic":"castle","castle_type":"defensive","wikidata":"Q2479330","wikipedia":"en:Cardoness Castle","website":"https://www.historicenvironment.scot/visit-a-place/places/cardoness-castle/","opening_hours":"Mo-Su 09:30-17:30; Jan-Mar off; Oct-Dec off","fee":"yes"}],
+["way-369113116",54.85948,-4.34666,{"name":"Carsluith Castle","historic":"castle","castle_type":"defensive","wikidata":"Q2648610","wikipedia":"en:Carsluith Castle","website":"http://www.historic-scotland.gov.uk/index/places/propertyresults/propertydetail.htm?PropID=PL_057","fee":"no"}],
+["way-51009783",54.98765,-4.18126,{"name":"Loch Skerrow","natural":"water","water":"lake","wikidata":"Q24638630"}],
+["way-58617777",54.85786,-4.4649,{"name":"Bladnoch Distillery","tourism":"attraction","wikidata":"Q634538","wikipedia":"en:Bladnoch_distillery","website":"https://www.bladnoch.com/"}],
+["way-662064410",54.83546,-4.05579,{"name":"Tolbooth Art Centre","tourism":"museum","wikidata":"Q17569938","opening_hours":"Mo-Sa 11:00-16:00","amenity":"arts_centre","fee":"no"}],
+["way-884073970",54.79413,-4.41101,{"name":"Sorbie Tower","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q7563327","wikipedia":"en:Sorbie Tower"}],
+["way-90629597",54.83527,-4.05154,{"name":"Stewartry Museum","tourism":"museum","wikidata":"Q7616003","wikipedia":"en:Stewartry Museum"}],
+["way-90640062",54.83708,-4.05306,{"name":"Maclellan's Castle","tourism":"attraction","historic":"castle","ruins":"yes","castle_type":"defensive","wikidata":"Q6722014","wikipedia":"en:MacLellan's Castle","website":"http://www.historic-scotland.gov.uk/index/places/propertyresults/propertyoverview.htm?PropID=PL_204","opening_hours":"Mo-Su 09:30-17:30; Oct-Mar off","fee":"yes"}]
+]
