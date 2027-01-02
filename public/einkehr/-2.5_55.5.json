@@ -1,0 +1,16 @@
+[
+["node-11030294344",55.76652,-2.01013,{"name":"The Riverside Cafe","amenity":"cafe","opening_hours":"Mo-Su 09:00-15:00","phone":"+44 7903 123744","outdoor_seating":"yes","addr:street":"Main Street","addr:housenumber":"7","addr:city":"Tweedmouth"}],
+["node-12106697317",55.77087,-2.00644,{"name":"Fantoosh","amenity":"cafe","cuisine":"teahouse","opening_hours":"Tu-Sa 10:00-15:00","addr:street":"Marygate","addr:housenumber":"131","addr:city":"Berwick-Upon-Tweed"}],
+["node-12281113548",55.7701,-2.00496,{"name":"Northern Edge Coffee","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Sa 07:30-16:30; Su 08:30-16:30","website":"https://www.northernedgecoffee.co.uk/","addr:street":"Marygate","addr:housenumber":"81","addr:city":"Berwick-upon-Tweed"}],
+["node-2171673980",55.77057,-2.0053,{"name":"Dean's Deli","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Sa 08:00-18:00","outdoor_seating":"yes","addr:street":"Marygate","addr:housenumber":"100-102","addr:city":"Berwick Upon Tweed"}],
+["node-2939281907",55.8716,-2.08798,{"name":"Giacopazzi’s","amenity":"restaurant","cuisine":"fish_and_chips","opening_hours":"Su-Th 11:30-19:00; Fr,Sa 11:30-20:00","website":"https://www.giacopazzis.co.uk/","phone":"+44 18907 50317","addr:street":"Harbour Road","addr:housenumber":"20","addr:city":"Eyemouth"}],
+["node-3732117189",55.77042,-2.00479,{"name":"Taste of Northumbria","amenity":"cafe","opening_hours":"Mo-Su 09:00-17:00","addr:street":"Marygate","addr:housenumber":"82","addr:city":"Berwick upon Tweed"}],
+["node-6591771844",55.87268,-2.08701,{"name":"The Contented Sole","amenity":"restaurant","opening_hours":"Mo-Fr 12:00-15:00, 17:00-21:00; Sa, Su 12:00-21:00","website":"http://thecontentedsoleeyemouth.co.uk/restaurant/","diet:vegetarian":"yes","addr:street":"Harbour Road","addr:housenumber":"3-4 Old Quay"}],
+["node-7872329535",55.77019,-2.00224,{"name":"The Corner House","amenity":"restaurant","opening_hours":"Mo-Sa 10:00-16:00","addr:street":"Church Street","addr:housenumber":"31","addr:city":"Berwick-upon-Tweed"}],
+["node-8667649190",55.84979,-2.3809,{"name":"The Woodlands Cafe","amenity":"cafe","cuisine":"coffee_shop;sandwich","opening_hours":"Fr-Su 10:00-16:00","outdoor_seating":"yes"}],
+["node-8916887511",55.76796,-2.00176,{"name":"Northern Edge Coffee","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"08:30-16:30","website":"https://www.northernedgecoffee.co.uk/","phone":"+44 7955 810894","addr:street":"Silver Street","addr:housenumber":"7","addr:city":"Berwick-Upon-Tweed"}],
+["node-9421097168",55.68995,-2.33771,{"name":"Sook Sook Thai Kitchen By Puy","amenity":"restaurant","cuisine":"thai","opening_hours":"Mo-Sa 11:00-20:00","phone":"+44 7724 696747","addr:street":"Main Street","addr:city":"Leitholm"}],
+["way-251490687",55.88442,-2.29335,{"name":"Cedar Cafe","amenity":"cafe","opening_hours":"Mo-Su 09:00-16:30"}],
+["way-293012504",55.6316,-2.08486,{"name":"Ford Post Office & Village Shop","amenity":"cafe","cuisine":"sandwich;coffee_shop","opening_hours":"Mo-Su 09:00-16:00","outdoor_seating":"yes","addr:housenumber":"6","addr:city":"Ford Village"}],
+["way-71331439",55.60046,-2.43035,{"name":"Tait Hall","amenity":"theatre","website":"https://www.scotborders.gov.uk/outabout/hallsandvenues/kelso/index.html","addr:street":"Edenside Road"}]
+]

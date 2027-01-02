@@ -1,0 +1,10 @@
+[
+["node-13089420840",57.04967,-3.0397,{"name":"Fish Shop","amenity":"restaurant","cuisine":"fish","opening_hours":"Tu 18:00-00:00; We-Su 12:00-15:00,18:00-00:00","website":"https://fishshopballater.co.uk/","phone":"+44 1339 720250","addr:street":"Netherley Place","addr:housenumber":"3","addr:city":"Ballater"}],
+["node-3142057485",57.44456,-3.12913,{"name":"Dufftown Glassworks","amenity":"cafe","opening_hours":"Mo,Tu 10:00-16:30; Th-Sa 10:00-16:30","addr:street":"Conval Street","addr:housenumber":"16","addr:city":"Dufftown"}],
+["node-3555046098",57.25135,-3.37896,{"name":"The Clockhouse Restaurant","amenity":"restaurant","cuisine":"regional;ice_cream","opening_hours":"Apr 1-Oct 31 11:00-21:30","phone":"+44 1807 580378","diet:vegetarian":"yes","outdoor_seating":"no","addr:street":"The Square","addr:city":"Tomintoul"}],
+["node-9056921527",57.00571,-3.39882,{"name":"Farquharsons Bar and Kitchen","amenity":"restaurant","opening_hours":"Mo-Th 10:00-23:00; Fr-Su 11:00-23:00","addr:street":"Invercauld Road","addr:housenumber":"2 - 4"}],
+["way-298832690",57.26725,-3.45684,{"name":"Bridge of Brown Cafe","amenity":"cafe","opening_hours":"easter-Oct 31: 10:00-17:00; Tu off","phone":"+44 1807 580335","addr:city":"Bridge of Brown"}],
+["way-825024640",57.03955,-3.20564,{"name":"Tarmachan Cafe","amenity":"cafe","cuisine":"coffee_shop;cake","opening_hours":"Tu-Fr 10:00-16:00","website":"https://tarmachancafe.com/","outdoor_seating":"yes"}],
+["way-825024644",57.03924,-3.2091,{"name":"The Highlanders Bakehouse","amenity":"cafe","opening_hours":"We-Su 10:00-14:00","website":"https://www.bakehousecrathie.co.uk","outdoor_seating":"yes","addr:city":"Ballater"}],
+["way-835790431",57.16244,-3.18512,{"name":"Goodbrand & Ross","amenity":"cafe","opening_hours":"Mo-Su 09:30-16:30"}]
+]

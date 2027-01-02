@@ -6,7 +6,7 @@
 ["node-12748885619",50.6112,-1.96345,{"name":"Swanage Market","amenity":"marketplace","opening_hours":"Fr 08:00-13:00","website":"https://www.swanage.gov.uk/Swanage_Market.aspx","addr:city":"Swanage","addr:place":"Main Beach Car Park"}],
 ["node-14255307520",50.6093,-1.95777,{"name":"The Salt Pig Too","shop":"farm","nahe":"Swanage"}],
 ["node-1989692433",50.77096,-1.64315,{"name":"Danestream Farm Shop","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; Sa 08:30-16:30; Su off","nahe":"Ashley"}],
-["node-2130595239",50.83543,-1.7702,{"name":"Crow Farm Shop","shop":"farm","website":"https://crowfarmshop.co.uk/","addr:street":"Crow Lane","addr:city":"Ringwood"}],
+["node-2130595239",50.83543,-1.7702,{"name":"Crow Farm Shop","shop":"farm","website":"https://crowfarmshop.co.uk/","addr:street":"Crow Lane","nahe":"Hightown"}],
 ["node-4747834821",50.66734,-1.5587,{"name":"Warren Farm Shop","shop":"farm","website":"https://warrenfarmisleofwight.co.uk/farm-shop-and-cafe/","phone":"+44 1983 753200","email":"info@warrenfarmiow.co.uk","addr:street":"Alum Bay New Road","addr:city":"Totland Bay"}],
 ["node-5037499567",50.88743,-1.61844,{"name":"Acres Down Farm","shop":"farm","nahe":"Minstead"}],
 ["node-5471039594",50.67623,-1.50646,{"shop":"farm","addr:street":"Newport Road","addr:city":"Freshwater"}],

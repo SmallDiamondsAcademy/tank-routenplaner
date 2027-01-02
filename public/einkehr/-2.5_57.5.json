@@ -1,0 +1,8 @@
+[
+["node-13981710670",57.5216,-2.12543,{"name":"Platform 5 Cafe & Takeaway","amenity":"cafe","opening_hours":"Tu-Su 11:00-17:00","website":"https://www.platform-5.co.uk/","addr:street":"Station Road","addr:city":"Maud"}],
+["node-4626855740",57.69448,-2.00935,{"name":"Old Parish Church Center Coffee Lounge","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Su 10:00-16:00; We off","outdoor_seating":"no"}],
+["node-5691853827",57.53761,-2.46281,{"name":"Cinnamon @ Home","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 12:00-14:00,17:00-23:00","phone":"+441888562058","addr:street":"High Street","addr:housenumber":"43"}],
+["node-6616349451",57.63248,-2.48816,{"name":"Eden Watermill Gift shop and Tea Room","amenity":"cafe","opening_hours":"Mo-Su 11:00-16:00; Tu off; We off","website":"https://edenwatermill.com/","phone":"+441261821677"}],
+["way-598351109",57.58684,-2.09185,{"name":"The Old Auction Room","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"We-Su 09:00-17:00","phone":"+44 1771 637555","addr:street":"High Street","addr:city":"Strichen"}],
+["way-598409638",57.58452,-2.09523,{"name":"The Lodge at Strichen","amenity":"cafe","cuisine":"british","opening_hours":"Mo-Sa 09:00-17:00","phone":"+44 1771 637029","addr:city":"Strichen"}]
+]

@@ -1,15 +1,19 @@
 [
 ["node-12573953645",54.34754,-6.64661,{"name":"Milford House Museum","tourism":"museum","wikidata":"Q131984054","website":"https://www.milfordhouse.org.uk/"}],
+["node-3822517853",54.22952,-6.88236,{"name":"Castleshane Waterfall","waterway":"waterfall"}],
 ["node-7640111276",54.05829,-6.57929,{"name":"Golf 20","historic":"fort","description":"Historic site of Golf Two Zero Observation Tower"}],
 ["node-7640171501",54.06769,-6.52377,{"name":"Golf 30","historic":"fort","description":"Site of Golf Three Zero Observation Tower"}],
 ["node-940891164",54.38447,-6.60001,{"name":"Cannon Hill","tourism":"viewpoint"}],
+["node-9870074644",54.17618,-6.67058,{"name":"Mullyash Mountain","natural":"peak","wikidata":"Q26717982"}],
 ["relation-12483402",54.34877,-6.65012,{"name":"The Mall","leisure":"park","wikidata":"Q7749751","wikipedia":"en:The Mall, Armagh"}],
 ["relation-21785510",54.3109,-6.51917,{"name":"Gosford Castle","historic":"castle"}],
 ["relation-3437015",54.08253,-6.65016,{"name":"Lough Ross","natural":"water","water":"lake","wikidata":"Q24638273"}],
+["relation-5352962",54.37694,-6.95319,{"name":"Astrish Lough","natural":"water","water":"lake","wikidata":"Q33281792"}],
 ["relation-5398359",54.49473,-6.77787,{"name":"Ballysaggart Lough","natural":"water","water":"lake","wikidata":"Q3776163"}],
 ["way-1565894793",54.32434,-6.83326,{"name":"Tynan Abbey","historic":"monastery"}],
 ["way-234307465",54.34656,-6.64718,{"name":"Armagh Gaol","tourism":"attraction","wikidata":"Q676657","wikipedia":"en:HM Prison Armagh"}],
 ["way-28563271",54.23094,-6.71951,{"name":"Clay Lake","natural":"water","water":"lake","wikidata":"Q24651687"}],
+["way-318863945",54.34305,-6.90317,{"name":"Monmurry Lough","natural":"water","water":"lake","wikidata":"Q33290168"}],
 ["way-338477459",54.33497,-6.84651,{"name":"Caledon House","historic":"castle","castle_type":"stately","wikidata":"Q17780373","wikipedia":"en:Caledon House"}],
 ["way-353182109",54.35104,-6.71083,{"name":"The King's Stables","historic":"archaeological_site","natural":"water","water":"lake","wikidata":"Q6411107"}],
 ["way-455475965",54.35201,-6.64879,{"name":"Armagh Planetarium","wikidata":"Q4792591","wikipedia":"en:Armagh Planetarium","opening_hours":"Tu-Su 10:00-17:00","amenity":"planetarium"}],
@@ -17,5 +21,6 @@
 ["way-456576848",54.34796,-6.65716,{"name":"No 5 Vicars' Hill","tourism":"museum","website":"https://armaghrobinsonlibrary.co.uk/no-5-vicars-hill-museum-visitor-attraction/","opening_hours":"\"by appointment\""}],
 ["way-458245920",54.35057,-6.65179,{"name":"Royal Irish Fusiliers Museum","tourism":"museum","wikidata":"Q17861246","wikipedia":"en:Royal Irish Fusiliers Museum","website":"https://royalirishfusiliersmuseum.com/"}],
 ["way-670553203",54.49681,-6.85884,{"name":"Parkanaur Manor House","historic":"castle","castle_type":"manor","wikidata":"Q7138189","wikipedia":"en:Parkanaur House"}],
-["way-685695852",54.37717,-6.58878,{"name":"Hockley Lodge","historic":"castle","castle_type":"manor"}]
+["way-685695852",54.37717,-6.58878,{"name":"Hockley Lodge","historic":"castle","castle_type":"manor"}],
+["way-75597074",54.34072,-6.93689,{"name":"Emy Lough","natural":"water","water":"lake","wikidata":"Q33250574"}]
 ]

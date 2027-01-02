@@ -1,0 +1,18 @@
+[
+["node-10170325417",50.82137,-4.0724,{"name":"one market street cafe","amenity":"cafe","opening_hours":"Tu,Th-Sa 09:00-16:00; We 09:00-14:30","website":"https://onemarketstreetcafe.com","addr:street":"Market Street","addr:housenumber":"1","addr:city":"Okehampton"}],
+["node-1037770654",50.50291,-4.31611,{"name":"Red Panda","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo-Su,PH 17:00-22:15"}],
+["node-11382464802",50.63694,-4.35984,{"name":"Panda House","amenity":"restaurant","cuisine":"chinese;thai","opening_hours":"Tu-Su,PH 17:00-22:00","website":"https://www.pandahousepl15.co.uk","phone":"+441566248088","diet:vegetarian":"yes","outdoor_seating":"no","addr:street":"Southgate Street","addr:housenumber":"5 - 7","addr:city":"Launceston"}],
+["node-11472613170",50.73949,-4.00157,{"name":"Rajpoot","amenity":"restaurant","opening_hours":"Mo-Su 17:00-22:30","diet:vegetarian":"yes","outdoor_seating":"no"}],
+["node-11516068152",50.55071,-4.14443,{"name":"Robertson's Restaurant and Pizzeria","amenity":"restaurant","cuisine":"pizza","opening_hours":"Mo-Sa 12:00-21:00; Su 17:00-21:00","website":"https://www.robertsonstavistock.co.uk/","phone":"+44 1822 612117","outdoor_seating":"yes"}],
+["node-14023802094",50.73816,-4.00465,{"name":"let's TOAST coffee house","amenity":"cafe","opening_hours":"Mo-Sa 09:30-16:00"}],
+["node-2357798808",50.64059,-4.11071,{"name":"Tea Rooms","amenity":"cafe","opening_hours":"Mo-Su,PH 10:30-16:30","addr:city":"Okehampton"}],
+["node-4177328596",50.74037,-4.00438,{"name":"Waitrose Cafe","amenity":"cafe","opening_hours":"Mo-Sa 08:00-18:00; Su 10:00-15:30","outdoor_seating":"no"}],
+["node-4232117788",50.56317,-4.43965,{"name":"The Racehorse INN","amenity":"restaurant","cuisine":"international","opening_hours":"12:00-23:00","website":"http://racehorseinn.co.uk/","phone":"+44 1566786916","addr:street":"North Hill","addr:city":"Launceston"}],
+["node-5214816824",50.63812,-4.36066,{"name":"Liberty Coffee","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Tu-Sa 09:00-15:30","addr:street":"North Gate Street","addr:housenumber":"4","addr:city":"Launceston"}],
+["node-5345761642",50.5259,-4.427,{"name":"Sterts Theatre","amenity":"theatre","website":"https://www.sterts.co.uk/"}],
+["way-119509254",50.87893,-4.43373,{"name":"The Tamar Cafe","amenity":"cafe","opening_hours":"We-Su 11:00-17:00"}],
+["way-315783453",50.707,-4.06062,{"name":"Woody's Diner","amenity":"cafe","opening_hours":"Su 11:00-14:00; Mo-Sa 09:00-15:00","addr:city":"Okehampton"}],
+["way-371946855",50.68817,-4.23096,{"name":"Lakeside Cafe","amenity":"cafe","opening_hours":"Tu-Su 10:00-16:00","outdoor_seating":"yes"}],
+["way-503620283",50.70635,-4.05989,{"name":"The Pump & Pedal / Okehampton Cycles","amenity":"cafe","cuisine":"pizza;coffee_shop;cake;pasties;sandwich;bikeshop","opening_hours":"Mo-Th 10:00-19:00; Fr,Sa 10:00-20:00; Su 10:00-16:00","website":"http://www.okecycles.co.uk","phone":"+44 1837 861488","outdoor_seating":"yes","addr:street":"Sourton Down","addr:city":"Okehampton"}],
+["way-615212259",50.99263,-4.48193,{"name":"Coffee on the Square","amenity":"cafe","opening_hours":"Mo-Su 09:00-17:00","outdoor_seating":"no","addr:street":"The Square","addr:housenumber":"79"}]
+]

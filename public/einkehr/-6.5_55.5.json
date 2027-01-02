@@ -1,0 +1,13 @@
+[
+["node-1774660476",55.75735,-6.28804,{"name":"Golden Dragon","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo-Su 12:00-14:00,17:00-22:00","addr:street":"The Square"}],
+["node-3085004290",55.75717,-6.28658,{"name":"Taj Mahal","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su,PH 12:00-14:00,16:30-22:00","phone":"+44 1496 810033","addr:street":"Shore Street","addr:city":"Bowmore"}],
+["node-4156133790",55.81913,-6.15941,{"name":"Craigard Kitchen","amenity":"cafe","opening_hours":"We-Su 10:00-16:00"}],
+["node-4237656330",55.62951,-6.18767,{"name":"Ellen's Wok","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo-Su 16:30-21:00","diet:vegetarian":"yes","diet:vegan":"yes","addr:street":"Frederick Crescent","addr:housenumber":"56","addr:city":"Port Ellen"}],
+["node-4521311868",55.76242,-6.2689,{"name":"Cafe Blasta","amenity":"cafe","opening_hours":"Mo-Fr 10:00-15:30"}],
+["node-5073790225",55.75742,-6.28614,{"name":"Peatzeria","amenity":"restaurant","cuisine":"pizza","opening_hours":"Su-Fr 12:00-15:00,17:00-21:00; Sa Off","website":"https://peatzeria.com/","phone":"+44 1496 305171","diet:vegetarian":"yes","addr:street":"Shore Street","addr:housenumber":"22","addr:city":"Bowmore"}],
+["node-532458041",55.84996,-6.41531,{"name":"Outback Art - art exposition & Café","amenity":"cafe","opening_hours":"Mo-Su 10:00-17:00"}],
+["node-532458367",55.76712,-6.36046,{"name":"Debbie's","amenity":"cafe","opening_hours":"Mo-Sa 09:00-18:00; Su 11:00-18:00"}],
+["node-9767656946",55.73363,-6.38595,{"name":"Flossie's Kitchen","amenity":"cafe","opening_hours":"Mo-Su 08:00-11:00,12:00-15:00,17:00-19:15","contact:website":"http://islandofislay.co.uk/flossies-kitchen.php","diet:vegetarian":"yes","outdoor_seating":"yes"}],
+["way-165774664",55.74192,-6.37827,{"name":"Lochindaal Seafood Kitchen","amenity":"restaurant","opening_hours":"Tu-Su 18:00-20:30","addr:street":"Main Street"}],
+["way-424324146",55.62958,-6.18754,{"name":"Sea Salt Bistro","amenity":"restaurant","opening_hours":"Tu-Su 10:00-15:00,17:00-20:45","outdoor_seating":"no","addr:street":"Frederick Crescent","addr:housenumber":"57","addr:city":"Port Ellen"}]
+]

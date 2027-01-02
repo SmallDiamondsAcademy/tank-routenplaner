@@ -1,0 +1,10 @@
+[
+["node-11660264433",54.25686,-5.84674,{"name":"Scopers","amenity":"cafe","opening_hours":"Mo 12:00-20:00, Th,Fr 11:00-15:00, Th,Fr 17:00-21:00, Sa,Su 12:00-21:00","addr:street":"Main Street","addr:housenumber":"169","addr:city":"Dundrum"}],
+["node-1352870121",54.32355,-5.71399,{"name":"Omniplex","amenity":"cinema","website":"https://www.omniplex.ie/cinemas/cinema/downpatrick","phone":"+44 28 44290117","addr:street":"Owenbeg Avenue","addr:housenumber":"5","addr:city":"Downpatrick"}],
+["node-1928873554",54.36842,-5.58186,{"name":"Tea room","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:00"}],
+["node-4147903893",54.40145,-5.65251,{"name":"Picnic Delicatessen","amenity":"cafe","opening_hours":"Mo-Fr 07:00-17:00; Sa,Su 10:00-16:00","phone":"+44 28 4482 8525","addr:street":"High Street","addr:housenumber":"47"}],
+["node-9093428853",54.37026,-5.55704,{"name":"The Artisan Cookhouse","amenity":"restaurant","opening_hours":"Mo off; Tu off; We-Th 10:00-20:00; Fr-Sa 10:00-21:00; Su 10:00-20:00","website":"https://www.artisancookhouse.com/","phone":"+44 28 4488 1654","addr:street":"Kildare Street","addr:housenumber":"4","addr:city":"Strangford"}],
+["way-1172245040",54.45264,-5.53027,{"name":"The Saltwater Brig","amenity":"restaurant","opening_hours":"We-Su 12:00-23:00; Fr,Sa 11:30-23:00","website":"https://www.saltwaterbrig.com/","phone":"+4428 4273 8435","addr:street":"Rowreagh Road","addr:housenumber":"43"}],
+["way-1183762049",54.10581,-5.90364,{"name":"The Galley","amenity":"restaurant","cuisine":"fish_and_chips","opening_hours":"Mo-Th 09:00-20:00; Fr-Sa 09:00-21:00; Su 12:00-18:00","outdoor_seating":"yes"}],
+["way-409126372",54.21274,-5.88862,{"name":"Newcastle Community Cinema","amenity":"cinema","website":"https://www.newcastlecinema.org/","addr:street":"Main Street","addr:city":"Newcastle"}]
+]

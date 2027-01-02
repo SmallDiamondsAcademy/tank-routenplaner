@@ -1,0 +1,9 @@
+[
+["node-14068698304",58.98413,-2.95789,{"name":"Sakura Kitchen","amenity":"restaurant","cuisine":"japanese","opening_hours":"Tu-Su 12:00-14:00,16:30-19:30"}],
+["node-14068701806",58.98418,-2.95797,{"name":"Movement Coffee","amenity":"cafe","opening_hours":"08:00-17:00"}],
+["node-14068705670",58.98419,-2.95755,{"name":"Lanes Bowling Alley & Arcade","leisure":"bowling_alley","opening_hours":"11:00-23:00","contact:website":"https://gardensquareorkney.com"}],
+["node-4986545876",58.98169,-2.96068,{"name":"St Magnus Cafe","amenity":"cafe","cuisine":"breakfast;regional","opening_hours":"Mo-Sa 09:30-15:30","outdoor_seating":"no"}],
+["node-5819050225",58.9816,-2.96273,{"name":"Indian Garden","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 16:00-23:00","website":"https://indiangardenkirkwall.co.uk/","phone":"+44 1856875575","outdoor_seating":"no","addr:street":"Junction Road","addr:housenumber":"37","addr:city":"Kirkwall"}],
+["node-8838892991",58.98316,-2.95798,{"name":"Archive Coffee","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Sa 08:30-17:00; Su 11:00-16:00","outdoor_seating":"no","addr:street":"Laing Street","addr:housenumber":"8","addr:city":"Kirkwall, Orkney"}],
+["way-614971502",58.98035,-2.96157,{"name":"Lucano","amenity":"restaurant","cuisine":"italian;pizza","opening_hours":"Mo-Sa 09:00-21:00; Su 09:00-20:00","phone":"+44 1856 875687","outdoor_seating":"no","addr:street":"Victoria Street","addr:housenumber":"31","addr:city":"Kirkwall"}]
+]

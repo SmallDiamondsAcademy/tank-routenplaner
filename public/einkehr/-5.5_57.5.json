@@ -1,0 +1,9 @@
+[
+["node-11007265709",57.89521,-5.1612,{"name":"The Dipping Lugger","amenity":"restaurant","opening_hours":"Mo-Su 19:00-22:00","addr:street":"Shore Street","addr:housenumber":"4","addr:city":"Ullapool"}],
+["node-11987704960",57.75243,-5.01238,{"name":"Cafaidh an Fhithich","amenity":"cafe","opening_hours":"Mo-Su,PH 09:30-16:00","diet:vegetarian":"yes","diet:vegan":"yes"}],
+["node-4559854294",57.89611,-5.15967,{"name":"Cult Cafe","amenity":"cafe","opening_hours":"Mo-Sa 07:30-16:00; Su 08:00-16:00","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes","addr:street":"Argyle Street","addr:housenumber":"27","addr:city":"Ullapool"}],
+["node-529888041",57.89593,-5.15886,{"name":"Rhidorroch Distillery Bar and Eatery","amenity":"restaurant","opening_hours":"Su-Th 08:30-23:00, Fr,Sa 08:30-24:00","diet:vegetarian":"yes","diet:vegan":"no","outdoor_seating":"yes","addr:street":"Shore Street","addr:housenumber":"6","addr:city":"Ullapool"}],
+["node-6524254492",57.89565,-5.16253,{"name":"Seafood shack","amenity":"restaurant","cuisine":"fish_and_chips;fish;seafood;local","opening_hours":"Mo-Su 12:00-18:00","website":"https://www.seafoodshack.co.uk/","phone":"+44 7596 722846","addr:street":"West Argyle Street","addr:housenumber":"9","addr:city":"Ullapool"}],
+["node-9858878656",57.89582,-5.1614,{"name":"Oak & Grain","amenity":"restaurant","cuisine":"pizza","opening_hours":"Tu-Sa 12:00-20:00","diet:vegetarian":"yes","diet:vegan":"no","outdoor_seating":"yes"}],
+["way-724070894",57.58069,-5.07109,{"name":"The Midge Bite","amenity":"cafe","opening_hours":"We-Sa 08:00-17:00; Su 10:00-15:00","phone":"+441445720222","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes","addr:city":"Achnasheen"}]
+]

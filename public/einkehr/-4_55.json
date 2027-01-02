@@ -1,0 +1,10 @@
+[
+["node-12559159035",55.06833,-3.61,{"name":"The Stove","amenity":"cafe","opening_hours":"Mo-Sa 09:00-15:00","website":"https://thestove.org/the-stove-cafe/","addr:street":"High Street","addr:housenumber":"100","addr:city":"Dumfries"}],
+["node-13450562006",55.06758,-3.60963,{"name":"The Globe Inn","amenity":"restaurant","opening_hours":"We-Sa 12:00-23:00","website":"https://www.globeinndumfries.co.uk","phone":"+441387323010","addr:street":"High Street","addr:housenumber":"56","addr:city":"Dumfries"}],
+["node-14000288404",55.06917,-3.61354,{"name":"Pumpernickel","amenity":"cafe","opening_hours":"Tu-Sa 10:00-16:00","diet:vegetarian":"only","diet:vegan":"yes","outdoor_seating":"no","addr:street":"Friar's Vennel","addr:housenumber":"60-62","addr:city":"Dumfries"}],
+["node-14433253201",55.06884,-3.60637,{"name":"Regal Cinema","amenity":"cinema","website":"https://www.regaldumfries.com","addr:street":"Shakespeare Street","addr:housenumber":"1"}],
+["node-3488625171",55.06803,-3.60479,{"name":"Nona Lous","amenity":"cafe","cuisine":"regional","opening_hours":"Mo-Sa 09:00-17:00"}],
+["node-7104754543",55.00368,-3.72897,{"name":"Loch Arthur Cafe","amenity":"cafe","cuisine":"regional;ice_cream","opening_hours":"Mo-Sa 09:30-16:30","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes","addr:city":"Beeswing"}],
+["way-1058542589",55.24091,-3.7641,{"name":"Thomas Tosh","amenity":"cafe","cuisine":"coffee_shop;regional","opening_hours":"Mo-Su 10:00-17:00","website":"https://www.thomastosh.com/","phone":"+441848331553","outdoor_seating":"yes","addr:street":"East Morton Street","addr:housenumber":"19","addr:city":"Thornhill"}],
+["way-289790450",55.04715,-3.60479,{"name":"The Swan","amenity":"restaurant","opening_hours":"Mo-Sa 12:00-20:30; Su 12:00-20:00; Tu off","website":"https://www.theswandumfries.co.uk/","phone":"+441387 253 756","addr:street":"Kingholm Road","addr:city":"Dumfries"}]
+]

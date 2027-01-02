@@ -1,4 +1,7 @@
 [
+["node-14206180801",54.50099,-8.19012,{"name":"Ballyshannon & district Museum","tourism":"museum","fee":"no"}],
 ["way-191010911",54.53625,-8.0224,{"name":"Tullynasiddagh Lough","natural":"water","water":"lake","wikidata":"Q33317648"}],
-["way-260627957",54.55252,-8.00249,{"name":"Lough Acapple","natural":"water","water":"lake","wikidata":"Q33281102"}]
+["way-260627957",54.55252,-8.00249,{"name":"Lough Acapple","natural":"water","water":"lake","wikidata":"Q33281102"}],
+["way-306395482",54.52744,-8.06298,{"name":"Lough Fisla","natural":"water","water":"lake","wikidata":"Q33283185"}],
+["way-85103853",54.56523,-8.00007,{"name":"Glaskeeragh Lough","natural":"water","water":"lake","wikidata":"Q33255585"}]
 ]

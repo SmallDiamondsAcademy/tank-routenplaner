@@ -1,0 +1,8 @@
+[
+["node-11379129286",57.72275,-3.28824,{"name":"Gulays Patisserie","amenity":"cafe","cuisine":"turkish","opening_hours":"We-Mo 09:00-16:00; Tu off","website":"https://gulayspatisserie.com","addr:street":"Queen Street","addr:housenumber":"59","addr:city":"Lossiemouth"}],
+["node-11734207647",57.64795,-3.29538,{"name":"WJ \"Wojtek\" Burger It","amenity":"restaurant","cuisine":"polish","opening_hours":"Mo-Fr 09:00-14:00","website":"https://facebook.com/people/WJ-Wojtek-Burger-It/100083361729576/","phone":"+44 7718 060006"}],
+["node-4958578322",57.70675,-3.4342,{"name":"Hopeman Sands Cafe","amenity":"cafe","cuisine":"sandwich;breakfast;international;cake;tea;coffee_shop;pancake","opening_hours":"Th-Sa 10:30-19:00; Mo-Tu 10:30-16:30; Su 10:30-17:30","contact:phone":"+44 1343 830420","diet:vegetarian":"yes","addr:street":"Harbour Street","addr:housenumber":"29B"}],
+["node-4959629321",57.70149,-3.49098,{"name":"The Bothy","amenity":"cafe","cuisine":"burger;regional;international;ice_cream;tea;cake;local;coffee_shop;pizza;fish_and_chips","opening_hours":"Mo-Su 10:00-16:00","phone":"+44 1343 830006","addr:street":"Grant Street","addr:housenumber":"16"}],
+["way-1114742661",57.6477,-3.31665,{"name":"19 Crepes & Coffee","amenity":"cafe","opening_hours":"Mo-Sa 09:00-16:00","addr:street":"Batchen Street","addr:housenumber":"19A","addr:city":"Elgin"}],
+["way-1164121782",57.69825,-3.48904,{"name":"Cable Cafe","amenity":"cafe","opening_hours":"Mo-Su 11:00-15:00","addr:street":"Bridge Street"}]
+]

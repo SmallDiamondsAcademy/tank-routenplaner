@@ -1,0 +1,6 @@
+[
+["node-11015347697",55.22006,-3.41028,{"name":"The Cornish Bakery","amenity":"restaurant","opening_hours":"Th-Mo 08:00-19:00; Tu,We 08:00-17:00","diet:vegetarian":"yes","outdoor_seating":"yes","addr:city":"Lockerbie"}],
+["node-12270665772",55.06596,-3.27893,{"name":"The 'fechan Diner","amenity":"cafe","opening_hours":"Mo-Fr 06:00-19:00; Sa 07:30-13:00","website":"https://www.eardleyinternational.com/the-fechan-diner/","phone":"+44 1576 300500"}],
+["node-3842345610",55.33246,-3.44419,{"name":"The Buccleuch Arms Hotel Restaurant","amenity":"restaurant","cuisine":"burger","opening_hours":"Mo-Su 10:00-22:00","website":"https://www.buccleucharmshotel.com/","phone":"+44 1683 220003","outdoor_seating":"no","addr:street":"High Street","addr:city":"Moffat"}],
+["way-218982742",55.15329,-3.0036,{"name":"The Buccleuch Centre","amenity":"theatre","contact:website":"http://www.buccleuchcentre.com/","contact:phone":"+44 1387 381 196","addr:street":"Buccleuch Place","addr:city":"Langholm"}]
+]

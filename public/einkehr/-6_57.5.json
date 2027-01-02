@@ -1,0 +1,10 @@
+[
+["node-11064682736",57.83454,-5.57584,{"name":"Oran-Na-Mara","amenity":"cafe","opening_hours":"Mo, Fr-Su 09:00-16:30","phone":"+441445731394","addr:street":"Drumchork Road Drumchork"}],
+["node-12101396301",57.72831,-5.69048,{"name":"Black Pearl","amenity":"restaurant","cuisine":"caribbean","opening_hours":"Mo-Fr 17:00-20:00"}],
+["node-2580500393",57.54967,-5.5164,{"name":"Torridon Stores and Café","amenity":"cafe","cuisine":"regional;coffee;cake","opening_hours":"Tu-Sa 10:00-15:00","website":"http://www.torridonstoresandcafe.co.uk/","phone":"+44 1445 791400","diet:vegetarian":"yes","outdoor_seating":"terrace","addr:city":"Torridon"}],
+["node-281895029",57.71184,-5.68155,{"name":"Coast Coffee","amenity":"cafe","opening_hours":"Closed in winter","addr:street":"Pier Road","addr:city":"Gairloch"}],
+["node-283293971",57.76555,-5.60478,{"name":"Bridge Cottage Cafe","amenity":"cafe","cuisine":"coffee_shop;tea;breakfast;sandwich","opening_hours":"Th-Su 10:00-16:00","outdoor_seating":"yes"}],
+["node-3711149171",57.52041,-5.65161,{"name":"Nanny's","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Tu-Fr 10:00-17:00","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes"}],
+["node-979376277",57.73151,-5.70395,{"name":"The Mountain Coffee Co","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:00","addr:street":"Strath Square"}],
+["way-230330594",57.7756,-5.59557,{"name":"Osgood's Cafe","amenity":"cafe","opening_hours":"Mo-Su,PH 09:30-16:00","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes"}]
+]

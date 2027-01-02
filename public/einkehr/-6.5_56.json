@@ -1,0 +1,6 @@
+[
+["node-12578870098",56.33223,-6.39431,{"name":"The Rookery Café","amenity":"cafe","opening_hours":"Mo-Sa 10:30-16:00"}],
+["node-4355021641",56.32546,-6.36922,{"name":"Snack bar","amenity":"cafe","opening_hours":"Mo-Su 09:00-17:00","diet:vegetarian":"yes","outdoor_seating":"no"}],
+["way-168199198",56.48071,-6.15338,{"name":"The Boathouse","amenity":"restaurant","opening_hours":"Mo-Fr 09:00-17:00; Jun-Aug Su 09:00-17:00","website":"https://theboathouseulva.co.uk/","phone":"+44 1688 500241"}],
+["way-532277333",56.32847,-6.35946,{"name":"The Ninth Wave","amenity":"restaurant","cuisine":"seafood;regional","opening_hours":"\"On request only\". LUNCHES ONLY. Open Wed to Friday","website":"https://www.ninthwaverestaurant.co.uk/","phone":"+44 1681 700757"}]
+]

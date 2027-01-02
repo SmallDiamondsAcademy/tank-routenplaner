@@ -1,0 +1,7 @@
+[
+["node-5115708140",57.59884,-7.15921,{"name":"Taigh Chearsabhagh Cafe","amenity":"cafe","opening_hours":"Mo-Sa 10:00-16:00","website":"https://www.taigh-chearsabhagh.org/eat/"}],
+["node-5258521754",57.60487,-7.16209,{"name":"Hamersay House","amenity":"restaurant","opening_hours":"\"Evening Meals\""}],
+["way-497173284",57.57027,-7.39684,{"name":"Westford Inn","amenity":"restaurant","cuisine":"british;scottish","opening_hours":"Tu-Sa 12:00-14:00,08:00-21:00; Su 13:00-19:00; Mo off","addr:city":"Isle of North Uist"}],
+["way-528896851",57.56176,-7.37567,{"name":"Claddach Kirkibost Centre Cafe","amenity":"cafe","opening_hours":"Mo-Fr 11:00-15:00","website":"http://www.claddach-kirkibost.org/our-cafe"}],
+["way-535758153",57.76728,-7.02468,{"name":"The Butty Bus","amenity":"cafe","opening_hours":"Mo-Th 07:30-15:00; Fr-Sa 07:30-15:00, 17:00-19:30","addr:city":"Isle of Harris"}]
+]

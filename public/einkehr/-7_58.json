@@ -1,0 +1,6 @@
+[
+["node-12909773001",58.1578,-6.52358,{"name":"Crust","amenity":"restaurant","cuisine":"italian_pizza;pizza","opening_hours":"We-Sa 12:00-19:30","website":"https://www.crustlikethat.co.uk/"}],
+["node-13045830501",58.19995,-6.73438,{"name":"Alpacaccinos Café","amenity":"cafe","opening_hours":"Th-Su 11:00-17:00; Mo-We 00:00-24:00","website":"https://callanishalpacas.co.uk","addr:street":"Callanish","addr:housenumber":"20","addr:city":"Isle of Lewis"}],
+["node-4865883547",58.22794,-6.84169,{"name":"Community Cafe","amenity":"cafe","opening_hours":"Mo-Fr 12:00-15:00"}],
+["node-5122360282",58.29628,-6.79167,{"name":"Geàrrannan Blackhouse Village Cafe","amenity":"cafe","opening_hours":"Mo-Sa 09:30-17:30"}]
+]

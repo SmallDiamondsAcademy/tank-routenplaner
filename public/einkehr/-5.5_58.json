@@ -1,0 +1,7 @@
+[
+["node-10883663942",58.45652,-5.05181,{"name":"The Quay House","amenity":"cafe","opening_hours":"Tu-Sa 10:00-16:00","website":"https://m.facebook.com/thequayhouseKLB","diet:vegetarian":"yes","diet:vegan":"yes"}],
+["node-2993796702",58.24176,-5.2005,{"name":"The Secret Tea Garden","amenity":"cafe","cuisine":"coffee_shop;cake;local","opening_hours":"Apr-Sep 10:00-16:30; Apr-Sep Sa off","website":"https://www.assyntaromas.co.uk/visit.html","phone":"+44 1571 833263","outdoor_seating":"yes","addr:city":"Drumbeg"}],
+["node-457890347",58.14973,-5.24061,{"name":"Delilah's","amenity":"restaurant","opening_hours":"Mo-Th 12:00-22:00; Fr-Sa 12:00-00:00; Su 12:00-16:00","website":"https://www.delilahs.co.uk/","diet:vegetarian":"yes","diet:vegan":"no"}],
+["way-208886592",58.248,-5.00529,{"name":"Rock Stop and Cafe","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:30","website":"https://www.nwhgeopark.com/plan-your-visit/rockstop/"}],
+["way-328712381",58.05425,-5.02855,{"name":"Elphin tea rooms","amenity":"restaurant","opening_hours":"Mo-Th, Su 10:00-16:00","website":"https://www.elphintearooms.co.uk/"}]
+]

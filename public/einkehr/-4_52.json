@@ -1,0 +1,9 @@
+[
+["node-14004456923",52.30006,-3.51111,{"name":"Narrative Coffee","amenity":"cafe","cuisine":"coffee_shop;cake","opening_hours":"Mo-Su 08:00-17:00","website":"https://narrativecoffee.square.site"}],
+["node-739126954",52.41523,-3.88572,{"name":"Bwlch Nant yr Arian","amenity":"cafe","opening_hours":"10:00-17:00; PH off"}],
+["node-8111598992",52.44823,-3.53917,{"name":"The Raj Mahal","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 17:00-23:00","website":"https://www.rajmahal-powys.com/","phone":"+44 1686 412432","addr:street":"Great Oak Street","addr:housenumber":"30","addr:city":"Llanidloes"}],
+["node-9880987220",52.44829,-3.53863,{"name":"The Wild Oak Café","amenity":"cafe","opening_hours":"Mo-Sa 09:30-16:00","phone":"+44 1686 413211","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes","addr:street":"Great Oak Street","addr:housenumber":"12","addr:city":"Llanidloes"}],
+["node-9901456717",52.40646,-3.6063,{"name":"The Village Tea Rooms & Crafts","amenity":"cafe","opening_hours":"Mo-Sa 09:00-15:00","phone":"04448343252"}],
+["way-156709143",52.41127,-3.86541,{"name":"Llywernog Silver Lead Mine","amenity":"cafe","leisure":"escape_game","opening_hours":"Tu-Th 09:30-16:30; Sa,Su 09:30-17:30; SH off","website":"https://www.silvermountainexperience.co.uk/"}],
+["way-461602398",52.10719,-3.63828,{"name":"Tost","amenity":"cafe","cuisine":"coffee_shop;sandwich;cake","opening_hours":"We-Su 10:00-14:00","addr:street":"Irfon Terrace"}]
+]

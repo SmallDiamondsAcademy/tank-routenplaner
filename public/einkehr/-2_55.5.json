@@ -1,0 +1,10 @@
+[
+["node-11850991829",55.55747,-1.6373,{"name":"The Courtyard","amenity":"cafe","opening_hours":"Mo-Su 08:00-17:00"}],
+["node-12866044442",55.6536,-1.89592,{"name":"Bean Genie Coffee Shop","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Th-Mo 10:00-16:00","phone":"+44 7977 227986","outdoor_seating":"yes"}],
+["node-367514107",55.56561,-1.79183,{"name":"Cafe One","amenity":"cafe","opening_hours":"24/7","addr:city":"Belford"}],
+["node-8928141268",55.6717,-1.80004,{"name":"1st Class Food","amenity":"cafe","opening_hours":"\"changes accordingly to Holy Island safe crossing times\"","website":"https://1stclassfoodholyisland.co.uk/","contact:phone":"+44 1289 389271","outdoor_seating":"yes","addr:street":"Green Lane","addr:city":"Berwick-upon-Tweed"}],
+["way-1076826244",55.60631,-1.71708,{"name":"The Potted Lobster","amenity":"restaurant","cuisine":"seafood","opening_hours":"Mo-Su 12:00-21:00","website":"https://thepottedlobster.co.uk/bamburgh/","phone":"+44 1668 214088","addr:street":"Lucker Road","addr:housenumber":"3","addr:city":"Bamburgh"}],
+["way-1277866196",55.55241,-1.62971,{"name":"The Landing","amenity":"restaurant","opening_hours":"Mo-Su 08:30-16:30"}],
+["way-168746141",55.77057,-1.9992,{"name":"Maltings Cinema","amenity":"cinema","website":"https://www.maltingsberwick.co.uk/"}],
+["way-254009233",55.74511,-1.997,{"name":"Cafe @ Marshalls","amenity":"cafe","cuisine":"regional","opening_hours":"Mo-Fr 09:00-15:00; Sa,Su 09:00-16:00","addr:street":"Sunnyside Cut","addr:city":"Berwick-upon-Tweed"}]
+]

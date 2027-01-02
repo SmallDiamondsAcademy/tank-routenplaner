@@ -1,5 +1,7 @@
 [
 ["node-14538214865",55.01529,-7.33077,{"name":"Jungle King Play Centre","leisure":"playground","indoor":"yes"}],
+["node-3777282934",55.00855,-7.42629,{"name":"Ardnamoyle","natural":"peak","wikidata":"Q26717142"}],
+["relation-18648208",55.02383,-7.42767,{"name":"Grianan of Aileach","tourism":"attraction","historic":"fort","access":"permissive","wikidata":"Q239599","wikipedia":"en:Grianan of Aileach","opening_hours":"Mo-Su 09:00-19:00"}],
 ["way-123393073",55.02148,-7.26414,{"name":"Enagh Lough","natural":"water","water":"lake","wikidata":"Q3777215"}],
 ["way-682374579",55.03477,-7.34737,{"name":"Glengaliagh Hall","historic":"castle","castle_type":"manor"}]
 ]

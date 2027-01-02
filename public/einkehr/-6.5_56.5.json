@@ -1,0 +1,10 @@
+[
+["node-12206982886",56.87718,-6.13045,{"name":"Galmisdale Bay Cafe","amenity":"cafe","cuisine":"burger;regional","opening_hours":"Mo 10:00-17:30; Tu 11:00-21:00; We 10:00-21:00; Th 10:00-16:30; Fr-Sa 10:00-23:00; Su off","website":"https://galmisdale-bay.com/","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes"}],
+["node-1431432436",56.63638,-6.17474,{"name":"Glengorm Coffee Shop","amenity":"cafe","opening_hours":"Mo-Su 10:00-17:00","website":"https://glengormcastle.co.uk/","phone":"+44 1688 302932"}],
+["node-1579617402",56.62314,-6.06764,{"name":"Spice of Mull","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 12:00-14:00,17:00-23:00","website":"https://spiceofmulltobermory.com/","diet:vegetarian":"yes","outdoor_seating":"no","addr:street":"Main Street"}],
+["node-1580914925",56.62022,-6.06879,{"name":"Macgochans","amenity":"restaurant","opening_hours":"Mo-Su 00:00-21:00","outdoor_seating":"yes"}],
+["node-2147752835",56.72541,-6.22489,{"name":"Stables Coffee Shop","amenity":"cafe","opening_hours":"Apr-Oct Mo-Su 10:00-16:30","contact:website":"https://www.ardnamurchanlighthouse.com/the-stables-coffee-shop/","addr:city":"Acharacle"}],
+["node-4793932348",56.61977,-6.08841,{"name":"The Glass Barn - Isle of Mull Cheese","amenity":"cafe","opening_hours":"Su-Th 10:00-16:00","website":"https://www.isleofmullcheese.co.uk/","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes","addr:street":"Sgriob-ruadh Farm"}],
+["way-168198117",56.58299,-6.27222,{"name":"Calgary Café","amenity":"cafe","cuisine":"cake;coffee_shop;sandwich","opening_hours":"We-Su 10:30-16:30, Fr 18:00+","website":"https://www.calgary.co.uk/cafe/","outdoor_seating":"yes"}],
+["way-694590165",56.52165,-6.20176,{"name":"The Hen House","amenity":"cafe","opening_hours":"Fr-Tu 11:00-16:00","outdoor_seating":"yes"}]
+]
