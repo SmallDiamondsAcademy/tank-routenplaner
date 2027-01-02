@@ -111,6 +111,22 @@ body[data-ansicht="start"].winter .top {
 #tour, #markt, #genuss, #ueberraschung { scroll-margin-top: 1rem; }
 .schneit .vorhaben:first-child::before { left: 14px; right: 14px; }
 
+/* Der Reiseplan steht immer ganz oben: eine goldene Karte, ein Tipp */
+.start-reise { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; width: 100%; margin: -3.2rem 0 0; padding: 1rem 1.05rem; border: 1px solid #f6e3b4; border-radius: var(--radius); background: linear-gradient(135deg, #f7e6b9, #e3c583 52%, #cda85d); color: #2a1f08; text-align: left; box-shadow: var(--shadow-lg); animation: rise .7s var(--ease) both; transition: transform .35s var(--ease); }
+.start-reise ~ .start-geschenk, .start-reise ~ .wichtig, .start-reise ~ .vorhaben-liste { margin-top: .9rem; }
+.sr-bild { width: 54px; height: 54px; stroke-width: 2; color: #2a1f08; }
+.sr-bild .g { fill: rgba(255, 250, 240, .6); stroke: none; }
+.sr-bild .a { stroke: #17553f; stroke-width: 3; }
+.sr-text { display: grid; gap: .2rem; justify-items: start; min-width: 0; }
+.sr-text small { padding: .08rem .6rem; border-radius: 999px; background: #17201c; color: #f4e3b8; font-size: .74rem; font-weight: 700; }
+.sr-text strong { font-family: var(--serif); font-size: 1.36rem; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.sr-text > span { font-size: .88rem; font-weight: 500; line-height: 1.38; color: #43330f; }
+.sr-pfeil { width: 26px; height: 26px; stroke-width: 2.2; }
+@media (hover: hover) { .start-reise:hover { transform: translateY(-3px); } }
+@media (max-width: 699px) { .start-kopf { padding-top: 4.9rem; } }
+@media (max-width: 350px) { .start-reise { gap: .7rem; padding-inline: .9rem; } .sr-bild { width: 42px; height: 42px; } .sr-pfeil { display: none; } }
+@media (min-width: 700px) { .start-reise { margin-top: 1.5rem; padding: 1.5rem 1.7rem; gap: 1.3rem; } .sr-bild { width: 66px; height: 66px; } .sr-text strong { font-size: 1.8rem; } .sr-text > span { font-size: 1rem; } }
+
 @media (max-width: 699px) and (max-height: 700px) { .start-kopf { padding-top: 4.4rem; } }
 @media (max-width: 340px) { .start-kopf { padding-top: 2.2rem; } }
 @media (max-width: 350px) {
