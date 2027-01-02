@@ -1,0 +1,22 @@
+[
+["node-11295764613",56.49114,-6.42331,{"name":"Cruachan","natural":"peak","wikidata":"Q45896115"}],
+["node-12381874762",56.38393,-6.17996,{"name":"Creach Bheinn","natural":"peak","wikidata":"Q24662559"}],
+["node-1390626812",56.42483,-6.01404,{"name":"Ben More","natural":"peak","wikidata":"Q3355693","wikipedia":"en:Ben More (Mull)","description":"Big hill"}],
+["node-5251784821",56.30923,-6.00998,{"name":"Carsaig Waterfall","waterway":"waterfall"}],
+["node-8270705534",56.48126,-6.15376,{"name":"Sheila's Cottage","tourism":"museum"}],
+["node-864673894",56.48217,-6.21883,{"name":"Beinn Chreagach","natural":"peak","wikidata":"Q25635108"}],
+["node-8985827593",56.33151,-6.10027,{"name":"Eas Mòr","waterway":"waterfall","wikidata":"Q5327411"}],
+["node-9095014117",56.47716,-6.10684,{"name":"Srón Gharbh","tourism":"viewpoint"}],
+["node-9254165694",56.47275,-6.15583,{"name":"Eagle Watch","tourism":"viewpoint"}],
+["node-9764939916",56.37472,-6.07959,{"name":"Eas Orain","waterway":"waterfall"}],
+["relation-11299039",56.33503,-6.39151,{"name":"Iona Abbey","tourism":"attraction","wikidata":"Q198409","wikipedia":"en:Iona Abbey","amenity":"place_of_worship"}],
+["relation-3651205",56.09659,-6.20352,{"name":"Loch an Sgoltaire","natural":"water","water":"lake","wikidata":"Q3257715","wikipedia":"en:Loch an Sgoltaire"}],
+["way-1115717240",56.12252,-6.16134,{"name":"Dùn Meadhonach","historic":"fort","wikidata":"Q5320412","wikipedia":"en:Dùn Meadhonach"}],
+["way-1115717241",56.07055,-6.20777,{"name":"Dùn Eibhinn","historic":"fort","wikidata":"Q5320410","wikipedia":"en:Dùn Eibhinn","website":"http://canmore.rcahms.gov.uk/en/site/37904/details/colonsay+dun+eibhinn/"}],
+["way-171873966",56.33215,-6.39436,{"name":"Iona Heritage Centre","tourism":"museum","wikidata":"Q56619122","website":"http://www.ionaheritage.co.uk/","opening_hours":"Mo-Sa 10:00-16:00","fee":"no"}],
+["way-171873973",56.3353,-6.39098,{"name":"Iona Abbey Museum","tourism":"museum","wikidata":"Q113363697"}],
+["way-172268379",56.0826,-6.2184,{"name":"Colonsay and Oronsay Heritage Centre","tourism":"museum"}],
+["way-211531986",56.07943,-6.21276,{"name":"Loch Fada","natural":"water","water":"lake","wikidata":"Q3257697"}],
+["way-296961922",56.01982,-6.25453,{"name":"Oronsay Priory","tourism":"attraction","historic":"ruins","wikidata":"Q1775773","wikipedia":"en:Oronsay Priory","amenity":"grave_yard"}],
+["way-533402575",56.29843,-6.37166,{"name":"Erraid Shore Station","wikidata":"Q28465849","man_made":"lighthouse"}]
+]

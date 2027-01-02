@@ -1,0 +1,15 @@
+[
+["node-12554485774",52.93653,-4.51811,{"name":"Nefyn Maritime Museum","tourism":"museum","wikidata":"Q85673781"}],
+["node-13086555501",52.8792,-4.63213,{"name":"Coetan Arthur","tourism":"attraction","historic":"archaeological_site","wikipedia":"cy:Coetan Arthur/Cromlech Cefnamwlch","website":"http://crwydro.co.uk/edern/penllech/cromlechi-chambered-tombs/1689-chambered-tomb/"}],
+["node-1527138435",52.92484,-4.5125,{"name":"Garn Boduan","natural":"peak","wikidata":"Q5523589","wikipedia":"en:Garn Boduan"}],
+["node-1527138452",52.88648,-4.5599,{"name":"Garn Fadryn","natural":"peak","wikidata":"Q5043758"}],
+["node-3924331257",52.82868,-4.72708,{"name":"Mynydd Carreg","tourism":"viewpoint","natural":"peak"}],
+["node-9015508217",52.80635,-4.65976,{"name":"Pistyll y Gaseg","waterway":"waterfall"}],
+["relation-19351438",52.90443,-4.50942,{"name":"Gwarchodfa Natur Genedlaethol Cors Geirch","leisure":"nature_reserve","wikidata":"Q5173121","wikipedia":"en:Cors Geirch National Nature Reserve"}],
+["way-124950474",52.80459,-4.71253,{"name":"Porth Y Swnt","tourism":"museum","fee":"yes"}],
+["way-1266066534",52.85085,-4.72297,{"name":"Porth Iago","natural":"beach","wikidata":"Q77567029","wikipedia":"cy:Porth Iago"}],
+["way-1266138656",52.80552,-4.66009,{"name":"Porth Ysgo","natural":"beach","wikidata":"Q49388610"}],
+["way-406046336",52.79462,-4.50284,{"name":"Porth Ceiriad","natural":"beach","wikidata":"Q18343804","wikipedia":"en:Porth Ceiriad"}],
+["way-61720348",52.8122,-4.57412,{"name":"Porth Neigwl","natural":"beach","wikidata":"Q13130829","wikipedia":"en:Porth Neigwl"}],
+["way-67524426",52.82263,-4.61911,{"name":"Plas yn Rhiw","tourism":"museum","wikidata":"Q7201729","wikipedia":"en:Plas yn Rhiw","website":"https://www.nationaltrust.org.uk/plas-yn-rhiw","fee":"yes"}]
+]

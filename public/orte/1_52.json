@@ -1,0 +1,16 @@
+[
+["node-12648157179",52.12239,1.14834,{"amenity":"vending_machine","vending":"eggs","nahe":"Henley"}],
+["node-3884078577",52.17275,1.10017,{"name":"Whitegate Farm Shop","shop":"farm","nahe":"Stonham Aspal"}],
+["node-4500381203",52.05763,1.15729,{"name":"Microshops Ipswich","amenity":"marketplace","website":"https://micro-shop.co.uk/ipswich","addr:street":"Carr Street","addr:housenumber":"26","addr:city":"Ipswich"}],
+["node-4543472974",52.47269,1.18032,{"shop":"farm","produce":"eggs","nahe":"Aslacton"}],
+["node-5357283165",52.42375,1.35411,{"name":"The Farmers Kitchen","shop":"farm","addr:street":"Station Road","nahe":"Homersfield"}],
+["node-8069763543",52.18788,1.37282,{"name":"Garnetts Gardens Farm Shop","shop":"farm","website":"https://www.garnettsgardens.co.uk/Farm-Shop/","phone":"+44 1728 724589","nahe":"Hacheston"}],
+["node-8121297249",52.36076,1.12206,{"name":"Place Farm Shop","shop":"farm","addr:street":"Old Bury Road","nahe":"Stuston"}],
+["node-8608517032",52.44314,1.42943,{"name":"Fen Farm Dairy","shop":"farm","website":"https://fenfarmdairy.co.uk","phone":"+44 1986 892 350","email":"hello@fenfarmdairy.co.uk","addr:street":"Flixton Road","addr:city":"Bungay"}],
+["way-1062448662",52.46032,1.23087,{"name":"Goodies Farm Shop","shop":"farm","amenity":"cafe","addr:street":"Wood Lane","nahe":"Wacton"}],
+["way-1102805408",52.37345,1.29147,{"name":"The Carrot","operator":"The Paddocks","shop":"farm","description":"Sales shed selling a selection of seasonal home-grown produce and gifts, which residents of The Paddocks help maintain.","organic":"yes","opening_hours":"24/7","contact:phone":"+44 1379 852415","contact:email":"grahamofthepaddocks@talktalk.net","nahe":"Weybread"}],
+["way-1424446667",52.30292,1.4322,{"name":"Chapel Barn Farm Shop & Reception","operator":"Wilderness Reserve","shop":"farm","nahe":"Heveningham"}],
+["way-366753346",52.2218,1.34366,{"name":"Framlingham Market","amenity":"marketplace","opening_hours":"Tu 06:00-16:00; Sa 06:00-16:00","nahe":"Framlingham"}],
+["way-397647881",52.18994,1.47023,{"name":"Friday Street Farm Shop","shop":"farm","addr:street":"Friday Street","nahe":"Farnham"}],
+["way-442599864",52.16809,1.40025,{"name":"Two Magpies Farm Shop","shop":"farm","opening_hours":"Mo-Su 08:30-17:00","nahe":"Marlesford"}]
+]

@@ -1,0 +1,14 @@
+[
+["node-12961033601",52.14706,-2.6436,{"name":"Holly's farm shop","shop":"farm","nahe":"Bodenham Moor"}],
+["node-14039667026",52.36636,-2.71071,{"name":"Whole Moo World","amenity":"vending_machine","vending":"food;milk","payment:contactless":"yes","nahe":"Ludlow"}],
+["node-3574715516",52.21343,-2.79932,{"name":"Monkland Cheese Dairy and Farm Shop","shop":"farm","nahe":"Monkland"}],
+["node-3882040515",52.35145,-2.6015,{"name":"Mahorall Cider","shop":"farm","nahe":"Hope Bagot"}],
+["node-6194726250",52.14835,-2.50694,{"name":"Instone Court Farm Vending","operator":"Instone Court","shop":"farm","opening_hours":"24/7","website":"http://instonecourt.co.uk/produce/vending.php","addr:city":"Bromyard","payment:cash":"yes"}],
+["node-6432615777",52.05696,-2.71576,{"amenity":"marketplace","nahe":"Hereford"}],
+["node-6432615778",52.05713,-2.71584,{"amenity":"marketplace","nahe":"Hereford"}],
+["relation-18498055",52.31063,-2.59549,{"name":"Tenbury Round Market","amenity":"marketplace","opening_hours":"Tu; Fr; Sa","nahe":"Tenbury Wells"}],
+["way-112572268",52.36743,-2.7205,{"name":"Market Square","amenity":"marketplace","nahe":"Ludlow"}],
+["way-350638156",52.26789,-2.84438,{"name":"The Grange at Mortimer's Cross","shop":"farm","amenity":"cafe","nahe":"Mortimers Cross"}],
+["way-430246895",52.12895,-2.63886,{"name":"Chase Distillery","craft":"distillery","landuse":"industrial","nahe":"Preston Wynne"}],
+["way-711835756",52.23001,-2.73037,{"name":"Brightwells Limited","landuse":"commercial","amenity":"marketplace","nahe":"Leominster"}]
+]

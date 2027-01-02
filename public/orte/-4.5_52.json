@@ -1,0 +1,10 @@
+[
+["node-11781788630",52.41324,-4.08223,{"amenity":"vending_machine","vending":"eggs","nahe":"Aberystwyth"}],
+["node-12131361957",52.11898,-4.04467,{"shop":"farm","organic":"only","nahe":"Cellan"}],
+["node-12131361981",52.10291,-4.06355,{"amenity":"vending_machine","vending":"eggs","nahe":"Cwmann"}],
+["node-12373589369",52.37683,-4.01243,{"shop":"farm","nahe":"Llanilar"}],
+["node-7442138492",52.03794,-4.46953,{"name":"Community Market","amenity":"marketplace","opening_hours":"Mar-Dec Fr[1,3] 09:00-12:00","phone":"+44 7845 581 924","nahe":"Newcastle Emlyn"}],
+["node-8731877839",52.41322,-4.08226,{"operator":"Llaeth Jenkins","amenity":"vending_machine","vending":"drinks;milk","opening_hours":"24/7","payment:credit_cards":"yes","nahe":"Aberystwyth"}],
+["way-630490786",52.07446,-4.16203,{"name":"Llanybydder Sheep Mart","operator":"Evans Bros","amenity":"marketplace","nahe":"Llanybydder"}],
+["way-744495904",52.08237,-4.37848,{"name":"Distillfa Dà Mhìle Distillery","operator":"Glynhynod Farm","craft":"distillery","product":"spirits","opening_hours":"We,Fr 15:00","website":"https://www.damhile.co.uk/","phone":"+44 1239 851998","addr:city":"Ffostrasol","addr:place":"Glynhynod Farm"}]
+]

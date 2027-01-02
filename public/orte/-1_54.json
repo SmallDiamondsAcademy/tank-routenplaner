@@ -1,0 +1,22 @@
+[
+["node-10052454420",54.03935,-0.80291,{"amenity":"vending_machine","vending":"eggs","nahe":"Acklam"}],
+["node-10052454421",54.04296,-0.80306,{"amenity":"vending_machine","vending":"eggs","nahe":"Acklam"}],
+["node-10236122169",54.2335,-0.87471,{"amenity":"vending_machine","vending":"eggs;logs","nahe":"Marton"}],
+["node-12119156536",54.13571,-0.80023,{"amenity":"marketplace","nahe":"Malton"}],
+["node-13057036201",54.47291,-0.60149,{"name":"Whitby Distillery","craft":"distillery","website":"https://www.whitbydistillery.com/","addr:street":"Botany Way","addr:housenumber":"8","addr:city":"Whitby","addr:place":"Whitby"}],
+["node-1400317785",54.24573,-0.77728,{"amenity":"marketplace","nahe":"Pickering"}],
+["node-2053005827",54.12034,-0.9117,{"name":"Castle Howard Farm Shop","shop":"farm","website":"https://www.castlehoward.co.uk/shopping-and-eating/shopping/farm-shop","addr:city":"York"}],
+["node-5731380012",54.16699,-0.94752,{"amenity":"vending_machine","vending":"eggs","nahe":"Slingsby"}],
+["node-5737609270",54.18694,-0.93163,{"amenity":"vending_machine","vending":"eggs","nahe":"Slingsby"}],
+["node-5739941899",54.09787,-0.93521,{"amenity":"vending_machine","vending":"eggs;honey","nahe":"Bulmer"}],
+["node-5827832339",54.06081,-0.82445,{"amenity":"vending_machine","vending":"eggs","nahe":"Leavening"}],
+["node-6429001939",54.22284,-0.87335,{"amenity":"vending_machine","vending":"eggs","nahe":"Normanby"}],
+["node-7137906197",54.29606,-0.96352,{"name":"Newfield Organics","shop":"farm","nahe":"Gillamoor"}],
+["node-7137960397",54.30117,-0.95287,{"amenity":"vending_machine","vending":"eggs","nahe":"Gillamoor"}],
+["node-7932396773",54.17709,-0.75984,{"name":"The Whole Hogg","shop":"farm","amenity":"cafe","opening_hours":"Mo-Sa 09:00-17:00; Su 09:00-16:00","nahe":"Marishes"}],
+["node-7961248172",54.17846,-0.51659,{"name":"Trotters","shop":"farm","nahe":"Sherburn"}],
+["node-8287607787",54.06186,-0.91053,{"name":"Slowmotion","craft":"distillery","nahe":"Barton le Willows"}],
+["node-8888542563",54.23805,-0.74973,{"operator":"Cedarbarn","shop":"farm","nahe":"Thornton-le-Dale"}],
+["node-9840041647",54.17981,-0.88319,{"amenity":"vending_machine","vending":"eggs carrots onions plants","nahe":"Brawby"}],
+["node-9982529216",54.31057,-0.54837,{"amenity":"vending_machine","vending":"eggs","nahe":"Broxa"}]
+]

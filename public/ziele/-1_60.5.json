@@ -1,0 +1,22 @@
+[
+["node-192549346",60.83644,-0.88543,{"name":"Hermaness Hill","natural":"peak","wikidata":"Q105942605"}],
+["node-2392131973",60.62026,-0.8649,{"name":"Vord Hill","natural":"peak","wikidata":"Q24677204"}],
+["node-254349800",60.76536,-0.83465,{"name":"Bobby's Bus Shelter","tourism":"attraction","highway":"bus_stop","wikidata":"Q1508395","wikipedia":"en:Unst Bus Shelter","website":"http://www.unstbusshelter.shetland.co.uk/"}],
+["node-254349836",60.78479,-0.83335,{"name":"Viking Longship","tourism":"museum","website":"https://www.shetlandamenity.org/the-skidbladner"}],
+["node-3473428285",60.82749,-0.8411,{"name":"Saxa Vord","natural":"peak","wikidata":"Q7275553","wikipedia":"en:RAF Saxa Vord"}],
+["node-3473844260",60.74961,-0.92937,{"name":"Valla Field","natural":"peak","wikidata":"Q108430904"}],
+["node-3809262561",60.79804,-0.81904,{"name":"RAF Saxa Vord Exhibition","tourism":"museum"}],
+["node-4930178215",60.78502,-0.83377,{"name":"Viking Longhouse","tourism":"museum","website":"https://www.shetlandamenity.org/viking-longhouse"}],
+["relation-17167390",60.7674,-0.8213,{"name":"Keen of Hamar Nature Reserve","leisure":"nature_reserve","wikidata":"Q6382856","wikipedia":"en:Keen of Hamar"}],
+["relation-3514423",60.72638,-0.91238,{"name":"Loch of Watlee","natural":"water","water":"lake","wikidata":"Q108440284"}],
+["way-1299999887",60.74042,-0.79456,{"name":"Balta Sound Lighthouse","wikidata":"Q29032666","man_made":"lighthouse"}],
+["way-170379299",60.68874,-0.84917,{"name":"Muness Castle","historic":"castle","ruins":"yes","wikidata":"Q2278554","wikipedia":"en:Muness Castle"}],
+["way-202731229",60.85536,-0.88559,{"name":"Muckle Flugga Lighthouse","wikidata":"Q2205850","wikipedia":"en:Muckle Flugga Lighthouse","man_made":"lighthouse"}],
+["way-261754618",60.72221,-0.8832,{"name":"Helliers Water","natural":"water","water":"reservoir","wikidata":"Q108440288"}],
+["way-36206673",60.82781,-0.90231,{"name":"Hermaness National Nature Reserve","leisure":"nature_reserve","wikidata":"Q4579490","wikipedia":"en:Hermaness","website":"https://www.nature.scot/enjoying-outdoors/places-visit/nnrs/Hermaness-national-nature-reserve"}],
+["way-364811860",60.78891,-0.82993,{"name":"Unst Boat Haven","tourism":"museum","wikidata":"Q108806949","opening_hours":"Mo-Su 11:00-16:00","fee":"yes"}],
+["way-377416201",60.68761,-0.94762,{"name":"Adam's Loch","natural":"water","water":"lake","wikidata":"Q108440307"}],
+["way-377547469",60.79178,-0.8352,{"name":"Unst Heritage Centre","tourism":"museum","wikidata":"Q108806942"}],
+["way-71123694",60.75965,-0.88395,{"name":"Unst Leisure Centre","leisure":"sports_centre","sport":"soccer;netball;badminton;squash;swimming;fitness_centre;bowling"}],
+["way-816208671",60.59383,-0.85921,{"name":"Fetlar Interpretive Centre","tourism":"museum","wikidata":"Q113463332","website":"https://www.fetlar.org/things/activities/fetlar-interpretive-centre","opening_hours":"Mo-Fr 11:00-15:00; Sa,Su 12:00-15:00","fee":"yes"}]
+]

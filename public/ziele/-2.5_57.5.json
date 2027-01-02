@@ -1,0 +1,23 @@
+[
+["node-12546162582",57.69756,-2.00398,{"name":"Museum of Scottish Lighthouses","tourism":"museum","wikidata":"Q47163192","website":"https://lighthousemuseum.org.uk/","opening_hours":"Mo-Su 10:00-16:00"}],
+["node-1743997489",57.67618,-2.32532,{"name":"Crovie viewpoint","tourism":"viewpoint"}],
+["node-4235442309",57.55703,-2.09207,{"name":"Cafe Coo","tourism":"viewpoint"}],
+["node-5331153430",57.69791,-2.00439,{"name":"New Kinnaird Head Lighthouse","wikidata":"Q31317078","wikipedia":"en:Kinnaird Head Lighthouse","man_made":"lighthouse"}],
+["node-5998507631",57.60178,-2.03547,{"name":"Mormond Hill","natural":"peak","wikidata":"Q6912686","wikipedia":"en:Mormond Hill"}],
+["node-6520607663",57.69758,-2.0039,{"name":"Old Kinnaird Head Lighthouse","wikidata":"Q2514051","website":"https://lighthousemuseum.org.uk/kinnaird-head-lighthouse/","opening_hours":"Mo-Su 10:00-16:00","man_made":"lighthouse"}],
+["node-898145439",57.69952,-2.11231,{"name":"Rosehearty","man_made":"lighthouse"}],
+["way-100787895",57.67199,-2.4917,{"name":"Macduff Marine Aquarium","tourism":"aquarium","website":"https://www.macduff-aquarium.org.uk/"}],
+["way-1172597651",57.53898,-2.04595,{"name":"Observatory","man_made":"tower","tower:type":"observation"}],
+["way-187153778",57.69231,-2.10683,{"name":"Castle of Pitsligo","historic":"castle","ruins":"yes","wikidata":"Q9705658","wikipedia":"en:Pitsligo Castle"}],
+["way-187153780",57.693,-2.09351,{"name":"Castle of Pittulie","historic":"castle","ruins":"yes"}],
+["way-204546670",57.52179,-2.03272,{"name":"Aberdeenshire Farming Museum","tourism":"museum","wikidata":"Q64852895","fee":"no"}],
+["way-299385563",57.5999,-2.06628,{"name":"Mormond White Horse","tourism":"attraction","historic":"archaeological_site","wikidata":"Q42675620","man_made":"geoglyph"}],
+["way-469676404",57.52032,-2.03248,{"name":"Aden Country Park","leisure":"park","wikidata":"Q4682160","wikipedia":"en:Aden Country Park"}],
+["way-561846463",57.5443,-2.41193,{"name":"Delgatie Castle","historic":"castle","castle_type":"stately","wikidata":"Q2060243","wikipedia":"en:Delgatie Castle","website":"https://delgatiecastle.com"}],
+["way-561860454",57.58457,-2.39932,{"name":"Craigston Castle","historic":"castle","wikidata":"Q2969080","wikipedia":"en:Craigston Castle"}],
+["way-713117514",57.521,-2.12557,{"name":"Maud Railway Museum","tourism":"museum","opening_hours":"part time"}],
+["way-764625850",57.52588,-2.0164,{"name":"Aberdeenshire Museums Discovery Centre","tourism":"museum","wikidata":"Q113553430"}],
+["way-844790335",57.69719,-2.00588,{"name":"Fraserburgh Heritage Centre","tourism":"museum","website":"https://lighthousemuseum.org.uk","opening_hours":"We-Su 10:00-17:00","fee":"yes"}],
+["way-888475448",57.51229,-2.40702,{"name":"Hatton Castle","historic":"castle","castle_type":"castle"}],
+["way-99316314",57.69763,-2.00586,{"name":"Museum of Scottish Lighthouses","tourism":"museum","wikidata":"Q47163192","website":"https://lighthousemuseum.org.uk/","opening_hours":"We-Su 10:00-17:00","fee":"yes"}]
+]

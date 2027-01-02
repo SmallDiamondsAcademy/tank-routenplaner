@@ -1,0 +1,14 @@
+[
+["node-12136200402",52.29607,-3.84348,{"amenity":"vending_machine","vending":"eggs","nahe":"Ffair-rhos"}],
+["node-12260767390",52.21346,-3.96884,{"name":"Stevens Farm Fresh Shack Produce","shop":"farm","nahe":"Tregaron"}],
+["node-12301848239",52.28111,-3.87188,{"shop":"farm","man_made":"milk_churn_stand","nahe":"Pontrhydfendigaid"}],
+["node-12311582592",52.25088,-3.95818,{"shop":"farm","nahe":"Tregaron"}],
+["node-12311916642",52.29556,-3.85141,{"amenity":"vending_machine","vending":"eggs","nahe":"Ffair-rhos"}],
+["node-12312337841",52.30994,-3.95347,{"name":"Glasteila - Blue Grass Honey Farm","shop":"farm","nahe":"Lledrod"}],
+["node-12312935472",52.27851,-3.9201,{"shop":"farm","nahe":"Swyddffynnon"}],
+["node-12355507847",52.28157,-3.86318,{"shop":"farm","nahe":"Pontrhydfendigaid"}],
+["node-12364674157",52.35462,-3.94132,{"shop":"farm","nahe":"Llanfihangel-y-Creuddyn"}],
+["node-12394037652",52.30043,-3.9151,{"shop":"farm","nahe":"Ystrad Meurig"}],
+["node-529083694",52.2031,-3.81271,{"shop":"farm","man_made":"telephone_box"}],
+["way-1311772731",52.21438,-3.94111,{"name":"riverbank cafe and farm shop","shop":"farm","amenity":"cafe","nahe":"Tregaron"}]
+]

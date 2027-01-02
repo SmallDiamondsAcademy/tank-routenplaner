@@ -1,0 +1,20 @@
+[
+["node-14271451327",52.21224,1.59463,{"name":"Common Farm Shop","shop":"farm","nahe":"Leiston"}],
+["node-14323123401",52.4916,1.62085,{"name":"Farmhouse Kitchen at Wheatacre Hall","shop":"farm","opening_hours":"Mo-Su 08:30-16:00","website":"https://thefarmhouse-kitchen.co.uk/","phone":"+44 1502 677208","addr:street":"Station Road","addr:city":"Beccles"}],
+["node-2217409172",52.48023,1.7555,{"name":"Triangle Market","amenity":"marketplace","nahe":"Lowestoft"}],
+["node-2262029521",52.34353,1.50316,{"name":"Old Print Works","amenity":"marketplace","addr:street":"Thoroughfare","addr:city":"Halesworth"}],
+["node-6743186085",52.35137,1.62624,{"name":"Wangford Farm Shop","shop":"farm","website":"https://wangfordfarmshop.co.uk/","addr:street":"Wangford Hill","addr:city":"Beccles"}],
+["node-6791597543",52.27074,1.50375,{"name":"Flower Stall","shop":"farm","payment:cash":"yes","nahe":"Yoxford"}],
+["node-6791597545",52.26998,1.50524,{"name":"Homemade Jams/Chutneys","shop":"farm","nahe":"Yoxford"}],
+["node-6796166935",52.19523,1.56405,{"name":"Elmwood Nurseries","shop":"farm","phone":"+44 1728 830797","nahe":"Coldfair Green"}],
+["node-6797698193",52.26873,1.50632,{"name":"Egg Stand","shop":"farm","nahe":"Yoxford"}],
+["node-7676788112",52.4204,1.70266,{"shop":"farm","nahe":"Kessingland"}],
+["node-7676824443",52.47616,1.53939,{"name":"The Strawberry Stalls","operator":"Hillfield Nursery","shop":"farm","produce":"fruit;vegetables","opening_hours":"May-Sep 10:00-16:00","website":"https://www.hillfieldnursery.co.uk/outlets","nahe":"Gillingham"}],
+["way-1003915856",52.45414,1.5125,{"name":"Maisebrooke Farm Shop","shop":"farm","phone":"+44 1502 711018","addr:city":"Beccles"}],
+["way-1003917277",52.47261,1.52482,{"name":"Mandy's Pickles at Dunburgh Farm Shop","shop":"farm","website":"http://Mandysfamouspickles.co.uk/","addr:street":"The Street","addr:housenumber":"72","addr:city":"Beccles"}],
+["way-1090747366",52.34185,1.52027,{"shop":"farm","nahe":"Holton"}],
+["way-1307033159",52.32706,1.67909,{"name":"Adnams Whiskey Dunnage","craft":"distillery","man_made":"works","product":"whiskey","nahe":"Southwold"}],
+["way-306991134",52.26836,1.53311,{"name":"Emmerdale Farm Shop","shop":"farm","website":"https://www.emmerdalefarmshop.co.uk/","addr:street":"Westleton Road","addr:city":"Saxmundham"}],
+["way-306992508",52.27578,1.55371,{"name":"Swallow Organics","shop":"farm","nahe":"Darsham"}],
+["way-517720319",52.31406,1.52131,{"name":"K.W Clarke","shop":"farm","description":"Traditional Butchers","opening_hours":"Mo-Fr 08:00-17:00; Sa 08:00-13:00","nahe":"Bramfield"}]
+]

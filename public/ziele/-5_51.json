@@ -1,0 +1,14 @@
+[
+["node-1347469551",51.0203,-4.52325,{"name":"Hartland Point","tourism":"viewpoint"}],
+["node-927123920",51.00261,-4.53083,{"name":"Dyer's Lookout","tourism":"viewpoint"}],
+["way-1026250380",51.022,-4.52546,{"name":"Hartland Point Lighthouse","wikidata":"Q2752855","wikipedia":"en:Hartland Point Lighthouse","man_made":"lighthouse"}],
+["way-165491426",51.16303,-4.65951,{"name":"Castle Cottage","historic":"castle"}],
+["way-179991275",51.16206,-4.65583,{"name":"Lundy South Lighthouse","wikidata":"Q15618804","website":"https://www.trinityhouse.co.uk/lighthouses-and-lightvessels/lundy-south-lighthouse","man_made":"lighthouse"}],
+["way-296332065",51.16298,-4.65953,{"name":"Castle Keep North","historic":"castle"}],
+["way-296332653",51.16293,-4.65945,{"name":"Castle Keep East","historic":"castle"}],
+["way-296332654",51.1629,-4.65957,{"name":"Castle Keep South","historic":"castle"}],
+["way-296332655",51.16294,-4.65934,{"name":"Marisco Castle","historic":"castle","wikidata":"Q17536384"}],
+["way-296332656",51.16295,-4.65963,{"name":"Marisco Castle","historic":"castle"}],
+["way-34185231",51.16726,-4.67326,{"name":"Old Light","wikidata":"Q17536768","man_made":"lighthouse"}],
+["way-411281537",51.20172,-4.67727,{"name":"Lundy North Lighthouse","wikidata":"Q15618802","website":"https://www.trinityhouse.co.uk/lighthouses-and-lightvessels/lundy-north-lighthouse","man_made":"lighthouse"}]
+]

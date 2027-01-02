@@ -1,0 +1,17 @@
+[
+["node-10577756259",54.68473,-1.48239,{"name":"Farm Shop","operator":"Farnless Farm Park","shop":"farm","website":"https://farnlessfarmpark.co.uk/farm-shop","nahe":"Bishop Middleham"}],
+["node-12876775736",54.50247,-1.31397,{"name":"Alpaca Alpaca At Leven Valley","shop":"farm","nahe":"Ingleby Barwick"}],
+["node-12918118135",54.87997,-1.48083,{"amenity":"vending_machine","vending":"milk","nahe":"Penshaw"}],
+["node-1539887004",54.67379,-1.21237,{"name":"2nd-Hand Central","amenity":"marketplace","nahe":"Foggy Furze"}],
+["node-369099825",54.50691,-1.27476,{"name":"Maltby Grange Farm Shop","shop":"farm","nahe":"Maltby"}],
+["node-3860754056",54.90624,-1.38365,{"name":"Jacky White's Market","amenity":"marketplace","website":"http://www.jackywhitesmarket.co.uk/","addr:street":"South Street","addr:city":"Sunderland"}],
+["way-100635423",54.68501,-1.21531,{"amenity":"marketplace","nahe":"Hartlepool"}],
+["way-1126954764",54.52869,-1.35168,{"name":"Yarm Distillery Ltd","craft":"distillery","website":"https://yarmdistillery.com/","phone":"+44 7764 947781","addr:street":"Wass Way","addr:housenumber":"8A","addr:city":"Stockton-on-Tees"}],
+["way-1152461167",54.60739,-1.29106,{"name":"Billingham Market","amenity":"marketplace","opening_hours":"Mo,Fr 08:00-15:30","nahe":"Billingham"}],
+["way-1180658878",54.90636,-1.38418,{"name":"Jackie White's Market","amenity":"marketplace","nahe":"Sunderland"}],
+["way-149135023",54.55923,-1.06066,{"name":"Field Good","shop":"farm","nahe":"New Marske"}],
+["way-468714226",54.99743,-1.4377,{"name":"South Shields Market","operator":"South Tyneside Council","amenity":"marketplace","opening_hours":"Mo,Sa 09:00-16:00 open \"Traditional Market\" || Fr 09:00-16:00 open \"Flea Market\"","nahe":"South Shields"}],
+["way-71190773",54.56435,-1.31304,{"amenity":"marketplace","opening_hours":"We 10:00-16:00; Sa 10:00-16:00","nahe":"Stockton-on-Tees"}],
+["way-96366792",54.57181,-1.21415,{"name":"North Ormesby Market","amenity":"marketplace","opening_hours":"Tu,Sa","contact:website":"http://www.nondet.org.uk/main/markets-11","contact:phone":"+44 1642 220985","nahe":"North Ormesby"}],
+["way-97538811",54.58024,-1.17765,{"amenity":"marketplace","nahe":"South Bank"}]
+]

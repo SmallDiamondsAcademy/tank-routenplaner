@@ -1,0 +1,22 @@
+[
+["node-11930793003",59.14238,-2.92759,{"name":"Orientation Table","tourism":"viewpoint"}],
+["node-1756005926",59.17247,-2.78153,{"name":"Flaughton Hill","natural":"peak","wikidata":"Q109222564"}],
+["node-1756005948",59.15448,-2.78344,{"name":"Ward Hill","natural":"peak","wikidata":"Q25635109"}],
+["node-893402054",59.03237,-2.90937,{"name":"Shapinsay Heritage Centre","tourism":"museum","website":"https://shapinsay.org.uk/visiting-shapinsay/","opening_hours":"off","fee":"no"}],
+["node-9919574691",59.13059,-2.98707,{"name":"Rousay Heritage Centre","tourism":"museum","website":"https://www.orkney.gov.uk/our-services/leisure-and-culture/arts-museums-and-heritage/museums-and-visitor-centres/rousay-heritage-centre/","fee":"no"}],
+["way-1007419937",59.11975,-2.97476,{"name":"St Mary's Chapel","historic":"ruins","ruins":"yes","wikidata":"Q279867"}],
+["way-1011098969",59.2369,-2.76345,{"name":"The Taing Calfsound Light","man_made":"lighthouse"}],
+["way-1160884693",59.26728,-2.97744,{"name":"Mae Sand","natural":"beach","access":"yes","wikidata":"Q24639395"}],
+["way-1161131392",59.10242,-2.65897,{"name":"Loch of Rothiesholm","natural":"water","water":"lake","wikidata":"Q109222576"}],
+["way-199687328",59.35074,-2.88586,{"name":"The Kelp Store","tourism":"museum","fee":"no"}],
+["way-199728816",59.20029,-2.76475,{"name":"Eday Heritage & Visitor Centre","tourism":"museum","website":"https://www.orkney.com/listings/eday-heritage-centre","opening_hours":"May-Sep 09:30-15:30"}],
+["way-200051611",59.23647,-2.6573,{"name":"Boloquoy Mill","wikidata":"Q17826781","description":"watermill, overshot, disused","man_made":"watermill"}],
+["way-204252647",59.0259,-2.57237,{"name":"Auskerry Lighthouse","wikidata":"Q3378153","man_made":"lighthouse"}],
+["way-204331943",59.1198,-2.97684,{"name":"Cubbie Roo's Castle","historic":"castle","wikidata":"Q2459452"}],
+["way-204661302",59.03174,-2.91675,{"name":"Balfour Castle","tourism":"hotel","historic":"castle","castle_type":"stately","wikidata":"Q4850755","wikipedia":"en:Balfour Castle","website":"https://www.balfourcastle.co.uk/"}],
+["way-204665405",59.03626,-2.89874,{"name":"Elwick Mill","wikidata":"Q17828260","man_made":"watermill"}],
+["way-332116982",59.25453,-2.55133,{"name":"The Croft","tourism":"museum"}],
+["way-332117027",59.25453,-2.54992,{"name":"Sanday Heritage Centre","tourism":"museum","opening_hours":"Mo-Sa 09:30-17:00; Su 10:00-17:00","fee":"no"}],
+["way-927832685",59.31675,-2.99074,{"name":"Westray Heritage Trust Museum","tourism":"museum","wikidata":"Q113454684","website":"https://westrayheritage.co.uk/","opening_hours":"May-Sep Mo-Sa 09:00-12:00,14:00-17:00; May-Sep Su 13:30-17:00; Oct-Apr We 14:00-16:00","fee":"yes"}],
+["way-953830768",59.16323,-2.98005,{"name":"Rousay Mill","wikidata":"Q17828180","description":"watermill, overshot, disused","man_made":"watermill"}]
+]

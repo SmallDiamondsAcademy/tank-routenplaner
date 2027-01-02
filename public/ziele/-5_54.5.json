@@ -1,0 +1,12 @@
+[
+["node-11038701870",54.94742,-4.82315,{"name":"Loups of Balshangan","waterway":"waterfall"}],
+["node-12802513088",54.74553,-4.5267,{"name":"Fell of Barhullion","historic":"fort"}],
+["node-1553441439",54.66517,-4.96479,{"name":"Crammag Head Lighthouse","website":"https://www.nlb.org.uk/lighthouses/crammag-head/","man_made":"lighthouse"}],
+["node-3848903695",54.92483,-4.86068,{"name":"Kettle Caldron","waterway":"waterfall"}],
+["node-712164542",54.73056,-4.96442,{"name":"Logan Fish Pond","tourism":"aquarium"}],
+["way-1265519526",54.75361,-4.93039,{"name":"Logan Windmill","wikidata":"Q17568555","man_made":"windmill"}],
+["way-1517768920",54.72389,-4.96004,{"name":"Port Logan Lighthouse","wikidata":"Q17808214","man_made":"lighthouse"}],
+["way-287621248",54.74182,-4.95954,{"name":"Logan Botanic Gardens","tourism":"attraction","leisure":"garden","access":"yes","wikidata":"Q2439271","wikipedia":"en:Logan Botanic Garden","website":"https://www.rbge.org.uk/the-gardens/logan","garden:type":"botanical"}],
+["way-381703822",54.90723,-4.94892,{"name":"Castle Kennedy","historic":"castle"}],
+["way-850237626",54.63496,-4.85713,{"name":"Mull of Galloway Lighthouse","wikidata":"Q17568569","man_made":"lighthouse"}]
+]

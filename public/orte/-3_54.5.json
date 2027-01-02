@@ -1,0 +1,12 @@
+[
+["node-13993273834",54.62847,-2.79072,{"name":"Fabi's Fabulous Milk","amenity":"vending_machine","vending":"milk","nahe":"Sockbridge"}],
+["node-14068774719",54.601,-2.85636,{"amenity":"vending_machine","vending":"honey","nahe":"Watermillock"}],
+["node-1685014125",54.66381,-2.7523,{"name":"Monthly Farmers Market","amenity":"marketplace","nahe":"Penrith"}],
+["node-2262907687",54.6635,-2.75323,{"amenity":"marketplace","nahe":"Penrith"}],
+["node-2262907688",54.66298,-2.75293,{"amenity":"marketplace","nahe":"Penrith"}],
+["node-2320504830",54.89453,-2.93567,{"amenity":"marketplace","nahe":"Carlisle"}],
+["node-8778668731",54.9132,-2.85482,{"shop":"farm","nahe":"Low Crosby"}],
+["node-8914765212",54.93031,-2.91912,{"name":"Eden Food Hall and Butchers","shop":"farm","nahe":"Houghton"}],
+["way-126401726",54.65346,-2.76391,{"name":"Penrith Auction Market","landuse":"commercial","amenity":"marketplace","nahe":"Yanwath"}],
+["way-984445179",54.64657,-2.59303,{"operator":"Penrith Beekeepers Association","craft":"beekeeper","nahe":"Temple Sowerby"}]
+]

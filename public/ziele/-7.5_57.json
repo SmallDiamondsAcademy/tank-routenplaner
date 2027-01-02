@@ -1,0 +1,22 @@
+[
+["node-12546343803",57.42486,-7.36433,{"name":"Museum nan Eilean Lionacleit","tourism":"museum","wikidata":"Q113363719","website":"https://www.outerhebridesheritage.org.uk/museum/benbecula-museum/"}],
+["node-3395158093",57.15661,-7.28403,{"name":"Beinn Ruigh Choinnich","natural":"peak","wikidata":"Q4881338","wikipedia":"en:Beinn Ruigh Choinnich"}],
+["node-3395158094",57.25874,-7.29484,{"name":"Gèideabhal","natural":"peak","wikidata":"Q3398006","wikipedia":"en:Beinn Mhòr (South Uist)"}],
+["node-3395190181",57.29056,-7.27151,{"name":"Thacla","natural":"peak","wikidata":"Q24247979","wikipedia":"en:Hecla (South Uist)"}],
+["node-3395411492",57.11952,-7.33243,{"name":"Èiseabhal","natural":"peak","wikidata":"Q5327477","wikipedia":"en:Easaval"}],
+["node-3395457736",57.27515,-7.27869,{"name":"Beinn Choradail","natural":"peak","wikidata":"Q24662539"}],
+["node-3395598917",57.07998,-7.29175,{"name":"Beinn Sgritheann","natural":"peak","wikidata":"Q814806","wikipedia":"en:Beinn Sciathan"}],
+["node-5152595484",57.45906,-7.29615,{"name":"Ruabhal","natural":"peak","wikidata":"Q1664327","wikipedia":"de:Ruaval"}],
+["node-745951311",57.42994,-7.37848,{"name":"Borve Castle","historic":"castle","wikidata":"Q2247093","wikipedia":"en:Borve Castle, Benbecula"}],
+["relation-11094242",57.41953,-7.28311,{"name":"Loch Langabhat","natural":"water","water":"lake","wikidata":"Q24640234"}],
+["relation-3078552",57.36591,-7.35417,{"name":"Loch Bì","natural":"water","water":"lake","wikidata":"Q24656484"}],
+["relation-3107889",57.31683,-7.33695,{"name":"Loch Druidibeag","natural":"water","water":"lake","wikidata":"Q22674438","wikipedia":"en:Loch Druidibeg"}],
+["relation-3108649",57.32599,-7.35447,{"name":"Loch Druidibeag","natural":"water","water":"lake","wikidata":"Q22674438","wikipedia":"en:Loch Druidibeg"}],
+["relation-3202667",57.17416,-7.39828,{"name":"Loch Hallan","natural":"water","water":"lake","wikidata":"Q24641383"}],
+["way-1216526214",57.48648,-7.24,{"name":"Grimsay Boat Museum","tourism":"museum","website":"https://www.grimsay.org/centre/boat-haven"}],
+["way-1299996532",57.14217,-7.25625,{"name":"Calvay light","wikidata":"Q29432228","man_made":"lighthouse"}],
+["way-199822223",57.02316,-7.43437,{"name":"Traigh Mhòr","natural":"beach","wikidata":"Q7832702","wikipedia":"en:Traigh Mhòr"}],
+["way-237646941",57.22195,-7.39572,{"name":"Taigh-tasgaidh Chill Donnain","tourism":"museum","wikidata":"Q113363720","website":"https://www.kildonanmuseum.co.uk/","opening_hours":"Mo-Su 10:00-17:00; Nov off; Dec off; Jan off; Feb off; Mar off"}],
+["way-543391703",57.4873,-7.2194,{"name":"Bagh More Fishing History Exhibition","tourism":"museum"}],
+["way-685977026",57.29838,-7.1928,{"name":"Taigh-solais Uisinis","wikidata":"Q16902419","wikipedia":"en:Ushenish Lighthouse","man_made":"lighthouse"}]
+]

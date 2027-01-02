@@ -1,0 +1,11 @@
+[
+["node-11934885689",54.10361,-3.1314,{"name":"The Milk Hut","operator":"High Roosebeck Farm","amenity":"vending_machine","vending":"milk;milkshake","nahe":"Newbiggin"}],
+["node-12624036227",54.19684,-3.08262,{"name":"Shed One","craft":"distillery","product":"gin","website":"https://shed1distillery.com/","addr:street":"North Lonsdale Terrace","addr:city":"Ulverston"}],
+["way-1286801812",54.10361,-3.13137,{"name":"The Milk Hut","operator":"High Roosebeck Farm","shop":"farm","nahe":"Newbiggin"}],
+["way-163253657",54.42599,-3.34983,{"name":"Church Stile Farm And Holiday Park","shop":"farm","website":"http://churchstile.co.uk/","phone":"+44 1946 726252","addr:city":"Nether Wasdale"}],
+["way-171039387",54.19549,-3.09481,{"name":"Market Hall","amenity":"marketplace","opening_hours":"Mo-Tu 09:00-17:00; Th-Sa 09:00-17:00","nahe":"Ulverston"}],
+["way-407977331",54.19692,-3.08421,{"name":"Ulverston Auction Mart","amenity":"marketplace","opening_hours":"Tu","website":"https://www.ulverstonauctionmart.co.uk/","addr:street":"North Lonsdale Terrace","addr:city":"Ulverston"}],
+["way-463401487",54.42477,-3.34965,{"name":"Churchstile Camping Shop","shop":"farm","nahe":"Nether Wasdale"}],
+["way-671243017",54.18929,-3.2052,{"name":"Southwards Farm Shop","shop":"farm","opening_hours":"Mo,Th 09:00-14:00; Tu,We,Fr,Sa 09:00-16:00; Fr 09:00-17:00; Su off","addr:street":"Station Yard","addr:city":"Askam-in-Furness"}],
+["way-801928447",54.11236,-3.22636,{"name":"Barrow Outdoor Market","operator":"Barrow Borough Council","amenity":"marketplace","opening_hours":"We-Sa 09:00-17:00; Th off","website":"https://www.barrowbc.gov.uk/visitors/shopping/market/","nahe":"Barrow-in-Furness"}]
+]

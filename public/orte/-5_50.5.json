@@ -1,0 +1,11 @@
+[
+["node-12898864176",50.66388,-4.75264,{"name":"Tintagel Honey Shop","shop":"honey","nahe":"Tintagel"}],
+["node-13051282024",50.66218,-4.5756,{"name":"Kivells","amenity":"marketplace","website":"https://www.kivells.com","addr:city":"Hallworthy"}],
+["node-14067850399",50.84339,-4.51782,{"shop":"farm","nahe":"Poughill"}],
+["node-6638194324",50.52674,-4.97016,{"name":"Trewithen Farm","shop":"farm","nahe":"St. Merryn"}],
+["node-7843622209",50.56714,-4.74455,{"name":"Cornish Rock Gin","craft":"distillery","website":"https://www.rockgincornish.com/","addr:street":"Atlantic Highway, Rock, Bodmin PL30 3NP","nahe":"St Tudy"}],
+["node-8887496232",50.73846,-4.5855,{"name":"Trelay Farm Shop","shop":"farm","nahe":"Wainhouse Corner"}],
+["way-1189997506",50.53885,-4.93591,{"name":"Padstow Gin","craft":"distillery","nahe":"Padstow"}],
+["way-305331645",50.66278,-4.57434,{"name":"Hallworthy Stockyard","landuse":"commercial","amenity":"marketplace","nahe":"Hallworthy"}],
+["way-867797548",50.54147,-4.97326,{"name":"Trevone Farm Shop","shop":"farm","nahe":"Trevone"}]
+]

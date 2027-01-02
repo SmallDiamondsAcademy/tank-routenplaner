@@ -1,0 +1,23 @@
+[
+["node-10138531804",54.62199,-1.85614,{"name":"Teesdale Cheesemakers","craft":"cheese","website":"https://www.teesdalecheesemakers.co.uk/","addr:street":"Copley Lane","addr:housenumber":"11","addr:city":"Bishop Auckland"}],
+["node-10276319058",54.77731,-1.57609,{"name":"Durham Indoor Market","amenity":"marketplace","website":"https://durhammarkets.co.uk/","nahe":"Durham"}],
+["node-10600075538",54.51905,-1.92383,{"operator":"Cross Lanes Organic Farm","shop":"farm","organic":"yes","website":"https://crosslanesorganics.co.uk/our-traditional-butchers-copy-copy/","nahe":"Startforth"}],
+["node-10828075344",54.91905,-1.73423,{"name":"Community Garden produce stall","shop":"farm","nahe":"Rowlands Gill"}],
+["node-10856664194",54.7767,-1.57475,{"name":"Durham Distillery","craft":"distillery","website":"https://durhamdistillery.co.uk/","addr:street":"High Street","addr:city":"Durham"}],
+["node-11212219353",54.63015,-1.70207,{"name":"Broom Mill Farm Shop","operator":"Broom Mill Farm","shop":"farm","website":"https://www.broommillfarm.co.uk/page/farm_shop_farmshop_fresh_meat_butchers_bakers_local_produce_food_heroes_durham_weardale_northumbria/","nahe":"St Helen Auckland"}],
+["node-14162879112",54.97519,-1.68433,{"name":"Priyas mini market","amenity":"marketplace","addr:street":"90 Broadmead Way","addr:city":"Newcastle upon Tyne"}],
+["node-4463497162",54.93599,-1.78179,{"name":"The Paddock Farm Shop","shop":"farm","addr:street":"Ramsay Street","addr:city":"High Spen"}],
+["node-5238001109",54.98924,-1.58977,{"name":"Jesmond Food Market","amenity":"marketplace","opening_hours":"Sa[3] 10:00-15:00","addr:street":"Armstrong Bridge","addr:city":"Newcastle upon Tyne"}],
+["node-5238001111",54.96915,-1.60407,{"name":"Quayside Market","operator":"Newcastle City Council","amenity":"marketplace","opening_hours":"Su 09:00-16:00","addr:street":"Quayside","addr:city":"Newcastle upon Tyne"}],
+["node-5238001113",54.97366,-1.61315,{"name":"Newcastle Farmers' Market","operator":"Newcastle City Council","amenity":"marketplace","opening_hours":"Fr[1] 09:00-14:30","nahe":"Newcastle upon Tyne"}],
+["node-6910630891",54.54941,-1.6521,{"shop":"farm","nahe":"High Coniscliffe"}],
+["node-9178834973",54.7337,-1.55813,{"shop":"farm","product":"firewood","nahe":"Hett"}],
+["node-9178839075",54.75304,-1.54376,{"name":"East Grange","shop":"farm","produce":"pumpkin","website":"https://www.eastgrange.com/pumpkins","addr:city":"Durham"}],
+["node-9332335587",54.77421,-1.60081,{"shop":"farm","produce":"eggs","nahe":"Crossgate Moor"}],
+["node-9359423069",54.51001,-1.85604,{"shop":"farm","website":"https://www.thorpefarm.co.uk/our-shop.html","nahe":"Whorlton"}],
+["node-9382070638",54.82258,-1.66737,{"name":"Broom House Farm Shop","shop":"farm","website":"https://www.broomhousedurham.co.uk/farm-shop/","nahe":"Sacriston"}],
+["way-142322455",54.97282,-1.61494,{"name":"Grainger Market","amenity":"marketplace","nahe":"Grainger Town"}],
+["way-305313314",54.72196,-1.83828,{"name":"Bradley Burn Farm Shop","shop":"farm","amenity":"cafe","website":"https://www.bradleyburn.co.uk/","addr:city":"Bishop Auckland"}],
+["way-61240156",54.85882,-1.57469,{"amenity":"marketplace","nahe":"Chester-le-Street"}],
+["way-77685848",54.80553,-1.50432,{"name":"Homer Hill Farm Shop","shop":"farm","addr:street":"Pittington Road","addr:city":"Houghton-le-Spring"}]
+]

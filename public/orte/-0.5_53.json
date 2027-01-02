@@ -1,0 +1,7 @@
+[
+["node-10223903678",53.25926,-0.47491,{"name":"Lincoln Kiln Dried Logs","shop":"fuel","fuel:wood":"yes","description":"WOODSURE CERTIFIED FIREWOOD","website":"https://www.lincolnkilndriedlogs.co.uk/","phone":"+44 7778 443173","addr:street":"Lodge Lane","addr:city":"Lincoln"}],
+["node-12750793535",53.38358,-0.00889,{"name":"Louth Distillery","craft":"distillery","website":"https://www.louthdistillery.co.uk/","phone":"+44 1507 307 560","email":"hello@louthdistillery.co.uk","addr:street":"Fusion Way","addr:city":"Louth"}],
+["node-2092672380",53.49694,-0.31528,{"name":"Caistor Market Place","amenity":"marketplace","nahe":"Caistor"}],
+["node-8984167601",53.03576,-0.03252,{"name":"Frithville Country Store","shop":"farm","addr:street":"Main Road","addr:city":"Boston"}],
+["way-111982057",53.36679,-0.00568,{"name":"New Market Hall","amenity":"marketplace","nahe":"Louth"}]
+]

@@ -1,0 +1,5 @@
+[
+["node-14509428218",55.44196,-5.6186,{"name":"Ballywilline Farm Shop","shop":"farm","website":"https://linktr.ee/ballywilline_beef","addr:street":"Campbeltown","addr:city":"Argyll"}],
+["way-289443684",55.42513,-5.60954,{"name":"Springbank Distillery (Maltings)","craft":"distillery","product":"whiskey","opening_hours":"Mo-Sa 10:00-18:00","website":"https://www.springbank.scot/","phone":"+44 1586 552009","email":"info@springbank.scot","addr:street":"Well Close","addr:city":"Campbeltown"}],
+["way-320762343",55.42933,-5.60476,{"name":"Glen Scotia Distillery","operator":"Loch Lomond Group","craft":"distillery","landuse":"industrial","product":"whisky","opening_hours":"Mo-Sa 10:00-17:00; Sep 23-Dec 28 off; Dec 29-30 10:00-12:00; Dec 31-Jan 07 off","website":"https://www.glenscotia.com/en-us","phone":"+44 1586 552288","email":"glenscotia@btconnect.com","addr:street":"High Street","addr:housenumber":"12","addr:city":"Campbeltown"}]
+]

@@ -1,0 +1,9 @@
+[
+["node-11026261006",57.47395,-4.22634,{"name":"Uile-bheist Distillery","craft":"distillery","website":"https://www.uilebheist.com","phone":"+44 1463 234308","nahe":"Haugh"}],
+["node-11093351396",57.44699,-4.28788,{"shop":"farm","nahe":"Holm"}],
+["node-476932178",57.49307,-4.45317,{"name":"Robertson's The Larder","shop":"farm","website":"https://robertsonsbeauly.com/","nahe":"Beauly"}],
+["relation-14006844",57.34079,-4.0102,{"name":"Tomatin Distillery","craft":"distillery","landuse":"industrial","product":"whisky","website":"https://tomatindistillery.com/","nahe":"Tomatin"}],
+["way-137032544",57.33905,-4.00978,{"name":"Tomatin Distillery","craft":"distillery","opening_hours":"Jan-Mar: 10:30-16:30; Apr-Sep: 09:30-17:30; Oct-Dec: 10:30-16:30","website":"https://tomatin.com/","addr:city":"Inverness"}],
+["way-397938138",57.07273,-4.00238,{"name":"The Speyside Distillery","craft":"distillery","website":"https://speysidedistillery.co.uk/","nahe":"Kingussie"}],
+["way-627000058",57.07715,-4.05228,{"name":"The Market Stance","amenity":"marketplace","addr:city":"Kingussie"}]
+]

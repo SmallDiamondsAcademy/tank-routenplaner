@@ -1,0 +1,22 @@
+[
+["node-11008108705",51.03965,-3.09463,{"name":"Readers milk station","amenity":"vending_machine","vending":"milk","description":"Small and large bottles are available to buy if you don't bring your own. You can also buy milkshakes and coffee. Only immediate payment method is tapping a card however you might be able to pay in th","opening_hours":"24/7","payment:cash":"no","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Pyrland"}],
+["node-11123899082",51.03464,-3.18416,{"name":"Loader's Cider","shop":"farm","opening_hours":"Sa","addr:street":"Dene Road","addr:city":"Taunton"}],
+["node-11291772627",51.46662,-3.47024,{"name":"The Milk Shed Cowbridge","shop":"farm","nahe":"West Village"}],
+["node-11360545953",51.04211,-3.31309,{"name":"Farmers Market","amenity":"marketplace","opening_hours":"Sa","addr:street":"West Street","addr:city":"Taunton"}],
+["node-12046312871",51.14689,-3.05969,{"operator":"Daisy Vending","amenity":"vending_machine","vending":"drinks;food;milk","opening_hours":"24/7","payment:coins":"no","payment:notes":"no","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Cannington"}],
+["node-1262686274",51.1521,-3.0984,{"name":"Oatley Vinyard","craft":"winery","website":"https://www.oatleyvineyard.co.uk/","nahe":"Cannington"}],
+["node-12759206211",51.49154,-3.16797,{"name":"Roath Farmers Market","amenity":"marketplace","opening_hours":"Sa 09:30-13:00","nahe":"Roath"}],
+["node-13412885500",51.07536,-3.04576,{"name":"Haldon Hens","amenity":"vending_machine","vending":"eggs","opening_hours":"24/7","nahe":"Thurloxton"}],
+["node-14022794841",51.03971,-3.09387,{"name":"Pyrland Farm Shop","shop":"farm","description":"Farm shop selling local produce including fruit and veg, bags of potatoes,cakes, ice cream, cheese, meat, pastries, jams, chutneys, honey, frozen stuff","opening_hours":"Mo,Tu,Th,Fr 09:00-18:00, We off, Su 10:00-12:00","website":"https://pyrlandfarm.co.uk/","addr:street":"Cheddon Road","addr:city":"Taunton"}],
+["node-1904476330",51.15115,-3.36371,{"name":"Torre Cider Farm","shop":"alcohol","craft":"cider","amenity":"cafe","website":"http://www.torrecider.com","addr:city":"Watchet"}],
+["node-5751471807",51.20594,-3.47813,{"name":"Market House","amenity":"marketplace","nahe":"Minehead"}],
+["node-9227321917",51.48035,-3.17827,{"name":"Sullivans Fruit & Veg","shop":"farm","opening_hours":"Mo-Su 08:00-15:00","addr:street":"Cardiff Central Market","addr:city":"Cardiff"}],
+["node-9227321944",51.48012,-3.17852,{"name":"Yeates Fruit & Veg","shop":"farm","opening_hours":"Mo-Su 08:00-15:00","addr:city":"Cardiff","addr:place":"Cardiff Market"}],
+["node-9878796200",51.06517,-3.20335,{"name":"Pixford Fruit Farm (Higher Barn)","shop":"farm","produce":"apples;eggs;honey","product":"cider","opening_hours":"Mo-Su 10:00-18:00","addr:street":"Raleighs Cross Road","addr:city":"Taunton"}],
+["way-169039151",51.04174,-3.0556,{"name":"Prockters Farm Shop & Cafe","shop":"farm","amenity":"cafe","nahe":"Monkton Heathfield"}],
+["way-176887355",51.14207,-3.08082,{"name":"The Farm Shop","shop":"farm","addr:street":"Blackmore Lane","addr:city":"Bridgwater"}],
+["way-179640336",51.00159,-3.15719,{"name":"Rumwell Farm Shop","shop":"farm","addr:street":"Wellington Road","addr:city":"Taunton"}],
+["way-627864367",51.07353,-3.29901,{"name":"Middle Stone Farm Shop","shop":"farm","description":"Small shop selling home-reared meat, produce and locally-sourced beers, wines and other local goods. Not known whether this is only open to users of their \"glamping\" facility or to general public.","nahe":"Brompton Ralph"}],
+["way-797680894",51.46554,-3.45928,{"name":"Forage Farm Shop","operator":"Penllyn Estate","shop":"farm","opening_hours":"Mo-Su 09:00-17:00","website":"https://www.foragefarmshop.co.uk/","addr:city":"Cowbridge","addr:place":"Penllyn"}],
+["way-833770188",51.09861,-3.04939,{"shop":"farm","nahe":"North Petherton"}]
+]
