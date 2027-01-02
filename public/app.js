@@ -1,5 +1,5 @@
 import './karte-popup.js';
-import { showHoflaeden, hoefeDerRoute } from './hoflaeden.js';
+import { showHoflaeden, hoefeDerRoute, einkaufAn } from './hoflaeden.js';
 import { setupEinkaufFrage } from './einkauf-frage.js';
 import { setupEinkaufstour } from './einkaufstour.js';
 import { setupGenuss } from './genuss.js';
@@ -18,12 +18,14 @@ import { FORM_KEY, FORM_EVENT, formularGueltig } from './update-core.js';
 import { detectRefuel, buildEntry, addEntry, startReference } from './getankt.js';
 import { setupErsparnis } from './ersparnis.js';
 import { attachLocation } from './standort.js';
-import { flagge, penceText } from './gb-core.js';
+import { flagge, penceText, inGb } from './gb-core.js';
 import { gbPreiseFuer } from './gb-sprit.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
 import { ankunftUhr } from './live-core.js';
-import { showWetter, ladeWetter, gefahrenDerRouten } from './wetter.js';
+import { showWetter, ladeWetter, gefahrenDerRouten, gewaehlteAbfahrt, setzeAbfahrt, tagUhr } from './wetter.js';
+import { zeitbedarf, spaetesteAbfahrt } from './zeitplan-core.js';
+import { istBerufsfahrer } from './live-pause.js';
 import { sichererGrund } from './strassen-core.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { setupLoeschen } from './loeschen.js';
@@ -137,6 +139,7 @@ window.addEventListener('tankplaner:strecke', async (e) => {
   const { start, end } = form.elements;
   start.value = s.hier ? '' : s.von;
   end.value = s.nach;
+  form.elements.ankunft.value = e.detail.ankunft || '';
   lastStart = s.vonCoord ? { label: s.von, country: '', coord: s.vonCoord } : null;
   lastEnd = s.nachCoord ? { label: s.nach, country: '', coord: s.nachCoord } : null;
   fromSharedLink = false;
@@ -176,6 +179,7 @@ form.addEventListener('submit', async (e) => {
   const refuel = refuelFromForm(true);
   if (refuel) lastStart = lastTrip.start;
   try {
+    const ankunft = leseAnkunft();
     setStatus('Suche Start und Ziel …');
     const [start, end] = await Promise.all([
       lastStart && lastStart.label === data.start ? lastStart : findPlace(data.start),
@@ -187,14 +191,18 @@ form.addEventListener('submit', async (e) => {
     const avoid = detour.trip === tripKey ? detour.avoid : [];
     const antwort = mitAnhaenger(await api('/api/route', { start: start.coord, end: end.coord, varianten: true, ...(avoid.length ? { avoid } : {}) }), auto);
     const varianten = antwort.varianten?.length ? antwort.varianten : [antwort];
+    // Feste Ankunftszeit: Wetter für die ungefähre Abfahrt prüfen, genau gerechnet wird in zeigeZeitplan.
+    if (ankunft) setzeAbfahrt(spaetesteAbfahrt(ankunft, zeitbedarf({ fahrMin: Math.min(...varianten.map((v) => v.durationMin)), beruf: istBerufsfahrer() }).gesamt));
+    else if (wahl?.ankunft) setzeAbfahrt(0);
     setStatus('Prüfe das Wetter auf den Routen …');
     const mitWetter = await bewerteMitWetter(varianten, auto);
     const index = waehle(mitWetter.bewertet, ladeVorliebe())?.index ?? 0;
-    wahl = { start, end, varianten, ...mitWetter, index, avoid, tripKey, auto, fill, data, rangeKm, refuel };
+    wahl = { start, end, varianten, ...mitWetter, index, ankunft, avoid, tripKey, auto, fill, data, rangeKm, refuel };
     await planeRoute(index);
     // Steht eine Straßenwarnung über dem Ergebnis, soll sie mit zu sehen sein.
-    $($('#strassen-hinweis').hidden ? '#summary' : '#strassen-hinweis').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (los) {
+    $(['#zeitplan', '#strassen-hinweis', '#summary'].find((x) => !$(x).hidden)).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Mit fester Ankunftszeit startet die Navigation nicht schon Stunden vorher.
+    if (los && !(ankunft && gewaehlteAbfahrt() - Date.now() > 15 * 60000)) {
       await losfahren(() => setStatus('Suche Hofläden für deinen Einkauf, dann geht es los …'));
       setStatus('');
     }
@@ -230,8 +238,80 @@ function refuelFromForm(record) {
 // Routen bewerten, Straßenverhältnisse inklusive. `wetter`: Abruf je Route, den die Wetterkarte weiterverwendet.
 async function bewerteMitWetter(varianten, auto) {
   const wetter = varianten.map((v) => ladeWetter(v));
+  const wetterDaten = [];
+  wetter.forEach((p, i) => p.then((d) => { wetterDaten[i] = d; }));
   const gefahren = await gefahrenDerRouten(varianten, wetter);
-  return { wetter, gefahren, bewertet: bewerteRouten(varianten, { ...wahlWerte(auto), gefahr: gefahren?.map((g) => g.wert) ?? null }) };
+  return { wetter, wetterDaten, gefahren, bewertet: bewerteRouten(varianten, { ...wahlWerte(auto), gefahr: gefahren?.map((g) => g.wert) ?? null }) };
+}
+
+// „Wann willst du da sein?“ als ms oder null. Vergangenes wird geleert, damit es beim nächsten Mal nicht stört.
+function leseAnkunft() {
+  const feld = form.elements.ankunft;
+  if (!feld.value) return null;
+  const ms = Date.parse(feld.value);
+  if (!(ms > Date.now())) {
+    feld.value = '';
+    throw new Error('Die Ankunftszeit ist schon vorbei. Ich habe sie gelöscht, bitte trag sie neu ein oder plane ohne.');
+  }
+  if (ms > Date.now() + 9 * 86400000) throw new Error('Die Ankunftszeit darf höchstens 9 Tage in der Zukunft liegen, weiter reicht die Wettervorhersage nicht.');
+  return ms;
+}
+
+const uhrzeit = (ms) => new Date(ms).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+
+// Ankunft im Überblick: mit Stau und, wenn eine spätere Abfahrt gewählt ist, ab dieser.
+function zeigeAnkunft() {
+  const chip = $('#chip-ankunft');
+  if (!chip || !wahl) return;
+  const ab = gewaehlteAbfahrt();
+  const fahrMin = wahl.varianten[wahl.index].durationMin;
+  chip.textContent = wahl.ankunft && ab ? `Ankunft bis ${uhrzeit(wahl.ankunft)}`
+    : ab ? `Abfahrt ${tagUhr(ab)}, Ankunft ca. ${ankunftUhr(fahrMin, new Date(ab))}`
+      : `Ankunft ca. ${wahl.ankunft ? uhrzeit(wahl.da) : ankunftUhr(fahrMin + wahl.stau)}`;
+}
+
+// Feste Ankunftszeit: rückwärts rechnen und oben zeigen, wann es spätestens losgeht. Läuft bei Stau und Wetter neu.
+function zeigeZeitplan() {
+  const el = $('#zeitplan');
+  const w = wahl;
+  el.hidden = !w.ankunft;
+  if (!w.ankunft) { zeigeAnkunft(); return; }
+  const route = w.varianten[w.index];
+  const p = w.prices;
+  const stopps = p.elektro || p.getankt || p.reachesDestination === true ? 0 : p.plan?.stops?.length || 0;
+  const rechne = (stauMin) => zeitbedarf({
+    fahrMin: route.durationMin, distanceKm: route.distanceKm, stauMin, tankStopps: stopps, ladeMin: p.ladeplan?.minuten || 0,
+    einkauf: einkaufAn(), beruf: istBerufsfahrer(), warnungen: w.wetterDaten[w.index]?.warnungen,
+  });
+  let bedarf = rechne(0);
+  // Der heutige Stau sagt nur etwas, wenn es bald losgeht.
+  const bald = spaetesteAbfahrt(w.ankunft, bedarf.gesamt) - Date.now() < 60 * 60000;
+  if (bald && w.stau) bedarf = rechne(w.stau);
+  const ab = spaetesteAbfahrt(w.ankunft, bedarf.gesamt);
+  const jetzt = Date.now();
+  setzeAbfahrt(ab);
+  const da = jetzt + bedarf.ohnePuffer * 60000;
+  w.da = da;
+  const zuSpaet = Math.ceil((da - w.ankunft) / 60000);
+  const schnellste = Math.min(...w.varianten.map((v) => v.durationMin));
+  const ziel = `um ${uhrzeit(w.ankunft)} Uhr in ${esc(w.end.label)}`;
+  const [titel, text] = ab > jetzt
+    ? [`Fahr spätestens ${tagUhr(ab)} los`, `Dann bist du voraussichtlich ${ziel}.`]
+    : zuSpaet <= 0 ? ['Fahr am besten sofort los', `Dann schaffst du es voraussichtlich noch ${ziel}, aber fast ohne Puffer.`]
+      : [`Du kommst etwa ${formatDuration(zuSpaet)} zu spät`, `Auch wenn du jetzt losfährst, bist du erst gegen ${uhrzeit(da)} Uhr da. Sag am besten kurz Bescheid, statt dich zu beeilen.`];
+  el.classList.toggle('spaet', ab <= jetzt);
+  el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">⏰</span> ${titel}</h2>
+    <p>${text}</p>
+    ${ab <= jetzt && route.durationMin - schnellste >= 5 ? `<p class="meta">Die schnellste Route spart ${formatDuration(route.durationMin - schnellste)}. Du findest sie unter „Deine Route wählen“.</p>` : ''}
+    <ul class="zeitplan-teile">${bedarf.teile.map((t) => `<li><span>${t.name}</span><span>${formatDuration(t.min)}</span></li>`).join('')}</ul>
+    ${inGb(w.start.coord) !== inGb(w.end.coord) ? '<p class="meta">Alle Zeiten gelten in der Uhrzeit deines Handys, in Großbritannien ist es eine Stunde früher. Check-in und Wartezeit an Fähre oder Tunnel sind nicht eingerechnet, plane dafür Zeit ein.</p>' : ''}
+    ${ab > jetzt && !bald ? '<p class="meta">Stau ist noch nicht eingerechnet, den kennt die App erst kurz vorher. Plane etwa eine Stunde vor der Abfahrt noch einmal.</p>' : ''}
+    ${ab - jetzt > 15 * 60000 ? '<p class="meta">Die Navigation startest du weiter unten mit „Live-Fahrt starten“, wenn es so weit ist.</p>' : ''}`;
+  zeigeAnkunft();
+  if (w.angesagt !== titel) {
+    w.angesagt = titel;
+    window.dispatchEvent(new CustomEvent('tankplaner:zeitplan', { detail: `${titel}.` }));
+  }
 }
 
 // Warum wegen des Wetters eine andere Route empfohlen ist: „+12 min, dafür Gefahr auf etwa 20 statt 90 km“
@@ -249,9 +329,13 @@ function zeigeWetter(route) {
     route, map, daten: w.wetter[w.index],
     grund: an?.statt != null ? `Diese Route ist wegen des Wetters empfohlen: ${wetterTausch(an.index, an.statt)}.` : '',
     sicherer: neu && { text: `Auf der empfohlenen Route ist weniger Gefahr gemeldet: ${wetterTausch(neu.index, w.index)}.`, nehmen: () => routeWaehlen(neu.index) },
+    festeAnkunft: Boolean(w.ankunft),
     // Andere Abfahrt: Routen neu bewerten. Wer der Empfehlung (oder „günstigste“, „schnellste“) folgt,
     // bekommt die dann passende Route. Eine andere, selbst gewählte bleibt.
     onAbfahrt: async () => {
+      // Wer die Abfahrt selbst wählt, plant nicht mehr nach der Ankunftszeit.
+      w.ankunft = null;
+      form.elements.ankunft.value = '';
       const folgt = waehle(w.bewertet, ladeVorliebe())?.index === w.index;
       const mitWetter = await bewerteMitWetter(w.varianten, w.auto);
       if (wahl !== w) return;
@@ -261,7 +345,8 @@ function zeigeWetter(route) {
         planeRoute(index).catch((err) => setStatus(err.message, true));
         return;
       }
-      if (lastTrip) renderRoutenwahl(lastTrip.prices);
+      renderRoutenwahl(w.prices);
+      zeigeZeitplan();
       zeigeWetter(w.varianten[w.index]);
     },
   });
@@ -288,7 +373,14 @@ async function planeRoute(index) {
   if (refuel) Object.assign(prices, { refuel, getankt: prices.reachesDestination === true });
 
   render({ start, end, route, prices, fuel: auto.fuel, auto, fill });
+  Object.assign(wahl, { prices, stau: 0 });
   renderRoutenwahl(prices);
+  zeigeZeitplan();
+  // Kam das Wetter zu spät für die erste Rechnung, zieht der Zeitplan nach.
+  if (wahl.ankunft && !wahl.wetterDaten[index]) {
+    const w = wahl;
+    w.wetter[index].then(() => { if (wahl === w && w.ankunft && w.index === index) zeigeZeitplan(); });
+  }
   lastTrip = { start, end, route, prices, fuel: auto.fuel, rangeKm: data.rangeKm, inputs: { start: data.start, end: data.end } };
   if (elektro && prices.ladeplan?.stopps.length) {
     holeStoppInfos(prices.ladeplan).then((ok) => { if (ok && lastTrip?.prices === prices) renderLadeplan(prices); });
@@ -313,7 +405,9 @@ async function planeRoute(index) {
       if (!chip) return;
       chip.hidden = !min;
       chip.textContent = `+${formatDuration(min)} Stau`;
-      $('#chip-ankunft').textContent = `Ankunft ca. ${ankunftUhr(route.durationMin + min)}`;
+      if (wahl?.varianten !== varianten || wahl.index !== index) return;
+      wahl.stau = min;
+      zeigeZeitplan();
     },
     onUse: (points) => {
       detour = { trip: tripKey, avoid: points };

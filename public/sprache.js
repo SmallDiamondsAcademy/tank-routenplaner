@@ -4,6 +4,7 @@ import { verstehe, bestaetigung as bestaetigungsText, sprachFehlerText } from '.
 import { geraet } from './geo-hilfe.js';
 import { leere } from './loeschen.js';
 import { loadAuto, istElektro } from './auto.js';
+import { naechsteUhrzeit, lokalWert } from './zeitplan-core.js';
 import { ladeStrecken, findeStrecke } from './strecken-core.js';
 
 const bestaetigung = (b) => bestaetigungsText(b, { elektro: istElektro(loadAuto()) });
@@ -158,6 +159,14 @@ async function standortAlsStart(form) {
 }
 
 // `los`: nach der Suche gleich die Live-Fahrt starten (wie der Knopf „Losfahren“).
+// Per Sprache nach Ankunftszeit geplant: das Ergebnis auch vorlesen, „Fahr spätestens heute um 14:10 Uhr los.“
+let abfahrtHoeren = null;
+function sageAbfahrt() {
+  abfahrtHoeren?.abort();
+  abfahrtHoeren = new AbortController();
+  window.addEventListener('tankplaner:zeitplan', (e) => sage(e.detail), { once: true, signal: abfahrtHoeren.signal });
+}
+
 async function plane(form, los = false) {
   const knopf = form.querySelector('button[type=submit]');
   if (!form.elements.start.value || !form.elements.end.value) return false;
@@ -200,7 +209,8 @@ export async function fuehreAus(text) {
     zeige(ansage);
     sage(ansage);
     if (b.reichweite != null) { f.rangeKm.value = String(b.reichweite); f.rangeKm.dispatchEvent(new Event('input', { bubbles: true })); }
-    window.dispatchEvent(new CustomEvent('tankplaner:strecke', { detail: { strecke, los: b.planen } }));
+    window.dispatchEvent(new CustomEvent('tankplaner:strecke', { detail: { strecke, los: b.planen, ankunft: b.ankunft ? lokalWert(naechsteUhrzeit(b.ankunft)) : '' } }));
+    if (b.ankunft) sageAbfahrt();
     return;
   }
   const msg = bestaetigung(b);
@@ -209,7 +219,7 @@ export async function fuehreAus(text) {
   switch (b.typ) {
     case 'leeren':
       if (b.feld) leere(f[b.feld]);
-      else ['start', 'end', 'rangeKm'].forEach((n) => leere(f[n]));
+      else ['start', 'end', 'rangeKm', 'ankunft'].forEach((n) => leere(f[n]));
       return;
     case 'tauschen': $('#swap').click(); return;
     case 'verbrauch': verbrauch(b, true); return;
@@ -235,6 +245,7 @@ export async function fuehreAus(text) {
       if (b.ziel) { f.end.value = b.ziel; f.end.dispatchEvent(new Event('input', { bubbles: true })); }
       if (b.start) { f.start.value = b.start; f.start.dispatchEvent(new Event('input', { bubbles: true })); }
       if (b.startHier || (b.planen && !f.start.value)) await standortAlsStart(form);
+      if (b.ankunft) { f.ankunft.value = lokalWert(naechsteUhrzeit(b.ankunft)); if (b.planen) sageAbfahrt(); }
       if (b.planen) await plane(form, true);
       return;
     default:
