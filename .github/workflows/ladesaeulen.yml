@@ -50,4 +50,4 @@ jobs:
           git add public/laden
           git diff --cached --quiet && exit 0
           git commit -m 'Ladesäulen erneuert'
-          git push
+          git pull --rebase && git push

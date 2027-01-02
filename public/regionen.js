@@ -870,6 +870,69 @@ export const REGIONEN = [
     { icon: '🍯', text: 'Limburger Apfelkraut (Stroop)' },
     { icon: '🍷', text: 'Wein vom Winzer' },
   ] },
+  { id: 'cornwall', name: 'Cornwall', teil: 'England', lat: 50.35, lng: -4.9, km: 45, dinge: [
+    { icon: '🥛', text: 'Clotted Cream, dicker Rahm zu Scones' },
+    { icon: '🧀', text: 'Cornish Yarg, Käse im Brennnesselblatt' },
+  ] },
+  { id: 'cotswolds', name: 'Cotswolds', teil: 'England', lat: 51.83, lng: -1.85, km: 30, dinge: [
+    { icon: '🧀', text: 'Gloucester-Käse' },
+    { icon: '🥩', text: 'Lammfleisch vom Hof' },
+  ] },
+  { id: 'devon', name: 'Devon', teil: 'England', lat: 50.75, lng: -3.8, km: 38, dinge: [
+    { icon: '🥛', text: 'Clotted Cream, dicker Rahm zu Scones' },
+    { icon: '🍎', text: 'Apfelwein (Cider)' },
+  ] },
+  { id: 'herefordshire', name: 'Herefordshire', teil: 'England', lat: 52.08, lng: -2.75, km: 24, dinge: [
+    { icon: '🥩', text: 'Hereford-Rind' },
+    { icon: '🍎', text: 'Apfelwein (Cider)' },
+  ] },
+  { id: 'kent', name: 'Kent, der Garten Englands', teil: 'England', lat: 51.2, lng: 0.75, km: 38, dinge: [
+    { icon: '🍒', text: 'Kirschen', monate: [6, 7] },
+    { icon: '🍎', text: 'Äpfel', monate: [8, 9, 10, 11, 12] },
+    { icon: '🍷', text: 'Wein und Sekt vom Winzer' },
+  ] },
+  { id: 'lake-district', name: 'Lake District', teil: 'England', lat: 54.5, lng: -3.1, km: 28, dinge: [
+    { icon: '🌭', text: 'Cumberland-Bratwurst' },
+    { icon: '🥩', text: 'Herdwick-Lamm' },
+  ] },
+  { id: 'lancashire', name: 'Lancashire', teil: 'England', lat: 53.85, lng: -2.65, km: 24, dinge: [
+    { icon: '🧀', text: 'Lancashire-Käse' },
+  ] },
+  { id: 'leicestershire', name: 'Leicestershire (Melton Mowbray)', teil: 'England', lat: 52.75, lng: -1.0, km: 26, dinge: [
+    { icon: '🧀', text: 'Stilton und Red Leicester' },
+    { icon: '🥧', text: 'Melton Mowbray Pork Pie' },
+  ] },
+  { id: 'norfolk', name: 'Norfolk', teil: 'England', lat: 52.7, lng: 1.0, km: 40, dinge: [
+    { icon: '🦀', text: 'Krebse aus Cromer', monate: [4, 5, 6, 7, 8, 9] },
+    { icon: '🥔', text: 'Kartoffeln und Gemüse vom Hof' },
+  ] },
+  { id: 'northumberland', name: 'Northumberland', teil: 'England', lat: 55.35, lng: -1.8, km: 34, dinge: [
+    { icon: '🐟', text: 'Geräucherter Hering aus Craster' },
+    { icon: '🥩', text: 'Lammfleisch vom Hof' },
+  ] },
+  { id: 'peak-district', name: 'Peak District', teil: 'England', lat: 53.2, lng: -1.75, km: 26, dinge: [
+    { icon: '🥧', text: 'Bakewell Pudding' },
+    { icon: '🧀', text: 'Stilton aus Hartington' },
+  ] },
+  { id: 'somerset', name: 'Somerset', teil: 'England', lat: 51.15, lng: -2.85, km: 32, dinge: [
+    { icon: '🧀', text: 'Cheddar aus der Heimat des Cheddars' },
+    { icon: '🍎', text: 'Apfelwein (Cider)' },
+  ] },
+  { id: 'sussex', name: 'Sussex', teil: 'England', lat: 50.95, lng: -0.15, km: 38, dinge: [
+    { icon: '🍷', text: 'Sekt und Wein vom Winzer' },
+  ] },
+  { id: 'worcestershire', name: 'Worcestershire (Evesham)', teil: 'England', lat: 52.12, lng: -2.05, km: 20, dinge: [
+    { icon: '🌱', text: 'Spargel aus Evesham', monate: [4, 5, 6] },
+    { icon: '🫐', text: 'Pflaumen aus Pershore', monate: [8, 9] },
+    { icon: '🍎', text: 'Apfel- und Birnenwein' },
+  ] },
+  { id: 'west-yorkshire', name: 'West Yorkshire (Wakefield)', teil: 'England', lat: 53.72, lng: -1.5, km: 18, dinge: [
+    { icon: '🌿', text: 'Rhabarber, im Dunkeln bei Kerzenlicht geerntet', monate: [1, 2, 3] },
+  ] },
+  { id: 'yorkshire-dales', name: 'Yorkshire Dales', teil: 'England', lat: 54.25, lng: -2.1, km: 28, dinge: [
+    { icon: '🧀', text: 'Wensleydale-Käse' },
+    { icon: '🥩', text: 'Lammfleisch vom Hof' },
+  ] },
 ];
 
 // Reihenfolge der Gruppen in Auswahllisten.
@@ -887,6 +950,7 @@ export const TEILE = [
   'Schleswig-Holstein und Hamburg',
   'Thüringen',
   'Niederlande',
+  'England',
 ];
 
 const R = 6371;

@@ -6,6 +6,7 @@
 //  NL Art. 22 RVV 1990 (90 auf autosnelweg/autoweg, Anhänger bis 3,5 t), sonst 80
 //  AT oesterreich.gv.at, Stand 12.01.2026 (nach Gewicht 100/80/70, Autobahn 100/80)
 //  DK § 43 Færdselsloven (80; 100 nur mit dänischer Zulassung)   CH TCS (80; 100 nur mit Zulassung des Anhängers)
+//  GB gov.uk/speed-limits, 02.01.2027 (60 mph auf Autobahn und zweibahniger Straße, sonst 50 mph)
 //  BE, LU, FR laut ADAC und ACV: BE/FR über 3,5 t 90, darunter wie ohne Anhänger; LU 75, Autobahn 90 (bei Nässe 75)
 // Andere Länder: keine Angabe, dann zeigt die App das normale Schild.
 
@@ -19,7 +20,7 @@ export const REIFEN = { 160: 'Q', 170: 'R', 180: 'S', 190: 'T', 210: 'H', 240: '
 
 // Höchsttempo mit Anhänger in einem Land, null = keine eigene Grenze (oder Land unbekannt).
 // schnell: Autobahn, auto: Kraftfahrstraße (Autostraße, autoweg).
-export function anhaengerLimit(land, { anhaenger, tempo100 } = {}, { schnell = false, auto = false, nass = false } = {}) {
+export function anhaengerLimit(land, { anhaenger, tempo100 } = {}, { schnell = false, auto = false, nass = false, zweibahnig = false } = {}) {
   if (!ANHAENGER[anhaenger]) return null;
   const schwer = anhaenger === 'schwer';
   switch (land) {
@@ -29,6 +30,7 @@ export function anhaengerLimit(land, { anhaenger, tempo100 } = {}, { schnell = f
       if (schnell || auto) return schwer ? 80 : 100;
       return { leicht: 100, mittel: 80, schwer: 70 }[anhaenger];
     case 'CH': case 'DK': return 80;
+    case 'GB': return schnell || auto || zweibahnig ? 97 : 80; // 60 mph auf Autobahn und zweibahniger Straße, sonst 50
     case 'LU': return schnell && !nass ? 90 : 75;
     case 'BE': case 'FR': return schwer ? 90 : null;
     default: return null;
@@ -67,7 +69,7 @@ export function laenderNahe(laender, [lon, lat], km = 2) {
 // warnAb: Tempolimit für die Warnung. Bei Reifen ist es die Reifen-Grenze ohne Zuschlag (siehe tempo-core.js).
 export function fahrzeugLimit(limit, way, auto = {}, laender = [], nass = false) {
   const schnell = /^motorway/.test(way?.h || '');
-  const werte = laender.map((l) => anhaengerLimit(l, auto, { schnell, auto: Boolean(way?.k), nass })).filter((v) => v != null);
+  const werte = laender.map((l) => anhaengerLimit(l, auto, { schnell, auto: Boolean(way?.k), nass, zweibahnig: Boolean(way?.o) && /^(trunk|primary)$/.test(way.h) })).filter((v) => v != null);
   const max = werte.length ? Math.min(...werte) : null;
   const reifen = REIFEN[auto.reifenKmh] ? auto.reifenKmh : null;
   if (max != null) {

@@ -18,6 +18,8 @@ import { FORM_KEY, FORM_EVENT, formularGueltig } from './update-core.js';
 import { detectRefuel, buildEntry, addEntry, startReference } from './getankt.js';
 import { setupErsparnis } from './ersparnis.js';
 import { attachLocation } from './standort.js';
+import { flagge, penceText } from './gb-core.js';
+import { gbPreiseFuer } from './gb-sprit.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
 import { ankunftUhr } from './live-core.js';
@@ -212,7 +214,7 @@ function refuelFromForm(record) {
   if (!det || !record) return det;
   const p = lastTrip.prices;
   const station = p.plan?.stops?.[0]?.station
-    || [...(p.stations || []), ...(p.nlStations || [])].filter((x) => x.reachable !== false).sort((a, b) => a.total - b.total)[0]
+    || [...(p.stations || []), ...(p.nlStations || []), ...(p.gbStations || [])].filter((x) => x.reachable !== false).sort((a, b) => a.total - b.total)[0]
     || null;
   const entry = addEntry(buildEntry({
     beforeKm, afterKm: Number(rangeKm.value), auto: normalizeAuto(readAuto()), station, assumed: true,
@@ -236,6 +238,7 @@ async function planeRoute(index) {
     fuel: auto.fuel,
     liters: fill.liters,
     consumption: auto.consumption,
+    ...await gbPreiseFuer(route.coords, auto.fuel),
   });
   if (wahl.varianten !== varianten) return; // inzwischen neu geplant
   // Reicht die Reichweite nach dem Tanken bis zum Ziel, plant die App keinen Tankstopp mehr ein.
@@ -288,7 +291,7 @@ const wahlWerte = (auto) => (istElektro(auto) ? { consumption: auto.kwh100, pric
 // oder mittlere Preis der Strecke, sonst der Durchschnitt.
 function vergleichsPreis(p) {
   return p.plan?.stops?.[0]?.station?.price ?? p.stations?.[0]?.price ?? p.referencePrice ?? p.deAverage?.price
-    ?? p.nlStations?.[0]?.price ?? p.nl?.price ?? RICHTPREIS;
+    ?? p.nlStations?.[0]?.price ?? p.gbStations?.[0]?.price ?? p.nl?.price ?? RICHTPREIS;
 }
 
 function renderRoutenwahl(prices) {
@@ -412,7 +415,7 @@ async function api(path, payload) {
 
 function render({ start, end, route, prices, fuel, auto, fill }) {
   $('#result').hidden = false;
-  const best = prices.stations[0];
+  const best = prices.stations[0] || (prices.nurGb ? prices.gbStations?.[0] : null);
   const { elektro } = prices;
   document.body.classList.toggle('plan-elektro', Boolean(elektro));
   $('#summary').innerHTML = `
@@ -430,7 +433,7 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
       ${prices.ladeplan?.minuten ? `<span class="chip">+ ca. ${formatDuration(prices.ladeplan.minuten)} laden</span>` : ''}
     </div>
     <div class="merken-zeile"><button type="button" class="ghost merken-knopf" data-ziel-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.1-8.5 11.1z"/></svg>Ziel merken</button><button type="button" class="ghost merken-knopf" data-strecke-merken hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>Strecke merken</button></div>
-    ${elektro ? '' : prices.dePricesUnavailable ? `<p>${prices.deAverage
+    ${elektro ? '' : prices.nurGb && !best ? '<p>Auf dieser Strecke wurden keine Tankstellen mit Preis gefunden.</p>' : prices.dePricesUnavailable && !prices.nurGb ? `<p>${prices.deAverage
         ? `${FUEL_NAMES[fuel]} kostet in Deutschland im Schnitt etwa <strong>${literPrice(prices.deAverage.price)}</strong>
           <span class="meta">(Durchschnitt laut ${esc(prices.deAverage.source)}, Stand ${esc(prices.deAverage.date)}).</span>`
         : `Für ${FUEL_NAMES[fuel]} liegt kein Durchschnittspreis für Deutschland vor.`}
@@ -442,10 +445,10 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
       : best ? `<div class="best">
         <div class="best-price"><span class="pump">${best.estimated ? '<small>ca.</small> ' : ''}${pumpPrice(best.price)}</span><span class="unit">€/l</span></div>
         <div class="best-text"><span class="eyebrow">Beste Wahl</span>
-          <strong>${flag(best)} ${esc(best.brand || best.name)}</strong>${best.place ? `<span>${esc(best.place)}</span>` : ''}
+          <strong>${flag(best)} ${esc(best.brand || best.name)}</strong>${best.place ? `<span>${esc(best.place)}</span>` : ''}${best.pence ? `<span>An der Säule: ${penceText(best)} je Liter</span>` : ''}
           <span class="meta">Füllung (${prices.liters} l) inkl. Umweg: <strong>${eur(best.total)}</strong></span></div>
       </div>
-      ${prices.fetchedAt ? `<p class="meta">Preise von ${formatTime(prices.fetchedAt)} Uhr. Quelle: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, Daten der MTS-K (CC BY 4.0).
+      ${prices.fetchedAt && !prices.nurGb ? `<p class="meta">Preise von ${formatTime(prices.fetchedAt)} Uhr. Quelle: <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, Daten der MTS-K (CC BY 4.0).
         Damit die App für alle schnell bleibt, gelten abgerufene Preise 5 Minuten, bei viel Andrang höchstens 15.</p>` : ''}
       ${prices.dePartial && prices.deLimit ? '<p class="meta">Heute haben schon sehr viele gesucht. Für einen Teil der Strecke gibt es deshalb erst ab Mitternacht wieder neue Preise.</p>'
         : prices.dePartial ? '<p class="meta">Für einen Teil der Strecke kamen gerade keine Preise. Viele Nutzer gleichzeitig? In ein paar Minuten noch einmal versuchen.</p>' : ''}`
@@ -454,6 +457,7 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
 
   if (elektro) {
     $('#nl').hidden = true;
+    $('#gb').hidden = true;
     $('#stations-title').hidden = true;
     $('#stations').innerHTML = '';
     renderLadeplan(prices);
@@ -463,8 +467,9 @@ function render({ start, end, route, prices, fuel, auto, fill }) {
   $('#stations-title').hidden = false;
   renderPlan(prices, fuel);
   renderNl(prices, fuel);
+  renderGb(prices, fuel);
   renderStations(prices);
-  renderMap(route, [...prices.stations, ...(prices.nlStations || [])]);
+  renderMap(route, [...prices.stations, ...(prices.nlStations || []), ...(prices.gbStations || [])]);
 }
 
 function renderLadeplan(prices) {
@@ -475,11 +480,11 @@ function renderLadeplan(prices) {
 // Sobald die Hofläden der Strecke da sind: zeigen, welcher vom Ladestopp aus zu Fuß erreichbar ist.
 window.addEventListener('tankplaner:hoflaeden', () => { if (lastTrip?.prices.elektro) renderLadeplan(lastTrip.prices); });
 
-function renderNl({ nl, nlComparison, liters, dePricesUnavailable, deAverage, verdict: countryResult }, fuel) {
+function renderNl({ nl, nlComparison, liters, dePricesUnavailable, deAverage, verdict: countryResult, nurGb }, fuel) {
   const el = $('#nl');
   el.hidden = false;
-  if (countryResult?.nl) {
-    // Die Route führt durch die Niederlande: das Urteil steht schon im Tankplan.
+  if (countryResult?.nl || nurGb) {
+    // Die Route führt durch die Niederlande: das Urteil steht schon im Tankplan. Ganz in Großbritannien hilft der Vergleich nicht.
     el.hidden = true;
     return;
   }
@@ -503,9 +508,32 @@ function renderNl({ nl, nlComparison, liters, dePricesUnavailable, deAverage, ve
     (Landesdurchschnitt, ${esc(nl.source)}, Stand ${esc(nl.date)}). Einzelne Automaten-Tankstellen in NL können günstiger sein als der Durchschnitt.</span>`;
 }
 
-function renderStations({ stations, nlStations = [], referencePrice, rangeKm }) {
+// Hinweise für Strecken in Großbritannien: Was kostet Sprit dort, woher kommen die Preise, woran muss ich denken?
+function renderGb({ gb, gbStations = [], nurGb }, fuel) {
+  const el = $('#gb');
+  el.hidden = gb === undefined; // undefined = die Strecke führt nicht hin
+  if (el.hidden) return;
+  const preis = !gb ? '<p>Spritpreise für Großbritannien sind gerade nicht erreichbar.</p>'
+    : `<p>${FUEL_NAMES[fuel]} kostet dort im Schnitt etwa <strong>${literPrice(gb.price)}</strong>, das sind ${penceText(gb)} je Liter.
+      ${gb.live ? 'Die Preise der Tankstellen sind echte Meldungen der Betreiber.' : gbStations.length ? 'Die Preise der einzelnen Tankstellen sind daraus geschätzt. Echte Preise gibt die amtliche Stelle nur im Land heraus: Plan die Fahrt dort noch einmal, am besten in einem britischen WLAN.' : ''}
+      ${fuel === 'e5' ? 'Super E5 heißt dort „Super Unleaded“ und ist deutlich teurer. Verträgt dein Auto E10, nimm „Unleaded“.' : ''}</p>
+      <p class="meta">Durchschnitt: gov.uk, Woche ab ${datumKurz(gb.date)}${fuel === 'e5' ? ', für E5 geschätzt' : ''}. Kurs: 1 € = ${gb.kurs.toLocaleString('de-DE', { maximumFractionDigits: 4 })} £ (EZB, ${datumKurz(gb.kursDate)}).
+      ${gb.live ? 'Tankstellenpreise: Fuel Finder, gov.uk.' : ''} <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a></p>`;
+  el.innerHTML = `<strong>🇬🇧 Unterwegs in Großbritannien</strong>${preis}
+    <details${nurGb ? '' : ' open'}><summary>Gut zu wissen</summary><ul class="tips plain">
+      <li><strong>Links fahren.</strong> Im Kreisverkehr geht es im Uhrzeigersinn, Vorfahrt hat, wer von rechts kommt.</li>
+      <li><strong>Meilen auf den Schildern.</strong> In der Live-Fahrt steht das Tempolimit in km/h und darunter in mph.</li>
+      <li><strong>Diesel hat oft schwarze Zapfpistolen, Benzin grüne.</strong> Lies vor dem Tanken, was draufsteht.</li>
+      <li><strong>Einreise:</strong> Deutsche brauchen einen Reisepass und die elektronische Genehmigung ETA (20 £, zwei Jahre gültig). Der Personalausweis reicht nicht. <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/grossbritanniensicherheit-206408" target="_blank" rel="noopener">Auswärtiges Amt</a></li>
+      <li><strong>London:</strong> Melde dein Auto vorher bei Transport for London an, sonst kann die Umweltzone teuer werden.</li>
+      <li><strong>Vom Hofladen nach Hause:</strong> Fleisch, Wurst, Milch und Käse darfst du auf der Rückreise nicht einfach in die EU mitnehmen. Genieß sie lieber vor Ort.</li>
+    </ul><p class="meta">Stand 02.01.2027, ohne Gewähr.</p></details>`;
+}
+const datumKurz = (d) => String(d).split('-').reverse().join('.');
+
+function renderStations({ stations, nlStations = [], gbStations = [], referencePrice, rangeKm }) {
   // Erreichbare zuerst, innerhalb davon nach Kosten der Füllung inkl. Umweg.
-  const all = [...stations, ...nlStations].sort((a, b) =>
+  const all = [...stations, ...nlStations, ...gbStations].sort((a, b) =>
     (b.reachable !== false) - (a.reachable !== false) || a.total - b.total);
   $('#stations-title').textContent = rangeKm != null
     ? `Beste Tankstellen mit ${rangeKm.toLocaleString('de-DE')} km Restreichweite`
@@ -522,12 +550,13 @@ function renderStations({ stations, nlStations = [], referencePrice, rangeKm }) 
         <div class="meta">${[s.address, s.place].filter(Boolean).map(esc).join(', ')}</div>
         <div class="chips">
           <span class="chip">km ${s.routeKm}</span>
+          ${s.pence ? `<span class="chip">an der Säule ${penceText(s)}</span>` : ''}
           <span class="chip">Umweg ${s.detourKm.toLocaleString('de-DE')} km · ${eur(s.detourCost)}</span>
           ${s.reachable === false ? '<span class="chip bad">nur mit Vortanken erreichbar</span>'
             : s.rangeLeftKm != null ? `<span class="chip">Reichweite danach ca. ${s.rangeLeftKm} km</span>` : ''}
         </div>
         <div class="st-total">Füllung inkl. Umweg <strong>${eur(s.total)}</strong>
-          ${!s.estimated && s.savings > 0 ? `<span class="chip good" title="gegenüber dem Mittelwert der Strecke (${literPrice(referencePrice)})">${eur(s.savings)} günstiger</span>` : ''}</div>
+          ${!s.estimated && s.savings > 0 && (s.country !== 'GB' || !stations.length) ? `<span class="chip good" title="gegenüber dem Mittelwert der Strecke (${literPrice(referencePrice)})">${eur(s.savings)} günstiger</span>` : ''}</div>
       </div>
       <a class="st-nav" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener" aria-label="Navigation zu ${esc(s.brand || s.name)}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Los</span></a>
@@ -535,7 +564,7 @@ function renderStations({ stations, nlStations = [], referencePrice, rangeKm }) 
 }
 
 function flag(s) {
-  return s.country === 'NL' ? '🇳🇱' : '🇩🇪';
+  return flagge(s.country);
 }
 
 function stationLabel(s) {
@@ -566,7 +595,7 @@ function renderPlan(p, fuel) {
       : `<p>Mit ${p.rangeKm} km Restreichweite reicht es nicht bis ans Ziel (${p.routeKm} km). Eingeplant sind ${p.reserveKm} km Reserve.</p>`);
   }
   if (!p.plan) {
-    if (p.rangeKm != null && (p.stations.length || p.nlStations?.length)) {
+    if (p.rangeKm != null && (p.stations.length || p.nlStations?.length || p.gbStations?.length)) {
       parts.push('<p class="bad"><strong>Keine Tankstelle mit Preis ist mit deiner Reichweite und Reserve sicher erreichbar.</strong> Tanke an der nächsten Tankstelle.</p>');
     } else if (!parts.length) {
       el.hidden = true;
@@ -601,6 +630,13 @@ function renderPlan(p, fuel) {
   } else if (v?.nl && !v.de) {
     parts.push(`<p class="meta">${p.dePricesUnavailable ? 'Für deutsche Tankstellen fehlen gerade Live-Preise, deshalb steht hier nur ein Vorschlag in den Niederlanden.' : 'Erreichbar sind nur Tankstellen in den Niederlanden.'} Preise dort sind geschätzt (CBS-Durchschnitt ${literPrice(p.nl.price)}).
       ${p.dePricesUnavailable && p.deAverage ? `Zum Vergleich: DE-Durchschnitt ${literPrice(p.deAverage.price)}.` : ''}</p>`);
+  }
+  const g = p.gbVerdict;
+  if (g) {
+    parts.push(`<p><strong>In Großbritannien tanken oder vorher?</strong> ${g.winner === 'GB' ? `<span class="good">Drüben ist es günstiger</span>, etwa ${eur(g.diff)} pro Füllung.`
+      : g.winner === 'sonst' ? `<span class="good">Tank vor der Überfahrt voll.</span> Das ist etwa ${eur(-g.diff)} günstiger pro Füllung.`
+        : 'Der Unterschied liegt unter 1,50 € pro Füllung.'}<br>
+      <span class="meta">${stationLabel(g.sonst.station)} ${g.sonst.station.estimated ? 'ca. ' : ''}${literPrice(g.sonst.station.price)} · ${stationLabel(g.gb.station)} ${g.gb.station.estimated ? 'ca. ' : ''}${literPrice(g.gb.station.price)} (${penceText(g.gb.station)})</span></p>`);
   }
   el.innerHTML = `<h2><span class="h-icon" aria-hidden="true">⛽</span> Dein Tankplan</h2>${parts.join('')}`;
   el.hidden = false;
@@ -659,7 +695,7 @@ function renderMap(route, stations) {
       title: s.name,
       icon: L.divIcon({
         className: '',
-        html: `<span class="pin${s.price === cheapest ? ' best' : ''}${s.reachable === false ? ' off' : ''}${s.country === 'NL' ? ' nl' : ''}">${s.estimated ? 'ca. ' : ''}${s.price.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>`,
+        html: `<span class="pin${s.price === cheapest ? ' best' : ''}${s.reachable === false ? ' off' : ''}${s.country === 'NL' || s.country === 'GB' ? ' nl' : ''}">${s.estimated ? 'ca. ' : ''}${s.price.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>`,
         iconSize: null,
         iconAnchor: [0, 0],
       }),
