@@ -21,12 +21,13 @@ import { attachLocation } from './standort.js';
 import { holeStandort, standortFehlerText } from './geo-hilfe.js';
 import { showTraffic } from './verkehr.js';
 import { ankunftUhr } from './live-core.js';
-import { showWetter } from './wetter.js';
+import { showWetter, ladeWetter, gefahrenDerRouten } from './wetter.js';
+import { sichererGrund } from './strassen-core.js';
 import { datenschutzBereit } from './datenschutz-zustimmung.js';
 import { setupLoeschen } from './loeschen.js';
 import { setupSprache } from './sprache.js';
 import { setupStrecken, renderMerken } from './strecken.js';
-import { bewerteRouten, waehle, unterschied, stuetzpunkt, ART_TEXT, RICHTPREIS } from './routenwahl-core.js';
+import { bewerteRouten, waehle, unterschied, sichererVorschlag, stuetzpunkt, ART_TEXT, RICHTPREIS } from './routenwahl-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#plan');
@@ -184,11 +185,13 @@ form.addEventListener('submit', async (e) => {
     const avoid = detour.trip === tripKey ? detour.avoid : [];
     const antwort = mitAnhaenger(await api('/api/route', { start: start.coord, end: end.coord, varianten: true, ...(avoid.length ? { avoid } : {}) }), auto);
     const varianten = antwort.varianten?.length ? antwort.varianten : [antwort];
-    const bewertet = bewerteRouten(varianten, wahlWerte(auto));
-    const index = waehle(bewertet, ladeVorliebe())?.index ?? 0;
-    wahl = { start, end, varianten, bewertet, index, avoid, tripKey, auto, fill, data, rangeKm, refuel };
+    setStatus('Prüfe das Wetter auf den Routen …');
+    const mitWetter = await bewerteMitWetter(varianten, auto);
+    const index = waehle(mitWetter.bewertet, ladeVorliebe())?.index ?? 0;
+    wahl = { start, end, varianten, ...mitWetter, index, avoid, tripKey, auto, fill, data, rangeKm, refuel };
     await planeRoute(index);
-    $('#summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Steht eine Straßenwarnung über dem Ergebnis, soll sie mit zu sehen sein.
+    $($('#strassen-hinweis').hidden ? '#summary' : '#strassen-hinweis').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (los) {
       await losfahren(() => setStatus('Suche Hofläden für deinen Einkauf, dann geht es los …'));
       setStatus('');
@@ -220,6 +223,46 @@ function refuelFromForm(record) {
   }));
   window.dispatchEvent(new CustomEvent('tankplaner:getankt', { detail: entry }));
   return { ...det, entry };
+}
+
+// Routen bewerten, Straßenverhältnisse inklusive. `wetter`: Abruf je Route, den die Wetterkarte weiterverwendet.
+async function bewerteMitWetter(varianten, auto) {
+  const wetter = varianten.map((v) => ladeWetter(v));
+  const gefahren = await gefahrenDerRouten(varianten, wetter);
+  return { wetter, gefahren, bewertet: bewerteRouten(varianten, { ...wahlWerte(auto), gefahr: gefahren?.map((g) => g.wert) ?? null }) };
+}
+
+// Warum wegen des Wetters eine andere Route empfohlen ist: „+12 min, dafür Gefahr auf etwa 20 statt 90 km“
+function wetterTausch(neu, alt) {
+  const d = wahl.varianten[neu].durationMin - wahl.varianten[alt].durationMin;
+  const zeit = Math.abs(d) < 1 ? 'etwa gleich schnell' : `${d > 0 ? '+' : '−'}${formatDuration(Math.abs(d))}`;
+  return `${zeit}, ${d >= 1 ? 'dafür ' : ''}${sichererGrund(wahl.gefahren[neu].km, wahl.gefahren[alt].km)}`;
+}
+
+function zeigeWetter(route) {
+  const w = wahl;
+  const an = w.bewertet.find((r) => r.index === w.index);
+  const neu = sichererVorschlag(w.bewertet, w.index);
+  showWetter({
+    route, map, daten: w.wetter[w.index],
+    grund: an?.statt != null ? `Diese Route ist wegen des Wetters empfohlen: ${wetterTausch(an.index, an.statt)}.` : '',
+    sicherer: neu && { text: `Auf der empfohlenen Route ist weniger Gefahr gemeldet: ${wetterTausch(neu.index, w.index)}.`, nehmen: () => routeWaehlen(neu.index) },
+    // Andere Abfahrt: Routen neu bewerten. Wer der Empfehlung (oder „günstigste“, „schnellste“) folgt,
+    // bekommt die dann passende Route. Eine andere, selbst gewählte bleibt.
+    onAbfahrt: async () => {
+      const folgt = waehle(w.bewertet, ladeVorliebe())?.index === w.index;
+      const mitWetter = await bewerteMitWetter(w.varianten, w.auto);
+      if (wahl !== w) return;
+      Object.assign(w, mitWetter);
+      const index = folgt ? waehle(w.bewertet, ladeVorliebe())?.index ?? w.index : w.index;
+      if (index !== w.index) {
+        planeRoute(index).catch((err) => setStatus(err.message, true));
+        return;
+      }
+      if (lastTrip) renderRoutenwahl(lastTrip.prices);
+      zeigeWetter(w.varianten[w.index]);
+    },
+  });
 }
 
 // Preise, Tankplan, Hofläden und Live-Fahrt für eine der Routen berechnen.
@@ -257,6 +300,7 @@ async function planeRoute(index) {
   setTrip({
     start, end, route, prices, fuel: auto.fuel, avoid,
     wahl: { preference: route.preference || 'fastest', stuetz },
+    wetterGrund: wahl.bewertet.find((r) => r.index === index)?.statt != null,
     settings: { ...data, liters: elektro ? 0 : fill.liters, consumption: elektro ? auto.kwh100 : auto.consumption },
   });
   showTraffic({
@@ -274,7 +318,7 @@ async function planeRoute(index) {
       form.requestSubmit();
     },
   });
-  showWetter({ route, map });
+  zeigeWetter(route);
   // Erst der Hinweis auf den Grenzort, dann (falls die Route durch NL führt) der beste Einkaufsort an der Strecke.
   renderEinkaufTeaser(start, end).catch(() => {});
   setStatus('');
@@ -304,6 +348,11 @@ function renderRoutenwahl(prices) {
   const echt = bewerteRouten(varianten, { ...wahlWerte(auto), price });
   const arten = new Map(wahl.bewertet.map((r) => [r.index, r.arten]));
   const liste = wahl.bewertet.map((b) => ({ ...echt.find((r) => r.index === b.index), arten: arten.get(b.index) }));
+  const wetterZeile = (i) => {
+    const g = wahl.gefahren?.[i];
+    if (!g || !wahl.gefahren.some((x) => x.wert)) return '';
+    return g.wert ? `<span class="rw-wetter">⚠️ Gefährliches Wetter möglich${g.km ? ` auf etwa ${g.km} km` : ''}</span>` : '<span class="rw-wetter frei">Kein gefährliches Wetter gemeldet</span>';
+  };
   const basis = liste.find((r) => r.index === wahl.index);
   el.innerHTML = `
     <h2><span class="h-icon" aria-hidden="true">🛣️</span> Deine Route wählen</h2>
@@ -315,12 +364,13 @@ function renderRoutenwahl(prices) {
         return `<button type="button" class="route-opt${an ? ' is-on' : ''}" role="radio" aria-checked="${an}" data-route="${r.index}">
           <span class="rw-tags">${tags}</span>
           <span class="rw-werte"><strong>${formatDuration(r.durationMin)}</strong><span>${r.distanceKm.toLocaleString('de-DE')} km</span><span>${elektro ? `ca. ${Math.round(r.liter)} kWh` : `${eur(r.kosten)} Sprit`}</span></span>
+          ${wetterZeile(r.index)}
           <span class="meta">${r.ueber.length ? `über ${esc(r.ueber.join(', '))}` : ''}${!an ? `${r.ueber.length ? ' · ' : ''}${esc(elektro ? minutenMehr(r, basis) : unterschied(r, basis, eur))}` : ''}</span>
         </button>`;
       }).join('')}
     </div>
     <p class="meta">${elektro ? 'Fahrzeit ohne Laden. Ladeplan, Hofläden und Live-Fahrt richten sich nach der gewählten Route.' : `Spritkosten: ${basis.liter.toLocaleString('de-DE')} l für diese Strecke bei ${literPrice(price)}. Empfohlen ist der beste Kompromiss:
-      jede Minute Fahrzeit zählt mit 20 ct. Tankplan, Hofläden und Live-Fahrt richten sich nach der gewählten Route.`}</p>`;
+      jede Minute Fahrzeit zählt mit 20 ct, dazu Glätte, Schnee und anderes gefährliches Wetter. Tankplan, Hofläden und Live-Fahrt richten sich nach der gewählten Route.`}</p>`;
   el.hidden = false;
   el.querySelectorAll('[data-route]').forEach((b) => b.addEventListener('click', () => routeWaehlen(Number(b.dataset.route))));
 }
