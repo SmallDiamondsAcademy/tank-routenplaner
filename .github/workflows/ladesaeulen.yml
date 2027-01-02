@@ -16,7 +16,7 @@ concurrency: ladesaeulen-${{ github.ref }}
 jobs:
   bauen:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,7 +37,7 @@ jobs:
         run: |
           cd /tmp/laden
           for land in netherlands belgium luxembourg austria switzerland denmark united-kingdom; do
-            curl -fsSL --retry 3 -A 'goldroute-kartendaten' -o land.pbf "https://download.geofabrik.de/europe/$land-latest.osm.pbf"
+            "$GITHUB_WORKSPACE/scripts/karte-laden.sh" "$land"
             osmium tags-filter --no-progress -O -o klein.pbf land.pbf nwr/amenity=charging_station
             rm land.pbf
             osmium export --no-progress -O -f geojsonseq -o "$land.geojsonseq" klein.pbf
