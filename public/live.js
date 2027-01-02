@@ -1849,6 +1849,14 @@ function meldeWetter() {
   const { warnungen, gemeldet } = s.wetter;
   // Nicht über einen gerade sichtbaren Hinweis (Tanken, Stau) schreiben: beim nächsten Standort erneut versuchen.
   if (!$('#live-banner').hidden) return;
+  // Wegen des Wetters eine andere Route empfohlen: einmal sagen, sonst wundert man sich über den Weg.
+  if (trip?.wetterGrund) {
+    trip.wetterGrund = false;
+    const text = 'Diese Route ist wegen des Wetters empfohlen. Auf ihr ist weniger Gefahr gemeldet.';
+    banner(`🛣️ ${text}`, 'info', 9000);
+    say(text, 'wetter');
+    return;
+  }
   const w = faelligeWarnungen(warnungen, s.progressKm, gemeldet, Date.now())[0];
   if (!w) return;
   gemeldet.set(w.art, { stufe: w.stufe, at: Date.now() });
