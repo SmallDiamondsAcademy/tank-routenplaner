@@ -1,0 +1,45 @@
+/* ---------- Januarkleid (2. bis 31. Januar, festkleid.js): Frost und Tannenblau statt Smaragd, Gold bleibt ---------- */
+.januar {
+  --ink: #0d2733; --ink-2: #1b4050;
+  --brand-900: #081a24; --brand-800: #0f2e3c; --brand-700: #1b4b5d; --brand-600: #245d71; --brand-500: #30748a;
+  --gold: #f0d196;
+  --accent: #1d566a; --accent-strong: #123e4e; --accent-soft: #e4eef2; --accent-line: #c3d6de;
+  --bg: #eaf0f3; --card: #fdfeff; --card-2: #f1f6f8; --text: #12212a; --muted: #586972; --line: #d5e0e6;
+}
+@media (prefers-color-scheme: dark) {
+  .januar {
+    --ink: #061119; --ink-2: #10303e;
+    --accent: #e6ca8c; --accent-strong: #f2dcab; --accent-soft: #14323f; --accent-line: #2b5363;
+    --amber: #e6ca8c; --amber-soft: #18303b; --amber-text: #f0d196;
+    --bg: #07141c; --card: #0e222d; --card-2: #142d3a; --text: #eef4f6; --muted: #9fb4be; --line: #234250;
+  }
+}
+.januar .top {
+  background:
+    radial-gradient(90% 120% at 85% -10%, rgba(238, 170, 150, .30) 0%, transparent 60%),
+    radial-gradient(70% 90% at 0% 110%, rgba(150, 200, 220, .18) 0%, transparent 60%),
+    linear-gradient(170deg, var(--brand-800) 0%, var(--brand-900) 70%);
+}
+.januar .vorhaben:first-child, .januar .ub-paket {
+  background: radial-gradient(90% 150% at 100% 0%, rgba(232, 160, 140, .34), transparent 60%), linear-gradient(160deg, var(--brand-800), var(--brand-900));
+  border-color: rgba(240, 209, 150, .55);
+}
+
+/* ---------- Startbild: verschneites Dorf an der goldenen Straße, morgens und abends ---------- */
+.januar { --bild: url("/start/januar-tag.webp"); --bild-lage: 74% 0%; --bild-grund: #7d7f96; }
+.januar.abend { --bild: url("/start/januar-abend.webp"); --bild-grund: #1b2450; }
+.januar body[data-ansicht="start"] .top, .januar body[data-ansicht="start"].winter .top {
+  background:
+    linear-gradient(180deg, rgba(46, 24, 54, .72) 0%, rgba(46, 24, 54, .58) 12%, rgba(46, 24, 54, 0) 27%, rgba(8, 26, 40, 0) 56%, rgba(8, 26, 40, .56) 76%, rgba(8, 26, 40, .8) 100%),
+    var(--bild) var(--bild-lage) / cover no-repeat, var(--bild-grund);
+}
+.januar .start-kopf { padding-top: 19.4rem; }
+.januar .start-gruss { text-wrap: balance; }
+@media (max-width: 699px) and (max-height: 700px) { .januar .start-kopf { padding-top: 11rem; } }
+@media (max-width: 340px) { .januar .start-kopf { padding-top: 11rem; } }
+@media (min-width: 700px) {
+  .januar { --bild: url("/start/januar-tag-breit.webp"); --bild-lage: 68% 60%; }
+  .januar.abend { --bild: url("/start/januar-abend-breit.webp"); }
+  .januar body[data-ansicht="start"] .top, .januar body[data-ansicht="start"].winter .top { background-position: 50% 0, var(--bild-lage); }
+  .januar .start-kopf { padding-top: 16rem; }
+}

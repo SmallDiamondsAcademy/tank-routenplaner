@@ -2,9 +2,9 @@
 
 export const SCHNEE_KEY = 'tankplaner-schnee';
 
-/** Winterzeit: 1. Dezember bis 6. Januar (Dreikönig), jedes Jahr wieder. */
+/** Winterzeit: 1. Dezember bis 31. Januar, jedes Jahr wieder. Ab 2. Januar glitzert es nur noch im Kopfbereich (schnee.js). */
 export function istSchneezeit(d = new Date()) {
-  return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+  return d.getMonth() === 11 || d.getMonth() === 0;
 }
 
 /** Die eigene Wahl gilt immer. Ohne Wahl schneit es, außer das Gerät wünscht weniger Bewegung. */

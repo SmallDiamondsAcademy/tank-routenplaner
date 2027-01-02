@@ -20,8 +20,8 @@ test('Startseite: Bild wechselt mit Wochentag und Jahreszeit, nach deutscher Uhr
   assert.match(v('/', '2026-07-03T12:00:00Z').bild, /\/markt\.jpg$/); // Freitag
   assert.match(v('/', '2026-07-03T22:30:00Z').bild, /\/ausflug-sommer\.jpg$/); // in Berlin schon Samstag
   assert.match(v('/', '2026-12-26T12:00:00Z').bild, /\/ausflug-winter\.jpg$/);
-  assert.match(v('/', '2027-01-06T22:00:00Z').bild, /-winter\.jpg$/);
-  assert.match(v('/', '2027-01-06T23:30:00Z').bild, /-sommer\.jpg$/);
+  assert.match(v('/', '2027-01-31T22:00:00Z').bild, /-winter\.jpg$/);
+  assert.match(v('/', '2027-01-31T23:30:00Z').bild, /-sommer\.jpg$/);
   assert.equal(v('/').url, A);
   assert.equal(WOCHE.length, 7);
 });

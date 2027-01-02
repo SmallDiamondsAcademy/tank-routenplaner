@@ -28,7 +28,7 @@ export const BEREICHE = {
   verkehr: {
     titel: 'Stau und Wetter', kurz: 'Früh wissen, was vor dir liegt',
     satz: 'Nach dem Planen siehst du, was dich auf der Strecke erwartet.',
-    schritte: ['Route planen. Stau auf deutschen Autobahnen erscheint farbig auf der Karte, von Orange bis Dunkelrot.', 'Fährst du später los, stell beim Wetter die Abfahrt ein.', 'Unterwegs meldet sich die App. Lohnt sich eine Umleitung, entscheidest du mit einem Tipp.'],
+    schritte: ['Route planen. Stau auf deutschen Autobahnen erscheint farbig auf der Karte, von Orange bis Dunkelrot.', 'Bei Glätte, Schnee oder Nebel steht ein Hinweis ganz oben. Fährst du später los, stell beim Wetter die Abfahrt ein.', 'Unterwegs meldet sich die App. Lohnt sich eine Umleitung, entscheidest du mit einem Tipp.'],
     tipp: 'Staus in der Stadt, auf Landstraßen und im Ausland kennt die App nicht.',
     anker: 'verkehr', los: { tab: 'route', ziel: '#plan' },
   },
