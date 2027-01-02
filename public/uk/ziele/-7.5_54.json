@@ -1,9 +1,0 @@
-[
-{"id":"a12150291","name":"Crom Estate","lat":54.16827,"lng":-7.44455,"kind":"park","what":"Park","fame":4.5},
-{"id":"a16895643","name":"Old Crom Castle (Ruins)","lat":54.16246,"lng":-7.4441,"kind":"burg","what":"Castle","fame":3},
-{"id":"n1297611329","name":"Carnmore","lat":54.26896,"lng":-7.27363,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n7924111784","name":"Crom Visitors Centre","lat":54.16272,"lng":-7.43382,"web":"https://www.nationaltrust.org.uk/crom","kind":"museum","what":"Museum","fee":"yes","fame":2},
-{"id":"w230203578","name":"The Station House, Brookeborough","lat":54.31442,"lng":-7.40819,"kind":"kurios","what":"Local gem","fame":2},
-{"id":"w236576896","name":"Carleton's Cottage","lat":54.40881,"lng":-7.11946,"kind":"burg","what":"Historic house","fame":0.5},
-{"id":"w261909507","name":"Crichton Tower","lat":54.15878,"lng":-7.44649,"kind":"aussicht","what":"Viewing tower","fame":0.5}
-]

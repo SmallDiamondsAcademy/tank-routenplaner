@@ -1,7 +1,0 @@
-[
-{"id":"n11947455935","name":"Montrose Farmers' Market","lat":56.71129,"lng":-2.46801,"hours":"Sa[1] 09:00-13:00; Jan off","kind":"market"},
-{"id":"n6839052013","name":"Castleton Farm Shop & Café","lat":56.89285,"lng":-2.38994,"hours":"Mo-Sa 09:00-17:00; Su 10:00-17:00","web":"https://castletonfarm.co.uk/","kind":"farm","tel":"+44 1561 321155","town":"Laurencekirk"},
-{"id":"n834443152","name":"Charleton Farm Shop","lat":56.7409,"lng":-2.46221,"kind":"farm"},
-{"id":"n8432089124","name":"Nature's Garden","lat":56.71537,"lng":-2.46757,"web":"http://naturesgardenmontrose.co.uk/","kind":"greengrocer","tel":"+44 1674 671060","town":"Montrose"},
-{"id":"n9727723840","name":"The Lobster Shop","lat":56.79435,"lng":-2.33477,"hours":"We-Fr 12:00-17:00; Sa 12:00-15:00","web":"https://thelobster.shop/","kind":"fish","tel":"+44 1561 362207","town":"Montrose"}
-]
