@@ -1,8 +1,0 @@
-[
-{"id":"n11095229251","name":"Stoneykirk Aviation Museum","lat":54.8084,"lng":-5.02076,"web":"http://www.2av8.co.uk/","kind":"museum","what":"Museum","kids":true,"fee":"yes","fame":0.5,"info":"For opening hours, see website."},
-{"id":"n8892325400","name":"Ryan Centre Swimming Pool","lat":54.89958,"lng":-5.02533,"web":"https://www.dumgal.gov.uk/article/15720/Ryan-Centre-Swimming-Pool","kind":"kinder","what":"Swimming pool","fame":0.5},
-{"id":"n8942236615","name":"Stranraer Museum","lat":54.90445,"lng":-5.02838,"hours":"Tu-Sa 10:00-12:30, 13:30-16:30","web":"https://www.dgculture.co.uk/venue/stranraer-museum/","kind":"museum","what":"Museum","fame":2.5},
-{"id":"w1065572700","name":"Lochnaw Castle","lat":54.91963,"lng":-5.13571,"kind":"burg","what":"Castle","fame":3},
-{"id":"w365180668","name":"Killantringan Lighthouse","lat":54.86187,"lng":-5.14688,"kind":"kurios","what":"Lighthouse","fame":3},
-{"id":"w519543579","name":"Castle of St John","lat":54.9044,"lng":-5.02599,"kind":"burg","what":"Castle","fame":3.5}
-]

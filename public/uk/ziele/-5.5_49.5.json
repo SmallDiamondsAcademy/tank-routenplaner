@@ -1,8 +1,0 @@
-[
-{"id":"a22374315","name":"Pentreath","lat":49.96976,"lng":-5.21893,"kind":"wasser","what":"Beach","fame":1.5},
-{"id":"n12848996839","name":"Predannick Anti-Aircraft Battery","lat":49.99845,"lng":-5.21415,"kind":"museum","what":"Museum","fame":0},
-{"id":"n1547578206","name":"Kynance Cove","lat":49.97453,"lng":-5.22781,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n386890079","name":"Bass Point","lat":49.96362,"lng":-5.18693,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n502248852","name":"Lizard Wireless Station","lat":49.9635,"lng":-5.19185,"hours":"Apr-Oct: Mo-Th 12:00-15:00","web":"https://www.nationaltrust.org.uk/lizard-point/features/marconi-on-the-lizard","kind":"museum","what":"Museum","fee":"no","fame":1},
-{"id":"n798548155","name":"Lizard Lighthouse Heritage Centre","lat":49.95995,"lng":-5.20259,"web":"https://www.trinityhouse.co.uk/lighthouse-visitor-centres/lizard-lighthouse-visitor-centre","kind":"museum","what":"Museum","fee":"yes","fame":2}
-]

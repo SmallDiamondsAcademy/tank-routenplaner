@@ -44,28 +44,6 @@ const ORTE = {
   Kartbahn: o(8, 99, 90),
   Kanufahren: o(8, 99, 120),
   'Escape Room': o(10, 99, 90, { drinnen: true }),
-  // Bezeichnungen aus den britischen Kartendaten (lib/england.js)
-  'Indoor play': o(1, 11, 150, { drinnen: true, gruppe: 'halle' }),
-  'Adventure playground': o(1, 14, 75, { frei: true }),
-  'Water play': o(1, 11, 75, { frei: true, sommer: true }),
-  'Swimming pool': o(0, 99, 120, { drinnen: true, gruppe: 'bad' }),
-  'Water park': o(0, 99, 150, { drinnen: true, gruppe: 'bad' }),
-  Lido: o(0, 99, 120, { sommer: true, gruppe: 'bad' }),
-  'Family park': o(3, 99, 240, { gruppe: 'park' }),
-  'Miniature railway': o(1, 11, 45),
-  'Family trail': o(3, 99, 75, { frei: true }),
-  'Family museum': o(4, 99, 90, { drinnen: true }),
-  'Zoo or wildlife park': o(0, 99, 150, { gruppe: 'tiere' }),
-  'Farm park': o(0, 11, 120, { gruppe: 'tiere' }),
-  'Petting farm': o(0, 11, 75, { gruppe: 'tiere' }),
-  'Ice rink': o(4, 99, 120, { drinnen: true }),
-  'Mini golf': o(5, 99, 90),
-  'Trampoline park': o(4, 99, 120, { drinnen: true, gruppe: 'halle' }),
-  'Treetop adventure': o(7, 99, 150),
-  'Zip line': o(8, 99, 60),
-  Karting: o(8, 99, 90),
-  Canoeing: o(8, 99, 120),
-  'Escape room': o(10, 99, 90, { drinnen: true }),
 };
 const GRATIS_BONUS = 5; // mehr als ein bekannter Name (3) und die Streuung beim Würfeln (3) im Mittel ausmachen
 const NAH = 0.08; // Punkte je km Luftlinie, zusätzlich zum Umweg, den die Planung schon zählt

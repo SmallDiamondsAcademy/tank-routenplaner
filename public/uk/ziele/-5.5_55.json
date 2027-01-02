@@ -1,9 +1,0 @@
-[
-{"id":"n11110362622","name":"Corsewall Lighthouse","lat":55.00708,"lng":-5.1595,"kind":"kurios","what":"Lighthouse","fame":3},
-{"id":"n2318452094","name":"Glenashdale Falls","lat":55.47902,"lng":-5.11976,"kind":"wasser","what":"Waterfall","fame":3},
-{"id":"n2453852644","name":"Glenashdale Falls Platform 1","lat":55.47913,"lng":-5.11833,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n2453852645","name":"Glenashdale Falls Platform 2","lat":55.47892,"lng":-5.11909,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n3795325517","name":"Allt Mòr Waterfall","lat":55.4545,"lng":-5.13274,"kind":"wasser","what":"Waterfall","fame":0},
-{"id":"n3796772472","name":"Easa Cumhang","lat":55.45183,"lng":-5.14729,"kind":"wasser","what":"Waterfall","fame":1.5},
-{"id":"w376497856","name":"Pladda Lighthouse","lat":55.42513,"lng":-5.11842,"kind":"kurios","what":"Lighthouse","fame":3}
-]

@@ -26,8 +26,7 @@ export async function onRequestGet({ request, env }) {
   if (q.length > 200) return error('Suchbegriff zu lang.');
   try {
     const apiKey = requireEnv(env, 'ORS_API_KEY');
-    const land = params.get('land') === 'gb' ? 'gb' : '';
-    const { value: results } = await cached(`ors-geo:v2:${land ? 'gb:' : ''}${q.toLowerCase()}`, WEEK, () => geocode(q, apiKey, fetch, { land }));
+    const { value: results } = await cached(`ors-geo:v2:${q.toLowerCase()}`, WEEK, () => geocode(q, apiKey));
     return json({ results }, { maxAge: 86400 });
   } catch (err) {
     return handleError(err);

@@ -5,8 +5,6 @@ import { ALTER, kinderInfo, kinderZiele, kostenlos, packliste, passtAlter, preis
 import { ueberraschung } from '../public/ueberraschung-core.js';
 import { planeTag } from '../public/genuss-core.js';
 import { istZiel, kinderZiel, parseZiele } from '../lib/ausflug.js';
-import { placeKind } from '../lib/england.js';
-import { planDay } from '../public/england/core.js';
 
 const START = [7.22, 51.48];
 const NOW = new Date(2027, 0, 5, 9);
@@ -75,25 +73,11 @@ test('Packliste passt zu den Zielen', () => {
   assert.equal(packliste([{ typ: 'hof', item: {} }]).length, 1);
 });
 
-test('England: Orte für Kinder, Alter und „free“ nur beim Thema mit Kindern', () => {
-  for (const [t, w] of [[{ leisure: 'playground', name: 'Splash Park' }, 'Water play'], [{ leisure: 'indoor_play', name: 'Jungle' }, 'Indoor play'], [{ leisure: 'sports_centre', sport: 'swimming', name: 'Harborne Pool' }, 'Swimming pool'], [{ tourism: 'aquarium', name: 'Sea' }, 'Aquarium']]) {
-    assert.equal(placeKind(t).what, w);
-    assert.ok(kinderInfo({ art: placeKind(t).kind, was: w }), w);
-  }
-  assert.equal(placeKind({ leisure: 'playground', name: 'Mill Road Play Area' }), null);
-  const places = [{ id: 'n1', name: 'Jungle', kind: 'kinder', what: 'Indoor play', lat: 51.5, lng: 7.25, hours: 'Mo-Su 09:00-18:00' }, { id: 'n2', name: 'Kart', kind: 'action', what: 'Karting', lat: 51.45, lng: 7.2, hours: 'Mo-Su 09:00-18:00' }];
-  const ids = (kids, themes = ['familie']) => planDay({ start: START, places, day: SA, themes, kids, now: NOW }).stopps.map((s) => s.item.id).sort();
-  assert.deepEqual(ids({ ages: ['klein'] }), ['n1']);
-  assert.deepEqual(ids({ free: true }), []);
-  assert.deepEqual(ids({}, ['action']), ['n2']);
-});
-
-test('Eingebunden: Startseite, Offline-Speicher, Datenschutz, kein Hinweis auf den englischen Bereich', () => {
+test('Eingebunden: Startseite, Offline-Speicher, Datenschutz', () => {
   const lies = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
   for (const f of ['kinder.js', 'kinder-core.js']) assert.ok(lies('sw.js').includes(`'/${f}'`), f);
   assert.ok(lies('datenschutz.html').includes('tankplaner-kinder'));
   assert.ok(lies('index.html').includes('id="kinder"'));
-  assert.doesNotMatch(lies('kinder.js') + lies('index.html'), /\/england/);
 });
 
 test('Kinderziele: Einzelteile fallen weg, Bäder heißen richtig', async () => {

@@ -1,8 +1,0 @@
-[
-{"id":"n1347469551","name":"Hartland Point","lat":51.0203,"lng":-4.52325,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"n927123920","name":"Dyer's Lookout","lat":51.00261,"lng":-4.53083,"kind":"aussicht","what":"Viewpoint","fame":0},
-{"id":"w1026250380","name":"Hartland Point Lighthouse","lat":51.022,"lng":-4.52546,"kind":"kurios","what":"Lighthouse","fame":3},
-{"id":"w179991275","name":"Lundy South Lighthouse","lat":51.16206,"lng":-4.65583,"web":"https://www.trinityhouse.co.uk/lighthouses-and-lightvessels/lundy-south-lighthouse","kind":"kurios","what":"Lighthouse","fame":2},
-{"id":"w34185231","name":"Old Light","lat":51.16726,"lng":-4.67326,"kind":"kurios","what":"Lighthouse","fame":1.5},
-{"id":"w411281537","name":"Lundy North Lighthouse","lat":51.20172,"lng":-4.67727,"web":"https://www.trinityhouse.co.uk/lighthouses-and-lightvessels/lundy-north-lighthouse","kind":"kurios","what":"Lighthouse","fame":2}
-]
