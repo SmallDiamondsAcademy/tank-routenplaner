@@ -1,0 +1,21 @@
+[
+["node-10927038662",56.19955,-3.02702,{"name":"Leven Distillery","operator":"Diageo","craft":"distillery","nahe":"Mountfleurie"}],
+["node-12673986571",56.39782,-3.42683,{"name":"Perth Distillery Company","shop":"alcohol","website":"https://www.perthdistillery.co.uk/shop","phone":"+44 1738 638337","addr:street":"George Inn Lane","addr:city":"Perth"}],
+["node-13309701641",56.46705,-3.14973,{"shop":"farm","produce":"eggs","payment:cash":"yes","nahe":"Baledgarno"}],
+["node-14184725601",56.40325,-3.18919,{"name":"Errol Sunday Market","amenity":"marketplace","opening_hours":"Su 10:00-16:00","website":"https://errolsundaymarket.co.uk/","nahe":"Grange"}],
+["node-1907470299",56.26064,-3.22704,{"name":"Pillars of Hercules","shop":"farm","organic":"only","opening_hours":"Mo-Su, PH 09:00-18:00","website":"https://pillars.co.uk/farm-shop","payment:cash":"yes","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Falkland"}],
+["node-2204517689",56.38351,-3.23053,{"name":"Fruitshack (summer only)","shop":"farm","nahe":"Errol"}],
+["node-379829431",56.41413,-3.21748,{"name":"Cairn O'Mohr Winery","craft":"winery","website":"http://cairnomohr.homestead.com/","nahe":"Grange"}],
+["node-4232542210",56.29729,-3.10422,{"name":"Daftmill Distilliery","craft":"distillery","website":"https://www.daftmill.com/","nahe":"Letham"}],
+["node-4972803446",56.10699,-3.20146,{"name":"The Buffalo Farm","shop":"farm","website":"https://www.thebuffalofarm.co.uk/","nahe":"Newliston"}],
+["node-5258545764",56.11008,-3.16267,{"name":"Kirkcaldy Farmers Market","amenity":"marketplace","opening_hours":"Sa[-1] 09:00-13:00","nahe":"Kirkcaldy"}],
+["node-6020418729",56.18959,-3.31923,{"name":"Lochend Farm Shop","shop":"farm","opening_hours":"09:00-18:00","website":"https://www.lochendfarmshop.co.uk/","phone":"+44 1592 840745","nahe":"Scotlandwell"}],
+["node-7073744222",56.07556,-3.37589,{"name":"Woodlea Stables​","shop":"farm","website":"http://www.woodleastables.co.uk/","nahe":"Crossgates"}],
+["relation-13577512",56.40218,-3.19068,{"name":"Errol Sunday Market","landuse":"retail","amenity":"marketplace","nahe":"Grange"}],
+["relation-14577835",56.32907,-3.34939,{"name":"Aberargie Distillery","operator":"Morrison Distillers","craft":"distillery","landuse":"industrial","website":"https://www.morrisondistillers.com/distillery","addr:street":"A913","addr:city":"Aberargie"}],
+["relation-21289755",56.18086,-3.21814,{"name":"InchDairnie Distillery","operator":"InchDairnie Whisky Ltd","craft":"distillery","website":"https://www.inchdairniedistillery.com/","nahe":"Newcastle"}],
+["way-253091318",56.34119,-3.29292,{"name":"Jamesfield Organic Centre","shop":"farm","organic":"yes","nahe":"Abernethy"}],
+["way-435950404",56.1752,-3.069,{"name":"Wellsgreen Farm Shop","operator":"Wellsgreen","shop":"farm","opening_hours":"Mo-Su 10:00-17:00","phone":"+44 1592 725800","addr:street":"Standing Stane Road","addr:city":"Windygates"}],
+["way-445716435",56.35178,-3.22559,{"name":"Lindores Abbey Distillery","operator":"The Lindores Distilling Co Ltd","craft":"distillery","landuse":"industrial","product":"whisky","website":"https://lindoresabbeydistillery.com/","phone":"+44 1337 842547","addr:street":"Abbey Road","addr:city":"Newburgh"}],
+["way-734450761",56.07188,-3.20657,{"name":"Whinnieknowe","shop":"farm","website":"http://www.whinnieknowe.co.uk/","phone":"+44 1592 890835","addr:city":"Burntisland"}]
+]

@@ -1,0 +1,5 @@
+[
+["node-10719014605",54.83833,-4.04678,{"name":"Dark Art Distillery","shop":"alcohol","website":"https://www.darkartdistillery.com/","email":"info@darkartdistillery.com","addr:street":"St Mary Street","addr:city":"Kirkcudbright"}],
+["way-1067434333",54.94978,-4.48146,{"name":"Galloway Distillery","operator":"Crafty Scottish Distillers Ltd","craft":"distillery","landuse":"industrial","product":"gin;vodka;whisky","website":"https://gallowaydistillery.com/","addr:street":"Wigtown Road","addr:city":"Newton Steward"}],
+["way-58617777",54.85786,-4.4649,{"name":"Bladnoch Distillery","operator":"Bladnoch Distillery Limited","craft":"distillery","landuse":"industrial","product":"whisky","website":"https://www.bladnoch.com/","addr:city":"Newton Stewart"}]
+]

@@ -1,6 +1,7 @@
 // „Deine Ersparnis“: Tankvorgänge, die die App erkannt hat (Restreichweite erhöht), mit gespartem Geld.
 // Vergleich: Tankstellen am Startort gegen die Tankstelle, an der laut App getankt wurde.
 // Alles bleibt auf diesem Gerät. Liter und Preis lassen sich von Hand korrigieren.
+import { flagge } from './gb-core.js';
 import { loadLog, summarize, updateEntry, removeEntry } from './getankt.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -75,7 +76,7 @@ function render() {
 function row(e) {
   const d = new Date(e.at);
   const when = `${d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' })}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`;
-  const flag = e.station?.country === 'NL' ? '🇳🇱 ' : e.station ? '🇩🇪 ' : '';
+  const flag = e.station ? `${flagge(e.station.country)} ` : '';
   const where = e.station ? `${flag}${esc(e.station.name)}${e.station.place ? `, ${esc(e.station.place)}` : ''}` : 'Tankstelle unbekannt';
   const saved = e.savedEur == null
     ? '<span class="meta">Preis fehlt</span>'

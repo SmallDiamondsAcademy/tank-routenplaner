@@ -1,0 +1,13 @@
+[
+["node-1432606959",58.2427,-3.62288,{"name":"Maiden Pap","natural":"peak","wikidata":"Q6735400","wikipedia":"en:Maiden Pap, Caithness"}],
+["node-1432606960",58.2337,-3.69578,{"name":"Morven","natural":"peak","wikidata":"Q2631574","wikipedia":"en:Morven, Caithness"}],
+["node-1474244365",58.2839,-3.72943,{"name":"Eas Gluta","waterway":"waterfall","wikidata":"Q5327398"}],
+["node-2422703224",58.12379,-3.82204,{"name":"Ben Uarie","natural":"peak","wikidata":"Q13125979"}],
+["node-4005731599",58.32578,-3.63138,{"name":"Ben Alisky","natural":"peak","wikidata":"Q24659116"}],
+["node-4280004037",58.35308,-3.90515,{"name":"Flows Viewing Tower (RSPB)","man_made":"tower","tower:type":"observation","fee":"no"}],
+["node-849502063",58.11655,-3.65429,{"name":"TimeSpan","tourism":"museum","wikidata":"Q38364701","website":"https://timespan.org.uk/museum/","opening_hours":"Apr-Oct Mo-Su 10:00-17:00","fee":"yes"}],
+["relation-17595252",58.0417,-3.95378,{"name":"Loch Brora","natural":"water","water":"lake","wikidata":"Q24654423"}],
+["relation-9757287",58.38174,-3.85498,{"name":"Forsinard Flows National Nature Reserve","leisure":"nature_reserve","wikidata":"Q65090413","wikipedia":"en:Forsinard Flows National Nature Reserve","website":"https://www.rspb.org.uk/days-out/reserves/forsinard-flows"}],
+["way-1118356605",58.13436,-3.60099,{"name":"Dùn Glas","historic":"fort"}],
+["way-133531732",58.38612,-3.58688,{"name":"Loch More","natural":"water","water":"lake","wikidata":"Q24639635"}]
+]

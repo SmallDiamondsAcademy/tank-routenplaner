@@ -1,0 +1,8 @@
+[
+["way-114253232",58.96901,-2.95606,{"name":"Highland Park Distillery","operator":"Edrington Group","craft":"distillery","industrial":"distillery","landuse":"industrial","opening_hours":"Apr-Aug,Sep Mo-Fr 10:00-17:00; May-Aug Su 12:00-17:00; Apr,Sep-Mar Sa-Su off; Oct-Mar Mo-Fr 13:00-17:00","website":"http://www.highlandpark.co.uk/","addr:street":"Holm Road","addr:city":"Kirkwall"}],
+["way-118920588",58.88982,-2.89474,{"name":"J Gow Rum","craft":"distillery","addr:city":"Lamb Holm"}],
+["way-666349049",58.96361,-2.98509,{"name":"Scapa Distillery","operator":"Pernod Ricard","craft":"distillery","landuse":"industrial","website":"http://www.scapamalt.com/","nahe":"Kirkwall"}],
+["way-894717340",58.94461,-2.73206,{"name":"Deerness Distillery","craft":"distillery","opening_hours":"Tu-Su 14:00-18:00","website":"https://www.deernessdistillery.com/","phone":"+44 1856 741264","addr:street":"Stove Road","addr:city":"Deerness"}],
+["way-895204848",58.88332,-2.83052,{"name":"Farm Shop","shop":"farm","nahe":"Toab"}],
+["way-941842604",58.98438,-2.96155,{"name":"Orkney Gin Distillery","craft":"distillery","addr:street":"Ayre Road","addr:city":"Kirkwall"}]
+]

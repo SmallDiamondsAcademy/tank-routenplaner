@@ -1,0 +1,23 @@
+[
+["node-11110533692",53.04896,-1.8686,{"name":"The Egg Hut","shop":"farm","phone":"+447811916901","email":"susierw8@gmail.com","nahe":"Waterhouses"}],
+["node-1326440899",53.2565,-1.91424,{"name":"Buxton Market","amenity":"marketplace","opening_hours":"Tu,Sa","nahe":"Buxton"}],
+["node-13625118002",53.31062,-1.8019,{"name":"Mootiful Milk Shack","shop":"farm","payment:debit_cards":"yes","payment:credit_cards":"yes","nahe":"Peak Forest"}],
+["node-14002187401",53.12893,-1.97801,{"name":"Brooklyn Farm Shop","shop":"farm","website":"https://www.brooklynfarmshopandcamping.co.uk/","phone":"+44 7975 752515","email":"brooklynfarmproducts@yahoo.com","addr:street":"Thorncliffe Lane","addr:city":"Leek"}],
+["node-14070738222",53.35373,-1.55267,{"name":"Hangram Lane Farm Shop","shop":"farm","addr:street":"Hangram Lane","addr:city":"Sheffield"}],
+["node-14070738227",53.3511,-1.54831,{"name":"Firs Farm Shop","shop":"farm","addr:street":"Ringinglow Road","addr:city":"Sheffield"}],
+["node-3441956126",53.16509,-1.5766,{"amenity":"vending_machine","vending":"eggs","nahe":"Darley Dale"}],
+["node-3646581979",53.49012,-1.53708,{"name":"Wortley Farm Shop","shop":"farm","nahe":"Wortley"}],
+["node-4926552141",53.24603,-1.70857,{"shop":"farm","nahe":"Great Longstone"}],
+["node-939591828",53.13938,-1.55663,{"name":"Derbyshire Dales Markets","amenity":"marketplace","addr:street":"Crown Square","addr:city":"Matlock"}],
+["way-117946899",53.25933,-1.91391,{"name":"Cavendish Arcade","amenity":"marketplace","nahe":"Buxton"}],
+["way-118035647",53.24415,-1.99968,{"name":"Cat & Fiddle","craft":"distillery","website":"https://catfiddleweasel.com/","addr:street":"Buxton Road","addr:city":"Macclesfield"}],
+["way-1188696262",53.4428,-1.95039,{"name":"Glossop Outdoor Market","amenity":"marketplace","opening_hours":"Fr-Sa 09:00-16:00","nahe":"Glossop"}],
+["way-201272106",53.44279,-1.94983,{"name":"Glossop Indoor Market","amenity":"marketplace","opening_hours":"Th-Sa 09:00-17:00","nahe":"Glossop"}],
+["way-203137233",53.23412,-1.6383,{"name":"Chatsworth Farm Shop","shop":"farm","opening_hours":"Mo-Sa 09:00-18:00; Su 10:00-17:00","addr:street":"Top Road","addr:city":"Bakewell"}],
+["way-234906939",53.12998,-1.71539,{"name":"Hartington Creamery","craft":"cheese_factory","landuse":"industrial","phone":"+44 1335 390308","addr:city":"Matlock"}],
+["way-297709922",53.00418,-1.84535,{"name":"Daltons Dairy","shop":"farm","nahe":"Wootton"}],
+["way-330650485",53.08098,-1.5728,{"name":"Memorial Gardens","amenity":"marketplace","nahe":"Wirksworth"}],
+["way-330684523",53.12189,-1.56047,{"name":"Matlock Bath Indoor Market","amenity":"marketplace","addr:street":"North Parade","addr:city":"Matlock"}],
+["way-470643038",53.02545,-1.83613,{"name":"Thorswood Farm Shop","shop":"farm","opening_hours":"Mo-Fr 07:30-19:00; Sa 08:30-19:00; Su 09:30-19:00","website":"https://www.thorswoodfarmshop.com/","addr:street":"Dale Lane","addr:city":"Ashbourne","payment:cards":"yes","payment:contactless":"yes"}],
+["way-61291405",53.09721,-1.80553,{"name":"Farm Shop","shop":"farm","nahe":"Alstonefield"}]
+]

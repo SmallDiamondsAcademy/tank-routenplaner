@@ -1,0 +1,16 @@
+[
+["node-12441176501",51.79647,0.72132,{"name":"Great Braxted Farm Shop","shop":"farm","opening_hours":"Mo-Fr 09:00-17:00; Sa 09:00-16:00; Su 10:00-15:00","addr:street":"Maldon Road","nahe":"Great Braxted"}],
+["node-1258849887",51.87168,0.68609,{"name":"Coggeshall Market","amenity":"marketplace","nahe":"Coggeshall"}],
+["node-2661782389",51.58711,0.6072,{"name":"The Cork Dork","craft":"winery","nahe":"Rayleigh"}],
+["node-7896564309",51.94154,0.9046,{"name":"McLauchlans of Boxted pick-your-own fruit farm","shop":"farm","opening_hours":"Mo-Sa 09:00-17:00, Su 09:00-16:00","website":"https://boxtedberries.com/","addr:street":"Straight Road","addr:housenumber":"53","addr:city":"Boxted"}],
+["way-129510371",51.95501,0.89626,{"name":"Dedham Vale Vineyard","craft":"winery","landuse":"vineyard","nahe":"Boxted"}],
+["way-137932860",51.7825,0.95385,{"name":"Mersea Island Vineyard","craft":"winery","landuse":"vineyard","nahe":"West Mersea"}],
+["way-1486033850",51.86453,0.82634,{"name":"Fiveway Fruit Farm","shop":"farm","nahe":"Birch"}],
+["way-161645083",51.64127,0.81248,{"shop":"farm","opening_hours":"Tu-Su 09:00-17:00","nahe":"Burnham-on-Crouch"}],
+["way-171471458",51.58571,0.6058,{"name":"Rayleigh Lanes","amenity":"marketplace","nahe":"Rayleigh"}],
+["way-178327316",51.86768,0.99118,{"name":"Mitchells Farm Shop","shop":"farm","addr:street":"School Road","addr:city":"Elmstead Market"}],
+["way-617649952",51.97177,0.98524,{"name":"Hall Farm Shop","shop":"farm","nahe":"Stratford St Mary"}],
+["way-620161227",51.56517,0.50414,{"amenity":"marketplace","nahe":"Vange"}],
+["way-720488196",51.92453,0.97186,{"name":"Skylark","shop":"farm","amenity":"cafe","nahe":"Ardleigh"}],
+["way-914147740",51.69576,0.59141,{"name":"Jamie's Fruit and Veg","shop":"farm","website":"https://jamiesfruitandveg.com/","phone":"+44 7494 504903","nahe":"Bicknacre"}]
+]

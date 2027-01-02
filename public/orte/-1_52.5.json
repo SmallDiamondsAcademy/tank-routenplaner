@@ -1,0 +1,17 @@
+[
+["node-10115148100",52.95505,-0.61328,{"name":"Syston Park Farm Shop & Cafe","shop":"farm","amenity":"cafe","addr:street":"Syston Park","addr:city":"Grantham"}],
+["node-13285795909",52.7307,-0.90803,{"name":"March House Farm","shop":"farm","opening_hours":"Mo-Sa 08:00-17:00; Su 08:00-16:00","nahe":"Great Dalby"}],
+["node-3373012216",52.84499,-0.85494,{"name":"Crossroads Cafe, Farm Shop and Dairy","shop":"farm","amenity":"cafe","nahe":"Eastwell"}],
+["node-3429134895",52.58782,-0.72235,{"amenity":"marketplace","opening_hours":"Sa 08:00-16:00","nahe":"Uppingham"}],
+["node-8285431519",52.67213,-0.73418,{"amenity":"vending_machine","vending":"eggs","nahe":"Oakham"}],
+["node-9066567921",52.70168,-0.79898,{"name":"Northfield Farm Shop","shop":"farm","opening_hours":"Tu-Th 09:00-16:00; Fr 08:00-17:00; Sa 08:00-16:00","nahe":"Cold Overton"}],
+["node-9945913460",52.53009,-0.82211,{"name":"Grimsby Fish","amenity":"marketplace","opening_hours":"We 09:00-10:00","nahe":"Ashley"}],
+["way-307069987",52.82137,-0.5493,{"name":"Berry's Farm Shop","shop":"farm","nahe":"Burton le Coggles"}],
+["way-351498043",52.5112,-0.82615,{"name":"Ashley Herb Farm and Butchers & Farm Shop","shop":"farm","addr:street":"Main Street","addr:housenumber":"47","addr:city":"Market Harborough"}],
+["way-414873995",52.89182,-0.95677,{"name":"Colston Bassett Dairy Shop","shop":"farm","addr:street":"Harby Lane","addr:city":"Nottingham"}],
+["way-966156192",52.69159,-0.74423,{"name":"Zetland Plants Farm Shop","shop":"farm","nahe":"Langham"}],
+["way-968923250",52.67991,-0.65329,{"name":"Farmer Lou's Farm Shop","shop":"farm","nahe":"Whitwell"}],
+["way-969280754",52.72877,-0.82785,{"name":"Ferneley’s Dairy Barn Café","shop":"farm","amenity":"ice_cream","opening_hours":"Mo-Su 10:00-17:00","nahe":"Little Dalby"}],
+["way-979874708",52.72875,-0.82746,{"name":"Ferneley's Milk Hut","shop":"farm","opening_hours":"Mo-Sa 07:00-21:00; Su 07:00-19:00","payment:cash":"yes","payment:credit_cards":"yes","nahe":"Little Dalby"}],
+["way-980096049",52.6808,-0.80302,{"name":"Gates Farm Shop","shop":"farm","opening_hours":"Mo-Sa 08:00-17:30; Su 10:00-16:00","nahe":"Cold Overton"}]
+]

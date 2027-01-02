@@ -1,0 +1,20 @@
+[
+["node-13052881979",57.53673,-3.21484,{"name":"Speyburn","craft":"distillery","website":"https://www.speyburn.com/","nahe":"Rothes"}],
+["node-13389112586",57.64158,-3.2027,{"name":"Egg Shed","shop":"farm","nahe":"Urquhart"}],
+["way-1168527128",57.64158,-3.03686,{"name":"Lower Tynet Farm Shop","shop":"farm","nahe":"Broadley"}],
+["way-561646125",57.53496,-3.04983,{"name":"Glentauchers Distillery","craft":"distillery","landuse":"industrial","nahe":"Keith"}],
+["way-70536543",57.63523,-3.28739,{"name":"Linkwood Distillery","craft":"distillery","landuse":"industrial","nahe":"Pinefield"}],
+["way-70795405",57.64445,-3.34176,{"name":"Glen Moray Distillery","craft":"distillery","nahe":"Oldmills"}],
+["way-71321216",57.60898,-3.28297,{"name":"Longmorn-Glenlivet Distillery","craft":"distillery","landuse":"industrial","nahe":"Longmorn"}],
+["way-71321224",57.61015,-3.28956,{"name":"Benriach-Glenlivet Distillery","craft":"distillery","landuse":"industrial","nahe":"Longmorn"}],
+["way-71324380",57.59901,-3.27835,{"name":"Glen Elgin Distillery","craft":"distillery","landuse":"industrial","nahe":"Fogwatt"}],
+["way-71327032",57.59932,-3.31734,{"name":"Glenlossie Distillery","craft":"distillery","landuse":"industrial","nahe":"Longmorn"}],
+["way-755056698",57.54836,-3.11566,{"name":"Auchroisk Distillery","craft":"distillery","landuse":"industrial","man_made":"works","nahe":"Rothes"}],
+["way-79209901",57.66909,-3.47343,{"name":"Roseisle Distillery","operator":"Diageo","craft":"distillery","nahe":"Alves"}],
+["way-839410590",57.60101,-3.31292,{"name":"Mannochmore Distillery","craft":"distillery","landuse":"industrial","nahe":"Longmorn"}],
+["way-895975829",57.56747,-3.00247,{"name":"Aultmore Distillery","operator":"John Dewar & Sons, Ltd.","craft":"distillery","landuse":"industrial","product":"whisky","nahe":"Newmill"}],
+["way-98351227",57.52656,-3.21664,{"name":"The Glenrothes Distillery","craft":"distillery","landuse":"industrial","addr:street":"Burnside Street","addr:city":"Rothes"}],
+["way-98351260",57.52604,-3.20996,{"name":"Glenspey Distillery","craft":"distillery","landuse":"industrial","nahe":"Rothes"}],
+["way-98352187",57.53003,-3.21104,{"name":"Glen Grant distillery","craft":"distillery","landuse":"industrial","nahe":"Rothes"}],
+["way-98380626",57.5365,-3.21526,{"name":"Speyburn Distillery","craft":"distillery","landuse":"industrial","addr:city":"Rothes"}]
+]

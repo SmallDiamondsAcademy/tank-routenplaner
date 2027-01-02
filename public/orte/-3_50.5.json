@@ -1,0 +1,16 @@
+[
+["node-10031837961",50.71028,-2.76114,{"name":"The Customs House","amenity":"marketplace","nahe":"West Bay"}],
+["node-11819504217",50.82052,-2.79671,{"shop":"farm","produce":"eggs","description":"A small egg stand with a wooden chicken on the side","organic":"yes","nahe":"Broadwindsor"}],
+["node-11993525597",50.80599,-2.84974,{"name":"The Vending Shed","operator":"The Vending Shed","amenity":"vending_machine","vending":"milk","nahe":"Marshwood"}],
+["node-12100393756",50.73257,-2.74966,{"name":"Rise Market And Bakery","amenity":"marketplace","nahe":"Coneygar"}],
+["node-14325388901",50.84096,-2.79197,{"name":"Newlands Farm Pumpkin Patch","shop":"farm","nahe":"Mosterton"}],
+["node-4169533914",50.90494,-2.63664,{"name":"Goose Slade Farm","shop":"farm","amenity":"cafe","website":"http://thegoosefarm.co.uk/","nahe":"East Coker"}],
+["node-9836206433",50.97732,-2.76741,{"name":"The Old Railway","shop":"farm","addr:street":"Stapleton Road","addr:city":"Martock"}],
+["way-138103468",50.97668,-2.8335,{"name":"Somerset Cider Brandy Company","craft":"cider;distillery","landuse":"industrial","website":"https://www.somersetciderbrandy.com","addr:street":"Burrow Way","addr:city":"Martock"}],
+["way-1404961174",50.83753,-2.89602,{"name":"Forde Abbey Pick Your Own","shop":"farm","nahe":"Thorncombe"}],
+["way-1430721142",50.74608,-2.76585,{"name":"Washingpool Farm Shop","shop":"farm","opening_hours":"Mo-Sa 08:00-17:00","website":"https://www.washingpool.co.uk/farm-shop","phone":"+44 1308 459549","nahe":"Count Orchard"}],
+["way-677223197",50.88626,-2.74726,{"shop":"farm","nahe":"North Perrott"}],
+["way-771016780",50.87792,-2.9884,{"name":"Barleymow's Farm Shop and Restaurant","shop":"farm","opening_hours":"Mo-Sa 08:30-18:00; Su,PH 08:30-16:00","website":"https://www.barleymowsfarmshop.co.uk/","phone":"+44 1460 62130","email":"barleymows@btconnect.com","addr:street":"Snowdon Hill Farm","addr:city":"Chard"}],
+["way-777329626",50.95669,-2.77829,{"shop":"farm","opening_hours":"Mo-Sa 10:00-15:00","nahe":"Martock"}],
+["way-967070399",50.93128,-2.73075,{"shop":"farm","nahe":"Chiselborough"}]
+]

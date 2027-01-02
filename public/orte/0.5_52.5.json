@@ -1,0 +1,16 @@
+[
+["node-2562863942",52.71114,0.91445,{"name":"Gressenhall Farm Shop","shop":"farm","nahe":"Gressenhall"}],
+["node-3018418591",52.91954,0.75842,{"name":"Creake Abbey Courtyard","amenity":"marketplace","nahe":"North Creake"}],
+["node-3547229530",52.5983,0.78314,{"name":"Ashill Fruit Farm","shop":"farm","addr:street":"Swaffham Road","addr:housenumber":"19","nahe":"Ashill"}],
+["node-4427740630",52.94573,0.72624,{"name":"Humble Pie","shop":"farm","addr:street":"Market Place","addr:housenumber":"28","addr:city":"King's Lynn"}],
+["node-4427740634",52.94574,0.72698,{"name":"The Tuscan Farm Shop","shop":"farm","opening_hours":"Mo-Su 09:00-17:00","addr:street":"Market Place","addr:housenumber":"50","addr:city":"King's Lynn"}],
+["node-4439693271",52.57115,0.82209,{"name":"Watton Country Market","amenity":"marketplace","opening_hours":"We 08:30-11:30","website":"https://www.facebook.com/Wattoncountrymarket/","addr:street":"High Street","addr:city":"Thetford"}],
+["node-6746441934",52.92053,0.94505,{"name":"Little Dairy Shop","amenity":"vending_machine","vending":"Raw milk and raw milk products","nahe":"Binham"}],
+["node-8507560222",52.53114,0.86123,{"name":"Wayside Farm Shop","shop":"farm","nahe":"Caston"}],
+["way-192602987",52.50985,0.65578,{"name":"Brown's Restaurant","shop":"farm","website":"https://www.facebook.com/Browns-1453874121508410/","addr:street":"Swaffham Road","addr:housenumber":"1","nahe":"Mundford"}],
+["way-242356126",52.83469,0.74739,{"name":"Florist Farmshop","shop":"farm","nahe":"Tattersett"}],
+["way-303441361",52.908,0.50551,{"name":"Walsingham Farm Shop","shop":"farm","nahe":"Heacham"}],
+["way-354942293",52.7705,0.99345,{"name":"Algy's Farm Shop","shop":"farm","amenity":"cafe","website":"https://www.algys.co.uk/","addr:street":"Billingford Road","addr:city":"Dereham"}],
+["way-406269502",52.89539,0.87465,{"name":"Walsingham Farms Shop","shop":"farm","addr:street":"Guild Street","addr:city":"Walsingham"}],
+["way-889632767",52.64761,0.68809,{"name":"Swaffham Market","amenity":"marketplace","opening_hours":"Sa 07:00-17:00","website":"https://www.swaffhamtowncouncil.gov.uk/community/swaffham-town-council-12923/swaffham-market/","addr:street":"Markte Place","addr:city":"Swaffham"}]
+]

@@ -1,0 +1,9 @@
+[
+["node-12848996839",49.99845,-5.21415,{"name":"Predannick Anti-Aircraft Battery","tourism":"museum"}],
+["node-1546248934",49.9602,-5.20212,{"name":"The Lizard","man_made":"lighthouse"}],
+["node-1547578206",49.97453,-5.22781,{"name":"Kynance Cove","tourism":"viewpoint"}],
+["node-386890079",49.96362,-5.18693,{"name":"Bass Point","tourism":"viewpoint"}],
+["node-502248852",49.9635,-5.19185,{"name":"Lizard Wireless Station","tourism":"museum","website":"https://www.nationaltrust.org.uk/lizard-point/features/marconi-on-the-lizard","opening_hours":"Apr-Oct: Mo-Th 12:00-15:00","fee":"no"}],
+["node-798548155",49.95995,-5.20259,{"name":"Lizard Lighthouse Heritage Centre","tourism":"museum","wikidata":"Q113363983","website":"https://www.trinityhouse.co.uk/lighthouse-visitor-centres/lizard-lighthouse-visitor-centre","fee":"yes"}],
+["relation-11187157",49.96976,-5.21893,{"name":"Pentreath","natural":"beach","wikidata":"Q7165290"}]
+]

@@ -1,0 +1,21 @@
+[
+["node-10686408756",52.76837,-0.37595,{"name":"Bourne Market","amenity":"marketplace","opening_hours":"Th 08:30-16:00; Sa 08:30-16:00","website":"https://www.southkesteven.gov.uk/index.aspx?articleid=8636","addr:street":"Market Place","addr:city":"Bourne"}],
+["node-12269416032",52.65318,-0.23869,{"name":"Moor Farm Shop","shop":"farm","opening_hours":"Tu-Sa 10:00-17:00","nahe":"Newborough"}],
+["node-1779456336",52.73021,-0.41591,{"name":"Mill Farm Butchers","operator":"W H Munton & Son","shop":"farm","opening_hours":"Tu,We 08:30-13:00,14:00-17:00; Th,Fr 08:00-13:00,14:00-18:00; Sa 07:30-13:00","addr:street":"Main Street","addr:city":"Bourne","payment:cash":"yes","payment:debit_cards":"yes","payment:credit_cards":"yes"}],
+["node-4560253630",52.52535,-0.17799,{"name":"Harvest Barn","shop":"farm","nahe":"Pondersbridge"}],
+["node-7264783849",52.72002,-0.21601,{"name":"Vine House Farm","shop":"farm","addr:street":"Main Road","addr:city":"Spalding"}],
+["node-7266344064",52.85863,-0.09,{"name":"Big Tree Honey Farm","craft":"beekeeper","addr:street":"Marsh Drove","addr:city":"Spalding"}],
+["node-7266344066",52.8464,-0.12259,{"name":"Spalding Farm Shop Manna Cafe","shop":"farm","addr:street":"Scoldhall Lane","addr:city":"Spalding"}],
+["node-7272893408",52.80362,-0.01631,{"name":"Lincs Farm Shop","shop":"farm","addr:street":"High Road","addr:housenumber":"46","addr:city":"Spalding"}],
+["node-7294718889",52.95081,-0.17137,{"name":"The Ivy Farm Shop","shop":"farm","addr:street":"Villa Lane","addr:city":"Boston"}],
+["node-7294718894",52.95169,-0.14488,{"name":"Manor Farm Shop","shop":"farm","addr:street":"Baythorpe","addr:city":"Boston"}],
+["node-7314554628",52.96927,-0.05987,{"name":"Old McDonalds Farm","shop":"farm","addr:street":"Swineshead Road","addr:city":"Boston"}],
+["node-7667684193",52.74349,-0.4192,{"shop":"farm","produce":"eggs","nahe":"Toft"}],
+["way-165398378",52.99961,-0.40972,{"amenity":"marketplace","nahe":"Sleaford"}],
+["way-165613955",52.5727,-0.00629,{"name":"Lincoln Farm Shop","shop":"farm","nahe":"Turves"}],
+["way-301025186",52.6442,-0.2421,{"name":"Moor Farm Shop and Tearoom","shop":"farm","description":"Brick to 1 meter then larch lap to pitched roof. Single story. New Solar panels on South facing roof pitch, 95%+ cover.","addr:street":"Decoy Road","addr:city":"Peterborough"}],
+["way-340679834",52.61273,-0.34965,{"name":"Willow Brook Farm Shop","shop":"farm","website":"https://www.willowbrookfarmshop.co.uk/the-shop","addr:street":"Stamford Road","addr:city":"Peterborough"}],
+["way-440864851",52.65199,-0.48049,{"name":"Red Lion Square","amenity":"marketplace","nahe":"Stamford"}],
+["way-467399416",52.78501,-0.35553,{"name":"W. Ash & Sons","shop":"farm","addr:street":"Main Road","addr:housenumber":"87","addr:city":"Bourne"}],
+["way-72127327",52.9779,-0.02394,{"name":"Boston Marketplace","amenity":"marketplace","nahe":"Boston"}]
+]

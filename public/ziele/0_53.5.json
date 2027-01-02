@@ -1,0 +1,10 @@
+[
+["node-12560130259",53.73092,0.02877,{"name":"Withernsea Lighthouse Museum","tourism":"museum","wikidata":"Q113370067","website":"https://withernsealighthouse.co.uk/","fee":"yes"}],
+["node-2007172110",53.68409,0.06733,{"name":"RAF Holmpton Bunker","tourism":"museum","wikidata":"Q7275383","wikipedia":"en:RAF Holmpton"}],
+["way-1445782481",53.69866,0.05942,{"name":"Great Withernsea Railway","railway":"miniature"}],
+["way-343968534",53.57898,0.11831,{"name":"Spurn Lighthouse","wikidata":"Q26365310","wikipedia":"en:Spurn Lighthouse","man_made":"lighthouse","disused":"yes"}],
+["way-360068810",53.73093,0.02876,{"name":"Withernsea Lighthouse","wikidata":"Q8028157","man_made":"lighthouse"}],
+["way-612208071",53.56192,0.0676,{"name":"Bull Sand Fort","historic":"fort","wikipedia":"en:Humber Ports"}],
+["way-658924996",53.579,0.11598,{"name":"Old Spurn Low Lighthouse","wikidata":"Q26630126","wikipedia":"en:Spurn Point Low Light","man_made":"lighthouse","disused":"yes"}],
+["way-68558054",53.53466,0.03416,{"name":"Haile Sand Fort","historic":"fort","wikidata":"Q5939802","wikipedia":"en:Humber Forts"}]
+]

@@ -1,4 +1,4 @@
-import { holeWetter, volleStunde, warnungenAn, fasseZusammen, lageUm } from '../../lib/wetter.js';
+import { holeWetter, volleStunde, warnungenAn, fasseZusammen, lageUm, SPAETER_H } from '../../lib/wetter.js';
 import { json, error, leseJson } from '../../lib/http.js';
 import { peek, remember } from '../../lib/cache.js';
 import { MAX_PUNKTE } from '../../public/wetter-core.js';
@@ -8,8 +8,9 @@ const TTL = 900;
 const TTL_TEIL = 60;
 const TAG = 86400000;
 
-// Body: { punkte: [{ lon, lat, km, min }], abfahrt?: ISO }  (min = Fahrzeit ab Abfahrt bis zu diesem Punkt)
+// Body: { punkte: [{ lon, lat, km, min }], abfahrt?: ISO, spaeter?: true }  (min = Fahrzeit ab Abfahrt bis zu diesem Punkt)
 // Antwort: { warnungen: [...], temp: { min, max } | null, abfahrt, partial, unavailable?, fetchedAt }
+// Mit `spaeter` zusätzlich spaeter: [{ abfahrt, warnungen }] für Abfahrten bis 16 Stunden danach, nur mit vollständigen Daten.
 // Höchstens 10 Punkte × 4 Unteranfragen, Cloudflare erlaubt kostenlos 50 pro Aufruf.
 export async function onRequestPost({ request }) {
   const body = await leseJson(request, 5000);
@@ -23,7 +24,7 @@ export async function onRequestPost({ request }) {
   // Gerundete Punkte können zusammenfallen: gleicher Ort und gleiche Stunde nur einmal abfragen.
   const abrufe = new Map();
   const laden = (lon, lat, stunde) => {
-    const key = `wetter:v1:${lon}:${lat}:${stunde / 3600000}`;
+    const key = `wetter:v2:${lon}:${lat}:${stunde / 3600000}`;
     if (!abrufe.has(key)) abrufe.set(key, ladeOrt(key, lon, lat, stunde).catch(() => null));
     return abrufe.get(key);
   };
@@ -37,8 +38,17 @@ export async function onRequestPost({ request }) {
   if (!da.length) return json({ warnungen: [], temp: null, partial: true, unavailable: true, ...basis });
 
   const lagen = da.map((o) => lageUm(o.wetter.stunden, o.ms)).filter((l) => l?.tempMin != null);
+  const warnen = (plusMs, mitText) => fasseZusammen(da.map((o) => ({
+    km: o.km, ms: o.ms + plusMs, ort: o.wetter.ort,
+    warnungen: warnungenAn(o.wetter, o.ms + plusMs).map((w) => (mitText ? w : { ...w, text: undefined })),
+  })));
+  const ganz = da.length === orte.length && da.every((o) => !o.wetter.teil);
+  const spaeter = body.spaeter !== true || !ganz ? undefined : SPAETER_H.map((h) => h * 3600000)
+    .filter((plus) => da.every((o) => lageUm(o.wetter.stunden, o.ms + plus)?.tempMin != null))
+    .map((plus) => ({ abfahrt: new Date(start + plus).toISOString(), warnungen: warnen(plus, false) }));
   return json({
-    warnungen: fasseZusammen(da.map((o) => ({ km: o.km, ms: o.ms, ort: o.wetter.ort, warnungen: warnungenAn(o.wetter, o.ms) }))),
+    warnungen: warnen(0, true),
+    spaeter,
     temp: lagen.length ? { min: Math.min(...lagen.map((l) => l.tempMin)), max: Math.max(...lagen.map((l) => l.tempMax)) } : null,
     partial: da.length < orte.length || da.some((o) => o.wetter.teil || !lageUm(o.wetter.stunden, o.ms)),
     ...basis,

@@ -1,0 +1,9 @@
+[
+["node-12943214519",54.97051,-2.45951,{"name":"Haltwistle Makers Market","amenity":"marketplace","nahe":"Haltwhistle"}],
+["node-12979470817",54.52129,-2.32171,{"shop":"farm","nahe":"Church Brough"}],
+["node-3610764011",54.90383,-2.26488,{"name":"Allendale Brewery","shop":"alcohol","craft":"brewery","website":"https://www.allendalebrewery.com/","addr:city":"Hexham"}],
+["node-9918896527",54.8336,-2.47223,{"name":"The Nook Farm Shop","shop":"farm","website":"https://www.thenookfarmshop.com/","nahe":"Raise"}],
+["way-272736150",54.62199,-2.08558,{"name":"Middleton-In-Teesdale Auction Mart","operator":"Hetherington & Hetherington","amenity":"marketplace","website":"https://harrisonandhetherington.co.uk/contact/middleton/","addr:city":"Barnard Castle"}],
+["way-39429816",54.97151,-2.10132,{"name":"Hexham Market","amenity":"marketplace","nahe":"Hexham"}],
+["way-785682745",54.57711,-2.49154,{"name":"Market Hall","operator":"Appleby Town Council","amenity":"marketplace","addr:street":"Boroughgate","addr:city":"Appleby-in-Westmorland"}]
+]

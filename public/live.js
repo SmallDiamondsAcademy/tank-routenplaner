@@ -25,6 +25,8 @@ import { holeLadeplan, stoppText } from './ladeplan.js';
 import { ladeInfos, nichtsFrei, preisText, statusText } from './ladepreise.js';
 import { saeuleText } from './laden-core.js';
 import { ladeMinuten } from './ladeplan-core.js';
+import { GB_UMRISS, flagge, inGb, penceText } from './gb-core.js';
+import { gbPreiseFuer } from './gb-sprit.js';
 import { ANHAENGER, laenderNahe, fahrzeugLimit, gespannWarnText, mitAnhaenger } from './gespann-core.js';
 import { hofStart, hofRoute, hofUpdate, hofEnde, hofStopErledigt, hofZiel, hofListe, hofNichtMehr } from './live-hof.js';
 import { artName, artAm, artIcon } from './hof-arten.js';
@@ -51,7 +53,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const price3 = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const pump = (n) => { const t = price3(n); return `${t.slice(0, -1)}<sup>${t.slice(-1)}</sup>`; };
 const km1 = (n) => (n < 10 ? n.toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : Math.round(n).toLocaleString('de-DE'));
-const flag = (s) => (s.country === 'NL' ? '🇳🇱' : '🇩🇪');
+const flag = (s) => flagge(s.country);
 const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 // Preise unterwegs höchstens alle 10 Minuten neu prüfen (Tankerkönig-Limit, geteilter 5-Minuten-Speicher).
@@ -275,7 +277,7 @@ async function start(simulate, restore = null, hofVorab = null) {
     simulate,
     track,
     targets: targetsFrom(prices),
-    allStations: [...(prices.stations || []), ...(prices.nlStations || [])],
+    allStations: [...(prices.stations || []), ...(prices.nlStations || []), ...(prices.gbStations || [])],
     done: new Set(),
     visited: new Set(), // Tankstellen, an denen man tatsächlich war (getankt)
     fired: new Map(), // Ziel → Set der gemeldeten Stufen
@@ -727,7 +729,7 @@ async function ladeLaender() {
   t.laenderAt = Date.now();
   try {
     const res = await fetch('/laender.json');
-    if (res.ok) t.laender = await res.json();
+    if (res.ok) t.laender = { ...await res.json(), GB: [GB_UMRISS] };
   } catch { /* offline: nächster Versuch beim nächsten Standort */ }
 }
 
@@ -793,6 +795,7 @@ function tempoUpdate(point, onRoute) {
     t.way = null;
     t.zeit = null;
   }
+  t.gb = inGb(point);
   t.jetzt = fahrzeugLimit(t.limit, t.way, t.auto, laenderNahe(t.laender, point), nassHier());
   // Reifen: Warnung genau ab der eingetragenen Grenze, ohne die üblichen 10 %.
   const warnAb = t.jetzt.grund === 'reifen' ? t.jetzt.warnAb / OVER_FACTOR : t.jetzt.warnAb;
@@ -824,7 +827,8 @@ function renderTempo() {
   el.querySelector('b').textContent = limit === 'none' ? '' : anzeige ? 'LED' : limit;
   // Kurz dazu, wenn Anhänger oder Reifen mitreden: „Anhänger“, „max. 80“ neben der LED-Anzeige, „Reifen 190“.
   el.querySelector('small').textContent = grund === 'anhaenger' ? (anzeige ? `max. ${hoechstens}` : 'Anhänger')
-    : anzeige ? 'Anzeige' : grund === 'reifen' ? `Reifen ${hoechstens}` : '';
+    : anzeige ? 'Anzeige' : grund === 'reifen' ? `Reifen ${hoechstens}`
+      : t.gb && typeof limit === 'number' ? `${Math.round(limit / 1.609)} mph` : ''; // auf den Schildern drüben stehen Meilen
   const dazu = grund === 'anhaenger' ? (anzeige ? `, mit Anhänger in der Regel höchstens ${hoechstens}` : ' mit Anhänger')
     : grund === 'reifen' && !anzeige ? `, deine Reifen sind mit ${hoechstens} eingetragen` : '';
   // Zusatzschild: gilt das zeitliche Limit gerade, stehen die Zeiten unter dem Schild. Sonst zeigt ein kleines Schild,
@@ -1745,12 +1749,13 @@ async function refreshPrices(manual, { force = false } = {}) {
         liters: Number(settings.liters),
         consumption: Number(settings.consumption),
         rangeKm: s.rangeLeftKm,
+        ...await gbPreiseFuer(coords, trip.fuel),
       }),
     });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || 'Preisprüfung fehlgeschlagen');
     if (!s) return;
-    const fresh = (body.stations || []).map((x) => ({ ...x, routeKm: x.routeKm + offset }));
+    const fresh = [...(body.stations || []), ...(body.gbStations || []).filter((x) => !x.estimated)].map((x) => ({ ...x, routeKm: x.routeKm + offset }));
     if (!fresh.length) { if (manual) banner('Gerade keine neuen Preise verfügbar.', 'info', 4000); return; }
     s.pricesAt = body.fetchedAt ? Date.parse(body.fetchedAt) : Date.now();
     const byId = new Map(fresh.map((x) => [x.id, x]));
@@ -1844,6 +1849,14 @@ function meldeWetter() {
   const { warnungen, gemeldet } = s.wetter;
   // Nicht über einen gerade sichtbaren Hinweis (Tanken, Stau) schreiben: beim nächsten Standort erneut versuchen.
   if (!$('#live-banner').hidden) return;
+  // Wegen des Wetters eine andere Route empfohlen: einmal sagen, sonst wundert man sich über den Weg.
+  if (trip?.wetterGrund) {
+    trip.wetterGrund = false;
+    const text = 'Diese Route ist wegen des Wetters empfohlen. Auf ihr ist weniger Gefahr gemeldet.';
+    banner(`🛣️ ${text}`, 'info', 9000);
+    say(text, 'wetter');
+    return;
+  }
   const w = faelligeWarnungen(warnungen, s.progressKm, gemeldet, Date.now())[0];
   if (!w) return;
   gemeldet.set(w.art, { stufe: w.stufe, at: Date.now() });
@@ -2125,7 +2138,7 @@ function renderPanel() {
         <span class="eyebrow">${t.steps > 1 ? `Tankstopp ${t.step} von ${t.steps}` : t.replaced ? 'Neues Tankziel' : 'Nächster Tankstopp'}</span>
         <strong>${flag(t)} ${esc(t.brand || t.name)}</strong>
         <span class="meta">${esc([t.address, t.place].filter(Boolean).join(', '))}</span>
-        <span class="meta">${esc(action)}${t.estimated ? ' · Preis geschätzt' : ''}</span>
+        <span class="meta">${esc(action)}${t.pence ? ` · an der Säule ${penceText(t)}` : ''}${t.estimated ? ' · Preis geschätzt' : ''}</span>
       </div>
       <div class="live-dist"><strong>${km1(s.distKm)}</strong><span>km</span>${eta != null ? `<small>ca. ${eta} min</small>` : ''}</div>`;
   } else if (s.genuss?.some((g) => !g.erledigt)) {
@@ -2289,7 +2302,7 @@ function drawStations() {
     L.marker([st.lat, st.lng], {
       icon: L.divIcon({
         className: '',
-        html: `<span class="pin${isTarget ? ' best' : ''}${st.country === 'NL' ? ' nl' : ''}${s.done.has(key(st)) ? ' off' : ''}">${p.estimated ? 'ca. ' : ''}${price3(p.price)}</span>`,
+        html: `<span class="pin${isTarget ? ' best' : ''}${st.country === 'NL' || st.country === 'GB' ? ' nl' : ''}${s.done.has(key(st)) ? ' off' : ''}">${p.estimated ? 'ca. ' : ''}${price3(p.price)}</span>`,
         iconSize: null, iconAnchor: [0, 0],
       }),
       zIndexOffset: isTarget ? 1000 : 0,

@@ -1,0 +1,7 @@
+[
+["node-14265148999",56.16264,-4.0619,{"amenity":"vending_machine","vending":"milk","nahe":"Doune"}],
+["node-4299914049",56.01435,-4.36232,{"name":"Glengoyne Distillery","shop":"alcohol","craft":"distillery","opening_hours":"Mo-Su 10:00-17:00","website":"https://www.glengoyne.com/","nahe":"Killearn"}],
+["way-401905970",56.01387,-4.36427,{"name":"Glengoyne Distillery","operator":"Ian Macleod Distillers Ltd","craft":"distillery","landuse":"industrial","website":"https://www.glengoyne.com/","nahe":"Killearn"}],
+["way-539312915",56.16241,-4.06202,{"name":"Smiddy Farm Shop, Butchery and Cafe","shop":"farm","amenity":"cafe","website":"https://www.blairdrummondsmiddy.co.uk/","phone":"+44 1786 235 024","nahe":"Doune"}],
+["way-61919113",56.18935,-4.07107,{"name":"Deanston Distillery","operator":"Distell Group","craft":"distillery","landuse":"industrial","opening_hours":"Mo-Su 10:00-17:00","addr:street":"Teith Road","addr:city":"Deanston"}]
+]

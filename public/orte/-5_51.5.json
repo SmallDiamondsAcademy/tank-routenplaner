@@ -1,0 +1,13 @@
+[
+["node-10877623065",51.76045,-4.59528,{"name":"The Waters Working","shop":"farm","description":"Sustainable, organic, hydroponic salads in Carmarthenshire.  Call first 07579 776696 if visiting.","website":"https://toot.wales/@Thewaterswork","nahe":"Red Roses"}],
+["node-11029907267",51.67232,-4.70079,{"name":"Tenby Indoor Market","amenity":"marketplace","nahe":"Tenby"}],
+["node-12081547269",51.79105,-4.53938,{"name":"The Old Mill","shop":"farm","nahe":"Llanddowror"}],
+["node-13142531173",51.75806,-4.65203,{"name":"Greenacre Farm Shop","shop":"farm","nahe":"Tavernspite"}],
+["node-2102934550",51.70283,-4.72125,{"name":"Four Seasons Farm Shop and Deli","shop":"farm","addr:street":"Narberth Road","addr:city":"Saundersfoot"}],
+["node-2406768739",51.75667,-4.84726,{"name":"Capel Deri Vineyard","craft":"winery","website":"https://www.cwm-deri.co.uk/","nahe":"Landshipping"}],
+["node-8481269054",51.69291,-4.71004,{"name":"Priory Farm Shop","shop":"farm","addr:city":"Tenby","addr:place":"New Hedges"}],
+["node-8648980715",51.60886,-4.93629,{"operator":"local farm","amenity":"vending_machine","vending":"eggs","payment:coins":"yes","nahe":"Bosherston"}],
+["relation-16184598",51.69233,-4.94901,{"amenity":"marketplace","nahe":"Pembroke Dock"}],
+["way-603667713",51.69036,-4.81552,{"name":"Carew Market","amenity":"marketplace","nahe":"Sageston"}],
+["way-749265762",51.8082,-4.96868,{"name":"Haverfordwest Mart","operator":"BJP Marts","amenity":"marketplace","nahe":"Haverfordwest"}]
+]

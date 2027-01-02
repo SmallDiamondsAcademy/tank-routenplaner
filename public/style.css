@@ -691,11 +691,16 @@ body.live-on .tabs { display: none; }
 .verkehr-item.wetter-info { border-left-color: var(--muted); }
 .verkehr-pin.wetter-warnung { border-color: var(--amber); }
 /* Gefahr auf der Strecke: steht über dem Ergebnis und springt zur Wetterkarte */
-.strassen-hinweis { display: flex; gap: .65rem; align-items: flex-start; margin-bottom: .9rem; padding: .8rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--amber); background: var(--amber-soft); color: var(--text); text-decoration: none; line-height: 1.45; }
+.strassen-hinweis { display: flex; gap: .65rem; align-items: flex-start; margin-bottom: .9rem; padding: .8rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--amber); background: var(--amber-soft); color: var(--text); line-height: 1.45; }
 #wetter { scroll-margin-top: 5.5rem; }
 .strassen-hinweis[hidden] { display: none; }
 .strassen-hinweis.gefahr { border-color: var(--bad); background: var(--bad-soft); }
 .strassen-hinweis > :last-child { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.strassen-hinweis .strassen-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.strassen-hinweis button { min-height: 44px; }
+.strassen-hinweis small + small { margin-top: .3rem; }
+.rw-wetter { font-size: .88rem; color: var(--amber-text); font-weight: 600; }
+.rw-wetter.frei { color: var(--accent-strong); }
 .strassen-hinweis small { font-size: .88rem; color: var(--muted); }
 .wetter-amtlich { font-weight: 600; color: var(--muted); }
 .wetter-abfahrt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin-top: .6rem; }

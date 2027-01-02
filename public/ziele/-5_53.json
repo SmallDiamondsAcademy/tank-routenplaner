@@ -1,0 +1,23 @@
+[
+["node-12147434248",53.31675,-4.63563,{"name":"Holyhead Maritime Museum","tourism":"museum","wikidata":"Q5887009","wikipedia":"en:Holyhead Maritime Museum","website":"http://www.holyheadmaritimemuseum.co.uk/"}],
+["node-1390269479",53.31421,-4.61996,{"name":"Holyhead Mail Pier Light","wikidata":"Q15224748","wikipedia":"en:Holyhead Mail Pier Lighthouse","man_made":"lighthouse"}],
+["node-14293550701",53.30609,-4.69307,{"name":"Paid telescope","tourism":"viewpoint"}],
+["node-1556397155",53.42118,-4.60827,{"name":"Goleudy'r Moelrhoniaid","historic":"yes","wikidata":"Q15278045","man_made":"lighthouse"}],
+["node-1583337170",53.30675,-4.69956,{"name":"Goleudy Ynys Lawd","wikidata":"Q15278727","wikipedia":"cy:Goleudy Ynys Lawd","man_made":"lighthouse"}],
+["node-3294985506",53.31338,-4.67558,{"name":"Mynydd Twr","natural":"peak","wikidata":"Q3397850"}],
+["node-3497045993",53.38596,-4.53527,{"name":"Mynydd y Garn","natural":"peak","wikidata":"Q14946555","wikipedia":"en:Mynydd y Garn"}],
+["node-371745922",53.20728,-4.50352,{"name":"Barclodiad y Gawres","tourism":"attraction","historic":"archaeological_site","wikidata":"Q807965","website":"http://cadw.wales.gov.uk/daysout/barclodiad-burial-chamber/?lang=en"}],
+["node-4599921890",53.30475,-4.69332,{"name":"South Stack Lighthouse Viewpoint","tourism":"viewpoint"}],
+["relation-10677639",53.2597,-4.54077,{"name":"Llyn Cerrig Bach","natural":"water","water":"lake","wikidata":"Q124312","wikipedia":"en:Llyn Cerrig Bach"}],
+["relation-19510958",53.26253,-4.53116,{"name":"Llyn Penrhyn","natural":"water","water":"lake","wikidata":"Q13129769"}],
+["relation-7963104",53.26328,-4.539,{"name":"Llyn Treflesg","natural":"water","water":"lake","wikidata":"Q20596397"}],
+["way-1243490635",53.27503,-4.50141,{"name":"Cartio Môn","highway":"raceway","sport":"karting"}],
+["way-1327939234",53.31145,-4.63233,{"name":"Caer Gybi Roman Fort","historic":"fort"}],
+["way-1422861576",53.38793,-4.50983,{"name":"Castell Rhonyn","historic":"castle"}],
+["way-16594556",53.26801,-4.53449,{"name":"Llyn Dinam","natural":"water","water":"lake","wikidata":"Q13129753"}],
+["way-16595548",53.26329,-4.51199,{"name":"Llyn Traffwll","natural":"water","water":"lake","wikidata":"Q20596387"}],
+["way-367083966",53.23521,-4.53651,{"name":"Traeth Crigyll","natural":"beach","wikidata":"Q20595908"}],
+["way-367508070",53.33092,-4.61928,{"name":"Holyhead Breakwater Lighthouse","wikidata":"Q15224746","wikipedia":"en:Holyhead Breakwater Lighthouse","man_made":"lighthouse"}],
+["way-493285078",53.37112,-4.55482,{"name":"Swtan Heritage Museum","tourism":"museum","wikidata":"Q85673835","website":"https://www.swtan.cymru/","opening_hours":"Mo-Su 12:00-16:00"}],
+["way-562963201",53.29752,-4.62963,{"name":"Kingsland Windmill","historic":"yes","wikidata":"Q17741846","man_made":"windmill"}]
+]

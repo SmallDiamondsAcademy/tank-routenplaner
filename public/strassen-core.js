@@ -34,3 +34,51 @@ export function abWann(vonIso, jetzt = Date.now()) {
   const tag = von.getDate() === new Date(jetzt).getDate() ? '' : 'morgen ';
   return `${tag}ab etwa ${von.getHours()} Uhr`;
 }
+
+// ---------- Routenplanung ----------
+
+// Wie viele Minuten Umweg ein gefährlicher Kilometer „wert“ ist. Eigene Abwägung der Goldroute, keine amtlichen Werte.
+const GEWICHT = {
+  glaette: { gefahr: 0.4, warnung: 0.12 }, schnee: { gefahr: 0.3, warnung: 0.1 }, nebel: { gefahr: 0.2, warnung: 0.06 },
+  regen: { gefahr: 0.15, warnung: 0.05 }, sturm: { gefahr: 0.15, warnung: 0.05 }, hagel: { gefahr: 0.1, warnung: 0.05 },
+};
+
+/** Gefahr einer Route in „Minuten“. Bei Eis und Schnee zählen kleine Straßen mehr, weil große meist zuerst geräumt werden. */
+export function gefahrWert(warnungen, route) {
+  const tempo = route.durationMin > 0 ? route.distanceKm / (route.durationMin / 60) : 80;
+  const klein = 1 + 0.5 * Math.min(1, Math.max(0, (85 - tempo) / 30));
+  return nurGefahren(warnungen).reduce((sum, w) => {
+    const km = Math.max(5, w.bisKm - w.vonKm);
+    return sum + km * GEWICHT[w.art][w.stufe] * (w.art === 'glaette' || w.art === 'schnee' ? klein : 1);
+  }, 0);
+}
+
+/** Kilometer mit irgendeiner Gefahr, Überlappendes nur einmal. */
+export function gefahrKm(warnungen) {
+  let ende = -Infinity;
+  let summe = 0;
+  for (const w of nurGefahren(warnungen).sort((a, b) => a.vonKm - b.vonKm)) {
+    summe += Math.max(0, w.bisKm - Math.max(ende, w.vonKm));
+    ende = Math.max(ende, w.bisKm);
+  }
+  return Math.round(summe);
+}
+
+/** Ist `neu` deutlich ungefährlicher als `alt`? Kleine Unterschiede sind bei einer Vorhersage nur Zufall. */
+export const deutlichSicherer = (neu, alt) => neu <= alt * 0.7 && alt - neu >= 3;
+
+/** Früheste spätere Abfahrt zwischen 5 und 22 Uhr, bei der die Gefahr höchstens 40 % beträgt. Sonst null. */
+export function bessereAbfahrt(warnungen, spaeter, route) {
+  const jetzt = gefahrWert(warnungen, route);
+  if (jetzt < 2) return null;
+  return (spaeter || []).find((a) => {
+    const h = new Date(a.abfahrt).getHours();
+    return h >= 5 && h < 22 && gefahrWert(a.warnungen, route) <= jetzt * 0.4;
+  }) || null;
+}
+
+/** „Gefahr auf etwa 20 statt 90 km“, für Routen mit ähnlicher Länge der Gefahr der Grund mit den großen Straßen. */
+export function sichererGrund(neuKm, altKm) {
+  if (neuKm === 0) return 'dort ist nichts Gefährliches gemeldet';
+  return neuKm <= altKm * 0.85 ? `Gefahr auf etwa ${neuKm} statt ${altKm} km` : 'mehr große Straßen, die meist zuerst geräumt werden';
+}

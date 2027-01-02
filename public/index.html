@@ -300,7 +300,7 @@
       <p id="status" role="status" aria-live="polite"></p>
 
       <section id="result" hidden>
-        <a id="strassen-hinweis" class="strassen-hinweis" href="#wetter" hidden></a>
+        <div id="strassen-hinweis" class="strassen-hinweis" role="status" hidden></div>
         <div id="summary" class="card"></div>
         <div id="tankplan" class="card plan" hidden></div>
         <div id="einkauf-plan" class="card einkauf-plan" hidden></div>
@@ -331,6 +331,7 @@
         <ol id="stations"></ol>
         <button type="button" class="ghost stations-mehr" id="stations-mehr" hidden></button>
         <div id="nl" class="card"></div>
+        <div id="gb" class="card" hidden></div>
         <details class="klapp" id="klapp-wetter"><summary><span aria-hidden="true">🌦️</span> Wetter auf der Strecke</summary>
           <div id="wetter" class="card verkehr" hidden></div>
         </details>
@@ -752,9 +753,12 @@
         CBS-Tagesdurchschnitt, bei unbemannten Discountern (Tango, Tinq, Firezone u. a.) etwas darunter, an
         Autobahn-Raststätten darüber (Abstände laut <a href="https://www.cbs.nl/nl-nl/cijfers/detail/81567NED" target="_blank" rel="noopener">CBS 81567NED</a>).
         Tankstellen in NL: © OpenStreetMap-Mitwirkende.
+        Großbritannien: <a href="https://www.gov.uk/government/statistics/weekly-road-fuel-prices" target="_blank" rel="noopener">Wochendurchschnitt</a> und Fuel Finder, gov.uk
+        (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>), umgerechnet mit dem Referenzkurs der EZB.
+        Echte Preise einzelner Tankstellen gibt die amtliche Stelle nur innerhalb Großbritanniens heraus, sonst sind sie geschätzt: Supermärkte etwas unter, Autobahn-Raststätten deutlich über dem Durchschnitt.
         Routen: <a href="https://openrouteservice.org" target="_blank" rel="noopener">openrouteservice</a>.
         Karte und Läden: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL).
-        Ladesäulen in Deutschland: <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html" target="_blank" rel="noopener">Bundesnetzagentur.de</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, zu Standorten zusammengefasst), in den Nachbarländern OpenStreetMap.
+        Ladesäulen in Deutschland: <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html" target="_blank" rel="noopener">Bundesnetzagentur.de</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, zu Standorten zusammengefasst), in den Nachbarländern und Großbritannien OpenStreetMap.
         Tempo-Angaben und Wetterhinweise sind unverbindlich und können fehlen oder falsch sein. Es gelten immer die Schilder und die Lage vor Ort.
         Alle Angaben ohne Gewähr.
       </p>

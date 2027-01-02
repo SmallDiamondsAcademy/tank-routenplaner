@@ -1,0 +1,11 @@
+[
+["node-11226963246",52.86097,-3.05431,{"name":"Oswestry Town Market","operator":"Oswestry Town Council","amenity":"marketplace","opening_hours":"We,Fr,Sa","website":"https://www.oswestrymarket.co.uk/","phone":"+44 1691 680222","email":"davidclough@oswestry-tc.gov.uk","addr:street":"Bailey Street","addr:housenumber":"1","addr:city":"Oswestry"}],
+["node-12096136610",52.9412,-3.15751,{"amenity":"vending_machine","vending":"eggs","nahe":"Pontfadog"}],
+["node-13723019950",52.95403,-3.04746,{"shop":"farm","produce":"eggs","payment:cash":"yes","nahe":"Black Park"}],
+["node-2250834987",52.79981,-3.11604,{"name":"Farm Shop","shop":"farm","nahe":"Llanyblodwel"}],
+["node-5897013807",52.81506,-3.06045,{"name":"Llynclys Hall Farm Shop","operator":"Llynclys Hall Farm Shop","shop":"farm","website":"https://www.llynclyshall.co.uk/","addr:city":"Oswestry","addr:place":"Llynclys"}],
+["way-1208365670",52.5313,-3.11084,{"name":"Kerry Vale Vineyard","craft":"winery","website":"https://www.kerryvalevineyard.co.uk/","nahe":"Churchstoke"}],
+["way-339971596",52.66071,-3.14862,{"name":"Welshpool Market","amenity":"marketplace","nahe":"Welshpool"}],
+["way-484214176",52.98142,-3.41196,{"name":"Rhug Farm Shop & Restaurant","shop":"farm","addr:city":"Corwen"}],
+["way-509568193",52.66051,-3.14776,{"shop":"farm","nahe":"Welshpool"}]
+]

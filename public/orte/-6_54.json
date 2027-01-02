@@ -1,0 +1,10 @@
+[
+["node-10856440418",54.47676,-5.69239,{"name":"Finlay's Place","shop":"farm","addr:street":"Comber Road","nahe":"Balloo"}],
+["node-11161913955",54.37082,-5.74006,{"name":"Meadow Farm Shop","shop":"farm","website":"https://meadowfarmpotatoes.com/farm-shop","nahe":"Crossgar"}],
+["node-12968941732",54.21589,-5.89884,{"amenity":"vending_machine","vending":"honey","nahe":"Newcastle"}],
+["node-13049649712",54.37211,-5.69399,{"amenity":"vending_machine","vending":"eggs","nahe":"Killyleagh"}],
+["node-14531946531",54.42782,-5.79484,{"name":"Rockhouse","shop":"farm","nahe":"Crossgar"}],
+["way-1560562871",54.39516,-5.78876,{"name":"Rademon Estate Distillery","operator":"Rademon Estate Distillery Limited","craft":"distillery","landuse":"industrial","product":"whiskey;gin;poitín","website":"https://rademonestatedistillery.com/","addr:street":"Church Road","addr:housenumber":"65","addr:city":"Crossgar"}],
+["way-1579872151",54.41456,-5.76118,{"shop":"farm","organic":"yes","payment:cash":"yes","nahe":"Crossgar"}],
+["way-982037731",54.35912,-5.70906,{"shop":"farm","nahe":"Downpatrick"}]
+]

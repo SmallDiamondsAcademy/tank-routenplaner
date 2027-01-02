@@ -1,0 +1,6 @@
+[
+["node-12115416333",52.65391,-3.84955,{"name":"The Dyfi distillery","shop":"alcohol","nahe":"Corris"}],
+["node-13290628870",52.59094,-3.84612,{"amenity":"vending_machine","vending":"milk;sweets;bottles;cheese;brownies;stroopwafels","payment:debit_cards":"yes","payment:credit_cards":"yes","payment:visa":"yes","payment:mastercard":"yes","payment:cards":"yes","payment:contactless":"yes","nahe":"Machynlleth"}],
+["node-3933852249",52.77424,-3.79454,{"name":"Penarddwnion Fach","shop":"farm","nahe":"Pont Llanrhaiadr"}],
+["node-5858673884",52.65389,-3.84951,{"name":"The Dyfi Distillery","shop":"alcohol","opening_hours":"10:00-17:00","website":"https://www.dyfidistillery.com/","addr:city":"Corris Uchaf"}]
+]
