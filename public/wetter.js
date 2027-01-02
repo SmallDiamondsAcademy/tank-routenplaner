@@ -12,6 +12,10 @@ let layer;
 // Gewählte Abfahrt (ms) oder null = jetzt. Gilt auch für die nächste Planung, solange sie in der Zukunft liegt.
 let abfahrt = null;
 
+// Gewählte Abfahrt in ms oder null = jetzt.
+export const gewaehlteAbfahrt = () => (abfahrt > Date.now() ? abfahrt : null);
+export const setzeAbfahrt = (ms) => { abfahrt = ms > Date.now() ? ms : null; };
+
 // Warnungen holen (auch von der Live-Fahrt genutzt).
 export async function fetchWetter(punkte, abfahrtMs = null, { spaeter = false } = {}) {
   const res = await fetch('/api/wetter', {
@@ -46,7 +50,7 @@ export async function gefahrenDerRouten(varianten, laeuft, warteMs = 5000) {
 
 // daten: schon laufender Abruf aus der Routenwahl. sicherer: { text, nehmen } = ungefährlichere Route zum Antippen.
 // grund: warum wegen des Wetters diese Route empfohlen ist. onAbfahrt: plant die Auswahl für die neue Abfahrt neu.
-export async function showWetter({ route, map, daten = null, sicherer = null, grund = '', onAbfahrt = null }) {
+export async function showWetter({ route, map, daten = null, sicherer = null, grund = '', festeAnkunft = false, onAbfahrt = null }) {
   const el = $('#wetter');
   if (!el) return;
   const my = ++token;
@@ -86,11 +90,11 @@ export async function showWetter({ route, map, daten = null, sicherer = null, gr
   teile.push(`<p class="meta">Unverbindliche Empfehlungen aus einer Vorhersage, sie können fehlen oder falsch sein. Wie du fährst, entscheidest du nach Schildern, Straße und Sicht. Amtliche Warnungen nur für Deutschland.
     Quelle: <a href="https://www.dwd.de" target="_blank" rel="noopener">Deutscher Wetterdienst</a> über <a href="https://brightsky.dev" target="_blank" rel="noopener">Bright Sky</a>, Daten bearbeitet.</p>`);
   zeige(teile.join(''));
-  hinweis({ data, route, sicherer, grund, setze });
+  hinweis({ data, route, sicherer, grund, festeAnkunft, setze });
   zeichne(map, data.warnungen, route);
 }
 
-const tagUhr = (ms) => {
+export const tagUhr = (ms) => {
   const d = new Date(ms);
   const tage = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5);
   const tag = tage === 0 ? 'heute' : tage === 1 ? 'morgen' : d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'numeric' });
@@ -98,14 +102,15 @@ const tagUhr = (ms) => {
 };
 
 // Gefährliches steht zusätzlich ganz oben im Ergebnis, mit dem, was sich daran ändern lässt: andere Route, spätere Abfahrt.
-function hinweis({ data, route, sicherer, grund, setze }) {
+function hinweis({ data, route, sicherer, grund, festeAnkunft, setze }) {
   const el = $('#strassen-hinweis');
   const gefahren = nurGefahren(data.warnungen);
-  const gut = !gefahren.length && !data.partial && abfahrt;
+  const gut = !gefahren.length && !data.partial && abfahrt && !festeAnkunft;
   el.hidden = !gefahren.length && !gut && !grund;
   if (el.hidden) return;
   const [w] = gefahren;
-  const besser = w ? bessereAbfahrt(data.warnungen, data.spaeter, route) : null;
+  // Wer zu einer festen Zeit ankommen will, dem hilft „später fahren“ nicht.
+  const besser = w && !festeAnkunft ? bessereAbfahrt(data.warnungen, data.spaeter, route) : null;
   // Auf die volle Viertelstunde aufrunden, das liest sich leichter.
   const besserMs = besser && Math.ceil(Date.parse(besser.abfahrt) / 900000) * 900000;
   const besserArten = besser && nurGefahren(besser.warnungen);

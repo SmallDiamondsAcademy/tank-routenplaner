@@ -698,6 +698,14 @@ body.live-on .tabs { display: none; }
 .strassen-hinweis > :last-child { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .strassen-hinweis .strassen-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 .strassen-hinweis button { min-height: 44px; }
+/* Feste Ankunftszeit: wann es spätestens losgeht */
+.zeitplan { margin-bottom: .9rem; border-color: var(--gold-2); }
+.zeitplan.spaet { border-color: var(--bad); }
+.zeitplan p { margin: .35rem 0; }
+.zeitplan-teile { list-style: none; margin: .6rem 0; padding: 0; font-size: .94rem; }
+.zeitplan-teile li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-top: var(--hair); }
+.zeitplan-teile li > :last-child { font-weight: 650; white-space: nowrap; }
+input[type=datetime-local] { min-width: 0; max-width: 100%; }
 .strassen-hinweis small + small { margin-top: .3rem; }
 .rw-wetter { font-size: .88rem; color: var(--amber-text); font-weight: 600; }
 .rw-wetter.frei { color: var(--accent-strong); }

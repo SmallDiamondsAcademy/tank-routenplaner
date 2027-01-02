@@ -72,9 +72,32 @@ function zahl(w) {
 
 const IST_HIER = /^(hier|mein(em)? standort|meinem ort|aktuelle(r|n)? (standort|position)|hier von)$/;
 
+const MINUTEN = { fünfzehn: 15, dreißig: 30, fünfundvierzig: 45 };
+
+/**
+ * Ankunftszeit aus dem Satz holen: „ich will um 17 Uhr in Venlo sein“, „nach Venlo bis 17:30“, „nach Venlo, Ankunft 17 Uhr“.
+ * Liefert { ankunft: '17:30', rest: 'nach venlo' } oder null. Erwartet normalisierten Text („17:30“ = „17 30“).
+ */
+export function ankunftAus(t) {
+  if (/losfahren|abfahr|abfahrt|starten/.test(t)) return null;
+  const m = t.match(/(?:^|\s)((?:spätestens\s+|ankunft(?:szeit)?\s+|ankommen\s+|da\s+sein\s+)*)(um\s+|bis\s+(?:um\s+)?|gegen\s+)?([\p{L}\d]+)(?:\s+uhr(?:\s+(\d{1,2}|fünfzehn|dreißig|fünfundvierzig)(?=\s|$))?|\s+(\d{2})(?:\s+uhr)?)(?=\s|$)/u);
+  if (!m || !(m[1] || m[2])) return null;
+  const h = zahl(m[3]) ?? KLEINZAHLEN[m[3]] ?? null;
+  const min = m[4] ? MINUTEN[m[4]] ?? Number(m[4]) : Number(m[5] || 0);
+  if (h == null || h > 24 || min > 59) return null;
+  // „um 17 Uhr nach Venlo“ allein kann auch die Abfahrt meinen.
+  const gemeint = m[1] || m[2].startsWith('bis') || /(^|\s)(sein|ankommen|ankunft|da)(\s|$)/.test(t);
+  if (!gemeint) return null;
+  const rest = `${t.slice(0, m.index)} ${t.slice(m.index + m[0].length)}`.replace(/\s+/g, ' ').trim()
+    .replace(/\s*(und\s+)?((ich\s+)?(will|möchte|muss)\s+)?(da\s+|dort\s+)?(sein|ankommen|ankunft)$/, '')
+    .replace(/^(ich\s+)?(will|möchte|muss)\s+/, '')
+    .replace(/^(in|im|bei|beim|am|an der|auf)\s+/, 'nach ');
+  return { ankunft: `${String(h % 24).padStart(2, '0')}:${String(min).padStart(2, '0')}`, rest };
+}
+
 /**
  * Text → Befehl. Rückgabe:
- *  { typ: 'route', start?, ziel?, startHier?, reichweite?, planen } – Felder füllen, ggf. planen
+ *  { typ: 'route', start?, ziel?, startHier?, reichweite?, ankunft?, planen } – Felder füllen, ggf. planen (ankunft: „17:30“)
  *  { typ: 'reichweite', km, getankt? } – nur Reichweite setzen (getankt: so angesagt)
  *  { typ: 'getankt', voll: true }   – voll getankt, Reichweite = voller Tank
  *  { typ: 'tanken' }                – Live-Fahrt: günstige Tankstelle suchen und anfahren
@@ -145,6 +168,14 @@ export function verstehe(text) {
   if (/^((live[- ]?)?fahrt|navigation|navi|live)\s+(starten|beginnen|los)$|^(starte|beginne)\s+(die\s+)?((live[- ]?)?fahrt|navigation)$|^(los geht's|los gehts|losfahren|los|abfahrt)$/.test(t)) return { typ: 'fahrt' };
   if (/^((die\s+)?route\s+)?(planen|berechnen|suchen|zeigen)$|^plane?\s+(die\s+)?route$|^(berechne|zeig|zeige)\s+(die\s+)?route$|^route$/.test(t)) return { typ: 'planen' };
 
+  // Ankunftszeit irgendwo im Satz: herausnehmen, den Rest wie gewohnt verstehen.
+  const an = ankunftAus(t);
+  if (an) {
+    if (!an.rest) return { typ: 'route', ankunft: an.ankunft, planen: false };
+    const b = verstehe(an.rest);
+    if (b.typ === 'route' || b.typ === 'reichweite') return { ...b, typ: 'route', ...(b.typ === 'reichweite' ? { reichweite: b.km, km: undefined, planen: false } : {}), ankunft: an.ankunft };
+  }
+
   // Reichweite irgendwo im Satz: „Reichweite 180“, „noch 180 Kilometer“, „180 km Reichweite“
   let reichweite;
   const rw = t.match(/(?:rest)?reichweite\s+(?:ist\s+|noch\s+|von\s+)?(\w+)(?:\s*(?:kilometer|km))?/)
@@ -212,6 +243,7 @@ export function bestaetigung(b, { elektro = false } = {}) {
       else if (b.start) teile.push(`von ${b.start}`);
       if (b.ziel) teile.push(`nach ${b.ziel}`);
       if (b.reichweite != null) teile.push(`mit ${b.reichweite} Kilometern Reichweite`);
+      if (b.ankunft) teile.push(`mit Ankunft um ${b.ankunft.replace(/^0/, '').replace(':00', '').replace(':', ' Uhr ')}${b.ankunft.endsWith(':00') ? ' Uhr' : ''}`);
       return `${b.planen ? 'Ich plane die Route' : 'Eingetragen'} ${teile.join(' ')}.`.replace(/\s+\./, '.');
     }
     case 'verbrauch': return b.l != null
