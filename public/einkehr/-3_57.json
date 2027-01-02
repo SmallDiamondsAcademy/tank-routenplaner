@@ -1,0 +1,7 @@
+[
+["node-2899982479",57.34279,-2.61287,{"name":"Café Mint","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 04:30-11:00","phone":"+44 1464 820209","addr:street":"Commerce Street","addr:housenumber":"17","addr:city":"Insch"}],
+["node-2934804194",57.34045,-2.61685,{"name":"Drop Dead Vintage Parlour","amenity":"cafe","opening_hours":"Mo-Fr 10:00-17:00; Sa 10:00-16:00","phone":"+44 1464 820335","addr:street":"Commerce Street","addr:housenumber":"60","addr:city":"Insch"}],
+["node-2983500355",57.10538,-2.62324,{"name":"Red Rose","amenity":"restaurant","cuisine":"chinese","opening_hours":"Tu-Su 17:00-22:00","addr:street":"Beltie Road","addr:city":"Torphins"}],
+["node-6871644585",57.10538,-2.62219,{"name":"The Learney Arms","amenity":"restaurant","cuisine":"indian","opening_hours":"We-Mo 16:30-22:00","website":"https://www.learneyindian.co.uk/","phone":"+44 1339 882859","addr:street":"The Square"}],
+["way-635008156",57.05165,-2.50572,{"name":"Tease Coffee Bar","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Sa 09:00-17:00","outdoor_seating":"yes","addr:street":"High Street","addr:housenumber":"17","addr:city":"Banchory"}]
+]

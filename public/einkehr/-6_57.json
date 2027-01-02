@@ -1,0 +1,19 @@
+[
+["node-10875600171",57.24612,-5.831,{"name":"Lean to Coffee","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Su 08:00-15:00","website":"https://leantocoffee.square.site/","phone":"+44 7478 556194","outdoor_seating":"yes","addr:street":"Ashaig","addr:housenumber":"8","addr:city":"Ashaig"}],
+["node-1747062027",57.44334,-5.80134,{"name":"The Walled Garden","amenity":"restaurant","opening_hours":"Tu-Sa 12:00-14:30, 18:00-20:00; Su 12:00-14:30"}],
+["node-1811163247",57.23957,-5.84465,{"name":"Red Skye Restaurant","amenity":"restaurant","opening_hours":"Mo-Sa 12:00-15:00, 17:30-21:00; Su 17:00-20:30","website":"https://redskyerestaurant.co.uk/"}],
+["node-1811201099",57.06957,-5.89715,{"name":"The Stables","amenity":"cafe","opening_hours":"Mo-Sa 09:30-16:00; Su 09:30-17:00"}],
+["node-3140558705",57.33972,-5.65056,{"name":"Gather and Graze","amenity":"restaurant","cuisine":"sandwich","opening_hours":"Mo-We 09:00-17:30; Th-Sa 09:00-21:00; Su off","website":"https://www.gatherandgrazeplockton.co.uk/","phone":"+44 7783 494143","diet:vegetarian":"limited","addr:street":"Harbour Street","addr:housenumber":"30","addr:city":"Plockton"}],
+["node-357632783",57.28059,-5.71534,{"name":"Hector's Bothy","amenity":"cafe","opening_hours":"Mo-Su 09:00-16:00; PH off","website":"https://www.hectorskyle.co.uk/","diet:vegetarian":"yes","outdoor_seating":"no","addr:street":"Station Road"}],
+["node-3713524451",57.194,-5.586,{"name":"The Wagon","amenity":"cafe","opening_hours":"Apr-Oct: 10:00-17:00; Nov-Mar: closed","website":"https://www.corraryfarm.co.uk/cafe.php"}],
+["node-4172925295",57.00627,-5.82893,{"name":"An Cala","amenity":"cafe","opening_hours":"Mo-Fr 09:00-17:00","addr:city":"Mallaig"}],
+["node-4174821390",57.00535,-5.82914,{"name":"The Cabin","amenity":"restaurant","opening_hours":"Th-Tu 12:00-18:00+"}],
+["node-4577289434",57.27842,-5.52053,{"name":"All the Goodness","amenity":"cafe","opening_hours":"May-Oct open","website":"https://allthegoodness.co.uk/","addr:street":"Aird Point","addr:city":"Ardelve, Kyle, Ross-Shire, Highland"}],
+["node-529808250",57.23857,-5.89877,{"name":"Gasta","amenity":"cafe","cuisine":"coffee_shop;pizza","opening_hours":"Mo-Su 12:00-21:00","website":"https://www.deligasta.co.uk/","phone":"+441471822646","addr:city":"Isle of Skye"}],
+["node-6778340762",57.31859,-5.681,{"name":"Croft Cafe","amenity":"cafe","opening_hours":"Mo-Su 08:00-20:00","phone":"+44 159 9544343","addr:city":"Duirinish"}],
+["node-6778342894",57.27986,-5.71378,{"name":"Waterside","amenity":"restaurant","cuisine":"seafood","opening_hours":"Mo-Sa 17:30-21:00","website":"http://www.watersideseafoodrestaurant.co.uk/","phone":"+44 159 9534813","addr:street":"Station Road","addr:city":"Kyle of Lochalsh"}],
+["node-8971500918",57.14402,-5.82044,{"name":"The Cafe @ An Crùbh","amenity":"cafe","opening_hours":"We-Su 10:00-16:00"}],
+["node-920599459",57.24296,-5.91465,{"name":"Cafe Sia","amenity":"restaurant","cuisine":"pizza;seafood","opening_hours":"Mo-Su 09:30-20:30","contact:website":"http://www.cafesia.co.uk/","contact:phone":"+44 1471 822616"}],
+["way-210480571",57.41877,-5.60296,{"name":"The Bealach Café & Gallery","amenity":"cafe","opening_hours":"Tu-Su 10:00-16:00","website":"https://www.thebealach.co.uk/","phone":"+44 1520 733436","outdoor_seating":"no","addr:city":"Tornapress"}],
+["way-258540532",57.23823,-5.89818,{"name":"The Coffee Bothy","amenity":"cafe","cuisine":"coffee_shop;sandwich;brunch","opening_hours":"Th-Mo 09:30-16:30","phone":"+44 1471 822228","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes","addr:city":"Broadford"}]
+]

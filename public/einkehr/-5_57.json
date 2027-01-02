@@ -1,0 +1,10 @@
+[
+["node-12093546944",57.02537,-4.8254,{"name":"Laggan Locks Take Away","amenity":"cafe","opening_hours":"Mo-Su 08:00-16:00","outdoor_seating":"no"}],
+["node-3057988940",57.18871,-4.77542,{"name":"Redburn Cafe & Gift Shop","amenity":"cafe","cuisine":"sandwich;toastie;fish_and_chips;soup;ice_cream;breakfast;coffee_shop","opening_hours":"Mar-Oct","phone":"+44 1320 340376","outdoor_seating":"yes"}],
+["node-4926288987",57.30515,-4.81162,{"name":"The Coach House cafe","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:00","phone":"+44 1456 415459","addr:street":"Tomich"}],
+["node-554245222",57.05218,-4.79677,{"name":"Loch Oich Food Co.","amenity":"cafe","opening_hours":"Mo-Fr 06:00-14:00","phone":"+44 1809 501246"}],
+["node-6328149279",57.14523,-4.68115,{"name":"Caledonian Canal Centre","amenity":"cafe","opening_hours":"PH,Mo-Su 09:00-17:00","outdoor_seating":"yes","addr:street":"Canal Side","addr:city":"Fort Augustus"}],
+["way-253434765",57.34408,-4.75937,{"name":"Bog Cotton Café","amenity":"cafe","opening_hours":"Th-Mo 08:00-15:00","phone":"+44 7534 161943"}],
+["way-273674888",57.2156,-4.62034,{"name":"Glen Rowan Cafe","amenity":"cafe","opening_hours":"Mo off; Tu-Sa 09:00-16:00; Su 10:00-16:00","outdoor_seating":"yes"}],
+["way-294300616",57.14583,-4.67459,{"name":"The Boathouse","amenity":"restaurant","opening_hours":"Mo-Su 12:00-21:00","phone":"+44 1320 366682"}]
+]

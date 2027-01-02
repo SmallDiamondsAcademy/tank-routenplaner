@@ -1,0 +1,21 @@
+[
+["node-10189004981",56.01326,-5.44572,{"name":"Lucy's at the Steamer Terminal","amenity":"restaurant","opening_hours":"Th-Sa 12:00-16:00, Su 10:00-16:00 open \"bakery and restaurant\"; Th-Sa 16:00-21:00, Su 16:00-17:00 open \"restaurant\" || We-Su 10:00-16:00 open \"bakery\"","website":"https://lucys-ardrishaig.co.uk/","phone":"+44 1852 500781","addr:street":"Pier Square"}],
+["node-10189004989",56.04447,-5.44186,{"name":"Salty Dog Cafe","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Tu-Th 10:00-16:00; Fr 10:00-15:30; Sa 09:30-15:30; Su 11:00-15:30"}],
+["node-11444703590",56.2298,-5.07376,{"name":"Samphire","amenity":"restaurant","cuisine":"seafood","opening_hours":"Tu-Sa 12:00-14:30,17:00-20:30; Su 12:00-14:30; Mo off","website":"https://samphireseafood.com/contact/","addr:street":"Arkland","addr:housenumber":"6A"}],
+["node-2840179077",56.41654,-5.47393,{"name":"Oban Chocolate Company","amenity":"cafe","cuisine":"cake;pancake;coffee_shop;ice_cream","opening_hours":"Mo-Su 10:00-17:00","website":"https://obanchocolate.co.uk/","phone":"+44 1631 566099","diet:vegetarian":"yes","diet:vegan":"yes","addr:street":"Corran Esplanade","addr:housenumber":"34"}],
+["node-4290989621",56.43016,-5.23841,{"name":"The Robin's Nest","amenity":"restaurant","cuisine":"regional","opening_hours":"Th-Su 10:00-16:00"}],
+["node-4881554722",56.45034,-5.42786,{"name":"Poppies","amenity":"restaurant","cuisine":"coffee_shop;sandwich","opening_hours":"08:30-16:00"}],
+["node-5073704813",56.41588,-5.47284,{"name":"Coast","amenity":"restaurant","cuisine":"fish;seafood","opening_hours":"Mo-Sa 12:00-14:00,17:30-21:00; Su 17:30-21:00","website":"http://www.coastoban.co.uk/","phone":"+44 1631 569900","addr:street":"George Street","addr:housenumber":"104","addr:city":"Oban"}],
+["node-5457666710",56.41164,-5.47122,{"name":"Kaina","amenity":"cafe","opening_hours":"Mo-Sa 10:00-16:00","outdoor_seating":"yes","addr:street":"Gibraltar Street","addr:city":"Oban"}],
+["node-5457666712",56.41214,-5.4728,{"name":"Café Shore","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Sa 08:00-16:00; Su 12:00-16:00","outdoor_seating":"yes"}],
+["node-5457666729",56.415,-5.4732,{"name":"Kronks","amenity":"cafe","opening_hours":"Mo-Su 08:00-16:00","outdoor_seating":"yes","addr:street":"Stafford Street","addr:housenumber":"7","addr:city":"Oban"}],
+["node-5466879522",56.41617,-5.47289,{"name":"Oban Fish & Chips","amenity":"restaurant","opening_hours":"Mo-Su 12:00-21:00","addr:street":"George Street","addr:housenumber":"116","addr:city":"Oban"}],
+["node-7037231097",56.41197,-5.47155,{"name":"Roxy's","amenity":"cafe","opening_hours":"Tu-Sa 09:00-16:30","addr:street":"Argyll Square","addr:housenumber":"7"}],
+["node-7290055500",56.41377,-5.4721,{"name":"Spice World","amenity":"restaurant","cuisine":"chinese;asian;thai;curry;indian","opening_hours":"Mo-Sa 09:00-17:30; Su 10:00-17:00","outdoor_seating":"no","addr:street":"George Street","addr:housenumber":"28","addr:city":"Oban"}],
+["node-7302340362",56.40964,-5.47195,{"name":"Oban Tesco Cafe","amenity":"cafe","cuisine":"fast_food;coffee;tea;breakfast;sandwich","opening_hours":"Mo-Su 08:00-17:00","outdoor_seating":"no","addr:street":"Lochavullin Drive"}],
+["node-9039145179",56.41475,-5.47247,{"name":"Hinba Coffee Roasters","amenity":"cafe","opening_hours":"Mo-Su 09:00-16:00","website":"https://hinba.co.uk","addr:street":"George Street","addr:housenumber":"62","addr:city":"Oban"}],
+["way-223710035",56.00811,-5.32188,{"name":"The Oystercatcher","amenity":"restaurant","opening_hours":"Th-Mo 12:00-22:00","website":"http://www.theoystercatcher.co.uk/","outdoor_seating":"yes"}],
+["way-299669544",56.41729,-5.47294,{"name":"Taj Mahal","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Su 12:00-14:00, 17:30-23:30","contact:phone":"+44 1631 566400","addr:street":"George Street","addr:housenumber":"146"}],
+["way-365480942",56.23087,-5.07285,{"name":"Brambles","amenity":"cafe","opening_hours":"PH,Mo-Su 07:30-11:00,12:00-17:00","addr:street":"Main Street West","addr:housenumber":"4a"}],
+["way-509252959",56.0439,-5.44097,{"name":"Riverside Café","amenity":"cafe","opening_hours":"Mo-Sa 06:30-14:00","website":"https://www.riversidefillingstation.co.uk/cafe/","addr:street":"Oban Road","addr:city":"Lochgilphead"}]
+]

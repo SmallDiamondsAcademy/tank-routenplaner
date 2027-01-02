@@ -1,0 +1,11 @@
+[
+["node-12952679818",53.31372,0.28375,{"name":"Seven Districts Coffee","amenity":"cafe","opening_hours":"Su 09:30-16:00; Mo-Sa 09:00-16:00","addr:street":"York Road","addr:city":"Mablethorpe"}],
+["node-13371616965",53.1409,0.32621,{"name":"Arnolds Diner","amenity":"restaurant","cuisine":"diner","opening_hours":"Mo-Su 08:00-15:00","phone":"+44 1754612244","addr:street":"Heath Road","addr:city":"Skegness"}],
+["node-5752713275",53.17366,0.09691,{"name":"Deli-Elleven","amenity":"cafe","opening_hours":"Mo,We-Sa 08:30-16:00; Tu08:03-15:00","phone":"+44 1790 755 669","outdoor_seating":"no","addr:street":"Market Street","addr:housenumber":"11","addr:city":"Spilsby"}],
+["node-8955378906",53.34041,0.26324,{"name":"Mable's Tea Room","amenity":"cafe","cuisine":"tea;coffee;sandwich;pizza;cake;salad;dessert;soup;high_tea;cocktails;mocktails;jacket_potato;hot_food;toasted_sandwich;lincoln_tea;baguettes;cheese_cake;soft_drinks","opening_hours":"Tu-Sa 10:30-16:00","website":"https://www.mablestearoom.co.uk/","phone":"+44 7348 737176","outdoor_seating":"yes","addr:street":"Victoria Road","addr:housenumber":"33","addr:city":"Mablethorpe"}],
+["node-9044119699",53.15036,0.34798,{"name":"Cafe Stoked","amenity":"cafe","opening_hours":"We 17:00-21:00; Sa 12:00-18:00; Su 12:00-16:00","addr:street":"Sea View Pullover","addr:city":"Skegness"}],
+["node-9071921999",53.15012,0.33755,{"name":"Aroma","amenity":"restaurant","cuisine":"italian","opening_hours":"Mo-Su 17:00-22:00","addr:street":"Burgh Road","addr:housenumber":"17","addr:city":"Skegness"}],
+["node-9999741167",53.26548,0.1836,{"name":"Sail Shed Cafe","amenity":"cafe","cuisine":"coffee_shop;sandwich","opening_hours":"Th-Su 09:00-17:00","outdoor_seating":"yes","addr:street":"East Street","addr:housenumber":"32","addr:city":"Alford"}],
+["way-127571987",53.312,0.28001,{"name":"Waldos","amenity":"restaurant","opening_hours":"Tu-Sa 11:30-19:00","addr:street":"High Street","addr:housenumber":"37","addr:city":"Mablethorpe"}],
+["way-224025686",53.28231,0.30995,{"name":"The Vista at The Boatshed","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:00","phone":"+44 1507 490 805","addr:street":"Sea Lane","addr:city":"Alford"}]
+]

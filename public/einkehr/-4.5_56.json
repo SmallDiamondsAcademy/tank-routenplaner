@@ -1,0 +1,16 @@
+[
+["node-10814728036",56.04515,-4.37241,{"name":"The Kitchen Window","amenity":"cafe","opening_hours":"Tu-Su 10:00-17:00","addr:street":"Balfron Road","addr:housenumber":"5"}],
+["node-10814728038",56.0336,-4.38684,{"name":"Eatery","amenity":"cafe","opening_hours":"09:30-16:30"}],
+["node-12174642077",56.0287,-4.38077,{"name":"Turnip the Beet","amenity":"restaurant","opening_hours":"Mo-Sa 09:00-17:00; Su 09:00-16:00","website":"https://www.turnipthebeet.co.uk/","phone":"+447572095132"}],
+["node-12949390211",56.11526,-4.29278,{"name":"Coffee Kiln Cafe","amenity":"cafe","opening_hours":"Mo-Fr 09:00-16:00; Sa 09:00-21:00; Su 10:00-16:00"}],
+["node-1310782059",56.24456,-4.21917,{"name":"Chinese Village","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo-Th,Su 12:00-14:00,16:30-22:00; Fr-Sa 12:00-14:00,16:30-22:30","phone":"+44 1877 331221","addr:street":"Leny Road","addr:housenumber":"10","addr:city":"Callander"}],
+["node-1311335835",56.24463,-4.21746,{"name":"The Old Bank","amenity":"restaurant","opening_hours":"Apr-Oct Mo-Sa 10:00-18:30; Nov-Mar Mo-Fr 10:00-16:30; Nov-Mar Sa 10:00-18:30; Su 11:00-18:30","phone":"+44 187 7330651","addr:street":"Main Street","addr:housenumber":"5","addr:city":"Callander"}],
+["node-1313005748",56.24352,-4.21339,{"name":"Atrium","amenity":"restaurant","opening_hours":"Mo-Sa 09:00-17:00; Su 10:30-17:00","phone":"+44 187 7332613","addr:street":"Main Street","addr:housenumber":"79 - 81","addr:city":"Callander"}],
+["node-1454155519",56.07516,-4.3964,{"name":"Soup Dragon Cafe","amenity":"cafe","opening_hours":"10.00 - 1700 (some variations, check before travel)","phone":"+44 1360 440756","outdoor_seating":"yes","addr:street":"Balfunning, Balfron Station","addr:city":"By Glasgow"}],
+["node-5005663894",56.06993,-4.33612,{"name":"Doyles","amenity":"cafe","opening_hours":"Tu-Th 10:00-16:30; Fr 10:00-21:30; Sa 10:00-15:00","outdoor_seating":"yes","addr:street":"Buchanan Street","addr:housenumber":"78-80","addr:city":"Glasgow"}],
+["node-5187005061",56.24377,-4.21431,{"name":"Ancaster Coffee","amenity":"cafe","opening_hours":"Mo-Su 10:30-17:00","outdoor_seating":"yes","addr:street":"Ancaster Square North","addr:housenumber":"2A","addr:city":"Callander"}],
+["node-5489735982",56.18955,-4.05216,{"name":"Buttercup Cafe","amenity":"cafe","opening_hours":"Mo-Fr 09:00-16:00; Sa 09:00-16:00; Su 10:00-16:00","outdoor_seating":"yes","addr:street":"Main Street","addr:housenumber":"7","addr:city":"Doune"}],
+["node-5906810944",56.24335,-4.2146,{"name":"Pips Coffee House","amenity":"cafe","cuisine":"regional;breakfast","opening_hours":"Mo,We-Sa 09:00-16:00; Tu off; Su 10:00-16:00","outdoor_seating":"no","addr:street":"Ancaster Square","addr:housenumber":"21 - 23","addr:city":"Callander"}],
+["node-9388927746",56.17858,-4.38241,{"name":"The Station","amenity":"cafe","cuisine":"coffee_shop;sandwich","opening_hours":"09:30-17:00","website":"https://www.goaberfoyle.co.uk/food-drink/station-cafe/"}],
+["node-9939740387",56.22963,-4.36379,{"name":"Brig o' Turk Tearoom","amenity":"cafe","opening_hours":"Mo 10:00-16:00; Fr 10:30-16:00; Sa-Su 10:00-17:00","contact:website":"https://brigoturktearoom.com/","diet:vegetarian":"only","diet:vegan":"yes","outdoor_seating":"yes","addr:city":"Brig o' Turk"}]
+]

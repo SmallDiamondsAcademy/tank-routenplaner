@@ -1,0 +1,10 @@
+[
+["node-1243634396",53.2925,-4.58881,{"name":"Coffee Cups","amenity":"cafe","opening_hours":"Mo-Su 11:00-16:00","diet:vegetarian":"yes","diet:vegan":"no"}],
+["node-2328309805",53.30512,-4.69096,{"name":"South Stack Cafe","amenity":"cafe","opening_hours":"PH,Mo-Su 10:00-17:00","addr:street":"South Stack Road"}],
+["node-765355723",53.37166,-4.55573,{"name":"Wavecrest Cafe","amenity":"cafe","opening_hours":"Th-Su 10:30-17:00","website":"https://www.wavecrestcafe.co.uk/wavecrestcafe/Welcome.html","addr:city":"Church Bay"}],
+["way-160095803",53.31273,-4.63323,{"name":"Empire Cinema","amenity":"cinema","website":"https://holyheadcinema.co.uk","addr:street":"Stanley Street","addr:housenumber":"39","addr:city":"Holyhead"}],
+["way-367503317",53.28062,-4.6196,{"name":"The Ocean's Edge Restaurant","amenity":"restaurant","opening_hours":"Mo-Sa 11:00-23:00; Su 11:00-22:30","website":"https://www.oceansedgerestaurant.co.uk/","outdoor_seating":"yes"}],
+["way-404684899",53.31681,-4.63559,{"name":"Harbourfront Bistro","amenity":"restaurant","opening_hours":"We-Su 10:00-20:30","website":"http://www.harbourfrontbistro.co.uk","addr:street":"Newry Beach","addr:city":"Holyhead"}],
+["way-491357525",53.28423,-4.56319,{"name":"Catch 22","amenity":"restaurant","opening_hours":"We-Fr 10:30-14:00,17:00-21:00; Sa 10:30-14:30,17:00-21:00; Su 10:30-20:00","website":"https://www.catch22anglesey.co.uk/","phone":"+44 1407 238220","addr:street":"London Road","addr:city":"Holyhead"}],
+["way-793320574",53.30951,-4.63859,{"name":"Ucheldre Cafe","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Sa 10:00-17:00","outdoor_seating":"yes"}]
+]

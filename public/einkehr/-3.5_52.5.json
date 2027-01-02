@@ -1,0 +1,15 @@
+[
+["node-14323727029",52.63222,-3.15021,{"name":"The Fuel Stop Cafe","amenity":"cafe","opening_hours":"We-Su 09:30-16:00","website":"https://thefuelstopcafe.co.uk"}],
+["node-14518787181",52.96969,-3.16986,{"name":"Anna's Bakery","amenity":"cafe","cuisine":"ukrainian;georgian","opening_hours":"Mo off; Tu-Th 08:00-17:00; Fr-Sa 08:00-19:00; Su 09:00-16:00","website":"https://annasbakery.uk","phone":"+44 7384 341180","addr:street":"Oak Street","addr:housenumber":"7","addr:city":"Llangollen"}],
+["node-2283017699",52.86077,-3.05486,{"name":"Attfield Theatre","amenity":"theatre","website":"https://www.attfieldtheatre.co.uk/"}],
+["node-2466658940",52.93534,-3.0898,{"name":"Courtyard Tea-Room","amenity":"cafe","opening_hours":"Mo-Su 10:00-17:00"}],
+["node-5312360794",52.96958,-3.16937,{"name":"Laura's Tea Room","amenity":"cafe","opening_hours":"Mo,Su 10:00-16:00,17:30-22:00; Tu off; We-Sa 10:00-16:00","addr:street":"Oak Street","addr:housenumber":"3","addr:city":"Llangollen"}],
+["node-808439748",52.92027,-3.04303,{"name":"The Lord Moreton","amenity":"restaurant","opening_hours":"Closed","addr:street":"Gledrid","addr:city":"Chirk"}],
+["node-9945339049",52.93224,-3.05695,{"name":"Teddy Bears Tearoom","amenity":"cafe","opening_hours":"Mo-Fr 09:00-16:00; Sa 09:00-14:00; Su 09:00-17:00","phone":"+441691 773373","outdoor_seating":"no"}],
+["way-1222303272",52.96957,-3.17009,{"name":"Dee Pizza","amenity":"restaurant","cuisine":"pizza","opening_hours":"Tu-Th,Su 16:00-24:00; Fr-Sa 16:00-01:00; PH closed","phone":"+44 1978 869156","addr:street":"Oak Street","addr:housenumber":"4","addr:city":"Llangollen"}],
+["way-1223949077",52.9662,-3.16569,{"name":"Stables Tea Room","amenity":"cafe","opening_hours":"Mo-Su,PH 11:00-04:00"}],
+["way-1245659274",52.81744,-3.02591,{"name":"Canal Central","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Fr-Su 10:00-16:00","website":"http://www.canalcentral.uk/","addr:street":"Maesbury Marsh","addr:city":"Oswestry"}],
+["way-241617444",52.96865,-3.1699,{"name":"Rani Kitche","amenity":"restaurant","cuisine":"indian","opening_hours":"Mo-Th,Su 17:00-22:30; Fr-Sa 17:00-23:00","website":"https://www.ranikitchen.co.uk","phone":"+44 1978 860610","addr:street":"Victoria Square Berwyn Street","addr:housenumber":"4-5","addr:city":"Llangollen"}],
+["way-769651566",52.9147,-3.04798,{"name":"The Holroyd Community Theatre","amenity":"theatre","website":"https://www.theholroyd.com","addr:city":"Weston Rhyn"}],
+["way-771920433",52.78083,-3.08905,{"name":"Village Pantry","amenity":"cafe","opening_hours":"Mo-Fr 08:00-14:00; Sa 09:00-14:00","phone":"+44 1691 839927"}]
+]

@@ -1,0 +1,5 @@
+[
+["node-12135500076",59.34698,-2.96609,{"name":"Wheeling Steen Gallery","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Tu,Su off; We-Sa 12:00-17:00","phone":"+44 1857 677292"}],
+["node-5485845437",59.31671,-2.97625,{"name":"Jack’s Chippy","amenity":"restaurant","cuisine":"fish;regional;seafood","opening_hours":"We, Sa 16:30-19:30","website":"http://www.pierowal-fish.co.uk","phone":"+44 1857 677471"}],
+["way-968580047",59.31158,-2.98204,{"name":"Saintear","amenity":"cafe","cuisine":"coffee_shop;sandwich;pizza","opening_hours":"Mo,Tu,Su 12:00-16:00, Fr,Sa 12:00-15:00,17:30-19:30","contact:phone":"+44 7825 017124","addr:city":"Westray"}]
+]

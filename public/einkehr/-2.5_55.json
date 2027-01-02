@@ -1,0 +1,5 @@
+[
+["way-178192827",55.1439,-2.25014,{"name":"Carriages Tea Room","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:30","website":"https://www.bellingham-heritage.org.uk/pages/visit-us.php","phone":"+44 1434 221151","addr:street":"Station Yard","addr:city":"Hexham"}],
+["way-178210988",55.14408,-2.25417,{"name":"Lunch in Bellingham","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Fr 07:00-17:00; Sa,Su 08:00-14:00","addr:street":"Parkside Place","addr:city":"Hexham"}],
+["way-491065601",55.01251,-2.02158,{"name":"Errington Coffee House","amenity":"cafe","opening_hours":"10:00-17:00 \"summer\"; 10:00-16:00 \"winter\"","outdoor_seating":"yes","addr:city":"Corbridge"}]
+]

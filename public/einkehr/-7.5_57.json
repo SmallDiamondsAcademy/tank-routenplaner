@@ -1,0 +1,6 @@
+[
+["node-11895741771",57.00126,-7.42383,{"name":"Gàradh a’ Bhàgh a’ Tuath","amenity":"cafe","opening_hours":"Mo 11:00-15:00; Tu-Fr 09:30-15:00","website":"https://www.garadh.co.uk/cafe/","outdoor_seating":"yes"}],
+["node-5254880101",57.48669,-7.24027,{"name":"Scandinavian Bakery Cafe","amenity":"cafe","opening_hours":"Tu,Th,Fr 11:00-13:30; We 11:00-18:00"}],
+["way-531565600",57.47283,-7.37868,{"name":"Stepping Stone Restaurant","amenity":"restaurant","opening_hours":"We-Sa 11:00-20:00; Su 12:00-18:00","outdoor_seating":"yes","addr:city":"Isle of Benbecula"}],
+["way-715371336",57.10321,-7.35629,{"name":"Kilbride Cafe","amenity":"cafe","opening_hours":"Mo-Th,Sa 08:00-15:30; Fr 08:00-13:00; Su 11:00-15:00","website":"https://kilbride-cafe-south-uist.business.site","addr:city":"Isle of South Uist"}]
+]

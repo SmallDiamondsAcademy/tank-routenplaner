@@ -1,0 +1,7 @@
+[
+["node-11954046048",57.85692,-6.64228,{"name":"Eilean Glas Coffee Shop","amenity":"cafe","opening_hours":"May-Sep: Mo-Su 11:00-18:00","outdoor_seating":"yes"}],
+["node-2896281707",57.89781,-6.79892,{"name":"Iasg Seafood Restaurant","amenity":"restaurant","cuisine":"seafood","opening_hours":"We-Sa 17:00-21:00","phone":"+44 1859 502404","outdoor_seating":"yes","addr:street":"Pier Road","addr:city":"Isle of Harris"}],
+["node-5594620956",57.87336,-6.69914,{"name":"North Harbour Bistro","amenity":"restaurant","cuisine":"seafood","opening_hours":"Mo-Fr 12:00-13:30,17:00-20:00","website":"https://www.northharbourbistro.co.uk/","phone":"+44 1859 501337"}],
+["node-9918351546",57.90006,-6.78655,{"name":"Flavour","amenity":"restaurant","opening_hours":"We-Sa 19:00-22:00","website":"https://flavour.scot/","addr:street":"Iomairt an obain","addr:housenumber":"Unit 1","addr:city":"Tarbert"}],
+["node-997734453",57.81445,-6.85269,{"name":"Skoon Gallery & Studio","amenity":"cafe","opening_hours":"Tu-Sa 10:00-16:30","website":"https://www.skoon.com/","addr:street":"Geocrab","addr:housenumber":"4","addr:city":"Isle of Harris"}]
+]

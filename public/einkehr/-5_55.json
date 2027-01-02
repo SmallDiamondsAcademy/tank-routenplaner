@@ -1,0 +1,14 @@
+[
+["node-10773007754",55.46373,-4.6332,{"name":"Narture","amenity":"cafe","opening_hours":"We-Sa 09:00-15:00","outdoor_seating":"yes","addr:street":"Cathcart Street","addr:housenumber":"3","addr:city":"Ayr"}],
+["node-11079283469",55.24294,-4.85535,{"name":"Maly's Cafe","amenity":"cafe","opening_hours":"We-Mo 09:00-18:00","phone":"+441465236009","outdoor_seating":"no","addr:street":"Dalrymple Street","addr:housenumber":"13","addr:city":"Girvan"}],
+["node-1125627092",55.45711,-4.62945,{"name":"The Drunken Coo","amenity":"restaurant","opening_hours":"Mo-Tu off; We-Su 16:00-01:00","addr:street":"Beresford Terrace","addr:housenumber":"22","addr:city":"Ayr"}],
+["node-2239285007",55.43282,-4.63298,{"name":"Poet's Corner","amenity":"cafe","opening_hours":"Mo-Th 08:00-15:30; Fr,Sa 08:00-17:00; Su 10:00-17:00","addr:street":"Alloway","addr:housenumber":"31","addr:city":"Ayr"}],
+["node-253868999",55.07541,-4.55287,{"name":"Glentrool Visitor Centre","amenity":"cafe","opening_hours":"10:30-16:30"}],
+["node-3642798041",55.45789,-4.63197,{"name":"LA Bowl","leisure":"bowling_alley","sport":"10pin","website":"https://www.jedibowling-proshop.co.uk","phone":"+44 1292 611511","addr:street":"Miller Road","addr:city":"Ayr"}],
+["node-3650241258",55.46535,-4.63538,{"name":"Lychees Ayr","amenity":"restaurant","cuisine":"chinese","opening_hours":"We,Th 12:00-14:00,17:00-22:00; Fr,Sa 12:00-22:00; Su 14:30-22:00","phone":"+44 1292 288565","addr:street":"South Harbour Street","addr:housenumber":"42","addr:city":"Ayr"}],
+["node-662813786",55.45597,-4.59079,{"name":"Dobbies Cafe","amenity":"cafe","opening_hours":"09:00-17:30","outdoor_seating":"yes"}],
+["node-890860954",55.42741,-4.63439,{"name":"R.B.B.M. restaurant","amenity":"restaurant","opening_hours":"Mo-Su 10:00-17:00"}],
+["node-9938765496",55.34578,-4.61803,{"name":"Kirkmichael Arms","amenity":"restaurant","opening_hours":"Mo-Su 12:00-21:00","website":"https://www.kirkmichaelarms.co.uk","phone":"+44 1655 750200","addr:street":"Straiton Road, Kirkmichael, South Ayrshire, KA19 7PH","addr:housenumber":"3-5"}],
+["way-358897312",55.47593,-4.58777,{"name":"Gro Coffee","amenity":"cafe","opening_hours":"Mo-Su 09:00-22:00","outdoor_seating":"yes","addr:street":"Highfield Drive","addr:housenumber":"4","addr:city":"Ayr"}],
+["way-359183837",55.4614,-4.63158,{"name":"Gaiety Theatre","amenity":"theatre","website":"https://www.ayrgaiety.co.uk/","phone":"+44 1292 288235","addr:street":"Carrick Street","addr:city":"Ayr"}]
+]

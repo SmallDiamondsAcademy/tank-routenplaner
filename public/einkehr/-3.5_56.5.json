@@ -1,0 +1,8 @@
+[
+["node-13568382601",56.59253,-3.33859,{"name":"Adventure Into Books Café","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Tu-Sa 10:00-17:00","addr:street":"Allan Street","addr:housenumber":"12","addr:city":"Blairgowrie"}],
+["node-13917963823",56.62389,-3.23089,{"name":"Alyth Cyclery","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Th-Mo 10:00-17:00","outdoor_seating":"yes","addr:street":"Commercial Street","addr:city":"Alyth"}],
+["node-4946942889",56.52828,-3.46605,{"name":"Uisge","amenity":"restaurant","opening_hours":"Mo-Fr 12:00-20:45; Sa, Su 10:00-20:45","website":"https://uisge-murthly.co.uk/","phone":"+44 1738 710 836","addr:street":"Station Road","addr:city":"Perth"}],
+["way-31307366",56.6719,-3.20297,{"name":"Peel Farm","amenity":"cafe","opening_hours":"Mo-Su 09:00-17:00","diet:vegetarian":"yes","diet:vegan":"no"}],
+["way-442247044",56.75555,-3.40371,{"name":"Glenshee Pottery","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:00"}],
+["way-64303280",56.59254,-3.33463,{"name":"Little's Restaurant","amenity":"restaurant","opening_hours":"Tu-Th 16:00-21:30; Fr-Sa 12:00-14:30, 18:00-21:30","website":"http://www.littlesrestaurant.co.uk/","phone":"+44 1250 875358","addr:street":"Riverside Road","addr:city":"Blairgowrie"}]
+]

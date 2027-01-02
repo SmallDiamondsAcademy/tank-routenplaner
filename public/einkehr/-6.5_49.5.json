@@ -1,0 +1,6 @@
+[
+["node-380752602",49.91454,-6.3163,{"name":"Hugh Street Cafe","amenity":"cafe","opening_hours":"Mo-Sa 09:00-16:00","website":"https://www.hughstreetcafe.co.uk/","phone":"+44 1720 422734","outdoor_seating":"no","addr:street":"Hugh Street","addr:city":"Hugh Town"}],
+["node-502993491",49.94647,-6.33308,{"name":"Garden Café & Shop","amenity":"cafe","opening_hours":"Mo-Su,PH 10:00-16:00","outdoor_seating":"yes"}],
+["way-112445637",49.92413,-6.30882,{"name":"Juliet's Garden Restaurant & Bar","amenity":"restaurant","opening_hours":"10:00-17:00","contact:website":"https://www.julietsgardenrestaurant.co.uk/","contact:phone":"+44 1720 422228","outdoor_seating":"yes"}],
+["way-992434247",49.91466,-6.31422,{"name":"Ned & Fin's","amenity":"cafe","cuisine":"coffee_shop;sausage_rolls_&_hom_made_various","opening_hours":"09:30 - 16:00","outdoor_seating":"yes","addr:street":"The Parade","addr:city":"Hugh Town"}]
+]

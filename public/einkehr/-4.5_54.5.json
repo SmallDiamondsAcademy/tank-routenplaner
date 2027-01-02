@@ -1,0 +1,6 @@
+[
+["node-11078630441",54.88133,-4.18595,{"name":"The Crafty Crow","amenity":"cafe","opening_hours":"We-Sa 10:00-15:30,17:00-20:30","website":"https://thecraftycrow.co.uk/","phone":"+441557 814000","outdoor_seating":"yes","addr:street":"High Street","addr:city":"Gatehouse of Fleet"}],
+["node-6907165784",54.95905,-4.48317,{"name":"Brew Ha Ha","amenity":"cafe","opening_hours":"Mo-Su 09:00-17:00","addr:street":"Victoria Street","addr:housenumber":"48","addr:city":"Newton Stewart"}],
+["way-436252659",54.78912,-4.36919,{"name":"The Hive","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:30","addr:street":"South Crescent","addr:housenumber":"11","addr:city":"Garlieston"}],
+["way-463105908",54.76138,-4.46242,{"name":"Swallow Theatre","amenity":"theatre","website":"https://www.swallowtheatre.co.uk/","addr:street":"Moss Park","addr:city":"Ravenstone, Whithorn, Newton Stewart"}]
+]

@@ -1,0 +1,5 @@
+[
+["node-5063512074",57.68813,-2.92965,{"name":"The Bijou by the Sea","amenity":"cafe","cuisine":"regional","opening_hours":"Mo-Su 09:00-16:30","outdoor_seating":"yes","addr:street":"Great Eastern Road","addr:city":"Buckie"}],
+["node-9196029649",57.6639,-2.52152,{"name":"Cherry Tree cafe & bistro","amenity":"cafe","opening_hours":"Mo-Sa 08:15-15:00","website":"https://www.facebook.com/p/Cherry-Tree-cafe-bistro-100083160857204?_rdr","phone":"+44 1261 498070","addr:street":"Low Street","addr:housenumber":"26","addr:city":"Banff"}],
+["way-397265259",57.68471,-2.69176,{"name":"Port House Cafe","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"11:00-16:00","addr:street":"Shorehead","addr:housenumber":"10B","addr:city":"Banff"}]
+]

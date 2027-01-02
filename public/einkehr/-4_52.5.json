@@ -1,0 +1,16 @@
+[
+["node-10958130754",52.56816,-3.91418,{"name":"Caffi Tŷ Maenan","amenity":"cafe","opening_hours":"Apr-Sep 10:00 - 17:00; Sep-Dec 10:00 - 16:00","website":"https://www.dyfiospreyproject.com/","phone":"+44 1654 645184","outdoor_seating":"yes","addr:street":"Derwenlas","addr:city":"Machynlleth Powys"}],
+["node-11181848975",52.59069,-3.85159,{"name":"Hermit Crab Coffee","amenity":"cafe","cuisine":"cake;coffee_shop;regional;tea","opening_hours":"Mo-Su 08:00-14:00","diet:vegetarian":"yes","diet:vegan":"yes","outdoor_seating":"yes"}],
+["node-12872668939",52.90637,-3.60404,{"name":"Woody's","amenity":"cafe","opening_hours":"Mo-Su 10:00-18:00+","diet:vegetarian":"no"}],
+["node-12872688445",52.85603,-3.66408,{"name":"Station Café","amenity":"cafe","opening_hours":"Tu-Th,Sa,Su,PH 10:00-16:30","diet:vegetarian":"yes"}],
+["node-13045888719",52.90074,-3.61381,{"name":"Caffi  Pererin","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:00"}],
+["node-13146832707",52.59047,-3.85257,{"name":"Siop Coffi Mandy’s Coffee Shop","amenity":"cafe","opening_hours":"Mo-Sa 09:00-15:30; Su off","phone":"+44 1654701606"}],
+["node-2940778752",52.51262,-3.97556,{"name":"Siop a Chaffi Cymunedol Cletwr","amenity":"cafe","opening_hours":"9.30 - 16:00  Shop open to 17:30.","website":"https://cletwr.com/","outdoor_seating":"yes","addr:street":"North Road","addr:city":"Tre'r Ddôl, Machynlleth"}],
+["node-3677264869",52.65398,-3.84919,{"name":"The Corris Café","amenity":"cafe","cuisine":"regional;coffee_shop;sandwich;burger;ice_cream","opening_hours":"Mo-Su 10:00-17:00","website":"https://www.corriscraftcentre.co.uk/Where-to-Eat/","phone":"+44 1654 761437","outdoor_seating":"yes","addr:city":"Corris Uchaf"}],
+["node-5176073221",52.5909,-3.85345,{"name":"The Royal House","amenity":"cafe","cuisine":"cake;sandwich;coffee_shop","opening_hours":"Tu-Fr 10:00-14:00; Sa 10:00-14:00,15:00-21:00; Su,Mo off","diet:vegan":"yes","addr:street":"Heol Pen'Rallt","addr:housenumber":"13"}],
+["node-5414194222",52.98562,-3.9652,{"name":"Lakeside Cafe","amenity":"cafe","cuisine":"diner","opening_hours":"Mo-Th 09:00-16:00; Fr-Su 09:00-21:00","addr:street":"Y Fuddau","addr:city":"Blaenau Ffestiniog"}],
+["way-1140616641",52.75672,-3.9133,{"name":"Mawddach Pizza Napoletana","amenity":"restaurant","cuisine":"pizza;welsh;british","opening_hours":"Th 16:00-22:00,Fr-Sa 16:00-21:00","phone":"+44 1341 421752","diet:vegetarian":"yes","diet:vegan":"yes","addr:street":"Pen Y Garnedd","addr:city":"Dolgellau"}],
+["way-157072337",52.90987,-3.59795,{"name":"Old Wives' Tales","amenity":"restaurant","opening_hours":"Tu-Sa 17:00-21:00+","diet:vegetarian":"yes","diet:vegan":"yes"}],
+["way-230557531",52.99376,-3.94043,{"name":"Y Pafiliwn","amenity":"cafe","opening_hours":"Mo off; Tu off; We-Sa 09:00-16:00; Su 12:00-15:00","phone":"+44 1766 549888","addr:city":"Blaenau Ffestiniog"}],
+["way-565087611",52.51174,-3.97685,{"name":"The Wildfowler","amenity":"restaurant","cuisine":"pub","opening_hours":"Mo-Su 12:00-14:00, 17:45-22:30","phone":"+44 1970 832000","outdoor_seating":"yes","addr:city":"Tre'r Ddôl"}]
+]

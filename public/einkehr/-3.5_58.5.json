@@ -1,0 +1,11 @@
+[
+["node-4257541389",58.96444,-3.29679,{"name":"Adams Place","amenity":"restaurant","cuisine":"seafood;steak_house","opening_hours":"We-Su; Mo-Tu closed","website":"https://www.facebook.com/profile.php?id=100088193471045","phone":"+44 7341 829553","outdoor_seating":"no","addr:street":"Ferry Road","addr:housenumber":"20","addr:city":"Stromness"}],
+["node-427783291",58.9632,-3.29792,{"name":"Stromness + Parish Eventide Club","amenity":"cafe","opening_hours":"Mo-Su 11:00-16:00; Th, Su 16:00-19:00; Fr, Sa 16:00-20:00","addr:street":"Victoria Street","addr:housenumber":"20","addr:city":"Stromness"}],
+["node-7939598731",58.96443,-3.297,{"name":"Julia's The Shed","amenity":"cafe","opening_hours":"Mo-Su 10:00-16:00","diet:vegetarian":"yes","outdoor_seating":"yes"}],
+["node-9515009906",58.96127,-3.29989,{"name":"Flori","amenity":"cafe","cuisine":"coffee_shop;sandwich;salad","opening_hours":"We-Sa 10:00-15:00","outdoor_seating":"yes","addr:street":"Graham Place","addr:housenumber":"23","addr:city":"Stromness"}],
+["node-9825151839",58.62754,-3.17385,{"name":"Annie's Bakery","amenity":"cafe","opening_hours":"We-Fr,Su 10:00-14:00","phone":"+44 1955 611497"}],
+["way-118168184",58.91593,-3.31937,{"name":"Beneth'ill Cafe","amenity":"cafe","opening_hours":"PH,Mo-Su 10:00-18:00"}],
+["way-145796831",58.64369,-3.07037,{"name":"Café Groats","amenity":"cafe","opening_hours":"Mo-Su,PH 09:30-17:00"}],
+["way-288822568",58.9618,-3.29957,{"name":"Vintage Paper Co café","amenity":"cafe","opening_hours":"Tu-Sa 09:30-16:00","addr:street":"Victoria Street","addr:housenumber":"97,99"}],
+["way-852074736",58.95534,-3.00777,{"name":"The Foveran","amenity":"restaurant","cuisine":"regional","opening_hours":"Mo-Su 18:00-23:00","website":"https://www.thefoveran.com/","phone":"+44 1856 872389","addr:street":"Scapa Brae","addr:city":"St Ola, Kirkwall"}]
+]

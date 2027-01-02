@@ -1,0 +1,8 @@
+[
+["node-1037256808",54.84044,-5.11663,{"name":"Connor’s Restaurant","amenity":"restaurant","opening_hours":"Su-Tu 12:30-19:45; Fr-Sa 12:30-20:45","phone":"+44 1776 810314","outdoor_seating":"yes","addr:street":"South Crescent","addr:housenumber":"1","addr:city":"Portpatrick"}],
+["node-5802501671",54.90463,-5.03022,{"name":"Fig & Olive","amenity":"cafe","opening_hours":"Mo-Sa 09:30-16:30; Su 10:00-14:00","website":"https://www.figandolivecafe.co.uk/","phone":"+44 1776 700 099","addr:street":"George Street","addr:housenumber":"99","addr:city":"Stranraer"}],
+["node-8916905262",54.84025,-5.11682,{"name":"The Boardwalk","amenity":"cafe","opening_hours":"Su-Th 12:00-18:30; Fr-Sa 12:00-20:30","phone":"+44 1776 810969","outdoor_seating":"yes","addr:street":"South Crescent","addr:city":"Portpatrick"}],
+["node-8944805652",54.90474,-5.02612,{"name":"D'nisi","amenity":"cafe","opening_hours":"Mo-Fr 08:30-16:30; Sa 08:30-17:00; Su 10:00-16:30","website":"https://dnisi.com","phone":"+44 1776 702123","outdoor_seating":"yes","addr:street":"Charlotte Street","addr:housenumber":"62-64","addr:city":"Stranraer"}],
+["node-8952359824",54.90336,-5.02394,{"name":"Lando's","amenity":"restaurant","cuisine":"italian","opening_hours":"We-Su 16:30-20:00","website":"https://landos-restaurant.business.site/","phone":"+44 1776 702020","addr:street":"Hanover Street","addr:housenumber":"41","addr:city":"Stranraer"}],
+["way-1127525746",54.84189,-5.11641,{"name":"Port Pantry","amenity":"cafe","opening_hours":"09:30-16:30","phone":"+44 1776 810655","addr:street":"Main Street","addr:housenumber":"24","addr:city":"Portpatrick"}]
+]

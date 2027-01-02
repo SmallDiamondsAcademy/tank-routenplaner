@@ -1,0 +1,8 @@
+[
+["node-10223125741",54.34437,-7.63368,{"name":"White Rabbit","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo-Fr 08:00-16:00, Sa-Su 10:00-17:00","addr:street":"Belmore Street","addr:housenumber":"30","addr:city":"Enniskillen"}],
+["node-12926145273",54.33357,-7.66239,{"name":"Ninth Avenue","amenity":"restaurant","opening_hours":"Su-Th 10:00-20:00; Fr,Sa 10:00-21:00"}],
+["node-12926146952",54.33369,-7.66218,{"name":"Ninth Avenue","leisure":"bowling_alley","opening_hours":"Su-Th 10:00-20:00; Fr,Sa 10:00-21:00"}],
+["node-13243431501",54.34563,-7.63969,{"name":"Little Wing Pizzeria","amenity":"restaurant","cuisine":"pizza","opening_hours":"Mo-Su 12:00-21:00","website":"https://www.littlewingpizzeria.com/","phone":"+44 28 6632 0834","outdoor_seating":"no","addr:street":"High Street","addr:housenumber":"25"}],
+["node-4582343494",54.34658,-7.64175,{"name":"The Jolly Sandwich","amenity":"cafe","cuisine":"breakfast;irish;diner;tea;cake;local;coffee_shop","opening_hours":"Mo-Sa 08:00-16:00","phone":"+44 28 6632 2277","addr:street":"Darling Street","addr:housenumber":"3","addr:city":"Enniskillen"}],
+["way-179213127",54.3373,-7.62647,{"name":"Ardhowen Theatre","amenity":"theatre","website":"https://ardhowen.com","phone":"+44 28 6632 5440","addr:street":"Dublin Road","addr:housenumber":"97","addr:city":"Enniskillen"}]
+]

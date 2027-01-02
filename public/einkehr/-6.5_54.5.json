@@ -1,0 +1,18 @@
+[
+["node-11443071701",54.86527,-6.27865,{"name":"Golden Palace","amenity":"restaurant","cuisine":"chinese","opening_hours":"Mo-Su 16:30-23:00","phone":"+44 2825654050"}],
+["node-11443071702",54.8651,-6.27799,{"name":"Gatto's Ristorante","amenity":"restaurant","cuisine":"pizza","opening_hours":"We,Th 16:00-21:00; Fr,Sa 12:00-22:00; Su 13:00-21:00","addr:street":"Mill Street","addr:housenumber":"88"}],
+["node-12758555301",54.5066,-6.05059,{"name":"Blue Bear Grill","amenity":"restaurant","cuisine":"american","opening_hours":"Mo-Th 10:30-21:00; Fr-Sa 10:00-22:00; Su 10:00-21:00","website":"https://www.bluebeargrill.com","phone":"+44 2892 042242","addr:street":"Lisburn Leisure Park","addr:city":"Lisburn"}],
+["node-13092588776",54.80778,-6.35104,{"name":"EJ’s Country Kitchen","amenity":"cafe","cuisine":"coffee_shop","opening_hours":"Mo 10:00-14:00; Tu-Th 09:00-16:00; Fr 09:00-19:00; Sa 09:00-15:30; Su off","website":"https://www.facebook.com/ejsathillstown/","phone":"+44 28 9447 8662","outdoor_seating":"yes","addr:street":"Glebe Road","addr:housenumber":"128"}],
+["node-13723689037",54.87758,-6.34731,{"name":"Fratelli","amenity":"restaurant","cuisine":"italian","opening_hours":"Mo, Th-Sa 17:00-22:00","website":"https://www.galgorm.com/fratelli.html","phone":"+44 28 2588 1001"}],
+["node-1935175333",54.73193,-6.22979,{"name":"Omniplex","amenity":"cinema","website":"https://www.omniplex.ie/cinemas/cinema/antrim","phone":"+44 28 94240001","addr:city":"Antrim"}],
+["node-4703763001",54.51169,-6.03461,{"name":"Island Arts Centre","amenity":"theatre","website":"https://www.islandartscentre.com/","phone":"+442892509509","addr:city":"Lisburn"}],
+["node-5590260641",54.66282,-6.21918,{"name":"Grain & Grill Restaurant","amenity":"restaurant","cuisine":"european;irish;regional;seasonal","opening_hours":"Mo-Su 09:00-21:00","phone":"+44 28 9445 7000","addr:street":"Antrim Road","addr:housenumber":"200","addr:city":"Belfast"}],
+["node-5753868807",54.66118,-6.21571,{"name":"Causeway Lounge","amenity":"cafe","opening_hours":"Mo-Fr 05:00-20:00; Sa 05:00-18:00; Su 05:00-20:00"}],
+["way-1431338179",54.52855,-6.02695,{"name":"Suntrap","amenity":"cafe","opening_hours":"Mo-Su 08:00-15:00","addr:street":"Lambeg Road","addr:housenumber":"25","addr:city":"Lisburn"}],
+["way-145114577",54.86156,-6.26757,{"name":"IMC Ballymena","amenity":"cinema","website":"http://imccinemas.ie","phone":"+44 28 2563 1111","addr:street":"St Patricks Link","addr:housenumber":"10"}],
+["way-375390464",54.50753,-6.05166,{"name":"Lisburn Omniplex","amenity":"cinema","website":"https://www.omniplex.ie/cinemas/cinema/lisburn","phone":"+44 28 92410120"}],
+["way-559372892",54.59174,-6.21362,{"name":"Lily's Kitchen and Bar","amenity":"restaurant","opening_hours":"09:00-23:00","website":"https://www.lilyskitchenbar.co.uk/","phone":"+44 28 9442 2467","addr:street":"Main Street","addr:housenumber":"18-22","addr:city":"Antrim"}],
+["way-669994491",54.74905,-6.31978,{"name":"The Old Forge","amenity":"cafe","opening_hours":"Mo-Sa 10:00-16:00","website":"https://theoldforge.business.site/","addr:street":"John Street","addr:housenumber":"8","addr:city":"Randalstown"}],
+["way-683158657",54.71517,-6.22089,{"name":"The Old Courthouse","amenity":"theatre","website":"https://theoldcourthousetheatre.com/","phone":"+44 28 9034 0202"}],
+["way-695692694",54.71823,-6.21968,{"name":"Rococo","amenity":"restaurant","opening_hours":"Mo-Su 12:00-21:00","website":"https://rococoballymena.co.uk/","addr:street":"Castle Street","addr:housenumber":"10-16","addr:city":"Antrim"}]
+]

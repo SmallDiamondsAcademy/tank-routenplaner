@@ -1,0 +1,6 @@
+[
+["node-14029615301",56.70251,-4.1858,{"name":"The Cornerstone At Rannoch","amenity":"restaurant","opening_hours":"We-Su 11:30-22:30; Fr,Sa 11:30-00:30","website":"https://www.thecornerstonerannoch.co.uk/","addr:street":"Allt Mor Place"}],
+["node-290962878",56.70108,-4.18668,{"name":"Riverbank Cafe","amenity":"cafe","opening_hours":"Mo-Sa 10:30-16:00"}],
+["node-9610926646",56.59199,-4.31811,{"name":"Glenlyon tea room and Post Office","amenity":"cafe","cuisine":"breakfast;cake;tea;juice;pastry","opening_hours":"Th-Tu 10:00-17:00","outdoor_seating":"yes","addr:city":"Aberfeldy"}],
+["way-200900832",56.93511,-4.24234,{"name":"The Apiary","amenity":"cafe","opening_hours":"Mo-Sa 09:00-17:00; Su 10:00-16:00","website":"https://www.apiarydalwhinnie.co.uk/","phone":"+441528522261","addr:street":"Station Road","addr:housenumber":"The Lodge 1","addr:city":"Dalwhinnie"}]
+]

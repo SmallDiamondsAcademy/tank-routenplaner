@@ -1,0 +1,5 @@
+[
+["node-1800834034",59.0683,-3.23073,{"name":"Smithfield Hotel and Restaurant","amenity":"restaurant","cuisine":"international","opening_hours":"Mo-Su 17:00-20:00","website":"https://smithfieldhotel.co.uk","phone":"+44 1856 771215","addr:street":"Hillside Road"}],
+["node-1800834035",59.06821,-3.23101,{"name":"Smithfield Hotel Cafe","amenity":"cafe","opening_hours":"Mo-Su 11:00-15:00","addr:street":"Hillside Road"}],
+["node-424463634",59.12573,-3.31588,{"name":"Birsay Bay Tearoom","amenity":"cafe","opening_hours":"Th 12:00-16:00; Fr-Su 10:30-16:00","website":"https://birsaybaytearoom.co.uk/","phone":"+44 1856 721 399","addr:street":"Palace"}]
+]
